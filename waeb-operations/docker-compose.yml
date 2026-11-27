@@ -201,7 +201,7 @@ services:
   # Jede Instanz kennt nur die Tool-Server ihrer Umgebung (+ Server-Metriken).
   # ======================================================================================
   open-webui-prod:
-    image: ghcr.io/open-webui/open-webui:v0.13.4
+    image: ghcr.io/open-webui/open-webui:v0.13.5
     environment:
       - WEBUI_NAME=WAEB PROD
       - WEBUI_URL=https://${WAEB_PROD_HOST:-waeb-operations.oryn.brandadrian.com}
@@ -251,7 +251,7 @@ services:
 
   # Spielt Modelle (models.json, nur Umgebung PROD) und Skills in die PROD-Instanz ein
   setup-prod:
-    image: ghcr.io/open-webui/open-webui:v0.13.4
+    image: ghcr.io/open-webui/open-webui:v0.13.5
     restart: "no"
     depends_on: [open-webui-prod]
     entrypoint: ["python3", "/setup.py"]
@@ -269,7 +269,7 @@ services:
 
   open-webui-staging:
     profiles: [staging]   # startet nur mit --profile staging
-    image: ghcr.io/open-webui/open-webui:v0.13.4
+    image: ghcr.io/open-webui/open-webui:v0.13.5
     environment:
       - WEBUI_NAME=WAEB STAGING
       - WEBUI_URL=https://${WAEB_STAGING_HOST:-waeb-operations-staging.oryn.brandadrian.com}
@@ -320,7 +320,7 @@ services:
   # Spielt Modelle (models.json, nur Umgebung STAGING) und Skills in die STAGING-Instanz ein
   setup-staging:
     profiles: [staging]   # startet nur mit --profile staging
-    image: ghcr.io/open-webui/open-webui:v0.13.4
+    image: ghcr.io/open-webui/open-webui:v0.13.5
     restart: "no"
     depends_on: [open-webui-staging]
     entrypoint: ["python3", "/setup.py"]

@@ -20,7 +20,9 @@ Browser --HTTPS--> Traefik (oryn-gateway, network "proxy")
 - **Load:** `POST /api/generate {model, keep_alive: <KeepAlive>}` without prompt.
   With `OLLAMA_MAX_LOADED_MODELS=1` Ollama evicts the currently loaded model.
 - **Unload:** same call with `keep_alive: 0`.
-- The status line shows how much of the loaded model is in VRAM (`size_vram / size` from `/api/ps`).
+- Each configured card has its own model selection, status, and load/unload controls. Unload affects
+  only that card, even when the same model is loaded on multiple cards.
+- The status shows how much of the loaded model is in VRAM (`size_vram / size` from `/api/ps`).
 - Models that are installed but have no Modelfile are listed in the dropdown group "Weitere".
 - **Restart Ollama** (frees VRAM and RAM completely): the container writes `restart.request` into
   `%LOCALAPPDATA%\Oryn\model-manager` (bind mount `/host`). `scripts\ollama-restart-agent.ps1` runs on Windows,
@@ -41,6 +43,7 @@ docker compose up -d --build
 
 ```powershell
 dotnet test src/ModelManager.slnx
+node --test tests/app.test.cjs
 $env:Manager__User="admin"; $env:Manager__Password="local-test-pw"
 dotnet run --project src/ModelManager.Web
 ```

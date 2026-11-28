@@ -9,6 +9,7 @@
 # EIGENSCHAFTEN
 #   Basis:         Qwen 3.5 35B-A3B (MoE), Q4_K_M mit MTP-Tensoren
 #                  (Tag qwen3.5:35b-a3b-mtp-q4_K_M, 24 GB, inkl. Vision)
+#   Instanz:       scout (zweite Karte, Port 11435, scripts/ollama-gpu.ps1 -Mode split-dual; im Modus both: main)
 #   Kontext:       256k Tokens (Modell-Maximum 262144). Nur 10 von 40 Layern haben
 #                  KV-Cache, daher kostet der volle Kontext wenig VRAM.
 #                  Läuft auf der R9700 allein, nicht gleichzeitig mit qwen3.8:27b-q4-128k

@@ -61,4 +61,15 @@ public class ModelfileReaderTests
         Assert.NotEmpty(models);
         Assert.All(models, m => Assert.Contains(':', m.Name));
     }
+
+    [Fact]
+    public void Parse_ReadsInstance()
+    {
+        var m = ModelfileReader.Parse(
+            ["# ====", "# qwen3.5:35b-a3b-q4-256k", "# ====", "#", "# EIGENSCHAFTEN", "#   Instanz:       Scout (zweite Karte)", "#", "FROM x"],
+            "x.Modelfile");
+        Assert.Equal("scout", m!.Instance);
+
+        Assert.Null(ModelfileReader.Parse(["# a:1", "FROM x"], "a.Modelfile")!.Instance);
+    }
 }

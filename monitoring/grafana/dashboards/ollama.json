@@ -42,6 +42,22 @@
         "refresh": 2,
         "current": {},
         "hide": 0
+      },
+      {
+        "name": "karte",
+        "label": "Karte",
+        "type": "custom",
+        "query": "1,2",
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": false,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": [],
+        "hide": 0,
+        "description": "Ollama-Instanz: 1 = Port 11434, 2 = Port 11435 (Modus split-dual). Im Modus both gibt es nur Karte 1."
       }
     ]
   },
@@ -497,7 +513,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max(ollama_up{instance=~\"$instance\"})",
+          "expr": "max(ollama_up{instance=~\"$instance\",karte=~\"$karte\"})",
           "legendFormat": "",
           "refId": "A"
         }
@@ -737,7 +753,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "ollama_model_vram_bytes{instance=~\"$instance\"}",
+          "expr": "ollama_model_vram_bytes{instance=~\"$instance\",karte=~\"$karte\"}",
           "legendFormat": "{{model}}",
           "refId": "A"
         }
@@ -790,7 +806,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (model) (rate(ollama_prompt_tokens_total{instance=~\"$instance\"}[$__rate_interval])) * 60",
+          "expr": "sum by (model) (rate(ollama_prompt_tokens_total{instance=~\"$instance\",karte=~\"$karte\"}[$__rate_interval])) * 60",
           "legendFormat": "{{model}} Prompt",
           "refId": "A"
         },
@@ -799,7 +815,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (model) (rate(ollama_output_tokens_total{instance=~\"$instance\"}[$__rate_interval])) * 60",
+          "expr": "sum by (model) (rate(ollama_output_tokens_total{instance=~\"$instance\",karte=~\"$karte\"}[$__rate_interval])) * 60",
           "legendFormat": "{{model}} Output",
           "refId": "B"
         }
@@ -852,7 +868,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (model) (increase(ollama_prompt_tokens_total{instance=~\"$instance\"}[$__range]))",
+          "expr": "sum by (model) (increase(ollama_prompt_tokens_total{instance=~\"$instance\",karte=~\"$karte\"}[$__range]))",
           "legendFormat": "{{model}} Prompt",
           "refId": "A",
           "instant": true,
@@ -864,7 +880,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (model) (increase(ollama_output_tokens_total{instance=~\"$instance\"}[$__range]))",
+          "expr": "sum by (model) (increase(ollama_output_tokens_total{instance=~\"$instance\",karte=~\"$karte\"}[$__range]))",
           "legendFormat": "{{model}} Output",
           "refId": "B",
           "instant": true,
@@ -912,7 +928,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (model, status) (increase(ollama_requests_total{instance=~\"$instance\"}[$__range]))",
+          "expr": "sum by (model, status) (increase(ollama_requests_total{instance=~\"$instance\",karte=~\"$karte\"}[$__range]))",
           "legendFormat": "{{model}} ({{status}})",
           "refId": "A",
           "instant": true,
@@ -960,7 +976,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (model) (rate(ollama_tokens_per_second_sum{phase=\"output\",instance=~\"$instance\"}[5m])) / sum by (model) (rate(ollama_tokens_per_second_count{phase=\"output\",instance=~\"$instance\"}[5m]))",
+          "expr": "sum by (model) (rate(ollama_tokens_per_second_sum{phase=\"output\",instance=~\"$instance\",karte=~\"$karte\"}[5m])) / sum by (model) (rate(ollama_tokens_per_second_count{phase=\"output\",instance=~\"$instance\",karte=~\"$karte\"}[5m]))",
           "legendFormat": "{{model}} Output",
           "refId": "A"
         },
@@ -969,7 +985,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (model) (rate(ollama_tokens_per_second_sum{phase=\"prompt\",instance=~\"$instance\"}[5m])) / sum by (model) (rate(ollama_tokens_per_second_count{phase=\"prompt\",instance=~\"$instance\"}[5m]))",
+          "expr": "sum by (model) (rate(ollama_tokens_per_second_sum{phase=\"prompt\",instance=~\"$instance\",karte=~\"$karte\"}[5m])) / sum by (model) (rate(ollama_tokens_per_second_count{phase=\"prompt\",instance=~\"$instance\",karte=~\"$karte\"}[5m]))",
           "legendFormat": "{{model}} Prompt",
           "refId": "B"
         }
@@ -1035,7 +1051,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(ollama_truncated_prompts_total{instance=~\"$instance\"}[$__range]))",
+          "expr": "sum(increase(ollama_truncated_prompts_total{instance=~\"$instance\",karte=~\"$karte\"}[$__range]))",
           "legendFormat": "",
           "refId": "A"
         }
@@ -1094,7 +1110,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(ollama_evictions_total{instance=~\"$instance\"}[$__range]))",
+          "expr": "sum(increase(ollama_evictions_total{instance=~\"$instance\",karte=~\"$karte\"}[$__range]))",
           "legendFormat": "",
           "refId": "A"
         }
@@ -1153,7 +1169,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(ollama_load_failures_total{instance=~\"$instance\"}[$__range]))",
+          "expr": "sum(increase(ollama_load_failures_total{instance=~\"$instance\",karte=~\"$karte\"}[$__range]))",
           "legendFormat": "",
           "refId": "A"
         }
@@ -1212,7 +1228,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(ollama_request_duration_seconds_sum{instance=~\"$instance\"}[$__range])) / sum(increase(ollama_request_duration_seconds_count{instance=~\"$instance\"}[$__range]))",
+          "expr": "sum(increase(ollama_request_duration_seconds_sum{instance=~\"$instance\",karte=~\"$karte\"}[$__range])) / sum(increase(ollama_request_duration_seconds_count{instance=~\"$instance\",karte=~\"$karte\"}[$__range]))",
           "legendFormat": "",
           "refId": "A"
         }
@@ -1275,7 +1291,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (model) (rate(ollama_prompt_size_tokens_sum{instance=~\"$instance\"}[$__rate_interval])) / sum by (model) (rate(ollama_prompt_size_tokens_count{instance=~\"$instance\"}[$__rate_interval]))",
+          "expr": "sum by (model) (rate(ollama_prompt_size_tokens_sum{instance=~\"$instance\",karte=~\"$karte\"}[$__rate_interval])) / sum by (model) (rate(ollama_prompt_size_tokens_count{instance=~\"$instance\",karte=~\"$karte\"}[$__rate_interval]))",
           "legendFormat": "{{model}} Prompt",
           "refId": "A"
         },
@@ -1284,7 +1300,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "ollama_model_context_tokens{instance=~\"$instance\"}",
+          "expr": "ollama_model_context_tokens{instance=~\"$instance\",karte=~\"$karte\"}",
           "legendFormat": "{{model}} Kontext",
           "refId": "B"
         }

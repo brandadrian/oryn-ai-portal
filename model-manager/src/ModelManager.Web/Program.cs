@@ -3,6 +3,7 @@ using ModelManager.Adapters.Ollama;
 using ModelManager.Web.Endpoints;
 using ModelManager.Web.Infrastructure;
 using ModelManager.Core;
+using ModelManager.Core.Models;
 using ModelManager.Core.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,12 +19,19 @@ builder.Services.AddOptions<ModelManagerOptions>()
     .ValidateDataAnnotations()
     .ValidateOnStart();
 
-// loading a large model can take minutes
-builder.Services.AddHttpClient<IOllamaClient, OllamaClient>((sp, c) =>
+// one HttpClient per Ollama instance; loading a large model can take minutes
+builder.Services.AddHttpClient(OllamaInstances.ClientPrefix + Instances.Main, (sp, c) =>
 {
     c.BaseAddress = new Uri(sp.GetRequiredService<IOptions<ModelManagerOptions>>().Value.OllamaUrl);
     c.Timeout = TimeSpan.FromMinutes(10);
 });
+builder.Services.AddHttpClient(OllamaInstances.ClientPrefix + Instances.Scout, (sp, c) =>
+{
+    var url = sp.GetRequiredService<IOptions<ModelManagerOptions>>().Value.ScoutUrl;
+    if (!string.IsNullOrWhiteSpace(url)) c.BaseAddress = new Uri(url);
+    c.Timeout = TimeSpan.FromMinutes(10);
+});
+builder.Services.AddSingleton<IOllamaInstances, OllamaInstances>();
 builder.Services.AddScoped<ModelService>();
 builder.Services.AddSingleton<IOllamaRestarter, HostAgentRestarter>();
 
@@ -31,7 +39,11 @@ var app = builder.Build();
 
 app.UseMiddleware<BasicAuthMiddleware>();
 app.UseDefaultFiles();
-app.UseStaticFiles();
+// always revalidate (ETag) so a new UI version is picked up without a hard reload
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx => ctx.Context.Response.Headers.CacheControl = "no-cache",
+});
 app.MapModelEndpoints();
 
 app.Run();

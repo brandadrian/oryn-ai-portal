@@ -8,6 +8,8 @@ namespace OllamaMonitor.Logs;
 /// </summary>
 public sealed class LogTailer(string logPath) : IDisposable
 {
+    public string LogPath => logPath;
+
     private FileStream? _stream;
     private StreamReader? _reader;
     private readonly StringBuilder _partial = new();

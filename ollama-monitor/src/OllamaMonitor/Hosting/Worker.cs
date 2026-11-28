@@ -5,29 +5,31 @@ using OllamaMonitor.Monitoring;
 
 namespace OllamaMonitor.Hosting;
 
-/// <summary>Sammelt alle paar Sekunden: Rechner-Werte, geladene Modelle (/api/ps) und neue Log-Zeilen.</summary>
+/// <summary>
+/// Sammelt alle paar Sekunden: Rechner-Werte, geladene Modelle (/api/ps) und neue Log-Zeilen,
+/// je Ollama-Instanz ("Monitor:Instances", Kennzeichen karte="1"/"2"). Ohne Instances: Monitor:OllamaUrl/LogPath als Karte 1.
+/// </summary>
 public sealed class Worker(Telemetry tel, IConfiguration cfg, ILogger<Worker> log) : BackgroundService
 {
+    private sealed record Instance(string Karte, string Url, LogTailer Tailer, LogParser Parser);
+
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(3) };
 
     protected override async Task ExecuteAsync(CancellationToken ct)
     {
         var interval = TimeSpan.FromSeconds(cfg.GetValue("Monitor:IntervalSeconds", 5));
-        var ollamaUrl = cfg.GetValue("Monitor:OllamaUrl", "http://127.0.0.1:11434")!.TrimEnd('/');
-        var logPath = cfg.GetValue<string>("Monitor:LogPath");
-        if (string.IsNullOrWhiteSpace(logPath))
-            logPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Ollama", "server.log");
+        var instances = ReadInstances();
 
         SystemStats? sys = OperatingSystem.IsWindows() ? new SystemStats() : null;
-        var tailer = new LogTailer(logPath);
-        var parser = new LogParser(tel);
 
         // Optional: rohe Log-Zeilen zusätzlich an Loki schicken
         var lokiUrl = cfg["Loki:Url"];
         var loki = string.IsNullOrWhiteSpace(lokiUrl) ? null : new LokiPusher(lokiUrl, cfg["Loki:User"], cfg["Loki:Token"], log);
         log.LogInformation("Loki: {Loki}", loki is null ? "aus" : lokiUrl);
 
-        log.LogInformation("Ollama: {Url} | Log: {Log} | Intervall: {Interval}s", ollamaUrl, logPath, interval.TotalSeconds);
+        foreach (var i in instances)
+            log.LogInformation("Karte {Karte}: Ollama {Url} | Log {Log}", i.Karte, i.Url, i.Tailer.LogPath);
+        log.LogInformation("Intervall: {Interval}s", interval.TotalSeconds);
         var hw = tel.Hardware;
         log.LogInformation("Hardware: {Cpu} ({Cores} Threads) | RAM {Ram:F0} GB | {Os}",
             hw.Cpu, hw.LogicalCores, hw.RamBytes / 1073741824.0, hw.Os);
@@ -45,18 +47,28 @@ public sealed class Worker(Telemetry tel, IConfiguration cfg, ILogger<Worker> lo
                 catch (Exception ex) { log.LogWarning(ex, "Systemwerte konnten nicht gelesen werden"); }
             }
 
-            snap = await ReadOllamaPs(ollamaUrl, snap, ct);
-            tel.Current = snap;
-
-            try
+            var up = new Dictionary<string, bool>();
+            var models = new List<LoadedModel>();
+            foreach (var i in instances)
             {
-                foreach (var line in tailer.ReadNewLines())
-                {
-                    parser.Parse(line);
-                    loki?.Enqueue(line);
-                }
+                var (ok, loaded) = await ReadOllamaPs(i.Url, i.Karte, ct);
+                up[i.Karte] = ok;
+                models.AddRange(loaded);
             }
-            catch (Exception ex) { log.LogWarning(ex, "server.log konnte nicht gelesen werden"); }
+            tel.Current = snap with { OllamaUp = up, Models = models };
+
+            foreach (var i in instances)
+            {
+                try
+                {
+                    foreach (var line in i.Tailer.ReadNewLines())
+                    {
+                        i.Parser.Parse(line);
+                        loki?.Enqueue(line, i.Karte);
+                    }
+                }
+                catch (Exception ex) { log.LogWarning(ex, "Log von Karte {Karte} konnte nicht gelesen werden", i.Karte); }
+            }
 
             if (loki is not null) await loki.FlushAsync(ct);
         }
@@ -65,7 +77,22 @@ public sealed class Worker(Telemetry tel, IConfiguration cfg, ILogger<Worker> lo
         sys?.Dispose();
     }
 
-    private async Task<Snapshot> ReadOllamaPs(string baseUrl, Snapshot snap, CancellationToken ct)
+    private List<Instance> ReadInstances()
+    {
+        var defaultLog = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Ollama", "server.log");
+        var list = cfg.GetSection("Monitor:Instances").GetChildren()
+            .Select(c => (Karte: c["Karte"] ?? "1", Url: c["OllamaUrl"], Log: c["LogPath"]))
+            .Where(c => !string.IsNullOrWhiteSpace(c.Url))
+            .ToList();
+        if (list.Count == 0)
+            list.Add(("1", cfg.GetValue("Monitor:OllamaUrl", "http://127.0.0.1:11434"), cfg.GetValue<string>("Monitor:LogPath")));
+
+        return list.Select(c => new Instance(c.Karte, c.Url!.TrimEnd('/'),
+            new LogTailer(string.IsNullOrWhiteSpace(c.Log) ? defaultLog : Environment.ExpandEnvironmentVariables(c.Log)),
+            new LogParser(tel, c.Karte))).ToList();
+    }
+
+    private async Task<(bool Up, List<LoadedModel> Models)> ReadOllamaPs(string baseUrl, string karte, CancellationToken ct)
     {
         try
         {
@@ -79,14 +106,15 @@ public sealed class Worker(Telemetry tel, IConfiguration cfg, ILogger<Worker> lo
                         m.GetProperty("name").GetString() ?? "?",
                         m.TryGetProperty("size", out var size) ? size.GetInt64() : 0,
                         m.TryGetProperty("size_vram", out var vram) ? vram.GetInt64() : 0,
-                        m.TryGetProperty("context_length", out var ctx) && ctx.ValueKind == JsonValueKind.Number ? ctx.GetInt64() : null));
+                        m.TryGetProperty("context_length", out var ctx) && ctx.ValueKind == JsonValueKind.Number ? ctx.GetInt64() : null,
+                        karte));
                 }
             }
-            return snap with { OllamaUp = true, Models = models };
+            return (true, models);
         }
         catch (Exception) when (!ct.IsCancellationRequested)
         {
-            return snap with { OllamaUp = false, Models = [] };
+            return (false, []);
         }
     }
 }

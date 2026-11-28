@@ -44,4 +44,41 @@ public class ModelServiceTests
         var x = Assert.Single(result);
         Assert.True(x.Installed && x.Loaded);
     }
+
+    [Fact]
+    public void Merge_SameModelOnBothInstances_PreservesBothStatuses()
+    {
+        var expires = DateTimeOffset.Parse("2026-11-28T18:00:00+01:00");
+        var result = ModelService.Merge([], [],
+            [new LoadedModel("x:1", 10, 10, expires, Instance: Instances.Main),
+             new LoadedModel("x:1", 20, 15, expires, Instance: Instances.Scout)]);
+
+        var model = Assert.Single(result);
+        Assert.Collection(model.LoadedOn!,
+            main => { Assert.Equal(Instances.Main, main.Instance); Assert.Equal(10, main.SizeVram); },
+            scout => { Assert.Equal(Instances.Scout, scout.Instance); Assert.Equal(15, scout.SizeVram); });
+    }
+
+    [Fact]
+    public void Merge_Instance_FromLoadedThenModelfileThenMain()
+    {
+        var expires = DateTimeOffset.Parse("2026-11-28T18:00:00+01:00");
+        var result = ModelService.Merge(
+            [new ConfiguredModel("a:1", "A", "a.Modelfile", Instance: Instances.Scout),
+             new ConfiguredModel("b:1", "B", "b.Modelfile", Instance: Instances.Scout),
+             new ConfiguredModel("c:1", "C", "c.Modelfile")],
+            [],
+            [new LoadedModel("b:1", 10, 10, expires, Instance: Instances.Main)]);
+
+        Assert.Equal(Instances.Scout, result[0].Instance);   // configured, not loaded
+        Assert.Equal(Instances.Main, result[1].Instance);    // loaded where it actually runs
+        Assert.Equal(Instances.Main, result[2].Instance);    // default
+    }
+
+    [Theory]
+    [InlineData("scout", new[] { "main", "scout" }, "scout")]
+    [InlineData("scout", new[] { "main" }, "main")]   // mode "both": no second instance
+    [InlineData(null, new[] { "main", "scout" }, "main")]
+    public void TargetInstance_FallsBackToMain(string? configured, string[] available, string expected) =>
+        Assert.Equal(expected, ModelService.TargetInstance(configured, available));
 }

@@ -11,10 +11,14 @@ h1 { font-size:18px; margin:0; }
 button.icon { flex:none; width:36px; height:36px; padding:0; font-size:18px; line-height:1; }
 button.icon.spin { animation:spin .6s linear; }
 @keyframes spin { to { transform:rotate(360deg); } }
-.active { display:flex; align-items:center; gap:10px; padding:12px; border-radius:10px; background:var(--bg); margin-bottom:18px; }
+.active-list { display:grid; gap:8px; margin-bottom:18px; }
+.active { padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); }
+.active[hidden] { display:none; }
+.active-head { display:flex; align-items:center; gap:10px; margin-bottom:6px; font-size:13px; font-weight:600; color:var(--muted); }
 .dot { width:10px; height:10px; border-radius:50%; background:var(--muted); flex:none; }
 .dot.on { background:var(--ok); box-shadow:0 0 0 4px color-mix(in srgb, var(--ok) 20%, transparent); }
 .active .name { font-weight:600; font-family:ui-monospace, Consolas, monospace; word-break:break-all; }
+.active select { margin-top:12px; }
 .sub { color:var(--muted); font-size:13px; }
 select { width:100%; font:inherit; padding:10px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--text); }
 .desc { min-height:20px; margin:8px 2px 16px; }
@@ -26,4 +30,3 @@ button:disabled { opacity:.45; cursor:default; }
 button.restart { width:100%; margin-top:10px; background:transparent; color:var(--muted); }
 .msg { margin-top:12px; font-size:13px; min-height:18px; }
 .msg.err { color:var(--danger); }
-

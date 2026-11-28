@@ -1,39 +1,55 @@
 'use strict';
 
 const $ = id => document.getElementById(id);
-let models = [], busy = false, restartRunning = false, lastActive;
+let models = [], instances = ['main'], busy = false, restartRunning = false, reachable = false;
+const lastActive = {};
 
 const ctx = n => n ? (n >= 1024 ? Math.round(n / 1024) + 'k' : n) + ' Kontext' : '';
 const gb = b => (b / 1024 ** 3).toFixed(1) + ' GB';
 const time = t => new Date(t).toLocaleString('de-CH', { weekday:'short', hour:'2-digit', minute:'2-digit' });
-const opt = m => `<option value="${m.name.replace(/"/g,'&quot;')}">${m.name}${m.loaded ? ' (aktiv)' : ''}</option>`;
+const card = i => i === 'scout' ? 'Karte 2' : 'Karte 1';
+const escapeHtml = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const opt = m => `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)}${m.loadedOn.length ? ` (aktiv, ${m.loadedOn.map(l => card(l.instance)).join(' / ')})` : ''}</option>`;
+const loadedFor = instance => {
+  for (const model of models) {
+    const loaded = model.loadedOn.find(l => l.instance === instance);
+    if (loaded) return { ...loaded, name:model.name, contextLength:loaded.contextLength ?? model.contextLength,
+      gpuPercent:loaded.size > 0 ? Math.round(100 * loaded.sizeVram / loaded.size) : null };
+  }
+};
 
 function render() {
-  const active = models.find(m => m.loaded);
-  $('dot').className = 'dot' + (active ? ' on' : '');
-  $('activeName').textContent = active ? active.name : 'Kein Modell geladen';
-  const where = active ? (active.gpuPercent >= 100 ? 'ganz auf der GPU' : `${active.gpuPercent}% GPU / ${100 - active.gpuPercent}% CPU`) : '';
-  $('activeSub').textContent = active
-    ? [ctx(active.contextLength), `${gb(active.sizeVram)} VRAM, ${where}`, `bis ${time(active.expiresAt)}`].filter(Boolean).join(' · ')
-    : '';
-
-  // aktives Modell vorauswählen (beim Start und wenn ein anderes geladen wurde), sonst Auswahl behalten
-  const activeChanged = active?.name !== lastActive;
-  lastActive = active?.name;
-  const selected = (activeChanged && active) ? active.name : ($('model').value || active?.name);
   const mine = models.filter(m => m.configured && m.installed);
   const other = models.filter(m => !m.configured && m.installed);
-  $('model').innerHTML = `<optgroup label="Meine Modelle">${mine.map(opt).join('')}</optgroup>`
+  const options = '<option value="">Modell auswählen …</option>'
+    + `<optgroup label="Meine Modelle">${mine.map(opt).join('')}</optgroup>`
     + (other.length ? `<optgroup label="Weitere">${other.map(opt).join('')}</optgroup>` : '');
-  if (models.some(m => m.name === selected && m.installed)) $('model').value = selected;
+  for (const instance of instances) {
+    const loaded = loadedFor(instance);
+    const where = loaded && (loaded.gpuPercent >= 100 ? 'ganz auf der GPU' : `${loaded.gpuPercent}% GPU / ${100 - loaded.gpuPercent}% CPU`);
+    $('dot-' + instance).className = 'dot' + (loaded ? ' on' : '');
+    $('activeName-' + instance).textContent = loaded ? loaded.name : 'Kein Modell geladen';
+    $('activeSub-' + instance).textContent = loaded
+      ? [ctx(loaded.contextLength), `${gb(loaded.sizeVram)} VRAM, ${where}`, `bis ${time(loaded.expiresAt)}`].filter(Boolean).join(' · ')
+      : '';
+    const select = $('model-' + instance);
+    const selected = loaded?.name !== lastActive[instance] ? loaded?.name : select.value;
+    lastActive[instance] = loaded?.name;
+    select.innerHTML = options;
+    select.value = selected || '';
+  }
   update();
 }
 
 function update() {
-  const m = models.find(x => x.name === $('model').value);
-  $('desc').textContent = [ctx(m?.contextLength), m?.description].filter(Boolean).join(' · ');
-  $('load').disabled = busy || !m || m.loaded;
-  $('unload').disabled = busy || !models.some(x => x.loaded);
+  for (const instance of instances) {
+    const m = models.find(x => x.name === $('model-' + instance).value);
+    const loaded = loadedFor(instance);
+    $('load-' + instance).textContent = loaded && loaded.name !== m?.name ? `Laden (ersetzt ${loaded.name})` : 'Laden';
+    $('desc-' + instance).textContent = [ctx(m?.contextLength), m?.description].filter(Boolean).join(' · ');
+    $('load-' + instance).disabled = busy || !reachable || !m || loaded?.name === m.name;
+    $('unload-' + instance).disabled = busy || !reachable || !loaded;
+  }
   $('restart').disabled = busy || restartRunning;
 }
 
@@ -57,28 +73,39 @@ async function refresh() {
     const r = await fetch('api/models');
     if (!r.ok) throw new Error('HTTP ' + r.status);
     models = await r.json();
+    reachable = true;
     render();
-  } catch (e) { $('activeName').textContent = 'Ollama nicht erreichbar'; $('activeSub').textContent = e.message; }
+  } catch (e) {
+    reachable = false;
+    for (const instance of instances) {
+      $('dot-' + instance).className = 'dot';
+      $('activeName-' + instance).textContent = 'Ollama nicht erreichbar';
+      $('activeSub-' + instance).textContent = e.message;
+    }
+    update();
+  }
 }
 
-async function act(action, name, label) {
+async function act(action, name, label, instance = null) {
   busy = true; update();
-  $('msg').className = 'msg sub'; $('msg').textContent = `${label} ${name} …`;
+  $('msg').className = 'msg sub'; $('msg').textContent = `${label} ${name}${instance ? ' auf ' + card(instance) : ''} …`;
   try {
-    const r = await fetch('api/' + action, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ name }) });
+    const r = await fetch('api/' + action, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ name, instance }) });
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'HTTP ' + r.status);
     $('msg').textContent = '';
   } catch (e) { $('msg').className = 'msg err'; $('msg').textContent = e.message; }
-  busy = false; refresh();
+  busy = false; await refresh();
 }
 
-$('model').onchange = update;
+for (const instance of ['main', 'scout']) {
+  $('model-' + instance).onchange = update;
+  $('load-' + instance).onclick = () => act('load', $('model-' + instance).value, 'Lade', instance);
+  $('unload-' + instance).onclick = () => act('unload', loadedFor(instance).name, 'Entlade', instance);
+}
 $('refresh').onclick = () => {
   const b = $('refresh'); b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
   refresh(); refreshRestart();
 };
-$('load').onclick = () => act('load', $('model').value, 'Lade');
-$('unload').onclick = () => act('unload', models.find(m => m.loaded).name, 'Entlade');
 $('restart').onclick = async () => {
   if (!confirm('Ollama neu starten? Alle Modelle werden entladen, laufende Anfragen brechen ab.')) return;
   const r = await fetch('api/restart', { method:'POST' });
@@ -86,6 +113,11 @@ $('restart').onclick = async () => {
   restartRunning = true; refreshRestart();
 };
 
-refresh(); refreshRestart();
+async function loadInstances() {
+  try { instances = await (await fetch('api/instances')).json(); } catch { }
+  $('status-scout').hidden = !instances.includes('scout');
+}
+
+loadInstances().then(refresh); refreshRestart();
 setInterval(refresh, 5000);
 setInterval(refreshRestart, 2000);

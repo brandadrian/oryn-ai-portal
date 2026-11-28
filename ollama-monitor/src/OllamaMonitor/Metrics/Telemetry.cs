@@ -3,7 +3,8 @@ using OllamaMonitor.Monitoring;
 
 namespace OllamaMonitor.Metrics;
 
-public sealed record LoadedModel(string Name, long SizeBytes, long VramBytes, long? ContextLength);
+/// <summary>Karte = Ollama-Instanz ("1" = Port 11434, "2" = Port 11435 im Modus split-dual).</summary>
+public sealed record LoadedModel(string Name, long SizeBytes, long VramBytes, long? ContextLength, string Karte = "1");
 
 /// <summary>Letzter Stand der periodisch gesammelten Werte (wird von den Observable Gauges gelesen).</summary>
 public sealed record Snapshot
@@ -14,7 +15,8 @@ public sealed record Snapshot
     public long? VramDedicatedBytes { get; init; }
     public long? VramSharedBytes { get; init; }
     public IReadOnlyDictionary<string, double> GpuEngines { get; init; } = new Dictionary<string, double>();
-    public bool OllamaUp { get; init; }
+    /// <summary>Erreichbarkeit je Instanz (Karte -> up).</summary>
+    public IReadOnlyDictionary<string, bool> OllamaUp { get; init; } = new Dictionary<string, bool>();
     public IReadOnlyList<LoadedModel> Models { get; init; } = [];
 }
 
@@ -80,7 +82,8 @@ public sealed class Telemetry : IDisposable
             Current.GpuEngines.Select(e => new Measurement<double>(e.Value, new KeyValuePair<string, object?>("engine", e.Key))));
 
         // --- Ollama ---
-        _meter.CreateObservableGauge("ollama_up", () => new Measurement<double>(Current.OllamaUp ? 1 : 0));
+        _meter.CreateObservableGauge("ollama_up", () => Current.OllamaUp.Select(u =>
+            new Measurement<double>(u.Value ? 1 : 0, new KeyValuePair<string, object?>("karte", u.Key))));
         _meter.CreateObservableGauge("ollama_model_loaded", () =>
             Current.Models.Select(m => new Measurement<double>(1, Tag(m))));
         _meter.CreateObservableGauge("ollama_model_vram_bytes", () =>
@@ -92,7 +95,7 @@ public sealed class Telemetry : IDisposable
                           .Select(m => new Measurement<double>(m.ContextLength!.Value, Tag(m))));
     }
 
-    private static KeyValuePair<string, object?> Tag(LoadedModel m) => new("model", m.Name);
+    private static KeyValuePair<string, object?>[] Tag(LoadedModel m) => [new("model", m.Name), new("karte", m.Karte)];
 
     private static IEnumerable<Measurement<double>> One(double? v) =>
         v is double d ? [new Measurement<double>(d)] : [];

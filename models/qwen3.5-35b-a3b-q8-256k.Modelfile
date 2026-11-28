@@ -1,0 +1,31 @@
+# ============================================================
+# qwen3.5:35b-a3b-q8-256k
+# ============================================================
+#
+# WOFÜR
+#   Schnelles Coding / Agent-Modell (Copilot Autopilot) in Q8 auf BEIDEN R9700:
+#   MoE mit nur ca. 3B aktiven Parametern pro Token, mit Denkmodus. Testkandidat
+#   seit 28.11.2026 als schnellere Alternative zu qwen3.8:27b-q8-256k und als
+#   besser quantisierte Alternative zu qwen3-coder-next:q4-256k.
+#
+# EIGENSCHAFTEN
+#   Basis:         qwen3.5:35b-a3b-q8_0 (Q8_0, MoE, ca. 38 GB). Ollama hat keinen
+#                  mtp-q8_0-Tag -> MTP-Draft hier vermutlich nicht aktiv.
+#   Kontext:       256k Tokens (Modell-Maximum 262144). Nur 10 von 40 Layern haben KV-Cache.
+#                  Braucht beide Karten (scripts/ollama-gpu.ps1 -Mode both).
+#   Sampling:      Standardwerte des Basismodells
+#   System-Prompt: keiner
+#   Voraussetzung: OLLAMA_NUM_PARALLEL=1
+#
+# PARAMETER
+#   use_mmap false  Modell nicht als RAM-Kopie gemappt halten (spart RAM, Tempo gleich)
+#   num_ctx 262144  voller Kontext des Modells
+#
+# ERSTELLEN
+#   ollama create qwen3.5:35b-a3b-q8-256k -f models/qwen3.5-35b-a3b-q8-256k.Modelfile
+#   Prüfen: ollama ps muss "100% GPU" zeigen
+# ============================================================
+FROM qwen3.5:35b-a3b-q8_0
+
+PARAMETER num_ctx 262144
+PARAMETER use_mmap false

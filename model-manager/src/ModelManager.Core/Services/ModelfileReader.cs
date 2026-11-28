@@ -34,7 +34,13 @@ public static class ModelfileReader
             ? ""
             : string.Join(" ", header.Skip(start + 1).TakeWhile(l => l.Length > 0));
 
-        return new ConfiguredModel(name, description, fileName, ReadNumCtx(lines));
+        // "#   Instanz:   scout" -> second Ollama instance; missing -> main
+        var instance = header
+            .Where(l => l.StartsWith("Instanz:", StringComparison.OrdinalIgnoreCase))
+            .Select(l => l["Instanz:".Length..].Trim().Split(' ', 2)[0].ToLowerInvariant())
+            .FirstOrDefault(v => v.Length > 0);
+
+        return new ConfiguredModel(name, description, fileName, ReadNumCtx(lines), instance);
     }
 
     /// <summary>"PARAMETER num_ctx 131072" (last one wins, like in Ollama).</summary>

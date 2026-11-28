@@ -10,7 +10,9 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
-      - OLLAMA_BASE_URL=http://meter-openwebui:8081   # über Mess-Proxy (api/), damit Grafana es sieht
+      # zwei Instanzen (seit 28.11.2026, ollama-gpu.ps1 -Mode split-dual): Karte 1 über meter, Karte 2 (Scout) über meter2.
+      # Gilt nur beim ersten Start; danach zählt die gespeicherte Konfiguration in der DB (Admin › Verbindungen, je Verbindung Modell-IDs gefiltert).
+      - OLLAMA_BASE_URLS=http://meter-openwebui:8081;http://meter-openwebui-scout:8081
       - WEBUI_URL=https://chat.oryn.brandadrian.com
       - CORS_ALLOW_ORIGIN=https://chat.oryn.brandadrian.com;https://openwebui.localhost
       # öffentlich erreichbar: Login an, keine Selbstregistrierung

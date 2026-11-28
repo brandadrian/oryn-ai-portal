@@ -17,12 +17,12 @@ public sealed partial class LokiPusher(string baseUrl, string? user, string? tok
 
     private readonly Uri _pushUri = new(baseUrl.TrimEnd('/') + "/loki/api/v1/push");
     private readonly HttpClient _http = CreateClient(user, token);
-    private readonly LinkedList<(long Ns, string Level, string Line)> _buffer = new();
+    private readonly LinkedList<(long Ns, string Level, string Karte, string Line)> _buffer = new();
     private readonly string _host = Environment.MachineName;
     private long _lastNs;
     private bool _warned;
 
-    public void Enqueue(string line)
+    public void Enqueue(string line, string karte = "1")
     {
         if (string.IsNullOrWhiteSpace(line)) return;
 
@@ -31,7 +31,7 @@ public sealed partial class LokiPusher(string baseUrl, string? user, string? tok
         if (ns <= _lastNs) ns = _lastNs + 1;
         _lastNs = ns;
 
-        _buffer.AddLast((ns, DetectLevel(line), line));
+        _buffer.AddLast((ns, DetectLevel(line), karte, line));
         while (_buffer.Count > MaxBuffered) _buffer.RemoveFirst();
     }
 
@@ -43,14 +43,15 @@ public sealed partial class LokiPusher(string baseUrl, string? user, string? tok
             var payload = new
             {
                 streams = batch
-                    .GroupBy(e => e.Level)
+                    .GroupBy(e => (e.Level, e.Karte))
                     .Select(g => new
                     {
                         stream = new Dictionary<string, string>
                         {
                             ["job"] = "ollama",
                             ["host"] = _host,
-                            ["level"] = g.Key,
+                            ["level"] = g.Key.Level,
+                            ["karte"] = g.Key.Karte,
                         },
                         values = g.Select(e => new[] { e.Ns.ToString(), e.Line }).ToArray(),
                     }),

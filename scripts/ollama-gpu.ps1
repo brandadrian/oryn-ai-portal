@@ -8,6 +8,7 @@
   -Mode rx      Vulkan, nur RX 7800 XT (16 GB)
   -Mode split   zwei getrennte Ollama-Instanzen: R9700 auf Port 11434 (Taskleisten-App), RX 7800 XT auf Port 11435
   -Mode split-rx  wie split, aber umgekehrt: RX 7800 XT auf 11434, R9700 auf 11435
+  -Mode split-dual  zwei R9700 (seit 26.11.2026) getrennt: Vulkan0 auf Port 11434, Vulkan1 auf Port 11435
                 Die zweite Instanz bekommt Kontext 131072 ($ctx2) und loggt nach %LOCALAPPDATA%\Ollama\server-11435.log. Beide nutzen denselben Modell-Ordner.
                 Clients wählen die Karte über den Endpoint (http://localhost:11434 bzw. http://localhost:11435).
   -Mode second  nur die zweite Instanz (split-Modus) starten, falls sie nicht läuft. Wartet bis zu 3 Minuten auf
@@ -24,7 +25,7 @@
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File scripts\ollama-gpu.ps1 -Mode r9700
 #>
-param([ValidateSet('both', 'r9700', 'rx', 'split', 'split-rx', 'second', 'rocm', 'restart', 'apply', 'status')][string]$Mode = 'status')
+param([ValidateSet('both', 'r9700', 'rx', 'split', 'split-rx', 'split-dual', 'second', 'rocm', 'restart', 'apply', 'status')][string]$Mode = 'status')
 
 $log = Join-Path $env:LOCALAPPDATA 'Ollama\server.log'
 $log2 = Join-Path $env:LOCALAPPDATA 'Ollama\server-11435.log'
@@ -134,6 +135,8 @@ $target = if ($Mode -eq 'restart') { $null } else { switch ($Mode) {
   'rx'    { @{ OLLAMA_VULKAN = '1'; HIP_VISIBLE_DEVICES = '-1'; GGML_VK_VISIBLE_DEVICES = [string](Get-VulkanIndex '7800') } }
   'split' { @{ OLLAMA_VULKAN = '1'; HIP_VISIBLE_DEVICES = '-1'; GGML_VK_VISIBLE_DEVICES = [string](Get-VulkanIndex 'R9700'); OLLAMA_SPLIT_SECOND = [string](Get-VulkanIndex '7800') } }
   'split-rx' { @{ OLLAMA_VULKAN = '1'; HIP_VISIBLE_DEVICES = '-1'; GGML_VK_VISIBLE_DEVICES = [string](Get-VulkanIndex '7800'); OLLAMA_SPLIT_SECOND = [string](Get-VulkanIndex 'R9700') } }
+  # zwei gleiche Karten: Name hilft nicht, feste Indizes (Vulkan0/Vulkan1 laut server.log "inference compute")
+  'split-dual' { @{ OLLAMA_VULKAN = '1'; HIP_VISIBLE_DEVICES = '-1'; GGML_VK_VISIBLE_DEVICES = '0'; OLLAMA_SPLIT_SECOND = '1' } }
   'rocm'  { @{ OLLAMA_VULKAN = $null; HIP_VISIBLE_DEVICES = $null; GGML_VK_VISIBLE_DEVICES = $null } }
 } }
 if ($target) {

@@ -12,15 +12,29 @@
     <h1>Ollama-Modell</h1>
     <button class="icon" id="refresh" title="Aktualisieren" aria-label="Aktualisieren">⟳</button>
   </div>
-  <div class="active">
-    <span class="dot" id="dot"></span>
-    <div><div class="name" id="activeName">…</div><div class="sub" id="activeSub"></div></div>
-  </div>
-  <select id="model" aria-label="Modell"></select>
-  <div class="desc sub" id="desc"></div>
-  <div class="buttons">
-    <button class="primary" id="load">Laden</button>
-    <button class="danger" id="unload">Entladen</button>
+  <div class="active-list">
+    <section class="active" aria-label="Karte 1">
+      <div class="active-head"><span class="dot" id="dot-main"></span><span>Karte 1</span></div>
+      <div class="name" id="activeName-main">…</div>
+      <div class="sub" id="activeSub-main"></div>
+      <select id="model-main" aria-label="Modell für Karte 1"></select>
+      <div class="desc sub" id="desc-main"></div>
+      <div class="buttons">
+        <button class="primary" id="load-main">Laden</button>
+        <button class="danger" id="unload-main">Entladen</button>
+      </div>
+    </section>
+    <section class="active" id="status-scout" aria-label="Karte 2" hidden>
+      <div class="active-head"><span class="dot" id="dot-scout"></span><span>Karte 2</span></div>
+      <div class="name" id="activeName-scout">…</div>
+      <div class="sub" id="activeSub-scout"></div>
+      <select id="model-scout" aria-label="Modell für Karte 2"></select>
+      <div class="desc sub" id="desc-scout"></div>
+      <div class="buttons">
+        <button class="primary" id="load-scout">Laden</button>
+        <button class="danger" id="unload-scout">Entladen</button>
+      </div>
+    </section>
   </div>
   <button class="restart" id="restart" hidden>Ollama neu starten</button>
   <div class="msg sub" id="msg"></div>

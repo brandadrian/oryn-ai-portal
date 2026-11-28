@@ -69,9 +69,11 @@ services:
     volumes:
       - ./meter:/app:ro
     environment:
+      # seit 28.11.2026 zwei R9700 getrennt (scripts/ollama-gpu.ps1 -Mode split-dual): Scout = zweite Karte auf :11435.
+      # Beide Karten zusammen (-Mode both): hier wieder :11434.
       - OLLAMA_URL=http://host.docker.internal:11435
       - LOKI_URL=http://host.docker.internal:3100
-      - METER_GPU=rx7800
+      - METER_GPU=scout
     ports:
       - 127.0.0.1:11445:8080
     extra_hosts:

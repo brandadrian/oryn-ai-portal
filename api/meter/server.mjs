@@ -80,6 +80,32 @@ function readStats(obj, s) {
   const fr = obj.choices?.[0]?.finish_reason;
   if (fr) s.done_reason = fr;
   if (obj.error) s.error = String(obj.error.message ?? obj.error).slice(0, 300);
+  // Tool-Aufrufe der Antwort: OpenAI-Stream (delta, Argumente in Stücken), OpenAI ohne Stream (message), Ollama-API (message)
+  const tcs = obj.choices?.[0]?.delta?.tool_calls ?? obj.choices?.[0]?.message?.tool_calls ?? obj.message?.tool_calls;
+  if (Array.isArray(tcs)) {
+    tcs.forEach((tc, i) => {
+      const idx = tc.index ?? (s._tc.size + i);
+      const e = s._tc.get(idx) ?? { name: '', args: '' };
+      if (tc.function?.name) e.name = tc.function.name;
+      const a = tc.function?.arguments;
+      if (a != null) e.args += typeof a === 'string' ? a : JSON.stringify(a);
+      s._tc.set(idx, e);
+    });
+  }
+}
+
+// Nur Tool-Namen und ein Hash der Argumente (kein Inhalt): gleicher Hash hintereinander = Schleife
+function fnv1a(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+function finishToolCalls(s) {
+  if (!s._tc.size) return;
+  const calls = [...s._tc.values()];
+  s.tool_calls = calls.map((c) => c.name || '?').join(',');
+  s.tool_call_count = calls.length;
+  s.tool_args_hash = fnv1a(calls.map((c) => `${c.name}(${c.args})`).join('|'));
 }
 
 function makeParser(contentType, s) {
@@ -123,6 +149,8 @@ const handler = (req, res) => {
       ip: String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim(),
       request_bytes: body.length,
     };
+    // Sammelstelle für Tool-Aufrufe, nicht aufzählbar -> landet nie im Loki-Eintrag
+    Object.defineProperty(s, '_tc', { value: new Map(), enumerable: false });
 
     if (measure) {
       try {
@@ -199,6 +227,7 @@ const handler = (req, res) => {
         res.end();
         if (!measure) return;
         parser.end();
+        finishToolCalls(s);
         s.response_bytes = bytes;
         s.duration_ms = Date.now() - t0;
         // Zeit, die nicht Rechnen/Laden war: vor allem Warteschlange (Ollama rechnet eine Anfrage nach der anderen)
@@ -209,7 +238,7 @@ const handler = (req, res) => {
         if (s.ollama_ms == null && s.prompt_ms != null && s.output_ms != null) s.wait_ms = Math.max(0, s.duration_ms - s.prompt_ms - s.output_ms);
         if (s.status === 500 && s.error && TOKENIZE_RESET.test(s.error)) s.error_type = 'ollama_tokenize_reset';
         queue.push(s);
-        console.log(`${s.status} ${s.client} ${s.model} ${path} prompt=${s.prompt_tokens ?? '?'} out=${s.output_tokens ?? '?'} ${s.duration_ms}ms${s.retries ? ` (nach ${s.retries} Wiederholung(en))` : ''}${s.error_type ? ' ' + s.error_type : ''}`);
+        console.log(`${s.status} ${s.client} ${s.model} ${path} prompt=${s.prompt_tokens ?? '?'} out=${s.output_tokens ?? '?'} ${s.duration_ms}ms${s.tool_calls ? ` tools=${s.tool_calls}#${s.tool_args_hash}` : ''}${s.retries ? ` (nach ${s.retries} Wiederholung(en))` : ''}${s.error_type ? ' ' + s.error_type : ''}`);
       });
       upRes.on('error', () => res.destroy());
     });

@@ -11,7 +11,8 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
-      - Manager__OllamaUrl=http://host.docker.internal:11434
+      - Manager__OllamaUrl=http://host.docker.internal:11434   # Karte 1 (oder beide Karten im Modus both)
+      - Manager__ScoutUrl=http://host.docker.internal:11435    # Karte 2 im Modus split-dual; Modelfiles mit "Instanz: scout"
       - Manager__ModelsDir=/models
       - Manager__KeepAlive=24h
       - Manager__RestartDir=/host   # Neustart über scripts/ollama-restart-agent.ps1 (Windows)

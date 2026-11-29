@@ -1,6 +1,7 @@
 """Einrichtung nach dem Start von Open WebUI (Dienst "setup"). Spielt config.json ein:
 Ollama-Verbindungen, Websuche, Tool-Server, Task-Modell, Standardmodell/Reihenfolge, Favoriten des Admins,
-Namen/Beschreibungen der Basismodelle, eigene Workspace-Modelle (Tools und Websuche standardmässig an) und PDF-Einstellungen.
+Namen/Beschreibungen der Basismodelle, eigene Workspace-Modelle (Tools und Websuche standardmässig an), PDF-Einstellungen
+und Skills aus skills/<id>/SKILL.md.
 ${NAME} in config.json wird durch die Umgebungsvariable NAME (aus .env) ersetzt."""
 import json
 import os
@@ -117,6 +118,7 @@ for m in cfg["modelle"]:
         "meta": {
             "description": f"{m['description']} ({m['basis']})",
             "toolIds": m.get("tools", []),
+            "skillIds": m.get("skills", []),
             "defaultFeatureIds": m.get("features", []),
             "capabilities": m.get("capabilities") or {"file_upload": True, "web_search": True, "citations": True,
                                                       "status_updates": True, "builtin_tools": True},
@@ -141,3 +143,25 @@ if status == 200:
     settings.setdefault("ui", {})["pinnedModels"] = cfg["favoriten"]
     status, settings = call("/api/v1/users/user/settings/update", settings, token)
 report("Favoriten", status, settings)
+
+# 8. Skills aus skills/<id>/SKILL.md (versioniert im Repo). Frontmatter name/description, Inhalt = ganze Datei.
+#    Ohne Freigaben (nur Admin), wie in der Oberfläche angelegt.
+SKILLS_DIR = "/skills"
+if os.path.isdir(SKILLS_DIR):
+    for skill_id in sorted(os.listdir(SKILLS_DIR)):
+        path = os.path.join(SKILLS_DIR, skill_id, "SKILL.md")
+        if not os.path.isfile(path):
+            continue
+        text = open(path, encoding="utf-8").read()
+        meta = {}
+        if text.startswith("---"):
+            _, front, _ = text.split("---", 2)
+            for line in front.strip().splitlines():
+                if ":" in line:
+                    k, v = line.split(":", 1)
+                    meta[k.strip()] = v.strip()
+        skill = {"id": skill_id, "name": meta.get("name") or skill_id, "description": meta.get("description", ""),
+                 "content": text, "meta": {"tags": []}, "is_active": True, "access_grants": []}
+        exists = call(f"/api/v1/skills/id/{skill_id}", token=token)[0] == 200
+        status, res = call(f"/api/v1/skills/id/{skill_id}/update" if exists else "/api/v1/skills/create", skill, token)
+        report(f"Skill {skill_id} ({'aktualisiert' if exists else 'angelegt'})", status, res)

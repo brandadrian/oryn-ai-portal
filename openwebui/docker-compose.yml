@@ -53,6 +53,7 @@ services:
     volumes:
       - ./setup.py:/setup.py:ro
       - ./config.json:/config.json:ro
+      - ./skills:/skills:ro   # Skills, versioniert (skills/<id>/SKILL.md)
     networks:
       - proxy
 

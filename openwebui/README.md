@@ -47,3 +47,7 @@ In der Seitenleiste angepinnt:
 | `qwen3-vl:8b-instruct` | Für Bilder und Rechnungen: Inhalte direkt auslesen, ohne Denkmodus. |
 | `saba:latest` | Eigener Chat-Bot Saba mit eigenem Sprachstil, locker und witzig. |
 | `gemma3:27b` | Basis für Saba. Gutes Deutsch, kreativ, versteht auch Bilder. |
+
+## Skills
+
+Skills liegen versioniert in `skills/<id>/SKILL.md` (Frontmatter `name`, `description`). Der Dienst `setup` spielt sie bei jedem `docker compose up -d` ein (nur für den Admin, ohne Freigaben). Änderungen in der Datei machen, nicht in der Oberfläche, sonst überschreibt das nächste Setup sie.

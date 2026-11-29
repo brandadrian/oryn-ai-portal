@@ -4,7 +4,7 @@
   "ollama": {
     "urls": ["http://meter-openwebui:8081"],
     "verbindungen": {
-      "0": {"enable": true, "tags": [], "prefix_id": "", "model_ids": [], "connection_type": "local", "auth_type": "bearer", "passthrough_params": [], "key": ""}
+      "0": {"enable": true, "tags": [], "prefix_id": "", "model_ids": ["qwen3.5:35b-a3b-q4-256k", "qwen3.8:27b-q4-256k", "qwen3-coder-next:q4-256k", "qwen3-vl:32b-instruct"], "connection_type": "local", "auth_type": "bearer", "passthrough_params": [], "key": ""}
     }
   },
 
@@ -36,10 +36,6 @@
   "favoriten": ["qwen3.8:27b", "qwen2.5-coder:14b", "qwen3-vl:8b-instruct"],
 
   "basismodelle": {
-    "qwen3.8:27b": {"description": "Allrounder für Analysen und Code, läuft komplett auf der GPU."},
-    "qwen3.8:27b-q8-256k": {"name": "Qwen 3.8 27B Genau (Q8, 256k)", "description": "Standardmodell seit 26.11.2026: Qwen 3.8 27B in Q8 mit vollem 256k-Kontext, auf beiden R9700. Genauer als Q4, ca. 33 t/s. Standardwerte, kein System-Prompt."},
-    "qwen3.8:27b-q4-128k": {"name": "Qwen 3.8 27B Standard (128k)", "description": "Standard-Qwen 3.8 ohne Anpassungen: allgemeiner Chat, Ideen, Texte. Standardwerte (temp 1), 128k Kontext, kein System-Prompt."},
-    "qwen3.8:27b-analyse-q4-128k": {"name": "Qwen 3.8 27B Analyse (128k)", "description": "Faktenbasierte Analyse: Logs und Fehler auswerten, Root Cause finden, Code lesen und schreiben. temp 0, 128k Kontext, kein System-Prompt."},
     "qwen3.5:35b-a3b-q4-256k": {
       "name": "Qwen 3.5 35B-A3B Schnell (256k)",
       "description": "Qwen 3.5 35B-A3B (MoE, Q4 mit MTP): schneller Allround-Chat, 256k Kontext, Vision und Tools. Standardwerte, kein System-Prompt.",
@@ -51,18 +47,15 @@
       "description": "Schnelles Code-Modell (MoE 80B, 3B aktiv, Q4): Programmieren, Code erklären, Refactoring, Skripte, Tool-Calls. 256k Kontext, auf beiden R9700, ohne Denkmodus und ohne Bilder. Standardwerte, kein System-Prompt.",
       "capabilities": {"vision": false, "file_upload": true, "web_search": true, "code_interpreter": true, "terminal": true, "citations": true, "status_updates": true, "memory": true, "builtin_tools": true}
     },
-    "gpt-oss:20b": {"description": "Sehr schnell, für Chat und schwierige Fragen mit längerem Nachdenken, ohne Bilder."},
-    "qwen3.5:9b": {"description": "Schneller Allrounder mit Denkmodus, versteht auch Bilder."},
-    "qwen3-vl:8b-instruct": {"description": "Bilder und einfache Belege schnell auslesen, ohne Denkmodus."},
-    "qwen3-vl:32b-instruct": {"description": "Dokumente und Rechnungen: Felder aus Bildern/PDF-Seiten genau auslesen."}
+    "qwen3.8:27b-q4-256k": {"name": "Qwen 3.8 27B Standard (256k, Karte 1)", "description": "Qwen 3.8 27B Q4 auf Karte 1: allgemeiner Chat, Analysen und Code. Standardwerte, 256k Kontext, kein System-Prompt."}
   },
 
   "modelle": [
     {
       "id": "assistent",
-      "basis": "qwen3.8:27b-q8-256k",
+      "basis": "qwen3.5:35b-a3b-q4-256k",
       "name": "Assistent · Websuche & Gmail",
-      "description": "Standard für neue Chats: sucht im Web (Brave) und liest, sucht und entwirft Mails und Termine in Gmail. Qwen 3.8 27B in Q8 (genauer als Q4), 256k Kontext für lange Mails und viele Suchergebnisse, läuft auf beiden R9700.",
+      "description": "Standard für neue Chats: sucht im Web (Brave) und liest, sucht und entwirft Mails und Termine in Gmail. Qwen 3.5 35B-A3B Q4 auf Karte 2, 256k Kontext für lange Mails und viele Suchergebnisse.",
       "tools": ["server:gmail-mcp"],
       "skills": ["event-logistics"],
       "features": ["web_search"],

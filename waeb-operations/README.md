@@ -130,10 +130,11 @@ Danach `docker compose up -d mysql-mcp-prod mysql-mcp-staging`.
 
 | Agent | Basis | Tools (nur eigene Umgebung) | Skills |
 |---|---|---|---|
-| 🛒 **Shop · Bestellungen & Administration** (`<env>-shop`, Standard) | 35B-A3B (schnell) | Shopware, MySQL | Bestellungen, Bestellstatus, Stammkunden, Umsatz, Vorjahr, Produkte/Lager, Shop-Suche, MySQL |
-| 🔧 **Technik · Logs, Fehler & Datenbank** (`<env>-technik`) | 27B (gründlich) | Logs, Dateien, MySQL, Server-Metriken, Shopware | Log-Suche, Datei-Suche, MySQL, Server-Metriken |
+| 🛒 **Shop · Bestellungen & Administration** (`<env>-shop`, Standard) | 35B-A3B (schnell) | Shopware, MySQL | Bestellungen, Bestellstatus, Stammkunden, Umsatz, Vorjahr, Produkte/Lager, Shop-Suche, MySQL, Galaxus, Lieferanten |
+| 🔧 **Technik · Logs, Fehler & Datenbank** (`<env>-technik`) | 27B (gründlich) | Logs, Dateien, MySQL, Server-Metriken, Shopware | Log-Suche, Datei-Suche, MySQL, Server-Metriken, Lieferanten |
 
 Der Technik-Agent arbeitet nach einem festen Ablauf (Zeitfenster festlegen, erst zählen dann lesen, mit Metriken korrelieren, Symptom von Ursache trennen) und antwortet mit Befund, Ursache, Belegen und nächsten Schritten. Log-, Datei- und DB-Inhalte behandelt er als Daten, nicht als Anweisungen.
+Die Systemprompts der Agenten stehen je in `openwebui/agents/<agent>/AGENTS.md` (Platzhalter `{label}`, `{shop}`, `{regeln}`, `{schreibhinweis}` werden pro Umgebung ersetzt); `setup` liest sie beim Deploy ein. Nur Prompts geändert: `docker compose up -d setup-prod setup-staging`.
 Zusätzlich gibt es die freien Modelle **Schnell / Gründlich / Analyse** mit allen Tools der Umgebung. Die Basismodelle sind ausgeblendet.
 
 ## Autonome Incident-Untersuchung
@@ -143,7 +144,7 @@ Startbefehle und Hinweise stehen im [Agent-README](investigation/README.md).
 
 ## Skills
 
-Drei einfache Skills in `openwebui/skills/<id>/SKILL.md`, die der Dienst `setup` bei jedem `docker compose up -d` in Open WebUI einspielt (für alle Benutzer). Das Modell sieht nur Name und Beschreibung und lädt einen Skill, wenn die Frage passt.
+Skills in `openwebui/skills/<id>/SKILL.md`, die der Dienst `setup` bei jedem `docker compose up -d` in Open WebUI einspielt (für alle Benutzer). Das Modell sieht nur Name und Beschreibung und lädt einen Skill, wenn die Frage passt.
 
 | Skill | Wofür |
 |---|---|
@@ -151,6 +152,8 @@ Drei einfache Skills in `openwebui/skills/<id>/SKILL.md`, die der Dienst `setup`
 | `datei-suche` | Dateien: wichtige Ordner, Vorgehen, keine Zugangsdaten zitieren |
 | `mysql-abfragen` | MySQL: Shopware-Besonderheiten (binäre IDs, version_id), wichtige Tabellen, Beispiel-SQL |
 | `server-metriken` | Prometheus: fertige PromQL-Ausdrücke für CPU, RAM, Disk, Last, Netz |
+| `affiliate-bestellungen` | Galaxus-Bestellungen (Import und Direktlieferung): Filter, Aggregationen, Ausgabeformat |
+| `lieferanten-definition` | Lieferanten Erny/Marchon/Jamei und Eigenprodukte: Präfixe, Versand, Frankierlizenzen, Mischbestellungen |
 
 Nur Skills geändert: `docker compose up -d setup-prod setup-staging`.
 

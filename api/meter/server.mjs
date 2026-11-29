@@ -12,6 +12,11 @@ const OPENWEBUI_CLIENT = 'chat-oryn';
 const TOKENIZE_RETRIES = Number(process.env.TOKENIZE_RETRIES ?? 2);   // Wiederholungen bei ollama_tokenize_reset
 const TOKENIZE_RESET = /chat prompt error|\/tokenize|wsarecv|forcibly closed/i;
 const INFERENCE = /^\/(api\/(chat|generate|embed|embeddings)|v1\/(chat\/completions|completions|embeddings))$/;
+// Weiterleitung nach Modell (seit 28.11.2026, zwei Ollama-Instanzen, je eine R9700): eine Adresse für alle Clients,
+// bestimmte Modelle gehen an eine andere Instanz. Format: "modell=url,modell2=url", z.B.
+// MODEL_ROUTES=qwen3.5:35b-a3b-q4-256k=http://host.docker.internal:11435  (alles andere -> OLLAMA_URL)
+const ROUTES = new Map((process.env.MODEL_ROUTES || '').split(',').map((r) => r.trim()).filter(Boolean)
+  .map((r) => { const i = r.indexOf('='); return [r.slice(0, i), new URL(r.slice(i + 1))]; }));
 
 // ---------- Loki ----------
 let queue = [];
@@ -178,8 +183,10 @@ const handler = (req, res) => {
     let up;
     const send = (attempt) => {
     const tA = Date.now();
+    const target = (s.model && ROUTES.get(s.model)) || OLLAMA;
+    if (target !== OLLAMA) s.routed_to = target.host;
     up = http.request({
-      hostname: OLLAMA.hostname, port: OLLAMA.port || 80, path: req.url, method: req.method, headers,
+      hostname: target.hostname, port: target.port || 80, path: req.url, method: req.method, headers,
     }, (upRes) => {
       // Ollama-Windows-Bug (github.com/ollama/ollama/issues/19696): der interne /tokenize-Aufruf an
       // llama-server hängt bei grossen Prompts ~19 s und wird zurückgesetzt -> 500 "chat prompt error".
@@ -265,6 +272,7 @@ for (const port of [PORT, OPENWEBUI_PORT]) {
   const server = http.createServer(handler);
   server.requestTimeout = 0;      // lange Generierungen nicht abbrechen
   server.headersTimeout = 0;
-  server.listen(port, () => console.log(`ollama-meter :${port} -> ${OLLAMA.href}, loki=${LOKI || 'aus'}`));
+  server.listen(port, () => console.log(`ollama-meter :${port} -> ${OLLAMA.href}, loki=${LOKI || 'aus'}`
+    + (ROUTES.size ? `, routen: ${[...ROUTES].map(([m, u]) => `${m}->${u.host}`).join(' ')}` : '')));
 }
 for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, async () => { await flush(); process.exit(0); });

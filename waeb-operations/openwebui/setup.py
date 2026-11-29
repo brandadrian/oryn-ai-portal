@@ -1,8 +1,10 @@
 """Einrichtung nach dem Start von Open WebUI (Dienst "setup"):
 1. Modelle aus models.json mit Name und Beschreibung anlegen bzw. aktualisieren (Tools an, native Tool-Aufrufe, für alle sichtbar).
-2. Skills aus skills/<id>/SKILL.md anlegen bzw. aktualisieren, für alle Benutzer."""
+2. Skills aus skills/<id>/SKILL.md anlegen bzw. aktualisieren, für alle Benutzer.
+Systemprompts der Agenten stehen in agents/<suffix>/AGENTS.md."""
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -50,6 +52,18 @@ def upsert(model):
     print(f"Modell {model['id']}: {'ok' if status == 200 else f'Fehler {status} {res}'}")
 
 
+AGENTS_DIR = "/agents"
+
+
+def agent_prompt(a):
+    """Systemprompt aus agents/<suffix>/AGENTS.md (Kommentarblock <!-- --> am Anfang wird entfernt), sonst aus models.json."""
+    path = os.path.join(AGENTS_DIR, a["suffix"], "AGENTS.md")
+    if os.path.isfile(path):
+        text = open(path, encoding="utf-8").read()
+        return re.sub(r"^\s*<!--.*?-->\s*", "", text, flags=re.S).strip()
+    return a["prompt"]
+
+
 cfg = json.load(open("/models.json", encoding="utf-8"))
 for base in cfg["basismodelle"]:
     upsert({"id": base, "base_model_id": None, "name": base,
@@ -91,7 +105,7 @@ for env_key, env in cfg["umgebungen"].items():
             "name": fill(a["name"]),
             "meta": {"description": fill(a["description"]) + f" ({a['basis']})", "toolIds": [tool_id(t) for t in a["tools"]],
                      "skillIds": a.get("skills", []), "tags": [{"name": env["label"]}, {"name": "Agent"}], "capabilities": {}},
-            "params": {"system": fill(a["prompt"]), "function_calling": "native"},
+            "params": {"system": fill(agent_prompt(a)), "function_calling": "native"},
             "access_grants": ALL,
             "is_active": True,
         })

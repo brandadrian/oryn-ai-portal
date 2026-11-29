@@ -50,6 +50,8 @@ services:
     environment:
       - OLLAMA_URL=http://host.docker.internal:11434
       - LOKI_URL=http://host.docker.internal:3100
+      # 28.11.2026: eine Adresse für beide Karten. Das 35B läuft auf Karte 2 (zweite Instanz :11435), alles andere auf Karte 1.
+      - MODEL_ROUTES=qwen3.5:35b-a3b-q4-256k=http://host.docker.internal:11435
     # lokal für Programme auf dem PC (z.B. opencode), statt direkt auf :11434 -> wird gemessen
     ports:
       - 127.0.0.1:11444:8080

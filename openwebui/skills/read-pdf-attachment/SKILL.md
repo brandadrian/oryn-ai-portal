@@ -1,6 +1,6 @@
 ---
 name: read-pdf-attachment
-description: Liest PDF-Anhänge aus E-Mails und fasst den Inhalt zusammen. Anhang mit dem Gmail-Tool herunterladen, Text mit get_attachment_text lesen.
+description: Liest PDF-Anhänge aus E-Mails und fasst den Inhalt zusammen. Anhang mit dem Gmail-Tool herunterladen, Text mit tool_get_attachment_text_post lesen.
 ---
 
 # PDF-Anhang lesen
@@ -12,7 +12,7 @@ description: Liest PDF-Anhänge aus E-Mails und fasst den Inhalt zusammen. Anhan
 
 ## Voraussetzungen
 - Gmail-Tools (suchen, lesen, Anhang herunterladen)
-- Tool "Gmail-Anhang als Text" (`get_attachment_text`)
+- Tool "Gmail-Anhang als Text" (`tool_get_attachment_text_post`)
 - Keine Shell nötig
 
 ## Ablauf
@@ -30,7 +30,7 @@ description: Liest PDF-Anhänge aus E-Mails und fasst den Inhalt zusammen. Anhan
 
 ### 3. Text lesen
 
-`get_attachment_text` mit dem Pfad aus Schritt 2 (Zeile "Saved to: /root/.workspace-mcp/attachments/…"; der Dateiname allein reicht auch).
+`tool_get_attachment_text_post` mit dem Pfad aus Schritt 2 (Zeile "Saved to: /root/.workspace-mcp/attachments/…"; der Dateiname allein reicht auch).
 - Liefert den Text seitenweise (`--- Seite N ---`).
 - Meldet es "kein Text enthalten": PDF ist ein Scan. Sagen:
   „Die PDF ist ein Scan – kein Text enthalten. Ich kann sie dir in Gmail als Datei zeigen."

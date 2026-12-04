@@ -1,0 +1,28 @@
+# ============================================================
+# qwen4:35b-a3b-q4-128k
+# ============================================================
+#
+# WOFÜR
+#   Qwen4 35B-A3B (MoE, ca. 3B aktive Parameter pro Token): Chat, Code, Agenten-Aufgaben,
+#   Bilder lesen. In Open WebUI als "Qwen4 35B" wählbar, im Wechsel mit "Qwen 3.8 27B".
+#
+# EIGENSCHAFTEN
+#   Basis:         qwen4:35b-a3b-q4_K_M (Ollama-Library, 37 GB Download, braucht Ollama >= 0.40.21)
+#   Instanz:       main (Port 11434, scripts/ollama-gpu.ps1 -Mode both, seit 04.12.2026)
+#   Kontext:       128k Tokens, gleich wie qwen3.8:27b-q4-128k. Belegt 23 GB VRAM (über beide Karten verteilt)
+#   Tempo:         gemessen 04.12.2026: 45 Token/s einzeln, 47 Token/s gesamt bei 3 parallelen Anfragen
+#   Sampling:      Standardwerte des Basismodells (temperature 1, top_k 20, top_p 0.95,
+#                  min_p 0, presence_penalty 0, draft_num_predict 4)
+#   System-Prompt: keiner
+#
+# PARAMETER
+#   use_mmap false  wie bei den anderen Modellen: Gewichte komplett in den VRAM laden statt per mmap
+#   num_ctx 131072  128k Kontext
+#
+# ERSTELLEN
+#   ollama create qwen4:35b-a3b-q4-128k -f models/qwen4-35b-a3b-q4-128k.Modelfile
+# ============================================================
+FROM qwen4:35b-a3b-q4_K_M
+
+PARAMETER num_ctx 131072
+PARAMETER use_mmap false

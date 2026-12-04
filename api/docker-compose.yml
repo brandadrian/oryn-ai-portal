@@ -50,8 +50,15 @@ services:
     environment:
       - OLLAMA_URL=http://host.docker.internal:11434
       - LOKI_URL=http://host.docker.internal:3100
-      # 28.11.2026: eine Adresse für beide Karten. Das 35B läuft auf Karte 2 (zweite Instanz :11435), alles andere auf Karte 1.
-      - MODEL_ROUTES=qwen3.5:35b-a3b-q4-256k=http://host.docker.internal:11435
+      # 28.11.-01.12.2026: 35B auf Karte 2 (abgelöst durch BALANCE_URLS)
+      # - MODEL_ROUTES=qwen3.5:35b-a3b-q4-256k=http://host.docker.internal:11435
+      # seit 01.12.2026: beide R9700 (split-dual, je 2 Slots, OLLAMA_NUM_PARALLEL=2), Lastverteilung im Meter
+      # seit 04.12.2026 -Mode both (ein Ollama über beide Karten, ein Modell zur Zeit): keine Verteilung mehr
+      # - BALANCE_URLS=http://host.docker.internal:11434,http://host.docker.internal:11435
+      - BALANCE_SLOTS=2
+      # 256k-Modelle stürzen mit mehreren Slots ab (Ollama 0.40.19) -> auf 128k umleiten, 35B entfällt
+      # seit 04.12.2026: alter 35B-Name -> Qwen4 35B
+      - MODEL_ALIASES=qwen3.8:27b-q4-256k=qwen3.8:27b-q4-128k,qwen3.5:35b-a3b-q4-256k=qwen4:35b-a3b-q4-128k,qwen4:35b-a3b-q4_K_M=qwen4:35b-a3b-q4-128k
     # lokal für Programme auf dem PC (z.B. opencode), statt direkt auf :11434 -> wird gemessen
     ports:
       - 127.0.0.1:11444:8080
@@ -73,9 +80,16 @@ services:
     environment:
       # seit 28.11.2026 zwei R9700 getrennt (scripts/ollama-gpu.ps1 -Mode split-dual): Scout = zweite Karte auf :11435.
       # Beide Karten zusammen (-Mode both): hier wieder :11434.
-      - OLLAMA_URL=http://host.docker.internal:11435
+      - OLLAMA_URL=http://host.docker.internal:11434
       - LOKI_URL=http://host.docker.internal:3100
       - METER_GPU=scout
+      # seit 01.12.2026: beide R9700 (split-dual, je 2 Slots, OLLAMA_NUM_PARALLEL=2), Lastverteilung im Meter
+      # seit 04.12.2026 -Mode both (ein Ollama über beide Karten, ein Modell zur Zeit): keine Verteilung mehr
+      # - BALANCE_URLS=http://host.docker.internal:11434,http://host.docker.internal:11435
+      - BALANCE_SLOTS=2
+      # 256k-Modelle stürzen mit mehreren Slots ab (Ollama 0.40.19) -> auf 128k umleiten, 35B entfällt
+      # seit 04.12.2026: alter 35B-Name -> Qwen4 35B
+      - MODEL_ALIASES=qwen3.8:27b-q4-256k=qwen3.8:27b-q4-128k,qwen3.5:35b-a3b-q4-256k=qwen4:35b-a3b-q4-128k,qwen4:35b-a3b-q4_K_M=qwen4:35b-a3b-q4-128k
     ports:
       - 127.0.0.1:11445:8080
     extra_hosts:

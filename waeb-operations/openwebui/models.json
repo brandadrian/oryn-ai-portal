@@ -1,8 +1,8 @@
 {
   "_hinweis": "Basismodelle werden ausgeblendet. Gearbeitet wird nur mit den PROD-/STAGING-Modellen; jedes bekommt ausschliesslich die Tools seiner Umgebung.",
   "basismodelle": [
-    "qwen3.5:35b-a3b-q4-256k",
-    "qwen3.8:27b-q4-256k",
+    "qwen3.8:27b-q4-128k",
+    "qwen4:35b-a3b-q4-128k",
     "qwen3-coder-next:q4-256k"
   ],
   "umgebungen": {
@@ -36,33 +36,33 @@
   "varianten": [
     {
       "suffix": "schnell",
-      "basis": "qwen3.5:35b-a3b-q4-256k",
+      "basis": "qwen4:35b-a3b-q4-128k",
       "name": "{label} · Schnell",
-      "description": "{label} {shop}: Alltag – Logs, Dateien, Shopware, SQL schnell abfragen. Sehr schnell (~130 Token/s), 256k Kontext."
+      "description": "{label} {shop}: Alltag – Logs, Dateien, Shopware, SQL schnell abfragen. Qwen4 35B, ~45 Token/s, 128k Kontext."
     },
     {
       "suffix": "gruendlich",
-      "basis": "qwen3.8:27b-q4-256k",
+      "basis": "qwen3.8:27b-q4-128k",
       "name": "{label} · Gründlich",
-      "description": "{label} {shop}: Fehlerursachen verstehen, Code und Konfiguration erklären. Langsamer (~40–50 Token/s), 256k Kontext."
+      "description": "{label} {shop}: Fehlerursachen verstehen, Code und Konfiguration erklären. ~35 Token/s, 128k Kontext."
     },
     {
       "suffix": "analyse",
-      "basis": "qwen3.8:27b-q4-256k",
+      "basis": "qwen3.8:27b-q4-128k",
       "name": "{label} · Analyse",
-      "description": "{label} {shop}: grosse Auswertungen über viele Log-Zeilen, Bestellungen oder Dateien. Langsam, 256k Kontext."
+      "description": "{label} {shop}: grosse Auswertungen über viele Log-Zeilen, Bestellungen oder Dateien. 128k Kontext."
     },
     {
       "suffix": "genau",
-      "basis": "qwen3.8:27b-q4-256k",
+      "basis": "qwen3.8:27b-q4-128k",
       "name": "{label} · Genau",
-      "description": "{label} {shop}: knifflige Fragen, bei denen sauberes Denken zählt (27B Q4, 256k Kontext, eigene Karte)."
+      "description": "{label} {shop}: knifflige Fragen, bei denen sauberes Denken zählt (27B Q4, 128k Kontext)."
     },
     {
       "suffix": "lang",
-      "basis": "qwen3.8:27b-q4-256k",
+      "basis": "qwen3.8:27b-q4-128k",
       "name": "{label} · Langer Kontext",
-      "description": "{label} {shop}: sehr lange Eingaben und Verläufe (grosse Logs, viele Dateien). ~50 Token/s, 256k Kontext."
+      "description": "{label} {shop}: sehr lange Eingaben und Verläufe (grosse Logs, viele Dateien). ~35 Token/s, 128k Kontext."
     },
     {
       "suffix": "code",
@@ -74,7 +74,7 @@
   "agenten": [
     {
       "suffix": "shop",
-      "basis": "qwen3.5:35b-a3b-q4-256k",
+      "basis": "qwen4:35b-a3b-q4-128k",
       "name": "🛒 Shop · Bestellungen & Administration",
       "description": "{label} {shop}: Bestellungen, Kunden, Produkte, Lager, Umsatz und Versandstatus. Antwortet geschäftlich, mit Tabellen. Schnell.",
       "tools": [
@@ -97,7 +97,7 @@
     },
     {
       "suffix": "technik",
-      "basis": "qwen3.8:27b-q4-256k",
+      "basis": "qwen3.8:27b-q4-128k",
       "name": "🔧 Technik · Logs, Fehler & Datenbank",
       "description": "{label} {shop}: Fehleranalyse mit Logs, Dateien, Datenbank und Server-Metriken. Belegt jede Aussage mit Abfrage und Fundstelle. Gründlich.",
       "tools": [

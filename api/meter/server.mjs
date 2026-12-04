@@ -17,6 +17,32 @@ const INFERENCE = /^\/(api\/(chat|generate|embed|embeddings)|v1\/(chat\/completi
 // MODEL_ROUTES=qwen3.5:35b-a3b-q4-256k=http://host.docker.internal:11435  (alles andere -> OLLAMA_URL)
 const ROUTES = new Map((process.env.MODEL_ROUTES || '').split(',').map((r) => r.trim()).filter(Boolean)
   .map((r) => { const i = r.indexOf('='); return [r.slice(0, i), new URL(r.slice(i + 1))]; }));
+// Lastverteilung (seit 01.12.2026, zwei R9700 mit je BALANCE_SLOTS parallelen Slots):
+// BALANCE_URLS=http://host.docker.internal:11434,http://host.docker.internal:11435
+// Inferenz-Anfragen gehen an die Instanz mit weniger laufenden Anfragen. Gleiche Unterhaltung (Modell + erste
+// Nachrichten) bleibt bei ihrer Instanz, damit der Prompt-Cache greift, solange die andere nicht weniger zu tun hat.
+// Hat Vorrang vor MODEL_ROUTES. Zähler gelten pro Meter-Prozess.
+// Modell-Umleitung: MODEL_ALIASES=angefragt=tatsächlich,... (seit 01.12.2026: 256k-Modelle -> qwen3.8:27b-q4-128k,
+// weil Ollama 0.40.19 mit 256k und mehreren Slots abstürzt). Angefragter Name landet als model_requested in Loki.
+const ALIASES = new Map((process.env.MODEL_ALIASES || '').split(',').map((r) => r.trim()).filter(Boolean)
+  .map((r) => { const i = r.indexOf('='); return [r.slice(0, i), r.slice(i + 1)]; }));
+const BACKENDS = (process.env.BALANCE_URLS || '').split(',').map((u) => u.trim()).filter(Boolean)
+  .map((u) => ({ url: new URL(u), busy: 0 }));
+const BALANCE_SLOTS = Number(process.env.BALANCE_SLOTS || 2);
+const affinity = new Map();   // Unterhaltungs-Schlüssel -> Index in BACKENDS (LRU)
+function pickBackend(key) {
+  let least = 0;
+  BACKENDS.forEach((b, i) => { if (b.busy < BACKENDS[least].busy) least = i; });
+  let i = key != null ? affinity.get(key) : undefined;
+  // Bei der bisherigen Karte bleiben (Prompt-Cache), ausser die andere hat weniger zu tun: dann einmal neu
+  // rechnen lassen und ab da dort bleiben. (Vorher: erst bei vollen Slots wechseln -> 2 Anfragen auf einer Karte, andere leer.)
+  if (i === undefined || BACKENDS[least].busy < BACKENDS[i].busy) i = least;
+  if (key != null) {
+    affinity.delete(key); affinity.set(key, i);
+    if (affinity.size > 5000) affinity.delete(affinity.keys().next().value);
+  }
+  return BACKENDS[i];
+}
 
 // ---------- Loki ----------
 let queue = [];
@@ -160,17 +186,23 @@ const handler = (req, res) => {
     if (measure) {
       try {
         const j = JSON.parse(body.toString('utf8'));
+        let changed = false;
+        if (ALIASES.has(j.model)) { s.model_requested = j.model; j.model = ALIASES.get(j.model); changed = true; }
         s.model = j.model;
         // Ollama-API streamt standardmässig, OpenAI-API nur mit stream:true, Embeddings nie
         s.stream = path.includes('embed') ? false : path.startsWith('/v1/') ? j.stream === true : j.stream !== false;
         if (Array.isArray(j.messages)) s.messages = j.messages.length;
         if (Array.isArray(j.tools)) s.tools = j.tools.length;
         if (j.options?.num_ctx) s.num_ctx = j.options.num_ctx;
+        // Schlüssel für die Instanz-Zuordnung: Modell + erste zwei Nachrichten (bzw. Prompt-Anfang), nur als Hash
+        const head = Array.isArray(j.messages) ? JSON.stringify(j.messages.slice(0, 2)) : String(j.prompt ?? j.input ?? '');
+        Object.defineProperty(s, '_key', { value: fnv1a(`${j.model}|${head.slice(0, 20000)}`), enumerable: false });
         // Bei OpenAI-Streams Token-Zahlen anfordern (zusätzlicher letzter Chunk, OpenAI-Standard)
         if (path.startsWith('/v1/') && j.stream === true && !j.stream_options?.include_usage) {
           j.stream_options = { ...(j.stream_options || {}), include_usage: true };
-          body = Buffer.from(JSON.stringify(j));
+          changed = true;
         }
+        if (changed) body = Buffer.from(JSON.stringify(j));
       } catch { /* kein JSON: unverändert durchreichen */ }
     }
 
@@ -181,10 +213,20 @@ const handler = (req, res) => {
     delete headers['transfer-encoding'];
     delete headers['x-gateway-user'];
     let up;
+    let release = () => {};
     const send = (attempt) => {
     const tA = Date.now();
-    const target = (s.model && ROUTES.get(s.model)) || OLLAMA;
-    if (target !== OLLAMA) s.routed_to = target.host;
+    release();
+    let target = (s.model && ROUTES.get(s.model)) || OLLAMA;
+    if (measure && BACKENDS.length) {
+      const b = pickBackend(s._key);
+      b.busy++;
+      let done = false;
+      release = () => { if (!done) { done = true; b.busy--; } };
+      target = b.url;
+      s.balanced_busy = BACKENDS.map((x) => x.busy).join('/');   // Belegung direkt nach der Zuteilung
+    }
+    if (target !== OLLAMA || BACKENDS.length) s.routed_to = target.host;
     up = http.request({
       hostname: target.hostname, port: target.port || 80, path: req.url, method: req.method, headers,
     }, (upRes) => {
@@ -210,6 +252,7 @@ const handler = (req, res) => {
             return;
           }
           // anderer 500er: unverändert weitergeben
+          release();
           res.writeHead(500, upRes.headers);
           res.end(errBody);
           s.status = 500; s.response_bytes = errBody.length; s.duration_ms = Date.now() - t0;
@@ -231,6 +274,7 @@ const handler = (req, res) => {
         res.write(c);
       });
       upRes.on('end', () => {
+        release();
         res.end();
         if (!measure) return;
         parser.end();
@@ -251,6 +295,7 @@ const handler = (req, res) => {
     });
 
     up.on('error', (err) => {
+      release();
       if (!res.headersSent) { res.writeHead(502, { 'Content-Type': 'application/json' }); }
       res.end(JSON.stringify({ error: `ollama nicht erreichbar: ${err.message}` }));
       if (measure) { s.status = 502; s.error = err.message; s.duration_ms = Date.now() - t0; queue.push(s); }
@@ -259,6 +304,7 @@ const handler = (req, res) => {
     };
     // Client bricht ab -> Anfrage an Ollama abbrechen und als abgebrochen erfassen
     res.on('close', () => {
+      release();
       if (!res.writableEnded) {
         up.destroy();
         if (measure) { s.status = s.status ?? 499; s.aborted = true; s.duration_ms = Date.now() - t0; queue.push(s); }
@@ -273,6 +319,8 @@ for (const port of [PORT, OPENWEBUI_PORT]) {
   server.requestTimeout = 0;      // lange Generierungen nicht abbrechen
   server.headersTimeout = 0;
   server.listen(port, () => console.log(`ollama-meter :${port} -> ${OLLAMA.href}, loki=${LOKI || 'aus'}`
+    + (ALIASES.size ? `, aliase: ${[...ALIASES].map(([a, b]) => `${a}->${b}`).join(' ')}` : '')
+    + (BACKENDS.length ? `, verteilt auf ${BACKENDS.map((b) => b.url.host).join(' + ')} (${BALANCE_SLOTS} Slots je Instanz)` : '')
     + (ROUTES.size ? `, routen: ${[...ROUTES].map(([m, u]) => `${m}->${u.host}`).join(' ')}` : '')));
 }
 for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, async () => { await flush(); process.exit(0); });

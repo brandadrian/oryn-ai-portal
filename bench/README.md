@@ -143,3 +143,17 @@ Gen 24k ist nur ein Einzelwert und schwankt bei den MTP-Modellen stark (35B Q4: 
 - **Verteilt auf beide Karten** kostet die x4-Anbindung der R9700 etwa 0 bis 7 %, am meisten bei langen Prompts. Verteilen lohnt sich ohnehin nur für Modelle über 32 GB (35B Q8, 70B).
 - **Die RX 7800 XT profitiert vom ersten Slot** (+9 % Generierung, +20 % Prompt mit 9B), was für den Split-Betrieb mit dem Scout ein kleiner Gewinn ist.
 - Die neue Belegung (R9700 Slot 2, RX 7800 XT Slot 1) ist damit insgesamt mindestens gleichwertig.
+
+## 26.11.2026: zwei AI PRO R9700 (RX 7800 XT ausgebaut)
+
+Ollama 0.40.18, `ollama-gpu.ps1 -Mode both`, bench-gpu.ps1 jetzt mit `use_mmap false`. Labels `dual-r9700*`.
+
+| Modell | Vergleich | Laden | Gen kurz | Prompt @24k | Gen @24k |
+|---|---|---|---|---|---|
+| qwen3.5:35b-a3b-q4-256k | slot2-x4 (R9700 allein) | 24.8 -> 21.9 s | 125.5 -> 105 t/s | 3048 -> 3295 t/s | 110 -> 114.5 t/s |
+| qwen3.8:27b-q4-128k | slot2-x4 (R9700 allein) | 17.5 -> 12.5 s | 44.4 -> 38.4 t/s | 973 -> 1027 t/s | 42.3 -> 44.7 t/s |
+| qwen3.8:27b-mtp-q8_0 | both-q8-swapped (R9700 + RX) | 31.3 -> 22.0 s | 32 -> 31.5 t/s | 650 -> 850 t/s (+31 %) | 29.3 -> 33.3 t/s (+14 %) |
+| llama3.3:70b (16k ctx) | both-70b-swapped (R9700 + RX) | 52.3 -> 28.7 s | 13.4 -> 13.7 t/s | 446 -> 688 t/s (+54 %, 8k Prompt) | 12.6 -> 13.2 t/s |
+| qwen3.8:27b-q8-256k (neu) | - | 23.6 s, 34.5 GB | 33.5 t/s | 847 t/s | 29.8 t/s |
+
+Fazit: Kleine Modelle, die auf eine Karte passen, sind verteilt bei kurzen Antworten 13-16 % langsamer, bei langen Prompts gleich oder etwas schneller. Grosse Modelle (Q8, 70B) profitieren klar gegenüber R9700 + RX 7800 XT: Prompt +31..54 %, Laden 30-45 % schneller, Gen gleich bis +14 %.

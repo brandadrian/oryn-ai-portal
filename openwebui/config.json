@@ -4,7 +4,7 @@
   "ollama": {
     "urls": ["http://meter-openwebui:8081"],
     "verbindungen": {
-      "0": {"enable": true, "tags": [], "prefix_id": "", "model_ids": ["qwen3.5:35b-a3b-q4-256k", "qwen3.8:27b-q4-256k", "qwen3-coder-next:q4-256k", "qwen3-vl:32b-instruct"], "connection_type": "local", "auth_type": "bearer", "passthrough_params": [], "key": ""}
+      "0": {"enable": true, "tags": [], "prefix_id": "", "model_ids": ["qwen3.8:27b-q4-128k", "qwen4:35b-a3b-q4-128k", "qwen3-coder-next:q4-256k", "qwen3-vl:32b-instruct"], "connection_type": "local", "auth_type": "bearer", "passthrough_params": [], "key": ""}
     }
   },
 
@@ -43,26 +43,31 @@
   "favoriten": ["qwen3.8:27b", "qwen2.5-coder:14b", "qwen3-vl:8b-instruct"],
 
   "basismodelle": {
-    "qwen3.5:35b-a3b-q4-256k": {
-      "name": "Qwen 3.5 35B-A3B Schnell (256k)",
-      "description": "Qwen 3.5 35B-A3B (MoE, Q4 mit MTP): schneller Allround-Chat, 256k Kontext, Vision und Tools. Standardwerte, kein System-Prompt.",
+    "qwen3.8:27b-q4-128k": {
+      "name": "Qwen 3.8 27B",
+      "description": "Qwen 3.8 27B Q4 über beide R9700: allgemeiner Chat, Analysen, Code, Vision und Tools. 128k Kontext, Standardwerte, kein System-Prompt. Immer nur eines von 27B oder 35B geladen, Wechsel dauert 30–60 s.",
+      "toolIds": ["server:gmail-mcp", "server:gmail-attachments"],
+      "capabilities": {"vision": true, "file_upload": true, "web_search": true, "image_generation": true, "code_interpreter": true, "terminal": true, "citations": true, "status_updates": true, "memory": true, "builtin_tools": true}
+    },
+    "qwen4:35b-a3b-q4-128k": {
+      "name": "Qwen4 35B",
+      "description": "Qwen4 35B-A3B (MoE, ca. 3B aktiv) über beide R9700: Chat, Code, Agenten-Aufgaben, Vision und Tools. 128k Kontext, Standardwerte, kein System-Prompt. Immer nur eines von 27B oder 35B geladen, Wechsel dauert 30–60 s.",
       "toolIds": ["server:gmail-mcp", "server:gmail-attachments"],
       "capabilities": {"vision": true, "file_upload": true, "web_search": true, "image_generation": true, "code_interpreter": true, "terminal": true, "citations": true, "status_updates": true, "memory": true, "builtin_tools": true}
     },
     "qwen3-coder-next:q4-256k": {
-      "name": "Qwen3 Coder Next 80B-A3B Schnell (256k)",
+      "name": "Qwen3 Coder Next 80B-A3B",
       "description": "Schnelles Code-Modell (MoE 80B, 3B aktiv, Q4): Programmieren, Code erklären, Refactoring, Skripte, Tool-Calls. 256k Kontext, auf beiden R9700, ohne Denkmodus und ohne Bilder. Standardwerte, kein System-Prompt.",
       "capabilities": {"vision": false, "file_upload": true, "web_search": true, "code_interpreter": true, "terminal": true, "citations": true, "status_updates": true, "memory": true, "builtin_tools": true}
-    },
-    "qwen3.8:27b-q4-256k": {"name": "Qwen 3.8 27B Standard (256k, Karte 1)", "description": "Qwen 3.8 27B Q4 auf Karte 1: allgemeiner Chat, Analysen und Code. Standardwerte, 256k Kontext, kein System-Prompt.", "toolIds": ["server:gmail-mcp", "server:gmail-attachments"]}
+    }
   },
 
   "modelle": [
     {
       "id": "assistent",
-      "basis": "qwen3.5:35b-a3b-q4-256k",
+      "basis": "qwen3.8:27b-q4-128k",
       "name": "Assistent · Websuche & Gmail",
-      "description": "Standard für neue Chats: sucht im Web (Brave) und liest, sucht und entwirft Mails und Termine in Gmail. Qwen 3.5 35B-A3B Q4 auf Karte 2, 256k Kontext für lange Mails und viele Suchergebnisse.",
+      "description": "Standard für neue Chats: sucht im Web (Brave) und liest, sucht und entwirft Mails und Termine in Gmail. Qwen 3.8 27B Q4, 128k Kontext.",
       "tools": ["server:gmail-mcp", "server:gmail-attachments"],
       "skills": ["event-logistics"],
       "features": ["web_search"],

@@ -57,6 +57,7 @@ services:
       - BALANCE_URLS=http://host.docker.internal:11434,http://host.docker.internal:11435
       - BALANCE_SLOTS=1
       - BALANCE_SAME_MODEL=1
+      - THINK_DEFAULT=low
       # 256k-Modelle stürzen mit mehreren Slots ab (Ollama 0.40.19) -> auf 128k umleiten, 35B entfällt
       # seit 04.12.2026: alter 35B-Name -> Qwen4 35B
       - MODEL_ALIASES=qwen3.8:27b-q4-256k=qwen3.8:27b-q4-128k,qwen3.5:35b-a3b-q4-256k=qwen4:35b-a3b-q4-256k,qwen4:35b-a3b-q4_K_M=qwen4:35b-a3b-q4-256k,qwen4:35b-a3b-q4-128k=qwen4:35b-a3b-q4-256k
@@ -89,6 +90,7 @@ services:
       - BALANCE_URLS=http://host.docker.internal:11434,http://host.docker.internal:11435
       - BALANCE_SLOTS=1
       - BALANCE_SAME_MODEL=1
+      - THINK_DEFAULT=low
       # 256k-Modelle stürzen mit mehreren Slots ab (Ollama 0.40.19) -> auf 128k umleiten, 35B entfällt
       # seit 04.12.2026: alter 35B-Name -> Qwen4 35B
       - MODEL_ALIASES=qwen3.8:27b-q4-256k=qwen3.8:27b-q4-128k,qwen3.5:35b-a3b-q4-256k=qwen4:35b-a3b-q4-256k,qwen4:35b-a3b-q4_K_M=qwen4:35b-a3b-q4-256k,qwen4:35b-a3b-q4-128k=qwen4:35b-a3b-q4-256k

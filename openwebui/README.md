@@ -18,15 +18,13 @@ Neue Chats starten mit **Assistent · Websuche & Gmail** (`assistent`, Basis `qw
 docker compose run --rm --no-deps setup
 ```
 
-`config.json` enthält ausserdem die Admin-Konfiguration, damit sie nicht nur in der Datenbank steckt: Ollama-Verbindungen, Websuche (Brave), Tool-Server (Gmail), Task-Modell, Standardmodell, Modell-Reihenfolge, Favoriten und Namen/Beschreibungen der Basismodelle. Änderungen in der Admin-Oberfläche werden beim nächsten Setup überschrieben, also hier eintragen.
+`config.json` enthält ausserdem die Admin-Konfiguration, damit sie nicht nur in der Datenbank steckt: Modell-Verbindung (seit 05.12.2026 OpenAI-Schnittstelle `/v1` des Meters wie in WAEB, Ollama-Verbindung aus), Websuche (Brave), Tool-Server (Gmail), Task-Modell, Standardmodell, Modell-Reihenfolge, Favoriten und Namen/Beschreibungen der Basismodelle. Änderungen in der Admin-Oberfläche werden beim nächsten Setup überschrieben, also hier eintragen.
 
 `.env` braucht `WEBUI_ADMIN_EMAIL`/`WEBUI_ADMIN_PASSWORD` (oder `WEBUI_ADMIN_TOKEN`) sowie die Geheimnisse `BRAVE_SEARCH_API_KEY`, `GMAIL_MCP_KEY`, `OLLAMA_SCOUT_KEY`.
 
-## Dokumente
+## Modelle
 
-Workspace-Modell **Dokumente** (`dokumente`, Basis `qwen3-vl:32b-instruct`, 32k Kontext, temp 0.1): liest PDFs, Scans, Belege und Screenshots genau aus. Bilder und Screenshots sieht das Modell direkt. PDFs werden von Open WebUI als Text eingelesen, Bilder in PDFs (Scans) per OCR (`PDF_EXTRACT_IMAGES`, `config.json` → `dokumente`). Für schwierige Scans die Seite besser als Bild anhängen.
-
-Läuft auf der R9700 (24.7 GB, 66/66 Layer, `use_mmap false`) und verdrängt dort qwen3.8, das danach wieder geladen wird (ca. 20 s).
+Seit 05.12.2026 nur noch **Assistent** (Basis `qwen4:35b-a3b-q4-256k`, Denkstufe low). Das Basismodell „Qwen4 35B“ ist ausgeblendet (`hidden` in `config.json`), das Workspace-Modell Dokumente wurde entfernt (Qwen4 liest Bilder selbst). Die PDF-/OCR-Einstellungen unter `dokumente` in `config.json` gelten weiter für Datei-Uploads.
 
 ## Favoriten
 

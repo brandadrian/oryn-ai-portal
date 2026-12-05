@@ -48,6 +48,7 @@ function pickBackend(key) {
 // Bei jeder Anfrage fragt der Meter alle Instanzen nach dem geladenen Modell (/api/ps). Wo ein anderes
 // (oder keines) geladen ist, lädt er das angefragte vor (POST /api/generate ohne Prompt; MAX_LOADED_MODELS=1
 // entlädt dort das alte). Abfrage statt Merker, weil meter und meter2 getrennte Prozesse sind.
+const THINK_DEFAULT = process.env.THINK_DEFAULT || '';   // Denkstufe, wenn der Client keine schickt
 const SAME_MODEL = process.env.BALANCE_SAME_MODEL === '1';
 const preloading = new Set();   // "host|modell", solange das Vorladen läuft
 function ollamaCall(b, method, path, data, cb) {
@@ -224,6 +225,18 @@ const handler = (req, res) => {
         if (ALIASES.has(j.model)) { s.model_requested = j.model; j.model = ALIASES.get(j.model); changed = true; }
         s.model = j.model;
         syncModel(j.model, path);
+        // Denkstufe (seit 05.12.2026): Open WebUI schickt auf /api/* "reasoning_effort" in options, Ollama kennt dort
+        // nur "think" -> übersetzen. Ohne Angabe gilt THINK_DEFAULT (z.B. medium statt Modell-Standard high).
+        if (!path.startsWith('/v1/') && !path.includes('embed')) {
+          if (j.options?.reasoning_effort !== undefined) {
+            if (j.think === undefined) j.think = j.options.reasoning_effort;
+            delete j.options.reasoning_effort; changed = true;
+          }
+          if (j.think === undefined && THINK_DEFAULT) { j.think = THINK_DEFAULT; changed = true; }
+          if (j.think !== undefined) s.think = String(j.think);
+        } else if (path.startsWith('/v1/chat') && THINK_DEFAULT && j.reasoning_effort === undefined && j.think === undefined) {
+          j.reasoning_effort = THINK_DEFAULT; changed = true; s.think = THINK_DEFAULT;
+        }
         // Ollama-API streamt standardmässig, OpenAI-API nur mit stream:true, Embeddings nie
         s.stream = path.includes('embed') ? false : path.startsWith('/v1/') ? j.stream === true : j.stream !== false;
         if (Array.isArray(j.messages)) s.messages = j.messages.length;

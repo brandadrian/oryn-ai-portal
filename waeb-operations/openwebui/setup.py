@@ -82,7 +82,7 @@ for env_key, env in cfg["umgebungen"].items():
             "name": v["name"].format(**fmt),
             "meta": {"description": v["description"].format(**fmt) + f" ({v['basis']})", "toolIds": env["tools"],
                      "tags": [{"name": env["label"]}], "capabilities": {}},
-            "params": {"system": cfg["systemprompt"].replace("{regeln}", env["regeln"]), "function_calling": "native"},
+            "params": {"system": cfg["systemprompt"].replace("{regeln}", env["regeln"]), "function_calling": "native", "reasoning_effort": "low"},
             "access_grants": ALL,
             "is_active": True,
         })
@@ -107,7 +107,7 @@ for env_key, env in cfg["umgebungen"].items():
             "name": fill(a["name"]),
             "meta": {"description": fill(a["description"]) + f" ({a['basis']})", "toolIds": [x for x in (tool_id(t) for t in a["tools"]) if x],
                      "skillIds": a.get("skills", []), "tags": [{"name": env["label"]}, {"name": "Agent"}], "capabilities": {}},
-            "params": {"system": fill(agent_prompt(a)), "function_calling": "native"},
+            "params": {"system": fill(agent_prompt(a)), "function_calling": "native", "reasoning_effort": "low"},
             "access_grants": ALL,
             "is_active": True,
         })

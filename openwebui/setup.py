@@ -66,10 +66,15 @@ if not token:
 cfg = env(json.load(open("/config.json", encoding="utf-8")))
 ALL = [{"principal_type": "user", "principal_id": "*", "permission": "read"}]
 
-# 1. Ollama-Verbindungen
-o = cfg["ollama"]
-report("Ollama", *call("/ollama/config/update",
-                       {"ENABLE_OLLAMA_API": True, "OLLAMA_BASE_URLS": o["urls"], "OLLAMA_API_CONFIGS": o["verbindungen"]}, token))
+# 1. Verbindung: seit 05.12.2026 OpenAI-Schnittstelle (/v1) des Meters wie in WAEB, Ollama-Verbindung aus
+o = cfg["openai"]
+report("OpenAI-Verbindung", *call("/openai/config/update",
+                                  {"ENABLE_OPENAI_API": True, "OPENAI_API_BASE_URLS": o["urls"], "OPENAI_API_KEYS": o["keys"],
+                                   "OPENAI_API_CONFIGS": o["verbindungen"]}, token))
+status, ocfg = call("/ollama/config", token=token)
+if status == 200:
+    status, ocfg = call("/ollama/config/update", {**ocfg, "ENABLE_OLLAMA_API": False}, token)
+report("Ollama-Verbindung aus", status, ocfg)
 
 # 2. Websuche (nur die angegebenen Felder, Rest bleibt)
 report("Websuche", *call("/api/v1/retrieval/config/update", {"web": cfg["websuche"]}, token))

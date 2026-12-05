@@ -1,9 +1,7 @@
 {
   "_hinweis": "Basismodelle werden ausgeblendet. Gearbeitet wird nur mit den PROD-/STAGING-Modellen; jedes bekommt ausschliesslich die Tools seiner Umgebung.",
   "basismodelle": [
-    "qwen3.8:27b-q4-128k",
-    "qwen4:35b-a3b-q4-128k",
-    "qwen3-coder-next:q4-256k"
+    "qwen4:35b-a3b-q4-256k"
   ],
   "umgebungen": {
     "prod": {
@@ -36,47 +34,47 @@
   "varianten": [
     {
       "suffix": "schnell",
-      "basis": "qwen4:35b-a3b-q4-128k",
+      "basis": "qwen4:35b-a3b-q4-256k",
       "name": "{label} · Schnell",
-      "description": "{label} {shop}: Alltag – Logs, Dateien, Shopware, SQL schnell abfragen. Qwen4 35B, ~45 Token/s, 128k Kontext."
+      "description": "{label} {shop}: Alltag – Logs, Dateien, Shopware, SQL schnell abfragen. Qwen4 35B, ~60 Token/s, 256k Kontext."
     },
     {
       "suffix": "gruendlich",
-      "basis": "qwen3.8:27b-q4-128k",
+      "basis": "qwen4:35b-a3b-q4-256k",
       "name": "{label} · Gründlich",
-      "description": "{label} {shop}: Fehlerursachen verstehen, Code und Konfiguration erklären. ~35 Token/s, 128k Kontext."
+      "description": "{label} {shop}: Fehlerursachen verstehen, Code und Konfiguration erklären. Qwen4 35B, ~60 Token/s, 256k Kontext."
     },
     {
       "suffix": "analyse",
-      "basis": "qwen3.8:27b-q4-128k",
+      "basis": "qwen4:35b-a3b-q4-256k",
       "name": "{label} · Analyse",
-      "description": "{label} {shop}: grosse Auswertungen über viele Log-Zeilen, Bestellungen oder Dateien. 128k Kontext."
+      "description": "{label} {shop}: grosse Auswertungen über viele Log-Zeilen, Bestellungen oder Dateien. Qwen4 35B, 256k Kontext."
     },
     {
       "suffix": "genau",
-      "basis": "qwen3.8:27b-q4-128k",
+      "basis": "qwen4:35b-a3b-q4-256k",
       "name": "{label} · Genau",
-      "description": "{label} {shop}: knifflige Fragen, bei denen sauberes Denken zählt (27B Q4, 128k Kontext)."
+      "description": "{label} {shop}: knifflige Fragen, bei denen sauberes Denken zählt. Qwen4 35B, 256k Kontext."
     },
     {
       "suffix": "lang",
-      "basis": "qwen3.8:27b-q4-128k",
+      "basis": "qwen4:35b-a3b-q4-256k",
       "name": "{label} · Langer Kontext",
-      "description": "{label} {shop}: sehr lange Eingaben und Verläufe (grosse Logs, viele Dateien). ~35 Token/s, 128k Kontext."
+      "description": "{label} {shop}: sehr lange Eingaben und Verläufe (grosse Logs, viele Dateien). Qwen4 35B, ~60 Token/s, 256k Kontext."
     },
     {
       "suffix": "code",
-      "basis": "qwen3-coder-next:q4-256k",
+      "basis": "qwen4:35b-a3b-q4-256k",
       "name": "{label} · Code",
-      "description": "{label} {shop}: Plugin- und Shopware-Code lesen, erklären und schreiben, SQL und Skripte. Schnell (Qwen3 Coder Next 80B-A3B), 256k Kontext, auf beiden R9700."
+      "description": "{label} {shop}: Plugin- und Shopware-Code lesen, erklären und schreiben, SQL und Skripte. Qwen4 35B, ~60 Token/s, 256k Kontext."
     }
   ],
   "agenten": [
     {
       "suffix": "shop",
-      "basis": "qwen4:35b-a3b-q4-128k",
+      "basis": "qwen4:35b-a3b-q4-256k",
       "name": "🛒 Shop · Bestellungen & Administration",
-      "description": "{label} {shop}: Bestellungen, Kunden, Produkte, Lager, Umsatz und Versandstatus. Antwortet geschäftlich, mit Tabellen. Schnell.",
+      "description": "{label} {shop}: Bestellungen, Kunden, Produkte, Lager, Umsatz und Versandstatus. Antwortet geschäftlich, mit Tabellen. Schnell. Qwen4 35B.",
       "tools": [
         "shopware",
         "mysql"
@@ -97,15 +95,16 @@
     },
     {
       "suffix": "technik",
-      "basis": "qwen3.8:27b-q4-128k",
+      "basis": "qwen4:35b-a3b-q4-256k",
       "name": "🔧 Technik · Logs, Fehler & Datenbank",
-      "description": "{label} {shop}: Fehleranalyse mit Logs, Dateien, Datenbank und Server-Metriken. Belegt jede Aussage mit Abfrage und Fundstelle. Gründlich.",
+      "description": "{label} {shop}: Fehleranalyse mit Logs, Dateien, Datenbank und Server-Metriken. Belegt jede Aussage mit Abfrage und Fundstelle. Gründlich. Qwen4 35B.",
       "tools": [
         "loki",
         "files",
         "mysql",
         "metrics",
-        "shopware"
+        "shopware",
+        "tideways"
       ],
       "skills": [
         "log-suche",

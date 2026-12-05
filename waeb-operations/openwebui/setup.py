@@ -90,6 +90,8 @@ for env_key, env in cfg["umgebungen"].items():
     def tool_id(t):
         if t == "metrics":
             return "server:mcp:metrics"
+        if t == "tideways":  # nur in PROD angebunden (OAuth-Login bei Tideways)
+            return "server:mcp:tideways" if env_key == "prod" else None
         return f"server:shopware-{env_key}" if t == "shopware" else f"server:mcp:{t}-{env_key}"
 
     def fill(text):
@@ -103,7 +105,7 @@ for env_key, env in cfg["umgebungen"].items():
             "id": f"{env_key}-{a['suffix']}",
             "base_model_id": a["basis"],
             "name": fill(a["name"]),
-            "meta": {"description": fill(a["description"]) + f" ({a['basis']})", "toolIds": [tool_id(t) for t in a["tools"]],
+            "meta": {"description": fill(a["description"]) + f" ({a['basis']})", "toolIds": [x for x in (tool_id(t) for t in a["tools"]) if x],
                      "skillIds": a.get("skills", []), "tags": [{"name": env["label"]}, {"name": "Agent"}], "capabilities": {}},
             "params": {"system": fill(agent_prompt(a)), "function_calling": "native"},
             "access_grants": ALL,

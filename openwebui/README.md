@@ -12,7 +12,7 @@ Funktionsaufruf auf "Standard" lassen, damit es auch mit Modellen ohne Tool-Unte
 
 ## Standardmodell (Websuche + Gmail)
 
-Neue Chats starten mit **Assistent · Websuche & Gmail** (`assistent`, Basis `qwen3.8:27b-q4-256k`): Websuche (Brave) und Gmail/Kalender-Tools (`gmail-mcp` aus oryn-gateway) sind von Anfang an aktiv, native Tool-Aufrufe. Definiert in `config.json`, eingespielt vom Dienst `setup` (bei jedem `docker compose up`):
+Neue Chats starten mit **Assistent · Websuche & Gmail** (`assistent`, Basis `qwen4:35b-a3b-q4-256k`, seit 05.12.2026): Websuche (Brave) und Gmail/Kalender-Tools (`gmail-mcp` aus oryn-gateway) sind von Anfang an aktiv, native Tool-Aufrufe. Definiert in `config.json`, eingespielt vom Dienst `setup` (bei jedem `docker compose up`):
 
 ```
 docker compose run --rm --no-deps setup

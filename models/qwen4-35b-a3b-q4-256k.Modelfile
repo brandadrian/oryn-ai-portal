@@ -1,0 +1,35 @@
+# ============================================================
+# qwen4:35b-a3b-q4-256k
+# ============================================================
+#
+# WOFÜR
+#   Qwen4 35B-A3B (MoE, ca. 3B aktive Parameter pro Token): Chat, Code, Agenten-Aufgaben,
+#   Bilder lesen. Standardmodell seit 05.12.2026 (256k-Variante): einziges Modell in chat.oryn und WAEB (alle Varianten).
+#   Der Meter leitet Anfragen auf qwen4:35b-a3b-q4-128k hierher um.
+#
+# EIGENSCHAFTEN
+#   Basis:         qwen4:35b-a3b-q4_K_M (Ollama-Library, 37 GB Download, braucht Ollama >= 0.40.21)
+#   Instanz:       je eine pro R9700 (split-dual, Port 11434 und 11435), OLLAMA_NUM_PARALLEL=1, Meter verteilt
+#   Kontext:       256k Tokens, ein Slot pro Karte. Karte belegt laut Windows 26,6 bis 28,5 GB von 32 GB
+#   Tempo:         gemessen 05.12.2026, 1 Slot: ~105 Token/s schreiben (mit draft 1), ~2.600 t/s einlesen,
+#                  110k-Prompt in 73 s.
+#                  Mit 2 Slots x 256k lief die Karte voll (Überlauf ins RAM), daher nur 1 Slot.
+#   Sampling:      Standardwerte des Basismodells (temperature 1, top_k 20, top_p 0.95,
+#                  min_p 0, presence_penalty 0); draft_num_predict hier 1 statt 4
+#   System-Prompt: keiner
+#
+# PARAMETER
+#   use_mmap false  wie bei den anderen Modellen: Gewichte komplett in den VRAM laden statt per mmap
+#   num_ctx 262144  256k Kontext
+#   draft_num_predict 1  MTP rät nur 1 Token voraus statt 4. Test 05.12.2026 auf einer R9700 (300 Tokens, 3 Prompts):
+#                   4 = 66, 3 = 87, 2 = 97, 1 = 105, 0 = 106 Token/s. Einlesen unverändert (~2.600 t/s bei 30k).
+#                   num_batch 2048 brachte beim Einlesen nichts (2.675 statt 2.655 t/s), daher Standard 512.
+#
+# ERSTELLEN
+#   ollama create qwen4:35b-a3b-q4-256k -f models/qwen4-35b-a3b-q4-256k.Modelfile
+# ============================================================
+FROM qwen4:35b-a3b-q4_K_M
+
+PARAMETER num_ctx 262144
+PARAMETER use_mmap false
+PARAMETER draft_num_predict 1

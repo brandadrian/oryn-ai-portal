@@ -220,11 +220,11 @@ services:
       - OPENAI_API_KEYS=${LLM_API_KEY:?LLM_API_KEY setzen}
       - TASK_MODEL_EXTERNAL=${TASK_MODEL:-}   # leer = aktuelles Chat-Modell (27.11.: nur ein Modell im VRAM)
       - ENABLE_OLLAMA_API=false
-      - 'OPENAI_API_CONFIGS={"0":{"enable":true,"model_ids":[${MODEL_IDS_JSON:-"qwen3.8:27b-q4-128k","qwen4:35b-a3b-q4-128k","qwen3-coder-next:q4-256k"}]}}'
+      - 'OPENAI_API_CONFIGS={"0":{"enable":true,"model_ids":[${MODEL_IDS_JSON:-"qwen4:35b-a3b-q4-256k"}]}}'
       - DEFAULT_MODELS=prod-shop
       - DEFAULT_PINNED_MODELS=prod-shop,prod-technik
       # Nur die Tool-Server dieser Umgebung
-      - 'TOOL_SERVER_CONNECTIONS=[{"type":"openapi","url":"http://waeb-ops-shopware-prod:8000","path":"openapi.json","auth_type":"bearer","key":"${MCPO_PROD_KEY}","config":{"enable":true},"info":{"id":"shopware-prod","name":"Shopware PROD","description":"Shopware Admin API www.geschenkkoerbe.ch (nur lesen)"}},{"type":"mcp","url":"http://waeb-ops-loki-prod:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"loki-prod","name":"Logs PROD","description":"Logs Production-Shop und Server"}},{"type":"mcp","url":"http://waeb-ops-files-prod:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"files-prod","name":"Dateien PROD","description":"Dateien unter shopware.geschenkkoerbe.ch und logs (nur lesen)"}},{"type":"mcp","url":"http://waeb-ops-mysql-prod:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"mysql-prod","name":"MySQL PROD","description":"Lesende SQL-Abfragen auf die Production-Datenbank"}},{"type":"mcp","url":"http://waeb-ops-metrics:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"metrics","name":"Server-Metriken","description":"CPU, RAM, Disk und Netzwerk des Servers (nur lesen)"}}]'
+      - 'TOOL_SERVER_CONNECTIONS=[{"type":"openapi","url":"http://waeb-ops-shopware-prod:8000","path":"openapi.json","auth_type":"bearer","key":"${MCPO_PROD_KEY}","config":{"enable":true},"info":{"id":"shopware-prod","name":"Shopware PROD","description":"Shopware Admin API www.geschenkkoerbe.ch (nur lesen)"}},{"type":"mcp","url":"http://waeb-ops-loki-prod:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"loki-prod","name":"Logs PROD","description":"Logs Production-Shop und Server"}},{"type":"mcp","url":"http://waeb-ops-files-prod:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"files-prod","name":"Dateien PROD","description":"Dateien unter shopware.geschenkkoerbe.ch und logs (nur lesen)"}},{"type":"mcp","url":"http://waeb-ops-mysql-prod:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"mysql-prod","name":"MySQL PROD","description":"Lesende SQL-Abfragen auf die Production-Datenbank"}},{"type":"mcp","url":"http://waeb-ops-metrics:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"metrics","name":"Server-Metriken","description":"CPU, RAM, Disk und Netzwerk des Servers (nur lesen)"}},{"type":"mcp","url":"https://app.tideways.io/apps/api/mcp","path":"","auth_type":"oauth_2.1","key":"","config":{"enable":true},"info":{"id":"tideways","oauth_client_info":"${TIDEWAYS_OAUTH_CLIENT_INFO:-}","name":"Tideways","description":"Tideways APM (Performance, Traces, Fehler) – Anmeldung per OAuth beim ersten Einschalten"}}]'
       - 'DEFAULT_MODEL_METADATA={"toolIds":["server:shopware-prod","server:mcp:loki-prod","server:mcp:files-prod","server:mcp:mysql-prod","server:mcp:metrics"]}'
       - 'DEFAULT_MODEL_PARAMS={"function_calling":"native"}'
     ports:
@@ -289,7 +289,7 @@ services:
       - OPENAI_API_KEYS=${LLM_API_KEY:?LLM_API_KEY setzen}
       - TASK_MODEL_EXTERNAL=${TASK_MODEL:-}   # leer = aktuelles Chat-Modell (27.11.: nur ein Modell im VRAM)
       - ENABLE_OLLAMA_API=false
-      - 'OPENAI_API_CONFIGS={"0":{"enable":true,"model_ids":[${MODEL_IDS_JSON:-"qwen3.8:27b-q4-128k","qwen4:35b-a3b-q4-128k","qwen3-coder-next:q4-256k"}]}}'
+      - 'OPENAI_API_CONFIGS={"0":{"enable":true,"model_ids":[${MODEL_IDS_JSON:-"qwen4:35b-a3b-q4-256k"}]}}'
       - DEFAULT_MODELS=staging-shop
       - DEFAULT_PINNED_MODELS=staging-shop,staging-technik
       # Nur die Tool-Server dieser Umgebung

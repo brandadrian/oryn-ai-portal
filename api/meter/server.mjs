@@ -44,6 +44,40 @@ function pickBackend(key) {
   return BACKENDS[i];
 }
 
+// Gleiches Modell auf allen Karten (seit 05.12.2026, BALANCE_SAME_MODEL=1): Adrian will nie 27B und 35B gemischt.
+// Bei jeder Anfrage fragt der Meter alle Instanzen nach dem geladenen Modell (/api/ps). Wo ein anderes
+// (oder keines) geladen ist, lädt er das angefragte vor (POST /api/generate ohne Prompt; MAX_LOADED_MODELS=1
+// entlädt dort das alte). Abfrage statt Merker, weil meter und meter2 getrennte Prozesse sind.
+const SAME_MODEL = process.env.BALANCE_SAME_MODEL === '1';
+const preloading = new Set();   // "host|modell", solange das Vorladen läuft
+function ollamaCall(b, method, path, data, cb) {
+  const r = http.request({ hostname: b.url.hostname, port: b.url.port || 80, path, method,
+    headers: { host: 'localhost', 'content-type': 'application/json', 'content-length': data ? Buffer.byteLength(data) : 0 } },
+    (res) => { const c = []; res.on('data', (x) => c.push(x)); res.on('end', () => cb(null, Buffer.concat(c).toString())); });
+  r.on('error', (e) => cb(e));
+  r.setTimeout(600000, () => r.destroy(new Error('Timeout')));
+  r.end(data);
+}
+function syncModel(model, path) {
+  if (!SAME_MODEL || !BACKENDS.length || !model || path.includes('embed')) return;
+  for (const b of BACKENDS) {
+    const k = `${b.url.host}|${model}`;
+    if (preloading.has(k)) continue;
+    ollamaCall(b, 'GET', '/api/ps', null, (err, txt) => {
+      if (err || preloading.has(k)) return;
+      let names = [];
+      try { names = JSON.parse(txt).models.map((m) => m.name); } catch { return; }
+      if (names.includes(model)) return;
+      preloading.add(k);
+      console.log(`Lade ${model} auf ${b.url.host} (geladen: ${names.join(', ') || 'nichts'})`);
+      ollamaCall(b, 'POST', '/api/generate', JSON.stringify({ model }), (e) => {
+        preloading.delete(k);
+        if (e) console.error(`Vorladen ${model} auf ${b.url.host} fehlgeschlagen: ${e.message}`);
+      });
+    });
+  }
+}
+
 // ---------- Loki ----------
 let queue = [];
 async function flush() {
@@ -189,6 +223,7 @@ const handler = (req, res) => {
         let changed = false;
         if (ALIASES.has(j.model)) { s.model_requested = j.model; j.model = ALIASES.get(j.model); changed = true; }
         s.model = j.model;
+        syncModel(j.model, path);
         // Ollama-API streamt standardmässig, OpenAI-API nur mit stream:true, Embeddings nie
         s.stream = path.includes('embed') ? false : path.startsWith('/v1/') ? j.stream === true : j.stream !== false;
         if (Array.isArray(j.messages)) s.messages = j.messages.length;

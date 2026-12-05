@@ -4,12 +4,13 @@
 #
 # WOFÜR
 #   Standard-Qwen 3.8 27B ohne Anpassungen, nur mit grossem Kontext.
-#   Allgemeiner Chat, Ideen, alles ohne festen Zweck.
+#   Allgemeiner Chat, Ideen, alles ohne festen Zweck. In Open WebUI "Qwen 3.8 27B", in WAEB Basis von
+#   Gründlich, Analyse, Genau, Lang und Technik. Seit 05.12.2026 nicht mehr Standard (das ist Qwen4 35B).
 #
 # EIGENSCHAFTEN
 #   Basis:         Qwen 3.8 27B, Q4_K_M (dicht), gleiche Dateien wie qwen3.8:27b
-#   Kontext:       128k Tokens, ca. 23 GB VRAM inkl. KV-Cache, passt auf die R9700
-#                  (nur mit OLLAMA_NUM_PARALLEL=1, bei 2 reicht der VRAM nicht)
+#   Kontext:       128k Tokens. Seit 04.12.2026 über beide R9700 (-Mode both) mit 3 Slots, ca. 25 GB VRAM
+#                  (auf einer R9700 allein gehen 2 Slots, gemessen 01.12.2026)
 #   Sampling:      Standardwerte des Basismodells (u.a. temperature 1, presence_penalty 0)
 #   System-Prompt: keiner
 #

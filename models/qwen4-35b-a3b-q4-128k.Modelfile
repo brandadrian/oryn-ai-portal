@@ -4,7 +4,8 @@
 #
 # WOFÜR
 #   Qwen4 35B-A3B (MoE, ca. 3B aktive Parameter pro Token): Chat, Code, Agenten-Aufgaben,
-#   Bilder lesen. In Open WebUI als "Qwen4 35B" wählbar, im Wechsel mit "Qwen 3.8 27B".
+#   Bilder lesen. Standardmodell seit 05.12.2026: chat.oryn (Assistent, "Qwen4 35B") und WAEB (Shop, Schnell).
+#   Im Wechsel mit "Qwen 3.8 27B", immer nur eines geladen.
 #
 # EIGENSCHAFTEN
 #   Basis:         qwen4:35b-a3b-q4_K_M (Ollama-Library, 37 GB Download, braucht Ollama >= 0.40.21)

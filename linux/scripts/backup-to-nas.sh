@@ -13,6 +13,8 @@ L(){ echo "$(date +%H:%M:%S) $*" | tee -a "$log"; }
 volumes=(openwebui_data openwebui_memory_chat waeb-operations_open-webui waeb-operations_memory-prod waeb-operations_memory-staging)
 declare -A folders=([repo-oryn-ai-portal]=/home/brand/source/oryn-ai-portal [repo-oryn-gateway]=/home/brand/source/oryn-gateway)
 failed=()
+# Gestoppte Container auch bei Abbruch (Neustart, Kill) wieder starten
+stopped=""; trap '[ -n "$stopped" ] && docker start $stopped >/dev/null 2>&1' EXIT
 L "Start -> $target"
 ls "$NAS" >/dev/null 2>&1 || { L "ABBRUCH: NAS nicht erreichbar ($NAS)"; exit 1; }
 mkdir -p "$target" || { L "ABBRUCH: $target nicht anlegbar"; exit 1; }
@@ -28,9 +30,9 @@ fi
 for v in "${volumes[@]}"; do
   docker volume inspect "$v" >/dev/null 2>&1 || { L "SKIP Volume $v (fehlt)"; continue; }
   running=$(docker ps -q --filter "volume=$v")
-  [ -n "$running" ] && { L "Stoppe Container für $v"; docker stop $running >/dev/null; }
+  [ -n "$running" ] && { L "Stoppe Container für $v"; stopped="$running"; docker stop $running >/dev/null; }
   L "Volume $v"; docker run --rm -v "$v:/v:ro" -v "$work:/out" alpine:3.20 tar czf "/out/vol-$v.tgz" -C /v . 2>>"$log" || { failed+=("$v"); L "FEHLER Volume $v"; }
-  [ -n "$running" ] && { docker start $running >/dev/null; L "Container wieder gestartet"; }
+  [ -n "$running" ] && { docker start $running >/dev/null; stopped=""; L "Container wieder gestartet"; }
 done
 L "Kopiere aufs NAS"
 cp -r "$work" "$target/$stamp" 2>>"$log" || { L "ABBRUCH: Kopieren fehlgeschlagen"; exit 1; }

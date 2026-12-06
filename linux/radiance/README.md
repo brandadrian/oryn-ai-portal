@@ -38,6 +38,7 @@ hf download StillDeadcode/qwen4-35b-a3b-iq8r-rtn --local-dir /home/brand/llm-lin
 | Linux Ollama Vulkan Q4, identische Settings | 3.310 t/s | 85–93 t/s |
 | Linux llama.cpp ROCm Q4, 1 Karte | 3.317 t/s | 69 t/s |
 | **Linux radiance Q8, TP2, Drafter 3** | **5.840 t/s** | **~235 t/s** |
+| Linux radiance Q8, TP2, Drafter 3, mit `iommu=pt` | 6.150 t/s (auch bei 128k) | ~206 t/s (live) |
 | Linux radiance Q8, TP2, Drafter aus | 5.870 t/s | 161 t/s |
 
 Skripte: `bench/radbench.py pp|tg <ctx,...>`, `bench/chat.py`, `bench/ollbench.py`.

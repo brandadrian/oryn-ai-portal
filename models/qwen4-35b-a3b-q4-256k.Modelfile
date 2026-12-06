@@ -15,7 +15,7 @@
 #                  110k-Prompt in 73 s.
 #                  Mit 2 Slots x 256k lief die Karte voll (Überlauf ins RAM), daher nur 1 Slot.
 #   Sampling:      Standardwerte des Basismodells (temperature 1, top_k 20, top_p 0.95,
-#                  min_p 0, presence_penalty 0); draft_num_predict hier 1 statt 4
+#                  min_p 0, presence_penalty 0); draft_num_predict 0 (MTP aus), num_batch 1024
 #   System-Prompt: keiner
 #
 # PARAMETER
@@ -32,4 +32,5 @@ FROM qwen4:35b-a3b-q4_K_M
 
 PARAMETER num_ctx 262144
 PARAMETER use_mmap false
-PARAMETER draft_num_predict 1
+PARAMETER draft_num_predict 0
+PARAMETER num_batch 1024

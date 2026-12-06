@@ -27,7 +27,7 @@
 #   ("Standard" = Wert von qwen3.8:27b ohne Anpassung, "-" = nicht verglichen)
 #
 # ERSTELLEN
-#   ollama create qwen3.8:27b-analyse-q4-128k -f models/qwen3.8-27b-analyse-q4-128k.Modelfile
+#   ollama create qwen3.8:27b-analyse-q4-128k -f windows/ollama/models/qwen3.8-27b-analyse-q4-128k.Modelfile
 # ============================================================
 FROM qwen3.8:27b
 

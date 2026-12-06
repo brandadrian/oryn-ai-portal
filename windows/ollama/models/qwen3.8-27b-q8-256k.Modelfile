@@ -20,7 +20,7 @@
 #   num_ctx 262144  voller Kontext
 #
 # ERSTELLEN
-#   ollama create qwen3.8:27b-q8-256k -f models/qwen3.8-27b-q8-256k.Modelfile
+#   ollama create qwen3.8:27b-q8-256k -f windows/ollama/models/qwen3.8-27b-q8-256k.Modelfile
 #   Prüfen: ollama ps muss "100% GPU" zeigen
 # ============================================================
 FROM qwen3.8:27b-mtp-q8_0

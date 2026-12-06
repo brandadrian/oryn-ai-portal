@@ -1,6 +1,6 @@
 #!/bin/bash
 # Einmalig mit sudo auf brand-ubuntu: Dauerbetrieb, Boot-Reihenfolge, NAS-Backup. Mehrfach ausführbar.
-#   sudo bash ~/source/oryn-ai-portal/scripts/linux-host-setup.sh
+#   sudo bash ~/source/oryn-ai-portal/linux/scripts/linux-host-setup.sh
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Bitte mit sudo starten"; exit 1; }
 U=brand; REPO=/home/$U/source/oryn-ai-portal
@@ -44,7 +44,7 @@ After=network-online.target docker.service
 Type=oneshot
 User=$U
 SupplementaryGroups=docker
-ExecStart=$REPO/scripts/backup-to-nas.sh
+ExecStart=$REPO/linux/scripts/backup-to-nas.sh
 UNIT
 cat > /etc/systemd/system/oryn-backup.timer <<UNIT
 [Unit]

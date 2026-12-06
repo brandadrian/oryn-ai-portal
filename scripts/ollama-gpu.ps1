@@ -15,7 +15,7 @@
                 Instanz A (11434), startet A nie neu. Für den Autostart beim Anmelden (scripts\install-ollama-autostart.ps1).
   -Mode rocm    zurück auf ROCm (Ollama-Standard). Achtung: 35B-A3B stürzt mit ROCm ab, wenn er auf beide Karten verteilt wird.
   -Mode restart Ollama nur neu starten, Einstellungen bleiben
-  -Mode apply   Werte aus ollama\env.json als Benutzervariablen setzen (zeigt Änderungen) und Ollama neu starten
+  -Mode apply   Werte aus windows\ollama\env.json als Benutzervariablen setzen (zeigt Änderungen) und Ollama neu starten
   -Mode status  nur anzeigen (Standard ohne Parameter)
 
   Setzt die Windows-Benutzervariablen OLLAMA_VULKAN, HIP_VISIBLE_DEVICES und GGML_VK_VISIBLE_DEVICES,
@@ -36,8 +36,8 @@ $ctx2 = '131072'   # Kontext der zweiten Instanz (RX 7800 XT, 16 GB); qwen3.5:9b
 $vars = 'OLLAMA_VULKAN', 'HIP_VISIBLE_DEVICES', 'GGML_VK_VISIBLE_DEVICES', 'OLLAMA_SPLIT_SECOND'
 # Beim Neustart zusätzlich aus den Benutzervariablen übernehmen (sonst erbt Ollama alte Werte aus der aufrufenden Shell)
 $keep = 'OLLAMA_NUM_PARALLEL', 'OLLAMA_MAX_LOADED_MODELS', 'OLLAMA_CONTEXT_LENGTH', 'OLLAMA_KV_CACHE_TYPE', 'OLLAMA_FLASH_ATTENTION'
-# versionierte Einstellungen (ollama\env.json); deren Variablen werden beim Neustart ebenfalls übernommen
-$envFile = Join-Path $PSScriptRoot '..\ollama\env.json'
+# versionierte Einstellungen (windows\ollama\env.json); deren Variablen werden beim Neustart ebenfalls übernommen
+$envFile = Join-Path $PSScriptRoot '..\windows\ollama\env.json'
 $envCfg = if (Test-Path $envFile) { (Get-Content $envFile -Raw -Encoding UTF8 | ConvertFrom-Json).variablen } else { $null }
 if ($envCfg) { $keep = @($keep + @($envCfg.PSObject.Properties.Name) | Where-Object { $vars -notcontains $_ } | Select-Object -Unique) }
 

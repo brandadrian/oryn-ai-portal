@@ -1,7 +1,7 @@
 # Model Manager
 
 Small web UI to load and unload Ollama models. It lists the models defined in
-`../models/*.Modelfile` (name and "WOFÜR" purpose from the file header), shows which
+`../windows/ollama/models/*.Modelfile` (name and "WOFÜR" purpose from the file header), shows which
 are installed and which is loaded (`/api/ps`), and offers one button per model.
 
 Status: in use, single admin login (HTTP Basic Auth).
@@ -55,7 +55,7 @@ Section `Manager` (`appsettings.json`, env `Manager__*`), see `src/ModelManager.
 | Key | Default | Description |
 | --- | --- | --- |
 | `OllamaUrl` | `http://localhost:11434` | Ollama base URL (container: `http://host.docker.internal:11434`) |
-| `ModelsDir` | `../../../models` | Directory with `*.Modelfile` (container: `/models`, mounted read-only) |
+| `ModelsDir` | `../../../windows/ollama/models` | Directory with `*.Modelfile` (container: `/models`, mounted read-only) |
 | `KeepAlive` | `24h` | `keep_alive` when loading, e.g. `24h` or `-1` (forever) |
 | `RestartDir` | – | Directory shared with the restart agent (container: `/host`); empty hides the restart button |
 | `User`, `Password` | – | Login, required, from `.env` (not committed) |

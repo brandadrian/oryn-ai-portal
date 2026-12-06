@@ -2,7 +2,7 @@
 
 [← zurück zur README](../README.md)
 
-Ollama läuft nativ unter Windows auf der GPU. Eigene Varianten entstehen aus den Modelfiles in `models/`.
+Ollama läuft nativ unter Windows auf der GPU. Eigene Varianten entstehen aus den Modelfiles in `windows/ollama/models/`.
 Namenskonvention: `familie:grösse-zweck`, z.B. `qwen3.8:27b-agent` (Basis erkennbar, Suffix = Zweck).
 
 ## Installiert
@@ -17,14 +17,14 @@ Jedes Modelfile hat in der ersten Zeile `# USE CASE: … | Variante: … | Statu
 
 | Use Case | Modell | Einstellungen | Getestet | Ausgabe | VRAM |
 |---|---|---|---|---|---|
-| **Incident-Analyse** (ES → Loki → GitLab, Copilot) | `qwen3.8:27b-abx-rca-q4-128k` · [Modelfile](../models/qwen3.8-27b-abx-rca-q4-128k.Modelfile) | **empfohlen**: temp 0, 128k, Incident-Prompt | ✅ 39/40 | ~57 t/s | 19 GB |
-| | `qwen3.6:27b-abx-rca-q4-128k` · [Modelfile](../models/qwen3.6-27b-abx-rca-q4-128k.Modelfile) | temp 0, 128k | ✅ 37/40 | ~32 t/s | 23 GB |
-| | `qwen3.6:27b-abx-rca` · [Modelfile](../models/qwen3.6-27b-abx-rca.Modelfile) | Q8, 32k (passt allein auf R9700) | ✅ 40/40 | ~16 t/s | 29 GB |
-| | `qwen3.6:27b-abx-rca-128k` · [Modelfile](../models/qwen3.6-27b-abx-rca-128k.Modelfile) | Q8, 128k, nur mit beiden Karten | (40/40 bei 32k) | ~18 t/s | 39 GB |
-| | `qwen3.6:35b-a3b-abx-rca` · [Modelfile](../models/qwen3.6-35b-a3b-abx-rca.Modelfile) | schnell (MoE), temp 0.7, 64k | ✅ 30–32/40 | ~135 t/s | 26 GB |
-| **Coding** | `qwen3.8:27b-coding-q4-128k` · [Modelfile](../models/qwen3.8-27b-coding-q4-128k.Modelfile) | temp 0, 128k, **ohne System-Prompt** | ✅ 10/10 | ~57 t/s | 19 GB |
-| **Recherche mit Websuche** | `qwen3.8:27b-research-q4-128k` · [Modelfile](../models/qwen3.8-27b-research-q4-128k.Modelfile) | temp 0.6, 128k, Recherche-Prompt; in Open WebUI Websuche an (Brave, 6 Treffer) | ✅ Kurztest 4/4 | ~57 t/s | 19 GB |
-| **Allgemeiner Agent** | `qwen3.8:27b-agent` · [Modelfile](../models/qwen3.8-27b-agent.Modelfile) | temp 0.3, 128k | Test 05.11. | ~57 t/s | 19 GB |
+| **Incident-Analyse** (ES → Loki → GitLab, Copilot) | `qwen3.8:27b-abx-rca-q4-128k` · [Modelfile](../windows/ollama/models/qwen3.8-27b-abx-rca-q4-128k.Modelfile) | **empfohlen**: temp 0, 128k, Incident-Prompt | ✅ 39/40 | ~57 t/s | 19 GB |
+| | `qwen3.6:27b-abx-rca-q4-128k` · [Modelfile](../windows/ollama/models/qwen3.6-27b-abx-rca-q4-128k.Modelfile) | temp 0, 128k | ✅ 37/40 | ~32 t/s | 23 GB |
+| | `qwen3.6:27b-abx-rca` · [Modelfile](../windows/ollama/models/qwen3.6-27b-abx-rca.Modelfile) | Q8, 32k (passt allein auf R9700) | ✅ 40/40 | ~16 t/s | 29 GB |
+| | `qwen3.6:27b-abx-rca-128k` · [Modelfile](../windows/ollama/models/qwen3.6-27b-abx-rca-128k.Modelfile) | Q8, 128k, nur mit beiden Karten | (40/40 bei 32k) | ~18 t/s | 39 GB |
+| | `qwen3.6:35b-a3b-abx-rca` · [Modelfile](../windows/ollama/models/qwen3.6-35b-a3b-abx-rca.Modelfile) | schnell (MoE), temp 0.7, 64k | ✅ 30–32/40 | ~135 t/s | 26 GB |
+| **Coding** | `qwen3.8:27b-coding-q4-128k` · [Modelfile](../windows/ollama/models/qwen3.8-27b-coding-q4-128k.Modelfile) | temp 0, 128k, **ohne System-Prompt** | ✅ 10/10 | ~57 t/s | 19 GB |
+| **Recherche mit Websuche** | `qwen3.8:27b-research-q4-128k` · [Modelfile](../windows/ollama/models/qwen3.8-27b-research-q4-128k.Modelfile) | temp 0.6, 128k, Recherche-Prompt; in Open WebUI Websuche an (Brave, 6 Treffer) | ✅ Kurztest 4/4 | ~57 t/s | 19 GB |
+| **Allgemeiner Agent** | `qwen3.8:27b-agent` · [Modelfile](../windows/ollama/models/qwen3.8-27b-agent.Modelfile) | temp 0.3, 128k | Test 05.11. | ~57 t/s | 19 GB |
 | **Dokumente / Rechnungen** | `qwen3-vl:32b-instruct` | Bilder/PDF-Seiten auslesen, mit `num_ctx` 16–32k anfragen | – | | 21 GB |
 | | `qwen3-vl:8b-instruct` | einfache Belege, schnell | – | | 6 GB |
 | **Chat** | `gpt-oss:20b` | schnell, schwierige Fragen | nur Tempo | ~102 t/s | 13 GB |
@@ -44,18 +44,18 @@ wenn der Client keinen eigenen schickt (Copilot ersetzt ihn).
 ## Anlegen / aktualisieren
 
 ```powershell
-ollama create qwen3.8:27b-abx-rca-q4-128k -f models/qwen3.8-27b-abx-rca-q4-128k.Modelfile
+ollama create qwen3.8:27b-abx-rca-q4-128k -f windows/ollama/models/qwen3.8-27b-abx-rca-q4-128k.Modelfile
 ```
 
 ```powershell
-ollama create qwen3.8:27b-coding-q4-128k -f models/qwen3.8-27b-coding-q4-128k.Modelfile
+ollama create qwen3.8:27b-coding-q4-128k -f windows/ollama/models/qwen3.8-27b-coding-q4-128k.Modelfile
 ```
 
 ```powershell
-ollama create qwen3.8:27b-research-q4-128k -f models/qwen3.8-27b-research-q4-128k.Modelfile
+ollama create qwen3.8:27b-research-q4-128k -f windows/ollama/models/qwen3.8-27b-research-q4-128k.Modelfile
 ```
 
-Analog für die übrigen Modelfiles in `models/`. Dauert Sekunden, nichts wird neu geladen, die Dateien des Basismodells werden geteilt.
+Analog für die übrigen Modelfiles in `windows/ollama/models/`. Dauert Sekunden, nichts wird neu geladen, die Dateien des Basismodells werden geteilt.
 Gilt ab der nächsten Anfrage. Ist das Modell gerade geladen, sicherheitshalber vorher `ollama stop <name>`. Prüfen mit
 `ollama show <name> --modelfile`.
 

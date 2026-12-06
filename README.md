@@ -40,7 +40,7 @@ flowchart LR
 
     subgraph pc[Windows-PC]
         system["Windows-Leistungsindikatoren<br/>CPU, RAM, GPU, VRAM"]
-        ollama[("Ollama nativ · GPU<br/>Modelle aus models/")]
+        ollama[("Ollama nativ · GPU<br/>Modelle aus windows/ollama/models/")]
         monitor["ollama-monitor/ OllamaMonitor<br/>Windows-Dienst"]
 
         subgraph docker["Docker Desktop · Netz proxy"]
@@ -77,14 +77,15 @@ flowchart LR
 
 ```
 api/             nginx (API-Key-Prüfung) + meter (Mess-Proxy, Node)        → docs/api.md
-models/          Modelfiles der eigenen Modelle                            → docs/models.md
+windows/ollama/  Nur Windows: Ollama-Einstellungen (env.json) und models/ (Modelfiles der eigenen Modelle) → docs/models.md
 monitoring/      Prometheus, Loki, Grafana (Dashboards, Daten in data/)    → docs/monitoring.md
 scripts/         ollama-gpu.ps1: Ollama-Karten umschalten (beide / nur R9700 / nur RX 7800 XT / ROCm) → docs/models.md
 ollama-monitor/  OllamaMonitor (.NET 10, ollama-monitor.slnx): Windows-Dienst für Hardware + Ollama-Metriken,
                  Dockerfile für den optionalen Container (ohne Hardware-Werte)
 openwebui/       Open WebUI: Chat und Modellverwaltung mit Login             → docs/openwebui.md
 model-manager/   Web-UI: Ollama-Modelle laden/entladen, https://management.oryn.brandadrian.com → model-manager/README.md
-radiance-linux/  Nur Ubuntu: radiance (ROCm, Qwen4 Q8 auf beiden R9700), Port 11434  → radiance-linux/README.md
+linux/radiance/  Nur Ubuntu: radiance (ROCm, Qwen4 Q8 auf beiden R9700), Port 11434  → linux/radiance/README.md
+linux/scripts/   Nur Ubuntu: Host-Setup (Suspend, Boot, NAS-Backup) und Backup-Skript
 docs/            Detail-Dokumentation
 ```
 
@@ -129,7 +130,7 @@ Docker Desktop hängt beim ersten Start manchmal nur ein Netz an, dann `docker c
 ## Linux-Backend (Ubuntu, radiance)
 
 Seit 2026-12-06 gibt es auf dem Dual-Boot-Ubuntu (brand-ubuntu) ein eigenes LLM-Backend, getrennt vom Windows-Setup.
-Details, Betrieb und Benchmark: [radiance-linux/README.md](radiance-linux/README.md).
+Details, Betrieb und Benchmark: [linux/radiance/README.md](linux/radiance/README.md).
 
 | | Windows | Linux |
 |---|---|---|
@@ -152,11 +153,11 @@ Die `*.linux.yml`-Overrides binden Loki/Prometheus nur an die Docker-Bridge und 
 
 ### Dauerbetrieb unter Linux
 
-Einmalig: `sudo bash scripts/linux-host-setup.sh` (fragt NAS-Benutzer und -Passwort ab). Danach gilt:
+Einmalig: `sudo bash linux/scripts/linux-host-setup.sh` (fragt NAS-Benutzer und -Passwort ab). Danach gilt:
 
 - Kein Suspend/Ruhezustand (systemd-Targets maskiert, GNOME-Bereitschaft aus); der Bildschirm darf ausgehen.
 - Boot: Ubuntu startet ohne Eingabe, Windows steht 5 s im GRUB-Menü. Einmalig in Windows starten: App „Neustart in Windows“ (setzt `efibootmgr --bootnext`, danach wieder Ubuntu).
-- Backup: `scripts/backup-to-nas.sh` per `oryn-backup.timer` täglich 03:00 nach `//brandian/backup/oryn-linux/<Datum>` (14 Tage). Gesichert werden beide Repos inkl. `.env`/keys sowie die Volumes von chat.oryn, waeb-operations und Memory. NAS-Mount unter `/mnt/nas-backup` (fstab-Automount, Zugangsdaten in `/etc/oryn-nas.cred`).
+- Backup: `linux/scripts/backup-to-nas.sh` per `oryn-backup.timer` täglich 03:00 nach `//brandian/backup/oryn-linux/<Datum>` (14 Tage). Gesichert werden beide Repos inkl. `.env`/keys sowie die Volumes von chat.oryn, waeb-operations und Memory. NAS-Mount unter `/mnt/nas-backup` (fstab-Automount, Zugangsdaten in `/etc/oryn-nas.cred`).
   Manuell: `sudo systemctl start oryn-backup.service`, Logs: `~/llm-linux/backup-staging/logs/` und auf dem NAS unter `oryn-linux/logs/`.
 
 ## Erkenntnisse: Copilot, Cache und GPUs (2026-11-07)
@@ -172,7 +173,7 @@ Anlass: GitHub Copilot (Incident-Analysen mit Loki/ES/GitLab/Prometheus) wartete
 | Parallel | `OLLAMA_NUM_PARALLEL=1` (bewusst, kein Parallelbetrieb). Mit 2 Slots passen 256k bzw. Q8 nicht mehr auf die R9700 |
 | Alternative genau | `qwen3.6:27b-abx-rca-128k` (Q8, 40/40 im Benchmark), braucht **beide** Karten (38 GB) |
 
-Neue Modelfiles: `models/qwen3.6-27b-abx-rca-128k.Modelfile`, `models/qwen3.6-27b-abx-rca-q4-128k.Modelfile`.
+Neue Modelfiles: `windows/ollama/models/qwen3.6-27b-abx-rca-128k.Modelfile`, `windows/ollama/models/qwen3.6-27b-abx-rca-q4-128k.Modelfile`.
 Alle abx-rca-Systemprompts (und `incident-agent*` im incident-lab) haben jetzt die Regel: bei E2E-Tests zuerst Prometheus abfragen.
 
 ### Messwerte (Prompt mit ca. 31k Tokens, Vulkan)
@@ -272,5 +273,5 @@ Faustformel: `VRAM ≈ Gewichte + KV-Cache + ca. 1–2 GB Overhead`
 | Modelle: welche, wofür, Benchmarks, GPU-Planung | [docs/models.md](docs/models.md) |
 | Monitoring: Dashboards, OllamaMonitor-Dienst, öffentliches Grafana | [docs/monitoring.md](docs/monitoring.md) |
 | Open WebUI: Chat, Modelle verwalten, Benutzer | [docs/openwebui.md](docs/openwebui.md) |
-| Linux-Backend: radiance auf Ubuntu, Benchmark Linux vs. Windows | [radiance-linux/README.md](radiance-linux/README.md) |
+| Linux-Backend: radiance auf Ubuntu, Benchmark Linux vs. Windows | [linux/radiance/README.md](linux/radiance/README.md) |
 | Basics: Instructions/Skills/Agents, Modelfile-SYSTEM, num_ctx, Performance | [docs/basics.md](docs/basics.md) |

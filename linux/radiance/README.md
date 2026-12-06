@@ -1,6 +1,6 @@
-# radiance-linux
+# linux/radiance
 
-LLM-Backend für Oryn unter **Ubuntu** (brand-ubuntu). Getrennt vom Windows-Setup (`../ollama`, Ollama/Vulkan).
+LLM-Backend für Oryn unter **Ubuntu** (brand-ubuntu). Getrennt vom Windows-Setup (`../../windows/ollama`, Ollama/Vulkan).
 
 | | Linux (dieser Ordner) | Windows |
 |---|---|---|

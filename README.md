@@ -150,6 +150,15 @@ cd ../api    && docker compose -f docker-compose.yml -f docker-compose.linux.yml
 
 Die `*.linux.yml`-Overrides binden Loki/Prometheus nur an die Docker-Bridge und Grafana an localhost (keine Windows-Firewall davor) und leiten im Meter alle alten Qwen4-Namen auf `qwen4-q8-linux` um. Clients mit `qwen4:35b-a3b-q4-256k` laufen also unverändert weiter.
 
+### Dauerbetrieb unter Linux
+
+Einmalig: `sudo bash scripts/linux-host-setup.sh` (fragt NAS-Benutzer und -Passwort ab). Danach gilt:
+
+- Kein Suspend/Ruhezustand (systemd-Targets maskiert, GNOME-Bereitschaft aus); der Bildschirm darf ausgehen.
+- Boot: Ubuntu startet ohne Eingabe, Windows steht 5 s im GRUB-Menü. Einmalig in Windows starten: App „Neustart in Windows“ (setzt `efibootmgr --bootnext`, danach wieder Ubuntu).
+- Backup: `scripts/backup-to-nas.sh` per `oryn-backup.timer` täglich 03:00 nach `//brandian/backup/oryn-linux/<Datum>` (14 Tage). Gesichert werden beide Repos inkl. `.env`/keys sowie die Volumes von chat.oryn, waeb-operations und Memory. NAS-Mount unter `/mnt/nas-backup` (fstab-Automount, Zugangsdaten in `/etc/oryn-nas.cred`).
+  Manuell: `sudo systemctl start oryn-backup.service`, Logs: `~/llm-linux/backup-staging/logs/` und auf dem NAS unter `oryn-linux/logs/`.
+
 ## Erkenntnisse: Copilot, Cache und GPUs (2026-11-07)
 
 Anlass: GitHub Copilot (Incident-Analysen mit Loki/ES/GitLab/Prometheus) wartete minutenlang und brach ab.

@@ -28,14 +28,14 @@ echo "$U ALL=(root) NOPASSWD: /usr/bin/efibootmgr --bootnext $WIN" > /etc/sudoer
 chmod 440 /etc/sudoers.d/oryn-reboot-windows; visudo -cq
 sed -i "s/--bootnext [0-9A-F]\{4\}/--bootnext $WIN/" /home/$U/.local/share/applications/neustart-windows.desktop 2>/dev/null || true
 
-echo "== 3. NAS-Backup (//brandian/backup -> /mnt/nas-backup)"
+echo "== 3. NAS-Backup (//brandian/adrian -> /mnt/nas-backup)"
 CRED=/etc/oryn-nas.cred
 if [ ! -s $CRED ]; then
   read -rp "NAS-Benutzer: " NU; read -rsp "NAS-Passwort: " NP; echo
   printf 'username=%s\npassword=%s\n' "$NU" "$NP" > $CRED; chmod 600 $CRED
 fi
 mkdir -p /mnt/nas-backup
-grep -q '/mnt/nas-backup' /etc/fstab || echo "//brandian/backup /mnt/nas-backup cifs credentials=$CRED,uid=$U,gid=$U,vers=3.0,_netdev,nofail,x-systemd.automount,x-systemd.idle-timeout=600 0 0" >> /etc/fstab
+grep -q '/mnt/nas-backup' /etc/fstab || echo "//brandian/adrian /mnt/nas-backup cifs credentials=$CRED,uid=$U,gid=$U,vers=3.0,_netdev,nofail,x-systemd.automount,x-systemd.idle-timeout=600 0 0" >> /etc/fstab
 systemctl daemon-reload; systemctl restart remote-fs.target
 cat > /etc/systemd/system/oryn-backup.service <<UNIT
 [Unit]

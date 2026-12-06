@@ -11,7 +11,7 @@ systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target 
 echo "== 2. Boot: Ubuntu zuerst, GRUB-Menü 5 s mit Windows, iommu=pt"
 UB=$(efibootmgr | sed -n 's/^Boot\([0-9A-F]\{4\}\)\* Ubuntu.*/\1/p' | head -1)
 WIN=$(efibootmgr | sed -n 's/^Boot\([0-9A-F]\{4\}\)\* Windows Boot Manager.*/\1/p' | head -1)
-REST=$(efibootmgr | sed -n 's/^BootOrder: //p' | tr ',' '\n' | grep -vxE "$UB|$WIN" | paste -sd, -)
+REST=$(efibootmgr | sed -n 's/^BootOrder: //p' | tr ',' '\n' | { grep -vxE "$UB|$WIN" || true; } | paste -sd, -)
 efibootmgr -o "$(echo "$UB,$WIN${REST:+,$REST}")" >/dev/null
 cat > /etc/default/grub.d/99-oryn.cfg <<CFG
 GRUB_TIMEOUT_STYLE=menu

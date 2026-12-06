@@ -9,6 +9,8 @@ const PORT = Number(process.env.PORT || 8080);
 // Zweiter Port für Open WebUI chat.oryn (direkt, ohne nginx): dort ist der Client fest "chat-oryn"
 const OPENWEBUI_PORT = Number(process.env.OPENWEBUI_PORT || 8081);
 const OPENWEBUI_CLIENT = 'chat-oryn';
+const LOOP_GUARD = Number(process.env.LOOP_GUARD || 0);             // z.B. 3: Hinweis ab 3 gleichen Tool-Calls
+const MIN_TEMPERATURE = Number(process.env.MIN_TEMPERATURE || 0);   // z.B. 0.6, nur /v1/chat
 const TOKENIZE_RETRIES = Number(process.env.TOKENIZE_RETRIES ?? 2);   // Wiederholungen bei ollama_tokenize_reset
 const TOKENIZE_RESET = /chat prompt error|\/tokenize|wsarecv|forcibly closed/i;
 const INFERENCE = /^\/(api\/(chat|generate|embed|embeddings)|v1\/(chat\/completions|completions|embeddings))$/;
@@ -236,6 +238,25 @@ const handler = (req, res) => {
           if (j.think !== undefined) s.think = String(j.think);
         } else if (path.startsWith('/v1/chat') && THINK_DEFAULT && j.reasoning_effort === undefined && j.think === undefined) {
           j.reasoning_effort = THINK_DEFAULT; changed = true; s.think = THINK_DEFAULT;
+        }
+        // Mindest-Temperatur (seit 06.12.2026, Linux/radiance): Copilot schickt 0.1, damit wiederholt Qwen4 ohne
+        // Thinking im Verlauf denselben Tool-Call endlos. MIN_TEMPERATURE leer = aus.
+        if (MIN_TEMPERATURE > 0 && path.startsWith('/v1/chat') && (j.temperature === undefined || j.temperature < MIN_TEMPERATURE)) {
+          s.temperature_requested = j.temperature; j.temperature = MIN_TEMPERATURE; changed = true;
+        }
+        // Schleifenbremse (seit 06.12.2026): Copilot verwirft das Thinking aus dem Verlauf; dann wiederholt Qwen4 denselben
+        // Tool-Call (nur Zahlen ändern sich) mit identischem Ergebnis endlos. Ab LOOP_GUARD gleichen Calls in Folge wird an
+        // das letzte Tool-Ergebnis ein Hinweis angehängt. LOOP_GUARD leer/0 = aus.
+        if (LOOP_GUARD > 0 && path.startsWith('/v1/chat') && Array.isArray(j.messages)) {
+          const norm = (m) => (m.tool_calls || []).map((t) => `${t.function?.name}:${String(t.function?.arguments ?? '').replace(/\d+/g, '#')}`).join('|');
+          const calls = j.messages.filter((m) => m.role === 'assistant' && m.tool_calls?.length).map(norm);
+          let n = 0; const last = calls[calls.length - 1];
+          for (let i = calls.length - 1; i >= 0 && calls[i] === last; i--) n++;
+          const lastMsg = j.messages[j.messages.length - 1];
+          if (last && n >= LOOP_GUARD && lastMsg?.role === 'tool' && typeof lastMsg.content === 'string') {
+            lastMsg.content += `\n\n[Note from the server: you have now run essentially the same tool call ${n} times in a row and got the same result each time. Do not run it again. Think about why it does not give you what you need, then take a different approach or answer the user.]`;
+            s.loop_guard = n; changed = true;
+          }
         }
         // Ollama-API streamt standardmässig, OpenAI-API nur mit stream:true, Embeddings nie
         s.stream = path.includes('embed') ? false : path.startsWith('/v1/') ? j.stream === true : j.stream !== false;

@@ -1,10 +1,12 @@
-# Nur Linux (brand-ubuntu): Backend ist radiance (../radiance-linux) auf :11434, eine Instanz über beide R9700.
+# Nur Linux (brand-ubuntu): Backend ist radiance (../linux/radiance) auf :11434, eine Instanz über beide R9700.
 # Kein Ollama-Balancing (/api/ps gibt es bei radiance nicht). Alte Modellnamen zeigen auf qwen4-q8-linux.
 # Start: docker compose -f docker-compose.yml -f docker-compose.linux.yml up -d
 x-linux-env: &linux-env
   OLLAMA_URL: http://host.docker.internal:11434
   BALANCE_URLS: ""
   BALANCE_SAME_MODEL: "0"
+  MIN_TEMPERATURE: "1.0"   # Qwen4-Modellkarte (Thinking): 1.0; Copilot schickt 0.1 -> Schleifen
+  LOOP_GUARD: "3"          # Hinweis ans Modell ab 3 gleichen Tool-Calls in Folge
   MODEL_ALIASES: qwen4:35b-a3b-q4-256k=qwen4-q8-linux,qwen4:35b-a3b-q4_K_M=qwen4-q8-linux,qwen4:35b-a3b-q4-128k=qwen4-q8-linux,qwen3.5:35b-a3b-q4-256k=qwen4-q8-linux
 services:
   meter:

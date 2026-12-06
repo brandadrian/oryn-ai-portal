@@ -26,7 +26,7 @@
 #                   num_batch 2048 brachte beim Einlesen nichts (2.675 statt 2.655 t/s), daher Standard 512.
 #
 # ERSTELLEN
-#   ollama create qwen4:35b-a3b-q4-256k -f models/qwen4-35b-a3b-q4-256k.Modelfile
+#   ollama create qwen4:35b-a3b-q4-256k -f windows/ollama/models/qwen4-35b-a3b-q4-256k.Modelfile
 # ============================================================
 FROM qwen4:35b-a3b-q4_K_M
 

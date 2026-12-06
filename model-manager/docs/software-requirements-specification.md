@@ -19,7 +19,7 @@ Web UI to list Ollama models and load or unload them. No pulling, creating or de
 
 | ID | Weight | Requirement |
 | --- | --- | --- |
-| FR-1 | Shall | List all models defined in `models/*.Modelfile` with name and purpose ("WOFÜR"). |
+| FR-1 | Shall | List all models defined in `windows/ollama/models/*.Modelfile` with name and purpose ("WOFÜR"). |
 | FR-2 | Shall | Mark each model as installed / not installed and loaded / not loaded. |
 | FR-3 | Shall | Load a model via `/api/generate` with the configured `keep_alive`. |
 | FR-4 | Shall | Unload a model via `/api/generate` with `keep_alive: 0`. |

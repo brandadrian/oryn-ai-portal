@@ -19,7 +19,7 @@
 #   num_ctx 131072  128k Kontext, gleich wie analyse: beide teilen sich ein geladenes Modell
 #
 # ERSTELLEN
-#   ollama create qwen3.8:27b-q4-128k -f models/qwen3.8-27b-q4-128k.Modelfile
+#   ollama create qwen3.8:27b-q4-128k -f windows/ollama/models/qwen3.8-27b-q4-128k.Modelfile
 # ============================================================
 FROM qwen3.8:27b
 

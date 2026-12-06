@@ -1,4 +1,4 @@
-# Model-Manager: Ollama-Modelle laden/entladen (Modelle aus models/*.Modelfile), mit Login (Basic Auth aus .env).
+# Model-Manager: Ollama-Modelle laden/entladen (Modelle aus windows/ollama/models/*.Modelfile), mit Login (Basic Auth aus .env).
 # Start (im Ordner model-manager/):  docker compose up -d --build
 #   https://management.oryn.brandadrian.com   https://management.localhost (lokal)
 name: model-manager
@@ -17,7 +17,7 @@ services:
       - Manager__KeepAlive=24h
       - Manager__RestartDir=/host   # Neustart über scripts/ollama-restart-agent.ps1 (Windows)
     volumes:
-      - ../models:/models:ro
+      - ../windows/ollama/models:/models:ro
       - ${LOCALAPPDATA}/Oryn/model-manager:/host
     extra_hosts:
       - host.docker.internal:host-gateway

@@ -22,7 +22,7 @@
 #   num_ctx 262144  voller Kontext des Modells
 #
 # ERSTELLEN
-#   ollama create qwen3.5:35b-a3b-q8-256k -f models/qwen3.5-35b-a3b-q8-256k.Modelfile
+#   ollama create qwen3.5:35b-a3b-q8-256k -f windows/ollama/models/qwen3.5-35b-a3b-q8-256k.Modelfile
 #   Prüfen: ollama ps muss "100% GPU" zeigen
 # ============================================================
 FROM qwen3.5:35b-a3b-q8_0

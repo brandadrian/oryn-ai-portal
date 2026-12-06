@@ -21,7 +21,7 @@
 #   num_ctx 32768  32k Kontext, 66/66 Layer auf der R9700 mit Reserve (48k geht auch, 64k nicht)
 #
 # ERSTELLEN
-#   ollama create qwen3.8:27b-q8-32k -f models/qwen3.8-27b-q8-32k.Modelfile
+#   ollama create qwen3.8:27b-q8-32k -f windows/ollama/models/qwen3.8-27b-q8-32k.Modelfile
 #   Prüfen: ollama ps muss "100% GPU" zeigen
 # ============================================================
 FROM qwen3.8:27b-mtp-q8_0

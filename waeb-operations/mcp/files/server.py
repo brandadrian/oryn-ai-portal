@@ -14,7 +14,10 @@ import threading
 import time
 from contextlib import contextmanager
 
+import io
+
 import paramiko
+from pypdf import PdfReader
 from mcp.server.fastmcp import FastMCP
 
 HOST = os.environ["SSH_HOST"]
@@ -27,6 +30,8 @@ MAX_RESULTS = int(os.environ.get("FILES_MAX_RESULTS", "150"))
 MAX_READ_BYTES = int(os.environ.get("FILES_MAX_READ_BYTES", "60000"))
 MAX_SCAN_FILES = int(os.environ.get("FILES_MAX_SCAN_FILES", "400"))
 MAX_SCAN_FILE_BYTES = int(os.environ.get("FILES_MAX_SCAN_FILE_BYTES", "2000000"))
+MAX_PDF_BYTES = int(os.environ.get("FILES_MAX_PDF_BYTES", str(30 * 1024 * 1024)))
+MAX_PDF_CHARS = int(os.environ.get("FILES_MAX_PDF_CHARS", "30000"))
 TIME_BUDGET_S = float(os.environ.get("FILES_TIME_BUDGET_S", "60"))
 # Ordner, die beim Durchsuchen standardmässig übersprungen werden (gross und selten gesucht)
 DEFAULT_SKIP = [s for s in os.environ.get(
@@ -209,6 +214,57 @@ def datei_lesen(pfad: str, ab_zeile: int = 1, anzahl_zeilen: int = 300) -> str:
         if partial:
             head += f" (nur die ersten {_fmt_size(MAX_READ_BYTES)} gelesen; für das Ende ab_zeile negativ setzen)"
     return head + "\n\n" + "\n".join(sel)
+
+
+@mcp.tool()
+def pdf_lesen(pfad: str, ab_seite: int = 1, anzahl_seiten: int = 10) -> str:
+    """Liest den Text einer PDF-Datei vom Server (nur lesend), z. B. Rechnungen, Lieferscheine, Dokumentationen.
+
+    pfad: Pfad der PDF-Datei (mit dateien_suchen und Muster "*.pdf" finden).
+    ab_seite: erste Seite (1 = Anfang). anzahl_seiten: höchstens 50.
+    Gescannte PDFs ohne Textebene liefern keinen Text (nur Bilder).
+    """
+    p = _norm(pfad)
+    anzahl_seiten = max(1, min(anzahl_seiten, 50))
+    with sftp() as s:
+        a = s.stat(p)
+        if stat.S_ISDIR(a.st_mode or 0):
+            return f"/{p} ist ein Ordner. Nutze ordner_auflisten."
+        size = a.st_size or 0
+        if size > MAX_PDF_BYTES:
+            return f"/{p} ist zu gross ({_fmt_size(size)}, Grenze {_fmt_size(MAX_PDF_BYTES)})."
+        with s.open(p, "rb") as f:
+            f.prefetch(size)
+            data = f.read(size)
+    if not data.startswith(b"%PDF"):
+        return f"/{p} ist keine PDF-Datei. Für Textdateien datei_lesen verwenden."
+    try:
+        reader = PdfReader(io.BytesIO(data))
+        if reader.is_encrypted:
+            reader.decrypt("")
+        total = len(reader.pages)
+    except Exception as e:
+        return f"/{p} konnte nicht gelesen werden: {e}"
+    start = max(1, ab_seite)
+    if start > total:
+        return f"/{p} hat nur {total} Seiten."
+    end = min(total, start + anzahl_seiten - 1)
+    out, used, last = [], 0, start - 1
+    for i in range(start - 1, end):
+        try:
+            t = (reader.pages[i].extract_text() or "").strip()
+        except Exception as e:
+            t = f"(Seite nicht lesbar: {e})"
+        block = f"--- Seite {i + 1} ---" + chr(10) + (t or "(kein Text, vermutlich Scan/Bild)")
+        if out and used + len(block) > MAX_PDF_CHARS:
+            break
+        out.append(block[:MAX_PDF_CHARS])
+        used += len(block)
+        last = i + 1
+    head = f"/{p} ({_fmt_size(size)}, {total} Seiten), Seiten {start}-{last}"
+    if last < total:
+        head += f" (weiter mit ab_seite={last + 1})"
+    return head + chr(10) * 2 + (chr(10) * 2).join(out)
 
 
 @mcp.tool()

@@ -1,0 +1,46 @@
+# Gedächtnis-Viewer: zeigt die memory-mcp-Datenbanken (chat.oryn, WAEB PROD, WAEB STAGING), mit Login (Basic Auth aus .env).
+# Start (im Ordner memory-viewer/):  docker compose up -d --build
+#   https://memory.oryn.brandadrian.com   https://memory.localhost (lokal)
+# Die Volumes gehören den Stacks openwebui und waeb-operations (vorher starten).
+name: memory-viewer
+
+services:
+  memory-viewer:
+    build: .
+    image: oryn-memory-viewer
+    container_name: memory-viewer
+    restart: unless-stopped
+    env_file: .env
+    user: "65534:65534"   # wie memory-mcp (nobody), damit SQLite schreiben/löschen darf
+    volumes:
+      - memory_chat:/data/chat
+      - memory_waeb_prod:/data/waeb-prod
+      - memory_waeb_staging:/data/waeb-staging
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.memory-viewer.rule=Host(`memory.oryn.brandadrian.com`)
+      - traefik.http.routers.memory-viewer.entrypoints=websecure
+      - traefik.http.routers.memory-viewer.tls.certresolver=le
+      - traefik.http.routers.memory-viewer.service=memory-viewer
+      - traefik.http.routers.memory-viewer-local.rule=Host(`memory.localhost`)
+      - traefik.http.routers.memory-viewer-local.entrypoints=websecure
+      - traefik.http.routers.memory-viewer-local.tls=true
+      - traefik.http.routers.memory-viewer-local.service=memory-viewer
+      - traefik.http.services.memory-viewer.loadbalancer.server.port=8080
+    networks:
+      - proxy
+
+volumes:
+  memory_chat:
+    external: true
+    name: openwebui_memory_chat
+  memory_waeb_prod:
+    external: true
+    name: waeb-operations_memory-prod
+  memory_waeb_staging:
+    external: true
+    name: waeb-operations_memory-staging
+
+networks:
+  proxy:
+    external: true

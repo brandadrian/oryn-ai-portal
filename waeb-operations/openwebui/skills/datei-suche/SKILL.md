@@ -5,7 +5,7 @@ description: Dateien auf dem Maxcluster-Server finden und lesen (nur lesend) - S
 
 # Datei-Suche (SFTP, nur lesen)
 
-Tools: `ordner_auflisten`, `dateien_suchen`, `datei_lesen`, `inhalt_suchen`. Pfade relativ zum Arbeitsordner, ohne führenden `/`.
+Tools: `ordner_auflisten`, `dateien_suchen`, `datei_lesen`, `pdf_lesen`, `inhalt_suchen`. Pfade relativ zum Arbeitsordner, ohne führenden `/`.
 
 ## Wichtige Ordner
 
@@ -25,6 +25,7 @@ Jedes Modell sieht nur die Ordner seiner Umgebung: PROD `shopware.geschenkkoerbe
 2. Dateinamen: `dateien_suchen` mit Muster (`*.xml`, `*config*`) und **immer einem Ordner** – ab der Wurzel läuft die Suche ins Zeitlimit.
 3. Inhalt: `inhalt_suchen` mit engem Ordner und `dateimuster` (z. B. `*.php`). Limits: 400 Dateien, 2 MB pro Datei, 60 s.
 4. Lesen: `datei_lesen`; für das Ende eines Logs `ab_zeile: -100`.
+5. PDF-Dateien: `pdf_lesen` (seitenweise, `ab_seite`/`anzahl_seiten`); finden mit `dateien_suchen` und Muster `*.pdf`. Gescannte PDFs ohne Textebene liefern keinen Text.
 
 ## Regeln
 

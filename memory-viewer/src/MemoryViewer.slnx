@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../tests/MemoryViewer.Tests/MemoryViewer.Tests.csproj" />
+  <Project Path="MemoryViewer.Api/MemoryViewer.Api.csproj" />
+  <Project Path="MemoryViewer.Core/MemoryViewer.Core.csproj" />
+  <Project Path="MemoryViewer.Data/MemoryViewer.Data.csproj" />
+</Solution>

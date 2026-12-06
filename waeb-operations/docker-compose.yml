@@ -171,6 +171,28 @@ services:
     networks: {proxy: {aliases: [waeb-ops-metrics]}}
     restart: unless-stopped
 
+  # --- Gedächtnis (Memory-MCP aus ../memory-mcp): je Umgebung eigener Container mit eigener SQLite-DB ---
+  memory-mcp-prod:
+    build: ../memory-mcp
+    image: oryn-memory-mcp
+    environment:
+      - MEMORY_NAME=Gedächtnis WAEB PROD
+      - MEMORY_DB=/data/memory.db
+    volumes: [memory-prod:/data]
+    networks: {proxy: {aliases: [waeb-ops-memory-prod]}}
+    restart: unless-stopped
+
+  memory-mcp-staging:
+    profiles: [staging]   # startet nur mit --profile staging
+    build: ../memory-mcp
+    image: oryn-memory-mcp
+    environment:
+      - MEMORY_NAME=Gedächtnis WAEB STAGING
+      - MEMORY_DB=/data/memory.db
+    volumes: [memory-staging:/data]
+    networks: {proxy: {aliases: [waeb-ops-memory-staging]}}
+    restart: unless-stopped
+
   # Einmaliger CLI-Container; kein HTTP-Port und kein automatischer Start.
   investigation-prod: &investigation
     profiles: [investigation]
@@ -213,6 +235,8 @@ services:
       - WEBUI_ADMIN_NAME=${WEBUI_ADMIN_NAME:-Admin}
       - ENABLE_SIGNUP=false
       - ENABLE_PERSISTENT_CONFIG=false
+      # PDF-Uploads im Chat: Bilder/Scans in PDFs per OCR mit auslesen (wie chat.oryn)
+      - PDF_EXTRACT_IMAGES=true
       # Modelle über die Oryn-API mit Key; angeboten nur die drei Basismodelle (ausgeblendet, siehe models.json)
       - ENABLE_OPENAI_API=true
       # 27.11.: Scout-Verbindung (qwen3.5:9b für Hintergrundaufgaben) entfernt, nur noch eine Verbindung
@@ -224,8 +248,8 @@ services:
       - DEFAULT_MODELS=prod-shop
       - DEFAULT_PINNED_MODELS=prod-shop,prod-technik
       # Nur die Tool-Server dieser Umgebung
-      - 'TOOL_SERVER_CONNECTIONS=[{"type":"openapi","url":"http://waeb-ops-shopware-prod:8000","path":"openapi.json","auth_type":"bearer","key":"${MCPO_PROD_KEY}","config":{"enable":true},"info":{"id":"shopware-prod","name":"Shopware PROD","description":"Shopware Admin API www.geschenkkoerbe.ch (nur lesen)"}},{"type":"mcp","url":"http://waeb-ops-loki-prod:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"loki-prod","name":"Logs PROD","description":"Logs Production-Shop und Server"}},{"type":"mcp","url":"http://waeb-ops-files-prod:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"files-prod","name":"Dateien PROD","description":"Dateien unter shopware.geschenkkoerbe.ch und logs (nur lesen)"}},{"type":"mcp","url":"http://waeb-ops-mysql-prod:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"mysql-prod","name":"MySQL PROD","description":"Lesende SQL-Abfragen auf die Production-Datenbank"}},{"type":"mcp","url":"http://waeb-ops-metrics:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"metrics","name":"Server-Metriken","description":"CPU, RAM, Disk und Netzwerk des Servers (nur lesen)"}},{"type":"mcp","url":"https://app.tideways.io/apps/api/mcp","path":"","auth_type":"oauth_2.1","key":"","config":{"enable":true},"info":{"id":"tideways","oauth_client_info":"${TIDEWAYS_OAUTH_CLIENT_INFO:-}","name":"Tideways","description":"Tideways APM (Performance, Traces, Fehler) – Anmeldung per OAuth beim ersten Einschalten"}}]'
-      - 'DEFAULT_MODEL_METADATA={"toolIds":["server:shopware-prod","server:mcp:loki-prod","server:mcp:files-prod","server:mcp:mysql-prod","server:mcp:metrics"]}'
+      - 'TOOL_SERVER_CONNECTIONS=[{"type":"openapi","url":"http://waeb-ops-shopware-prod:8000","path":"openapi.json","auth_type":"bearer","key":"${MCPO_PROD_KEY}","config":{"enable":true},"info":{"id":"shopware-prod","name":"Shopware PROD","description":"Shopware Admin API www.geschenkkoerbe.ch (nur lesen)"}},{"type":"mcp","url":"http://waeb-ops-loki-prod:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"loki-prod","name":"Logs PROD","description":"Logs Production-Shop und Server"}},{"type":"mcp","url":"http://waeb-ops-files-prod:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"files-prod","name":"Dateien PROD","description":"Dateien unter shopware.geschenkkoerbe.ch und logs (nur lesen)"}},{"type":"mcp","url":"http://waeb-ops-mysql-prod:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"mysql-prod","name":"MySQL PROD","description":"Lesende SQL-Abfragen auf die Production-Datenbank"}},{"type":"mcp","url":"http://waeb-ops-metrics:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"metrics","name":"Server-Metriken","description":"CPU, RAM, Disk und Netzwerk des Servers (nur lesen)"}},{"type":"mcp","url":"http://waeb-ops-memory-prod:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"memory-prod","name":"Gedächtnis PROD","description":"Notizen und Wissen ablegen, suchen und kategorisieren (eigene DB nur für PROD)"}},{"type":"mcp","url":"https://app.tideways.io/apps/api/mcp","path":"","auth_type":"oauth_2.1","key":"","config":{"enable":true},"info":{"id":"tideways","oauth_client_info":"${TIDEWAYS_OAUTH_CLIENT_INFO:-}","name":"Tideways","description":"Tideways APM (Performance, Traces, Fehler) – Anmeldung per OAuth beim ersten Einschalten"}}]'
+      - 'DEFAULT_MODEL_METADATA={"toolIds":["server:shopware-prod","server:mcp:loki-prod","server:mcp:files-prod","server:mcp:mysql-prod","server:mcp:metrics","server:mcp:memory-prod"]}'
       - 'DEFAULT_MODEL_PARAMS={"function_calling":"native"}'
     ports:
       - "127.0.0.1:${WEBUI_PROD_HOST_PORT:-3010}:8080"   # lokal: http://localhost:3010
@@ -246,7 +270,7 @@ services:
       proxy:
         aliases:
           - waeb-ops-webui-prod
-    depends_on: [loki-mcp-prod, files-mcp-prod, mysql-mcp-prod, shopware-mcp-prod, metrics-mcp]
+    depends_on: [loki-mcp-prod, files-mcp-prod, mysql-mcp-prod, shopware-mcp-prod, metrics-mcp, memory-mcp-prod]
     restart: unless-stopped
 
   # Spielt Modelle (models.json, nur Umgebung PROD) und Skills in die PROD-Instanz ein
@@ -282,6 +306,8 @@ services:
       - WEBUI_ADMIN_NAME=${WEBUI_ADMIN_NAME:-Admin}
       - ENABLE_SIGNUP=false
       - ENABLE_PERSISTENT_CONFIG=false
+      # PDF-Uploads im Chat: Bilder/Scans in PDFs per OCR mit auslesen (wie chat.oryn)
+      - PDF_EXTRACT_IMAGES=true
       # Modelle über die Oryn-API mit Key; angeboten nur die drei Basismodelle (ausgeblendet, siehe models.json)
       - ENABLE_OPENAI_API=true
       # 27.11.: Scout-Verbindung (qwen3.5:9b für Hintergrundaufgaben) entfernt, nur noch eine Verbindung
@@ -293,8 +319,8 @@ services:
       - DEFAULT_MODELS=staging-shop
       - DEFAULT_PINNED_MODELS=staging-shop,staging-technik
       # Nur die Tool-Server dieser Umgebung
-      - 'TOOL_SERVER_CONNECTIONS=[{"type":"openapi","url":"http://waeb-ops-shopware-staging:8000","path":"openapi.json","auth_type":"bearer","key":"${MCPO_STAGING_KEY}","config":{"enable":true},"info":{"id":"shopware-staging","name":"Shopware STAGING","description":"Shopware Admin API shopware-staging.geschenkkoerbe.ch"}},{"type":"mcp","url":"http://waeb-ops-loki-staging:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"loki-staging","name":"Logs STAGING","description":"Logs Staging-Shop und Server"}},{"type":"mcp","url":"http://waeb-ops-files-staging:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"files-staging","name":"Dateien STAGING","description":"Dateien unter shopware-staging.geschenkkoerbe.ch und logs (nur lesen)"}},{"type":"mcp","url":"http://waeb-ops-mysql-staging:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"mysql-staging","name":"MySQL STAGING","description":"Lesende SQL-Abfragen auf die Staging-Datenbank"}},{"type":"mcp","url":"http://waeb-ops-metrics:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"metrics","name":"Server-Metriken","description":"CPU, RAM, Disk und Netzwerk des Servers (nur lesen)"}}]'
-      - 'DEFAULT_MODEL_METADATA={"toolIds":["server:shopware-staging","server:mcp:loki-staging","server:mcp:files-staging","server:mcp:mysql-staging","server:mcp:metrics"]}'
+      - 'TOOL_SERVER_CONNECTIONS=[{"type":"openapi","url":"http://waeb-ops-shopware-staging:8000","path":"openapi.json","auth_type":"bearer","key":"${MCPO_STAGING_KEY}","config":{"enable":true},"info":{"id":"shopware-staging","name":"Shopware STAGING","description":"Shopware Admin API shopware-staging.geschenkkoerbe.ch"}},{"type":"mcp","url":"http://waeb-ops-loki-staging:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"loki-staging","name":"Logs STAGING","description":"Logs Staging-Shop und Server"}},{"type":"mcp","url":"http://waeb-ops-files-staging:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"files-staging","name":"Dateien STAGING","description":"Dateien unter shopware-staging.geschenkkoerbe.ch und logs (nur lesen)"}},{"type":"mcp","url":"http://waeb-ops-mysql-staging:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"mysql-staging","name":"MySQL STAGING","description":"Lesende SQL-Abfragen auf die Staging-Datenbank"}},{"type":"mcp","url":"http://waeb-ops-metrics:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"metrics","name":"Server-Metriken","description":"CPU, RAM, Disk und Netzwerk des Servers (nur lesen)"}},{"type":"mcp","url":"http://waeb-ops-memory-staging:8000/mcp","path":"","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"memory-staging","name":"Gedächtnis STAGING","description":"Notizen und Wissen ablegen, suchen und kategorisieren (eigene DB nur für STAGING)"}}]'
+      - 'DEFAULT_MODEL_METADATA={"toolIds":["server:shopware-staging","server:mcp:loki-staging","server:mcp:files-staging","server:mcp:mysql-staging","server:mcp:metrics","server:mcp:memory-staging"]}'
       - 'DEFAULT_MODEL_PARAMS={"function_calling":"native"}'
     ports:
       - "127.0.0.1:${WEBUI_STAGING_HOST_PORT:-3011}:8080"   # lokal: http://localhost:3011
@@ -315,7 +341,7 @@ services:
       proxy:
         aliases:
           - waeb-ops-webui-staging
-    depends_on: [loki-mcp-staging, files-mcp-staging, mysql-mcp-staging, shopware-mcp-staging, metrics-mcp]
+    depends_on: [loki-mcp-staging, files-mcp-staging, mysql-mcp-staging, shopware-mcp-staging, metrics-mcp, memory-mcp-staging]
     restart: unless-stopped
 
   # Spielt Modelle (models.json, nur Umgebung STAGING) und Skills in die STAGING-Instanz ein
@@ -368,6 +394,8 @@ services:
 volumes:
   open-webui:
   open-webui-staging:
+  memory-prod:      # Gedächtnis WAEB PROD
+  memory-staging:   # Gedächtnis WAEB STAGING
   grafana:
   npm-cache:
 

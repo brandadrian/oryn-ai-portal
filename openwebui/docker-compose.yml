@@ -37,6 +37,19 @@ services:
     networks:
       - proxy
 
+  # Persönliches Gedächtnis (save/search/list/delete), eigene SQLite-DB nur für chat.oryn (Volume memory_chat)
+  memory-chat:
+    build: ../memory-mcp
+    image: oryn-memory-mcp
+    restart: unless-stopped
+    environment:
+      - MEMORY_NAME=Gedächtnis chat.oryn
+      - MEMORY_DB=/data/memory.db
+    volumes:
+      - memory_chat:/data
+    networks:
+      - proxy
+
   # Spielt config.json ein (Verbindungen, Websuche, Tools, Modelle, Standardmodell); läuft bei jedem up einmal
   setup:
     image: ghcr.io/open-webui/open-webui:v0.13.5
@@ -57,6 +70,7 @@ services:
       - proxy
 
 volumes:
+  memory_chat:   # Gedächtnis chat.oryn (openwebui_memory_chat)
   data:
     external: true
     name: openwebui_data   # bestehendes Volume (Benutzer, Chats), stammt aus dem früheren homelab-proxy

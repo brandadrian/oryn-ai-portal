@@ -50,6 +50,8 @@ services:
     environment:
       - OLLAMA_URL=http://host.docker.internal:11434
       - LOKI_URL=http://host.docker.internal:3100
+      # 05.12.2026: Ollama-Bug #19696 (wsarecv bei grossen neuen Prompts, ~30 %), 4 statt 2 Wiederholungen; nach Ollama-Fix (PR #20111) wieder entfernen
+      - TOKENIZE_RETRIES=4
       # 28.11.-01.12.2026: 35B auf Karte 2 (abgelöst durch BALANCE_URLS)
       # - MODEL_ROUTES=qwen3.5:35b-a3b-q4-256k=http://host.docker.internal:11435
       # seit 01.12.2026: beide R9700 (split-dual, je 2 Slots, OLLAMA_NUM_PARALLEL=2), Lastverteilung im Meter
@@ -84,6 +86,8 @@ services:
       # Beide Karten zusammen (-Mode both): hier wieder :11434.
       - OLLAMA_URL=http://host.docker.internal:11434
       - LOKI_URL=http://host.docker.internal:3100
+      # 05.12.2026: Ollama-Bug #19696 (wsarecv bei grossen neuen Prompts, ~30 %), 4 statt 2 Wiederholungen; nach Ollama-Fix (PR #20111) wieder entfernen
+      - TOKENIZE_RETRIES=4
       - METER_GPU=scout
       # seit 01.12.2026: beide R9700 (split-dual, je 2 Slots, OLLAMA_NUM_PARALLEL=2), Lastverteilung im Meter
       # seit 05.12.2026 wieder split-dual (eine Instanz pro R9700, je 3 Slots), Meter verteilt

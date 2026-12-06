@@ -10,6 +10,7 @@ LLM-Backend für Oryn unter **Ubuntu** (brand-ubuntu). Getrennt vom Windows-Setu
 | Endpunkt | `http://host.docker.internal:11434/v1` | `http://host.docker.internal:11434/v1` |
 
 Der Server lauscht nur auf `172.17.0.1:11434` (Docker-Bridge), nicht im LAN. Extern wie unter Windows über Traefik/Oryn mit API-Key.
+`docker ps` zeigt bei PORTS nichts: Der Container nutzt `network_mode: host`, der Port wird in `radiance.yaml` gesetzt (`host: 172.17.0.1`, `port: 11434`).
 Container in Oryn brauchen `extra_hosts: ["host.docker.internal:host-gateway"]`.
 
 ## Betrieb

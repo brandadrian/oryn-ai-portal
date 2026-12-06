@@ -18,8 +18,13 @@ ls "$NAS" >/dev/null 2>&1 || { L "ABBRUCH: NAS nicht erreichbar ($NAS)"; exit 1;
 mkdir -p "$target" || { L "ABBRUCH: $target nicht anlegbar"; exit 1; }
 for n in "${!folders[@]}"; do src=${folders[$n]}
   [ -d "$src" ] || { L "SKIP $n"; continue; }
-  L "Ordner $n"; tar czf "$work/$n.tgz" --exclude=node_modules -C "$(dirname "$src")" "$(basename "$src")" 2>>"$log" || { failed+=("$n"); L "FEHLER tar $n"; }
+  L "Ordner $n"; tar czf "$work/$n.tgz" --exclude=node_modules --exclude=oryn-ai-portal/monitoring/data -C "$(dirname "$src")" "$(basename "$src")" 2>>"$log" || { failed+=("$n"); L "FEHLER tar $n"; }
 done
+# monitoring/data gehört Container-Benutzern (Grafana/Loki) -> per root-Container packen
+md=/home/brand/source/oryn-ai-portal/monitoring/data
+if [ -d "$md" ]; then
+  L "Monitoring-Daten"; docker run --rm -v "$md:/v:ro" -v "$work:/out" alpine:3.20 tar czf /out/monitoring-data.tgz -C /v . 2>>"$log" || { failed+=(monitoring-data); L "FEHLER monitoring-data"; }
+fi
 for v in "${volumes[@]}"; do
   docker volume inspect "$v" >/dev/null 2>&1 || { L "SKIP Volume $v (fehlt)"; continue; }
   running=$(docker ps -q --filter "volume=$v")

@@ -1,4 +1,4 @@
-# Nur Linux (brand-ubuntu): Backend ist radiance (../radiance-linux) auf :11434, eine Instanz über beide R9700.
+# Nur Linux (brand-ubuntu): Backend ist radiance (../linux/radiance) auf :11434, eine Instanz über beide R9700.
 # Kein Ollama-Balancing (/api/ps gibt es bei radiance nicht). Alte Modellnamen zeigen auf qwen4-q8-linux.
 # Start: docker compose -f docker-compose.yml -f docker-compose.linux.yml up -d
 x-linux-env: &linux-env

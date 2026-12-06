@@ -3,7 +3,7 @@
 # Ziel: //brandian/backup/oryn-linux/<yyyy-MM-dd_HHmm>/ (NAS per fstab-Automount unter /mnt/nas-backup)
 # Inhalt: repo-*.tgz (inkl. .env, keys, monitoring/data, ohne node_modules), vol-<name>.tgz (Docker-Volumes).
 # Container mit dem Volume werden kurz gestoppt (konsistente SQLite-DBs). Modelle werden nicht gesichert.
-# Läuft per systemd-Timer oryn-backup.timer (täglich 03:00), einrichten mit linux-host-setup.sh.
+# Läuft per systemd-Timer oryn-backup.timer (täglich 03:00), einrichten mit linux/scripts/linux-host-setup.sh.
 set -uo pipefail
 NAS=${NAS:-/mnt/nas-backup}; FOLDER=${FOLDER:-oryn-linux}; KEEP_DAYS=${KEEP_DAYS:-14}
 STAGING=${STAGING:-/home/brand/llm-linux/backup-staging}

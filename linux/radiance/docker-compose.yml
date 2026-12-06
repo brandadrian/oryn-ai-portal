@@ -1,5 +1,5 @@
 # radiance (Linux/ROCm) – Qwen4-35B-A3B Q8 auf beiden R9700, Port 11434 auf der Docker-Bridge.
-# Nur Linux. Das Windows-Setup (Ollama/Vulkan) liegt unter ../ollama und bleibt unberührt.
+# Nur Linux. Das Windows-Setup (Ollama/Vulkan) liegt unter ../../windows/ollama und bleibt unberührt.
 name: radiance-linux
 services:
   radiance:

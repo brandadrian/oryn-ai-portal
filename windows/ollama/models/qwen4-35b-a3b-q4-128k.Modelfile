@@ -21,7 +21,7 @@
 #   num_ctx 131072  128k Kontext
 #
 # ERSTELLEN
-#   ollama create qwen4:35b-a3b-q4-128k -f models/qwen4-35b-a3b-q4-128k.Modelfile
+#   ollama create qwen4:35b-a3b-q4-128k -f windows/ollama/models/qwen4-35b-a3b-q4-128k.Modelfile
 # ============================================================
 FROM qwen4:35b-a3b-q4_K_M
 

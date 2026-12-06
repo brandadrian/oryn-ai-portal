@@ -5,6 +5,8 @@ x-linux-env: &linux-env
   OLLAMA_URL: http://host.docker.internal:11434
   BALANCE_URLS: ""
   BALANCE_SAME_MODEL: "0"
+  MIN_TEMPERATURE: "0.6"   # Copilot schickt 0.1 -> Endlosschleifen bei Tool-Calls
+  LOOP_GUARD: "3"          # Hinweis ans Modell ab 3 gleichen Tool-Calls in Folge
   MODEL_ALIASES: qwen4:35b-a3b-q4-256k=qwen4-q8-linux,qwen4:35b-a3b-q4_K_M=qwen4-q8-linux,qwen4:35b-a3b-q4-128k=qwen4-q8-linux,qwen3.5:35b-a3b-q4-256k=qwen4-q8-linux
 services:
   meter:

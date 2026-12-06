@@ -1,0 +1,17 @@
+server:
+  host: 172.17.0.1
+  port: 11434
+  radiance-home: /opt/radiance/share/radiance:/rad-home
+  keep-alive-timeout: 120
+cards: all
+models:
+  qwen4-q8-linux:
+    aliases: [Qwen4, qwen4-radiance]
+    model: /models/qwen4/qwen4-35b-a3b-iq8r-df2.rad
+    tp: 2
+    max-num-seqs: 4
+    max-model-len: 262144
+    max-num-batched-tokens: 2048
+    kv-cache-dtype: i8
+    ngram-placement: disk
+    num-speculative-tokens: 3

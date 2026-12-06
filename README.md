@@ -23,6 +23,7 @@ DNS: IONOS-CNAME `*.oryn` → `brandadrian.internet-box.ch`, Zertifikate holt Tr
 - [System-Kontext](#system-kontext)
 - [Struktur](#struktur)
 - [Einrichten](#einrichten)
+- [Linux-Backend (Ubuntu, radiance)](#linux-backend-ubuntu-radiance)
 - [Erkenntnisse: Copilot, Cache und GPUs (2026-11-07)](#erkenntnisse-copilot-cache-und-gpus-2026-11-07)
 - [Dokumentation](#dokumentation)
 
@@ -83,6 +84,7 @@ ollama-monitor/  OllamaMonitor (.NET 10, ollama-monitor.slnx): Windows-Dienst f�
                  Dockerfile für den optionalen Container (ohne Hardware-Werte)
 openwebui/       Open WebUI: Chat und Modellverwaltung mit Login             → docs/openwebui.md
 model-manager/   Web-UI: Ollama-Modelle laden/entladen, https://management.oryn.brandadrian.com → model-manager/README.md
+radiance-linux/  Nur Ubuntu: radiance (ROCm, Qwen4 Q8 auf beiden R9700), Port 11434  → radiance-linux/README.md
 docs/            Detail-Dokumentation
 ```
 
@@ -123,6 +125,39 @@ Voraussetzungen: Ollama nativ unter Windows, Docker Desktop, laufender [oryn-gat
 
 Nach dem ersten `docker compose up` prüfen, ob die Container in beiden Netzen hängen (`docker inspect <name>`).
 Docker Desktop hängt beim ersten Start manchmal nur ein Netz an, dann `docker compose up -d --force-recreate`.
+
+## Linux-Backend (Ubuntu, radiance)
+
+Seit 2026-12-06 gibt es auf dem Dual-Boot-Ubuntu (brand-ubuntu) ein eigenes LLM-Backend, getrennt vom Windows-Setup.
+Details, Betrieb und Benchmark: [radiance-linux/README.md](radiance-linux/README.md).
+
+| | Windows | Linux |
+|---|---|---|
+| Engine | Ollama (Vulkan), 1 Karte | radiance 2.5.0 (Docker, ROCm), beide R9700 (TP2) |
+| Modell / ID | Q4_K_M, `qwen4:35b-a3b-q4-256k` | Q8, `qwen4-q8-linux` (Alias `Qwen4`) |
+| Endpunkt aus Docker | `http://host.docker.internal:11434/v1` | gleich, Container braucht `extra_hosts: ["host.docker.internal:host-gateway"]` |
+| Prefill 31k / Decode | ~3.100 / ~100 t/s | ~5.840 / ~235 t/s |
+
+Für Oryn unter Linux nur `MODEL_IDS_JSON` auf `qwen4-q8-linux` setzen. radiance lauscht nur auf `172.17.0.1:11434` (Docker-Bridge, `network_mode: host`, daher zeigt `docker ps` keine PORTS). Von aussen wie unter Windows über Traefik + API-Key.
+Docker-UI: Portainer, https://localhost:9443 (siehe oryn-gateway `portainer/`).
+
+Starten unter Linux (Reihenfolge, nach `docker network create proxy` und oryn-gateway):
+
+```bash
+cd monitoring && docker compose -f docker-compose.yml -f docker-compose.linux.yml up -d
+cd ../api    && docker compose -f docker-compose.yml -f docker-compose.linux.yml up -d
+```
+
+Die `*.linux.yml`-Overrides binden Loki/Prometheus nur an die Docker-Bridge und Grafana an localhost (keine Windows-Firewall davor) und leiten im Meter alle alten Qwen4-Namen auf `qwen4-q8-linux` um. Clients mit `qwen4:35b-a3b-q4-256k` laufen also unverändert weiter.
+
+### Dauerbetrieb unter Linux
+
+Einmalig: `sudo bash scripts/linux-host-setup.sh` (fragt NAS-Benutzer und -Passwort ab). Danach gilt:
+
+- Kein Suspend/Ruhezustand (systemd-Targets maskiert, GNOME-Bereitschaft aus); der Bildschirm darf ausgehen.
+- Boot: Ubuntu startet ohne Eingabe, Windows steht 5 s im GRUB-Menü. Einmalig in Windows starten: App „Neustart in Windows“ (setzt `efibootmgr --bootnext`, danach wieder Ubuntu).
+- Backup: `scripts/backup-to-nas.sh` per `oryn-backup.timer` täglich 03:00 nach `//brandian/backup/oryn-linux/<Datum>` (14 Tage). Gesichert werden beide Repos inkl. `.env`/keys sowie die Volumes von chat.oryn, waeb-operations und Memory. NAS-Mount unter `/mnt/nas-backup` (fstab-Automount, Zugangsdaten in `/etc/oryn-nas.cred`).
+  Manuell: `sudo systemctl start oryn-backup.service`, Logs: `~/llm-linux/backup-staging/logs/` und auf dem NAS unter `oryn-linux/logs/`.
 
 ## Erkenntnisse: Copilot, Cache und GPUs (2026-11-07)
 
@@ -237,4 +272,5 @@ Faustformel: `VRAM ≈ Gewichte + KV-Cache + ca. 1–2 GB Overhead`
 | Modelle: welche, wofür, Benchmarks, GPU-Planung | [docs/models.md](docs/models.md) |
 | Monitoring: Dashboards, OllamaMonitor-Dienst, öffentliches Grafana | [docs/monitoring.md](docs/monitoring.md) |
 | Open WebUI: Chat, Modelle verwalten, Benutzer | [docs/openwebui.md](docs/openwebui.md) |
+| Linux-Backend: radiance auf Ubuntu, Benchmark Linux vs. Windows | [radiance-linux/README.md](radiance-linux/README.md) |
 | Basics: Instructions/Skills/Agents, Modelfile-SYSTEM, num_ctx, Performance | [docs/basics.md](docs/basics.md) |

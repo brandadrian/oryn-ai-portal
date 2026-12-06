@@ -1,0 +1,27 @@
+# radiance (Linux/ROCm) – Qwen4-35B-A3B Q8 auf beiden R9700, Port 11434 auf der Docker-Bridge.
+# Nur Linux. Das Windows-Setup (Ollama/Vulkan) liegt unter ../ollama und bleibt unberührt.
+name: radiance-linux
+services:
+  radiance:
+    image: stilldeadcode/radiance:2.5.0
+    container_name: radiance-linux
+    restart: unless-stopped
+    network_mode: host
+    init: true
+    environment:
+      ROCR_VISIBLE_DEVICES: "0,1"
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    group_add:
+      - "990"   # render
+      - "44"    # video
+    security_opt:
+      - seccomp=unconfined
+    ulimits:
+      memlock: -1
+    volumes:
+      - ${RADIANCE_MODELS:-/home/brand/llm-linux/models}/rad:/models:ro
+      - ${RADIANCE_MODELS:-/home/brand/llm-linux/models}/rad-home-qwen4:/rad-home
+      - ./radiance.yaml:/etc/radiance.yaml:ro
+    command: ["--config", "/etc/radiance.yaml"]

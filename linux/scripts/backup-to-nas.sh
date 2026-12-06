@@ -1,11 +1,11 @@
 #!/bin/bash
 # Linux-Gegenstück zu backup-to-nas.ps1: sichert den Oryn-Stack aufs Synology-NAS.
-# Ziel: //brandian/backup/oryn-linux/<yyyy-MM-dd_HHmm>/ (NAS per fstab-Automount unter /mnt/nas-backup)
+# Ziel: //brandian/adrian/backup/oryn-linux/<yyyy-MM-dd_HHmm>/ (NAS per fstab-Automount unter /mnt/nas-backup)
 # Inhalt: repo-*.tgz (inkl. .env, keys, monitoring/data, ohne node_modules), vol-<name>.tgz (Docker-Volumes).
 # Container mit dem Volume werden kurz gestoppt (konsistente SQLite-DBs). Modelle werden nicht gesichert.
 # Läuft per systemd-Timer oryn-backup.timer (täglich 03:00), einrichten mit linux/scripts/linux-host-setup.sh.
 set -uo pipefail
-NAS=${NAS:-/mnt/nas-backup}; FOLDER=${FOLDER:-oryn-linux}; KEEP_DAYS=${KEEP_DAYS:-14}
+NAS=${NAS:-/mnt/nas-backup}; FOLDER=${FOLDER:-backup/oryn-linux}; KEEP_DAYS=${KEEP_DAYS:-14}
 STAGING=${STAGING:-/home/brand/llm-linux/backup-staging}
 stamp=$(date +%Y-%m-%d_%H%M); work=$STAGING/$stamp; target=$NAS/$FOLDER
 mkdir -p "$work" "$STAGING/logs"; log=$STAGING/logs/$stamp.log

@@ -1,0 +1,41 @@
+# radiance-linux
+
+LLM-Backend für Oryn unter **Ubuntu** (brand-ubuntu). Getrennt vom Windows-Setup (`../ollama`, Ollama/Vulkan).
+
+| | Linux (dieser Ordner) | Windows |
+|---|---|---|
+| Engine | radiance 2.5.0 (Docker, ROCm) | Ollama (Vulkan) |
+| Modell | Qwen4-35B-A3B **Q8** (IQ8R), beide R9700 (TP2), Drafter 3 | Qwen4-35B-A3B Q4_K_M, 1 Karte |
+| Modell-ID | `qwen4-q8-linux` (Aliase `Qwen4`, `qwen4-radiance`) | `qwen4:35b-a3b-q4-256k` |
+| Endpunkt | `http://host.docker.internal:11434/v1` | `http://host.docker.internal:11434/v1` |
+
+Der Server lauscht nur auf `172.17.0.1:11434` (Docker-Bridge), nicht im LAN. Extern wie unter Windows über Traefik/Oryn mit API-Key.
+Container in Oryn brauchen `extra_hosts: ["host.docker.internal:host-gateway"]`.
+
+## Betrieb
+```
+docker compose up -d        # starten (startet danach automatisch mit)
+docker compose down         # stoppen
+curl 172.17.0.1:11434/health
+```
+
+## Modell (nicht im Repo, 54 GB)
+Liegt unter `/home/brand/llm-linux/models` (anpassbar über `RADIANCE_MODELS`).
+```
+hf download StillDeadcode/qwen4-35b-a3b-iq8r-rtn --local-dir /home/brand/llm-linux/models/rad/qwen4
+```
+
+## Hinweise
+- `ngram-placement: disk`: Die N-Gram-Tabelle (19 GiB) würde im RAM gepinnt, bei 32 GB RAM zu knapp.
+- Karte 2 hängt an PCIe 4.0 x4 (Chipsatz-Slot) und bremst den Prefill auf etwa die Hälfte von doug.sh (~11.800 t/s).
+
+## Benchmark 2026-12-06 (Prefill 31k / Decode)
+| Setup | Prefill | Decode |
+|---|---|---|
+| Windows Ollama Vulkan Q4, 1 Karte | ~3.100 t/s | ~100 t/s |
+| Linux Ollama Vulkan Q4, identische Settings | 3.310 t/s | 85–93 t/s |
+| Linux llama.cpp ROCm Q4, 1 Karte | 3.317 t/s | 69 t/s |
+| **Linux radiance Q8, TP2, Drafter 3** | **5.840 t/s** | **~235 t/s** |
+| Linux radiance Q8, TP2, Drafter aus | 5.870 t/s | 161 t/s |
+
+Skripte: `bench/radbench.py pp|tg <ctx,...>`, `bench/chat.py`, `bench/ollbench.py`.

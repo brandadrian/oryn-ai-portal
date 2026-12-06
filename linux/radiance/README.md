@@ -28,6 +28,7 @@ hf download StillDeadcode/qwen4-35b-a3b-iq8r-rtn --local-dir /home/brand/llm-lin
 
 ## Hinweise
 - `ngram-placement: disk`: Die N-Gram-Tabelle (19 GiB) würde im RAM gepinnt, bei 32 GB RAM zu knapp.
+- `iommu=pt` (über `linux/scripts/linux-host-setup.sh`): spart die IOMMU-Übersetzung beim Datenaustausch der Karten über den Host-RAM, laut radiance 10–21 % Prefill.
 - Karte 2 hängt an PCIe 4.0 x4 (Chipsatz-Slot) und bremst den Prefill auf etwa die Hälfte von doug.sh (~11.800 t/s).
 
 ## Benchmark 2026-12-06 (Prefill 31k / Decode)
@@ -37,6 +38,7 @@ hf download StillDeadcode/qwen4-35b-a3b-iq8r-rtn --local-dir /home/brand/llm-lin
 | Linux Ollama Vulkan Q4, identische Settings | 3.310 t/s | 85–93 t/s |
 | Linux llama.cpp ROCm Q4, 1 Karte | 3.317 t/s | 69 t/s |
 | **Linux radiance Q8, TP2, Drafter 3** | **5.840 t/s** | **~235 t/s** |
+| Linux radiance Q8, TP2, Drafter 3, mit `iommu=pt` | 6.150 t/s (auch bei 128k) | ~206 t/s (live) |
 | Linux radiance Q8, TP2, Drafter aus | 5.870 t/s | 161 t/s |
 
 Skripte: `bench/radbench.py pp|tg <ctx,...>`, `bench/chat.py`, `bench/ollbench.py`.

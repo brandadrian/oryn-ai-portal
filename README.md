@@ -156,8 +156,9 @@ Die `*.linux.yml`-Overrides binden Loki/Prometheus nur an die Docker-Bridge und 
 Einmalig: `sudo bash linux/scripts/linux-host-setup.sh` (fragt NAS-Benutzer und -Passwort ab). Danach gilt:
 
 - Kein Suspend/Ruhezustand (systemd-Targets maskiert, GNOME-Bereitschaft aus); der Bildschirm darf ausgehen.
+- Kernel-Parameter `iommu=pt`: GPU-Zugriffe auf den Host-RAM ohne IOMMU-Übersetzung. Die beiden Karten tauschen sich über den RAM aus (kein P2P, Karte 2 im Chipsatz-Slot x4), radiance nennt 10–21 % mehr Prefill. Etwas weniger DMA-Schutz, für den Heim-PC unkritisch. Rückgängig: Zeile in `/etc/default/grub.d/99-oryn.cfg` löschen, `sudo update-grub`, Neustart.
 - Boot: Ubuntu startet ohne Eingabe, Windows steht 5 s im GRUB-Menü. Einmalig in Windows starten: App „Neustart in Windows“ (setzt `efibootmgr --bootnext`, danach wieder Ubuntu).
-- Backup: `linux/scripts/backup-to-nas.sh` per `oryn-backup.timer` täglich 03:00 nach `//brandian/backup/oryn-linux/<Datum>` (14 Tage). Gesichert werden beide Repos inkl. `.env`/keys sowie die Volumes von chat.oryn, waeb-operations und Memory. NAS-Mount unter `/mnt/nas-backup` (fstab-Automount, Zugangsdaten in `/etc/oryn-nas.cred`).
+- Backup: `linux/scripts/backup-to-nas.sh` per `oryn-backup.timer` täglich 03:00 nach `//brandian/adrian/backup/oryn-linux/<Datum>` (14 Tage). Gesichert werden beide Repos inkl. `.env`/keys sowie die Volumes von chat.oryn, waeb-operations und Memory. NAS-Mount unter `/mnt/nas-backup` (fstab-Automount, Zugangsdaten in `/etc/oryn-nas.cred`).
   Manuell: `sudo systemctl start oryn-backup.service`, Logs: `~/llm-linux/backup-staging/logs/` und auf dem NAS unter `oryn-linux/logs/`.
 
 ## Erkenntnisse: Copilot, Cache und GPUs (2026-11-07)

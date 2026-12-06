@@ -8,7 +8,7 @@ U=brand; REPO=/home/$U/source/oryn-ai-portal
 echo "== 1. Kein Suspend/Ruhezustand"
 systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target >/dev/null
 
-echo "== 2. Boot: Ubuntu zuerst, GRUB-Menü 5 s mit Windows"
+echo "== 2. Boot: Ubuntu zuerst, GRUB-Menü 5 s mit Windows, iommu=pt"
 UB=$(efibootmgr | sed -n 's/^Boot\([0-9A-F]\{4\}\)\* Ubuntu.*/\1/p' | head -1)
 WIN=$(efibootmgr | sed -n 's/^Boot\([0-9A-F]\{4\}\)\* Windows Boot Manager.*/\1/p' | head -1)
 REST=$(efibootmgr | sed -n 's/^BootOrder: //p' | tr ',' '\n' | grep -vxE "$UB|$WIN" | paste -sd, -)
@@ -18,6 +18,8 @@ GRUB_TIMEOUT_STYLE=menu
 GRUB_TIMEOUT=5
 GRUB_DISABLE_OS_PROBER=false
 GRUB_RECORDFAIL_TIMEOUT=5
+# IOMMU-Passthrough: GPU-Zugriffe auf Host-RAM ohne Übersetzung (radiance: 10-21 % mehr Prefill, kein P2P bei x4-Slot)
+GRUB_CMDLINE_LINUX_DEFAULT="\$GRUB_CMDLINE_LINUX_DEFAULT iommu=pt"
 CFG
 apt-get install -y -qq os-prober cifs-utils >/dev/null
 update-grub 2>&1 | grep -iE 'windows|found' || true
@@ -57,4 +59,5 @@ WantedBy=timers.target
 UNIT
 systemctl daemon-reload; systemctl enable --now oryn-backup.timer >/dev/null
 ls /mnt/nas-backup >/dev/null && echo "NAS ok" || echo "NAS NICHT erreichbar – Zugangsdaten in $CRED prüfen"
+echo "iommu=pt wirkt nach dem nächsten Neustart (prüfen: grep -o iommu=pt /proc/cmdline)"
 echo "Fertig. Test-Backup: sudo systemctl start oryn-backup.service"

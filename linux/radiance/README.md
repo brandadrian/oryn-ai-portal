@@ -28,6 +28,7 @@ hf download StillDeadcode/qwen4-35b-a3b-iq8r-rtn --local-dir /home/brand/llm-lin
 
 ## Hinweise
 - `ngram-placement: disk`: Die N-Gram-Tabelle (19 GiB) würde im RAM gepinnt, bei 32 GB RAM zu knapp.
+- `iommu=pt` (über `linux/scripts/linux-host-setup.sh`): spart die IOMMU-Übersetzung beim Datenaustausch der Karten über den Host-RAM, laut radiance 10–21 % Prefill.
 - Karte 2 hängt an PCIe 4.0 x4 (Chipsatz-Slot) und bremst den Prefill auf etwa die Hälfte von doug.sh (~11.800 t/s).
 
 ## Benchmark 2026-12-06 (Prefill 31k / Decode)

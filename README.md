@@ -141,6 +141,15 @@ Details, Betrieb und Benchmark: [radiance-linux/README.md](radiance-linux/README
 Für Oryn unter Linux nur `MODEL_IDS_JSON` auf `qwen4-q8-linux` setzen. radiance lauscht nur auf `172.17.0.1:11434` (Docker-Bridge, `network_mode: host`, daher zeigt `docker ps` keine PORTS). Von aussen wie unter Windows über Traefik + API-Key.
 Docker-UI: Portainer, https://localhost:9443 (siehe oryn-gateway `portainer/`).
 
+Starten unter Linux (Reihenfolge, nach `docker network create proxy` und oryn-gateway):
+
+```bash
+cd monitoring && docker compose -f docker-compose.yml -f docker-compose.linux.yml up -d
+cd ../api    && docker compose -f docker-compose.yml -f docker-compose.linux.yml up -d
+```
+
+Die `*.linux.yml`-Overrides binden Loki/Prometheus nur an die Docker-Bridge und Grafana an localhost (keine Windows-Firewall davor) und leiten im Meter alle alten Qwen4-Namen auf `qwen4-q8-linux` um. Clients mit `qwen4:35b-a3b-q4-256k` laufen also unverändert weiter.
+
 ## Erkenntnisse: Copilot, Cache und GPUs (2026-11-07)
 
 Anlass: GitHub Copilot (Incident-Analysen mit Loki/ES/GitLab/Prometheus) wartete minutenlang und brach ab.

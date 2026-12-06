@@ -151,6 +151,8 @@ cd ../api    && docker compose -f docker-compose.yml -f docker-compose.linux.yml
 
 Die `*.linux.yml`-Overrides binden Loki/Prometheus nur an die Docker-Bridge und Grafana an localhost (keine Windows-Firewall davor) und leiten im Meter alle alten Qwen4-Namen auf `qwen4-q8-linux` um. Clients mit `qwen4:35b-a3b-q4-256k` laufen also unverändert weiter.
 
+WAEB Operations unter Linux: `waeb-operations/keys/id_key` und `known_hosts` brauchen `chmod 644`. Das Files-MCP läuft im Container als `nobody` und kann den Key sonst nicht lesen (unter Windows egal).
+
 ### Dauerbetrieb unter Linux
 
 Einmalig: `sudo bash linux/scripts/linux-host-setup.sh` (fragt NAS-Benutzer und -Passwort ab). Danach gilt:

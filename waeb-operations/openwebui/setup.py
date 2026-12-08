@@ -138,3 +138,11 @@ for skill_id in sorted(os.listdir(SKILLS_DIR)):
     exists = call(f"/api/v1/skills/id/{skill_id}", token=token)[0] == 200
     status, res = call(f"/api/v1/skills/id/{skill_id}/update" if exists else "/api/v1/skills/create", skill, token)
     print(f"Skill {skill_id}: {('aktualisiert' if exists else 'angelegt') if status == 200 else f'Fehler {status} {res}'}")
+
+
+# Programmatic Tool Calling (ab Open WebUI 0.14): das Modell kombiniert mehrere Tool-Aufrufe in einem kleinen Python-Programm
+status, chatcfg = call("/api/v1/chats/config", token=token)
+if status == 200 and isinstance(chatcfg, dict) and "ENABLE_PROGRAMMATIC_TOOL_CALLING" in chatcfg:
+    chatcfg["ENABLE_PROGRAMMATIC_TOOL_CALLING"] = True
+    status, chatcfg = call("/api/v1/chats/config", chatcfg, token)
+    print(f"Programmatic Tool Calling: {'ok' if status == 200 else f'Fehler {status} {chatcfg}'}")

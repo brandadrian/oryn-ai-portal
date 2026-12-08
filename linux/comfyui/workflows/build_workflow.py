@@ -20,27 +20,27 @@ NEGATIVE = ("blurry, low quality, distorted face, deformed hands, extra limbs, s
 NODES = {
     1:  ("UnetLoaderGGUF", {"unet_name": f"Wan2.2-T2V-A14B-HighNoise-{QUANT}.gguf"}, "Wan 2.2 High Noise", (0, 0)),
     2:  ("UnetLoaderGGUF", {"unet_name": f"Wan2.2-T2V-A14B-LowNoise-{QUANT}.gguf"}, "Wan 2.2 Low Noise", (0, 140)),
-    3:  ("LoraLoaderModelOnly", {"model": (1, 0), "lora_name": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors", "strength_model": 1.0}, "Lightning 4 Schritte (high)", (380, 0)),
-    4:  ("LoraLoaderModelOnly", {"model": (2, 0), "lora_name": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors", "strength_model": 1.0}, "Lightning 4 Schritte (low)", (380, 140)),
-    5:  ("ModelSamplingSD3", {"model": (3, 0), "shift": 5.0}, None, (760, 0)),
-    6:  ("ModelSamplingSD3", {"model": (4, 0), "shift": 5.0}, None, (760, 140)),
+    3:  ("LoraLoaderModelOnly", {"model": (1, 0), "lora_name": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors", "strength_model": 1.0}, "Lightning 4 Schritte (high)", (360, 0)),
+    4:  ("LoraLoaderModelOnly", {"model": (2, 0), "lora_name": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors", "strength_model": 1.0}, "Lightning 4 Schritte (low)", (360, 140)),
+    5:  ("ModelSamplingSD3", {"model": (3, 0), "shift": 5.0}, None, (720, 0)),
+    6:  ("ModelSamplingSD3", {"model": (4, 0), "shift": 5.0}, None, (720, 140)),
     7:  ("CLIPLoader", {"clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors", "type": "wan", "device": "cpu"}, "Text-Encoder (CPU, spart 6,4 GB VRAM)", (0, 300)),
-    8:  ("CLIPTextEncode", {"text": PROMPT, "clip": (7, 0)}, "Prompt (positiv)", (380, 300)),
-    9:  ("CLIPTextEncode", {"text": NEGATIVE, "clip": (7, 0)}, "Prompt (negativ)", (380, 560)),
+    8:  ("CLIPTextEncode", {"text": PROMPT, "clip": (7, 0)}, "Prompt (positiv)", (360, 300)),
+    9:  ("CLIPTextEncode", {"text": NEGATIVE, "clip": (7, 0)}, "Prompt (negativ)", (360, 560)),
     10: ("VAELoader", {"vae_name": "wan_2.1_vae.safetensors"}, None, (0, 460)),
     # 832x480, 81 Frames = 5 s bei 16 fps
     11: ("EmptyHunyuanLatentVideo", {"width": 832, "height": 480, "length": 81, "batch_size": 1}, "Grösse und Länge", (0, 600)),
     12: ("KSamplerAdvanced", {"model": (5, 0), "add_noise": "enable", "noise_seed": 42, "steps": 4, "cfg": 1.0,
                               "sampler_name": "euler", "scheduler": "simple", "positive": (8, 0), "negative": (9, 0),
                               "latent_image": (11, 0), "start_at_step": 0, "end_at_step": 2,
-                              "return_with_leftover_noise": "enable"}, "Sampler 1 (High Noise)", (1140, 0)),
+                              "return_with_leftover_noise": "enable"}, "Sampler 1 (High Noise)", (1080, 0)),
     13: ("KSamplerAdvanced", {"model": (6, 0), "add_noise": "disable", "noise_seed": 0, "steps": 4, "cfg": 1.0,
                               "sampler_name": "euler", "scheduler": "simple", "positive": (8, 0), "negative": (9, 0),
                               "latent_image": (12, 0), "start_at_step": 2, "end_at_step": 10000,
-                              "return_with_leftover_noise": "disable"}, "Sampler 2 (Low Noise)", (1500, 0)),
-    14: ("VAEDecode", {"samples": (13, 0), "vae": (10, 0)}, None, (1860, 0)),
-    15: ("CreateVideo", {"images": (14, 0), "fps": 16.0}, None, (1860, 120)),
-    16: ("SaveVideo", {"video": (15, 0), "filename_prefix": "video/wan_action", "format": "auto", "codec": "auto"}, None, (2100, 0)),
+                              "return_with_leftover_noise": "disable"}, "Sampler 2 (Low Noise)", (1420, 0)),
+    14: ("VAEDecode", {"samples": (13, 0), "vae": (10, 0)}, None, (1760, 0)),
+    15: ("CreateVideo", {"images": (14, 0), "fps": 16.0}, None, (1760, 120)),
+    16: ("SaveVideo", {"video": (15, 0), "filename_prefix": "video/wan_action", "format": "auto", "codec": "auto"}, None, (1760, 420)),
 }
 
 def is_link(v): return isinstance(v, tuple)
@@ -97,7 +97,9 @@ def ui(info):
         l[4] = next(i for i, s in enumerate(tgt["inputs"]) if s.get("link") == l[0])
     for i, n in enumerate(sorted(nodes, key=lambda n: n["id"])): n["order"] = i
     return {"last_node_id": max(NODES), "last_link_id": link_id, "nodes": nodes, "links": links, "groups": [],
-            "config": {}, "extra": {}, "version": 0.4}
+            "config": {},
+            # beim Öffnen 75 % Zoom: darunter zeichnet ComfyUI Knoten ohne Text (sieht leer aus)
+            "extra": {"ds": {"scale": 0.75, "offset": [520, 120]}}, "version": 0.4}
 
 if __name__ == "__main__":
     src = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8188"

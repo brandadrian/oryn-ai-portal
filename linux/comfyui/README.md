@@ -67,7 +67,7 @@ Modelle (`download-models.sh`, `QUANT=Q6_K` für etwas mehr Qualität, +2,4 GB):
 
 ## Workflow
 
-`workflows/wan22-t2v-action.json` liegt nach der Installation in ComfyUI unter **Workflow → Öffnen**
+`workflows/wan22-t2v-action.json` liegt nach der Installation in ComfyUI in der linken Leiste unter **Workflows**
 (oder Datei ins Fenster ziehen). Nur den grünen Prompt ändern und **Ausführen** drücken.
 
 - 832×480, 81 Frames = 5 s bei 16 fps, Seed zufällig. 720p (1280×720) geht, dauert etwa 2,5× so lange.

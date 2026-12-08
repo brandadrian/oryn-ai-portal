@@ -38,7 +38,7 @@ YAML
 
 # 4) Workflows in die ComfyUI-Bibliothek (Menü Workflow > Öffnen)
 mkdir -p ComfyUI/user/default/workflows
-cp "$HERE"/workflows/*.json ComfyUI/user/default/workflows/
+cp "$HERE"/workflows/wan22-t2v-action.json ComfyUI/user/default/workflows/
 
 # 5) Modelle
 [[ -n "${SKIP_MODELS:-}" ]] || MODELS_DIR="$MODELS_DIR" "$HERE/download-models.sh"

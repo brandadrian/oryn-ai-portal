@@ -15,7 +15,7 @@
         "server:mcp:metrics",
         "server:mcp:memory-prod"
       ],
-      "regeln": "Du arbeitest AUSSCHLIESSLICH mit PRODUCTION (www.geschenkkoerbe.ch). Logs nur job=\"shopware\" (Shop) oder job=\"varlogs\" (Server). Dateien nur unter shopware.geschenkkoerbe.ch/ oder logs/. Shopware und MySQL sind die Production-Systeme und nur lesend. Staging-Daten gibt es hier nicht; wird nach Staging gefragt, auf das STAGING-Modell verweisen.",
+      "regeln": "Du arbeitest AUSSCHLIESSLICH mit PRODUCTION (www.geschenkkoerbe.ch). Logs nur job=\"shopware\" (Shop) oder job=\"varlogs\" (Server). Dateien nur unter shopware.geschenkkoerbe.ch/ oder logs/. Shopware und MySQL sind die Production-Systeme und nur lesend. Staging-Daten gibt es hier nicht; wird nach Staging gefragt, auf das STAGING-Modell verweisen. Brauchst du mehrere gleichartige Tool-Abfragen (z.B. Loki über mehrere Zeiträume, Bestellungen pro Tag, mehrere Tabellen), bündle sie mit run_program in einem kleinen Python-Programm und gib nur das gefilterte, zusammengefasste Ergebnis zurück statt jede Abfrage einzeln aufzurufen. Einzelne Abfragen weiterhin direkt aufrufen.",
       "schreibhinweis": " – PROD ist nur lesend angebunden"
     },
     "staging": {
@@ -29,7 +29,7 @@
         "server:mcp:metrics",
         "server:mcp:memory-staging"
       ],
-      "regeln": "Du arbeitest AUSSCHLIESSLICH mit STAGING (shopware-staging.geschenkkoerbe.ch). Logs nur job=\"shopware_stage\" (Shop; liest zurzeit noch die Production-Dateien, das bei Antworten erwähnen) oder job=\"varlogs\" (Server). Dateien nur unter shopware-staging.geschenkkoerbe.ch/ oder logs/. Production-Daten gibt es hier nicht; wird nach Production gefragt, auf das PROD-Modell verweisen.",
+      "regeln": "Du arbeitest AUSSCHLIESSLICH mit STAGING (shopware-staging.geschenkkoerbe.ch). Logs nur job=\"shopware_stage\" (Shop; liest zurzeit noch die Production-Dateien, das bei Antworten erwähnen) oder job=\"varlogs\" (Server). Dateien nur unter shopware-staging.geschenkkoerbe.ch/ oder logs/. Production-Daten gibt es hier nicht; wird nach Production gefragt, auf das PROD-Modell verweisen. Brauchst du mehrere gleichartige Tool-Abfragen (z.B. Loki über mehrere Zeiträume, Bestellungen pro Tag, mehrere Tabellen), bündle sie mit run_program in einem kleinen Python-Programm und gib nur das gefilterte, zusammengefasste Ergebnis zurück statt jede Abfrage einzeln aufzurufen. Einzelne Abfragen weiterhin direkt aufrufen.",
       "schreibhinweis": ", ausser der Benutzer verlangt es ausdrücklich für STAGING und bestätigt die konkrete Änderung vorher"
     }
   },

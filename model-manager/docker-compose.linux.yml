@@ -1,0 +1,39 @@
+# Model-Manager unter Linux (brand-ubuntu): kein Ollama, nur der GPU-Modus-Schalter Chat (radiance) / Video (ComfyUI).
+# Start (im Ordner model-manager/):  docker compose -f docker-compose.linux.yml up -d --build
+#   https://management.oryn.brandadrian.com   https://management.localhost (lokal)
+# Host-Seite: linux/comfyui/install.sh (gpu-mode.sh + systemd-Units), siehe linux/comfyui/README.md
+name: model-manager
+
+services:
+  model-manager:
+    build: .
+    image: oryn-model-manager
+    container_name: model-manager
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - Manager__OllamaUrl=          # leer: Ollama-Karten ausgeblendet (radiance hat keine Ollama-API)
+      - Manager__ScoutUrl=
+      - Manager__ModelsDir=/models
+      - Manager__GpuModeDir=/gpumode
+      - Manager__ComfyUrl=${COMFY_URL:-http://brand-ubuntu:8188}
+    volumes:
+      - ../windows/ollama/models:/models:ro
+      - ${HOME}/.local/state/oryn/gpu-mode:/gpumode
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.model-manager.rule=Host(`management.oryn.brandadrian.com`)
+      - traefik.http.routers.model-manager.entrypoints=websecure
+      - traefik.http.routers.model-manager.tls.certresolver=le
+      - traefik.http.routers.model-manager.service=model-manager
+      - traefik.http.routers.model-manager-local.rule=Host(`management.localhost`)
+      - traefik.http.routers.model-manager-local.entrypoints=websecure
+      - traefik.http.routers.model-manager-local.tls=true
+      - traefik.http.routers.model-manager-local.service=model-manager
+      - traefik.http.services.model-manager.loadbalancer.server.port=8080
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

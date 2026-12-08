@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\ModelManager.Core\ModelManager.Core.csproj" />
+    <ProjectReference Include="..\..\src\ModelManager.Adapters.Ollama\ModelManager.Adapters.Ollama.csproj" />
   </ItemGroup>
 
 </Project>

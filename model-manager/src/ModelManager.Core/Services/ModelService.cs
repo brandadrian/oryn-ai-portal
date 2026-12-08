@@ -8,6 +8,7 @@ public sealed class ModelService(IOllamaInstances instances, IOptions<ModelManag
     /// <summary>Configured models first (in file order), then other installed models.</summary>
     public async Task<IReadOnlyList<ModelStatus>> GetModelsAsync(CancellationToken ct)
     {
+        if (instances.Names.Count == 0) return [];
         var configured = ModelfileReader.ReadDirectory(options.Value.ModelsDir);
         // all instances share the model directory: installed list from main
         var installed = await instances.Get(Instances.Main).GetInstalledAsync(ct);

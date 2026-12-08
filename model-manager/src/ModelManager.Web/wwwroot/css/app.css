@@ -30,3 +30,10 @@ button:disabled { opacity:.45; cursor:default; }
 button.restart { width:100%; margin-top:10px; background:transparent; color:var(--muted); }
 .msg { margin-top:12px; font-size:13px; min-height:18px; }
 .msg.err { color:var(--danger); }
+.gpu-mode { margin-bottom:22px; }
+.gpu-mode[hidden], #ollama[hidden] { display:none; }
+.segmented { display:flex; gap:8px; margin-bottom:10px; }
+.segmented button { display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; }
+.segmented button.on { border-color:var(--ok); box-shadow:0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
+a.comfy { display:block; margin-top:10px; padding:10px; text-align:center; border-radius:8px; background:var(--accent); color:#fff; text-decoration:none; font-weight:500; }
+a.comfy[hidden] { display:none; }

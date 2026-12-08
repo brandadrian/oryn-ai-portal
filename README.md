@@ -24,6 +24,7 @@ DNS: IONOS-CNAME `*.oryn` → `brandadrian.internet-box.ch`, Zertifikate holt Tr
 - [Struktur](#struktur)
 - [Einrichten](#einrichten)
 - [Linux-Backend (Ubuntu, radiance)](#linux-backend-ubuntu-radiance)
+  - [Video (ComfyUI + Wan 2.2) und GPU-Modus](#video-comfyui--wan-22-und-gpu-modus)
 - [Erkenntnisse: Copilot, Cache und GPUs (2026-11-07)](#erkenntnisse-copilot-cache-und-gpus-2026-11-07)
 - [Dokumentation](#dokumentation)
 
@@ -150,6 +151,14 @@ cd ../api    && docker compose -f docker-compose.yml -f docker-compose.linux.yml
 ```
 
 Die `*.linux.yml`-Overrides binden Loki/Prometheus nur an die Docker-Bridge und Grafana an localhost (keine Windows-Firewall davor) und leiten im Meter alle alten Qwen4-Namen auf `qwen4-q8-linux` um. Clients mit `qwen4:35b-a3b-q4-256k` laufen also unverändert weiter.
+
+### Video (ComfyUI + Wan 2.2) und GPU-Modus
+
+Für kurze Videoclips läuft ComfyUI mit Wan 2.2 14B (Text-to-Video) auf Karte 0. Weil radiance beide Karten belegt,
+gibt es einen **GPU-Modus**: `chat` (radiance, Standard) oder `video` (ComfyUI, http://brand-ubuntu:8188; Chat und API offline).
+Umschalten im Model-Manager (https://management.oryn.brandadrian.com, unter Linux mit
+`docker compose -f docker-compose.linux.yml up -d --build`) oder mit `linux/comfyui/gpu-mode.sh video|chat`.
+Einrichtung, Workflow und Prompt-Tipps: [linux/comfyui/README.md](linux/comfyui/README.md).
 
 ### Dauerbetrieb unter Linux
 

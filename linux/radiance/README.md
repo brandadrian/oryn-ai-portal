@@ -42,3 +42,24 @@ hf download StillDeadcode/qwen4-35b-a3b-iq8r-rtn --local-dir /home/brand/llm-lin
 | Linux radiance Q8, TP2, Drafter aus | 5.870 t/s | 161 t/s |
 
 Skripte: `bench/radbench.py pp|tg <ctx,...>`, `bench/chat.py`, `bench/ollbench.py`.
+
+## MTP-Update 07.12.2026 und radiance 2.6.0
+
+Qwen hat am 07.12.2026 nur die MTP-Gewichte von Qwen4-35B-A3B aktualisiert (Commit `e45bb95`, Shards 31-33).
+Unser Container nutzt aber den **DFlash2**-Drafter, nicht MTP. Zum Vergleich wurde das MTP-Modul ohne Voll-Download
+eingehängt: nur die MTP-Tensoren und `lm_head` (für `mtp.draft_head`) per HTTP-Range in einen Sparse-Checkpoint
+geladen, dann `rad-convert --reuse <kopie.rad> --in-place` mit `qwen4-35b-a3b-iq8r.recipe`.
+Achtung: ohne echtes `lm_head` wird der Draft-Head aus Nullen gebaut (Akzeptanz 0,2 %).
+
+`bench/specbench.py` (12 Chat-Prompts, Decode, Akzeptanz aus `/metrics`), radiance 2.6.0, TP2, 3 Draft-Tokens:
+
+| Drafter | temp 0 | temp 1 | Akzeptanz je Draft-Token |
+|---|---|---|---|
+| MTP alt | 254 t/s | 250 t/s | 40 % |
+| MTP neu (07.12.) | 267 t/s | 242 t/s | 54 % |
+| **DFlash2 (im Einsatz)** | **295 t/s** | **282 t/s** | 50 % |
+| DFlash2 auf radiance 2.5.0 | 249 t/s | 248 t/s | 52 % |
+
+Ergebnis: das neue MTP ist besser als das alte, aber DFlash2 bleibt schneller. Der grosse Gewinn kam vom
+Engine-Update 2.5.0 → 2.6.0 (+18 %). `bench/sanity.py` (Tool Calling, Reasoning, 60k/240k Kontext) läuft mit 2.6.0 grün.
+Backup der alten Konfiguration: `~/llm-linux/backup-mtp-2026-12-07/`. Zurück: Image in `docker-compose.yml` auf 2.5.0.

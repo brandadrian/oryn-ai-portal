@@ -3,7 +3,7 @@
 name: radiance-linux
 services:
   radiance:
-    image: stilldeadcode/radiance:2.5.0
+    image: stilldeadcode/radiance:2.6.0
     container_name: radiance-linux
     restart: unless-stopped
     network_mode: host

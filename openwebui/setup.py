@@ -100,6 +100,14 @@ else:
 report(f"Task-Modell {cfg['task_modell']}", status, tasks)
 
 
+# Programmatic Tool Calling (ab Open WebUI 0.14): das Modell kombiniert mehrere Tool-Aufrufe in einem kleinen Python-Programm
+status, chatcfg = call("/api/v1/chats/config", token=token)
+if status == 200 and isinstance(chatcfg, dict) and "ENABLE_PROGRAMMATIC_TOOL_CALLING" in chatcfg:
+    chatcfg["ENABLE_PROGRAMMATIC_TOOL_CALLING"] = True
+    status, chatcfg = call("/api/v1/chats/config", chatcfg, token)
+    print(f"Programmatic Tool Calling: {'ok' if status == 200 else f'Fehler {status} {chatcfg}'}")
+
+
 # 5. Modelle
 def upsert(model):
     status, res = call("/api/v1/models/create", model, token)

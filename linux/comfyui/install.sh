@@ -52,5 +52,22 @@ systemctl --user enable oryn-gpu-mode-boot.service
 # User-Units auch ohne Anmeldung (nach Neustart) laufen lassen
 loginctl enable-linger "$USER" 2>/dev/null || echo "Hinweis: 'sudo loginctl enable-linger $USER' ausführen, damit der Modus nach Neustart ohne Login wiederkommt."
 
+# Startmenü: "ComfyUI (Video)" und "Qwen4 Chat"
+mkdir -p "$HOME/.local/share/applications"
+for app in "comfyui-start|ComfyUI (Video)|Video-Modus: Qwen4 stoppen, ComfyUI mit Wan 2.2 öffnen|applications-multimedia" \
+           "comfyui-stop|Qwen4 Chat|Chat-Modus: ComfyUI beenden, Qwen4 wieder starten|user-available"; do
+  IFS='|' read -r id name comment icon <<< "$app"
+  cat > "$HOME/.local/share/applications/oryn-$id.desktop" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=$name
+Comment=$comment
+Exec=$HERE/$id.sh
+Icon=$icon
+Terminal=false
+Categories=AudioVideo;
+DESKTOP
+done
+
 [[ -f "$HOME/.local/state/oryn/gpu-mode/mode.json" ]] || "$HERE/gpu-mode.sh" status >/dev/null
 echo "Fertig. Umschalten: $HERE/gpu-mode.sh video   (oder im Model-Manager)"

@@ -17,6 +17,8 @@ Umschalten:
 
 - **Model-Manager** (https://management.oryn.brandadrian.com bzw. https://management.localhost): Abschnitt „GPU-Modus“,
   Knopf Chat / Video, im Video-Modus erscheint „ComfyUI öffnen“.
+- **Startmenü** (Super-Taste, „ComfyUI“ tippen): „ComfyUI (Video)“ schaltet um und öffnet den Browser,
+  „Qwen4 Chat“ schaltet zurück. ComfyUI ist keine eigene App, sondern eine Webseite.
 - **Terminal:** `linux/comfyui/gpu-mode.sh video` bzw. `… chat`, Status mit `… status`.
 
 Ablauf: Der Model-Manager schreibt `mode.request` nach `~/.local/state/oryn/gpu-mode/` (Bind-Mount `/gpumode`).

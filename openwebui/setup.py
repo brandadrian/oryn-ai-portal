@@ -87,10 +87,16 @@ report("Dokumente", *call("/api/v1/retrieval/config/update",
 report("Tool-Server", *call("/api/v1/configs/tool_servers", {"TOOL_SERVER_CONNECTIONS": cfg["tool_server"]}, token))
 
 # 4. Task-Modell (Titel, Tags, Folgefragen, Suchanfragen) für lokale und externe Modelle
-status, tasks = call("/api/v1/tasks/config", token=token)
-if status == 200:
-    tasks["TASK_MODEL"] = tasks["TASK_MODEL_EXTERNAL"] = cfg["task_modell"]
-    status, tasks = call("/api/v1/tasks/config/update", tasks, token)
+# ab Open WebUI 0.14: /api/v1/system_model/config mit SYSTEM_MODEL(_EXTERNAL); davor /api/v1/tasks/config mit TASK_MODEL(_EXTERNAL)
+status, tasks = call("/api/v1/system_model/config", token=token)
+if status == 200 and isinstance(tasks, dict):
+    tasks["SYSTEM_MODEL"] = tasks["SYSTEM_MODEL_EXTERNAL"] = cfg["task_modell"]
+    status, tasks = call("/api/v1/system_model/config/update", tasks, token)
+else:
+    status, tasks = call("/api/v1/tasks/config", token=token)
+    if status == 200:
+        tasks["TASK_MODEL"] = tasks["TASK_MODEL_EXTERNAL"] = cfg["task_modell"]
+        status, tasks = call("/api/v1/tasks/config/update", tasks, token)
 report(f"Task-Modell {cfg['task_modell']}", status, tasks)
 
 

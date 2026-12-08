@@ -6,7 +6,7 @@ name: openwebui
 
 services:
   openwebui:
-    image: ghcr.io/open-webui/open-webui:v0.13.5
+    image: ghcr.io/open-webui/open-webui:v0.14.0
     restart: unless-stopped
     env_file: .env
     environment:
@@ -52,7 +52,7 @@ services:
 
   # Spielt config.json ein (Verbindungen, Websuche, Tools, Modelle, Standardmodell); läuft bei jedem up einmal
   setup:
-    image: ghcr.io/open-webui/open-webui:v0.13.5
+    image: ghcr.io/open-webui/open-webui:v0.14.0
     restart: "no"
     env_file: .env   # Geheimnisse für ${NAME} in config.json
     depends_on: [openwebui]

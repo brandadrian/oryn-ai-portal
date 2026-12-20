@@ -39,9 +39,11 @@ YAML
 # 4) Workflows in die ComfyUI-Bibliothek (Menü Workflow > Öffnen)
 mkdir -p ComfyUI/user/default/workflows
 cp "$HERE"/workflows/wan22-t2v-action.json ComfyUI/user/default/workflows/
+cp "$HERE"/workflows/foto-bearbeiten.json "ComfyUI/user/default/workflows/Foto bearbeiten.json"
 
 # 5) Modelle
 [[ -n "${SKIP_MODELS:-}" ]] || MODELS_DIR="$MODELS_DIR" "$HERE/download-models.sh"
+[[ -n "${SKIP_MODELS:-}" ]] || MODELS_DIR="$MODELS_DIR" "$HERE/download-models-edit.sh"
 
 # 6) systemd-User-Units: comfyui.service (nur im Video-Modus aktiv), Schalter für den Model-Manager
 mkdir -p "$HOME/.config/systemd/user"

@@ -88,6 +88,21 @@ Ein Held, Gesicht gut sichtbar und eher frontal, wenig Motion Blur. Beispiel:
 > neon alley at night, fast punches and a spinning kick, dynamic handheld camera, his face clearly visible and lit by
 > neon signs, splashing puddles, dramatic rim light, film grain, 35mm
 
+## Workflow „Foto bearbeiten“ (Qwen-Image-Edit 2511)
+
+Ein bestehendes Foto einer Person verändern: Kleidung, Hintergrund, Pose, Licht. Gesicht und Person bleiben erhalten.
+Modelle: `download-models-edit.sh` (GGUF Q5_K_M 15,4 GB, Text-Encoder Qwen2.5-VL 7B fp8 9,4 GB, VAE, Lightning-LoRA 4 Schritte).
+
+1. In ComfyUI links **Workflows → Foto bearbeiten**.
+2. Im blauen Knoten „Bild 1“ auf *choose file to upload* klicken und dein Foto wählen.
+3. Im grünen Knoten beschreiben, was sich ändern soll (Englisch), z. B. *Keep the person from image 1 exactly the same.
+   Change the clothes to a dark suit and place them in front of a city skyline at sunset.*
+4. **Run**. Ergebnis in `~/Videos/comfyui/foto-edit/`, ca. 30–60 s.
+
+Zweites Bild (z. B. eigener Hintergrund): Knoten „Bild 2“ anklicken, **Strg+B** (aktiviert ihn), Bild hochladen und im
+Prompt darauf verweisen: *Place the person from image 1 into the scene of image 2.*
+Neu erzeugen: `python3 workflows/build_photo_edit.py http://127.0.0.1:8188`.
+
 ## Stolpersteine
 
 - **32 GB RAM:** ComfyUI hält ausgelagerte Modelle sonst im RAM, mit zwei 14B-Modellen lief der Swap voll und der

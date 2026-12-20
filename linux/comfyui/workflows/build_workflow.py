@@ -45,14 +45,15 @@ NODES = {
 
 def is_link(v): return isinstance(v, tuple)
 
-def api():
+def api(NODES=NODES, skip=()):
     out = {}
     for nid, (cls, inputs, title, _) in NODES.items():
+        if nid in skip: continue
         out[str(nid)] = {"class_type": cls, "inputs": {k: ([str(v[0]), v[1]] if is_link(v) else v) for k, v in inputs.items()},
                          **({"_meta": {"title": title}} if title else {})}
     return out
 
-def ui(info):
+def ui(info, NODES=NODES, ds=None, modes=None, colors=None):
     nodes, links, link_id = [], [], 0
     in_links = {}  # (nid, input) -> link id
     for nid, (cls, inputs, _, _) in NODES.items():
@@ -75,7 +76,8 @@ def ui(info):
             if is_widget:
                 if slot_name in inputs and not is_link(inputs[slot_name]):
                     widgets.append(inputs[slot_name])
-                    if slot_name in ("noise_seed", "seed"): widgets.append("randomize" if nid == 12 else "fixed")
+                    if slot_name in ("noise_seed", "seed"): widgets.append("randomize" if nid == 12 or cls == "KSampler" else "fixed")
+                    if cls == "LoadImage" and slot_name == "image": widgets.append("image")
                 elif slot_name not in inputs:
                     d = all_in[slot_name][1].get("default") if len(all_in[slot_name]) > 1 else None
                     widgets.append(d if d is not None else (typ[0] if isinstance(typ, list) and typ else None))
@@ -85,10 +87,12 @@ def ui(info):
                 node_inputs.append({"name": slot_name, "type": typ, "link": lid})
         outputs = [{"name": spec["output_name"][i], "type": t,
                     "links": [l[0] for l in links if l[1] == nid and l[2] == i]} for i, t in enumerate(spec["output"])]
-        n = {"id": nid, "type": cls, "pos": list(pos), "size": [340, 100], "flags": {}, "order": 0, "mode": 0,
+        n = {"id": nid, "type": cls, "pos": list(pos), "size": [340, 100], "flags": {}, "order": 0, "mode": (modes or {}).get(nid, 0),
              "inputs": node_inputs, "outputs": outputs, "properties": {"Node name for S&R": cls}, "widgets_values": widgets}
         if title: n["title"] = title
-        if cls == "CLIPTextEncode": n["size"] = [340, 220]
+        if cls in ("CLIPTextEncode", "TextEncodeQwenImageEditPlus"): n["size"] = [340, 220]
+        if cls in ("LoadImage", "SaveImage"): n["size"] = [340, 360]
+        if colors and nid in colors: n["color"], n["bgcolor"] = colors[nid]
         nodes.append(n)
     # target slot = index in the node's inputs list
     by_id = {n["id"]: n for n in nodes}
@@ -99,7 +103,7 @@ def ui(info):
     return {"last_node_id": max(NODES), "last_link_id": link_id, "nodes": nodes, "links": links, "groups": [],
             "config": {},
             # beim Öffnen 75 % Zoom: darunter zeichnet ComfyUI Knoten ohne Text (sieht leer aus)
-            "extra": {"ds": {"scale": 0.75, "offset": [520, 120]}}, "version": 0.4}
+            "extra": {"ds": ds or {"scale": 0.75, "offset": [520, 120]}}, "version": 0.4}
 
 if __name__ == "__main__":
     src = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8188"

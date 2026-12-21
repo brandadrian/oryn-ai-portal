@@ -14,6 +14,8 @@ services:
       - OLLAMA_BASE_URLS=http://meter-openwebui:8081;http://meter-openwebui-scout:8081
       - WEBUI_URL=https://chat.oryn.brandadrian.com
       - CORS_ALLOW_ORIGIN=https://chat.oryn.brandadrian.com;https://openwebui.localhost
+      # Firmen-Proxys (z.B. Abraxas) blocken WebSocket-Upgrades -> HTTP-Polling statt WebSocket, sonst haengt der Chat
+      - ENABLE_WEBSOCKET_SUPPORT=false
       # öffentlich erreichbar: Login an, keine Selbstregistrierung
       - WEBUI_AUTH=true
       - ENABLE_SIGNUP=false

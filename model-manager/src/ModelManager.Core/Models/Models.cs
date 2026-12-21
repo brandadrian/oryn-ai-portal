@@ -36,6 +36,20 @@ public sealed record ModelStatus(
 /// <summary>State of the Ollama restart done by the host agent (scripts/ollama-restart-agent.ps1).</summary>
 public sealed record RestartStatus(bool Available, string State, string? Message, DateTimeOffset? At);
 
+/// <summary>GPU modes on Linux: chat (radiance on both cards) or video (ComfyUI with Wan 2.2).</summary>
+public static class GpuModes
+{
+    public const string Chat = "chat";
+    public const string Video = "video";
+    public static bool IsValid(string? mode) => mode is Chat or Video;
+}
+
+/// <summary>
+/// State of the GPU mode written by linux/comfyui/gpu-mode.sh.
+/// State: idle, pending (request written, agent not yet started), switching, failed, unavailable.
+/// </summary>
+public sealed record GpuModeStatus(bool Available, string? Mode, string State, string? Message, DateTimeOffset? At, string? ComfyUrl);
+
 /// <summary>Result of a load or unload call.</summary>
 public sealed record OllamaResult(bool Success, int StatusCode, string? Error)
 {

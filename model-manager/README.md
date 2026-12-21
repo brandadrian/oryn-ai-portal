@@ -29,6 +29,21 @@ Browser --HTTPS--> Traefik (oryn-gateway, network "proxy")
   picks it up within 2 s, calls `ollama-gpu.ps1 -Mode restart` and writes `status.json` for the UI.
   Register the agent once: `scripts\install-ollama-restart-agent.ps1` (logon task "Oryn Ollama Restart-Agent").
 
+## GPU mode (Linux)
+
+On Linux (brand-ubuntu) there is no Ollama: radiance serves Qwen4 on both GPUs. The UI then hides the Ollama cards
+(`Manager__OllamaUrl` empty) and shows only the **GPU mode** switch: `chat` (radiance) or `video` (ComfyUI with Wan 2.2).
+
+- `GET /api/gpu-mode` → `{available, mode, state, message, at, comfyUrl}`; `POST /api/gpu-mode {"mode":"video"}` → 202.
+- The container writes `mode.request` into `Manager__GpuModeDir` (bind mount of `~/.local/state/oryn/gpu-mode`).
+  The systemd user unit `oryn-gpu-mode.path` runs `linux/comfyui/gpu-mode.sh`, which stops/starts radiance and
+  ComfyUI and writes `mode.json`. Details: [linux/comfyui/README.md](../linux/comfyui/README.md).
+
+```bash
+cd model-manager
+docker compose -f docker-compose.linux.yml up -d --build
+```
+
 ## Setup
 
 ```powershell

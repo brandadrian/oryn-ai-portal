@@ -1,0 +1,19 @@
+[Unit]
+Description=ComfyUI (Wan 2.2 Video) auf Karte 0 – nur im GPU-Modus "video", gesteuert von gpu-mode.sh
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/comfyui-wan/ComfyUI
+# nur die erste R9700; die zweite bleibt frei (z. B. für FaceFusion)
+Environment=HIP_VISIBLE_DEVICES=0
+Environment=TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1
+Environment=PYTORCH_HIP_ALLOC_CONF=expandable_segments:True
+# 32 GB RAM reichen nicht, um beide 14B-Modelle im RAM zu halten: --fast-disk lädt
+# ausgelagerte Gewichte direkt von der NVMe statt aus (gepinntem) RAM
+ExecStart=%h/comfyui-wan/venv/bin/python main.py --listen 0.0.0.0 --port 8188 --use-pytorch-cross-attention --fast-disk --disable-pinned-memory --output-directory %h/Videos/comfyui
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

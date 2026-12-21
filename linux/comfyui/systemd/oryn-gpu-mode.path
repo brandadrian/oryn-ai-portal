@@ -1,0 +1,9 @@
+[Unit]
+Description=Oryn GPU-Modus: wartet auf mode.request vom Model-Manager
+
+[Path]
+PathExists=%h/.local/state/oryn/gpu-mode/mode.request
+Unit=oryn-gpu-mode.service
+
+[Install]
+WantedBy=default.target

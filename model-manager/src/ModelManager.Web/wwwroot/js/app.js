@@ -113,11 +113,51 @@ $('restart').onclick = async () => {
   restartRunning = true; refreshRestart();
 };
 
+// GPU mode (Linux): chat = radiance on both cards, video = ComfyUI with Wan 2.2 (linux/comfyui/gpu-mode.sh)
+let gpuMode = { available:false };
+const modeLabel = m => m === 'video' ? 'Video (Wan 2.2)' : m === 'chat' ? 'Chat (Qwen4)' : 'unbekannt';
+function renderGpuMode() {
+  const s = gpuMode, switching = s.state === 'pending' || s.state === 'switching';
+  $('gpu-mode').hidden = !s.available;
+  if (!s.available) return;
+  for (const m of ['chat', 'video']) {
+    const b = $('mode-' + m);
+    b.classList.toggle('on', s.mode === m && !switching);
+    b.disabled = switching || s.mode === m;
+  }
+  $('gpu-mode-status').className = s.state === 'failed' ? 'msg err' : 'sub';
+  $('gpu-mode-status').textContent = switching ? (s.message || 'Schalte um …')
+    : s.state === 'failed' ? (s.message || 'Umschalten fehlgeschlagen')
+    : `Aktiv: ${modeLabel(s.mode)}` + (s.message ? ` · ${s.message}` : '');
+  const link = $('comfy-link');
+  link.hidden = !(s.mode === 'video' && !switching && s.comfyUrl);
+  if (s.comfyUrl) link.href = s.comfyUrl;
+}
+async function refreshGpuMode() {
+  try {
+    const r = await fetch('api/gpu-mode');
+    if (r.ok) { gpuMode = await r.json(); renderGpuMode(); }
+  } catch { }
+}
+async function switchGpuMode(mode) {
+  const warn = mode === 'video'
+    ? 'In den Video-Modus wechseln? Qwen4 (Chat und API) wird gestoppt, bis du zurückschaltest.'
+    : 'In den Chat-Modus wechseln? ComfyUI wird gestoppt, laufende Renderings brechen ab.';
+  if (!confirm(warn)) return;
+  const r = await fetch('api/gpu-mode', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ mode }) });
+  if (!r.ok) { $('gpu-mode-status').className = 'msg err'; $('gpu-mode-status').textContent = (await r.json().catch(() => ({}))).error || 'HTTP ' + r.status; return; }
+  gpuMode = { ...gpuMode, state:'pending', message:'Umschalten angefordert' }; renderGpuMode();
+}
+$('mode-chat').onclick = () => switchGpuMode('chat');
+$('mode-video').onclick = () => switchGpuMode('video');
+
 async function loadInstances() {
   try { instances = await (await fetch('api/instances')).json(); } catch { }
   $('status-scout').hidden = !instances.includes('scout');
+  $('ollama').hidden = instances.length === 0;
 }
 
-loadInstances().then(refresh); refreshRestart();
-setInterval(refresh, 5000);
+loadInstances().then(() => { if (instances.length) refresh(); }); refreshRestart(); refreshGpuMode();
+setInterval(() => { if (instances.length) refresh(); }, 5000);
+setInterval(refreshGpuMode, 2000);
 setInterval(refreshRestart, 2000);

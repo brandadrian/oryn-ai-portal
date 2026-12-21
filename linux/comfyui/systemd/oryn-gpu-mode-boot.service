@@ -1,0 +1,11 @@
+[Unit]
+Description=Oryn GPU-Modus nach Neustart wiederherstellen
+After=default.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/source/oryn-ai-portal/linux/comfyui/gpu-mode.sh apply-saved
+TimeoutStartSec=15min
+
+[Install]
+WantedBy=default.target

@@ -11,8 +11,9 @@ public sealed class OllamaInstances(IHttpClientFactory http, IOptions<ModelManag
 {
     public const string ClientPrefix = "ollama-";
 
-    public IReadOnlyList<string> Names { get; } = string.IsNullOrWhiteSpace(options.Value.ScoutUrl)
-        ? [Instances.Main]
+    public IReadOnlyList<string> Names { get; } =
+        string.IsNullOrWhiteSpace(options.Value.OllamaUrl) ? []
+        : string.IsNullOrWhiteSpace(options.Value.ScoutUrl) ? [Instances.Main]
         : [Instances.Main, Instances.Scout];
 
     public IOllamaClient Get(string name) => Names.Contains(name)

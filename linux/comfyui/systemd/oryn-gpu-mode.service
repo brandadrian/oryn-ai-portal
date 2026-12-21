@@ -1,0 +1,7 @@
+[Unit]
+Description=Oryn GPU-Modus umschalten (chat/video)
+
+[Service]
+Type=oneshot
+ExecStart=%h/source/oryn-ai-portal/linux/comfyui/gpu-mode.sh apply-request
+TimeoutStartSec=15min

@@ -14,7 +14,7 @@ const plaster=PLASTER.map(c=>placed(plasterTex(16),c)),stoneWall=placed(plasterT
 const glassTex=curtain=>tex(64,128,(g,f)=>{let l=g.createLinearGradient(0,0,26,128);l.addColorStop(0,'#8fa6b5');l.addColorStop(.34,'#4d5f6c');l.addColorStop(.36,'#33424d');l.addColorStop(1,'#1d262d');f(0,0,64,128,l)
 if(curtain){f(0,0,15,128,'#d9d4c7aa');f(49,0,15,128,'#d9d4c7aa');f(0,0,64,17,'#d9d4c788')}})
 const paneMat=new T.MeshStandardMaterial({map:glassTex(false),roughness:.28}),curtainMat=new T.MeshStandardMaterial({map:glassTex(true),roughness:.35})
-const shopGlasses=[0,1,2].map(v=>{let m=mat(tex(256,256,(g,f)=>{let l=g.createLinearGradient(0,0,0,256);l.addColorStop(0,['#6e6250','#5d6467','#6b5a4a'][v]);l.addColorStop(1,['#39352d','#2c3236','#352b26'][v]);f(0,0,256,256,l)
+const shopGlasses=[0,1,2,0,1,2,1].map(v=>{let m=mat(tex(256,256,(g,f)=>{let l=g.createLinearGradient(0,0,0,256);l.addColorStop(0,['#6e6250','#5d6467','#6b5a4a'][v]);l.addColorStop(1,['#39352d','#2c3236','#352b26'][v]);f(0,0,256,256,l)
 for(let i=0;i<4;i++){let X=32+i*64,r=g.createRadialGradient(X,20,2,X,20,60);r.addColorStop(0,'#ffe2a4cc');r.addColorStop(1,'#ffe2a400');f(X-60,0,120,90,r)}
 let cols=['#8b5a48','#5d7080','#b59b6a','#70805e','#8d4a4a','#c9bca2']
 if(v==0)for(let y of [120,172,224]){f(8,y,240,4,'#2a241d');for(let i=0;i<11;i++){let h=14+rand()*24;f(14+i*21,y-h,15,h,cols[Math.floor(rand()*6)]+'bb')}}
@@ -28,15 +28,22 @@ let q=(n,...p)=>{for(let i of [0,1,2,0,2,3]){pos.push(...p[i]);nor.push(...n);co
 q([0,0,1],[l,b,f],[r,b,f],[r,t,f],[l,t,f]);if(flat)continue
 q([-1,0,0],[l,b,Z],[l,b,f],[l,t,f],[l,t,Z]);q([1,0,0],[r,b,f],[r,b,Z],[r,t,Z],[r,t,f]);q([0,1,0],[l,t,f],[r,t,f],[r,t,Z],[l,t,Z]);q([0,-1,0],[l,b,Z],[r,b,Z],[r,b,f],[l,b,f])}
 let g=new T.BufferGeometry;for(let [n,a,k] of [['position',pos,3],['normal',nor,3],['color',col,3],['uv',uv,2]])g.setAttribute(n,new T.Float32BufferAttribute(a,k));return g}
+// Erkerdach: Profil aus [Breite, Höhe], hinten an der Wand
+function roofGeo(P){let p=[];for(let i=1;i<P.length;i++){let [a,y]=P[i-1],[b,Y]=P[i],q=(A,B,C,D)=>p.push(...A,...B,...C,...A,...C,...D)
+q([-a/2,y,a],[a/2,y,a],[b/2,Y,b],[-b/2,Y,b]);q([a/2,y,a],[a/2,y,0],[b/2,Y,0],[b/2,Y,b]);q([-a/2,y,0],[-a/2,y,a],[-b/2,Y,b],[-b/2,Y,0])}
+let w=P[0][0];p.push(-w/2,0,0,w/2,0,0,w/2,0,w,-w/2,0,0,w/2,0,w,-w/2,0,w);let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.computeVertexNormals();return g}
 function archShape(w,h,s=new T.Shape){s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2-w/2);s.absarc(0,h/2-w/2,w/2,0,PI,false);s.lineTo(-w/2,-h/2);return s}
 const ringShape=archShape(1.3,2.2);ringShape.holes.push(archShape(1,1.9,new T.Path))
 const painted=new T.MeshStandardMaterial({vertexColors:true,roughness:.85}),flatColor=new T.MeshStandardMaterial({roughness:.85})
 // Fenster in Einheitsgrösse 1 x 1: Gewände, Sims, Flügelrahmen
 const KIT={
-frame:[partGeo([[-.56,0,0,.12,1,.07,0xffffff],[.56,0,0,.12,1,.07,0xffffff],[0,.535,0,1.24,.075,.09,0xffffff],[0,-.54,0,1.34,.07,.17,0xf3efe6],[0,0,.02,.05,1,.02,0xfffdf6,1],[0,.2,.02,1,.03,.02,0xfffdf6,1],[-.475,0,.02,.05,1,.02,0xfffdf6,1],[.475,0,.02,.05,1,.02,0xfffdf6,1],[0,.48,.02,1,.035,.02,0xfffdf6,1],[0,-.48,.02,1,.035,.02,0xfffdf6,1]]),painted],
+frame:[partGeo([[-.56,0,0,.12,1,.07,0xffffff],[.56,0,0,.12,1,.07,0xffffff],[0,.535,0,1.24,.075,.09,0xffffff],[0,-.54,0,1.34,.07,.17,0xf3efe6]]),painted],
+sash:[partGeo([[0,0,.02,.05,1,.02,0xfffdf6,1],[0,.2,.02,1,.03,.02,0xfffdf6,1],[0,-.16,.02,1,.02,.02,0xfffdf6,1],[-.475,0,.02,.05,1,.02,0xfffdf6,1],[.475,0,.02,.05,1,.02,0xfffdf6,1],[0,.48,.02,1,.035,.02,0xfffdf6,1],[0,-.48,.02,1,.035,.02,0xfffdf6,1]]),painted],
 frameFar:[partGeo([[0,-.01,-.02,1.28,1.14,0,0xffffff,1],[0,0,.008,.06,1,0,0xfffdf6,1],[0,.2,.008,1,.04,0,0xfffdf6,1]]),painted],
 shutterFar:[partGeo([[0,0,0,1,1,.02,0xf0f0f0,1]]),painted],
 hood:[partGeo([[0,.06,0,1.5,.07,.24,0xffffff],[0,0,0,1.3,.06,.13,0xf0eade]]),painted],
+bell:[roofGeo([[1.16,0],[1.12,.1],[.96,.24],[.8,.5],[.66,.75],[.42,.93],[.12,1],[0,1]]),flatColor],
+hip:[roofGeo([[1.3,0],[1.3,.08],[.5,.72],[.3,.8],[0,1]]),flatColor],
 pane:[new T.PlaneGeometry(1,1),paneMat],
 curtain:[new T.PlaneGeometry(1,1),curtainMat],
 shutter:[partGeo([[0,0,0,1,1,.045,0xffffff],...Array.from({length:7},(_,i)=>[0,-.4+i*.135,.045,.8,.035,.02,0xc9c9c9,1])]),painted],
@@ -51,7 +58,7 @@ const outerCell=(i,j)=>i< -4||i>2||j< -5||j>2
 function put(kind,X,Y,Z,rot,w,h,d,color=0xffffff,tilt=0){
 let cell=Math.floor(X/CELLSIZE)+','+Math.floor(Z/CELLSIZE),k=kind+'|'+cell
 // Ausserhalb des begehbaren Gebiets genügen die einfachen Formen
-if(outerCell(Math.floor(X/CELLSIZE),Math.floor(Z/CELLSIZE))&&(kind=='frame'||kind=='shutter'||kind=='hood'||kind=='trim'))return
+if(outerCell(Math.floor(X/CELLSIZE),Math.floor(Z/CELLSIZE))&&(kind=='frame'||kind=='sash'||kind=='shutter'||kind=='hood'||kind=='trim'))return
 if(!bins.has(k))bins.set(k,[]);kitO.position.set(X,Y,Z);kitO.rotation.set(0,rot,tilt,'YXZ');kitO.scale.set(w,h,d);kitO.updateMatrix();bins.get(k).push(kitO.matrix.clone(),color)}
 const facadeMeshes=[]
 function buildFacades(){for(let [k,list] of bins){let [kind,cell]=k.split('|'),[geo,m]=KIT[kind],o=new T.InstancedMesh(geo,m,list.length/2),c=new T.Color
@@ -62,7 +69,7 @@ facadeMeshes.push({o,cx,cz,outside,kind})}bins.clear()}
 // Feine Teile nur in der Nähe zeigen, weiter weg die einfachen
 const NEAR=75
 function facadeDetail(){for(let {o,cx,cz,outside,kind} of facadeMeshes){let d=hypot(Math.max(0,Math.abs(cx-C.position.x)-CELLSIZE/2),Math.max(0,Math.abs(cz-C.position.z)-CELLSIZE/2)),near=d<NEAR
-if(kind=='frame'||kind=='shutter')o.visible=near
+if(kind=='frame'||kind=='sash'||kind=='shutter')o.visible=near
 else if(kind=='frameFar'||kind=='shutterFar')o.visible=!near||outside
 else if(kind=='hood'||kind=='trim')o.visible=d<NEAR*1.6}}
 function signMat(text,bg,fg='#fff4dc'){let k=text+bg;return signMat[k]||=placed(tex(512,64,(g,f)=>{f(0,0,512,64,bg);g.fillStyle=fg;g.font='bold 42px Georgia';g.textAlign='center';g.fillText(text,256,46,490)}))}
@@ -76,23 +83,28 @@ let l=hypot(u-x,v-z),a=atan2(z-v,u-x),rot=a+(dir<0?PI:0),{r,of}=st
 let y0=side.base||0;H-=y0
 let lift=side.bare?.04:0,pt=(m,y,d=0)=>[(x+u)/2+m*cos(rot)+(d+lift)*sin(rot),y0+y,(z+v)/2-m*sin(rot)+(d+lift)*cos(rot)]
 let add=(kind,m,y,d,w,h,t,c,tilt)=>{let [X,Y,Z]=pt(m,y,d);put(kind,X,Y,Z,rot,w,h,t,c,tilt)}
-let wallQuad=(M,L,R,b,t,d=0)=>side.bare&&M!==stoneWall||quad(M,pt(L,b,d),pt(R,b,d),pt(R,t,d),pt(L,t,d),(R-L)/3,(t-b)/3)
+let wallQuad=(M,L,R,b,t,d=0)=>side.bare&&M!==stoneWall&&M!==st.base||quad(M,pt(L,b,d),pt(R,b,d),pt(R,t,d),pt(L,t,d),(R-L)/3,(t-b)/3)
 if(side.party||l<1.5){wallQuad(st.wall,-l/2,l/2,0,H);return}
-let sign=SHOP_SIGNS[key],shop=!side.raised&&canShop&&(sign||side.street&&st.shop&&l>4.2),gh=side.raised?.2:shop?Math.min(4.3,H*.4):Math.min(3.5,H*.36)
+let sign=SHOP_SIGNS[key],shop=!side.raised&&canShop&&(sign||side.street&&st.shop&&l>(st.own?2.6:4.2)),gh=side.raised?.2:shop?Math.min(4.3,H*.4):Math.min(3.5,H*.36)
 if(sign)gh=Math.min(4.6,H*.42)
-let n=Math.max(1,Math.round((H-gh)/3.15)),fh=(H-gh-.35)/n
+let n=st.floors||Math.max(1,Math.round((H-gh)/3.15)),fh=(H-gh-.35)/n
 wallQuad(st.wall,-l/2,l/2,shop?gh:0,H)
 let cols=Math.max(1,Math.floor((l-.5)/st.axis)),step=l/cols,w=Math.min(st.w,step*.52),h=Math.min(st.h,fh*.66)
+if(st.mural)quad(muralMat(),pt(-l/2,gh,.01),pt(l/2,gh,.01),pt(l/2,H,.01),pt(-l/2,H,.01),1,1)
 let window=(m,y,W,Hh,d=.04,shut=true)=>{
-let dim=.72+r()*.28,g=new T.Color(dim,dim,dim).getHex();add(r()<.45?'curtain':'pane',m,y,d,W,Hh,1,g);add('frame',m,y,d-.025,W,Hh,1,st.stone);add('frameFar',m,y,d,W,Hh,1,st.stone)
+if(shut&&st.group>1){let k=st.group,g=Math.min(W*.86+.12,step*.8/k)
+for(let i=0;i<k;i++)window(m+(i-(k-1)/2)*g,y,g-.13,Hh,d,false)
+if(st.shutter&&step>g*k+W)for(let s of [-1,1])for(let t of ['shutter','shutterFar'])add(t,m+s*(g*k/2+.3),y,.025,.5,Hh*1.02,1,st.shutter);return}
+let dim=.72+r()*.28,g=new T.Color(dim,dim,dim).getHex();add(r()<.45?'curtain':'pane',m,y,d,W,Hh,1,g);add('frame',m,y,d-.025,W,Hh,1,st.stone);add('sash',m,y,d-.025,W,Hh,1,st.sash||0xffffff);add('frameFar',m,y,d,W,Hh,1,st.stone)
 if(st.hood&&shut)add('hood',m,y+Hh/2+.13,0,W,1,1,st.stone)
 if(st.shutter&&shut&&step>W*2.05)for(let s of [-1,1])for(let k of ['shutter','shutterFar'])add(k,m+s*(W*.62+W*.26),y,.025,W*.5,Hh*1.02,1,st.shutter)}
 // Erker und Balkone nur an Strassen
-let bay=side.street&&l>6.5&&H>9&&st.kind!='plain'&&r()<(st.kind=='city'?.12:.34)?Math.floor(cols/2):-1
-let balcony=side.street&&bay<0&&st.kind=='city'&&l>7&&r()<.6
+let bay=st.own?-1:side.street&&l>6.5&&H>9&&st.kind!='plain'&&r()<(st.kind=='city'?.12:.34)?Math.floor(cols/2):-1
+let balcony=!st.own&&side.street&&bay<0&&st.kind=='city'&&l>7&&r()<.6
 for(let i=0;i<n;i++)for(let j=0;j<cols;j++){
 let m=(j+.5)*step-l/2,y=gh+.15+fh*(i+.5)
 if(j==bay&&i<Math.min(n,3))continue
+if(side.main&&st.oriel&&i>=(st.oriel.from||0)&&i<(st.oriel.from||0)+st.oriel.floors&&Math.abs(m-st.oriel.at*l)<(st.oriel.W+Math.min((w*.86+.12)*(st.group||1),step*.8))/2-.1)continue
 window(m,y,w,h)
 if(balcony&&(j==Math.floor(cols/2)||cols>5&&j==1)&&i<n-1){
 add('part',m,y-h/2-.2,.5,w*1.9,.14,1,st.stone);add('part',m,y-h/2+.82,.95,w*1.9,.06,.06,0x24262a)
@@ -107,6 +119,10 @@ add('part',m,t+.3,.43,W*.86,.36,.84,0x4b6b62);add('part',m,t+.58,.34,W*.55,.26,.
 for(let i=0;i<k;i++){let y=b+(i+.52)*(t-b)/k
 for(let s of [-1,1]){window(m+s*W*.24,y,W*.34,h*.92,.93,false)
 let [X,Y,Z]=pt(m+s*(W/2+.012),y,.45);put('pane',X,Y,Z,rot+s*PI/2,.5,h*.9,1,0xd0d0d0);put('frame',X,Y,Z,rot+s*PI/2,.5,h*.9,1,st.stone)}}}
+if(side.main&&st.oriel)oriel(st.oriel,st.oriel.at*l,gh,fh,Math.min(H-gh,99),h,add,pt,rot)
+if(side.main&&st.band)for(let i=0;i<n;i++)add('part',0,gh+.15+fh*(i+.5)-h/2-.16,.05,l,.12,.12,st.stone)
+if(side.main&&st.dormers)for(let i=0;i<st.dormers;i++){let m=(i+.5)*l/st.dormers-l/2;add('part',m,H+1.05,-.7,1.35,1.5,2.2,st.dormerColor||0x6b5148);window(m,H+1.1,.85,1.05,-.68,false);add('hip',m,H+1.78,-2.4,1.5,.7,1.45,0x6a4536)}
+if(side.main&&st.lamp)wallLamp(st.lamp*l,gh+1.3,add)
 if(st.kind=='timber'){
 for(let i=0;i<=n;i++)add('part',0,gh+.05+i*fh,.04,l,.2,.1,st.beam)
 for(let j=0;j<=cols;j++)add('part',Math.max(-l/2+.1,Math.min(l/2-.1,j*step-l/2)),(gh+H)/2,.035,.17,H-gh,.09,st.beam)
@@ -116,6 +132,8 @@ if(st.kind=='city'){for(let s of [-1,1])for(let q=0;q<(H-gh)/.62;q++)add('trim',
 // Dachgesims
 add('part',0,H-.14,.1,l+.1,.3,.26,st.kind=='timber'?st.beam:st.stone);if(!side.bare)add('part',0,H+.02,.26,l+.3,.12,.6,0x5a4c40)
 if(side.ridge-y0-H>2.6&&l>4)window(0,H+(side.ridge-y0-H)*.36,Math.min(w,.9),Math.min(h,1.3),.04,false)
+if(side.main&&st.plate){let [X,Y,Z]=pt(-l/2+.7,gh+.7,.75);put('part',...pt(-l/2+.7,gh+1.1,.6),rot,.04,.04,1.2,0x26282a)
+for(let s of [-1,1]){let m=signMat(st.plate,'#20282c','#e8c66a'),q=(a,b)=>pt(-l/2+.7+s*.02,gh+.7+b*.17,.65+a*.55*s);quad(m,q(-1,-1),q(1,-1),q(1,1),q(-1,1),1,1)}}
 if(shop)shopWindow(l,gh,st,sign,add,pt,wallQuad,side)
 else if(!side.raised){
 add('part',0,.1,.04,l,1,.1,0x9d9484)
@@ -123,10 +141,49 @@ let door=side.street||r()<.4?Math.floor(r()*cols):-1
 for(let j=0;j<cols;j++){let m=(j+.5)*step-l/2
 if(j==door){add('part',m,1.25,.02,1.3,2.5,.12,st.stone);add('part',m,1.16,.06,1.02,2.28,.1,of([0x4a3323,0x31463c,0x59332a,0x3c4650]));add('pane',m,2.02,.12,.7,.42,1,0xffffff)}
 else window(m,gh*.56,w,Math.min(h,gh*.44),.04,false)}}}
+// Gemalte und geschnitzte Felder an Erkern (eigene Zeichnungen)
+function motif(name,bg,ink,gold='#d9ac45'){let k=name+bg+ink;return motif[k]||=placed(tex(256,96,(g,f)=>{f(0,0,256,96,bg);g.strokeStyle=gold;g.lineWidth=4;g.strokeRect(5,5,246,86)
+let curl=(X,Y,s,w=1)=>{g.strokeStyle=ink;g.lineWidth=7;g.beginPath();for(let i=0;i<34;i++){let a=i*.3,r=(34-i)*.95*w;g.lineTo(X+s*(r*cos(a)-20),Y+r*sin(a))}g.stroke();g.fillStyle=ink;for(let i=0;i<6;i++){let a=i*1.1;g.beginPath();g.ellipse(X+s*(34*w*cos(a)-20),Y+32*w*sin(a),12,5,a*s,0,7);g.fill()}}
+let disc=(X,Y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(X,Y,r,0,7);g.fill()}
+if(name=='ranken'){curl(62,48,1);curl(194,48,-1);disc(128,34,9,'#d9b9a0');g.fillStyle='#b9b2c6';g.fillRect(119,42,18,38)}
+if(name=='stern'){curl(56,50,1,.9);curl(200,50,-1,.9);disc(128,48,30,ink);disc(128,48,24,bg);g.fillStyle=gold;g.beginPath();for(let i=0;i<12;i++){let r=i%2?9:25,a=i*PI/6;g.lineTo(128+r*sin(a),48-r*cos(a))}g.fill()}
+if(name=='baeren'){for(let s of [-1,1]){disc(128+s*48,54,19,'#5a3a40');disc(128+s*38,30,11,'#5a3a40');g.strokeStyle=gold;g.lineWidth=4;g.beginPath();g.moveTo(128+s*80,18);g.lineTo(128+s*66,84);g.stroke();curl(128+s*104,50,-s,.45)}disc(128,52,23,gold);disc(128,52,15,'#efe3c4')}
+if(name=='blumen'){g.strokeStyle='#4f7a44';g.lineWidth=4;g.beginPath();g.moveTo(30,60);g.bezierCurveTo(80,20,170,90,226,40);g.stroke();for(let i=0;i<9;i++){let X=34+i*23,Y=48+13*sin(i*1.7);disc(X,Y,6,i%3?'#4f7a44':'#c23b3b')}disc(128,40,10,'#d08a2e')}
+if(name=='wappen')for(let [X,c] of [[70,'#2f6aa0'],[128,'#d9a63a'],[186,'#3d7ab5']]){g.fillStyle=c;g.beginPath();g.moveTo(X-20,22);g.lineTo(X+20,22);g.lineTo(X+18,56);g.lineTo(X,76);g.lineTo(X-18,56);g.fill();g.fillStyle='#f3efe2';g.fillRect(X-16,38,32,8)}
+if(name=='girlande'){g.strokeStyle=gold;g.lineWidth=5;g.beginPath();for(let i=0;i<4;i++)g.arc(38+i*60,26,30,PI*.95,.05,true);g.stroke();for(let X of [68,128,188]){disc(X,54,19,gold);disc(X,54,12,'#cfc3a0')}}
+if(name=='schnitzwerk')for(let j=0;j<3;j++){let X=44+j*84;g.fillStyle='#4f2c10';g.fillRect(X-34,14,68,68);for(let i=0;i<14;i++){let a=i*2.4,r=i*2.1;disc(X+r*cos(a),48+r*sin(a),6,i%2?gold:ink)}}
+if(name=='feld')for(let j=0;j<2;j++){g.fillStyle=ink;g.fillRect(22+j*112,20,100,56)}}))}
+// Wandbild mit eigenen Formen: Hügel, Sonne, Bäume, blaue Bänder
+function muralMat(){return muralMat.m||=placed(tex(512,1024,(g,f)=>{let l=g.createLinearGradient(0,0,0,1024);['#d98f6a','#7fa9b5','#6f9fb8','#8fb0a0','#c7ad74'].forEach((c,i)=>l.addColorStop(i/4,c));f(0,0,512,1024,l)
+g.fillStyle='#f0b25a';g.beginPath();g.arc(410,300,46,0,7);g.fill()
+for(let i=0;i<5;i++){g.fillStyle=['#c98f55aa','#7f9f6aaa','#5f86a8aa','#b5796aaa','#6fa08caa'][i];g.beginPath();g.moveTo(0,420+i*120);for(let x=0;x<=512;x+=32)g.lineTo(x,400+i*120+46*sin(x/70+i*1.9));g.lineTo(512,1024);g.lineTo(0,1024);g.fill()}
+g.lineWidth=34;for(let i=0;i<3;i++){g.strokeStyle=['#3f72b0cc','#6f8fd0cc','#2f5f96cc'][i];g.beginPath();g.moveTo(216+i*34,90);g.bezierCurveTo(190+i*40,380,300-i*20,560,236+i*30,930);g.stroke()}
+for(let i=0;i<46;i++){let X=rand()*512,Y=440+rand()*560;g.fillStyle=['#e0a24acc','#d5694acc','#4f8a5ecc','#e8d9a6cc'][i%4];g.beginPath();g.ellipse(X,Y,6+rand()*11,14+rand()*12,rand()*3,0,7);g.fill()}}))}
+// Gemauerter oder hölzerner Erker nach Angaben: {at,W,floors,from,body,panel:[Motiv,Grund,Farbe],trim,roof,roofColor,sash}
+function oriel(o,m,gh,fh,max,h,add,pt,rot){
+let b=gh+.5+fh*(o.from||0),k=o.floors,D=o.depth||.95,W=o.W,t=b+fh*k-.6,trim=o.trim||o.body,wins=o.wins||3
+add('part',m,(b+t)/2,D/2-.05,W-.16,t-b,D-.1,o.body)
+for(let i=0;i<k;i++){let y=b+i*(t-b)/k,f=(t-b)/k,ph=f*.34,wy=y+ph+.14+(f-ph-.34)/2,wh=f-ph-.44
+for(let [Y,e,q] of [[y+.06,.18,.12],[y+ph,.1,.1],[y+f-.1,.14,.2]])add('part',m,Y,(D+e/2)/2,W+e,q,D+e/2,trim)
+// Brüstungsfeld vorne und an den Seiten, darüber die Fenster
+let M=motif(...o.panel),Q=(a,c,lo,hi,d)=>quad(M,pt(a,lo,d),pt(c,lo,d),pt(c,hi,d),pt(a,hi,d),1,1);Q(m-W/2+.2,m+W/2-.2,y+.14,y+ph-.05,D+.015)
+for(let s of [-1,1]){let X=m+s*(W/2-.065),a=s>0?D-.1:.1,c=s>0?.1:D-.1;quad(M,pt(X,y+.14,a),pt(X,y+.14,c),pt(X,y+ph-.05,c),pt(X,y+ph-.05,a),.45,1)
+add('part',m+s*(W/2-.08),y+f/2,D-.05,.17,f,.17,trim);add('trim',m+s*(W/2-.08),y+ph*.55,D+.04,.1,ph*.6,.06,o.accent||trim);add('trim',m+s*(W/2-.08),wy,D+.04,.07,wh*.8,.05,o.accent||trim)
+let [X2,Y2,Z2]=pt(m+s*(W/2-.06),wy,D/2);put('pane',X2,Y2,Z2,rot+s*PI/2,D-.3,wh,1,0xd8dde0);put('sash',X2,Y2,Z2,rot+s*PI/2,D-.3,wh,1,o.sash||0xffffff)}
+let w=(W-.42)/wins;for(let j=0;j<wins;j++){let X=m+(j-(wins-1)/2)*w;add(j%2?'curtain':'pane',X,wy,D-.03,w-.1,wh,1,0xe4e8ea);add('sash',X,wy,D-.045,w-.1,wh,1,o.sash||0xffffff);if(j)add('trim',X-w/2,wy,D+.03,.09,wh,.06,o.accent||trim)}}
+// Konsolen und Dach
+for(let j of wins>2?[-1,0,1]:[-1,1]){let X=m+j*(W/2-.28);add('part',X,b-.14,D*.43,.24,.22,D*.86,o.console||trim);add('part',X,b-.32,D*.29,.21,.2,D*.58,o.console||trim);add('part',X,b-.48,D*.16,.18,.16,D*.32,o.console||trim)}
+add('part',m,t+.06,(D+.16)/2,W+.34,.14,D+.16,trim)
+if(o.roof=='balkon'){add('part',m,t+.16,(D+.1)/2,W+.2,.08,D+.1,0x8a9094);add('part',m,t+1.05,D+.08,W+.1,.05,.05,0x33383a);for(let j=0;j<13;j++)add('trim',m+(j/12-.5)*W,t+.62,D+.08,.035,.85,.035,0x33383a);for(let s of [-1,1]){add('part',m+s*W/2,t+1.05,D/2,.05,.05,D,0x33383a);for(let j=1;j<4;j++)add('trim',m+s*W/2,t+.62,D*j/4,.035,.85,.035,0x33383a)}}
+else if(o.roof!='flach'){let c=o.roofColor||0x6f9f88;add(o.roof=='walm'?'hip':'bell',m,t+.12,0,W*.98,o.roof=='walm'?.95:1.05,D+.12,c);if(o.spire)add('part',m,t+1.6,D*.4,.05,1.1,.05,c)}}
+// Laterne an geschwungenem Wandarm
+function wallLamp(m,y,add){add('part',m,y,.58,.05,.05,1.15,0x1e2224);add('part',m,y-.45,.06,.07,1,.07,0x1e2224);add('part',m,y-.25,.36,.04,.04,.72,0x1e2224)
+add('part',m,y+.12,1.15,.3,.05,.34,0x1e2224);add('part',m,y+.42,1.15,.27,.5,.28,0xf2ead2);for(let a of [-1,1])for(let d of [1.01,1.29])add('trim',m+a*.14,y+.42,d,.035,.52,.035,0x1e2224);add('bell',m,y+.68,.98,.38,.34,.36,0x1e2224)}
 const shopAwnings={}
 function shopWindow(l,gh,st,sign,add,pt,wallQuad,side){
-let {r,of}=st,bays=Math.max(1,Math.round(l/3.3)),step=l/bays,pier=of(STONE),trade=sign?null:TRADES[Math.floor(r()*TRADES.length)],bg=sign?sign[1]:trade[1]
-wallQuad(stoneWall,-l/2,l/2,0,gh)
+let {r,of}=st,bays=Math.max(1,Math.round(l/3.3)),step=l/bays,pier=of(STONE),trade=sign?null:TRADES[Math.floor(r()*TRADES.length)],own=side.street&&st.shops,bg=own?st.signColor||'#34383a':sign?sign[1]:trade[1]
+if(st.own)pier=st.stone
+wallQuad(st.base||stoneWall,-l/2,l/2,0,gh)
 for(let j=0;j<=bays;j++)add('part',Math.max(-l/2+.24,Math.min(l/2-.24,j*step-l/2)),gh/2-.4,.1,j%bays?.42:.48,gh,.24,pier)
 let view=of(shopGlasses),door=Math.floor(r()*bays),top=gh-.98,frame=of([0x2b2a28,0x4b3a2b,0x36423c,0x5b5348])
 for(let j=0;j<bays;j++){let m=(j+.5)*step-l/2,W=step-.5,low=j==door?.06:.5
@@ -138,10 +195,13 @@ if(j==door)add('part',m+.1*W,1.1,.12,.04,.5,.05,0xcbb886)}
 // Schildband und Schriftzüge
 add('part',0,gh-.55,.14,l-.1,.62,.22,new T.Color(bg).getHex());add('part',0,gh-.2,.2,l+.06,.12,.4,pier)
 let W=Math.min(l*.8,sign?5.2:3.2),y=gh-.55,m=signMat(sign?sign[0]:trade[0],bg,sign?.[2])
-quad(m,pt(-W/2,y-.28,.256),pt(W/2,y-.28,.256),pt(W/2,y+.28,.256),pt(-W/2,y+.28,.256),1,1)
-if(r()<.4){let c=of([0x8a2f33,0x2f5d4b,0xd9c8a0,0x3b5470]),e=shopAwnings[c]||=placed(null,c)
+if(own)side.main&&own.forEach((t,i)=>{let k=own.length,c=(i+.5)*l/k-l/2,W=Math.min(l/k*.86,4.4);quad(signMat(t,bg,st.signText),pt(c-W/2,y-.28,.256),pt(c+W/2,y-.28,.256),pt(c+W/2,y+.28,.256),pt(c-W/2,y+.28,.256),1,1)})
+else quad(m,pt(-W/2,y-.28,.256),pt(W/2,y-.28,.256),pt(W/2,y+.28,.256),pt(-W/2,y+.28,.256),1,1)
+if(own){if(st.awning){let c=st.awning,e=shopAwnings[c]||=placed(null,c);quad(e,pt(-l/2+.3,gh-1,1.5),pt(l/2-.3,gh-1,1.5),pt(l/2-.3,gh-.24,.3),pt(-l/2+.3,gh-.24,.3),1,1);quad(e,pt(l/2-.3,gh-1.01,1.5),pt(-l/2+.3,gh-1.01,1.5),pt(-l/2+.3,gh-.25,.3),pt(l/2-.3,gh-.25,.3),1,1);if(side.main){let k=own.length,ink=new T.Color(c).getHSL({}).l>.45?'#3a3630':'#f2e9d2';own.forEach((t,i)=>{let a=-l/2+.3+i*(l-.6)/k,b=a+(l-.6)/k,w=Math.min(b-a,3.4),q=(b-a-w)/2;quad(signMat(t,'#'+new T.Color(c).getHexString(),ink),pt(a+q,gh-1.28,1.52),pt(b-q,gh-1.28,1.52),pt(b-q,gh-.98,1.52),pt(a+q,gh-.98,1.52),1,1)})}
+add('part',0,gh-1.13,1.5,l-.6,.3,.03,c)}}
+else if(r()<.4){let c=of([0x8a2f33,0x2f5d4b,0xd9c8a0,0x3b5470]),e=shopAwnings[c]||=placed(null,c)
 for(let j=0;j<bays;j++)if(j!=door||bays<2){let m=(j+.5)*step-l/2,W=step*.46;quad(e,pt(m-W,top-.35,1.15),pt(m+W,top-.35,1.15),pt(m+W,top+.12,.2),pt(m-W,top+.12,.2),1,1);add('part',m,top-.43,1.14,W*2,.17,.03,c)}}
-if(r()<.35){let [X,Y,Z]=pt(l/2-.5,gh+1,.55);put('part',X,Y,Z,rotOf(pt),.07,.75,.75,new T.Color(bg).getHex());put('part',...pt(l/2-.5,gh+1.44,.45),rotOf(pt),.05,.05,.95,0x26282a)}}
+if(!own&&r()<.35){let [X,Y,Z]=pt(l/2-.5,gh+1,.55);put('part',X,Y,Z,rotOf(pt),.07,.75,.75,new T.Color(bg).getHex());put('part',...pt(l/2-.5,gh+1.44,.45),rotOf(pt),.05,.05,.95,0x26282a)}}
 function rotOf(pt){let a=pt(0,0,0),b=pt(0,0,1);return atan2(b[0]-a[0],b[2]-a[2])}
 // Kirchenwand: Pilaster und hohe Rundbogenfenster
 function churchFacade(x,z,u,v,H,dir){

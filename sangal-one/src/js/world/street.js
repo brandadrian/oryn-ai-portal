@@ -155,5 +155,5 @@ else for(let [X,Z] of [[-71,142],[-64,118],[93,95],[95,120],[6,82],[-37,-34],[-4
 buildFacades()
 // Alles auf das Gelände stellen und zu Instanzen zusammenfassen
 for(let [geo,list] of batches){let o=new T.InstancedMesh(geo,mat(null),list.length);list.forEach(([m,c],i)=>{m.elements[13]+=ground(m.elements[12],m.elements[14]);o.setMatrixAt(i,m);o.setColorAt(i,new T.Color(c))});o.castShadow=o.receiveShadow=true;S.add(o)}
-for(let [m,[v,t]] of groups){if(measured&&!m.userData.placed)[v,t]=drape(v,t,m===street||m===grass||m===shade||m===abbeyPaving)
-let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('uv',new T.Float32BufferAttribute(t,2));g.computeVertexNormals();let o=mesh(g,m);if(m===grass||m===street||m===shade||m===abbeyPaving)o.castShadow=false}
+for(let [m,[v,t]] of groups){if(measured&&!m.userData.placed)[v,t]=drape(v,t,m===street||m===grass||m===shade||m===abbeyPaving||!!m.userData.ground)
+let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('uv',new T.Float32BufferAttribute(t,2));g.computeVertexNormals();let o=mesh(g,m);if(m===grass||m===street||m===shade||m===abbeyPaving||m.userData.ground)o.castShadow=false}

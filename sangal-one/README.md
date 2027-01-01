@@ -28,7 +28,7 @@ sangal-one/
     │   ├── assets.js      image paths
     │   ├── touch.js       touch controls (only active on touch devices)
     │   ├── boot.js        loads the city data, then the game scripts in order
-    │   ├── world/         renderer, terrain, parts, facades (facade kit), trees, city, measured, landmarks, street, people: builds the scene
+    │   ├── world/         renderer, terrain, parts, facades (facade kit), trees, city, measured, houses (one entry per house of Spisergasse), landmarks, street, people: builds the scene
     │   └── game/          player, pedestrians, camera, travel, shops, guide, input, loop: game logic
     └── versionen/         older versions as single files (altstadt, blaue-stunde)
 ```
@@ -44,6 +44,8 @@ The game scripts are classic scripts and share the global scope. The order in `j
 | `/?stadt=echt` | Measured old town with real slopes, building heights and roofs (plan-001, stage 2) | `measured.js`, `data/2027/` |
 
 Everything else is shared. `ground(x,z)` in `terrain.js` gives the height of the ground and is 0 in the current city.
+
+Individual houses are described in `world/houses.js`: colour, windows, oriel, shop names. The key is the OSM building id. All other houses get a random but stable style.
 
 To rebuild the measured data:
 

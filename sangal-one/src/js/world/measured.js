@@ -6,9 +6,16 @@ let e=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],f=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=[e[1]*
 {let kebap=null,near=9
 for(let h of measured.houses)for(let w of h[6]){let d=hypot((w[0]+w[2])/2+144.55,(w[1]+w[3])/2+128.14);if(w[7]&&!w[9]&&hypot(w[0]-w[2],w[1]-w[3])>3.5&&d<near){near=d;kebap=w}}
 if(kebap)kebap[9]='kebap'}
+for(let spec of Object.values(HOUSES)){spec.own=true;spec.wall=placed(plasterTex(16),spec.color);spec.base=placed(plasterTex(20,true),spec.baseColor||0xaaa79f)}
+const SPINE=data.filter(b=>b[4]=='Spisergasse').flatMap(b=>b[1].slice(1).map((q,i)=>[...b[1][i],...q]))
+function spineDistance(X,Z){return Math.min(...SPINE.map(([a,b,c,d])=>{let L=(c-a)**2+(d-b)**2||1,t=Math.max(0,Math.min(1,((X-a)*(c-a)+(Z-b)*(d-b))/L));return hypot(a+(c-a)*t-X,b+(d-b)*t-Z)}))}
+// Hauptseite je Haus: die breiteste Wand an der Spisergasse
+let mainSide={}
+for(let h of measured.houses)for(let w of h[6]){let id=w[10]||h[0],l=hypot(w[0]-w[2],w[1]-w[3]);if(HOUSES[id]&&w[7]&&!w[8]&&spineDistance((w[0]+w[2])/2,(w[1]+w[3])/2)<11&&(!mainSide[id]||l>mainSide[id][1]))mainSide[id]=[w,l]}
+function styleOf(id,plain){let s=houseStyle(id,plain);return HOUSES[id]?Object.assign(s,{kind:'plain',shutter:null,hood:false,shop:true},HOUSES[id]):s}
 let roofAt=0,wallAt=measured.roofs
 for(let [id,church,X,Z,nr,nw,parts] of measured.houses){
-let abbeyArea=X>-75&&X<125&&Z>40&&Z<215,scale=id=='99877754',st=houseStyle(id,abbeyArea||scale),tile=TILE_TINTS[Math.floor(dice(+id+5)()*4)]
+let abbeyArea=X>-75&&X<125&&Z>40&&Z<215,scale=id=='99877754',st=styleOf(id,abbeyArea||scale),tile=TILE_TINTS[Math.floor(dice(+id+5)()*4)]
 if(scale)st.shutter=0x8c2b2b
 let wallMat=church?churchWall:st.wall
 shapeTris(roofAt,nr,(p,n)=>{
@@ -16,9 +23,9 @@ let slope=hypot(n[0],n[2]),m=church&&p[0][1]-ground(X,Z)>34?copperRoof:slope<.2?
 tri(m,...p,p.flatMap(([x,y,z])=>[(x*ux+z*uz)/k,slope<.2?(x*uz-z*ux)/k:y/Math.max(slope,.3)/k]))})
 shapeTris(wallAt,nw,(p,n)=>{let l=hypot(n[0],n[2])||1;tri(wallMat,...p,p.flatMap(([x,y,z])=>[(x*n[2]-z*n[0])/l/3,y/3]))})
 roofAt+=nr;wallAt+=nw
-for(let [x,z,u,v,base,eave,ridge,street,raised,key] of parts){
+for(let w of parts){let [x,z,u,v,base,eave,ridge,street,raised,key,other]=w,id2=other||id
 if(church)churchPart(x,z,u,v,base,eave,raised)
-else facade(x,z,u,v,eave,1,st,{base,ridge,street,raised,bare:true},key,!abbeyArea&&!scale)}}
+else facade(x,z,u,v,eave,1,other&&!abbeyArea?styleOf(other):st,{base,ridge,street,raised,bare:!other||abbeyArea,main:mainSide[id2]?.[0]===w},HOUSES[id2]?'':key,!abbeyArea&&!scale)}}
 // Kirchen: hohe Fenster je Wandfeld, an Türmen in Stockwerken, oben eine Uhr
 function churchPart(x,z,u,v,base,eave,raised){
 let l=hypot(u-x,v-z),H=eave-base,rot=atan2(z-v,u-x),at=(m,y,d=.03)=>[(x+u)/2+m*cos(rot)+d*sin(rot),base+y,(z+v)/2-m*sin(rot)+d*cos(rot)]
@@ -40,6 +47,7 @@ for(let j=1;j<p.length;j++){let [x,z]=p[j-1],[u,v]=p[j],a=atan2(v-z,u-x),dx=sin(
 quad(abbeyPaving,[-80,0,154],[118,0,154],[118,0,70],[-80,0,70],1,1)
 // Laternen und Brunnen an ihren Standorten
 function cityFurniture(){
+spisergasseFurniture()
 for(let [X,Z] of measured.lights){
 box(X,2.3,Z,.11,4.6,.11,0x3a3f42,0,slat);box(X,.3,Z,.2,.6,.2,0x3a3f42,0,slat);box(X,4.72,Z,.62,.12,.62,0x2c3033,0,slat);box(X,4.6,Z,.42,.14,.42,0xfff1cf,0,slat);collisions.push([X,Z,.14])}
 for(let [X,Z] of measured.hanging){let best=null
@@ -47,3 +55,26 @@ for(let i=0;i<12;i++){let a=i*PI/12,e=[1,-1].map(s=>{let d=0;while(d<16&&!footpr
 if(!best)continue
 let [a,p,q]=best,m=(p-q)/2;box(X+m*cos(a),6.4,Z-m*sin(a),p+q,.025,.025,0x24282a,a);box(X,6.15,Z,.5,.34,.5,0x2c3033,0,cone);box(X,5.98,Z,.3,.08,.3,0xfff1cf,0,slat)}
 for(let [X,Z] of measured.fountains)if(hypot(X-46.81,Z-75.71)>9&&hypot(X+14.42,Z-94)>7){fountain(X,Z,.42);collisions.push([X,Z,1.3])}}
+// Spisergasse: Pflaster in Reihen mit hellem Plattenband in der Mitte
+const setts=placed(tex(1024,512,(g,f)=>{f(0,0,1024,512,'#6d6963');let N=42,W=1024/N
+for(let i=0;i<N;i++)for(let y=-(i%2)*9;y<512;){let h=14+rand()*12,c=118+rand()*44;f(i*W+1.5,y+1.5,W-3,h-3,`rgb(${c|0},${c*.965|0},${c*.9|0})`);f(i*W+3,y+3,W-7,2,'#ffffff1c');y+=h}
+for(let y=0;y<512;y+=64){f(492,y+1,40,62,'#a9a59c');f(492,y,40,2,'#5d5953')}grain(g,14)}),0xd6d2cb)
+setts.userData={};setts.userData.ground=true;setts.polygonOffset=true;setts.polygonOffsetFactor=setts.polygonOffsetUnits=-4
+{let P=[[-27,-40.4],[-15.75,-41.43],[23.93,-42.4],[65.65,-32.71],[79,-26.4],[94,-22.2],[116.84,-5.2],[130.33,-1.2],[145.04,1],[169.31,5.4]],w=6.4,at=P.map(([x,z],i)=>{let [a,b]=P[Math.max(0,i-1)],[c,d]=P[Math.min(P.length-1,i+1)],l=hypot(c-a,d-b);return [x-(d-b)/l*w,z+(c-a)/l*w,x+(d-b)/l*w,z-(c-a)/l*w]}),s=0
+for(let i=1;i<P.length;i++){let l=hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]),n=Math.ceil(l/4)
+for(let k=0;k<n;k++){let f=at[i-1].map((v,j)=>v+(at[i][j]-v)*k/n),e=at[i-1].map((v,j)=>v+(at[i][j]-v)*(k+1)/n),a=(s+l*k/n)/6.4,b=(s+l*(k+1)/n)/6.4,p=(x,z)=>[x,.01,z]
+tri(setts,p(f[0],f[1]),p(e[0],e[1]),p(e[2],e[3]),[0,a,0,b,1,b]);tri(setts,p(f[0],f[1]),p(e[2],e[3]),p(f[2],f[3]),[0,a,1,b,1,a])}
+s+=l}}
+// Runder Eckerker am Bierfalken
+{let w=mainSide['404547804'][0],X=w[2],Z=w[3],b=w[4]+4,t=w[5]-.2,R=1.15,m=HOUSES['404547804'].wall
+for(let [r1,r2,y,h,c] of [[R,R,(b+t)/2,t-b,0],[R,.35,b-.4,.8,0],[R+.14,R+.14,t,.25,0x9a9a92],[.1,R+.2,t+.65,1.1,0x6f8a80]]){let o=mesh(new T.CylinderGeometry(r1,r2,h,20),c?mat(null,c):m,X,y,Z);o.receiveShadow=true}
+for(let i=0;i<4;i++)for(let a of [-.75,0,.75]){let y=b+.9+i*3.1;if(y<t-1)for(let k of ['pane','frame','sash'])put(k,X+(R+.02)*sin(a),y+.5,Z+(R+.02)*cos(a),a,.62,1.5,1,k=='frame'?0x9a9a92:0xffffff)}}
+// Tische, Kleiderständer, Kartenständer und Tafeln vor den Läden der Spisergasse
+function spisergasseFurniture(){
+for(let [x,z,c] of [[15.5,-44.4,0x4f9a3c],[18.2,-44.3,0x4f9a3c],[20.9,-44.1,0x4f9a3c]])terrasse(x,z,c&&x>17&&x<19,c,true)
+for(let [x,z] of [[30.5,-41],[33.6,-40.4],[103.6,-15.6],[105.6,-13.4]])terrasse(x,z,false,0xffffff,true)
+let at=(x,z,a)=>(m,y,d,w,h,t,c,geo)=>box(x+m*cos(a)+d*sin(a),y,z-m*sin(a)+d*cos(a),w,h,t,c,a,geo),cloth=[0x2f3f57,0xe3ddd0,0x8a3f3f,0x6f7f6a,0x1f2226,0xc9a56a,0x9fb2c4]
+for(let [x,z,a] of [[82.3,-24.6,.22],[85.2,-23.9,.22],[-9,-43.7,.09]]){let p=at(x,z,a);for(let s of [-1,1]){p(s*.75,.75,0,.04,1.5,.04,0x8f9496);p(s*.75,.04,0,.05,.05,.5,0x8f9496)}p(0,1.5,0,1.55,.04,.04,0x8f9496)
+for(let i=0;i<14;i++)p(-.66+i*.1,1.05+.03*(i%3),0,.07,.82,.42,cloth[(i*5+(x|0)&63)%7]);collisions.push([x-.4,z,.4],[x+.4,z,.4])}
+for(let [x,z] of [[72.6,-25],[73.9,-25.1],[75.2,-25.2]]){let p=at(x,z,x);p(0,.85,0,.05,1.7,.05,0x6f7678);for(let j=0;j<5;j++)for(let k=0;k<4;k++){let b=k*PI/2;at(x,z,x+b)(0,.45+j*.28,.2,.34,.2,.02,pick([0xd8c27a,0x6fa3c4,0xc46f5f,0x7fae78,0xe9e4d6]))}collisions.push([x,z,.3])}
+for(let [x,z,a,c] of [[-4.2,-43.6,1.5,0xd9a7b5],[47.5,-41.6,1.8,0xf1efe8],[59,-37.2,1.9,0x2f6f8a],[96.5,-22.6,2.3,0xf1efe8],[110,-5.4,2.2,0x2f6a4a]]){let p=at(x,z,a);p(0,.6,0,.62,1.05,.07,0x2a2c2e);for(let d of [-.045,.045])p(0,.64,d,.53,.86,.015,c);p(0,.04,0,.66,.08,.42,0x2a2c2e);collisions.push([x,z,.3])}}

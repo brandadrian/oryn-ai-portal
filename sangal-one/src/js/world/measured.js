@@ -38,11 +38,12 @@ let wallMat=church?churchWall:st.wall
 let hand=HAND[id+':'+Math.round(X)]||HAND[id];if(hand){wallMat=hand.wall||wallMat;tile=hand.roof||tile}
 let sloped=0,level=0
 shapeTris(roofAt,nr,(p,n)=>{
-let slope=hypot(n[0],n[2]),m=church&&p[0][1]-ground(X,Z)>34?copperRoof:slope<.2?flatRoof:tile,ux=slope>.02?-n[2]/slope:1,uz=slope>.02?n[0]/slope:0,k=m==tile?2.2:3;if(slope>.35)sloped++;else level++
+let slope=hypot(n[0],n[2]),m=church&&p[0][1]-ground(X,Z)>(hand?.helm?27:34)?hand?.helm||copperRoof:slope<.2?flatRoof:tile,ux=slope>.02?-n[2]/slope:1,uz=slope>.02?n[0]/slope:0,k=m==tile?2.2:3;if(slope>.35)sloped++;else level++
 tri(m,...p,p.flatMap(([x,y,z])=>[(x*ux+z*uz)/k,slope<.2?(x*uz-z*ux)/k:y/Math.max(slope,.3)/k]))})
 shapeTris(wallAt,nw,(p,n)=>{let l=hypot(n[0],n[2])||1;tri(wallMat,...p,p.flatMap(([x,y,z])=>[(x*n[2]-z*n[0])/l/3,y/3]))})
 roofAt+=nr;wallAt+=nw
 for(let w of parts){let [x,z,u,v,base,eave,ridge,street,raised,key,other]=w,id2=other||id
+if(church&&hand?.helm)continue// St. Mangen: oldtown-details.js
 if(church)churchPart(x,z,u,v,base,eave,raised)
 else if(!hand?.own)facade(x,z,u,v,eave,1,other&&!abbeyArea?styleOf(other):st,{base,ridge,street,raised,bare:!other||abbeyArea,main:mainSide[id2]?.[0]===w,corner:corner.get(w),tiled:sloped>level*1.5},HOUSES[id2]||measured.names[id2]?.length>1?'':key,!abbeyArea&&!scale)}}
 // Kirchen: hohe Fenster je Wandfeld, an Türmen in Stockwerken, oben eine Uhr

@@ -14,7 +14,7 @@ Weights used to categorize the requirements:
 
 ## Customer Problems or Needs
 
-- Adrian wants to explore St. Gallen freely in a game, today and around 1908.
+- Adrian wants to explore St. Gallen freely in a game, today and in 1910.
 - The current game only shows the old town in summer and contains punching, which is no longer wanted.
 - Places on the map cannot be clicked today, and the space bar does not make the character hop.
 
@@ -34,13 +34,13 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 ## Scope
 
 **In scope**
-- Old town, abbey district, Marktplatz, Bohl and railway station in the eras 2026 and around 1908.
+- Old town, abbey district, Marktplatz, Bohl and railway station in the eras 2027 and 1910.
 - Free exploration on foot and by vehicle, on PC and phone.
 
 **Out of scope**
 - Punching, weapons and other violence.
 - Multiplayer mode and user accounts.
-- A scientifically exact reconstruction of 1908.
+- A scientifically exact reconstruction of 1910.
 
 ## Use case specification
 
@@ -64,16 +64,16 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | FR-007 | Large map | The player can open and close the large map. | Shall | S-01 | UC-03 |
 | FR-008 | Jump by click | A click or tap on the large map moves the character to that place and closes the map. | Shall | S-01 | UC-03 |
 | FR-009 | Safe destination | If the destination is inside a building or not walkable, the character lands at the nearest walkable spot. | Shall | S-02 | UC-03 |
-| FR-010 | Two eras | The city is playable in the eras 2026 and around 1908. | Shall | S-01 | UC-04 |
+| FR-010 | Two eras | The city is playable in the eras 2027 and 1910. | Shall | S-01 | UC-04 |
 | FR-011 | Switch era | The player can switch the era and stays at the same place. FR-009 applies here too. | Shall | S-01 | UC-04 |
-| FR-012 | Key places 1908 | The embroidery exchange, Marktplatz, Hotel Hecht and the abbey district are recognisable around 1908. | Shall | S-01 | UC-05 |
+| FR-012 | Key places 1910 | The embroidery exchange, Marktplatz, Hotel Hecht and the abbey district are recognisable in 1910. | Shall | S-01 | UC-05 |
 | FR-013 | No punching | The game contains no punching and no dodging. Pedestrians do not attack. | Shall | S-01 | UC-01 |
 | FR-014 | Touch controls | All functions required by a "Shall" can also be used without a keyboard. | Shall | S-01 | UC-01 to UC-06 |
 | FR-015 | Show sources | The game shows the sources and licences of the images and data used. | Shall | S-04 | UC-06 |
 | FR-016 | Visit shops | The player can enter selected shops. | Should | S-01 | UC-05 |
 | FR-017 | Lively streets | Pedestrians and traffic match the selected era. | Should | S-01 | UC-01 |
 | FR-018 | Place information | At important places the player briefly learns what they see and what is documented or approximated. | Should | S-02 | UC-05 |
-| FR-019 | Experience embroidery | Around 1908 the player can see an embroidery workshop from the inside. | Should | S-01 | UC-05 |
+| FR-019 | Experience embroidery | In 1910 the player can see an embroidery workshop from the inside. | Should | S-01 | UC-05 |
 | FR-020 | Missions | The player can complete small missions, for example bringing a pattern to the embroidery exchange. | May | S-01 | UC-05 |
 
 ## Non Functional Requirements
@@ -93,9 +93,9 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 
 | # | Topic | Affects | Owner | Status |
 |---:|---|---|---|---|
-| A-01 | "206" in Adrian's message means 2026. | FR-010 | S-01 | Assumption, confirmation pending |
+| A-01 | 1910 is the best year for the heyday of embroidery, based on exports and available photos. | FR-010, FR-012 | S-01 | Assumption, reasons in [plan-002](plan/plan-002-st-gallen-1910.md) |
 | A-02 | The game is developed further in the folder `sangal-one`, not in a new repository. | NFR-007 | S-01 | Assumption, derived from the request to rename its `html` folder to `src` |
-| A-03 | The map of 1899 is close enough to 1908. | FR-010, FR-012 | S-03 | Assumption, checked in the test area |
+| A-03 | The map of 1899 is close enough to 1910 if the map of 1911 cannot be used. | FR-010, FR-012 | S-03 | Assumption, checked in the test area |
 | O-01 | How large is the playable area? Proposal: old town, abbey district and railway station, around 1.5 x 1 km. | FR-010 | S-01 | Open |
 | O-02 | Should missions be included from the start? Proposal: free exploration first. | FR-020 | S-01 | Open |
 | O-03 | Should real brand names and logos stay in the public game? Proposal: replace them with invented names. | FR-016, NFR-005 | S-01 | Open |

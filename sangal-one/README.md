@@ -3,7 +3,7 @@
 3D game in the old town of St. Gallen (summer): walk around freely, drive a car, visit shops, use the shop guide.
 Live at **https://sangalone.oryn.brandadrian.com**, served statically by nginx (`docker-compose.yml`). Traefik in oryn-gateway reads the labels.
 
-The planned extension to 2026 and 1908 is described in the [documentation](docs/README.md).
+The planned extension to 2027 and 1910 is described in the [documentation](docs/README.md).
 
 ## Structure
 

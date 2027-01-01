@@ -30,9 +30,9 @@ flowchart LR
 
 | Container | Responsibility |
 |---|---|
-| Data preparation | Crops the geodata, reads the buildings from the map of 1899 and creates tiles for both eras. |
+| Data preparation | Crops the geodata, reads the buildings from the old city map and creates tiles for both eras. |
 | Raw material | Original maps, photos and geodata. Large files are not stored in Git but downloaded by a script. |
-| Game world | Finished tiles with terrain, buildings, streets, collision and places, separated into `2026` and `1908`. |
+| Game world | Finished tiles with terrain, buildings, streets, collision and places, separated into `2027` and `1910`. |
 | Web server | Serves the game and the game world as static files. |
 | Game | Shows the city, processes input, loads tiles and switches the era. |
 
@@ -42,33 +42,33 @@ flowchart LR
 sangal-one/
 ├── docker-compose.yml
 ├── docs/                requirements, architecture
-│   └── plan/            plan
+│   └── plan/            plan-001, plan-002
 ├── src/                 served
 │   ├── index.html
 │   ├── css/
 │   ├── js/              core, world, player, ui as ES modules
-│   ├── data/            common, 2026, 1908
-│   └── assets/          img, models, audio, each with common, 2026, 1908
+│   ├── data/            common, 2027, 1910
+│   └── assets/          img, models, audio, each with common, 2027, 1910
 ├── tools/               data preparation
-├── material/            raw material for 2026, 1908 and maps
+├── material/            raw material for 2027, 1910 and maps
 └── QUELLEN.md           source and licence per file
 ```
 
 ## Principles
 
 - **One coordinate system:** All data uses LV95, shifted to a common origin. The player therefore stays at the same place when switching the era.
-- **Same code, different data:** An era consists of data and settings. There is no second game logic for 1908.
+- **Same code, different data:** An era consists of data and settings. There is no second game logic for 1910.
 - **Tiles:** Only the player's surroundings are loaded. Distant buildings are simplified.
 - **Everything from our own server:** External sources are only used during data preparation.
 
-## From the map of 1899 to buildings
+## From the old city map to buildings
 
 ```mermaid
 flowchart LR
-	Scan["Scan of 1899"] --> Align["Align to LV95<br/>with surviving buildings"]
+	Scan["Scan of the old map"] --> Align["Align to LV95<br/>with surviving buildings"]
 	Align --> Detect["Detect red and<br/>brown areas"]
-	Detect --> Compare{"Does a building<br/>from 2026 match?"}
-	Compare -->|"yes"| Reuse["Reuse the shape of 2026"]
+	Detect --> Compare{"Does a building<br/>from 2027 match?"}
+	Compare -->|"yes"| Reuse["Reuse the shape of 2027"]
 	Compare -->|"no"| Build["Create building from<br/>footprint and facade type"]
 	Reuse --> Review["Check with photos,<br/>key buildings by hand"]
 	Build --> Review

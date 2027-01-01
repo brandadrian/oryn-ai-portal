@@ -69,9 +69,9 @@ Gaps: interiors of embroidery workshops, clothing and the tram. Possible sources
 | 1 | **Collect material:** clarify the map of 1911, download maps and photos, close the gaps with the archives | NFR-005 | Main map chosen, sources recorded, gaps named |
 | 2 | **Test area:** Marktplatz and Bohl in 1910, with switching between the eras | FR-011, FR-015, NFR-006 | Adrian assesses whether 1910 is credible |
 | 3 | **Whole area:** buildings from the old map, key buildings based on photos | FR-010 (1910), FR-012, FR-004 | The whole area is playable in both eras |
-| 4 | **Life and embroidery:** pedestrians, carts, tram, place information, embroidery workshop | FR-017 to FR-019, NFR-001 to NFR-004, NFR-008 | All "Shall" requirements are met in both eras |
+| 4 | **Life and embroidery:** pedestrians, carts, tram, place information, embroidery workshop, deliveries such as a pattern for the embroidery exchange | FR-017 to FR-020, FR-022 to FR-024, NFR-001 to NFR-004, NFR-008 | All "Shall" requirements are met in both eras |
 
-FR-020 (missions) is optional and only planned after this plan. NFR-007 applies to every stage.
+The camera, driving feel and mission logic come from plan-001. The car radio only exists in 2027. NFR-007 applies to every stage.
 
 ## Risks
 

@@ -34,7 +34,7 @@ flowchart LR
 | Raw material | Original maps, photos and geodata. Large files are not stored in Git but downloaded by a script. |
 | Game world | Finished tiles with terrain, buildings, streets, collision and places, separated into `2027` and `1910`. |
 | Web server | Serves the game and the game world as static files. |
-| Game | Shows the city, processes input, loads tiles and switches the era. |
+| Game | Shows the city, processes input, loads tiles, switches the era and simulates traffic, pedestrians and deliveries near the player. |
 
 ## Folders
 
@@ -46,7 +46,7 @@ sangal-one/
 ├── src/                 served
 │   ├── index.html
 │   ├── css/
-│   ├── js/              core, world, player, ui as ES modules
+│   ├── js/              core, world, player, vehicles, traffic, missions, audio, ui as ES modules
 │   ├── data/            common, 2027, 1910
 │   └── assets/          img, models, audio, each with common, 2027, 1910
 ├── tools/               data preparation
@@ -59,6 +59,7 @@ sangal-one/
 - **One coordinate system:** All data uses LV95, shifted to a common origin. The player therefore stays at the same place when switching the era.
 - **Same code, different data:** An era consists of data and settings. There is no second game logic for 1910.
 - **Tiles:** Only the player's surroundings are loaded. Distant buildings are simplified.
+- **Only simulate nearby:** Traffic and pedestrians are only calculated around the player. They follow the street network from OpenStreetMap.
 - **Everything from our own server:** External sources are only used during data preparation.
 
 ## From the old city map to buildings

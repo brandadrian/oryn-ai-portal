@@ -111,7 +111,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | A-01 | 1910 is the best year for the heyday of embroidery, based on exports and available photos. | FR-010, FR-012 | S-01 | Assumption, reasons in [plan-002](plan/plan-002-st-gallen-1910.md) |
 | A-02 | The game is developed further in the folder `sangal-one`, not in a new repository. | NFR-007 | S-01 | Assumption, derived from the request to rename its `html` folder to `src` |
 | A-03 | The map of 1899 is close enough to 1910 if the map of 1911 cannot be used. | FR-010, FR-012 | S-03 | Assumption, checked in the test area |
-| O-01 | How large is the playable area? | FR-010 | S-01 | Decided on 1 January 2027: old town first, around 660 x 680 m |
+| O-01 | How large is the playable area? | FR-010 | S-01 | Decided on 1 January 2027: old town first, around 660 x 680 m. Extended by Adrian on the same day: afterwards from St. Fiden to Winkeln including Rosenberg, around 8.3 x 4.7 km, see stages 7 to 9 in [plan-001](plan/plan-001-st-gallen-2027.md) |
 | O-02 | Should missions be included from the start? | FR-020 | S-01 | Decided by Adrian on 1 January 2027: not for now. Delivery missions come later. A draft is kept in the branch `delivery-missions-draft` |
 | O-03 | Should real brand names and logos stay in the public game? Proposal: replace them with invented names. | FR-016, NFR-005 | S-01 | Open |
 | O-04 | Usage rights for the city map of 1911. | FR-010 | S-03 | Open |

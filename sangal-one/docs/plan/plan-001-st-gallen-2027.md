@@ -1,6 +1,6 @@
 # Plan 001: St. Gallen 2027
 
-Status: **In progress**, started on 1 January 2027. Stages 1 to 3 are done. Stages 4 (whole old town) and 5 (life) are implemented and wait for Adrian's review at `/?stadt=echt`. The test on a real phone is open. Still missing from stage 4 is the place information (FR-018). Brühlgasse, Löwengasse, Hechtgasse, Augustinergasse, Magnihalden and most of Spitalgasse have generated facades, because no free photos were found. Stage 6 is open.
+Status: **In progress**, started on 1 January 2027. Stages 1 to 3 are done. Stages 4 (whole old town) and 5 (life) are implemented and wait for Adrian's review at `/?stadt=echt`. The test on a real phone is open. Still missing from stage 4 is the place information (FR-018). Brühlgasse, Löwengasse, Hechtgasse, Augustinergasse, Magnihalden and most of Spitalgasse have generated facades, because no free photos were found. Stage 6 is open. Stages 7 to 9 (from St. Fiden to Winkeln) were added at Adrian's request on 1 January 2027 and have not started.
 
 Requirements: [Software Requirements Specification](../software-requirements-specification.md). Architecture: [Software Architecture Specification](../software-architecture-specification.md). Next: [Plan 002](plan-002-st-gallen-1910.md).
 
@@ -10,7 +10,9 @@ The old town of St. Gallen as it is today: every house at its real place, with i
 
 **Area:** old town with abbey district, Marktplatz and Bohl, around 660 x 680 m (LV95 2745900 to 2746560, 1254000 to 1254680). Decided by Adrian on 1 January 2027: old town first.
 
-Not part of this plan: railway station and other districts, 1910 and switching between the eras. The structure is prepared for them, so that they mainly add data.
+**Extension (stages 7 to 9):** the city from St. Fiden in the east to Winkeln in the west, with Rosenberg, Rotmonten, Langgass-Heiligkreuz, St. Georgen, Riethüsli, Lachen and Bruggen. Around 8.3 x 4.7 km with about 10 550 buildings and 15 000 street and path segments in OpenStreetMap (box 47.400 to 47.442 N, 9.295 to 9.405 E, counted on 1 January 2027, including some buildings of neighbouring municipalities). The old town query gave 789 buildings. The exact border is set in stage 7.
+
+Not part of this plan: 1910 and switching between the eras. The structure is prepared for them, so that they mainly add data.
 
 ## Concept
 
@@ -77,6 +79,9 @@ The last column is a recommendation, explained in the [plan overview](README.md#
 | 4 | **Whole old town finished:** facade kit for all streets. By hand: cathedral and abbey district, St. Laurenzen, Waaghaus, Karlstor, Marktplatz and Bohl, the most important oriel houses | FR-018, FR-030, NFR-001 to NFR-003 | Every street of the old town is recognisable | Opus for cathedral, St. Laurenzen, Waaghaus and merging. Sonnet for single houses and shops |
 | 5 | **Life:** better character models, pedestrians, bus and delivery traffic outside the pedestrian zone, three vehicle types, sound and radio | FR-005, FR-017, FR-022 to FR-027 | The old town feels lively, every vehicle can be entered and driven | Opus: physics, traffic and sound depend on each other |
 | 6 | **Polish:** shops, performance on phones | FR-016, NFR-001 to NFR-004, NFR-008 | All "Shall" requirements for 2027 are met | Sonnet for shops, Opus for performance |
+| 7 | **Loading around the player:** cut the world into tiles, load and unload them while moving, simplified distant houses, wider limits for walking, driving, traffic and the large map | FR-004, FR-009, FR-010 (2027), FR-017, NFR-001 to NFR-003 | The old town runs from tiles at least as smoothly as before, also on a phone | Opus: changes the base of the game |
+| 8 | **Whole city from St. Fiden to Winkeln:** terrain, houses with real height and roof, streets, trees and names. Facades are generated to suit the district | FR-004, FR-010 (2027), FR-015, FR-028 to FR-031, NFR-005 | The player can walk and drive from St. Fiden to Winkeln without a loading screen | Opus: geodata and performance |
+| 9 | **Known places of the districts by hand:** for example railway station, university, Rosenberg villas, Drei Weieren, cantonal hospital, Olma, stadium and Sitter bridges | FR-018, FR-030 | Each district has places that Adrian recognises | Sonnet for single buildings, Opus for bridges, station and merging |
 
 The delivery missions (FR-020) were moved out of this plan at Adrian's request on 1 January 2027. The draft is kept in the branch `delivery-missions-draft`.
 NFR-007 applies to every stage. Stage 3 is the most important checkpoint: only when one street looks right is the rest built.
@@ -90,6 +95,7 @@ The current city stays live until stage 3 is approved. The new one is shown at i
 | Houses look too uniform | Vary colour, window axes, shutters and ground floor per house, model the important houses by hand |
 | Too few reference photos for a street | Adrian photographs the street, starting with Spisergasse |
 | The facades are too heavy for phones | Draw repeated parts once (instancing), show distant windows as texture only |
+| The larger city is too heavy to load or to draw | Build stage 7 first and test it on a real phone before the data of stage 8 is added |
 | Brand logos in the current game | Clarify before stage 3, see O-03 in the requirements |
 | Traffic gets stuck or costs too much performance | Only simulate vehicles near the player, remove stuck vehicles out of sight |
 | No suitable free music | Start with few pieces and record the licence of each one |

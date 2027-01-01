@@ -17,12 +17,12 @@ if(!drive){g.fillStyle='#6bd8ff';g.beginPath();g.arc(sx(cx),sz(cz),4.5,0,7);g.fi
 g.save();g.translate(sx(x),sz(z));g.rotate(a);g.scale(1.4*big,1.4*big);g.fillStyle='#fff';g.strokeStyle='#102022';g.lineWidth=1.5;g.beginPath();g.moveTo(0,-10);g.lineTo(7,8);g.lineTo(0,5);g.lineTo(-7,8);g.closePath();g.stroke();g.fill();g.restore()
 g.textAlign='left';g.fillStyle='#0f1c20c0';g.fillRect(0,H-26*big,W,26*big);g.fillStyle='#fff';g.font='bold '+12*big+'px Arial';g.fillText(SMALL_SCREEN?'Tippen: hinspringen   ·   Ziehen und zwei Finger: Karte bewegen':'Klick: hinspringen   ·   Ziehen: verschieben   ·   Mausrad: zoomen   ·   M: zurück',10,H-9*big)}
 // Kürzester Weg zu Fuss: von den Strassen aus alle Stellen im Umkreis finden und die nächste nehmen
-function nearestOutside(X,Z){
+function nearestOutside(X,Z){return onGround(()=>{
 let R=70,n=R*2+1,seen=new Uint8Array(n*n),queue=[],free=(i,j)=>{let U=X+i-R,V=Z+j-R;return ![-.3,.3].some(r=>hit(U+r,V-.3)||hit(U+r,V+.3))&&!collisions.some(([u,w,k])=>hypot(u-U,w-V)<k+.35)}
 let add=(i,j)=>{if(i<0||j<0||i>=n||j>=n||seen[j*n+i])return;seen[j*n+i]=1;if(free(i,j)){seen[j*n+i]=2;queue.push([i,j])}}
 for(let key of tilesAround(X,Z,R)){let t=districts.tiles.get(key);if(t?.ground)for(let [,kind,bridge,,p] of t.roads)if(!bridge)for(let i=2;i<p.length;i+=2){let A=t.cx+p[i-2]/100,B=t.cz+p[i-1]/100,C=t.cx+p[i]/100,D=t.cz+p[i+1]/100,m=Math.max(1,Math.ceil(hypot(C-A,D-B)/4));for(let q=0;q<=m;q++)add(Math.round(A+(C-A)*q/m-X+R),Math.round(B+(D-B)*q/m-Z+R))}}
 for(let q=0;q<queue.length;q++){let [i,j]=queue[q];add(i+1,j);add(i-1,j);add(i,j+1);add(i,j-1)}
-let best=null,min=1e9;for(let [i,j] of queue){let l=hypot(i-R,j-R);if(l<min){min=l;best=[X+i-R,Z+j-R]}}return best}
+let best=null,min=1e9;for(let [i,j] of queue){let l=hypot(i-R,j-R);if(l<min){min=l;best=[X+i-R,Z+j-R]}}return best})}
 let travelTurn=0
 async function travelFar(X,Z,then){
 let turn=++travelTurn,[a0,b0,c0,d0]=districts.area;X=Math.max(a0+240,Math.min(b0-240,X));Z=Math.max(c0+240,Math.min(d0-240,Z))

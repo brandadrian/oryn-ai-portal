@@ -56,7 +56,8 @@ if(d>VIEW.drop){dropTile(t);districts.tiles.delete(t.key);continue}
 if(d<VIEW.solid)near+=t.key+' ';detailTile(t,d)}
 if(near!==districts.near){districts.near=near;collisions.length=coreSolids;for(let k of near.split(' '))if(k)collisions.push(...districts.tiles.get(k).trunks)}}
 // Nächste Strasse mit Namen ausserhalb der Altstadt
-function districtStreet(X,Z){let best=900,name='';let t=districts.tiles.get(tileKey(X,Z));if(!t?.ground)return ''
+function districtStreet(X,Z){if(levelOn?.name&&X===x&&Z===z)return levelOn.name
+let best=900,name='';let t=districts.tiles.get(tileKey(X,Z));if(!t?.ground)return ''
 let lx=(X-t.cx)*100,lz=(Z-t.cz)*100;for(let [n,,,,p] of t.roads)if(n)for(let i=2;i<p.length;i+=2){let A=p[i-2],B=p[i-1],C=p[i]-A,D=p[i+1]-B,k=Math.max(0,Math.min(1,((lx-A)*C+(lz-B)*D)/(C*C+D*D||1))),l=hypot(A+C*k-lx,B+D*k-lz)/10;if(l<best){best=l;name=n}}
 if(name&&best<350)return name
 let near=null,m=1e9;for(let [n,,U,V] of districts.places){let l=hypot(U-X,V-Z);if(l<m){m=l;near=n}}return near||'St. Gallen'}

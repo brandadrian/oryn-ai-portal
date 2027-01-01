@@ -35,7 +35,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 ## Scope
 
 **In scope**
-- Old town with abbey district, Marktplatz and Bohl in the eras 2027 and 1910. The railway station and further districts may follow later.
+- Old town with abbey district, Marktplatz and Bohl in the eras 2027 and 1910. For 2027 also the city from St. Fiden to Winkeln, after the old town.
 - Free exploration on foot and by vehicle, on PC and phone.
 - Lively streets. Simple delivery missions come later.
 

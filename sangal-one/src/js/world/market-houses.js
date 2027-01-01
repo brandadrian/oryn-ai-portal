@@ -22,7 +22,12 @@ Object.assign(HOUSES,{
 '131608040':{color:0xefede6,stone:0xb7b4a6,axis:3.2,shop:false,face:[136,107]},
 '131608047':{color:0xefece2,stone:0xb7b4a6,axis:2.6,shop:false,face:[145,135]},
 '131608033':{color:0xf1efe8,stone:0xb7b4a6,axis:3,shop:false},
-'131608031':{color:0xf1efe8,stone:0xb7b4a6,axis:3,shop:false,face:[145,91]}
+'131608031':{color:0xf1efe8,stone:0xb7b4a6,axis:3,shop:false,face:[145,91]},
+// Roter Platz: Restaurant mit blauen Läden, Eckhaus Schreinerstrasse, Warenhaus
+'145470773':{color:0xe8d5a6,stone:0xa39b90,shutter:0x8399c2,axis:2.6,shops:['Rubens'],signColor:'#a8242a',awning:0xe9e6de,face:[-292.4,256.5]},
+'145470794':{color:0xe3d6cd,stone:0xcfc0b5,axis:2.5,hood:true,shop:false,face:[-307,230]},
+'145470814':{color:0xe3d6cd,stone:0xcfc0b5,axis:2.5,hood:true,shops:['Cler Bank'],signColor:'#2b2d30',face:[-328,200]},
+'145470783':{color:0xcbc2b6,stone:0xb7ada0,axis:3,hood:true,shops:['Globus'],signColor:'#3d4042',face:[-310.5,197.7]}
 })
 // Bruchstein mit warmen und grauen Steinen, lagig gemauert
 const rubble=placed(tex(512,512,(g,f)=>{let r=dice(4711);f(0,0,512,512,'#6f6a60')
@@ -31,4 +36,4 @@ for(let X of [x,x-512]){g.beginPath();g.moveTo(X+2,y+2+d*.4);g.lineTo(X+w*.5,y+1
 f(x+4,y+3,w-9,2,'#ffffff18');x+=w}y+=h}grain(g,26)}),0xf0e6d2)
 const slateRoof=mat(roof.map,0x6a6360),sandstone=placed(plasterTex(22,true),0xdcc69b);slateRoof.userData.placed=true
 // own: Fassade kommt aus market.js. Schlüssel: Haus oder Haus:X-Mitte
-const HAND={'99877754':{wall:whiteWall,own:true},'131608031:147':{wall:rubble,roof:slateRoof,own:true},'131608031':{roof:slateRoof},'131608045':{roof:slateRoof},'131608040':{roof:slateRoof},'314260160':{wall:sandstone,own:true},'309961305':{wall:placed(plasterTex(14),0xf1ebdc),own:true}}
+const HAND={'99877754':{wall:whiteWall,own:true},'131608031:147':{wall:rubble,roof:slateRoof,own:true},'131608031':{roof:slateRoof},'131608045':{roof:slateRoof},'131608040':{roof:slateRoof},'314260160':{wall:sandstone,own:true},'309961305':{wall:placed(plasterTex(14),0xf1ebdc),own:true},'145470796':{wall:placed(plasterTex(16),0xb9b4ac),own:true},'1527':{wall:placed(plasterTex(12),0xd3d4d5),own:true}}

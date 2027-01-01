@@ -28,7 +28,7 @@ function jumpTo(X,Z,then){
 if(wide&&!(X>-283&&X<158&&Z>-354&&Z<191)){travelFar(X,Z,then);return}
 [x,z]=nearestWalkable(X,Z)
 land();then?.()}
-function land(){
+function land(){if(wide)levelReset()
 drive=false;v=0;keys={};big.hidden=true;lastUI=-999;pitch=.065;sx=999
 // Nicht vor einer Wand landen: sonst dorthin schauen, wo vorne und hinten am meisten Platz ist
 let room=yaw=>{let d=0;while(d<16&&!solid(x+sin(yaw)*d,z-cos(yaw)*d))d+=.5;return d+5*freeDistance(yaw,3.8)}

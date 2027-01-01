@@ -10,12 +10,12 @@ if(kind=='pitch'){g.strokeStyle='#ffffffaa';g.lineWidth=.25;g.stroke()}}
 // Hof und Vorplatz rund ums Haus
 g.strokeStyle='#a19b8e';g.lineWidth=3.2;for(let h of t.houses)for(let r of h.f){g.beginPath();for(let i=0;i<r.length;i+=2)g.lineTo(r[i]/100,r[i+1]/100);g.closePath();g.stroke()}
 for(let [w,p] of t.streams)line(p,w,'#6694a8')
-let order=Object.keys(ROAD_STYLE),base=r=>r[1].replace('_link',''),roads=[...t.roads].sort((a,b)=>order.indexOf(base(b))-order.indexOf(base(a)))
+let order=Object.keys(ROAD_STYLE),base=r=>r[1].replace('_link',''),roads=roadsOnGround(t,t.roads,2).sort((a,b)=>order.indexOf(base(b))-order.indexOf(base(a)))
 for(let r of roads)if(SIDEWALK.has(base(r)))line(r[4],ROAD_STYLE[base(r)][0]+3.6,'#a7a196')
 for(let r of roads)if(SIDEWALK.has(base(r)))line(r[4],ROAD_STYLE[base(r)][0]+.35,'#c9c4ba')
 for(let r of roads)line(r[4],...ROAD_STYLE[base(r)]||[3,'#76736e'])
 g.setLineDash([3,4]);g.lineCap='butt';for(let r of roads)if(['trunk','primary','secondary','tertiary'].includes(base(r))&&!r[3])line(r[4],.16,'#e9e6dc');g.setLineDash([])
-for(let [,p] of t.rails){line(p,3.4,'#857b6f');g.setLineDash([.28,.45]);line(p,2.4,'#5e5348');g.setLineDash([]);line(p,1.55,'#b9b4ac');line(p,1.33,'#7b7166')}
+for(let [,p] of roadsOnGround(t,t.rails,0)){line(p,3.4,'#857b6f');g.setLineDash([.28,.45]);line(p,2.4,'#5e5348');g.setLineDash([]);line(p,1.55,'#b9b4ac');line(p,1.33,'#7b7166')}
 let m=new T.CanvasTexture(c);m.colorSpace=T.SRGBColorSpace;m.anisotropy=8;return m}
 // Feine Körnung, damit der Boden aus der Nähe nicht verwaschen wirkt
 const grit=tex(256,256,(g,f)=>{f(0,0,256,256,'#808080');for(let i=0;i<900;i++){let c=100+rand()*56|0;f(rand()*256,rand()*256,1+rand()*3,1+rand()*3,`rgb(${c},${c},${c})`)}grain(g,54)});grit.colorSpace=T.NoColorSpace
@@ -27,7 +27,7 @@ for(let j=0;j<n;j++)for(let i=0;i<n;i++){let k=j*n+i,X=t.x0+i*step,Z=t.z0+j*step
 p.set([X,t.ground[k]/100-(deep(X,Z)?.35:0),Z],k*3);u.set([i/(n-1),1-j/(n-1)],k*2)
 if(i<n-1&&j<n-1&&!(X>=-340&&X+step<=220&&Z>=-410&&Z+step<=245))ix.push(k,k+n,k+1,k+1,k+n,k+n+1)}
 let g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('uv',new T.BufferAttribute(u,2));g.setIndex(ix);g.computeVertexNormals()
-t.coarse=paintGround(t,256);t.groundMat=withGrit(new T.MeshStandardMaterial({map:t.coarse,roughness:.95}));let o=mesh(g,t.groundMat,0,0,0,t.group);o.castShadow=false;return o}
+t.coarse=paintGround(t,256);t.groundMat=cutHoles(withGrit(new T.MeshStandardMaterial({map:t.coarse,roughness:.95})),t);let o=mesh(g,t.groundMat,0,0,0,t.group);o.castShadow=false;return o}
 
 // Hausarten: Wandfarben, ob Fenster aufgemalt und nah gebaut werden
 const WALLS={town:['#e6dcc4','#ece4d3','#d9c8a8','#d6b39a','#e2cb9c','#c4ccc0','#dcc6b4','#ece8dc','#c8cfd0','#cbb89c'],villa:['#f0ead9','#e9dfc6','#e8d9b5','#dcd8cc','#f2efe6','#dfc9a8','#d5ddd8','#e7cdb9'],block:['#e3dfd6','#d4d0c8','#dcd3c0','#c9ccca','#e6e1d2','#cfc4b2'],modern:['#eceae4','#d9d9d5','#c4c2bc','#e5dfd2','#b9b4aa'],hall:['#c3c8ca','#aeb6ba','#d2d0c8','#9fa9ac','#bcb7ab'],farm:['#8f6a48','#7c5a3e','#a07a55','#e8e0cc'],church:['#e2d6bd','#d8ccb2'],small:['#cfc8ba','#a98d6c','#b9b3a6','#8f7a60']}

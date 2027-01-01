@@ -121,13 +121,13 @@ const ownCar=addVehicle('eigen',0,cx,cz,ca,car)
 
 // Liegt (X,Z) im Umkreis r des Fahrzeugs? Abstand zum Rechteck, innen negativ
 function rectDistance(ve,X,Z){let dx=X-ve.x,dz=Z-ve.z,s=sin(ve.a),c=cos(ve.a),p=Math.abs(dx*s-dz*c)-ve.type.hl,q=Math.abs(dx*c+dz*s)-ve.type.hw;return p>0&&q>0?hypot(p,q):Math.max(p,q)}
-function vehicleHit(X,Z,r){for(let ve of fleet)if(ve!==ride&&Math.abs(ve.x-X)<8&&Math.abs(ve.z-Z)<8&&rectDistance(ve,X,Z)<r&&rectDistance(ve,X,Z)<rectDistance(ve,x,z))return true;return false}
+function vehicleHit(X,Z,r){for(let ve of fleet)if(ve!==ride&&(!wide||sameHeight(ve.y))&&Math.abs(ve.x-X)<8&&Math.abs(ve.z-Z)<8&&rectDistance(ve,X,Z)<r&&rectDistance(ve,X,Z)<rectDistance(ve,x,z))return true;return false}
 // Trennachsen: überlappen zwei Rechtecke? pad vergrössert das erste
 function rectsMeet(X,Z,A,hl,hw,ve,pad=0){let dx=ve.x-X,dz=ve.z-Z,HL=ve.type.hl,HW=ve.type.hw;hl+=pad;hw+=pad
 if(dx*dx+dz*dz>(hl+hw+HL+HW)**2)return false
 let s=sin(A),c=cos(A),S2=sin(ve.a),C2=cos(ve.a),p=Math.abs(s*S2+c*C2),q=Math.abs(s*C2-c*S2)
 return Math.abs(dx*s-dz*c)<hl+HL*p+HW*q&&Math.abs(dx*c+dz*s)<hw+HL*q+HW*p&&Math.abs(dx*S2-dz*C2)<HL+hl*p+hw*q&&Math.abs(dx*C2+dz*S2)<HW+hl*q+hw*p}
-function meetsVehicle(me,X,Z,A,pad=0){for(let ve of fleet)if(ve!==me&&rectsMeet(X,Z,A,me.type.hl,me.type.hw,ve,pad))return ve;return null}
+function meetsVehicle(me,X,Z,A,pad=0){for(let ve of fleet)if(ve!==me&&!(Math.abs(ve.y-me.y)>2.5)&&rectsMeet(X,Z,A,me.type.hl,me.type.hw,ve,pad))return ve;return null}
 
 // Wie weit ragt das Fahrzeug über den Spielbereich hinaus?
 function beyond(t,X,Z,A){let s=Math.abs(sin(A)),c=Math.abs(cos(A)),w=s*t.hl+c*t.hw,h=c*t.hl+s*t.hw;if(wide){let [l,r,o,u]=districts.area;return Math.max(0,l+150-X+w,X+w-r+150,o+150-Z+h,Z+h-u+150)}return Math.max(0,-283-X+w,X+w-158,-354-Z+h,Z+h-191)}
@@ -137,7 +137,7 @@ let {hl,hw}=me.type,s=sin(A),c=cos(A),l=hl-.25,over=beyond(me.type,X,Z,A);if(ove
 if(gapAt(X,Z)<hl+hw+1){
 let n=Math.ceil(l/.9)
 for(let i=-n;i<=n;i++)for(let j=-1;j<=1;j+=2){let p=i/n*l,q=j*hw*(Math.abs(i)==n?.86:1);if(solid(X+s*p+c*q,Z-c*p+s*q))return false}
-for(let [u,w,k] of collisions){let dx=u-X,dz=w-Z;if(Math.abs(dx)>9||Math.abs(dz)>9)continue
+for(let [u,w,k] of collisions){let dx=u-X,dz=w-Z;if(Math.abs(dx)>9||Math.abs(dz)>9||wide&&me===ride&&!sameLevel(u,w))continue
 let p=Math.max(0,Math.abs(dx*s-dz*c)-hl),q=Math.max(0,Math.abs(dx*c+dz*s)-hw);if(p*p+q*q<k*k)return false}}
 return !meetsVehicle(me,X,Z,A)}
 
@@ -167,7 +167,7 @@ function bump(s){if(typeof sfxBump==='function')sfxBump(s)}
 
 // Ein- und Aussteigen
 function nearVehicle(){if(drive)return ride
-let best=null,min=3.6;for(let ve of fleet){let d=rectDistance(ve,x,z);if(d<min&&!hit(ve.x,ve.z)){min=d;best=ve}}return best}
+let best=null,min=3.6;for(let ve of fleet){let d=rectDistance(ve,x,z);if(d<min&&(!wide||sameHeight(ve.y))&&!hit(ve.x,ve.z)){min=d;best=ve}}return best}
 // Steht das Fahrzeug direkt neben einem, geht Einsteigen vor Ladentür
 function vehicleFirst(){let ve=nearVehicle();return !!ve&&rectDistance(ve,x,z)<1.5}
 function leaveRide(){if(!ride)return
@@ -188,6 +188,7 @@ const sayBox=document.createElement('div');sayBox.id='say';document.body.append(
 function say(text){sayBox.textContent=text;sayBox.classList.add('on');clearTimeout(rideMsgEnd);rideMsgEnd=setTimeout(()=>sayBox.classList.remove('on'),2200)}
 
 // Jedes Bild: Zustand abgleichen (andere Skripte setzen drive direkt), Verkehr rechnen, Modelle stellen
+const groundHeight=ground
 function lifeStep(dt){
 if(drive&&!ride){ride=ownCar;ride.x=x;ride.z=z;ride.a=a}
 if(!drive&&ride)leaveRide()
@@ -195,9 +196,9 @@ if(ride===ownCar){cx=x;cz=z;ca=a}else if(ride){ride.x=x;ride.z=z;ride.a=a}
 if(ride!==ownCar){ownCar.x=cx;ownCar.z=cz;ownCar.a=ca}else{ownCar.x=x;ownCar.z=z;ownCar.a=a}
 document.documentElement.classList.toggle('driving',!!ride)
 trafficStep(dt)
-if(!drive)for(let ve of fleet)if(ve.ai&&rectDistance(ve,x,z)<.25){let s=sin(ve.a),c=cos(ve.a),q=(x-ve.x)*c+(z-ve.z)*s,m=(q<0?-1:1)*(ve.type.hw+.28)-q,X=x+c*m,Z=z+s*m;if(!hit(X,Z)){x=X;z=Z}}
+if(!drive)for(let ve of fleet)if(ve.ai&&(!wide||sameHeight(ve.y))&&rectDistance(ve,x,z)<.25){let s=sin(ve.a),c=cos(ve.a),q=(x-ve.x)*c+(z-ve.z)*s,m=(q<0?-1:1)*(ve.type.hw+.28)-q,X=x+c*m,Z=z+s*m;if(!hit(X,Z)){x=X;z=Z}}
 for(let ve of fleet)placeVehicle(ve)}
-function placeVehicle(ve){let g=ve.group;g.visible=ve===ride||hypot(ve.x-C.position.x,ve.z-C.position.z)<320
+function placeVehicle(ve){if(wide)trackVehicle(ve);let ground=wide?(X,Z)=>wheelHeight(ve,X,Z):groundHeight,g=ve.group;g.visible=ve===ride||hypot(ve.x-C.position.x,ve.z-C.position.z)<320
 if(!g.visible)return
 let s=sin(ve.a),c=cos(ve.a),l=ve.type.wb/2,w=ve.type.hw*.85,f=ground(ve.x+s*l,ve.z-c*l),b=ground(ve.x-s*l,ve.z+c*l)
 let roll=atan2(ground(ve.x+c*w,ve.z+s*w)-ground(ve.x-c*w,ve.z-s*w),w*2)+(ve===ride?Math.max(-.06,Math.min(.06,slide*.014)):0)

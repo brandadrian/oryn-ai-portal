@@ -90,6 +90,14 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | FR-029 | Real terrain | Streets and squares have the real slope, and characters and vehicles follow it. | Shall | S-01 | UC-01, UC-02 |
 | FR-030 | Recognisable facades | Facades have windows, colours and ground floors matching their street. Important buildings are individually modelled. | Shall | S-01 | UC-01, UC-05 |
 | FR-031 | Trees and street furniture | Trees, street lights and fountains stand at their real position. | Should | S-01 | UC-01 |
+| FR-032 | Whole city | The player can walk and drive from St. Fiden to Winkeln including St. Georgen, Rotmonten and Rosenberg, without a loading screen. | Shall | S-01 | UC-01, UC-02 |
+| FR-033 | Known places | These places are modelled by hand from real pictures and sources, in this order: railway station with underpass, Marktplatz, old town, abbey district, Roter Platz, football stadium of FC St. Gallen in Winkeln, Espenmoos, Drei Weieren, St. Georgen with the Mühleggbahn. Other sights follow by how well known they are. | Shall | S-01 | UC-01, UC-05 |
+| FR-034 | Above and below ground | The player can walk and drive over bridges and below them, and walk through underpasses. | Shall | S-01 | UC-01, UC-02 |
+| FR-035 | Real colours of vehicles | Buses, trains and the Mühleggbahn have their current colours, checked against recent photos. Cars have the mix of colours seen on local roads. | Shall | S-01 | UC-01, UC-02 |
+| FR-036 | Labelled city buses | City buses carry the lettering VBSG and show the line number and destination of the real network. | Shall | S-01 | UC-02 |
+| FR-037 | Ride along on the bus | The player can board a city bus as a passenger, ride along and get off again. Driving it is still possible (FR-005). | Shall | S-01 | UC-02 |
+| FR-038 | Hotspots | A list of places lets the player jump there with one click. | Should | S-01 | UC-03 |
+| FR-039 | Show controls | An info button and a key show all controls. | Should | S-01 | UC-06 |
 
 ## Non Functional Requirements
 

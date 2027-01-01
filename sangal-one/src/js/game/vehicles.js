@@ -130,7 +130,7 @@ return Math.abs(dx*s-dz*c)<hl+HL*p+HW*q&&Math.abs(dx*c+dz*s)<hw+HL*q+HW*p&&Math.
 function meetsVehicle(me,X,Z,A,pad=0){for(let ve of fleet)if(ve!==me&&rectsMeet(X,Z,A,me.type.hl,me.type.hw,ve,pad))return ve;return null}
 
 // Wie weit ragt das Fahrzeug über den Spielbereich hinaus?
-function beyond(t,X,Z,A){let s=Math.abs(sin(A)),c=Math.abs(cos(A)),w=s*t.hl+c*t.hw,h=c*t.hl+s*t.hw;return Math.max(0,-283-X+w,X+w-158,-354-Z+h,Z+h-191)}
+function beyond(t,X,Z,A){let s=Math.abs(sin(A)),c=Math.abs(cos(A)),w=s*t.hl+c*t.hw,h=c*t.hl+s*t.hw;if(wide){let [l,r,o,u]=districts.area;return Math.max(0,l+150-X+w,X+w-r+150,o+150-Z+h,Z+h-u+150)}return Math.max(0,-283-X+w,X+w-158,-354-Z+h,Z+h-191)}
 // Passt das Fahrzeug so hin? Punkte rundum gegen Häuser, Kreise gegen Bäume, Laternen und Stände
 function poseFree(me,X,Z,A){
 let {hl,hw}=me.type,s=sin(A),c=cos(A),l=hl-.25,over=beyond(me.type,X,Z,A);if(over&&over>beyond(me.type,me.x,me.z,me.a))return false

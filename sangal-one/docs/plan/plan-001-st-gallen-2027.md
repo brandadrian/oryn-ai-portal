@@ -81,7 +81,7 @@ The last column is a recommendation, explained in the [plan overview](README.md#
 | 6 | **Polish:** shops, performance on phones | FR-016, NFR-001 to NFR-004, NFR-008 | All "Shall" requirements for 2027 are met | Sonnet for shops, Opus for performance |
 | 7 | **Loading around the player:** cut the world into tiles, load and unload them while moving, simplified distant houses, wider limits for walking, driving, traffic and the large map | FR-004, FR-009, FR-010 (2027), FR-017, NFR-001 to NFR-003 | The old town runs from tiles at least as smoothly as before, also on a phone | Opus: changes the base of the game |
 | 8 | **Whole city from St. Fiden to Winkeln:** terrain, houses with real height and roof, streets, trees and names. Facades are generated to suit the district | FR-004, FR-010 (2027), FR-015, FR-028 to FR-031, NFR-005 | The player can walk and drive from St. Fiden to Winkeln without a loading screen | Opus: geodata and performance |
-| 9 | **Known places of the districts by hand:** for example railway station, university, Rosenberg villas, Drei Weieren, cantonal hospital, Olma, the football stadium of FC St. Gallen in Winkeln (requested by Adrian) and Sitter bridges | FR-018, FR-030 | Each district has places that Adrian recognises | Sonnet for single buildings, Opus for bridges, station and merging |
+| 9 | **Known places of the districts by hand:** for example railway station, university, Rosenberg villas, Drei Weieren, cantonal hospital, Olma, the football stadium of FC St. Gallen in Winkeln (requested by Adrian) and Sitter bridges | FR-018, FR-030, FR-032 to FR-037 | Each district has places that Adrian recognises | Sonnet for single buildings, Opus for bridges, station and merging |
 
 ### Parallel packages of stage 9
 
@@ -94,7 +94,13 @@ Each package has its own files, so that several agents can work at the same time
 | C **Railway station:** station building, Bahnhofplatz, platforms and roofs, Rathaus, Oberstrasse | `districts/station.js` | Adrian recognises the square | Opus |
 | D **South:** Drei Weieren, St. Georgen, valley station of the Mühleggbahn | `districts/south.js` | The ponds with the bath houses and the village centre are recognisable | Sonnet |
 | E **West and north:** football stadium, shopping arena, university, Olma, hospital, church St. Leonhard | `districts/places.js` | Each place is recognisable from outside | Sonnet |
-| F **Data by the local model:** kinds of shops, house colours from photos | `data/2027/shop-kinds.json`, `districts/colours.js` | A check by hand finds few errors | Local model, checked by Claude |
+| G **Roter Platz and Espenmoos** | `districts/lounge.js`, `districts/espenmoos.js` | Both are recognisable next to a photo | Opus |
+| H **Public transport and cars:** current colours, VBSG lettering, lines and destinations, riding along | `game/bus-rides.js`, `game/bus-data.js`, bodies in `game/vehicles.js` | FR-035 to FR-037 are met | Opus |
+| I **More detail** for Marktplatz, old town and abbey district, then further sights by how well known they are | `world/market.js`, `world/abbey.js`, `districts/places.js` | Photo and game are compared side by side | Opus |
+| F **Data by the local model:** kinds of shops, house colours from photos | `data/2027/shop-kinds.json`, first version of `districts/muehlegg.js`, texts | A check by hand finds few errors | Local model, checked by Claude |
+
+Priorities set by Adrian on 1 January 2027: railway station, Marktplatz, old town, abbey district, Roter Platz, stadium in Winkeln, Espenmoos, Drei Weieren and St. Georgen come before all other sights. Each of them is compared with a free photo side by side. Photos are only a reference and are not used in the game.
+Intermediate states are committed to the branch `plan-001-stage-9` and shown in the preview. The normal address stays as it is until Adrian decides.
 
 The delivery missions (FR-020) were moved out of this plan at Adrian's request on 1 January 2027. The draft is kept in the branch `delivery-missions-draft`.
 NFR-007 applies to every stage. Stage 3 is the most important checkpoint: only when one street looks right is the rest built.

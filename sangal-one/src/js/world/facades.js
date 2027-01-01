@@ -57,10 +57,12 @@ arch:[new T.ShapeGeometry(archShape(1,1.9),10),paneMat],
 ring:[new T.ExtrudeGeometry(ringShape,{depth:.16,bevelEnabled:false,curveSegments:10}),flatColor]}
 {let a=KIT.arch[0].attributes,p=a.position;for(let i=0;i<p.count;i++)a.uv.setXY(i,p.getX(i)+.5,(p.getY(i)+.95)/1.9)}
 // Gesammelte Teile je Stadtfeld, damit nur sichtbare Felder gezeichnet werden
-const CELLSIZE=85,bins=new Map,kitO=new T.Object3D
-const outerCell=(i,j)=>i< -4||i>2||j< -5||j>2
+const CELLSIZE=85
+let bins=new Map,kitCell=''
+const kitO=new T.Object3D
+const outerCell=(i,j)=>measured?.index?false:i< -4||i>2||j< -5||j>2
 function put(kind,X,Y,Z,rot,w,h,d,color=0xffffff,tilt=0){
-let cell=Math.floor(X/CELLSIZE)+','+Math.floor(Z/CELLSIZE),k=kind+'|'+cell
+let cell=kitCell||Math.floor(X/CELLSIZE)+','+Math.floor(Z/CELLSIZE),k=kind+'|'+cell
 // Ausserhalb des begehbaren Gebiets genügen die einfachen Formen
 if(outerCell(Math.floor(X/CELLSIZE),Math.floor(Z/CELLSIZE))&&(kind=='frame'||kind=='sash'||kind=='shutter'||kind=='hood'||kind=='trim'))return
 if(!bins.has(k))bins.set(k,[]);kitO.position.set(X,Y,Z);kitO.rotation.set(0,rot,tilt,'YXZ');kitO.scale.set(w,h,d);kitO.updateMatrix();bins.get(k).push(kitO.matrix.clone(),color)}

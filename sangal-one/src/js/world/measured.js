@@ -56,12 +56,15 @@ let n=Math.max(1,Math.round(l/5.6)),s=l/n
 for(let j=0;j<n;j++)if(s>2.4)churchWindow(...at((j+.5)*s-l/2,H*.52),rot,Math.min(2.1,s*.4),Math.min(9,H*.5))
 if(l>5)for(let j=0;j<=n;j++)put('part',...at(Math.max(-l/2+.3,Math.min(l/2-.3,j*s-l/2)),H/2-.3,.1),rot,.6,H+.6,.3,0xcdbf9f)
 put('part',...at(0,H-.3,.16),rot,l+.1,.6,.5,0xd9ccae);if(!raised)put('part',...at(0,.2,.1),rot,l,1.2,.34,0xb5a688)}
-// Strassen und Wiesen
+// Strassen und Wiesen; was über die Altstadt hinausragt, malen die Kacheln der Quartiere
+const clipAt=(p,q,axis,l)=>{let t=(l-p[axis])/(q[axis]-p[axis]);return [p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]}
+function clipCore(p,ring){for(let [axis,l,s] of [[0,-345,1],[0,225,-1],[1,-415,1],[1,254,-1]]){let out=[],n=p.length
+for(let i=0;i<n;i++){let a=p[i],b=p[(i+1)%n],A=(a[axis]-l)*s>=0,B=(b[axis]-l)*s>=0;if(A)out.push(a);if(A!=B&&(ring||i<n-1))out.push(clipAt(a,b,axis,l))}p=out}return p}
 for(let [id,p,b,h,n] of data){
 if(p.every(([x,z])=>x< -340||x>220||z< -410||z>250)||b)continue
-if(!h){fill(p,.012,grass);continue}
+if(!h){p=clipCore(p,true);if(p.length>2)fill(p,.012,grass);continue}
 if(n)roads.push([p,n]);if(['pedestrian','footway','steps','path','cycleway','corridor','platform'].includes(h)||h=='service'&&p.some(([x,z])=>x>-78&&x<96&&z>65&&z<151))continue
-let w=h=='service'?2.1:h=='residential'?3:4
+p=clipCore(p);let w=h=='service'?2.1:h=='residential'?3:4
 for(let j=1;j<p.length;j++){let [x,z]=p[j-1],[u,v]=p[j],a=atan2(v-z,u-x),dx=sin(a)*w,dz=-cos(a)*w;quad(street,[x+dx,0,z+dz],[u+dx,0,v+dz],[u-dx,0,v-dz],[x-dx,0,z-dz],hypot(x-u,z-v)/4,1)}}
 quad(abbeyPaving,[-80,0,154],[118,0,154],[118,0,70],[-80,0,70],1,1)
 // Laternen und Brunnen an ihren Standorten

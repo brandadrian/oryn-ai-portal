@@ -14,7 +14,7 @@ const guideStops=[]
 function stopShop(name,area,X,Z,tx,tz){
 let b=document.createElement('button')
 b.innerHTML=name+'<small>'+area+'</small>';guideStops.push({name,X,Z,tx,tz})
-b.onclick=()=>{archive.close();exploring=true;drive=false;v=0;keys={};x=X;z=Z;a=atan2(tx-x,z-tz);pitch=.108;lastUI=-999;contact=true;swing=-2000}
+b.onclick=()=>{archive.close();exploring=true;drive=false;v=0;keys={};x=X;z=Z;a=atan2(tx-x,z-tz);pitch=.108;lastUI=-999}
 archive.querySelector('nav').append(b)}
 stopShop('McDonald’s','Bohl · Eintreten mit E',-6,-222.9,-6,-228)
 stopShop('Coop City','Bohl',-7,-200,-5,-191)

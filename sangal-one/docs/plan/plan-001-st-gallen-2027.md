@@ -1,27 +1,44 @@
 # Plan 001: St. Gallen 2027
 
-Status: **Draft**, awaiting approval by Adrian. Nothing is implemented before that.
+Status: **In progress**, started on 1 January 2027. Stage 1 is implemented. Stages 2 to 6 were reworked on the same day to focus on the old town.
 
 Requirements: [Software Requirements Specification](../software-requirements-specification.md). Architecture: [Software Architecture Specification](../software-architecture-specification.md). Next: [Plan 002](plan-002-st-gallen-1910.md).
 
 ## Goal
 
-St. Gallen as it is today: old town, abbey district, Marktplatz, Bohl and railway station can be explored freely on foot and by car.
+The old town of St. Gallen as it is today: every house at its real place, with its real height and roof shape, explored freely on foot and by vehicle.
 
-Not part of this plan: 1910 and switching between the eras. The structure is prepared for it, so that plan 002 mainly adds data.
+**Area:** old town with abbey district, Marktplatz and Bohl, around 660 x 680 m (LV95 2745900 to 2746560, 1254000 to 1254680). Decided by Adrian on 1 January 2027: old town first.
+
+Not part of this plan: railway station and other districts, 1910 and switching between the eras. The structure is prepared for them, so that they mainly add data.
+
+## Concept
+
+| Decision | Reason |
+|---|---|
+| Runs directly in the browser with Three.js, no download and no account | Everyone can start playing immediately |
+| Houses from measured data: real place, height and roof shape. 654 buildings in the old town, 579 of them with sloped roofs | The city feels real as soon as you walk through it |
+| Facades are built from a kit of plaster, windows, shutters, oriels, balconies and shop fronts, not from photos | One consistent game style, and no photo rights needed |
+| Generated houses everywhere, the important ones modelled by hand | Effort goes where people recognise the city |
+| The world is cut into tiles and loaded around the player | Short loading time, room for further districts |
+| Trees, street lights and fountains at their real position | Small things make a street recognisable |
+| Simpler details on phones | The game stays playable on PC and phone |
 
 ## Sources
 
-Checked on 1 January 2027. Nothing is downloaded before approval.
+Checked on 1 January 2027. The building tile was downloaded once to check its quality and is not part of the project yet.
 
 | Source | Used for | Licence | Assessment |
 |---|---|---|---|
-| [swissBUILDINGS3D 3.0](https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissbuildings3d_3_0), tile 1075-33, as of 2022, CityGML 62 MB | Buildings with roof shapes | swisstopo, free with attribution | **Main source** |
+| [swissBUILDINGS3D 3.0](https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissbuildings3d_3_0), tile 1075-33, as of 2022, CityGML 62 MB | Buildings with roof shapes | swisstopo, free with attribution | **Main source**. Detail level LOD2, 654 buildings in the area |
 | [swissALTI3D](https://www.swisstopo.admin.ch/de/hoehenmodell-swissalti3d), 0.5 m grid, 2026 | Terrain | swisstopo, free with attribution | Main source |
+| [swissSURFACE3D](https://www.swisstopo.admin.ch/de/hoehenmodell-swisssurface3d), laser points, 2024 | Position and height of trees, check of roofs | swisstopo, free with attribution | Main source |
 | [SWISSIMAGE](https://www.swisstopo.admin.ch/de/orthobilder-swissimage-10-cm), 10 cm, 2025 | Ground, roof colours, trees | swisstopo, free with attribution | Main source |
 | OpenStreetMap | Streets, names, shops, existing game data | ODbL | Main source |
-| Our own photos | Facades of the most important buildings | Own material | First choice for facades |
-| Wikimedia Commons | Further facades | Free licence, checked per image | Second choice, selection still open |
+| Open data of the city: [street lights](https://daten.stadt.sg.ch/explore/dataset/offentliche-beleuchtung-stadt-stgallen/), [fountains](https://daten.stadt.sg.ch/explore/dataset/brunnenkataster/), [pedestrian crossings](https://daten.stadt.sg.ch/explore/dataset/fussgangerstreifen-stadt-stgallen/) | Street furniture at the real position | CC BY | Main source. In and around the old town: 996 lights, 39 fountains, 78 crossings |
+| Our own photos | Reference for colours, windows, oriels and signs of each street | Own material | First choice as reference |
+| Wikimedia Commons | Reference for further facades | Free licence, checked per image | Second choice |
+| ambientCG, Poly Haven | Plaster, sandstone, wood, roof tiles, cobblestones | CC0 | Main source for surfaces |
 | [City map portal of St. Gallen](https://map.stadt.sg.ch/stadtplan/ext/?lang=de) with 3D view | Visual reference and checks | No open licence found | View only, copy nothing. Ask the city if needed |
 
 swisstopo permits editing and commercial use, attribution is mandatory ([terms of use](https://www.swisstopo.admin.ch/de/nutzungsbedingungen-kostenlose-geodaten-und-geodienste)).
@@ -32,7 +49,7 @@ Marktplatz and Bohl are shown in their present form: according to the [city](htt
 
 ## Style
 
-Adrian's screenshot and GTA set the direction: realistic proportions, lively streets, free movement, calm dark controls.
+Direction set by Adrian, in the spirit of GTA: realistic proportions, lively streets, free movement, calm dark controls.
 Characters, icons, map, texts, music and the layout of the displays are designed independently and not taken from an existing game.
 Embroidery is the game's own signature: the map and menus use fine lace patterns.
 
@@ -43,30 +60,33 @@ Kept deliberately simple, five points decided by Adrian:
 | # | Point | Requirements | Stage |
 |---:|---|---|---:|
 | 1 | Camera behind the character | FR-021 | 1 |
-| 2 | Enter any vehicle, three types | FR-005, FR-022 | 3 |
+| 2 | Enter any vehicle, three types | FR-005, FR-022 | 5 |
 | 3 | Lively streets with traffic and reacting pedestrians | FR-017, FR-023, FR-024 | 5 |
-| 4 | Good driving feel with engine sound and radio | FR-025 to FR-027 | 3, radio in 5 |
-| 5 | Simple deliveries, for example bratwurst from Bohl to the railway station | FR-020 | 6 |
+| 4 | Good driving feel with engine sound and radio | FR-025 to FR-027 | 5 |
+| 5 | Simple deliveries, for example bratwurst from Bohl to the abbey district | FR-020 | 6 |
 
 ## Stages
 
 | # | Stage | Requirements | Done when |
 |---:|---|---|---|
 | 1 | **New controls:** remove punching and dodging, hop with the space bar, jump to a place by clicking the map, camera behind the character | FR-001 to FR-004, FR-006 to FR-009, FR-013, FR-014, FR-021 | The current city runs live with the new controls, on PC and phone |
-| 2 | **Collect material:** download geodata and photos, select music and sounds, record source and licence per file | NFR-005 | Everything needed is stored in order in the project, gaps are named |
-| 3 | **Test area:** Marktplatz and Bohl with new terrain, buildings and facades, plus parked vehicles to enter and drive | FR-004, FR-005, FR-015, FR-022, FR-025, FR-026, NFR-001, NFR-002, NFR-006 | Adrian assesses look and driving feel before the whole area is built |
-| 4 | **Whole area:** terrain, buildings, streets and trees | FR-010 (2027), FR-004, NFR-003 | The whole area can be walked and driven |
-| 5 | **Lively streets:** traffic, pedestrians, horn, car radio | FR-017, FR-023, FR-024, FR-027 | Traffic and pedestrians move through the whole area and react to the player |
-| 6 | **Deliveries and polish:** delivery missions, shops, place information, performance on phones | FR-016, FR-018, FR-020, NFR-001 to NFR-004, NFR-008 | All "Shall" requirements for 2027 are met |
+| 2 | **Real shape of the old town:** script that turns terrain, buildings, trees, lights and fountains into game data. Houses still plain, with plaster colour and roof tiles | FR-004, FR-010 (2027), FR-015, FR-028, FR-029, FR-031, NFR-003, NFR-005, NFR-007 | The whole old town can be walked with real slopes, houses and roofs. Smooth on PC and phone |
+| 3 | **One street finished:** facade kit with windows, shutters, cornices, oriels, dormers and shop fronts, tried out in Spisergasse | FR-030, NFR-001, NFR-002, NFR-006 | Adrian compares the street with photos and approves the look |
+| 4 | **Whole old town finished:** facade kit for all streets. By hand: cathedral and abbey district, St. Laurenzen, Waaghaus, Karlstor, Marktplatz and Bohl, the most important oriel houses | FR-018, FR-030, NFR-001 to NFR-003 | Every street of the old town is recognisable |
+| 5 | **Life:** better character models, pedestrians, bus and delivery traffic outside the pedestrian zone, three vehicle types, sound and radio | FR-005, FR-017, FR-022 to FR-027 | The old town feels lively, every vehicle can be entered and driven |
+| 6 | **Deliveries and polish:** delivery missions, shops, performance on phones | FR-016, FR-020, NFR-001 to NFR-004, NFR-008 | All "Shall" requirements for 2027 are met |
 
-NFR-007 applies to every stage. Stage 3 is the most important checkpoint.
+NFR-007 applies to every stage. Stage 3 is the most important checkpoint: only when one street looks right is the rest built.
+A first version of the facade kit was brought forward at Adrian's request and is live in the current city. It is reused on the measured buildings.
+The current city stays live until stage 3 is approved. The new one is shown at its own address path until then.
 
 ## Risks
 
 | Risk | Response |
 |---|---|
-| Free photos do not cover enough facades | Adrian photographs the most important buildings, the others get matching facade types |
-| The whole area is too heavy for phones | Load it in tiles, simplify distant buildings |
+| Houses look too uniform | Vary colour, window axes, shutters and ground floor per house, model the important houses by hand |
+| Too few reference photos for a street | Adrian photographs the street, starting with Spisergasse |
+| The facades are too heavy for phones | Draw repeated parts once (instancing), show distant windows as texture only |
 | Brand logos in the current game | Clarify before stage 3, see O-03 in the requirements |
 | Traffic gets stuck or costs too much performance | Only simulate vehicles near the player, remove stuck vehicles out of sight |
 | No suitable free music | Start with few pieces and record the licence of each one |

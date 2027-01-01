@@ -2,11 +2,15 @@
 let ball=new T.SphereGeometry(.5,12,8),cone=new T.CylinderGeometry(.03,.5,1,8),gold=0xe4b85e,copper=0x394c4c
 let angle=.31
 function front(u,y,depth){return [31.55+u*sin(angle)+depth*cos(angle),y,132.9+u*cos(angle)-depth*sin(angle)]}
-function frontBand(y,Y,w,L,R,l,r,b,t,d){panel(1,front(w,y,d),front(-w,y,d),front(-w,Y,d),front(w,Y,d),[L,b,R,b,r,t,l,t])}
-frontBand(0,21,15,40,407,34,390,597,395,3.15)
-frontBand(21,30,5.7,144,266,149,265,394,317,2.4)
-frontBand(30,34,5.4,150,262,156,259,316,276,2.4)
-for(let k=0;k<8;k++)frontBand(34+k,35+k,5.3-k*.6,157+k*5.5,258-k*5.5,157+k*5.5,258-k*5.5,276-k*7,269-k*7,2.4)
+const frontRot=angle+PI/2
+function frontBand(y,Y,w,d){quad(churchWall,front(w,y,d),front(-w,y,d),front(-w,Y,d),front(w,Y,d),w/2,(Y-y)/4)}
+frontBand(0,21,15,3.15);frontBand(21,30,5.7,2.4);frontBand(30,34,5.4,2.4)
+for(let k=0;k<8;k++)frontBand(34+k,35+k,5.3-k*.6,2.4)
+churchWindow(...front(0,13.5,3.15),frontRot,2.8,8);churchWindow(...front(0,25.5,2.4),frontRot,2.2,5.6)
+for(let u of [-10,10]){churchWindow(...front(u,14,3.15),frontRot,2.1,7.5);churchWindow(...front(u,5.2,3.15),frontRot,1.7,4.2)}
+// Hauptportal
+put('part',...front(0,3.2,3.3),frontRot,4.6,6.4,.5,0xcdbf9f);put('part',...front(0,2.5,3.42),frontRot,2.6,5,.4,0x4f3826);put('part',...front(0,6.6,3.5),frontRot,5.4,.5,1,0xd9ccae)
+for(let u of [-1.9,1.9])put('part',...front(u,3,3.7),frontRot,.5,6,.5,0xe3d8bf)
 for(let u of [-15,-5.1,5.1,15]){let [x,y,z]=front(u,10.5,3.13);box(x,y,z,.52,21,.46,0xae9d83,angle)}
 for(let y of [.35,20.7,21.3]){let [x,_,z]=front(0,y,3.2);box(x,y,z,.8,.5,30.8,0xbaa78d,angle)}
 for(let r of [-1,1]){
@@ -19,9 +23,9 @@ part(20,9.3,40,9.3,0xcbbca3);part(47,8,14,8,0xd1bea3)
 for(let i of [-1,1])for(let j of [-1,1]){part(20,.84,40,.84,trim,i*4.44,j*4.44);part(47,.9,14,.9,trim,i*3.85,j*3.85)}
 for(let y of [2,5,18,19,21,26,37,38,39,40,53,54])part(y,y>41?9.4:10.3,.58,y>41?9.4:10.3,y%2?0xb4a58e:0xe1d4bc)
 for(let k=0;k<4;k++){let a=A+k*PI/2;if(!goth){
-let dir=a,partPic=(d,h,H,w,uv)=>face(1,x+d*sin(dir),z+d*cos(dir),dir,w,h,H,uv)
-partPic(4.96,21.6,37.5,9.65,[274,386,381,376,362,232,270,239])
-partPic(4.39,40.2,53.3,8.56,[271,220,353,211,340,122,268,126])
+let at=(y,d)=>[x+d*sin(a),y,z+d*cos(a)]
+churchWindow(...at(28.5,4.66),a,2.5,9);churchWindow(...at(11,4.66),a,1.9,6);churchWindow(...at(46,4.01),a,2.6,8)
+let o=mesh(new T.CircleGeometry(1.7,40),clock,...at(35.4,4.72));o.rotation.y=a
 continue}
 let o=mesh(new T.CircleGeometry(2.54,48),clock,x+4.71*sin(a),32,z+4.71*cos(a));o.rotation.y=a
 for(let [y,r,col,depth] of [[11,5,0x52473b,4.69],[44,6,0x822f30,4.08],[50,2.8,0x863432,4.08],[60,2,0x362f2a,1.44]])box(x+depth*sin(a),y,z+depth*cos(a),2.28,r,.25,col,a,ball)}
@@ -36,9 +40,12 @@ box(-25,23,152,46,22,46,0x784335,0,ball)
 // Waaghaus
 let A=-.299
 function waag(u,y,v=0){return [21.98+u*sin(A)+v*cos(A),y,-202.45+u*cos(A)-v*sin(A)]}
-function step(y,Y,w,l,r,b,t){panel(10,waag(-w,y,-.16),waag(w,y,-.16),waag(w,Y,-.16),waag(-w,Y,-.16),[l,b,r,b,r,t,l,t]);let [x,h,z]=waag(0,(y+Y)/2,.13);box(x,h,z,.42,Y-y,w*2,0xd5cabb,A)}
-step(0,8.2,7.58,30,404,423,222)
-for(let i=0;i<11;i++)step(8.2+i*.69,8.89+i*.69,7.36-i*.65,34+16*i,400-16*i,222-i*17,205-i*17)
+function step(y,Y,w){quad(whiteWall,waag(-w,y,-.16),waag(w,y,-.16),waag(w,Y,-.16),waag(-w,Y,-.16),w/2,(Y-y)/3);let [x,h,z]=waag(0,(y+Y)/2,.13);box(x,h,z,.42,Y-y,w*2,0xd5cabb,A)}
+step(0,8.2,7.58)
+for(let i=0;i<11;i++)step(8.2+i*.69,8.89+i*.69,7.36-i*.65)
+for(let u of [-4.6,0,4.6]){let [X,Y,Z]=waag(u,2,-.16);churchWindow(X,Y,Z,A-PI/2,2.5,3.9)}
+for(let [y,us] of [[6.2,[-5.4,-2.7,0,2.7,5.4]],[9.6,[-3.9,-1.3,1.3,3.9]],[12.1,[-1.4,1.4]]])for(let u of us){let [X,Y,Z]=waag(u,y,-.17);put('pane',X,Y,Z,A-PI/2,1,1.5,1);put('frame',X,Y,Z,A-PI/2,1,1.5,1,0xc9b68f);put('frameFar',X,Y,Z,A-PI/2,1,1.5,1,0xc9b68f)
+for(let s of [-1,1]){let [X,Y,Z]=waag(u+s*.9,y,-.18);for(let k of ['shutter','shutterFar'])put(k,X,Y,Z,A-PI/2,.5,1.55,1,0x8c2b2b)}}
 ridge(39,-197,36,15.5,8.2,A,7.4)
 box(44,15,-196,3,6,3,0xcfba9a,A);box(44,18,-196,3.6,3.5,3.6,0x638378,A,ball);box(44,20,-196,1.7,5,1.7,0x557767,A,cone)
 // Bohl
@@ -84,6 +91,11 @@ patch(treeArt,(t,y)=>[x+(t-.5)*w*cos(a),y,z-(t-.5)*w*sin(a)],n,2,2,0,1,-.1,h,0,f
 
 collisions.push([x,z,.26])}
 let treeArt=new T.MeshBasicMaterial({map:picture('lime'),alphaTest:.51,side:T.DoubleSide,color:0xeeeeee})
+// Laub zwischen Kamera und Spielfigur ausblenden, mit weichem gerastertem Übergang
+const leafClear={value:0}
+treeArt.onBeforeCompile=s=>{
+s.uniforms.leafClear=leafClear
+s.fragmentShader='uniform float leafClear;\n'+s.fragmentShader.replace('#include <alphatest_fragment>','#include <alphatest_fragment>\nif(smoothstep(leafClear,leafClear+2.5,vFogDepth)<=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))))discard;')}
 for(let [x,z] of trees)if(x>-340&&x<212&&z>-415&&z<262)summerTree(x,z,8+rand()*5,Math.floor(rand()*4))
 for(let [x,z,h] of [[-94,-184,13],[-77,-191,12],[-68,-181,13],[-121,-178,12],[-142,-165,11],[-156,-157,11],[-38,-198,10],[-26,-198,10],[-8,-198,10],[-42,-50,8],[-76,146,9],[-68,175,10],[-55,105,8],[-185,-184,10],[-209,-172,11]])summerTree(x,z,h,Math.floor(rand()*2))
 function planter(x,z,h=.98){
@@ -117,11 +129,10 @@ for(let [x,z] of [[-28.4,-40.9],[-25.5,-41.5],[-22.6,-42.1],[-46.7,-109.1],[-47.
 for(let [x,z] of [[-76,119],[-74,122.5],[-72.2,126],[-75,133],[-69.6,129.6],[-52,102],[-56.1,100],[-185,-151],[-190,-151],[-195,-151],[-92,-145],[-87,-148],[-83,-150.7]])terrasse(x,z,true,x<-150?0x984237:0xfff4d8)
 for(let [x,z] of [[-18.9,-42.7],[-30.3,-40],[-37.8,-34.8],[-49.7,-29],[-48.7,-117.6],[-67,128],[-71,118],[-77,127],[-59,100],[-50,101],[-69,-10],[-101,21],[-108,27],[-117,34],[-8,42],[-175,-151],[-91,-150],[-120,-162],[-103,-173],[-29,-29],[10,-199],[5,-194],[75,132],[101,125],[-64,-175],[-40,-190]])planter(x,z)
 let streetProps=[]
-let news=summerMat[1]
 for(let i=0;i<8;i++){
 let a=i*PI/4+.08,x=-81+6.94*sin(a),z=-182+6.94*cos(a)
 function p(t,h,d){return [x+(t-.5)*5.65*cos(a)+d*sin(a),h,z-(t-.5)*5.65*sin(a)+d*cos(a)]}
-patch(news,p,7,2,4,0,1,.13,2.76,.19)
+quad(shopGlass,p(0,.13,.19),p(1,.13,.19),p(1,2.76,.19),p(0,2.76,.19),1.6,1)
 box(x,2.94,z,5.67,.48,.18,0x365157,a)
 let [xx,h,zz]=p(.01,1.55,.26);box(xx,h,zz,.15,3.1,.15,0x444a49,a)
 }
@@ -135,7 +146,7 @@ let end=j==1?1:0
 tri(awning(col),p(end,2.4,-1.45),p(end,3,0),p(end,2.4,1.45))
 part(end,2.31,0,.055,.19,2.9,0xf9eedb)
 part(end,.6,0,.09,1.1,2.14,0xa37b52)
-patch(summerMat[3],(q,y)=>p(end+j*.013,y,(q-.5)*2.1),k,1,4,0,1,.61,1.12)
+patch(produce,(q,y)=>p(end+j*.013,y,(q-.5)*2.1),k,1,4,0,1,.61,1.12)
 for(let i=0;i<4;i++)part(end,.12+i*.124,0,.124,.105,2.12,0xbf915e)
 }
 for(let f of [-.95,.95])for(let q of [.04,.96])part(q,1.28,f,.055,2.56,.055,0xc7b590)
@@ -144,7 +155,7 @@ part(.5,.54,.72*i,4.05,.94,.68,0x97623a)
 part(.5,.62,1.07*i,4,.63,.025,col)
 for(let m of [.1,.37,.61,.9]){part(m,1.3,.9*i,.04,.53,.04,0x58442d);part(m,1.46,.9*i,.42,.27,.042,0x282a26);for(let j=0;j<3;j++)part(m,1.52-j*.06,.927*i,.21-j*.04,.009,.009,0xf5f3eb)}
 for(let l=0;l<6;l++)part(l/6+.08,.78,1.092*i,.605,.03,.015,0xffedce)
-patch(summerMat[3],(q,y)=>p(i>0?q:1-q,.87+y*.48,(1.14-y*.73)*i),k,1,4,0,1,0,1)
+patch(produce,(q,y)=>p(i>0?q:1-q,.87+y*.48,(1.14-y*.73)*i),k,1,4,0,1,0,1)
 for(let j=0;j<8;j++){
 let m=awning(j%2?col:0xfff3dc)
 quad(m,p(j/8,2.4,1.45*i),p((j+1)/8,2.4,1.45*i),p((j+1)/8,3,0),p(j/8,3,0),1,1)
@@ -212,5 +223,6 @@ box(X,4.45,Z,.78,.32,.78,0x252629,PI/4,new T.CylinderGeometry(.05,.5,1,4))
 box(X,4.68,Z,.1,.18,.1,0x252929,0,ball)}
 for(let [X,Z] of [[-71,142],[-64,118],[93,95],[95,120],[6,82],[-37,-34],[-47,-83],[-49,-127.6],[-66,-157],[-93,-139]])lantern(X,Z)
 
+buildFacades()
 for(let [geo,list] of batches){let o=new T.InstancedMesh(geo,mat(null),list.length);list.forEach(([m,c],i)=>{o.setMatrixAt(i,m);o.setColorAt(i,new T.Color(c))});o.castShadow=o.receiveShadow=true;S.add(o)}
 for(let [m,[v,t]] of groups){let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('uv',new T.Float32BufferAttribute(t,2));g.computeVertexNormals();let o=mesh(g,m);if(m===grass||m===street||m===shade)o.castShadow=false}

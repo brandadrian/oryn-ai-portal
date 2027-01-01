@@ -35,7 +35,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 ## Scope
 
 **In scope**
-- Old town, abbey district, Marktplatz, Bohl and railway station in the eras 2027 and 1910.
+- Old town with abbey district, Marktplatz and Bohl in the eras 2027 and 1910. The railway station and further districts may follow later.
 - Free exploration on foot and by vehicle, on PC and phone.
 - Lively streets and simple delivery missions.
 
@@ -86,6 +86,10 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | FR-025 | Driving feel | Vehicles slide slightly in fast turns, and the camera follows with a slight delay. | Shall | S-01 | UC-02 |
 | FR-026 | Engine sound | The engine sound follows the speed. All sounds can be switched off. | Shall | S-01 | UC-02 |
 | FR-027 | Car radio | In vehicles of 2027 the player can switch the radio on and off and change the station. | Shall | S-01 | UC-02 |
+| FR-028 | Measured buildings | Every building of the old town stands at its real place with its real height and roof shape. | Shall | S-01 | UC-01, UC-02 |
+| FR-029 | Real terrain | Streets and squares have the real slope, and characters and vehicles follow it. | Shall | S-01 | UC-01, UC-02 |
+| FR-030 | Recognisable facades | Facades have windows, colours and ground floors matching their street. Important buildings are individually modelled. | Shall | S-01 | UC-01, UC-05 |
+| FR-031 | Trees and street furniture | Trees, street lights and fountains stand at their real position. | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -107,7 +111,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | A-01 | 1910 is the best year for the heyday of embroidery, based on exports and available photos. | FR-010, FR-012 | S-01 | Assumption, reasons in [plan-002](plan/plan-002-st-gallen-1910.md) |
 | A-02 | The game is developed further in the folder `sangal-one`, not in a new repository. | NFR-007 | S-01 | Assumption, derived from the request to rename its `html` folder to `src` |
 | A-03 | The map of 1899 is close enough to 1910 if the map of 1911 cannot be used. | FR-010, FR-012 | S-03 | Assumption, checked in the test area |
-| O-01 | How large is the playable area? Proposal: old town, abbey district and railway station, around 1.5 x 1 km. | FR-010 | S-01 | Open |
+| O-01 | How large is the playable area? | FR-010 | S-01 | Decided on 1 January 2027: old town first, around 660 x 680 m |
 | O-02 | Should missions be included from the start? | FR-020 | S-01 | Decided on 1 January 2027: yes, one simple type (delivery) in plan-001 |
 | O-03 | Should real brand names and logos stay in the public game? Proposal: replace them with invented names. | FR-016, NFR-005 | S-01 | Open |
 | O-04 | Usage rights for the city map of 1911. | FR-010 | S-03 | Open |

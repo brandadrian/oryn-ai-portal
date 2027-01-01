@@ -2,3 +2,4 @@ body{margin:0;background:#15242b;color:white;font:14px Arial;overflow:hidden}#ga
 
 /* Bildnachweise */
 details{position:absolute;bottom:8px;left:3vw;font-size:11px;text-shadow:0 1px 3px #000}summary{cursor:pointer}details[open]{background:#132128f5;padding:18px;font-size:13px}details a{position:static;color:#ceebae;font-size:13px}section{font-size:clamp(11px,1vw,14px)}@media(max-width:1050px){section{left:auto;right:2%;transform:none;bottom:3%}}header,aside{filter:drop-shadow(0 1px 5px #0006)}footer{bottom:6vh}#map{width:130px;height:130px}
+#big{cursor:crosshair}

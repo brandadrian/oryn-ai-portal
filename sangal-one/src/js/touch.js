@@ -25,22 +25,23 @@ const up=e=>{if('hold' in b.dataset)return;stop(e);b.classList.remove('on');rele
 b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up)
 b.addEventListener('click',stop);b.addEventListener('contextmenu',stop)})
 
-// Ziehen auf dem Bild: umschauen (wie Maus ziehen), kurzes Tippen bleibt Schlag
+// Ziehen auf dem Bild: umschauen (wie Maus ziehen)
 let look=null
 addEventListener('pointermove',e=>{if(e.pointerType!=='touch'||!look||e.pointerId!==look.id)return;const mx=(e.clientX-look.x)*1.6,my=(e.clientY-look.y)*1.6;look.x=e.clientX;look.y=e.clientY
 dispatchEvent(new MouseEvent('mousemove',{buttons:1,movementX:mx,movementY:my}))},{passive:true})
-addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&e.target.tagName==='CANVAS'&&!look)look={id:e.pointerId,x:e.clientX,y:e.clientY}},true)
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&e.target.id==='game'&&!look)look={id:e.pointerId,x:e.clientX,y:e.clientY}},true)
 const endLook=e=>{if(look&&e.pointerId===look.id)look=null}
 addEventListener('pointerup',endLook,true);addEventListener('pointercancel',endLook,true)
 
 // Beschriftung je nach Lage
-const bE=tc.querySelector('.bE'),bS=tc.querySelector('.bS'),bX=tc.querySelector('.bX'),bF=tc.querySelector('.bF'),bH=tc.querySelector('.bH')
+const bE=tc.querySelector('.bE'),bS=tc.querySelector('.bS'),bX=tc.querySelector('.bX'),bM=tc.querySelector('.bM'),bH=tc.querySelector('.bH')
 setInterval(()=>{try{
 const inShop=typeof restaurant!=='undefined'&&!!restaurant,car=typeof drive!=='undefined'&&drive
 const nearCar=typeof cx!=='undefined'&&Math.hypot(x-cx,z-cz)<6,shop=typeof nearShop==='function'&&!car&&!inShop&&nearShop()
 bE.textContent=inShop?'Bestellen':car?'Aus­steigen':nearCar?'Ein­steigen':shop?'Rein':'E'
-bS.textContent=car?'Bremsen':'Aus­weichen'
-bX.style.display=inShop?'block':'none';bF.style.visibility=bH.style.visibility=(inShop||car)?'hidden':'visible'
+bS.textContent=car?'Bremsen':'Hüpfen';bS.style.visibility=inShop?'hidden':'visible'
+bM.textContent=big.hidden?'Karte':'Zurück'
+bX.style.display=inShop?'block':'none';bH.style.visibility=(inShop||car)?'hidden':'visible'
 }catch(_){}},250)
 addEventListener('blur',()=>[...down].forEach(release))
 })()

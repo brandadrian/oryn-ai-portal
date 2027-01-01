@@ -18,16 +18,15 @@ sangal-one/
     ├── css/               game.css, shop.css, guide.css, touch.css
     ├── data/city.json     OSM city data (buildings/streets, trees)
     ├── assets/img/
-    │   ├── photos/        photos from Wikimedia Commons
     │   ├── textures/      Poly Haven (CC0)
-    │   └── generated/     AI-generated facades, stalls, faces
+    │   └── generated/     AI-generated trees, market goods, faces, shop counter
     ├── js/
     │   ├── vendor/three.min.js   three.js r160
-    │   ├── assets.js      image paths and credits
+    │   ├── assets.js      image paths
     │   ├── touch.js       touch controls (only active on touch devices)
     │   ├── boot.js        loads data/city.json, then the game scripts in order
-    │   ├── world/         renderer, city, landmarks, people: builds the scene
-    │   └── game/          fight, player, shops, guide, input, loop: game logic
+    │   ├── world/         renderer, facades (facade kit), city, landmarks, people: builds the scene
+    │   └── game/          player, pedestrians, camera, travel, shops, guide, input, loop: game logic
     └── versionen/         older versions as single files (altstadt, blaue-stunde)
 ```
 
@@ -46,5 +45,5 @@ Live: `docker compose up -d` in this folder. Because `src/` is mounted, changes 
 
 ## Controls
 
-PC: WASD walk/drive, drag the mouse to look around, Shift sprint, F punch, space bar dodge/brake, E enter/leave the car and shops,
-M map, L guide, B/K McDonald's/Kebap, 1–0 places, R restart. Phone: joystick on the left, buttons on the right, swipe to look around.
+PC: WASD walk/drive, drag the mouse to look around, Shift sprint, space bar hop (brake in the car), E enter/leave the car and shops,
+M map (click a place to jump there), L guide, B/K McDonald's/Kebap, 1–0 places, R restart. Phone: joystick on the left, buttons on the right, swipe to look around, tap the map to jump.

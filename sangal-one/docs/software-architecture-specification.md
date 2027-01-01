@@ -8,7 +8,7 @@ Containers and runtime flow of the system as C4 level 2. Overview: [README](READ
 
 ```mermaid
 flowchart LR
-	Sources["swisstopo, OpenStreetMap,<br/>Commons, e-rara"]
+	Sources["swisstopo, City of St. Gallen,<br/>OpenStreetMap, Commons, e-rara"]
 	subgraph System["SANGAL ONE"]
 		Pipeline["Data preparation<br/>[Python, runs only during development]"]
 		Material[("Raw material<br/>[Files, not served]")]
@@ -58,6 +58,8 @@ sangal-one/
 
 - **One coordinate system:** All data uses LV95, shifted to a common origin. The player therefore stays at the same place when switching the era.
 - **Same code, different data:** An era consists of data and settings. There is no second game logic for 1910.
+- **Generated first, by hand second:** All houses are created from measured shapes and the facade kit. Important buildings replace the generated version with their own module.
+- **Repeat instead of copy:** Windows, shutters, lights and trees are drawn as instances of a few parts.
 - **Tiles:** Only the player's surroundings are loaded. Distant buildings are simplified.
 - **Only simulate nearby:** Traffic and pedestrians are only calculated around the player. They follow the street network from OpenStreetMap.
 - **Everything from our own server:** External sources are only used during data preparation.

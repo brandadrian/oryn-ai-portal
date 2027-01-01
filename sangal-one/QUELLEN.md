@@ -29,6 +29,10 @@ The facades are built from geometry in `src/js/world/facades.js` and use no phot
 | `src/data/2027/city.json`, trees (swissSURFACE3D) | © swisstopo | Free geodata, attribution mandatory |
 | `src/data/2027/houses.json` (house numbers, shop names) | © OpenStreetMap contributors | ODbL |
 | `src/data/2027/city.json`, street lights and fountains | Stadt St.Gallen, open data | CC BY |
+| `src/data/2027/tiles/` (terrain, houses, trees of the districts: swissALTI3D, swissBUILDINGS3D 3.0, swissSURFACE3D) | © swisstopo | Free geodata, attribution mandatory |
+| `src/data/2027/tiles/` (streets, paths, railways, water, areas, names) | © OpenStreetMap contributors | ODbL |
+| `src/data/2027/shop-kinds.json` (shop names and kinds) | © OpenStreetMap contributors, sorted for the game | ODbL |
+| `src/data/2027/place-texts.json` (facts about known places) | German Wikipedia, read on 1 January 2027, rewritten in our own words | Facts, no text taken over |
 | `src/js/vendor/three.min.js` | three.js r160 | MIT |
 
 ## Sound

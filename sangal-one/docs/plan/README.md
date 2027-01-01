@@ -4,8 +4,10 @@ A plan describes the order of work for one larger step. What the game must do is
 
 | Plan | Goal | Status |
 |---|---|---|
-| [plan-001](plan-001-st-gallen-2027.md) | St. Gallen as it is today, in 2027 | In progress, stage 1 implemented |
+| [plan-001](plan-001-st-gallen-2027.md) | St. Gallen as it is today, in 2027 | In progress, stages 1 and 2 implemented, stage 3 waits for approval |
 | [plan-002](plan-002-st-gallen-1910.md) | St. Gallen in 1910, at the peak of the embroidery industry | Draft, starts after plan-001 |
+
+Ideas that are not planned yet are collected in [Ideas for later](ideas.md).
 
 ## How we work
 

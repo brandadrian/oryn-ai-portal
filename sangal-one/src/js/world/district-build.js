@@ -34,21 +34,24 @@ const WALLS={town:['#e6dcc4','#ece4d3','#d9c8a8','#d6b39a','#e2cb9c','#c4ccc0','
 const PAINTED=new Set(['town','villa','block','modern','hall'])
 const windowTex=tex(256,256,(g,f)=>{f(0,0,256,256,'#fff');grain(g,10);f(80,66,96,128,'#c8c2b4');f(88,74,80,112,'#3c4a55');f(88,74,80,34,'#7d909c');f(125,74,6,112,'#eee9dc');f(88,108,80,5,'#eee9dc');f(74,194,108,8,'#d8d2c4')})
 const colored=map=>new T.MeshStandardMaterial({map,vertexColors:true,side:T.DoubleSide,roughness:.9}),farWall=colored(windowTex),nearWall=colored(plasterTex(16)),roofTiles=colored(roof.map),roofFlat=colored(plasterTex(28))
+// Schindelfassaden (QUARTER_HOUSES: shingle:true), Farbe je Haus aus wall
+const shingleTex=tex(128,128,(g,f)=>{f(0,0,128,128,'#b4b4b4');for(let y=0;y<8;y++)for(let x=-1;x<9;x++){let v=178+rand()*62|0,X=x*16+(y%2)*8,Y=y*16;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(X,Y,15,11);g.beginPath();g.arc(X+7.5,Y+11,7.5,0,PI);g.fill();f(X,Y+13,15,3,'#0003')}grain(g,16)})
+const shingleWall=colored(shingleTex)
 const ROOFS=['#df9c7a','#c98a6a','#b77c62','#d2a184','#a8705a','#8b7a70'].map(c=>new T.Color(c)),FLAT=['#8f8d86','#a3a097','#7f7f7c','#8c9382'].map(c=>new T.Color(c)),GREEN_COPPER=new T.Color('#6f9a8b')
 function houseMeshes(t){
-let sets={tile:[[],[],[]],flat:[[],[],[]],plain:[[],[],[]]},q=[0,1,2,3].map(()=>[[],[],[]]),at=0,s=t.shapes,wallAt=0;for(let h of t.houses)wallAt+=h.r
+let sets={tile:[[],[],[]],flat:[[],[],[]],plain:[[],[],[]],shingle:[[],[],[]]},q=[0,1,2,3].map(()=>[[],[],[]]),at=0,s=t.shapes,wallAt=0;for(let h of t.houses)wallAt+=h.r
 for(let h of t.houses){let r=dice(h.id),col=new T.Color(WALLS[h.s][Math.floor(r()*WALLS[h.s].length)]),tile=ROOFS[Math.floor(r()*ROOFS.length)],flat=FLAT[Math.floor(r()*FLAT.length)],X=0,Z=0,low=1e9
 let own=QUARTER_HOUSES[h.id];if(own?.wall)col=new T.Color(own.wall);if(own?.roof)tile=flat=new T.Color(own.roof);h.color=col
 for(let i=wallAt*9;i<(wallAt+h.w)*9;i+=3){X+=s[i];Z+=s[i+2];low=Math.min(low,s[i+1]/50)}X=t.cx+X/50/(h.w*3||1);Z=t.cz+Z/50/(h.w*3||1);h.x=X;h.z=Z;h.q=(X>t.cx?1:0)+(Z>t.cz?2:0)
 if(own?.hide){at+=h.r;wallAt+=h.w;continue}
 let put=(set,c,i,uv)=>{let p=[];for(let k=0;k<9;k+=3)p.push(t.cx+s[i+k]/50,s[i+k+1]/50,t.cz+s[i+k+2]/50);let e=[p[3]-p[0],p[4]-p[1],p[5]-p[2]],f=[p[6]-p[0],p[7]-p[1],p[8]-p[2]],n=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]],l=hypot(...n);if(l<1e-4)return
 set=typeof set=='function'?set(n.map(v=>v/l)):set;c=typeof c=='function'?c(n.map(v=>v/l)):c;set[0].push(...p);for(let k=0;k<9;k+=3){set[1].push(c.r,c.g,c.b);set[2].push(...uv(p[k],p[k+1],p[k+2],n.map(v=>v/l)))}}
-for(let i=at;i<at+h.r;i++)put(n=>Math.abs(n[1])>.98?sets.flat:sets.tile,n=>Math.abs(n[1])>.98?flat:h.s=='church'&&Math.abs(n[1])<.5?GREEN_COPPER:tile,i*9,(a,b,c,n)=>{let m=hypot(n[0],n[2]),ux=m>.02?-n[2]/m:1,uz=m>.02?n[0]/m:0;return [(a*ux+c*uz)/2.4,m<.2?(a*uz-c*ux)/2.4:b/Math.max(m,.3)/2.4]})
-let set=PAINTED.has(h.s)?q[h.q]:sets.plain
-for(let i=wallAt;i<wallAt+h.w;i++)put(set,col,i*9,(a,b,c,n)=>{let l=hypot(n[0],n[2])||1;return [(a*n[2]-c*n[0])/l/3.1,(b-low-.3)/3.1]})
+for(let i=at;i<at+h.r;i++)put(n=>Math.abs(n[1])>.98||h.s=='church'&&Math.abs(n[1])<.5?sets.flat:sets.tile,n=>Math.abs(n[1])>.98?flat:h.s=='church'&&Math.abs(n[1])<.5?GREEN_COPPER:tile,i*9,(a,b,c,n)=>{let m=hypot(n[0],n[2]),ux=m>.02?-n[2]/m:1,uz=m>.02?n[0]/m:0;return [(a*ux+c*uz)/2.4,m<.2?(a*uz-c*ux)/2.4:b/Math.max(m,.3)/2.4]})
+let set=own?.shingle?sets.shingle:PAINTED.has(h.s)?q[h.q]:sets.plain,k=own?.shingle?1.6:3.1
+for(let i=wallAt;i<wallAt+h.w;i++)put(set,col,i*9,(a,b,c,n)=>{let l=hypot(n[0],n[2])||1;return [(a*n[2]-c*n[0])/l/k,(b-low-.3)/k]})
 at+=h.r;wallAt+=h.w}
 let geo=([p,c,u])=>{let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.computeVertexNormals();return g}
-for(let [k,m] of [['tile',roofTiles],['flat',roofFlat],['plain',nearWall]])if(sets[k][0].length)mesh(geo(sets[k]),m,0,0,0,t.group)
+for(let [k,m] of [['tile',roofTiles],['flat',roofFlat],['plain',nearWall],['shingle',shingleWall]])if(sets[k][0].length)mesh(geo(sets[k]),m,0,0,0,t.group)
 t.quarters=q.map((w,i)=>({walls:w[0].length?mesh(geo(w),farWall,0,0,0,t.group):null,cx:t.cx+(i&1?50:-50),cz:t.cz+(i&2?50:-50),kit:null}))}
 
 // Häuser der Quartiere mit eigenen Angaben: id -> {wall, roof, hide, axis, w, h, floors, shutter, kind, shops, signColor ...}, Felder wie in HOUSES (houses.js)
@@ -104,7 +107,9 @@ let d=.16+h*.017;O.position.set(X,y+(free+ry*.7)/2-.2,Z);O.scale.set(d,free+ry*.
 for(let o of [far,near,stem]){o.computeBoundingSphere();o.castShadow=o!==far;o.receiveShadow=o===stem;t.group.add(o)}
 t.leaves={far,near,stem};near.visible=stem.visible=false}
 
-function buildTile(t){t.group=new T.Group;S.add(t.group);t.floor=groundMesh(t);houseMeshes(t);plantTile(t);for(let f of landmarksOf.get(t.key)||[])t.group.add(collect(t.key+'/hand',g=>f(t,g)))}
+// Allgemeine Kachel-Haken: phase 0 vor dem Boden (Gelände anpassen), phase 1 nach den Wahrzeichen (z.B. Wasserflächen in water.js)
+const tileHooks=[]
+function buildTile(t){t.group=new T.Group;S.add(t.group);for(let f of tileHooks)f(t,0);t.floor=groundMesh(t);houseMeshes(t);plantTile(t);for(let f of landmarksOf.get(t.key)||[])t.group.add(collect(t.key+'/hand',g=>f(t,g)));for(let f of tileHooks)f(t,1)}
 // Wahrzeichen einer Kachel von Hand: landmark('i,j',(t,group)=>{...}) zeichnet mit put, box, quad, tri oder mesh(...,group)
 const landmarksOf=new Map
 function landmark(key,fn){if(!landmarksOf.has(key))landmarksOf.set(key,[]);landmarksOf.get(key).push(fn)}

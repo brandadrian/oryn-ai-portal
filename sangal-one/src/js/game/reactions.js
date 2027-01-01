@@ -33,7 +33,15 @@ return true}
 
 // Sprechblasen über den Köpfen
 const bubbles=[0,1].map(()=>{let d=document.createElement('div');d.className='bubble';d.hidden=true;document.body.append(d);return {d,p:null,end:0}}),bubbleAt=new T.Vector3
-function speak(p,text=DIALECT[Math.floor(Math.random()*DIALECT.length)]){
+// Sprüche nach Gegend: [x, z, Umkreis, Sätze]
+const LOCAL_LINES=[
+[-560,150,260,['Sapperlott, scho wieder Verspötig!','Wart, min Zug fahrt!','Isch das de Zug uf Züri?','I wart do scho e Wiili.','Nöd so jufle, de Bus wartet scho!','Häsch du es Billett?']],
+[-5035,1799,420,['Hopp Sanggalle!','Hüt gwünned mer, gäll!','Sapperlott, was en Schuss!','Grüen-wiss, e Läbe lang!','Chunsch au a de Match?','Zerscht e Bratwurscht, denn de Match.']],
+[850,340,420,['Isch s Wasser scho warm?','Hüt isch perfekt zum Bade!','Sapperlott, isch da chalt!','Nomol eini, denn gömmer hei.','Nöd uf mis Badtuech stoh!','Do obe hät me di schönscht Ussicht.']],
+[500,900,380,['Hoi, wie gohts im Dorf?','Do kennt mer sich no!','Mit em Bähnli isch mer schnell dunne.','Schö ruhig do obe, gäll?','Gosch au no uf Drei Weiere?']],
+[-130,-860,330,['I sött no lerne …','Häsch d Prüefig au scho gha?','I bruuch zerscht en Kafi.','Nöd so jufle, d Vorlesig fangt erst aa!','Vo do gseht mer di ganz Stadt.']]]
+function dialectLine(){let l=LOCAL_LINES.find(([X,Z,r])=>hypot(X-x,Z-z)<r);l=l&&Math.random()<.6?l[3]:DIALECT;return l[Math.floor(Math.random()*l.length)]}
+function speak(p,text=dialectLine()){
 let now=performance.now(),b=bubbles.find(b=>!b.p);if(!b||bubbles.some(b=>b.p===p||b.d.textContent===text&&b.p))return
 b.p=p;b.end=now+2600;b.d.textContent=text}
 function placeBubbles(){for(let b of bubbles){if(!b.p)continue

@@ -26,8 +26,10 @@ let best=null,min=1e9;for(let [i,j] of queue){let l=hypot(i-R,j-R);if(l<min){min
 let travelTurn=0
 async function travelFar(X,Z,then){
 let turn=++travelTurn,[a0,b0,c0,d0]=districts.area;X=Math.max(a0+240,Math.min(b0-240,X));Z=Math.max(c0+240,Math.min(d0-240,Z))
-big.hidden=true;say('Lade das Quartier …');await loadAround(X,Z,100);if(turn!=travelTurn)return
-let p=nearestOutside(X,Z);if(!p){say('Hier geht es gerade nicht. Bitte nochmals versuchen.');return}
+big.hidden=true;say('Lade das Quartier …');let p=null
+// Kacheln am Ziel können weggeräumt werden, solange man noch am alten Ort steht: dann nochmals laden
+for(let i=0;i<4&&!p;i++){await loadAround(X,Z,100);if(turn!=travelTurn)return;p=nearestOutside(X,Z)}
+if(!p){say('Hier geht es gerade nicht. Bitte nochmals versuchen.');return}
 [x,z]=p;districtNext=0;districts.near='';districtStep(performance.now());land();then?.()}
 
 if(wide){

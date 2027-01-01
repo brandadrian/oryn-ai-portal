@@ -1,7 +1,7 @@
 // SANGAL ONE · Verkehr: Strassennetz aus den OSM-Daten, Fahrspuren rechts, Kreuzungen und Fahrzeuge ausserhalb der Fussgängerzone
 // Raster mit dem Abstand zum nächsten Hindernis (Häuser, Bäume, Stände, Laternen)
 const GAP={x:-345,z:-415,s:.5,w:1140,h:1340,d:null}
-function gapAt(X,Z){let i=Math.floor((X-GAP.x)/GAP.s),j=Math.floor((Z-GAP.z)/GAP.s);return i<0||j<0||i>=GAP.w||j>=GAP.h?0:GAP.d[j*GAP.w+i]}
+function gapAt(X,Z){let i=Math.floor((X-GAP.x)/GAP.s),j=Math.floor((Z-GAP.z)/GAP.s);return i<0||j<0||i>=GAP.w||j>=GAP.h?typeof districtGap=='function'?districtGap(X,Z):0:GAP.d[j*GAP.w+i]}
 {let {w,h,s}=GAP,c=document.createElement('canvas');c.width=w;c.height=h
 let g=c.getContext('2d',{willReadFrequently:true});g.scale(1/s,1/s);g.translate(-GAP.x,-GAP.z)
 for(let p of blocks){g.beginPath();for(let q of p)g.lineTo(q[0],q[1]);g.closePath();g.fill()}

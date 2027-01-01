@@ -1,6 +1,6 @@
 # Plan 001: St. Gallen 2027
 
-Status: **In progress**, started on 1 January 2027. Stages 1 to 3 are done. Stages 4 (whole old town) and 5 (life) are implemented and wait for Adrian's review at `/?stadt=echt`. The test on a real phone is open. Still missing from stage 4 is the place information (FR-018). Brühlgasse, Löwengasse, Hechtgasse, Augustinergasse, Magnihalden and most of Spitalgasse have generated facades, because no free photos were found. Stage 6 is open. Stages 7 to 9 (from St. Fiden to Winkeln) were added at Adrian's request on 1 January 2027 and have not started.
+Status: **In progress**, started on 1 January 2027. Stages 1 to 3 are done. Stages 4 (whole old town) and 5 (life) are implemented and wait for Adrian's review at `/?stadt=echt`. The test on a real phone is open. Still missing from stage 4 is the place information (FR-018). Brühlgasse, Löwengasse, Hechtgasse, Augustinergasse, Magnihalden and most of Spitalgasse have generated facades, because no free photos were found. Stage 6 is open. Stages 7 to 9 (from St. Fiden to Winkeln) were added at Adrian's request on 1 January 2027. Stages 7 and 8 are implemented, see [Districts](../districts.md), and stage 9 is in progress.
 
 Requirements: [Software Requirements Specification](../software-requirements-specification.md). Architecture: [Software Architecture Specification](../software-architecture-specification.md). Next: [Plan 002](plan-002-st-gallen-1910.md).
 
@@ -82,6 +82,19 @@ The last column is a recommendation, explained in the [plan overview](README.md#
 | 7 | **Loading around the player:** cut the world into tiles, load and unload them while moving, simplified distant houses, wider limits for walking, driving, traffic and the large map | FR-004, FR-009, FR-010 (2027), FR-017, NFR-001 to NFR-003 | The old town runs from tiles at least as smoothly as before, also on a phone | Opus: changes the base of the game |
 | 8 | **Whole city from St. Fiden to Winkeln:** terrain, houses with real height and roof, streets, trees and names. Facades are generated to suit the district | FR-004, FR-010 (2027), FR-015, FR-028 to FR-031, NFR-005 | The player can walk and drive from St. Fiden to Winkeln without a loading screen | Opus: geodata and performance |
 | 9 | **Known places of the districts by hand:** for example railway station, university, Rosenberg villas, Drei Weieren, cantonal hospital, Olma, the football stadium of FC St. Gallen in Winkeln (requested by Adrian) and Sitter bridges | FR-018, FR-030 | Each district has places that Adrian recognises | Sonnet for single buildings, Opus for bridges, station and merging |
+
+### Parallel packages of stage 9
+
+Each package has its own files, so that several agents can work at the same time. Only the files named here are changed. One person or agent merges them in the end.
+
+| Package | Files | Done when | Claude model |
+|---|---|---|---|
+| A **Life in the districts:** traffic, pedestrians and street lights around the player | `game/district-life.js` | Cars drive without getting stuck, people walk on the pavements | Opus |
+| B **Bridges and underpasses:** surfaces above and below the ground, Sitter bridges, underpass of the railway station | `world/decks.js`, small hooks in `districts.js` | The player can walk and drive over bridges and through the underpass | Opus |
+| C **Railway station:** station building, Bahnhofplatz, platforms and roofs, Rathaus, Oberstrasse | `districts/station.js` | Adrian recognises the square | Opus |
+| D **South:** Drei Weieren, St. Georgen, valley station of the Mühleggbahn | `districts/south.js` | The ponds with the bath houses and the village centre are recognisable | Sonnet |
+| E **West and north:** football stadium, shopping arena, university, Olma, hospital, church St. Leonhard | `districts/places.js` | Each place is recognisable from outside | Sonnet |
+| F **Data by the local model:** kinds of shops, house colours from photos | `data/2027/shop-kinds.json`, `districts/colours.js` | A check by hand finds few errors | Local model, checked by Claude |
 
 The delivery missions (FR-020) were moved out of this plan at Adrian's request on 1 January 2027. The draft is kept in the branch `delivery-missions-draft`.
 NFR-007 applies to every stage. Stage 3 is the most important checkpoint: only when one street looks right is the rest built.

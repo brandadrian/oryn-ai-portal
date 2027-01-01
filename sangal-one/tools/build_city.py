@@ -1,5 +1,5 @@
 """Turns the raw geodata around the old town into tiles (src/data/2027/tiles). Run tools/fetch_2027.sh and tools/fetch_city.sh first.
-Format of the files: docs/plan/plan-003-districts.md. Options: --only I,J (one tile, repeatable), --no-trees."""
+Format of the files: docs/districts.md. Options: --only I,J (one tile, repeatable), --no-trees."""
 import gc, json, math, multiprocessing, os, pickle, sys, struct, zipfile, glob, collections
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -130,6 +130,7 @@ def read_houses():
 houses = read_houses()
 gc.collect(); gc.freeze()      # keeps the memory shared with the workers
 # The same rule as in build_2027.py decides which houses belong to the old town
+edge = [h for h in houses if (h['box'][0] < CORE[0] or h['box'][1] > CORE[1] or h['box'][2] < CORE[2] or h['box'][3] > CORE[3]) and h['box'][1] >= CORE[0] and h['box'][0] <= CORE[1] and h['box'][3] >= CORE[2] and h['box'][2] <= CORE[3]]
 houses = [h for h in houses if h['box'][1] < CORE[0] or h['box'][0] > CORE[1] or h['box'][3] < CORE[2] or h['box'][2] > CORE[3]]
 by_tile = collections.defaultdict(list)
 for h in houses: by_tile[tile_of(h['x'], h['z'])].append(h)
@@ -231,9 +232,10 @@ def build(job):
     for k, R in osm['areas']:
         c = [flat(q) for q in (clip_ring(r, *box) for r in R) if len(q) > 2]
         if c: areas.append([k, c])
+    over = [flat(r) for h in edge if h['box'][1] > x0 and h['box'][0] < x1 and h['box'][3] > z0 and h['box'][2] < z1 for r in h['grounds'] if len(r) > 2]
     solid = around.solid if own else None
     free = lambda t: not (CORE[0] < t[0] < CORE[1] and CORE[2] < t[1] < CORE[3]) and (solid is None or not around.at(solid, t[0], t[1], .25, False))
-    head = {'houses': out, 'roads': lines(osm['roads']), 'rails': lines(osm['rails']), 'streams': lines(osm['streams']), 'areas': areas, 'trees': [[*cm(t), round(t[2] * 100), round(t[3] * 100)] for t in thin([t for t in trees if free(t)], wood)]}
+    head = {'houses': out, 'over': over, 'roads': lines(osm['roads']), 'rails': lines(osm['rails']), 'streams': lines(osm['streams']), 'areas': areas, 'trees': [[*cm(t), round(t[2] * 100), round(t[3] * 100)] for t in thin([t for t in trees if free(t)], wood)]}
     a, b = (x0 - X0) // STEP, (z0 - Z0) // STEP; ter = np.round(TER[b:b + N, a:a + N] * 100).astype('<i2')
     shapes = np.array(roof + wall, float).reshape(-1, 3)
     if len(shapes): shapes = (shapes[:, [0, 2, 1]] - [cx, 0, cz]) * 50; assert np.abs(shapes).max() < 32767, (i, j)
@@ -270,5 +272,5 @@ if __name__ == '__main__':
     with ProcessPoolExecutor(WORKERS, mp_context=multiprocessing.get_context('fork')) as pool: done = list(pool.map(build, [(i, j, trees[i, j]) for i, j in jobs], chunksize=4))
     print('tiles', len(done), 'houses', sum(t[2] for t in done), 'triangles', sum(t[3] + t[4] for t in done), 'MB', round(sum(t[5] for t in done) / 1e6, 1), 'largest kB', max(t[5] for t in done) // 1000)
     if not only:
-        overview(); places = sorted(p for p in osm['places'] if p[1] in ('suburb', 'quarter', 'neighbourhood', 'village') and X0 < p[2] < X1 and Z0 < p[3] < Z1)
-        json.dump({'origin': [CORE[0], CORE[2]], 'tile': TILE, 'cols': [I0, I1], 'rows': [J0, J1], 'area': [X0, X1, Z0, Z1], 'core': CORE, 'step': STEP, 'n': N, 'places': places, 'tiles': [t[:3] for t in done]}, open(OUT + 'index.json', 'w'), separators=(',', ':'), ensure_ascii=False)
+        overview(); k = 40 // STEP; (TER[::k, ::k] * 10).round().astype('<i2').tofile(OUT + 'far.bin'); places = sorted(p for p in osm['places'] if p[1] in ('suburb', 'quarter', 'neighbourhood', 'village') and X0 < p[2] < X1 and Z0 < p[3] < Z1)
+        json.dump({'origin': [CORE[0], CORE[2]], 'tile': TILE, 'cols': [I0, I1], 'rows': [J0, J1], 'area': [X0, X1, Z0, Z1], 'core': CORE, 'step': STEP, 'n': N, 'far': [40, TER[::8, ::8].shape[1], TER[::8, ::8].shape[0]], 'places': places, 'tiles': [t[:3] for t in done]}, open(OUT + 'index.json', 'w'), separators=(',', ':'), ensure_ascii=False)

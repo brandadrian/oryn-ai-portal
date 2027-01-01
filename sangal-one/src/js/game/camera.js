@@ -12,7 +12,7 @@ stride+=walked*(speed>5?1.9:2.5)
 swingLeg+=((speed>5?.85:speed>.2?.52:0)-swingLeg)*ease
 heroTurn+=((backwards?PI:0)-heroTurn)*ease
 let g=hero.group
-g.position.set(x,hop+.03*swingLeg*Math.abs(cos(stride)),z)
+g.position.set(x,ground(x,z)+hop+.03*swingLeg*Math.abs(cos(stride)),z)
 g.rotation.set(hop?0:swingLeg*.09,PI-a+heroTurn,0,'YXZ')
 heroShadow.position.y=.052-hop/g.scale.y
 for(let {hip,knee,arm,s} of hero.limbs){
@@ -38,6 +38,7 @@ camDistance=free<camDistance?free:camDistance+(free-camDistance)*Math.min(1,dt*5
 let d=camDistance,down=Math.min(pitch,-.1),tight=drive?0:1-d/3.8
 if(drive)C.position.set(x-sin(yaw)*d,2.15+d*.23,z+cos(yaw)*d)
 else C.position.set(x-sin(yaw)*d*cos(down),1.72+hop*.5+d*(.07-sin(down))+1.3*tight,z+cos(yaw)*d*cos(down))
+C.position.y=Math.max(C.position.y+ground(x,z),ground(C.position.x,C.position.z)+.6)
 C.rotation.set(pitch-.6*tight,-yaw,0,'YXZ');sky.position.copy(C.position)
 leafClear.value=d+(drive?2.5:.5)
 hero.group.visible=!drive&&d>.3

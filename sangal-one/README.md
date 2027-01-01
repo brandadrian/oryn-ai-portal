@@ -13,25 +13,45 @@ sangal-one/
 ├── QUELLEN.md             source and licence of every image
 ├── docs/                  plan, requirements, architecture
 ├── screenshots/           preview images (not served)
+├── tools/                 turns the raw geodata into src/data/2027
+├── material/              downloaded raw geodata, around 400 MB (not in Git)
 └── src/                   served
     ├── index.html         markup only, loads CSS and scripts
     ├── css/               game.css, shop.css, guide.css, touch.css
     ├── data/city.json     OSM city data (buildings/streets, trees)
+    ├── data/2027/         measured old town: terrain, buildings, footprints, trees, lights, fountains
     ├── assets/img/
     │   ├── textures/      Poly Haven (CC0)
-    │   └── generated/     AI-generated trees, market goods, faces, shop counter
+    │   └── generated/     AI-generated market goods, faces, shop counter
     ├── js/
     │   ├── vendor/three.min.js   three.js r160
     │   ├── assets.js      image paths
     │   ├── touch.js       touch controls (only active on touch devices)
-    │   ├── boot.js        loads data/city.json, then the game scripts in order
-    │   ├── world/         renderer, facades (facade kit), city, landmarks, people: builds the scene
+    │   ├── boot.js        loads the city data, then the game scripts in order
+    │   ├── world/         renderer, terrain, parts, facades (facade kit), trees, city, measured, landmarks, street, people: builds the scene
     │   └── game/          player, pedestrians, camera, travel, shops, guide, input, loop: game logic
     └── versionen/         older versions as single files (altstadt, blaue-stunde)
 ```
 
 The game scripts are classic scripts and share the global scope. The order in `js/boot.js` matters:
-`world/landmarks.js` finally combines all boxes and surfaces into instances, later files add no more of them.
+`world/street.js` finally places all boxes and surfaces on the terrain and combines them into instances, later files add no more of them.
+
+## Two cities
+
+| Address | City | Scripts |
+|---|---|---|
+| `/` | Current city with estimated heights on flat ground | `city.js`, `landmarks.js` |
+| `/?stadt=echt` | Measured old town with real slopes, building heights and roofs (plan-001, stage 2) | `measured.js`, `data/2027/` |
+
+Everything else is shared. `ground(x,z)` in `terrain.js` gives the height of the ground and is 0 in the current city.
+
+To rebuild the measured data:
+
+```
+tools/fetch_2027.sh
+python3 -m venv tools/.venv && tools/.venv/bin/pip install numpy scipy pillow "laspy[lazrs]"
+tools/.venv/bin/python tools/build_2027.py
+```
 
 ## Run locally
 

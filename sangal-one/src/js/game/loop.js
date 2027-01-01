@@ -6,9 +6,10 @@ if(drive){v+=move*dt*10;v*=Math.exp(-dt*(key('Space')?10:move?.5:1.7));a+=turn*d
 let fromX=x,fromZ=z,X=x+sin(a)*v*dt,Z=z-cos(a)*v*dt;
 if(!drive&&people.some(p=>p.group.visible&&hypot(X-p.group.position.x,Z-p.group.position.z)<.73&&hypot(X-p.group.position.x,Z-p.group.position.z)<hypot(x-p.group.position.x,z-p.group.position.z))){X=x;Z=z}if(!blocked(X,z))x=X;if(!blocked(x,Z))z=Z
 if(drive){cx=x;cz=z;ca=a}
-car.position.set(cx,0,cz);car.rotation.y=-ca
+let rise=ground(cx+sin(ca)*1.4,cz-cos(ca)*1.4)-ground(cx-sin(ca)*1.4,cz+cos(ca)*1.4),bank=ground(cx+cos(ca)*.8,cz+sin(ca)*.8)-ground(cx-cos(ca)*.8,cz-sin(ca)*.8)
+car.position.set(cx,ground(cx,cz),cz);car.rotation.set(atan2(rise,2.8),-ca,atan2(bank,1.6),'YXZ')
 moveHero(dt,hypot(x-fromX,z-fromZ),move<0);placeCamera(dt,now-lastLook<1500)
-if(hypot(x-sx,z-sz)>42){sx=x;sz=z;sun.position.set(x+95,181,z+28);sun.target.position.set(x,0,z);R.shadowMap.needsUpdate=true}
+if(hypot(x-sx,z-sz)>42){sx=x;sz=z;sun.position.set(x+95,181+ground(x,z),z+28);sun.target.position.set(x,ground(x,z),z);R.shadowMap.needsUpdate=true}
 if(now-lastUI>100){lastUI=now;facadeDetail()
 let nearby=!drive&&nearShop();eatHint.hidden=!nearby||!big.hidden||sources.open
 if(nearby)eatHint.textContent='E  ·  '+nearby.name+' betreten'

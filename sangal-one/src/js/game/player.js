@@ -4,7 +4,7 @@ function inside(x,z,p){let inP=false;for(let i=0,j=p.length-1;i<p.length;j=i++){
 let bounds=blocks.map(p=>{let xx=p.map(q=>q[0]),zz=p.map(q=>q[1]);return [Math.min(...xx),Math.max(...xx),Math.min(...zz),Math.max(...zz),p]})
 const MONUMENTS=[[46.81,75.71,3],[-14.42,94,1.6]],BIGMAP={u:400,w:431,k:1.08}
 function hit(X,Z){return X< -283||X>158||Z< -354||Z>191||solid(X,Z)}
-function solid(X,Z){return MONUMENTS.some(([u,v,k])=>hypot(X-u,Z-v)<k)||bounds.some(([l,r,t,b,p])=>X>=l&&X<=r&&Z>=t&&Z<=b&&inside(X,Z,p))}
+function solid(X,Z){return measured?MONUMENTS.some(([u,v,k])=>hypot(X-u,Z-v)<k)||footprint(X,Z):MONUMENTS.some(([u,v,k])=>hypot(X-u,Z-v)<k)||bounds.some(([l,r,t,b,p])=>X>=l&&X<=r&&Z>=t&&Z<=b&&inside(X,Z,p))}
 function blocked(X,Z){let r=drive?.9:.27;if(collisions.some(([u,v,k])=>hypot(u-X,v-Z)<k+r&&hypot(u-X,v-Z)<hypot(u-x,v-z)))return true;for(let i of [-1,1])for(let j of [-1,1])if(hit(X+r*i,Z+r*j))return true;return hit(X,Z)}
 let atlas=document.createElement('canvas');atlas.width=2000;atlas.height=1364;let g=atlas.getContext('2d');g.scale(2,2);g.translate(760,400);g.fillStyle='#35474a';g.fillRect(-760,-400,1000,682)
 for(let [,p,b,h,n] of data){g.beginPath();for(let q of p)g.lineTo(...q);if(!b&&h){g.strokeStyle='#829193';g.lineWidth=h=='footway'?1:4;g.stroke()}else{g.fillStyle=b?'#1a292e':'#507448';g.fill()}}

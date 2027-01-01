@@ -8,7 +8,6 @@ const images={
  "sky": "assets/img/textures/sky.jpg",
  "roof_tiles_14": "assets/img/textures/roof-tiles-14.jpg",
  "counter": "assets/img/generated/counter.webp",
- "lime": "assets/img/generated/lime.webp",
  "produce": "assets/img/generated/produce.webp",
  "faces": "assets/img/generated/faces.webp"
 }

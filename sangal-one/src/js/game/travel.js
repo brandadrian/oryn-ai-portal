@@ -7,6 +7,7 @@ let c=document.createElement('canvas');c.width=COLS;c.height=ROWS
 let g=c.getContext('2d',{willReadFrequently:true});g.scale(1/CELL,1/CELL);g.translate(-WEST,-NORTH);g.lineWidth=.9;g.lineJoin='round'
 for(let p of blocks){g.beginPath();for(let q of p)g.lineTo(q[0],q[1]);g.closePath();g.fill();g.stroke()}
 for(let [u,v,k] of [...collisions,...MONUMENTS]){g.beginPath();g.arc(u,v,k+.3,0,7);g.fill()}
+if(measured)for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){let X=i*CELL+WEST,Z=j*CELL+NORTH;if([-.35,.35].some(r=>footprint(X+r,Z-.35)||footprint(X+r,Z+.35)))g.fillRect(X-.05,Z-.05,.1,.1)}
 let px=g.getImageData(0,0,COLS,ROWS).data,seen=new Uint8Array(COLS*ROWS),queue=[]
 let add=(i,j)=>{let n=j*COLS+i;if(i>0&&j>0&&i<COLS-1&&j<ROWS-1&&!seen[n]&&!px[n*4+3]){seen[n]=1;queue.push(n)}}
 for(let [X,Z] of targets)add(Math.round((X-WEST)/CELL),Math.round((Z-NORTH)/CELL))

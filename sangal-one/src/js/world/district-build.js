@@ -55,6 +55,8 @@ t.quarters=q.map((w,i)=>({walls:w[0].length?mesh(geo(w),farWall,0,0,0,t.group):n
 const QUARTER_HOUSES={}
 // Nahe Häuser mit dem Baukasten der Altstadt: Fenster, Läden, Türen, Gesimse
 function districtStyle(h){let st=houseStyle(h.id,h.s=='block'||h.s=='modern'||h.s=='hall'||h.s=='farm'),r=dice(+h.id+31)
+// Nur Läden mit Schaufenster; Parkplätze, Schulen und Ähnliches bekommen eine gewöhnliche Front
+if(h.shops&&h.s!='hall'){let k=measured.names.kinds;h.shops=h.shops.filter(n=>k[n]>=0);if(!h.shops.length)h.shops=null}
 st.shop=!!h.shops;st.shops=h.shops;if(h.shops)st.signColor=SIGNS[Math.floor(r()*SIGNS.length)]
 if(h.s=='villa'){if(st.kind=='city')st.kind='town';st.axis=2.5+r()}
 if(h.s=='block'){st.axis=2.9+r()*.8;st.w=1.35;st.h=1.55}

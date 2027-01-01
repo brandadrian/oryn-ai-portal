@@ -57,7 +57,7 @@ To rebuild the measured data:
 tools/fetch_2027.sh
 python3 -m venv tools/.venv && tools/.venv/bin/pip install numpy scipy pillow requests "laspy[lazrs]"
 tools/.venv/bin/python tools/build_2027.py
-tools/fetch_city.sh                # districts, about 3 GB of raw data
+tools/fetch_city.sh                # districts, about 1 GB of raw data
 systemd-run --user --scope -p MemoryMax=5G tools/.venv/bin/python tools/build_city.py
 python3 tools/shops_2027.py        # house numbers and shops from OpenStreetMap
 ```

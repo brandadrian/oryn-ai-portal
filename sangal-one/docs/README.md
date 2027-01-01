@@ -1,32 +1,32 @@
 # SANGAL ONE
 
-Open-World-Spiel im Browser: St. Gallen frei zu Fuss und mit dem Auto erkunden, heute (2026) und um 1908 zur Blütezeit der Stickerei.
+Open-world browser game: explore St. Gallen freely on foot and by car, today (2026) and around 1908, in the heyday of the embroidery industry.
 
-Status: **Draft** (die heutige Fassung ist live, der Ausbau wartet auf Freigabe)
+Status: **Draft** (the current version is live, the extension awaits approval)
 
 ## Overview
 
 ```mermaid
 flowchart LR
-	Player(["Spieler<br/>[Person]"])
+	Player(["Player<br/>[Person]"])
 	Game["SANGAL ONE<br/>[Software system]"]
 	Geo["swisstopo, OpenStreetMap<br/>[External system]"]
 	Archive["Wikimedia Commons, e-rara<br/>[External system]"]
 
-	Player -->|"spielt im Browser"| Game
-	Geo -->|"Gelände, Gebäude, Strassen"| Game
-	Archive -->|"alte Pläne und Fotos"| Game
+	Player -->|"plays in the browser"| Game
+	Geo -->|"terrain, buildings, streets"| Game
+	Archive -->|"old maps and photos"| Game
 ```
 
 | Element | Responsibility |
 |---|---|
-| Spieler | Erkundet die Stadt am PC oder Handy. |
-| SANGAL ONE | Zeigt die Stadt in zwei Epochen und steuert Figur, Auto, Karte und Orte. |
-| swisstopo, OpenStreetMap | Liefern die Geodaten für 2026. Sie werden einmalig aufbereitet, nicht im Spiel abgefragt. |
-| Wikimedia Commons, e-rara | Liefern Pläne und Fotos für 1908. Sie werden ebenfalls einmalig aufbereitet. |
+| Player | Explores the city on a PC or phone. |
+| SANGAL ONE | Shows the city in two eras and controls the character, car, map and places. |
+| swisstopo, OpenStreetMap | Provide the geodata for 2026. It is prepared once and not queried during play. |
+| Wikimedia Commons, e-rara | Provide maps and photos for 1908. They are also prepared once. |
 
 ## Further documentation
 
-- [Plan](plan.md): Vorgehen, Quellen und Etappen.
-- [Software Requirements Specification](software-requirements-specification.md): was das Spiel können muss.
-- [Software Architecture Specification](software-architecture-specification.md): wie das Spiel gebaut wird.
+- [Plan](plan/plan.md): approach, sources and stages.
+- [Software Requirements Specification](software-requirements-specification.md): what the game must do.
+- [Software Architecture Specification](software-architecture-specification.md): how the game is built.

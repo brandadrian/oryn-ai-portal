@@ -1,6 +1,6 @@
 # SANGAL ONE Software Architecture Specification
 
-Status: **Draft**. Beschrieben ist der geplante Aufbau. Den heutigen Stand beschreibt das [README im Projektordner](../README.md).
+Status: **Draft**. This document describes the planned structure. The current state is described in the [README of the project folder](../README.md).
 
 Containers and runtime flow of the system as C4 level 2. Overview: [README](README.md). Requirements: [Software Requirements Specification](software-requirements-specification.md).
 
@@ -10,89 +10,90 @@ Containers and runtime flow of the system as C4 level 2. Overview: [README](READ
 flowchart LR
 	Sources["swisstopo, OpenStreetMap,<br/>Commons, e-rara"]
 	subgraph System["SANGAL ONE"]
-		Pipeline["Datenaufbereitung<br/>[Python, läuft nur bei der Entwicklung]"]
-		Material[("Rohmaterial<br/>[Dateien, nicht ausgeliefert]")]
-		World[("Spielwelt<br/>[glTF, JSON, WebP]")]
-		Web["Webserver<br/>[nginx]"]
-		Client["Spiel<br/>[JavaScript, Three.js]"]
+		Pipeline["Data preparation<br/>[Python, runs only during development]"]
+		Material[("Raw material<br/>[Files, not served]")]
+		World[("Game world<br/>[glTF, JSON, WebP]")]
+		Web["Web server<br/>[nginx]"]
+		Client["Game<br/>[JavaScript, Three.js]"]
 	end
 	Gateway["oryn-gateway<br/>[Traefik]"]
-	Player(["Spieler"])
+	Player(["Player"])
 
-	Sources -->|"Download, einmalig"| Material
-	Material -->|"liest"| Pipeline
-	Pipeline -->|"schreibt Kacheln je Epoche"| World
-	World -->|"wird ausgeliefert von"| Web
+	Sources -->|"one-time download"| Material
+	Material -->|"is read by"| Pipeline
+	Pipeline -->|"writes tiles per era"| World
+	World -->|"is served by"| Web
 	Web -->|"HTTP"| Gateway
 	Gateway -->|"HTTPS"| Client
-	Player -->|"spielt"| Client
+	Player -->|"plays"| Client
 ```
 
 | Container | Responsibility |
 |---|---|
-| Datenaufbereitung | Schneidet die Geodaten zu, liest die Gebäude aus dem Plan von 1899, erzeugt Kacheln für beide Epochen. |
-| Rohmaterial | Originale Pläne, Fotos und Geodaten. Grosse Dateien kommen nicht ins Git, sondern werden per Skript geladen. |
-| Spielwelt | Fertige Kacheln mit Gelände, Gebäuden, Strassen, Kollision und Orten, getrennt nach `2026` und `1908`. |
-| Webserver | Liefert Spiel und Spielwelt als statische Dateien aus. |
-| Spiel | Zeigt die Stadt, verarbeitet Eingaben, lädt Kacheln nach und wechselt die Epoche. |
+| Data preparation | Crops the geodata, reads the buildings from the map of 1899 and creates tiles for both eras. |
+| Raw material | Original maps, photos and geodata. Large files are not stored in Git but downloaded by a script. |
+| Game world | Finished tiles with terrain, buildings, streets, collision and places, separated into `2026` and `1908`. |
+| Web server | Serves the game and the game world as static files. |
+| Game | Shows the city, processes input, loads tiles and switches the era. |
 
-## Ordner
+## Folders
 
 ```
 sangal-one/
 ├── docker-compose.yml
-├── docs/                Plan, Anforderungen, Architektur
-├── src/                 wird ausgeliefert, bisher html/
+├── docs/                requirements, architecture
+│   └── plan/            plan
+├── src/                 served, currently html/
 │   ├── index.html
 │   ├── css/
-│   ├── js/              core, world, player, ui als ES-Module
+│   ├── js/              core, world, player, ui as ES modules
 │   ├── data/            common, 2026, 1908
-│   └── assets/          img, models, audio, je mit common, 2026, 1908
-├── tools/               Datenaufbereitung
-├── material/            Rohmaterial 2026, 1908 und Pläne
-└── QUELLEN.md           Quelle und Lizenz je Datei
+│   └── assets/          img, models, audio, each with common, 2026, 1908
+├── tools/               data preparation
+├── material/            raw material for 2026, 1908 and maps
+└── QUELLEN.md           source and licence per file
 ```
 
-## Grundsätze
+## Principles
 
-- **Ein Koordinatensystem:** Alle Daten liegen in LV95, verschoben auf einen gemeinsamen Nullpunkt. Deshalb bleibt der Spieler beim Epochenwechsel am gleichen Ort.
-- **Gleicher Code, andere Daten:** Eine Epoche besteht aus Daten und Einstellungen. Es gibt keine zweite Spiellogik für 1908.
-- **Kacheln:** Geladen wird nur die Umgebung des Spielers. Ferne Gebäude sind vereinfacht.
-- **Alles vom eigenen Server:** Externe Quellen werden nur bei der Aufbereitung benutzt.
+- **One coordinate system:** All data uses LV95, shifted to a common origin. The player therefore stays at the same place when switching the era.
+- **Same code, different data:** An era consists of data and settings. There is no second game logic for 1908.
+- **Tiles:** Only the player's surroundings are loaded. Distant buildings are simplified.
+- **Everything from our own server:** External sources are only used during data preparation.
 
-## Aus dem Plan von 1899 werden Gebäude
+## From the map of 1899 to buildings
 
 ```mermaid
 flowchart LR
-	Scan["Scan 1899"] --> Align["Auf LV95 ausrichten<br/>mit erhaltenen Bauten"]
-	Align --> Detect["Rote und braune<br/>Flächen erkennen"]
-	Detect --> Compare{"Passt ein Haus<br/>von 2026?"}
-	Compare -->|"ja"| Reuse["Form von 2026 übernehmen"]
-	Compare -->|"nein"| Build["Haus aus Grundriss<br/>und Fassadentyp bauen"]
-	Reuse --> Review["Mit Fotos prüfen,<br/>wichtige Häuser von Hand"]
+	Scan["Scan of 1899"] --> Align["Align to LV95<br/>with surviving buildings"]
+	Align --> Detect["Detect red and<br/>brown areas"]
+	Detect --> Compare{"Does a building<br/>from 2026 match?"}
+	Compare -->|"yes"| Reuse["Reuse the shape of 2026"]
+	Compare -->|"no"| Build["Create building from<br/>footprint and facade type"]
+	Reuse --> Review["Check with photos,<br/>key buildings by hand"]
 	Build --> Review
 ```
 
 ## Runtime flow
 
-Sprung über die Karte und Epochenwechsel laufen gleich ab. Nur die Epoche der geladenen Kacheln unterscheidet sich.
+Jumping via the map and switching the era work the same way. Only the era of the loaded tiles differs.
 
 ```mermaid
 sequenceDiagram
-	actor Player as Spieler
-	participant Client as Spiel
-	participant Web as Webserver
+	actor Player
+	participant Client as Game
+	participant Web as Web server
 
-	Player->>Client: Klickt auf die Karte oder wechselt die Epoche
-	Client->>Client: Ziel in Weltkoordinaten bestimmen
-	Client->>Web: Kacheln am Ziel laden
-	alt Laden schlägt fehl
-		Client->>Player: Meldung zeigen, Figur bleibt am bisherigen Ort
-	else geladen
-		Client->>Client: Nächste begehbare Stelle suchen
-		Client->>Player: Figur am Ziel zeigen
+	Player->>Client: Clicks on the map or switches the era
+	Client->>Client: Determine destination in world coordinates
+	Client->>Web: Load tiles at the destination
+	alt loading fails
+		Client->>Player: Show message, character stays at the current place
+	else loaded
+		Client->>Client: Find the nearest walkable spot
+		Client->>Player: Show character at the destination
 	end
-	loop Während des Spiels
-		Client->>Web: Umliegende Kacheln nachladen
+	loop During play
+		Client->>Web: Load surrounding tiles
 	end
 ```

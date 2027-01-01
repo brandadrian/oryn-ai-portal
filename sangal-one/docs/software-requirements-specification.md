@@ -14,89 +14,89 @@ Weights used to categorize the requirements:
 
 ## Customer Problems or Needs
 
-- Adrian möchte St. Gallen in einem Spiel frei erkunden, heute und um 1908.
-- Das heutige Spiel zeigt nur die Altstadt im Sommer und enthält Schlagen, das nicht mehr gewünscht ist.
-- Auf der Karte kann man heute keinen Ort anklicken, und die Leertaste lässt die Figur nicht hüpfen.
+- Adrian wants to explore St. Gallen freely in a game, today and around 1908.
+- The current game only shows the old town in summer and contains punching, which is no longer wanted.
+- Places on the map cannot be clicked today, and the space bar does not make the character hop.
 
 ## Stakeholders
 
 | Id | Stakeholder | Role |
 |---|---|---|
-| S-01 | Adrian | Auftraggeber, gibt Plan und Etappen frei. |
-| S-02 | Spieler | Spielen im Browser am PC oder Handy. |
-| S-03 | Entwicklung | Setzt das Spiel um und betreibt es. |
-| S-04 | Rechteinhaber | Stellen Pläne, Fotos und Geodaten unter ihren Bedingungen bereit. |
+| S-01 | Adrian | Client, approves the plan and the stages. |
+| S-02 | Player | Plays in the browser on a PC or phone. |
+| S-03 | Development | Implements and operates the game. |
+| S-04 | Rights holders | Provide maps, photos and geodata under their terms. |
 
 ## Overall description
 
-Der Spieler wählt eine Epoche und steht in St. Gallen. Er geht, rennt, hüpft oder fährt durch die Stadt, öffnet die Karte, springt per Klick an einen Ort und wechselt dort die Epoche.
+The player chooses an era and stands in St. Gallen. They walk, run, hop or drive through the city, open the map, jump to a place with a click and switch the era there.
 
 ## Scope
 
 **In scope**
-- Altstadt, Klosterviertel, Marktplatz, Bohl und Bahnhof in den Epochen 2026 und um 1908.
-- Freies Erkunden zu Fuss und mit Fahrzeug, am PC und am Handy.
+- Old town, abbey district, Marktplatz, Bohl and railway station in the eras 2026 and around 1908.
+- Free exploration on foot and by vehicle, on PC and phone.
 
 **Out of scope**
-- Schlagen, Waffen und andere Gewalt.
-- Mehrspielermodus und Benutzerkonten.
-- Eine wissenschaftlich exakte Rekonstruktion von 1908.
+- Punching, weapons and other violence.
+- Multiplayer mode and user accounts.
+- A scientifically exact reconstruction of 1908.
 
 ## Use case specification
 
-- UC-01 Stadt zu Fuss erkunden
-- UC-02 Mit dem Fahrzeug fahren
-- UC-03 Über die Karte an einen Ort springen
-- UC-04 Epoche wechseln
-- UC-05 Ort oder Laden besuchen
-- UC-06 Quellen ansehen
+- UC-01 Explore the city on foot
+- UC-02 Drive a vehicle
+- UC-03 Jump to a place on the map
+- UC-04 Switch the era
+- UC-05 Visit a place or shop
+- UC-06 View the sources
 
 ## Functional Requirements
 
 | ID | Name | Description | Weight | Stakeholder | Use case |
 |---|---|---|---|---|---|
-| FR-001 | Gehen und rennen | Der Spieler kann in alle Richtungen gehen und rennen. | Shall | S-01 | UC-01 |
-| FR-002 | Hüpfen | Zu Fuss hüpft die Figur mit der Leertaste und landet wieder auf dem Boden. | Shall | S-01 | UC-01 |
-| FR-003 | Umschauen | Der Spieler kann die Blickrichtung mit Maus oder Finger ändern. | Shall | S-02 | UC-01 |
-| FR-004 | Hindernisse | Figur und Fahrzeug können nicht durch Gebäude gehen oder fahren. | Shall | S-02 | UC-01, UC-02 |
-| FR-005 | Fahren | Der Spieler kann in ein Fahrzeug ein- und aussteigen und damit fahren. Im Fahrzeug bremst die Leertaste. | Shall | S-01 | UC-02 |
-| FR-006 | Minikarte | Eine kleine Karte zeigt Position und Blickrichtung. | Shall | S-02 | UC-01, UC-02 |
-| FR-007 | Grosse Karte | Der Spieler kann die grosse Karte öffnen und schliessen. | Shall | S-01 | UC-03 |
-| FR-008 | Sprung per Klick | Ein Klick oder Tippen auf die grosse Karte versetzt die Figur an diesen Ort und schliesst die Karte. | Shall | S-01 | UC-03 |
-| FR-009 | Sicherer Zielort | Liegt das Ziel in einem Gebäude oder ist es nicht begehbar, landet die Figur an der nächsten begehbaren Stelle. | Shall | S-02 | UC-03 |
-| FR-010 | Zwei Epochen | Die Stadt ist in den Epochen 2026 und um 1908 spielbar. | Shall | S-01 | UC-04 |
-| FR-011 | Epoche wechseln | Der Spieler kann die Epoche wechseln und bleibt dabei am gleichen Ort. FR-009 gilt auch hier. | Shall | S-01 | UC-04 |
-| FR-012 | Wichtige Orte 1908 | Stickereibörse, Marktplatz, Hotel Hecht und Klosterviertel sind um 1908 erkennbar dargestellt. | Shall | S-01 | UC-05 |
-| FR-013 | Kein Schlagen | Das Spiel enthält kein Schlagen und kein Ausweichen. Passanten greifen nicht an. | Shall | S-01 | UC-01 |
-| FR-014 | Touch-Steuerung | Alle Funktionen mit dem Gewicht „Shall“ sind auch ohne Tastatur bedienbar. | Shall | S-01 | UC-01 bis UC-06 |
-| FR-015 | Quellen zeigen | Das Spiel zeigt die Quellen und Lizenzen der verwendeten Bilder und Daten. | Shall | S-04 | UC-06 |
-| FR-016 | Läden besuchen | Der Spieler kann ausgewählte Läden betreten. | Should | S-01 | UC-05 |
-| FR-017 | Belebte Strassen | Passanten und Verkehr passen zur gewählten Epoche. | Should | S-01 | UC-01 |
-| FR-018 | Ortsinformation | An wichtigen Orten erfährt der Spieler kurz, was er sieht und was belegt oder angenähert ist. | Should | S-02 | UC-05 |
-| FR-019 | Stickerei erleben | Um 1908 kann der Spieler einen Stickereibetrieb von innen sehen. | Should | S-01 | UC-05 |
-| FR-020 | Aufträge | Der Spieler kann kleine Aufträge erfüllen, zum Beispiel ein Muster zur Stickereibörse bringen. | May | S-01 | UC-05 |
+| FR-001 | Walk and run | The player can walk and run in all directions. | Shall | S-01 | UC-01 |
+| FR-002 | Hop | On foot, the space bar makes the character hop and land on the ground again. | Shall | S-01 | UC-01 |
+| FR-003 | Look around | The player can change the viewing direction with the mouse or a finger. | Shall | S-02 | UC-01 |
+| FR-004 | Obstacles | The character and the vehicle cannot pass through buildings. | Shall | S-02 | UC-01, UC-02 |
+| FR-005 | Drive | The player can enter and leave a vehicle and drive it. In the vehicle, the space bar brakes. | Shall | S-01 | UC-02 |
+| FR-006 | Minimap | A small map shows the position and viewing direction. | Shall | S-02 | UC-01, UC-02 |
+| FR-007 | Large map | The player can open and close the large map. | Shall | S-01 | UC-03 |
+| FR-008 | Jump by click | A click or tap on the large map moves the character to that place and closes the map. | Shall | S-01 | UC-03 |
+| FR-009 | Safe destination | If the destination is inside a building or not walkable, the character lands at the nearest walkable spot. | Shall | S-02 | UC-03 |
+| FR-010 | Two eras | The city is playable in the eras 2026 and around 1908. | Shall | S-01 | UC-04 |
+| FR-011 | Switch era | The player can switch the era and stays at the same place. FR-009 applies here too. | Shall | S-01 | UC-04 |
+| FR-012 | Key places 1908 | The embroidery exchange, Marktplatz, Hotel Hecht and the abbey district are recognisable around 1908. | Shall | S-01 | UC-05 |
+| FR-013 | No punching | The game contains no punching and no dodging. Pedestrians do not attack. | Shall | S-01 | UC-01 |
+| FR-014 | Touch controls | All functions required by a "Shall" can also be used without a keyboard. | Shall | S-01 | UC-01 to UC-06 |
+| FR-015 | Show sources | The game shows the sources and licences of the images and data used. | Shall | S-04 | UC-06 |
+| FR-016 | Visit shops | The player can enter selected shops. | Should | S-01 | UC-05 |
+| FR-017 | Lively streets | Pedestrians and traffic match the selected era. | Should | S-01 | UC-01 |
+| FR-018 | Place information | At important places the player briefly learns what they see and what is documented or approximated. | Should | S-02 | UC-05 |
+| FR-019 | Experience embroidery | Around 1908 the player can see an embroidery workshop from the inside. | Should | S-01 | UC-05 |
+| FR-020 | Missions | The player can complete small missions, for example bringing a pattern to the embroidery exchange. | May | S-01 | UC-05 |
 
 ## Non Functional Requirements
 
 | ID | Name | Description | Weight | Stakeholder |
 |---|---|---|---|---|
-| NFR-001 | Flüssig am PC | Auf einem PC mit eigener Grafikkarte läuft das Spiel in Full HD mit mindestens 60 Bildern pro Sekunde. | Should | S-02 |
-| NFR-002 | Flüssig am Handy | Auf einem aktuellen Mittelklasse-Handy läuft das Spiel mit mindestens 30 Bildern pro Sekunde. | Should | S-02 |
-| NFR-003 | Schneller Start | Bei 50 Mbit/s kann der Spieler nach höchstens 10 Sekunden loslaufen. | Should | S-02 |
-| NFR-004 | Ohne Installation | Das Spiel läuft in aktuellen Versionen von Chrome, Firefox, Safari und Edge. | Shall | S-02 |
-| NFR-005 | Geklärte Rechte | Für jedes verwendete Bild und jeden Datensatz sind Quelle und Lizenz dokumentiert. | Shall | S-04 |
-| NFR-006 | Eigenständigkeit | Figuren, Symbole, Bedienelemente und Musik stammen nicht aus einem bestehenden Spiel. | Shall | S-01 |
-| NFR-007 | Wartbarkeit | Programm, Daten, Bilder und Dokumentation sind getrennt abgelegt. | Shall | S-01 |
-| NFR-008 | Datenschutz | Das Spiel sammelt keine Personendaten und lädt während des Spiels nichts von fremden Servern. | Shall | S-02 |
+| NFR-001 | Smooth on PC | On a PC with a dedicated graphics card the game runs in Full HD with at least 60 frames per second. | Should | S-02 |
+| NFR-002 | Smooth on phone | On a current mid-range phone the game runs with at least 30 frames per second. | Should | S-02 |
+| NFR-003 | Fast start | With a 50 Mbit/s connection the player can start walking after 10 seconds at most. | Should | S-02 |
+| NFR-004 | No installation | The game runs in current versions of Chrome, Firefox, Safari and Edge. | Shall | S-02 |
+| NFR-005 | Clarified rights | Source and licence are documented for every image and data set used. | Shall | S-04 |
+| NFR-006 | Originality | Characters, icons, controls and music are not taken from an existing game. | Shall | S-01 |
+| NFR-007 | Maintainability | Program, data, images and documentation are stored separately. | Shall | S-01 |
+| NFR-008 | Privacy | The game collects no personal data and loads nothing from third-party servers during play. | Shall | S-02 |
 
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |
 |---:|---|---|---|---|
-| A-01 | „206“ in Adrians Nachricht bedeutet 2026. | FR-010 | S-01 | Assumption, Bestätigung ausstehend |
-| A-02 | Das Spiel wird im Ordner `sangal-one` weiterentwickelt, nicht in einem neuen Repository. | NFR-007 | S-01 | Assumption, abgeleitet aus dem Wunsch, `html` umzubenennen |
-| A-03 | Der Plan von 1899 ist nahe genug an 1908. | FR-010, FR-012 | S-03 | Assumption, wird im Testgebiet geprüft |
-| O-01 | Wie gross wird das Spielgebiet? Vorschlag: Altstadt, Klosterviertel und Bahnhof, rund 1,5 x 1 km. | FR-010 | S-01 | Open |
-| O-02 | Sollen Aufträge von Anfang an dazugehören? Vorschlag: zuerst freies Erkunden. | FR-020 | S-01 | Open |
-| O-03 | Sollen echte Markennamen und Logos im öffentlichen Spiel bleiben? Vorschlag: durch erfundene Namen ersetzen. | FR-016, NFR-005 | S-01 | Open |
-| O-04 | Nutzungsrechte am Übersichtsplan 1911. | FR-010 | S-03 | Open |
+| A-01 | "206" in Adrian's message means 2026. | FR-010 | S-01 | Assumption, confirmation pending |
+| A-02 | The game is developed further in the folder `sangal-one`, not in a new repository. | NFR-007 | S-01 | Assumption, derived from the request to rename `html` |
+| A-03 | The map of 1899 is close enough to 1908. | FR-010, FR-012 | S-03 | Assumption, checked in the test area |
+| O-01 | How large is the playable area? Proposal: old town, abbey district and railway station, around 1.5 x 1 km. | FR-010 | S-01 | Open |
+| O-02 | Should missions be included from the start? Proposal: free exploration first. | FR-020 | S-01 | Open |
+| O-03 | Should real brand names and logos stay in the public game? Proposal: replace them with invented names. | FR-016, NFR-005 | S-01 | Open |
+| O-04 | Usage rights for the city map of 1911. | FR-010 | S-03 | Open |

@@ -22,7 +22,7 @@ const SCRIPTS=[
 // Echte Stadt aus vermessenen Daten: Vorschau mit ?stadt=echt
 let data,trees,measured=null
 const REAL=/[?&]stadt=echt\b/.test(location.search)
-if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/world/city.js"),2,"js/world/measured.js")
+if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/world/city.js"),2,"js/world/houses.js","js/world/measured.js")
 const load=(u,as)=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status+' '+u);return r[as]()})
 async function footprintGrid(blob){let i=await createImageBitmap(blob),c=document.createElement('canvas');c.width=i.width;c.height=i.height;let g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0)
 let d=g.getImageData(0,0,i.width,i.height).data,grid=new Uint8Array(i.width*i.height);for(let k=0;k<grid.length;k++)grid[k]=d[k*4]>127;return {grid,w:i.width,h:i.height}}

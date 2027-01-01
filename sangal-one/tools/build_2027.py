@@ -75,6 +75,10 @@ def inside(x, z, p):
         if (b > z) != (v > z) and x < (u - a) * (z - b) / (v - b) + a: c = not c
     return c
 
+# which OSM house covers a place, on a 0.5 m grid
+osmimg = Image.new('I', (int((X1 - X0) / R), int((Z1 - Z0) / R))); pen = ImageDraw.Draw(osmimg)
+for i, p, _ in osm: pen.polygon([((x - X0) / R, (z - Z0) / R) for x, z in p], fill=int(i) if int(i) < 2**31 else 0)
+osmmap = np.array(osmimg)
 def facades(h, k):
     """Combines the wall triangles of a house to flat facades with base, eaves and ridge height."""
     planes = []
@@ -84,9 +88,10 @@ def facades(h, k):
         # game z points south, so the handedness of the polygon is mirrored
         n = -n[:2] / np.linalg.norm(n[:2]); o = float(p[:, :2].mean(0) @ n)
         for q in planes:
-            if q['n'] @ n > .9985 and abs(q['o'] - o) < .2: q['t'].append(p); break
-        else: planes.append({'n': n, 'o': o, 't': [p]})
+            if q['n'] @ n > .9985 and abs(q['o'] - o) < .2: q['t'].append(p); q['far'] = max(q['far'], o); break
+        else: planes.append({'n': n, 'o': o, 'far': o, 't': [p]})
     for q in planes:
+        q['o'] = q['far']       # details must not disappear behind a slightly protruding wall
         n = q['n']; d = np.array([n[1], -n[0]])      # direction along the wall
         S = [(t[:, :2] @ d, t[:, 2]) for t in q['t']]; s0, s1 = min(s.min() for s, _ in S), max(s.max() for s, _ in S)
         if s1 - s0 < 1.2: continue
@@ -105,12 +110,15 @@ def facades(h, k):
             if o == -1 or not at(solid, x, z, .25, False) or o == k and y > top[i] - 2.2: y = -99
             base[i] = max(low[i] if low[i] > g + 1.5 else g, y if y > g + 1.5 else g)
         over = base - free
-        jump = lambda v, i: abs(v[i] - v[i - 1]) > 1.2
-        cut = [0] + [i for i in range(1, len(ss)) if jump(top, i) or jump(over, i)] + [len(ss)]
+        ids = [at(osmmap, *(d * v + n * (q['o'] - 2)), R, 0) for v in ss]
+        for i in range(1, len(ids)): ids[i] = ids[i] or ids[i - 1]
+        edge = {i for i in range(12, len(ids) - 12) if ids[i] != ids[i - 1] and len(set(ids[i - 12:i])) == 1 and len(set(ids[i:i + 12])) == 1}
+        jump = lambda v, i, tall=0: abs(v[i] - v[i - 1]) > max(1.2, tall)
+        cut = [0] + [i for i in range(1, len(ss)) if i in edge or jump(top, i, .25 * (min(top[i], top[i - 1]) - base[i])) or jump(over, i)] + [len(ss)]
         for a, b in zip(cut, cut[1:]):
             if top[a] < -90 or (b - a) * .2 < 1.2: continue
             A, E = ss[a] - .1, ss[b - 1] + .1; p0, p1 = d * A + n * q['o'], d * E + n * q['o']
-            yield p0, p1, n, float(top[a:b].min()), float(top[a:b].max()), float(np.median(base[a:b])), float(np.median(over[a:b])) > 1.5
+            yield p0, p1, n, float(top[a:b].min()), float(top[a:b].max()), float(np.median(base[a:b])), float(np.median(over[a:b])) > 1.5, str(max(set(ids[a:b]), key=ids[a:b].count) or '')
 
 signs = {}
 for key in re.findall(r"'(\d+:\d+)':\[", open('src/js/world/facades.js').read()):
@@ -121,11 +129,11 @@ for k, h in enumerate(houses):
     o = next(((i, t) for i, p, t in osm if inside(h['x'], h['z'], p)), ('', ''))
     church = h['kind'].startswith('Sakral') or o[1] in ('cathedral', 'church')
     h['id'] = o[0] or str(1000 + k); h['church'] = church; parts = []
-    for p0, p1, n, eave, ridge, base, raised in facades(h, k):
+    for p0, p1, n, eave, ridge, base, raised, osm_id in facades(h, k):
         mid = (p0 + p1) / 2
         if eave - base < 2.2: continue
         street = (not raised) and street_distance(*(mid + n * 3)) < 9
-        parts.append([*p0, *p1, base, eave, ridge, int(street), int(raised), ''])
+        parts.append([*p0, *p1, base, eave, ridge, int(street), int(raised), '', *([osm_id] if osm_id not in ('', h['id']) else [])])
     h['parts'] = parts
 for key, (x, z, a, b) in signs.items():
     best = None

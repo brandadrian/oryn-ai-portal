@@ -77,6 +77,7 @@ Kept deliberately simple, five points decided by Adrian:
 | 6 | **Deliveries and polish:** delivery missions, shops, performance on phones | FR-016, FR-020, NFR-001 to NFR-004, NFR-008 | All "Shall" requirements for 2027 are met |
 
 NFR-007 applies to every stage. Stage 3 is the most important checkpoint: only when one street looks right is the rest built.
+A first version of the facade kit was brought forward at Adrian's request and is live in the current city. It is reused on the measured buildings.
 The current city stays live until stage 3 is approved. The new one is shown at its own address path until then.
 
 ## Risks

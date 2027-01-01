@@ -18,7 +18,6 @@ for(let shop of venues){
 let {X,Z,A}=shop
 let nx=sin(A),nz=cos(A)
 if(shop===venues[1]){
-panelFood(S,counterMat(shop),X+nx*.38,1.78,Z+nz*.38,7.4,3.56,A)
 panelFood(S,basic(signTex(shop,'STADT KEBAP')),X+nx*.45,3.75,Z+nz*.45,7.5,.86,A)
 }
 

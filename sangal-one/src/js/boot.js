@@ -2,6 +2,7 @@
 // Die Skripte sind klassische Skripte und teilen sich den globalen Gültigkeitsbereich.
 const SCRIPTS=[
  "js/world/renderer.js",
+ "js/world/facades.js",
  "js/world/city.js",
  "js/world/landmarks.js",
  "js/world/people.js",

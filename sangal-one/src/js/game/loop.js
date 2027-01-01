@@ -1,7 +1,4 @@
-// SANGAL ONE · Bildnachweise-Liste und Hauptschleife
-for(let n of [1,2,3,10,16]){
-let [person,file,lic]=credits[n];let item=document.createElement('p')
-item.innerHTML='<a target="_blank" href="https://commons.wikimedia.org/wiki/File:'+file+'">'+file.replaceAll('_',' ')+'</a> · '+person+' · <a href="https://creativecommons.org/licenses/'+lic+'/" target="_blank">CC '+lic.replace('/',' ').toUpperCase()+'</a>';sources.append(item)}
+// SANGAL ONE · Hauptschleife
 let exploring=true;let cityTime=0,last=performance.now(),lastUI=-999
 function frame(now){trigger.hidden=!!restaurant||!big.hidden||sources.open;if(archive.open){last=now;requestAnimationFrame(frame);return}let dt=Math.min(.08,(now-last)/1000);last=now;if(restaurant){dining(dt,now);requestAnimationFrame(frame);return}if(!big.hidden||sources.open)dt=0
 let move=key('KeyW','ArrowUp')-key('KeyS','ArrowDown'),turn=key('KeyD','ArrowRight')-key('KeyA','ArrowLeft')
@@ -12,7 +9,7 @@ if(drive){cx=x;cz=z;ca=a}
 car.position.set(cx,0,cz);car.rotation.y=-ca
 moveHero(dt,hypot(x-fromX,z-fromZ),move<0);placeCamera(dt,now-lastLook<1500)
 if(hypot(x-sx,z-sz)>42){sx=x;sz=z;sun.position.set(x+95,181,z+28);sun.target.position.set(x,0,z);R.shadowMap.needsUpdate=true}
-if(now-lastUI>100){lastUI=now;
+if(now-lastUI>100){lastUI=now;facadeDetail()
 let nearby=!drive&&nearShop();eatHint.hidden=!nearby||!big.hidden||sources.open
 if(nearby)eatHint.textContent='E  ·  '+nearby.name+' betreten'
 let nearest=Infinity,label='Altstadt';for(let [p,n] of roads)for(let [X,Z] of p){let l=hypot(x-X,z-Z);if(l<nearest){nearest=l;label=n}}

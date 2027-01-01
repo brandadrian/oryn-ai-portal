@@ -1,47 +1,50 @@
 # SANGAL ONE
 
-3D-Spiel in der Altstadt von St. Gallen (Sommer): frei herumlaufen, Auto fahren, Läden besuchen, Geschäfte-Guide.
-Live unter **https://sangalone.oryn.brandadrian.com**, statisch ausgeliefert von nginx (`docker-compose.yml`), Traefik im oryn-gateway liest die Labels.
+3D game in the old town of St. Gallen (summer): walk around freely, drive a car, visit shops, use the shop guide.
+Live at **https://sangalone.oryn.brandadrian.com**, served statically by nginx (`docker-compose.yml`). Traefik in oryn-gateway reads the labels.
 
-## Struktur
+The planned extension to 2027 and 1910 is described in the [documentation](docs/README.md).
+
+## Structure
 
 ```
 sangal-one/
-├── docker-compose.yml     nginx + Traefik-Labels
-├── QUELLEN.md             Quelle und Lizenz jedes Bildes
-├── screenshots/           Vorschaubilder (werden nicht ausgeliefert)
-└── html/                  wird ausgeliefert
-    ├── index.html         nur Markup, lädt CSS und Skripte
+├── docker-compose.yml     nginx + Traefik labels
+├── QUELLEN.md             source and licence of every image
+├── docs/                  plan, requirements, architecture
+├── screenshots/           preview images (not served)
+└── src/                   served
+    ├── index.html         markup only, loads CSS and scripts
     ├── css/               game.css, shop.css, guide.css, touch.css
-    ├── data/city.json     OSM-Stadtdaten (Gebäude/Strassen, Bäume)
+    ├── data/city.json     OSM city data (buildings/streets, trees)
     ├── assets/img/
-    │   ├── photos/        Fotos von Wikimedia Commons
+    │   ├── photos/        photos from Wikimedia Commons
     │   ├── textures/      Poly Haven (CC0)
-    │   └── generated/     KI-generierte Fassaden, Stände, Gesichter
+    │   └── generated/     AI-generated facades, stalls, faces
     ├── js/
     │   ├── vendor/three.min.js   three.js r160
-    │   ├── assets.js      Bildpfade und Bildnachweise
-    │   ├── touch.js       Touch-Steuerung (nur auf Touch-Geräten aktiv)
-    │   ├── boot.js        lädt data/city.json, dann die Spielskripte der Reihe nach
-    │   ├── world/         renderer, city, landmarks, people: baut die Szene
-    │   └── game/          fight, player, shops, guide, input, loop: Spiellogik
-    └── versionen/         ältere Fassungen als Einzeldatei (altstadt, blaue-stunde)
+    │   ├── assets.js      image paths and credits
+    │   ├── touch.js       touch controls (only active on touch devices)
+    │   ├── boot.js        loads data/city.json, then the game scripts in order
+    │   ├── world/         renderer, city, landmarks, people: builds the scene
+    │   └── game/          fight, player, shops, guide, input, loop: game logic
+    └── versionen/         older versions as single files (altstadt, blaue-stunde)
 ```
 
-Die Spielskripte sind klassische Skripte und teilen sich den globalen Bereich. Die Reihenfolge in `js/boot.js` ist wichtig:
-`world/landmarks.js` fasst am Ende alle Boxen und Flächen zu Instanzen zusammen, spätere Dateien fügen keine mehr hinzu.
+The game scripts are classic scripts and share the global scope. The order in `js/boot.js` matters:
+`world/landmarks.js` finally combines all boxes and surfaces into instances, later files add no more of them.
 
-## Lokal starten
+## Run locally
 
-Texturen und Stadtdaten werden nachgeladen, deshalb über einen Webserver öffnen (nicht als Datei):
+Textures and city data are loaded at runtime, so open the game via a web server (not as a file):
 
 ```
-cd html && python3 -m http.server 8000   # http://localhost:8000
+cd src && python3 -m http.server 8000   # http://localhost:8000
 ```
 
-Live: `docker compose up -d` in diesem Ordner. Da `html/` eingebunden ist, gelten Änderungen sofort.
+Live: `docker compose up -d` in this folder. Because `src/` is mounted, changes take effect immediately.
 
-## Steuerung
+## Controls
 
-PC: WASD gehen/fahren, Maus ziehen umschauen, Shift sprinten, F schlagen, Leertaste ausweichen/bremsen, E ein-/aussteigen und Läden,
-M Karte, L Guide, B/K McDonald’s/Kebap, 1–0 Orte, R Neustart. Handy: Joystick links, Knöpfe rechts, Wischen zum Umschauen.
+PC: WASD walk/drive, drag the mouse to look around, Shift sprint, F punch, space bar dodge/brake, E enter/leave the car and shops,
+M map, L guide, B/K McDonald's/Kebap, 1–0 places, R restart. Phone: joystick on the left, buttons on the right, swipe to look around.

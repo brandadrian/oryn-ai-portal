@@ -6,7 +6,7 @@ services:
     image: nginx:alpine
     restart: unless-stopped
     volumes:
-      - ./html:/usr/share/nginx/html:ro
+      - ./src:/usr/share/nginx/html:ro
     labels:
       - traefik.enable=true
       - traefik.http.routers.sangalone-oryn.rule=Host(`sangalone.oryn.brandadrian.com`)

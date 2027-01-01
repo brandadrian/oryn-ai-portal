@@ -1,6 +1,6 @@
 # Plan 001: St. Gallen 2027
 
-Status: **In progress**, started on 1 January 2027. Stage 1 is implemented. Stage 2 is implemented as a preview at `/?stadt=echt`, the test on a real phone is open. Stage 3 (Spisergasse) is implemented in the same preview and waits for Adrian's approval of the look. Stages 2 to 6 were reworked on the same day to focus on the old town.
+Status: **In progress**, started on 1 January 2027. Stages 1 to 3 are done. Stages 4 (whole old town) and 5 (life) are implemented and wait for Adrian's review at `/?stadt=echt`. The test on a real phone is open. Still missing from stage 4 is the place information (FR-018). Brühlgasse, Löwengasse, Hechtgasse, Augustinergasse, Magnihalden and most of Spitalgasse have generated facades, because no free photos were found. Stage 6 is open.
 
 Requirements: [Software Requirements Specification](../software-requirements-specification.md). Architecture: [Software Architecture Specification](../software-architecture-specification.md). Next: [Plan 002](plan-002-st-gallen-1910.md).
 
@@ -49,7 +49,7 @@ Marktplatz and Bohl are shown in their present form: according to the [city](htt
 
 ## Style
 
-Direction set by Adrian, in the spirit of GTA: realistic proportions, lively streets, free movement, calm dark controls.
+Direction set by Adrian: realistic proportions, lively streets, free movement, calm dark controls.
 Characters, icons, map, texts, music and the layout of the displays are designed independently and not taken from an existing game.
 Embroidery is the game's own signature: the map and menus use fine lace patterns.
 
@@ -63,19 +63,22 @@ Kept deliberately simple, five points decided by Adrian:
 | 2 | Enter any vehicle, three types | FR-005, FR-022 | 5 |
 | 3 | Lively streets with traffic and reacting pedestrians | FR-017, FR-023, FR-024 | 5 |
 | 4 | Good driving feel with engine sound and radio | FR-025 to FR-027 | 5 |
-| 5 | Simple deliveries, for example bratwurst from Bohl to the abbey district | FR-020 | 6 |
+| 5 | Simple deliveries, for example bratwurst from Bohl to the abbey district | FR-020 | later |
 
 ## Stages
 
-| # | Stage | Requirements | Done when |
-|---:|---|---|---|
-| 1 | **New controls:** remove punching and dodging, hop with the space bar, jump to a place by clicking the map, camera behind the character | FR-001 to FR-004, FR-006 to FR-009, FR-013, FR-014, FR-021 | The current city runs live with the new controls, on PC and phone |
-| 2 | **Real shape of the old town:** script that turns terrain, buildings, trees, lights and fountains into game data. Houses still plain, with plaster colour and roof tiles | FR-004, FR-010 (2027), FR-015, FR-028, FR-029, FR-031, NFR-003, NFR-005, NFR-007 | The whole old town can be walked with real slopes, houses and roofs. Smooth on PC and phone |
-| 3 | **One street finished:** facade kit with windows, shutters, cornices, oriels, dormers and shop fronts, tried out in Spisergasse | FR-030, NFR-001, NFR-002, NFR-006 | Adrian compares the street with photos and approves the look |
-| 4 | **Whole old town finished:** facade kit for all streets. By hand: cathedral and abbey district, St. Laurenzen, Waaghaus, Karlstor, Marktplatz and Bohl, the most important oriel houses | FR-018, FR-030, NFR-001 to NFR-003 | Every street of the old town is recognisable |
-| 5 | **Life:** better character models, pedestrians, bus and delivery traffic outside the pedestrian zone, three vehicle types, sound and radio | FR-005, FR-017, FR-022 to FR-027 | The old town feels lively, every vehicle can be entered and driven |
-| 6 | **Deliveries and polish:** delivery missions, shops, performance on phones | FR-016, FR-020, NFR-001 to NFR-004, NFR-008 | All "Shall" requirements for 2027 are met |
+The last column is a recommendation, explained in the [plan overview](README.md#which-claude-model-for-which-work).
 
+| # | Stage | Requirements | Done when | Claude model |
+|---:|---|---|---|---|
+| 1 | **New controls:** remove punching and dodging, hop with the space bar, jump to a place by clicking the map, camera behind the character | FR-001 to FR-004, FR-006 to FR-009, FR-013, FR-014, FR-021 | The current city runs live with the new controls, on PC and phone | Sonnet: small, clear changes |
+| 2 | **Real shape of the old town:** script that turns terrain, buildings, trees, lights and fountains into game data. Houses still plain, with plaster colour and roof tiles | FR-004, FR-010 (2027), FR-015, FR-028, FR-029, FR-031, NFR-003, NFR-005, NFR-007 | The whole old town can be walked with real slopes, houses and roofs. Smooth on PC and phone | Opus: geodata and geometry |
+| 3 | **One street finished:** facade kit with windows, shutters, cornices, oriels, dormers and shop fronts, tried out in Spisergasse | FR-030, NFR-001, NFR-002, NFR-006 | Adrian compares the street with photos and approves the look | Opus: the kit decides the look of everything after it |
+| 4 | **Whole old town finished:** facade kit for all streets. By hand: cathedral and abbey district, St. Laurenzen, Waaghaus, Karlstor, Marktplatz and Bohl, the most important oriel houses | FR-018, FR-030, NFR-001 to NFR-003 | Every street of the old town is recognisable | Opus for cathedral, St. Laurenzen, Waaghaus and merging. Sonnet for single houses and shops |
+| 5 | **Life:** better character models, pedestrians, bus and delivery traffic outside the pedestrian zone, three vehicle types, sound and radio | FR-005, FR-017, FR-022 to FR-027 | The old town feels lively, every vehicle can be entered and driven | Opus: physics, traffic and sound depend on each other |
+| 6 | **Polish:** shops, performance on phones | FR-016, NFR-001 to NFR-004, NFR-008 | All "Shall" requirements for 2027 are met | Sonnet for shops, Opus for performance |
+
+The delivery missions (FR-020) were moved out of this plan at Adrian's request on 1 January 2027. The draft is kept in the branch `delivery-missions-draft`.
 NFR-007 applies to every stage. Stage 3 is the most important checkpoint: only when one street looks right is the rest built.
 A first version of the facade kit was brought forward at Adrian's request and is live in the current city. It is reused on the measured buildings.
 The current city stays live until stage 3 is approved. The new one is shown at its own address path until then.

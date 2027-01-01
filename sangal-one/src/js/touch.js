@@ -40,7 +40,7 @@ const bE=tc.querySelector('.bE'),bS=tc.querySelector('.bS'),bX=tc.querySelector(
 setInterval(()=>{try{
 trigger.textContent='Geschäfte'
 const inShop=typeof restaurant!=='undefined'&&!!restaurant,car=typeof drive!=='undefined'&&drive
-const nearCar=typeof cx!=='undefined'&&Math.hypot(x-cx,z-cz)<6,shop=typeof nearShop==='function'&&!car&&!inShop&&nearShop()
+const nearCar=typeof nearVehicle==='function'&&nearVehicle(),shop=typeof nearShop==='function'&&!car&&!inShop&&nearShop()
 bE.textContent=inShop?'Bestellen':car?'Aus­steigen':nearCar?'Ein­steigen':shop?'Rein':'E'
 bS.textContent=car?'Bremsen':'Hüpfen';bS.style.visibility=inShop?'hidden':'visible'
 if(big.hidden==bM.classList.contains('open'))bM.classList.toggle('open',!big.hidden)

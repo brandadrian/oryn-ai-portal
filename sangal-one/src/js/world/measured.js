@@ -9,23 +9,45 @@ if(kebap)kebap[9]='kebap'}
 for(let spec of Object.values(HOUSES)){spec.own=true;spec.wall=placed(plasterTex(16),spec.color);spec.base=placed(plasterTex(20,true),spec.baseColor||0xaaa79f)}
 const SPINE=data.filter(b=>b[4]=='Spisergasse').flatMap(b=>b[1].slice(1).map((q,i)=>[...b[1][i],...q]))
 function spineDistance(X,Z){return Math.min(...SPINE.map(([a,b,c,d])=>{let L=(c-a)**2+(d-b)**2||1,t=Math.max(0,Math.min(1,((X-a)*(c-a)+(Z-b)*(d-b))/L));return hypot(a+(c-a)*t-X,b+(d-b)*t-Z)}))}
-// Hauptseite je Haus: die breiteste Wand an der Spisergasse
+// Hauptseite je Haus: Wand nächst `face`, an der Spisergasse die breiteste dort, sonst die längste an einer Strasse
 let mainSide={}
-for(let h of measured.houses)for(let w of h[6]){let id=w[10]||h[0],l=hypot(w[0]-w[2],w[1]-w[3]);if(HOUSES[id]&&w[7]&&!w[8]&&spineDistance((w[0]+w[2])/2,(w[1]+w[3])/2)<11&&(!mainSide[id]||l>mainSide[id][1]))mainSide[id]=[w,l]}
-function styleOf(id,plain){let s=houseStyle(id,plain);return HOUSES[id]?Object.assign(s,{kind:'plain',shutter:null,hood:false,shop:true},HOUSES[id]):s}
+for(let h of measured.houses)for(let w of h[6]){let id=w[10]||h[0],e=HOUSES[id],l=hypot(w[0]-w[2],w[1]-w[3]),X=(w[0]+w[2])/2,Z=(w[1]+w[3])/2,k=e?.face?(l>2.5?-hypot(X-e.face[0],Z-e.face[1]):-1e3):l+(e&&spineDistance(X,Z)<11?1e3:0)
+if(w[7]&&!w[8]&&(!mainSide[id]||k>mainSide[id][1]))mainSide[id]=[w,k]}
+// Runde Ecken: schmale Stücke zusammenfassen, mit gemeinsamer Höhe und gleichmässig verteilten Fenstern
+const corner=new Map
+for(let h of measured.houses){let left=h[6].filter(w=>!w[8]&&hypot(w[0]-w[2],w[1]-w[3])<1.5)
+while(left.length){let g=[left.pop()];for(let w of g)left=left.filter(o=>{let near=[0,2].some(i=>[0,2].some(j=>hypot(w[i]-o[j],w[i+1]-o[j+1])<.75));if(near)g.push(o);return !near})
+let far=g.reduce((a,w)=>hypot(w[0]-g[0][0],w[1]-g[0][1])>hypot(a[0]-g[0][0],a[1]-g[0][1])?w:a,g[0]);g.sort((a,b)=>hypot(a[0]-far[0],a[1]-far[1])-hypot(b[0]-far[0],b[1]-far[1]))
+let eave=Math.min(...g.map(w=>w[5])),base=g[0][4],L=g.map(w=>hypot(w[0]-w[2],w[1]-w[3])),sum=L.reduce((a,b)=>a+b),n=Math.floor(sum/1.35),at=0
+g.forEach((w,i)=>{let k=Math.floor(at/sum*n+.5);at+=L[i];corner.set(w,{eave,base,window:n>0&&(g.length==1?L[i]>.62:Math.floor(at/sum*n+.5)>k)})})}}
+// Übrige Häuser: echte Ladennamen, sonst stabiler Zufall je Haus
+const SIGNS=['#34383a','#2f3f46','#4a463c','#3a3f4a','#4b2f2a','#2f4a3f','#55493a','#3f3a4f','#5a3038','#26323d'],AWNINGS=[0xe6e0d2,0xd8d2c4,0xcfd2cf,0x4a4d4c,0x7a3a34,0x3f5b4c,0xb99a5a]
+const ORIELS=[[0x76858c,0x85929a,['wappen','#dcb36a','#2f6a4a'],0xd9a95a],[0x6e3a2c,0x7a4434,['girlande','#8f3b2c','#d9ac45'],0xb08a4a],[0xb9b3a2,0xc6c0af,['blumen','#efeade','#4f7a44'],0x9a4a3a],[0x8a5a30,0x966638,['schnitzwerk','#6e431c','#9a6230'],0xb0803a],[0xa9adab,0xb5b9b6,['ranken','#466a78','#7aa08a'],0xc9b070],[0x5d6b62,0x6a786e,['feld','#5d6b62','#b9b08c'],0xc2b88f]]
+function styleOf(id,plain){let s=houseStyle(id,plain);if(HOUSES[id])return Object.assign(s,{kind:'plain',shutter:null,hood:false,shop:true},HOUSES[id])
+if(plain)return s
+let n=measured.names[id]||[],r=dice(+id+77),of=a=>a[Math.floor(r()*a.length)]
+if(n.length>1){s.shop=true;s.shops=n.slice(1,4);s.signColor=of(SIGNS);if(r()<.45)s.awning=of(AWNINGS);if(r()<.35)s.plate=n[1]}else s.shop=r()<.08
+if(r()<.5)s.group=2,s.axis=3+r()*.5
+if(s.kind!='city'&&r()<.3){let [body,trim,panel,accent]=of(ORIELS);s.oriel={at:(r()-.5)*.3,W:2+r()*.7,floors:r()<.4?2:1,wins:r()<.4?2:3,body,trim,accent,panel,roof:of(['walm','glocke','glocke','balkon','flach']),roofColor:of([SLATE,COPPER,SLATE])};s.band=r()<.4}
+if(r()<.16)s.lamp=r()<.5?-.44:.44
+s.attic=s.kind=='city'?r()<.7:r()<.35
+return s}
 let roofAt=0,wallAt=measured.roofs
 for(let [id,church,X,Z,nr,nw,parts] of measured.houses){
-let abbeyArea=X>-75&&X<125&&Z>40&&Z<215,scale=id=='99877754',st=styleOf(id,abbeyArea||scale),tile=TILE_TINTS[Math.floor(dice(+id+5)()*4)]
+if(id=='131605938'||id=='131609342'){roofAt+=nr;wallAt+=nw;continue}// Kathedrale und St. Laurenzen: abbey.js
+let abbeyArea=X>-75&&X<125&&Z>40&&Z<215&&!HOUSES[id],scale=id=='99877754',st=styleOf(id,abbeyArea||scale),tile=TILE_TINTS[Math.floor(dice(+id+5)()*4)]
 if(scale)st.shutter=0x8c2b2b
 let wallMat=church?churchWall:st.wall
+let hand=HAND[id+':'+Math.round(X)]||HAND[id];if(hand){wallMat=hand.wall||wallMat;tile=hand.roof||tile}
+let sloped=0,level=0
 shapeTris(roofAt,nr,(p,n)=>{
-let slope=hypot(n[0],n[2]),m=church&&p[0][1]-ground(X,Z)>34?copperRoof:slope<.2?flatRoof:tile,ux=slope>.02?-n[2]/slope:1,uz=slope>.02?n[0]/slope:0,k=m==tile?2.2:3
+let slope=hypot(n[0],n[2]),m=church&&p[0][1]-ground(X,Z)>34?copperRoof:slope<.2?flatRoof:tile,ux=slope>.02?-n[2]/slope:1,uz=slope>.02?n[0]/slope:0,k=m==tile?2.2:3;if(slope>.35)sloped++;else level++
 tri(m,...p,p.flatMap(([x,y,z])=>[(x*ux+z*uz)/k,slope<.2?(x*uz-z*ux)/k:y/Math.max(slope,.3)/k]))})
 shapeTris(wallAt,nw,(p,n)=>{let l=hypot(n[0],n[2])||1;tri(wallMat,...p,p.flatMap(([x,y,z])=>[(x*n[2]-z*n[0])/l/3,y/3]))})
 roofAt+=nr;wallAt+=nw
 for(let w of parts){let [x,z,u,v,base,eave,ridge,street,raised,key,other]=w,id2=other||id
 if(church)churchPart(x,z,u,v,base,eave,raised)
-else facade(x,z,u,v,eave,1,other&&!abbeyArea?styleOf(other):st,{base,ridge,street,raised,bare:!other||abbeyArea,main:mainSide[id2]?.[0]===w},HOUSES[id2]?'':key,!abbeyArea&&!scale)}}
+else if(!hand?.own)facade(x,z,u,v,eave,1,other&&!abbeyArea?styleOf(other):st,{base,ridge,street,raised,bare:!other||abbeyArea,main:mainSide[id2]?.[0]===w,corner:corner.get(w),tiled:sloped>level*1.5},HOUSES[id2]||measured.names[id2]?.length>1&&!/^(kebap|309961308:4)$/.test(key)?'':key,!abbeyArea&&!scale)}}
 // Kirchen: hohe Fenster je Wandfeld, an Türmen in Stockwerken, oben eine Uhr
 function churchPart(x,z,u,v,base,eave,raised){
 let l=hypot(u-x,v-z),H=eave-base,rot=atan2(z-v,u-x),at=(m,y,d=.03)=>[(x+u)/2+m*cos(rot)+d*sin(rot),base+y,(z+v)/2-m*sin(rot)+d*cos(rot)]

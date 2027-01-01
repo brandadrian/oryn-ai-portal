@@ -17,9 +17,9 @@ sangal-one/
 ├── material/              downloaded raw geodata, around 400 MB (not in Git)
 └── src/                   served
     ├── index.html         markup only, loads CSS and scripts
-    ├── css/               game.css, shop.css, guide.css, touch.css
+    ├── css/               game.css, shop.css, guide.css, touch.css, life.css
     ├── data/city.json     OSM city data (buildings/streets, trees)
-    ├── data/2027/         measured old town: terrain, buildings, footprints, trees, lights, fountains
+    ├── data/2027/         measured old town: terrain, buildings, footprints, trees, lights, fountains, house numbers and shop names
     ├── assets/img/
     │   ├── textures/      Poly Haven (CC0)
     │   └── generated/     AI-generated market goods, faces, shop counter
@@ -28,8 +28,8 @@ sangal-one/
     │   ├── assets.js      image paths
     │   ├── touch.js       touch controls (only active on touch devices)
     │   ├── boot.js        loads the city data, then the game scripts in order
-    │   ├── world/         renderer, terrain, parts, facades (facade kit), trees, city, measured, houses (one entry per house of Spisergasse), landmarks, street, people: builds the scene
-    │   └── game/          player, pedestrians, camera, travel, shops, guide, input, loop: game logic
+    │   ├── world/         renderer, terrain, parts, facades (facade kit), trees, street, people: builds the scene. Current city: city, landmarks. Measured city: measured, houses (Spisergasse), houses-east, houses-west, market-houses (one entry per known house), abbey (cathedral, St. Laurenzen), market (Waaghaus, Karlstor, Marktplatz, Bohl)
+    │   └── game/          player, pedestrians, vehicles, traffic, reactions, sound, radio, camera, travel, shops, guide, input, loop: game logic
     └── versionen/         older versions as single files (altstadt, blaue-stunde)
 ```
 
@@ -41,11 +41,13 @@ The game scripts are classic scripts and share the global scope. The order in `j
 | Address | City | Scripts |
 |---|---|---|
 | `/` | Current city with estimated heights on flat ground | `city.js`, `landmarks.js` |
-| `/?stadt=echt` | Measured old town with real slopes, building heights and roofs (plan-001, stage 2) | `measured.js`, `data/2027/` |
+| `/?stadt=echt` | Measured old town with real slopes, building heights and roofs and facades of the real streets (plan-001, stages 2 to 4) | `houses*.js`, `measured.js`, `abbey.js`, `market-houses.js`, `market.js`, `data/2027/` |
 
 Everything else is shared. `ground(x,z)` in `terrain.js` gives the height of the ground and is 0 in the current city.
 
-Individual houses are described in `world/houses.js`: colour, windows, oriel, shop names. The key is the OSM building id. All other houses get a random but stable style.
+Individual houses are described in `world/houses.js`, `houses-east.js`, `houses-west.js` and `market-houses.js`: colour, windows, oriel, shop names, `face` for the main side. The key is the OSM building id. All other houses get a random but stable style with their real shop names from `data/2027/houses.json`.
+
+All sounds and the four radio stations are generated in the browser (`game/sound.js`, `game/radio.js`), there are no audio files. Traffic finds its lanes from the OSM streets and the free space at start (`game/traffic.js`).
 
 To rebuild the measured data:
 
@@ -53,6 +55,7 @@ To rebuild the measured data:
 tools/fetch_2027.sh
 python3 -m venv tools/.venv && tools/.venv/bin/pip install numpy scipy pillow "laspy[lazrs]"
 tools/.venv/bin/python tools/build_2027.py
+python3 tools/shops_2027.py        # house numbers and shops from OpenStreetMap
 ```
 
 ## Run locally
@@ -67,5 +70,5 @@ Live: `docker compose up -d` in this folder. Because `src/` is mounted, changes 
 
 ## Controls
 
-PC: WASD walk/drive, drag the mouse to look around, Shift sprint, space bar hop (brake in the car), E enter/leave the car and shops,
+PC: WASD walk/drive, drag the mouse to look around, Shift sprint, space bar hop (brake in the car), E enter/leave vehicles and shops, H horn, T radio station, N sound on/off,
 M map (click a place to jump there), L shops, 1–0 places, R restart. Phone: joystick on the right (walks in the pushed direction), buttons on the left, swipe to look around, tap the small map to open the large one, tap a place to jump there.

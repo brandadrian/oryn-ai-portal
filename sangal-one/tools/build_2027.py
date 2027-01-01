@@ -94,7 +94,8 @@ def facades(h, k):
         q['o'] = q['far']       # details must not disappear behind a slightly protruding wall
         n = q['n']; d = np.array([n[1], -n[0]])      # direction along the wall
         S = [(t[:, :2] @ d, t[:, 2]) for t in q['t']]; s0, s1 = min(s.min() for s, _ in S), max(s.max() for s, _ in S)
-        if s1 - s0 < 1.2: continue
+        small = s1 - s0 < 1.5       # narrow piece, kept only as part of a rounded corner
+        if s1 - s0 < .28: continue
         ss = np.arange(s0 + .1, s1, .2); top = np.full(len(ss), -99.); low = np.full(len(ss), 999.)
         for s, y in S:
             for i in range(3):
@@ -116,9 +117,22 @@ def facades(h, k):
         jump = lambda v, i, tall=0: abs(v[i] - v[i - 1]) > max(1.2, tall)
         cut = [0] + [i for i in range(1, len(ss)) if i in edge or jump(top, i, .25 * (min(top[i], top[i - 1]) - base[i])) or jump(over, i)] + [len(ss)]
         for a, b in zip(cut, cut[1:]):
-            if top[a] < -90 or (b - a) * .2 < 1.2: continue
+            if top[a] < -90 or not small and (b - a) * .2 < 1.2: continue
             A, E = ss[a] - .1, ss[b - 1] + .1; p0, p1 = d * A + n * q['o'], d * E + n * q['o']
+            if small and (np.median(base[a:b]) > free[a] + 1.5 or top[a] - base[a] < 6): continue
             yield p0, p1, n, float(top[a:b].min()), float(top[a:b].max()), float(np.median(base[a:b])), float(np.median(over[a:b])) > 1.5, str(max(set(ids[a:b]), key=ids[a:b].count) or '')
+
+def curved(p0, p1, n, h):
+    """True if a narrow wall continues on both sides at a slight angle, as on a rounded corner."""
+    found = [False, False]
+    for w in h['walls']:
+        p = np.array(w); m = np.cross(p[1] - p[0], p[2] - p[0]); l = np.linalg.norm(m)
+        if l < 1e-6 or abs(m[2]) / l > .15: continue
+        m = -m[:2] / np.linalg.norm(m[:2])
+        if not .5 < m @ n < .9985: continue
+        for i, q in enumerate((p0, p1)):
+            if np.hypot(*(p[:, :2] - q).T).min() < .35: found[i] = True
+    return all(found)
 
 signs = {}
 for key in re.findall(r"'(\d+:\d+)':\[", open('src/js/world/facades.js').read()):
@@ -132,6 +146,7 @@ for k, h in enumerate(houses):
     for p0, p1, n, eave, ridge, base, raised, osm_id in facades(h, k):
         mid = (p0 + p1) / 2
         if eave - base < 2.2: continue
+        if math.dist(p0, p1) < 1.4 and not curved(p0, p1, n, h): continue
         street = (not raised) and street_distance(*(mid + n * 3)) < 9
         parts.append([*p0, *p1, base, eave, ridge, int(street), int(raised), '', *([osm_id] if osm_id not in ('', h['id']) else [])])
     h['parts'] = parts

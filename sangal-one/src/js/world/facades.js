@@ -5,7 +5,10 @@ const STONE=[0xcfc2a6,0xbfb296,0xd9d0bb,0xb8ab92]
 // Ladenfronten mit Namen: Gebäude und Seite -> [Name, Schildfarbe, Schrift]
 const SHOP_SIGNS={'311107303:2':['Bäckerei Kuhn','#7d1f26','#fff3dc'],'404569227:1':['Confiserie Roggwiller','#2c2a27','#e7cf9a'],'311107328:7':['Orell Füssli','#8e1d24','#ffffff'],'311107322:1':['ONLY','#1c1c1e','#ffffff'],'311107322:3':['ONLY','#1c1c1e','#ffffff'],'310025499:2':['Läderach','#3b2417','#ecd9b0'],'396666851:2':['Praliné Scherrer','#5b2b3a','#f4dfc7'],'311107310:3':['Starbucks','#0f4a38','#ffffff'],'311107333:2':['H&M','#f3eee6','#b3202c'],'404569192:1':['Sprüngli','#20344f','#f3e6c4'],'404569179:1':['Bucherer','#12382f','#e6d3a0'],'404569178:2':['Dosenbach','#c8102e','#ffffff'],'311107327:1':['Blue Tomato','#16222e','#58b6e8'],'404569224:1':['Rituals','#e9e1d2','#3a332c'],'310025500:1':['Coop City','#e8590c','#ffffff'],'404569239:2':['Rösslitor Bücher','#26323d','#f1e6cf'],'729386769:3':['Falken Drogerie','#20503a','#f6ecd2']}
 const TRADES=[['Apotheke','#1f7a45'],['Mode','#54402f'],['Sport','#c99a2b'],['Papeterie','#31506b'],['Optik','#2b3b46'],['Blumen','#4b6b3a'],['Uhren','#33302c'],['Café','#6b3d2a'],['Schuhe','#73323a'],['Textil','#8a6a4a'],['Bücher','#2f4858'],['Spielwaren','#a33b2b'],['Käse','#8b6b1f'],['Coiffeur','#3f3a4f'],['Haushalt','#4a5a5a'],['Stickerei','#7c5a6b']]
-function plasterTex(k,stone){return tex(256,256,(g,f)=>{f(0,0,256,256,'#f4f4f4')
+// In der vermessenen Stadt genügen zwei Bilder je Putzart, die Farbe kommt vom Material (merge.js fasst die Wände danach zusammen)
+const plasterTexes={}
+function plasterTex(k,stone){if(!measured)return newPlaster(k,stone);let l=plasterTexes[k+'|'+!!stone]||=[];l.n=(l.n||0)+1;let t=l[l.n%2]||=newPlaster(k,stone);t.plaster=true;return t}
+function newPlaster(k,stone){return tex(256,256,(g,f)=>{f(0,0,256,256,'#f4f4f4')
 for(let i=0;i<70;i++){let X=rand()*256,Y=rand()*256,r=18+rand()*50,l=g.createRadialGradient(X,Y,0,X,Y,r);l.addColorStop(0,rand()<.5?'#ffffff30':'#9a938818');l.addColorStop(1,'#ffffff00');f(X-r,Y-r,2*r,2*r,l)}
 if(stone)for(let y=0;y<4;y++){f(0,y*64,256,2,'#8d867a66');for(let i=0;i<3;i++)f((i*86+y%2*43)%256,y*64,2,64,'#8d867a55')}
 grain(g,k)})}

@@ -29,7 +29,7 @@ const SCRIPTS=[
 let data,trees,measured=null
 const REAL=/[?&]stadt=echt\b/.test(location.search)
 if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/world/city.js"),2,"js/world/houses.js","js/world/houses-east.js","js/world/houses-west.js","js/world/market-houses.js","js/world/measured.js","js/world/abbey.js","js/world/market.js")
-if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/world/people.js"),0,"js/world/districts.js","js/world/district-build.js","js/world/deck-data.js","js/world/decks.js","js/districts/muehlegg.js","js/world/water.js","js/districts/south.js","js/districts/stadium.js","js/districts/places.js","js/districts/lounge.js","js/districts/espenmoos.js")
+if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/world/people.js"),0,"js/world/merge.js","js/world/districts.js","js/world/district-build.js","js/world/deck-data.js","js/world/decks.js","js/districts/muehlegg.js","js/world/water.js","js/districts/south.js","js/districts/stadium.js","js/districts/places.js","js/districts/lounge.js","js/districts/espenmoos.js")
 if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/game/reactions.js")+1,0,"js/game/district-life.js")
 if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/game/info.js")+1,0,"js/game/place-info.js")
 const load=(u,as)=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status+' '+u);return r[as]()})

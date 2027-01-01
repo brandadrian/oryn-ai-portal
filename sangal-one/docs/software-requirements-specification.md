@@ -64,7 +64,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | FR-003 | Look around | The player can change the viewing direction with the mouse or a finger. | Shall | S-02 | UC-01 |
 | FR-004 | Obstacles | The character and the vehicle cannot pass through buildings. | Shall | S-02 | UC-01, UC-02 |
 | FR-005 | Drive | The player can enter, leave and drive any car, van or bus on the street. In the vehicle, the space bar brakes. | Shall | S-01 | UC-02 |
-| FR-006 | Minimap | A small map shows the position and viewing direction. | Shall | S-02 | UC-01, UC-02 |
+| FR-006 | Minimap | A small map shows the position and viewing direction. A click or tap on it opens the large map. | Shall | S-02 | UC-01, UC-02 |
 | FR-007 | Large map | The player can open and close the large map. | Shall | S-01 | UC-03 |
 | FR-008 | Jump by click | A click or tap on the large map moves the character to that place and closes the map. | Shall | S-01 | UC-03 |
 | FR-009 | Safe destination | If the destination is inside a building or not walkable, the character lands at the nearest walkable spot. | Shall | S-02 | UC-03 |
@@ -72,7 +72,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | FR-011 | Switch era | The player can switch the era and stays at the same place. FR-009 applies here too. | Shall | S-01 | UC-04 |
 | FR-012 | Key places 1910 | The embroidery exchange, Marktplatz, Hotel Hecht and the abbey district are recognisable in 1910. | Shall | S-01 | UC-05 |
 | FR-013 | No punching | The game contains no punching and no dodging. Pedestrians do not attack. | Shall | S-01 | UC-01 |
-| FR-014 | Touch controls | All functions required by a "Shall" can also be used without a keyboard. | Shall | S-01 | UC-01 to UC-07 |
+| FR-014 | Touch controls | All functions required by a "Shall" can also be used without a keyboard. On phones the joystick is on the right and the buttons are on the left. | Shall | S-01 | UC-01 to UC-07 |
 | FR-015 | Show sources | The game shows the sources and licences of the images and data used. | Shall | S-04 | UC-06 |
 | FR-016 | Visit shops | The player can enter selected shops. | Should | S-01 | UC-05 |
 | FR-017 | Era-appropriate streets | Pedestrians and vehicles match the selected era. | Shall | S-01 | UC-01 |

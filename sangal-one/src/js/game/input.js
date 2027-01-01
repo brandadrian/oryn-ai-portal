@@ -9,7 +9,6 @@ if(restaurant){
 if(e.code=='KeyX'||e.code=='Escape'){leaveShop();return}
 if(e.code=='KeyE'){if(roomZ<-.42)order();else{orderMsg='Geh zuerst zur Theke.';receiptEnd=performance.now()+1200}}
 return}
-if(e.code=='KeyB'||e.code=='KeyK'){visit(venues[+(e.code=='KeyK')]);return}
 if(e.code=='KeyE'&&!drive&&big.hidden&&!sources.open&&nearShop()){enterShop(nearShop());return}
 
 if(e.code=='Space'&&big.hidden&&!sources.open)startHop()

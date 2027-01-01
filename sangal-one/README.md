@@ -68,4 +68,4 @@ Live: `docker compose up -d` in this folder. Because `src/` is mounted, changes 
 ## Controls
 
 PC: WASD walk/drive, drag the mouse to look around, Shift sprint, space bar hop (brake in the car), E enter/leave the car and shops,
-M map (click a place to jump there), L guide, B/K McDonald's/Kebap, 1–0 places, R restart. Phone: joystick on the left, buttons on the right, swipe to look around, tap the map to jump.
+M map (click a place to jump there), L shops, 1–0 places, R restart. Phone: joystick on the right (walks in the pushed direction), buttons on the left, swipe to look around, tap the small map to open the large one, tap a place to jump there.

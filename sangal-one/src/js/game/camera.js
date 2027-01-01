@@ -3,14 +3,14 @@ const GRAVITY=13,HOP=4.4
 let hop=0,hopSpeed=0,stride=0,swingLeg=0,heroTurn=0,camDistance=0,carLook=0
 const heroShadow=hero.group.children.find(o=>o.material===blob)
 function startHop(){if(!drive&&!hop)hopSpeed=HOP}
-function moveHero(dt,walked,backwards){
+function moveHero(dt,walked,facing){
 if(drive){hop=hopSpeed=0;hero.group.visible=false;return}
 hop+=hopSpeed*dt;hopSpeed-=GRAVITY*dt
 if(hop<=0)hop=hopSpeed=0
 let speed=dt?walked/dt:0,ease=Math.min(1,dt*10)
 stride+=walked*(speed>5?1.9:2.5)
 swingLeg+=((speed>5?.85:speed>.2?.52:0)-swingLeg)*ease
-heroTurn+=((backwards?PI:0)-heroTurn)*ease
+heroTurn+=atan2(sin(facing-heroTurn),cos(facing-heroTurn))*ease
 let g=hero.group
 g.position.set(x,ground(x,z)+hop+.03*swingLeg*Math.abs(cos(stride)),z)
 g.rotation.set(hop?0:swingLeg*.09,PI-a+heroTurn,0,'YXZ')

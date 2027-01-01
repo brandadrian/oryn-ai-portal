@@ -1,6 +1,6 @@
 // SANGAL ONE · Hauptschleife
 let exploring=true;let cityTime=0,last=performance.now(),lastUI=-999
-function frame(now){trigger.hidden=!!restaurant||!big.hidden||sources.open;if(archive.open){last=now;requestAnimationFrame(frame);return}let dt=Math.min(.08,(now-last)/1000);last=now;if(restaurant){dining(dt,now);requestAnimationFrame(frame);return}if(!big.hidden||sources.open)dt=0
+function frame(now){trigger.hidden=!!restaurant||!big.hidden||sources.open;if(archive.open){last=now;requestAnimationFrame(frame);return}let dt=Math.min(.08,(now-last)/1000);last=now;if(restaurant){missionTick(0);dining(dt,now);requestAnimationFrame(frame);return}if(!big.hidden||sources.open)dt=0
 let move=key('KeyW','ArrowUp')-key('KeyS','ArrowDown'),turn=key('KeyD','ArrowRight')-key('KeyA','ArrowLeft')
 if(drive){v+=move*dt*10;v*=Math.exp(-dt*(key('Space')?10:move?.5:1.7));a+=turn*dt*1.52*Math.min(1,Math.abs(v)*.4)*Math.sign(v)}else{a+=turn*dt*1.78;v=move*(key('ShiftLeft','ShiftRight')?7:3.6);pitch=Math.max(-1,Math.min(1.45,pitch+dt*(key('KeyQ')-key('KeyZ'))))}
 let fromX=x,fromZ=z,X=x+sin(a)*v*dt,Z=z-cos(a)*v*dt;
@@ -9,6 +9,7 @@ if(drive){cx=x;cz=z;ca=a}
 let rise=ground(cx+sin(ca)*1.4,cz-cos(ca)*1.4)-ground(cx-sin(ca)*1.4,cz+cos(ca)*1.4),bank=ground(cx+cos(ca)*.8,cz+sin(ca)*.8)-ground(cx-cos(ca)*.8,cz-sin(ca)*.8)
 car.position.set(cx,ground(cx,cz),cz);car.rotation.set(atan2(rise,2.8),-ca,atan2(bank,1.6),'YXZ')
 moveHero(dt,hypot(x-fromX,z-fromZ),move<0);placeCamera(dt,now-lastLook<1500)
+missionTick(dt)
 if(hypot(x-sx,z-sz)>42){sx=x;sz=z;sun.position.set(x+95,181+ground(x,z),z+28);sun.target.position.set(x,ground(x,z),z);R.shadowMap.needsUpdate=true}
 if(now-lastUI>100){lastUI=now;facadeDetail()
 let nearby=!drive&&nearShop();eatHint.hidden=!nearby||!big.hidden||sources.open

@@ -13,4 +13,4 @@ if(large){g.strokeStyle='#cafa7699';g.lineWidth=2;g.strokeRect(-283,-354,441,545
 function dot(X,Z,col){g.fillStyle=col;g.beginPath();g.arc(X,Z,6,0,7);g.fill()}
 if(!exploring&&idx<targets.length){let [X,Z]=targets[idx],s=large?1:Math.min(1,62/hypot(X-x,Z-z));dot(x+(X-x)*s,z+(Z-z)*s,'#cafa76')}
 for(let store of venues){dot(store.X,store.Z,store.color);if(large){g.font='bold 13px Arial';g.fillStyle='#101b20';g.fillRect(store.X-3,store.Z-5,7,10);g.fillStyle=store.color;g.fillText(store.hot+' '+store.name,store.X+8,store.Z+4)}}
-if(!drive)dot(cx,cz,'#6bd8ff');g.translate(x,z);g.rotate(a);g.fillStyle='white';g.beginPath();g.moveTo(0,-10);g.lineTo(7,8);g.lineTo(0,5);g.lineTo(-7,8);g.fill();g.restore()}
+missionMarks(g,large);if(!drive)dot(cx,cz,'#6bd8ff');g.translate(x,z);g.rotate(a);g.fillStyle='white';g.beginPath();g.moveTo(0,-10);g.lineTo(7,8);g.lineTo(0,5);g.lineTo(-7,8);g.fill();g.restore()}

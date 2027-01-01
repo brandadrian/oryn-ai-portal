@@ -38,7 +38,7 @@ const bE=tc.querySelector('.bE'),bS=tc.querySelector('.bS'),bX=tc.querySelector(
 setInterval(()=>{try{
 const inShop=typeof restaurant!=='undefined'&&!!restaurant,car=typeof drive!=='undefined'&&drive
 const nearCar=typeof cx!=='undefined'&&Math.hypot(x-cx,z-cz)<6,shop=typeof nearShop==='function'&&!car&&!inShop&&nearShop()
-bE.textContent=inShop?'Bestellen':car?'Aus­steigen':nearCar?'Ein­steigen':shop?'Rein':'E'
+bE.textContent=inShop?'Bestellen':missionOffer()?'An­nehmen':car?'Aus­steigen':nearCar?'Ein­steigen':shop?'Rein':'E'
 bS.textContent=car?'Bremsen':'Hüpfen';bS.style.visibility=inShop?'hidden':'visible'
 bM.textContent=big.hidden?'Karte':'Zurück'
 bX.style.display=inShop?'block':'none';bH.style.visibility=(inShop||car)?'hidden':'visible'

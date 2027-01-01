@@ -13,7 +13,7 @@ sangal-one/
 ├── QUELLEN.md             source and licence of every image
 ├── docs/                  plan, requirements, architecture
 ├── screenshots/           preview images (not served)
-└── html/                  served
+└── src/                   served
     ├── index.html         markup only, loads CSS and scripts
     ├── css/               game.css, shop.css, guide.css, touch.css
     ├── data/city.json     OSM city data (buildings/streets, trees)
@@ -39,10 +39,10 @@ The game scripts are classic scripts and share the global scope. The order in `j
 Textures and city data are loaded at runtime, so open the game via a web server (not as a file):
 
 ```
-cd html && python3 -m http.server 8000   # http://localhost:8000
+cd src && python3 -m http.server 8000   # http://localhost:8000
 ```
 
-Live: `docker compose up -d` in this folder. Because `html/` is mounted, changes take effect immediately.
+Live: `docker compose up -d` in this folder. Because `src/` is mounted, changes take effect immediately.
 
 ## Controls
 

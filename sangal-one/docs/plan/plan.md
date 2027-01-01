@@ -74,7 +74,7 @@ Embroidery is the game's own signature: the map and menus use fine lace patterns
 
 | # | Stage | Done when |
 |---:|---|---|
-| 1 | **Clean up the game:** folder `html` becomes `src`, punching and dodging are removed, the space bar hops, a click on the map jumps to that place | The current city runs live with the new controls, on PC and phone |
+| 1 | **Clean up the game:** punching and dodging are removed, the space bar hops, a click on the map jumps to that place | The current city runs live with the new controls, on PC and phone |
 | 2 | **Collect material:** download maps, geodata and photos, record source and licence per image | Everything needed is stored in order in the project, gaps are named |
 | 3 | **Test area:** Marktplatz and Bohl in both eras, with switching between them | Adrian assesses look and feel before the whole area is built |
 | 4 | **Extend 2026:** terrain, buildings, streets and trees in the whole area | The whole area can be walked and driven |

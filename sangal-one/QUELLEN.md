@@ -1,7 +1,7 @@
 # Sources and licences · SANGAL ONE
 
 Every image in the game is listed here with its source and licence. Only add new images once their licence is clear, and then list them here
-(for photos from Wikimedia Commons also in `html/js/assets.js` under `credits`, so that they appear in the in-game image credits).
+(for photos from Wikimedia Commons also in `src/js/assets.js` under `credits`, so that they appear in the in-game image credits).
 
 ## Photos (Wikimedia Commons, perspective adjusted)
 | File | Source | Author | Licence |
@@ -39,5 +39,5 @@ Every image in the game is listed here with its source and licence. Only add new
 ## Data and libraries
 | What | Source | Licence |
 |---|---|---|
-| `html/data/city.json` (buildings, streets, trees) | © OpenStreetMap contributors | ODbL |
-| `html/js/vendor/three.min.js` | three.js r160 | MIT |
+| `src/data/city.json` (buildings, streets, trees) | © OpenStreetMap contributors | ODbL |
+| `src/js/vendor/three.min.js` | three.js r160 | MIT |

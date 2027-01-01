@@ -43,7 +43,7 @@ sangal-one/
 ├── docker-compose.yml
 ├── docs/                requirements, architecture
 │   └── plan/            plan
-├── src/                 served, currently html/
+├── src/                 served
 │   ├── index.html
 │   ├── css/
 │   ├── js/              core, world, player, ui as ES modules

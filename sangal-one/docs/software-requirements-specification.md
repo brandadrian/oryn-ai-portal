@@ -94,7 +94,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | # | Topic | Affects | Owner | Status |
 |---:|---|---|---|---|
 | A-01 | "206" in Adrian's message means 2026. | FR-010 | S-01 | Assumption, confirmation pending |
-| A-02 | The game is developed further in the folder `sangal-one`, not in a new repository. | NFR-007 | S-01 | Assumption, derived from the request to rename `html` |
+| A-02 | The game is developed further in the folder `sangal-one`, not in a new repository. | NFR-007 | S-01 | Assumption, derived from the request to rename its `html` folder to `src` |
 | A-03 | The map of 1899 is close enough to 1908. | FR-010, FR-012 | S-03 | Assumption, checked in the test area |
 | O-01 | How large is the playable area? Proposal: old town, abbey district and railway station, around 1.5 x 1 km. | FR-010 | S-01 | Open |
 | O-02 | Should missions be included from the start? Proposal: free exploration first. | FR-020 | S-01 | Open |

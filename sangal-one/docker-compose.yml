@@ -1,5 +1,5 @@
 # SANGAL ONE (statisches 3D-Spiel, St. Gallen) unter https://sangalone.oryn.brandadrian.com
-# Weitere Versionen: /blaue-stunde.html, /altstadt.html
+# Ältere Fassungen: /versionen/altstadt.html, /versionen/blaue-stunde.html · Aufbau siehe README.md
 # Start:  docker compose up -d   (Traefik im oryn-gateway liest die Labels, dort ist nichts einzutragen)
 services:
   sangalone:

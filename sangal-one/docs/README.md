@@ -2,7 +2,7 @@
 
 Open-world browser game: explore St. Gallen freely on foot and by car, today (2027) and in 1910, in the heyday of the embroidery industry.
 
-Status: **Draft** (the current version is live, the extension awaits approval)
+Status: **Draft** (plan-001 is in progress, stage 1 is implemented)
 
 ## Overview
 

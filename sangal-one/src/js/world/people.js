@@ -21,14 +21,14 @@ let trousers=new T.CylinderGeometry(.46,.37,1,12),sleeves=new T.CylinderGeometry
 let crowdMeshes=new Map
 function batchCrowd(){
 for(let m of crowdMeshes.values())m.count=0
-for(let person of people){
+for(let person of [...people,hero]){
 let g=person.group
 if(!g.visible)continue
 g.updateMatrixWorld(true)
 g.traverse(o=>{
 if(!o.isMesh||o.material===blob||o.material===portraitMat)return
 if(!crowdMeshes.has(o.geometry)){
-let m=new T.InstancedMesh(o.geometry,mat(null),people.length*27);m.count=0;m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;S.add(m);crowdMeshes.set(o.geometry,m)}
+let m=new T.InstancedMesh(o.geometry,mat(null),(people.length+1)*27);m.count=0;m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;S.add(m);crowdMeshes.set(o.geometry,m)}
 let m=crowdMeshes.get(o.geometry)
 o.visible=false;m.setMatrixAt(m.count,o.matrixWorld);m.setColorAt(m.count++,o.material.color)
 })}
@@ -74,3 +74,7 @@ for(let [X,Z,U,V,n] of [[23,-42,55,-33,5],[-145,-155,-95,-181,8],[-125,-167,-102
 for(let i=0;i<n;i++){let dx=rand()*3.8-1.9,dz=rand()*3.8-1.9;person(X+dx,Z+dz,U+dx,V+dz)}}
 person(78,92,70,94)
 Object.assign(people.at(-1),{offset:0,speed:.32})
+// Spielfigur: gleich gebaut, läuft aber nicht als Passant mit
+person(0,0,0,1)
+const hero=people.pop()
+hero.group.scale.setScalar(1)

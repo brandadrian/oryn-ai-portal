@@ -1,0 +1,44 @@
+// SANGAL ONE · Spielfigur (Gehen, Hüpfen) und Kamera dahinter
+const GRAVITY=13,HOP=4.4
+let hop=0,hopSpeed=0,stride=0,swingLeg=0,heroTurn=0,camDistance=0,carLook=0
+const heroShadow=hero.group.children.find(o=>o.material===blob)
+function startHop(){if(!drive&&!hop)hopSpeed=HOP}
+function moveHero(dt,walked,backwards){
+if(drive){hop=hopSpeed=0;hero.group.visible=false;return}
+hop+=hopSpeed*dt;hopSpeed-=GRAVITY*dt
+if(hop<=0)hop=hopSpeed=0
+let speed=dt?walked/dt:0,ease=Math.min(1,dt*10)
+stride+=walked*(speed>5?1.9:2.5)
+swingLeg+=((speed>5?.85:speed>.2?.52:0)-swingLeg)*ease
+heroTurn+=((backwards?PI:0)-heroTurn)*ease
+let g=hero.group
+g.position.set(x,hop+.03*swingLeg*Math.abs(cos(stride)),z)
+g.rotation.set(hop?0:swingLeg*.09,PI-a+heroTurn,0,'YXZ')
+heroShadow.position.y=.052-hop/g.scale.y
+for(let {hip,knee,arm,s} of hero.limbs){
+hip.rotation.x=hop?-.55-.25*s:swingLeg*s*sin(stride)-.1*swingLeg
+knee.rotation.x=hop?.95:1.25*swingLeg*Math.max(0,s*cos(stride))
+arm.rotation.x=hop?-.7:-.8*swingLeg*s*sin(stride)
+}}
+// Abstand, bei dem zwischen Figur/Auto und Kamera kein Hindernis steht
+function freeDistance(yaw,wanted){
+let r=.22,d=0
+// Fassadenbilder und Vordächer stehen etwas vor der Wand, darum nach hinten mehr Abstand
+if(solid(x-sin(yaw)*.8,z+cos(yaw)*.8))return 0
+let shut=(X,Z)=>solid(X-sin(yaw)*.65,Z+cos(yaw)*.65)||solid(X-r,Z-r)||solid(X+r,Z-r)||solid(X-r,Z+r)||solid(X+r,Z+r)||collisions.some(([u,v,k])=>k>.5&&hypot(u-X,v-Z)<k+.15)
+while(d<wanted&&!shut(x-sin(yaw)*(d+.15),z+cos(yaw)*(d+.15)))d+=.15
+return Math.min(d,wanted)}
+function placeCamera(dt,dragging){
+if(drive&&!dragging&&Math.abs(v)>1){let k=Math.exp(-dt*2.5);carLook*=k;pitch=-.24+(pitch+.24)*k}
+if(!drive)carLook=0
+let yaw=a+carLook,free=freeDistance(yaw,drive?6:3.8)
+// Hindernis: sofort heran, danach sanft zurück
+camDistance=free<camDistance?free:camDistance+(free-camDistance)*Math.min(1,dt*5)
+// Mit dem Rücken zur Wand: von oben über die Figur schauen
+let d=camDistance,down=Math.min(pitch,-.1),tight=drive?0:1-d/3.8
+if(drive)C.position.set(x-sin(yaw)*d,2.15+d*.23,z+cos(yaw)*d)
+else C.position.set(x-sin(yaw)*d*cos(down),1.72+hop*.5+d*(.07-sin(down))+1.3*tight,z+cos(yaw)*d*cos(down))
+C.rotation.set(pitch-.6*tight,-yaw,0,'YXZ');sky.position.copy(C.position)
+leafClear.value=d+(drive?2.5:.5)
+hero.group.visible=!drive&&d>.3
+}

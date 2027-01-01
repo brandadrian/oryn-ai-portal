@@ -1,7 +1,7 @@
 // SANGAL ONE · Restaurants (McDonald’s, Kebap): Innenraum und Bestellung
 const venues=[
-{name:'McDonald’s',addr:'Markt am Bohl 9',X:-6,Z:-226.35,A:0,hot:'B',color:'#ffcd38',menu:[['Big Mac',8,30],['Pommes frites',4,15],['Chicken McNuggets',7,25],['Burger-Menü',14,55]]},
-{name:'Stadt Kebap',addr:'Marktplatz 11',X:-144.55,Z:-128.14,A:PI+.66,hot:'K',color:'#7ce1c4',menu:[['Döner im Taschenbrot',11,45],['Dürüm',12,50],['Kebap-Teller',16,65],['Ayran',3,12]]}]
+{name:'McDonald’s',addr:'Markt am Bohl 9',X:-6,Z:-226.35,A:0,hot:'B',color:'#ffcd38',menu:[['Big Mac',8],['Pommes frites',4],['Chicken McNuggets',7],['Burger-Menü',14]]},
+{name:'Stadt Kebap',addr:'Marktplatz 11',X:-144.55,Z:-128.14,A:PI+.66,hot:'K',color:'#7ce1c4',menu:[['Döner im Taschenbrot',11],['Dürüm',12],['Kebap-Teller',16],['Ayran',3]]}]
 let restaurant=null,cash=60,roomX=0,roomZ=0,orderMsg='',receiptEnd=0
 let foodUI=document.createElement('div')
 foodUI.innerHTML=`<div id=eatHint hidden></div><dialog id=menuFood><small id=locationFood></small><h2 id=venueFood></h2><p id=wallet></p><div id=choices></div><p id=receipt></p><button id=backFood>Zurück ins Lokal　 Esc</button></dialog>`
@@ -55,25 +55,25 @@ function nearShop(){return venues.find(s=>hypot(x-s.X,z-s.Z)<4.3)}
 function visit(s,d=3.45){
 drive=false;v=0;big.hidden=true;sources.open=false;keys={};exploring=true;[x,z]=doorstep(s,d);a=-s.A;pitch=.035;lastUI=-999
 }
-function enterShop(s){restaurant=s;roomX=0;roomZ=2.65;a=pitch=0;keys={};hud.hidden=true;hands.forEach(h=>h.visible=false);map.hidden=true;map.style.display='none';loc.textContent=s.addr;count.textContent=s.name;receiptEnd=0}
+function enterShop(s){restaurant=s;roomX=0;roomZ=2.65;a=pitch=0;keys={};map.hidden=true;map.style.display='none';loc.textContent=s.addr;count.textContent=s.name;receiptEnd=0}
 function leaveShop(){let s=restaurant;restaurant=null;map.hidden=false;map.style.display='block';visit(s,2.4);a+=PI;eatHint.hidden=true}
-function receiptText(){return cash+' CHF Spielgeld　 ·　 '+Math.ceil(life)+' / 100 LP'}
+function receiptText(){return cash+' CHF Spielgeld'}
 function updateOrder(){
 wallet.textContent=receiptText()
 choices.replaceChildren()
-restaurant.menu.forEach(([name,cost,hp],i)=>{
+restaurant.menu.forEach(([name,cost],i)=>{
 let b=document.createElement('button')
-b.innerHTML='<span>'+cost+' CHF</span>'+(i+1)+'　'+name+'　<small>+'+hp+' LP</small>'
+b.innerHTML='<span>'+cost+' CHF</span>'+(i+1)+'　'+name
 b.disabled=cost>cash
 b.onclick=()=>buy(i)
 choices.append(b)})
 }
 function buy(i){
 if(!restaurant||!menuFood.open)return
-let [name,cost,hp]=restaurant.menu[i]
+let [name,cost]=restaurant.menu[i]
 if(cash<cost){receipt.textContent='Zu wenig Spielgeld.';return}
-let before=life;life=Math.min(100,life+hp);cash-=cost
-orderMsg=name+' bestellt und verzehrt · +'+Math.round(life-before)+' LP'
+cash-=cost
+orderMsg=name+' bestellt und verzehrt'
 receipt.textContent=orderMsg;receiptEnd=performance.now()+3300;updateOrder()
 }
 function order(){keys={};menuFood.style.setProperty('--accent',restaurant.color);venueFood.textContent=restaurant.name;locationFood.textContent=restaurant.addr;receipt.textContent='Alle Preise und Bestellungen gelten nur im Spiel.';updateOrder();menuFood.showModal()}

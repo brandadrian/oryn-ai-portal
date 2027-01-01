@@ -84,6 +84,11 @@ patch(treeArt,(t,y)=>[x+(t-.5)*w*cos(a),y,z-(t-.5)*w*sin(a)],n,2,2,0,1,-.1,h,0,f
 
 collisions.push([x,z,.26])}
 let treeArt=new T.MeshBasicMaterial({map:picture('lime'),alphaTest:.51,side:T.DoubleSide,color:0xeeeeee})
+// Laub zwischen Kamera und Spielfigur ausblenden, mit weichem gerastertem Übergang
+const leafClear={value:0}
+treeArt.onBeforeCompile=s=>{
+s.uniforms.leafClear=leafClear
+s.fragmentShader='uniform float leafClear;\n'+s.fragmentShader.replace('#include <alphatest_fragment>','#include <alphatest_fragment>\nif(smoothstep(leafClear,leafClear+2.5,vFogDepth)<=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))))discard;')}
 for(let [x,z] of trees)if(x>-340&&x<212&&z>-415&&z<262)summerTree(x,z,8+rand()*5,Math.floor(rand()*4))
 for(let [x,z,h] of [[-94,-184,13],[-77,-191,12],[-68,-181,13],[-121,-178,12],[-142,-165,11],[-156,-157,11],[-38,-198,10],[-26,-198,10],[-8,-198,10],[-42,-50,8],[-76,146,9],[-68,175,10],[-55,105,8],[-185,-184,10],[-209,-172,11]])summerTree(x,z,h,Math.floor(rand()*2))
 function planter(x,z,h=.98){

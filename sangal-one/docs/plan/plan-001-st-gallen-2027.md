@@ -1,6 +1,6 @@
 # Plan 001: St. Gallen 2027
 
-Status: **Draft**, awaiting approval by Adrian. Nothing is implemented before that.
+Status: **In progress**, started on 1 January 2027. Stage 1 is implemented, stage 2 is next.
 
 Requirements: [Software Requirements Specification](../software-requirements-specification.md). Architecture: [Software Architecture Specification](../software-architecture-specification.md). Next: [Plan 002](plan-002-st-gallen-1910.md).
 

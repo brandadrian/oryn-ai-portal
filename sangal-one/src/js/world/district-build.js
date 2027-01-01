@@ -2,11 +2,14 @@
 const GROUND_COLORS={paved:'#8b8880',gravel:'#8d857a',grass:'#7d9a4c',garden:'#86a054',sand:'#c6b48a',wood:'#5f7a3c',track:'#a85a44',pitch:'#6f9c45',water:'#5f8fa6'}
 const ROAD_STYLE={motorway:[11,'#5d5c5a'],trunk:[9,'#62605d'],primary:[8.4,'#64625f'],secondary:[7.6,'#666461'],tertiary:[6.6,'#686663'],residential:[5.4,'#6c6a67'],unclassified:[5,'#6c6a67'],living_street:[4.8,'#77736c'],service:[3.4,'#76736e'],pedestrian:[5,'#9b948a'],footway:[1.9,'#a39c90'],path:[1.3,'#a8977a'],track:[2.6,'#a08f74'],cycleway:[2.2,'#8f7f78'],steps:[2,'#b3aca0']}
 const SIDEWALK=new Set(['primary','secondary','tertiary','residential','unclassified'])
+// Zusätze zum gemalten Boden: (Kachel, Zeichenfläche in Metern um die Kachelmitte, 0 nach den Flächen oder 1 ganz am Ende)
+const paintHooks=[]
 function paintGround(t,size){
 let c=document.createElement('canvas');c.width=c.height=size;let g=c.getContext('2d'),k=size/districts.tile,line=(p,w,col)=>{g.lineWidth=w;g.strokeStyle=col;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i]/100,p[i+1]/100);g.stroke()}
 g.fillStyle='#98a465';g.fillRect(0,0,size,size);g.setTransform(k,0,0,k,size/2,size/2);g.lineJoin=g.lineCap='round'
 for(let [kind,rings] of t.areas){g.fillStyle=GROUND_COLORS[kind];g.beginPath();for(let r of rings){for(let i=0;i<r.length;i+=2)g.lineTo(r[i]/100,r[i+1]/100);g.closePath()}g.fill('evenodd')
 if(kind=='pitch'){g.strokeStyle='#ffffffaa';g.lineWidth=.25;g.stroke()}}
+for(let f of paintHooks)f(t,g,0)
 // Hof und Vorplatz rund ums Haus
 g.strokeStyle='#a19b8e';g.lineWidth=3.2;for(let h of t.houses)for(let r of h.f){g.beginPath();for(let i=0;i<r.length;i+=2)g.lineTo(r[i]/100,r[i+1]/100);g.closePath();g.stroke()}
 for(let [w,p] of t.streams)line(p,w,'#6694a8')
@@ -16,6 +19,7 @@ for(let r of roads)if(SIDEWALK.has(base(r)))line(r[4],ROAD_STYLE[base(r)][0]+.35
 for(let r of roads)line(r[4],...ROAD_STYLE[base(r)]||[3,'#76736e'])
 g.setLineDash([3,4]);g.lineCap='butt';for(let r of roads)if(['trunk','primary','secondary','tertiary'].includes(base(r))&&!r[3])line(r[4],.16,'#e9e6dc');g.setLineDash([])
 for(let [,p] of t.rails){line(p,3.4,'#857b6f');g.setLineDash([.28,.45]);line(p,2.4,'#5e5348');g.setLineDash([]);line(p,1.55,'#b9b4ac');line(p,1.33,'#7b7166')}
+for(let f of paintHooks)f(t,g,1)
 let m=new T.CanvasTexture(c);m.colorSpace=T.SRGBColorSpace;m.anisotropy=8;return m}
 // Feine Körnung, damit der Boden aus der Nähe nicht verwaschen wirkt
 const grit=tex(256,256,(g,f)=>{f(0,0,256,256,'#808080');for(let i=0;i<900;i++){let c=100+rand()*56|0;f(rand()*256,rand()*256,1+rand()*3,1+rand()*3,`rgb(${c},${c},${c})`)}grain(g,54)});grit.colorSpace=T.NoColorSpace

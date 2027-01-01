@@ -21,6 +21,8 @@ function nearestOutside(X,Z){
 let R=70,n=R*2+1,seen=new Uint8Array(n*n),queue=[],free=(i,j)=>{let U=X+i-R,V=Z+j-R;return ![-.3,.3].some(r=>hit(U+r,V-.3)||hit(U+r,V+.3))&&!collisions.some(([u,w,k])=>hypot(u-U,w-V)<k+.35)}
 let add=(i,j)=>{if(i<0||j<0||i>=n||j>=n||seen[j*n+i])return;seen[j*n+i]=1;if(free(i,j)){seen[j*n+i]=2;queue.push([i,j])}}
 for(let key of tilesAround(X,Z,R)){let t=districts.tiles.get(key);if(t?.ground)for(let [,kind,bridge,,p] of t.roads)if(!bridge)for(let i=2;i<p.length;i+=2){let A=t.cx+p[i-2]/100,B=t.cz+p[i-1]/100,C=t.cx+p[i]/100,D=t.cz+p[i+1]/100,m=Math.max(1,Math.ceil(hypot(C-A,D-B)/4));for(let q=0;q<=m;q++)add(Math.round(A+(C-A)*q/m-X+R),Math.round(B+(D-B)*q/m-Z+R))}}
+// Im Wald oder auf der Wiese ohne Weg: irgendein freier Punkt genügt
+if(!queue.length)for(let j=0;j<n;j+=5)for(let i=0;i<n;i+=5)add(i,j)
 for(let q=0;q<queue.length;q++){let [i,j]=queue[q];add(i+1,j);add(i-1,j);add(i,j+1);add(i,j-1)}
 let best=null,min=1e9;for(let [i,j] of queue){let l=hypot(i-R,j-R);if(l<min){min=l;best=[X+i-R,Z+j-R]}}return best}
 let travelTurn=0

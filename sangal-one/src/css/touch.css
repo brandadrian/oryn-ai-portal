@@ -18,5 +18,5 @@ html.touch header b{font-size:22px}
 #big:not([hidden])~#tc .bM{width:72px;height:72px}
 #tc .top{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));display:flex;gap:8px;z-index:5}
 #tc .top button{position:static;width:46px;height:46px;font-size:12px}
-#tc .bX,#tc .bM:not(.open){display:none}
+#tc .bM:not(.open){display:none}
 @media (orientation:portrait){#tc .top{left:calc(3vw + env(safe-area-inset-left));transform:none;top:calc(5vh + 180px)}html.touch details:not([open]){bottom:26px}#tc .btns,#tc .stick{bottom:calc(46px + env(safe-area-inset-bottom))}}

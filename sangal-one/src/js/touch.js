@@ -11,9 +11,9 @@ const press=c=>{if(down.has(c))return;down.add(c);dispatchEvent(new KeyboardEven
 const release=c=>{if(!down.has(c))return;down.delete(c);dispatchEvent(new KeyboardEvent('keyup',{code:c,key:c,bubbles:true}))}
 const stop=e=>{e.preventDefault();e.stopPropagation()}
 
-// Joystick rechts: zu Fuss stufenlos in jede Richtung, im Fahrzeug und im Lokal wie WASD
+// Joystick rechts: zu Fuss stufenlos in jede Richtung, im Fahrzeug wie WASD
 const stick=tc.querySelector('.stick'),knob=tc.querySelector('.knob');let sid=null
-const setDir=(dx,dy)=>{const t=.32;touchMove=Math.hypot(dx,dy)>.14?[dx,dy]:[0,0];if(!drive&&!restaurant)dx=dy=0;(dy<-t?press:release)('KeyW');(dy>t?press:release)('KeyS');(dx<-t?press:release)('KeyA');(dx>t?press:release)('KeyD')}
+const setDir=(dx,dy)=>{const t=.32;touchMove=Math.hypot(dx,dy)>.14?[dx,dy]:[0,0];if(!drive)dx=dy=0;(dy<-t?press:release)('KeyW');(dy>t?press:release)('KeyS');(dx<-t?press:release)('KeyA');(dx>t?press:release)('KeyD')}
 const moveStick=e=>{const r=stick.getBoundingClientRect(),R=r.width/2;let dx=(e.clientX-r.left-R)/R,dy=(e.clientY-r.top-R)/R,l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l}knob.style.transform=`translate(${dx*R*.62}px,${dy*R*.62}px)`;setDir(dx,dy)}
 stick.addEventListener('pointerdown',e=>{stop(e);sid=e.pointerId;stick.setPointerCapture(sid);moveStick(e)})
 stick.addEventListener('pointermove',e=>{if(e.pointerId===sid){stop(e);moveStick(e)}})
@@ -36,15 +36,14 @@ const endLook=e=>{if(look&&e.pointerId===look.id)look=null}
 addEventListener('pointerup',endLook,true);addEventListener('pointercancel',endLook,true)
 
 // Beschriftung je nach Lage
-const bE=tc.querySelector('.bE'),bS=tc.querySelector('.bS'),bX=tc.querySelector('.bX'),bM=tc.querySelector('.bM'),bH=tc.querySelector('.bH')
+const bE=tc.querySelector('.bE'),bS=tc.querySelector('.bS'),bM=tc.querySelector('.bM'),bH=tc.querySelector('.bH')
 setInterval(()=>{try{
-trigger.textContent='Geschäfte'
-const inShop=typeof restaurant!=='undefined'&&!!restaurant,car=typeof drive!=='undefined'&&drive
-const nearCar=typeof nearVehicle==='function'&&nearVehicle(),shop=typeof nearShop==='function'&&!car&&!inShop&&nearShop()
-bE.textContent=inShop?'Bestellen':car?'Aus­steigen':nearCar?'Ein­steigen':shop?'Rein':'E'
-bS.textContent=car?'Bremsen':'Hüpfen';bS.style.visibility=inShop?'hidden':'visible'
+const car=typeof drive!=='undefined'&&drive
+const nearCar=typeof nearVehicle==='function'&&nearVehicle()
+bE.textContent=car?'Aus­steigen':nearCar?'Ein­steigen':'E'
+bS.textContent=car?'Bremsen':'Hüpfen'
 if(big.hidden==bM.classList.contains('open'))bM.classList.toggle('open',!big.hidden)
-bX.style.display=inShop?'block':'none';bH.style.visibility=(inShop||car)?'hidden':'visible'
+bH.style.visibility=car?'hidden':'visible'
 }catch(_){}},250)
 addEventListener('blur',()=>{touchMove=[0,0];[...down].forEach(release)})
 })()

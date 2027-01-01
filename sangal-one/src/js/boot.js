@@ -19,8 +19,8 @@ const SCRIPTS=[
  "js/game/radio.js",
  "js/game/camera.js",
  "js/game/travel.js",
- "js/game/shops.js",
  "js/game/guide.js",
+ "js/game/info.js",
  "js/game/input.js",
  "js/game/loop.js"
 ]

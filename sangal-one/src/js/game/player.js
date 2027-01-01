@@ -12,5 +12,4 @@ function drawMap(c,large){let g=c.getContext('2d'),{u,w,k}=large?BIGMAP:{u:79-x*
 if(large){g.strokeStyle='#cafa7699';g.lineWidth=2;g.strokeRect(-283,-354,441,545);g.font='bold 15px Arial';g.fillStyle='white';for(let [i,[X,Z,N]] of targets.entries()){if(i==9)continue;g.shadowBlur=4;g.shadowColor='black';g.fillText((i+1)+' '+N,X+(i==1?-81:i==2?1:-30),Z+(i==7?19:i==6?-9:0))}g.fillText(document.documentElement.classList.contains('touch')?'Ort antippen und hinspringen':'Klick   Hinspringen       1 – 9   Ort besuchen       M   Zurück',-275,-360)}
 function dot(X,Z,col){g.fillStyle=col;g.beginPath();g.arc(X,Z,6,0,7);g.fill()}
 if(!exploring&&idx<targets.length){let [X,Z]=targets[idx],s=large?1:Math.min(1,62/hypot(X-x,Z-z));dot(x+(X-x)*s,z+(Z-z)*s,'#cafa76')}
-for(let store of venues){dot(store.X,store.Z,store.color);if(large){g.font='bold 13px Arial';g.fillStyle='#101b20';g.fillRect(store.X-3,store.Z-5,7,10);g.fillStyle=store.color;g.fillText(store.name,store.X+8,store.Z+4)}}
 if(!drive)dot(cx,cz,'#6bd8ff');g.translate(x,z);g.rotate(a);g.fillStyle='white';g.beginPath();g.moveTo(0,-10);g.lineTo(7,8);g.lineTo(0,5);g.lineTo(-7,8);g.fill();g.restore()}

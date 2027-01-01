@@ -37,7 +37,7 @@ function speak(p,text=DIALECT[Math.floor(Math.random()*DIALECT.length)]){
 let now=performance.now(),b=bubbles.find(b=>!b.p);if(!b||bubbles.some(b=>b.p===p||b.d.textContent===text&&b.p))return
 b.p=p;b.end=now+2600;b.d.textContent=text}
 function placeBubbles(){for(let b of bubbles){if(!b.p)continue
-let g=b.p.group;if(performance.now()>b.end||!g.visible||!big.hidden||restaurant){b.p=null;b.d.hidden=true;continue}
+let g=b.p.group;if(performance.now()>b.end||!g.visible||!big.hidden){b.p=null;b.d.hidden=true;continue}
 bubbleAt.set(g.position.x,g.position.y+2.15,g.position.z).project(C);let on=bubbleAt.z<1&&Math.abs(bubbleAt.x)<.95&&Math.abs(bubbleAt.y)<1;b.d.hidden=!on
 if(on)b.d.style.transform=`translate(-50%,-100%) translate(${((bubbleAt.x+1)*innerWidth/2)|0}px,${((1-bubbleAt.y)*innerHeight/2)|0}px)`}}
 
@@ -50,4 +50,4 @@ let g=p.group.position,dx=g.x-ve.x,dz=g.z-ve.z,l=hypot(dx,dz),f=dx*s-dz*c,q=Math
 if(!(f>0&&f<ve.type.hl+15&&q<ve.type.hw+3.2||l<ve.type.hl+4))continue
 if(!p.hop)p.vy=2.3+Math.random();p.scare=1.5;p.face=atan2(-dx,-dz);if(l<min){min=l;talk=p}}
 if(talk&&Math.random()<.5)speak(talk)}
-addEventListener('keydown',e=>{if(e.code=='KeyH'&&!e.repeat&&drive&&ride&&!restaurant&&!archive.open&&big.hidden)honk(ride)})
+addEventListener('keydown',e=>{if(e.code=='KeyH'&&!e.repeat&&drive&&ride&&!archive.open&&big.hidden)honk(ride)})

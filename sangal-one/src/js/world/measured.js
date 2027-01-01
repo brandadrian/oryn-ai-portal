@@ -3,9 +3,6 @@ const TILE_TINTS=[0xdf9c7a,0xc98a6a,0xb77c62,0xd2a184].map(c=>{let m=mat(roof.ma
 const flatRoof=placed(plasterTex(30),0x8f8d86),copperRoof=placed(plasterTex(18),0x6f9a8b)
 function shapeTris(from,count,each){let s=measured.shapes;for(let i=from;i<from+count;i++){let q=i*9,p=[0,3,6].map(k=>[s[q+k]/50,s[q+k+1]/50,s[q+k+2]/50]),[a,b,c]=p
 let e=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],f=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]],l=hypot(...n);if(l>1e-4)each(p,n.map(v=>v/l))}}
-{let kebap=null,near=9
-for(let h of measured.houses)for(let w of h[6]){let d=hypot((w[0]+w[2])/2+144.55,(w[1]+w[3])/2+128.14);if(w[7]&&!w[9]&&hypot(w[0]-w[2],w[1]-w[3])>3.5&&d<near){near=d;kebap=w}}
-if(kebap)kebap[9]='kebap'}
 for(let spec of Object.values(HOUSES)){spec.own=true;spec.wall=placed(plasterTex(16),spec.color);spec.base=placed(plasterTex(20,true),spec.baseColor||0xaaa79f)}
 const SPINE=data.filter(b=>b[4]=='Spisergasse').flatMap(b=>b[1].slice(1).map((q,i)=>[...b[1][i],...q]))
 function spineDistance(X,Z){return Math.min(...SPINE.map(([a,b,c,d])=>{let L=(c-a)**2+(d-b)**2||1,t=Math.max(0,Math.min(1,((X-a)*(c-a)+(Z-b)*(d-b))/L));return hypot(a+(c-a)*t-X,b+(d-b)*t-Z)}))}
@@ -47,7 +44,7 @@ shapeTris(wallAt,nw,(p,n)=>{let l=hypot(n[0],n[2])||1;tri(wallMat,...p,p.flatMap
 roofAt+=nr;wallAt+=nw
 for(let w of parts){let [x,z,u,v,base,eave,ridge,street,raised,key,other]=w,id2=other||id
 if(church)churchPart(x,z,u,v,base,eave,raised)
-else if(!hand?.own)facade(x,z,u,v,eave,1,other&&!abbeyArea?styleOf(other):st,{base,ridge,street,raised,bare:!other||abbeyArea,main:mainSide[id2]?.[0]===w,corner:corner.get(w),tiled:sloped>level*1.5},HOUSES[id2]||measured.names[id2]?.length>1&&!/^(kebap|309961308:4)$/.test(key)?'':key,!abbeyArea&&!scale)}}
+else if(!hand?.own)facade(x,z,u,v,eave,1,other&&!abbeyArea?styleOf(other):st,{base,ridge,street,raised,bare:!other||abbeyArea,main:mainSide[id2]?.[0]===w,corner:corner.get(w),tiled:sloped>level*1.5},HOUSES[id2]||measured.names[id2]?.length>1?'':key,!abbeyArea&&!scale)}}
 // Kirchen: hohe Fenster je Wandfeld, an Türmen in Stockwerken, oben eine Uhr
 function churchPart(x,z,u,v,base,eave,raised){
 let l=hypot(u-x,v-z),H=eave-base,rot=atan2(z-v,u-x),at=(m,y,d=.03)=>[(x+u)/2+m*cos(rot)+d*sin(rot),base+y,(z+v)/2-m*sin(rot)+d*cos(rot)]

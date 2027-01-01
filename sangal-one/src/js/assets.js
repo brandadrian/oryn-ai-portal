@@ -7,7 +7,6 @@ const images={
  "cobblestone_square-n": "assets/img/textures/cobblestone-square-n.jpg",
  "sky": "assets/img/textures/sky.jpg",
  "roof_tiles_14": "assets/img/textures/roof-tiles-14.jpg",
- "counter": "assets/img/generated/counter.webp",
  "produce": "assets/img/generated/produce.webp",
  "faces": "assets/img/generated/faces.webp"
 }

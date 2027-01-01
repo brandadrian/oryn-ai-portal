@@ -1,13 +1,16 @@
 // SANGAL ONE · Klang: Motor, Hupe, Stadt, Schritte und Glocken, alles mit WebAudio erzeugt (keine Tondateien)
+const phone=document.documentElement.classList.contains('touch')
 let audio=null,soundOn=localStorage.getItem('sangal.ton')!=='aus',master,sfxBus,radioBus,echo,hiss,engine=null,others=null,bellNext=0,birdNext=0,stepMark=0
 const soundButton=document.createElement('button');soundButton.id='soundTrigger';document.body.append(soundButton)
 function soundLabel(){soundButton.textContent=(soundOn?'Ton an':'Ton aus')+(document.documentElement.classList.contains('touch')?'':'　N')}soundLabel()
 // Erst nach einer Eingabe starten, wie es die Browser verlangen
 function startAudio(){
 if(!soundOn)return
-if(audio){if(audio.state=='suspended'&&!document.hidden)audio.resume();return}
+if(audio){if(audio.state!='running'&&!document.hidden)audio.resume();return}
 let A=window.AudioContext||window.webkitAudioContext;if(!A)return
-audio=new A;master=audio.createGain();let limit=audio.createDynamicsCompressor();limit.threshold.value=-12;limit.ratio.value=6;master.gain.value=.8;master.connect(limit);limit.connect(audio.destination)
+// iPhone: als Medienton abspielen, sonst bleibt das Spiel bei umgelegtem Stummschalter still
+if(navigator.audioSession)navigator.audioSession.type='playback'
+audio=new A;audio.resume();master=audio.createGain();let limit=audio.createDynamicsCompressor();limit.threshold.value=-12;limit.ratio.value=6;master.gain.value=phone?1.5:.8;master.connect(limit);limit.connect(audio.destination)
 sfxBus=gainNode(1,master);radioBus=gainNode(0,master)
 // Zwei Sekunden Rauschen und ein Hall aus abklingendem Rauschen
 let n=audio.sampleRate*2,soft=0;hiss=audio.createBuffer(1,n,audio.sampleRate);let h=hiss.getChannelData(0);for(let i=0;i<n;i++)h[i]=Math.random()*2-1
@@ -15,7 +18,7 @@ let tail=audio.createBuffer(2,audio.sampleRate*1.8|0,audio.sampleRate);for(let c
 echo=audio.createConvolver();echo.buffer=tail;echo.connect(master)
 engine=engineVoice();others=engineVoice()
 // Stadtrauschen: tief gefiltertes Rauschen, langsam auf- und abschwellend
-let city=noiseLoop('lowpass',320,.5),air=noiseLoop('bandpass',900,.4),lfo=audio.createOscillator(),depth=gainNode(.03);city.g.gain.value=.11;air.g.gain.value=.018;lfo.frequency.value=.07;lfo.connect(depth);depth.connect(city.g.gain);lfo.start()
+let city=noiseLoop('lowpass',phone?750:320,.5),air=noiseLoop('bandpass',900,.4),lfo=audio.createOscillator(),depth=gainNode(.03);city.g.gain.value=.11;air.g.gain.value=.018;lfo.frequency.value=.07;lfo.connect(depth);depth.connect(city.g.gain);lfo.start()
 tyreHum=noiseLoop('bandpass',1150,5);tyreHum.g.gain.value=0;roadHum=noiseLoop('lowpass',500,.3);roadHum.g.gain.value=0}
 let tyreHum=null,roadHum=null
 function gainNode(v,to){let g=audio.createGain();g.gain.value=v;if(to)g.connect(to);return g}
@@ -25,7 +28,7 @@ function engineVoice(){let g=gainNode(0,sfxBus),b=audio.createBiquadFilter(),o=a
 b.type='lowpass';b.Q.value=1.2;b.connect(g);o.type='sawtooth';u.type='square';o.connect(k);u.connect(w);trem.connect(td);for(let q of [o,u,trem])q.start();return {g,b,o,u,trem,td}}
 function setEngine(e,t,speed,push,vol){let at=audio.currentTime,s=Math.abs(speed),gears=t.key=='bus'?4:5,r=s/t.top*gears,gear=Math.min(gears-1,Math.floor(r)),f=Math.min(1.1,r-gear),rev=s<.3?0:.25+f*.55+gear*.05
 let hz=(38+rev*78)*(.55+t.tone*.5)
-e.o.frequency.setTargetAtTime(hz*2,at,.06);e.u.frequency.setTargetAtTime(hz,at,.06);e.b.frequency.setTargetAtTime(190+rev*620+push*260,at,.08);e.g.gain.setTargetAtTime(vol*(.045+rev*.05+push*.03),at,.08);e.trem.frequency.setTargetAtTime(hz/3,at,.1);e.td.gain.setTargetAtTime(vol*.014,at,.1)}
+e.o.frequency.setTargetAtTime(hz*2,at,.06);e.u.frequency.setTargetAtTime(hz,at,.06);e.b.frequency.setTargetAtTime((190+rev*620+push*260)*(phone?2.2:1),at,.08);e.g.gain.setTargetAtTime(vol*(.045+rev*.05+push*.03),at,.08);e.trem.frequency.setTargetAtTime(hz/3,at,.1);e.td.gain.setTargetAtTime(vol*.014,at,.1)}
 function hush(e){if(e){e.g.gain.setTargetAtTime(0,audio.currentTime,.08);e.td.gain.setTargetAtTime(0,audio.currentTime,.05)}}
 // Einzelner Ton mit Hüllkurve, auch für die Musik
 function tone(to,type,f,at,dur,vol,o={}){let s=audio.createOscillator(),g=audio.createGain(),end=at+dur+(o.r||.06);s.type=type;s.frequency.setValueAtTime(f,at);if(o.to)s.frequency.exponentialRampToValueAtTime(o.to,at+(o.slide||dur));if(o.det)s.detune.value=o.det
@@ -46,14 +49,13 @@ function chirp(){let t=audio.currentTime,f=2600+Math.random()*1700,n=2+Math.floo
 // Zehnmal je Sekunde die Klänge dem Spiel anpassen
 function soundTick(){
 if(!audio)return
-let quiet=!!restaurant,still=quiet||archive.open||!big.hidden||sources.open,at=audio.currentTime
+let still=archive.open||!big.hidden||sources.open,at=audio.currentTime
 if(audio.state!='running')return
 if(ride&&!still)setEngine(engine,ride.type,v,key('KeyW','ArrowUp','KeyS','ArrowDown')?1:0,1);else hush(engine)
 tyreHum.g.gain.setTargetAtTime(ride&&!still?Math.min(.1,Math.max(0,Math.abs(slide)-1.6)*.05):0,at,.06);roadHum.g.gain.setTargetAtTime(ride&&!still?Math.min(.1,Math.abs(v)*.006):0,at,.1)
 // Das nächste fremde Fahrzeug leise mitbrummen lassen
 let best=null,loud=0;if(!still)for(let ve of fleet)if(ve.ai){let l=nearness(ve.x,ve.z,55);if(l>loud){loud=l;best=ve}}
 if(best)setEngine(others,best.type,best.v*1.3,0,loud*(ride?.4:.85));else hush(others)
-sfxBus.gain.setTargetAtTime(quiet?.25:1,at,.2)
 // Schritte im Takt der Beine
 if(!ride&&!still&&!hop&&swingLeg>.2){let m=Math.floor(stride/PI);if(m!==stepMark){stepMark=m;burst(sfxBus,at,.06,.05+swingLeg*.05,'bandpass',500+Math.random()*350,1.1);burst(sfxBus,at+.02,.03,.018,'highpass',2400)}}
 // Glocken im Stiftsbezirk, Vögel am Tag
@@ -63,6 +65,6 @@ if(typeof radioTick==='function')radioTick(still)}
 setInterval(soundTick,70)
 function setSound(on){soundOn=on;localStorage.setItem('sangal.ton',on?'an':'aus');soundLabel();if(on)startAudio();if(audio)on?audio.resume():audio.suspend()}
 soundButton.onclick=()=>{setSound(!soundOn);say(soundOn?'Ton an':'Ton aus');soundButton.blur()}
-for(let e of ['pointerdown','keydown','touchend'])addEventListener(e,startAudio,true)
+for(let e of ['pointerdown','pointerup','touchend','click','keydown'])addEventListener(e,startAudio,true)
 addEventListener('keydown',e=>{if(e.code=='KeyN'&&!e.repeat)soundButton.onclick()})
-document.addEventListener('visibilitychange',()=>{if(audio)document.hidden||!soundOn?audio.suspend():audio.resume()})
+document.addEventListener('visibilitychange',()=>{if(audio)document.hidden||!soundOn?audio.suspend():audio.resume().catch(()=>{})})

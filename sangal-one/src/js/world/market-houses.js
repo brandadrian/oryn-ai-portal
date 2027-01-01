@@ -3,7 +3,7 @@ Object.assign(HOUSES,{
 // Nordseite Bohl
 '729386769':{color:0xc3d0b8,stone:0xe9e5d6,axis:2.1,shops:['Falken Drogerie'],signColor:'#2f5f46',signText:'#f6ecd2',dormers:1,face:[-73.6,-233.3]},
 '311107335':{color:0xe9e5d9,stone:0xc9c3b4,shutter:0x7e949f,axis:2.7,shops:['Scala','Hecht'],signColor:'#54595c',face:[-51.6,-225.3]}, // Hecht
-'309961308':{color:0xdcdad4,stone:0xa9a7a1,axis:3.9,group:3,shops:['McDonald’s','Markt am Bohl'],signColor:'#2a2c2a',signText:'#ffcd38',face:[-5,-225.7]},
+'309961308':{color:0xdcdad4,stone:0xa9a7a1,axis:3.9,group:3,shops:['Markt am Bohl'],signColor:'#2a2c2a',face:[-5,-225.7]},
 '309961306':{color:0xe4e3de,stone:0xb9b7b0,axis:2.5,shops:['Holy Cow!'],signColor:'#3b3f42',face:[29,-225]},
 // Nordseite Marktplatz
 '311104310':{color:0xd5cdbb,stone:0xbfb6a3,axis:2.15,shops:['House of Jeans'],signColor:'#33363a',face:[-94,-214]},

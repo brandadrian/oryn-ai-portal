@@ -17,7 +17,6 @@ The facades are built from geometry in `src/js/world/facades.js` and use no phot
 ## AI-generated images
 | File | Source | Author | Licence |
 |---|---|---|---|
-| `assets/img/generated/counter.webp` | AI-generated, approximation of models from the old town | – | own material |
 | `assets/img/generated/produce.webp` | AI-generated, approximation of models from the old town | – | own material |
 | `assets/img/generated/faces.webp` | AI-generated, approximation of models from the old town | – | own material |
 

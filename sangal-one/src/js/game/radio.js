@@ -54,4 +54,4 @@ let ch=st.chords[st.form?st.form[bar%8]:bar%4];st.play(radioNext+(st.swing&&i%2?
 function setStation(n){radioAt=n;localStorage.setItem('sangal.radio',n);if(audio&&radioLive){let old=radioLive;radioLive=null;old.gain.setTargetAtTime(0,audio.currentTime,.03);setTimeout(()=>{old.disconnect();old.send.disconnect()},300)}
 say(n?'Radio  ·  '+STATIONS[n-1].name+'  ·  '+STATIONS[n-1].mood:'Radio aus')}
 if(!(radioAt>=0&&radioAt<=STATIONS.length))radioAt=1
-addEventListener('keydown',e=>{if(e.code=='KeyT'&&!e.repeat&&drive&&!restaurant&&!archive.open&&big.hidden)setStation((radioAt+1)%(STATIONS.length+1))})
+addEventListener('keydown',e=>{if(e.code=='KeyT'&&!e.repeat&&drive&&!archive.open&&big.hidden)setStation((radioAt+1)%(STATIONS.length+1))})

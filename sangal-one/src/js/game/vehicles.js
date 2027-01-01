@@ -169,7 +169,7 @@ function bump(s){if(typeof sfxBump==='function')sfxBump(s)}
 function nearVehicle(){if(drive)return ride
 let best=null,min=3.6;for(let ve of fleet){let d=rectDistance(ve,x,z);if(d<min&&!hit(ve.x,ve.z)){min=d;best=ve}}return best}
 // Steht das Fahrzeug direkt neben einem, geht Einsteigen vor Ladentür
-function vehicleFirst(){let ve=nearVehicle();return !!ve&&rectDistance(ve,x,z)<1.5&&!venues.some(s=>hypot(x-s.X,z-s.Z)<1.6)}
+function vehicleFirst(){let ve=nearVehicle();return !!ve&&rectDistance(ve,x,z)<1.5}
 function leaveRide(){if(!ride)return
 ride.v=0;ride.left=performance.now();if(ride===ownCar){cx=ride.x;cz=ride.z;ca=ride.a}ride=null;slide=steerNow=0}
 function toggleRide(){

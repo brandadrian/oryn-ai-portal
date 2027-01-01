@@ -18,7 +18,6 @@ The facades are built from geometry in `src/js/world/facades.js` and use no phot
 | File | Source | Author | Licence |
 |---|---|---|---|
 | `assets/img/generated/counter.webp` | AI-generated, approximation of models from the old town | – | own material |
-| `assets/img/generated/lime.webp` | AI-generated, approximation of models from the old town | – | own material |
 | `assets/img/generated/produce.webp` | AI-generated, approximation of models from the old town | – | own material |
 | `assets/img/generated/faces.webp` | AI-generated, approximation of models from the old town | – | own material |
 
@@ -26,4 +25,8 @@ The facades are built from geometry in `src/js/world/facades.js` and use no phot
 | What | Source | Licence |
 |---|---|---|
 | `src/data/city.json` (buildings, streets, trees) | © OpenStreetMap contributors | ODbL |
+| `src/data/2027/terrain.bin` (swissALTI3D) | © swisstopo | Free geodata, attribution mandatory |
+| `src/data/2027/buildings.bin`, `footprints.png` (swissBUILDINGS3D 3.0) | © swisstopo | Free geodata, attribution mandatory |
+| `src/data/2027/city.json`, trees (swissSURFACE3D) | © swisstopo | Free geodata, attribution mandatory |
+| `src/data/2027/city.json`, street lights and fountains | Stadt St.Gallen, open data | CC BY |
 | `src/js/vendor/three.min.js` | three.js r160 | MIT |

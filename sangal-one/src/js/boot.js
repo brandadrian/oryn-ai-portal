@@ -2,9 +2,13 @@
 // Die Skripte sind klassische Skripte und teilen sich den globalen Gültigkeitsbereich.
 const SCRIPTS=[
  "js/world/renderer.js",
+ "js/world/terrain.js",
+ "js/world/parts.js",
  "js/world/facades.js",
+ "js/world/trees.js",
  "js/world/city.js",
  "js/world/landmarks.js",
+ "js/world/street.js",
  "js/world/people.js",
  "js/game/player.js",
  "js/game/pedestrians.js",
@@ -15,8 +19,15 @@ const SCRIPTS=[
  "js/game/input.js",
  "js/game/loop.js"
 ]
-let data,trees
-fetch('data/city.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+// Echte Stadt aus vermessenen Daten: Vorschau mit ?stadt=echt
+let data,trees,measured=null
+const REAL=/[?&]stadt=echt\b/.test(location.search)
+if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/world/city.js"),2,"js/world/measured.js")
+const load=(u,as)=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status+' '+u);return r[as]()})
+async function footprintGrid(blob){let i=await createImageBitmap(blob),c=document.createElement('canvas');c.width=i.width;c.height=i.height;let g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0)
+let d=g.getImageData(0,0,i.width,i.height).data,grid=new Uint8Array(i.width*i.height);for(let k=0;k<grid.length;k++)grid[k]=d[k*4]>127;return {grid,w:i.width,h:i.height}}
+Promise.all([load('data/city.json','json'),...REAL?[load('data/2027/city.json','json'),load('data/2027/terrain.bin','arrayBuffer'),load('data/2027/buildings.bin','arrayBuffer'),load('data/2027/footprints.png','blob').then(footprintGrid)]:[]]).then(([j,city,terrain,shapes,foot])=>{
 data=j.buildings_roads;trees=j.trees
+if(REAL){measured={...city,terrain:new Float32Array(terrain),shapes:new Int16Array(shapes),foot};for(let k of ['geoSource','geoCredit'])document.getElementById(k).hidden=false}
 for(const src of SCRIPTS){const s=document.createElement('script');s.src=src;s.async=false;document.body.append(s)}
 }).catch(e=>{document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;inset:40% 0 auto;text-align:center">Stadtdaten konnten nicht geladen werden ('+e.message+'). Bitte über einen Webserver öffnen, nicht als Datei.</p>')})

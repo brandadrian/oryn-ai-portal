@@ -17,7 +17,7 @@ let m=basic(restaurantTex);m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShad
 for(let shop of venues){
 let {X,Z,A}=shop
 let nx=sin(A),nz=cos(A)
-if(shop===venues[1]){
+if(shop===venues[1]&&!measured){
 panelFood(S,basic(signTex(shop,'STADT KEBAP')),X+nx*.45,3.75,Z+nz*.45,7.5,.86,A)
 }
 

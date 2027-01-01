@@ -1,6 +1,6 @@
 # Plan 001: St. Gallen 2027
 
-Status: **In progress**, started on 1 January 2027. Stage 1 is implemented. Stages 2 to 6 were reworked on the same day to focus on the old town.
+Status: **In progress**, started on 1 January 2027. Stage 1 is implemented. Stage 2 is implemented as a preview at `/?stadt=echt`, the test on a real phone is open. Stages 2 to 6 were reworked on the same day to focus on the old town.
 
 Requirements: [Software Requirements Specification](../software-requirements-specification.md). Architecture: [Software Architecture Specification](../software-architecture-specification.md). Next: [Plan 002](plan-002-st-gallen-1910.md).
 

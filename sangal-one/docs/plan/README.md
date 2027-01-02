@@ -18,13 +18,14 @@ This folder only holds plans for the implementation. Ideas that are not planned 
 ```mermaid
 flowchart LR
 	Idea["Idea<br/>docs/ideas"] --> Spec["Requirement with ID<br/>docs"]
-	Spec --> Plan["Plan with stages and packages<br/>docs/plan"]
+	Spec --> Confirm["Adrian confirms"]
+	Confirm --> Plan["Plan with stages and packages<br/>docs/plan"]
 	Plan --> Build["Implementation<br/>src"]
 	Build --> Test["Test per requirement<br/>result in the plan"]
 	Test -->|"not fulfilled"| Build
 ```
 
-1. New ideas are first added to the requirements. Ideas without a date are collected in [docs/ideas](../ideas/README.md), not here.
+1. New ideas are first added to the requirements as **Proposed**, clear and with a check for every point. Adrian gets the link and confirms them. Before that there is no code. Ideas without a date are collected in [docs/ideas](../ideas/README.md), not here.
 2. Every larger step gets its own plan file. It links to the requirements and does not repeat them.
 3. Adrian approves the plan. Decisions about technology or structure are recorded as an [ADR](../adr/README.md).
 4. A stage only implements the requirements it names. Packages with separate files run in parallel.

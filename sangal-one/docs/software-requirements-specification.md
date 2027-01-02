@@ -166,6 +166,66 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="nfr-013"></a>NFR-013 | Years kept apart | In 2027 nothing of 1910 exists and in 1910 nothing of 2027: no phone, scooter, car, radio, shop, person, hotspot or start place of the other year. Every year is its own module with its own content, the program never asks for the year. An automatic test per year reports anything that belongs to the other one. | Shall | S-01, S-03 |
 | <a id="nfr-014"></a>NFR-014 | New things easy to add | A shop, sentence, phone contact, stand, vehicle or place can be added by following one short guide per kind: exact files, one complete example, the allowed values. Adrian and Claude write the finished specification with all texts and values, a small local model such as Glimmer 1.5 only builds it. One command checks the result and says in plain words what is wrong and in which file. Requirements, decisions and plans have templates. | Shall | S-03 |
 
+## Proposed changes
+
+Status: **Proposed**. Nothing here is built before Adrian has confirmed it. After that the text moves into the table above.
+
+### <a id="proposed-fr-069"></a>FR-069 Phone always in sight
+
+Why: everybody should see at once that there is a phone and that it can be used.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | During the whole game, also in a vehicle, the phone looks out at the right edge of the picture. At least 44 pixels of its width can be seen, with the time and a green receiver on it. | Picture and measurement on PC and phone, upright and sideways |
+| 2 | On a PC the key C stands on it. On a phone it does not. | Picture |
+| 3 | A click, a tap or the key C takes it out completely. Putting it away brings it back to the edge. | Browser test |
+| 4 | It covers no button, not the joystick, no map and no text. | The test compares the areas of all controls |
+| 5 | It replaces the round green phone button. | Picture |
+| 6 | It is hidden while the large map or a menu is open. In 1910 it does not exist. | Browser test, test of the years |
+
+### <a id="proposed-fr-070"></a>FR-070 Play along at Espenmoos
+
+Why: whoever arrives at the pitch should know at once what can be done there, and should need only one button.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Whoever comes on foot within 15 metres of the goal or of Barnetta is asked «Mitspielen?» with the answers «Ja» and «Nein», in the same way as at the sausage stand. The question comes once per visit. | Browser test |
+| 2 | After «Ja» the player stands about 14 metres in front of the goal and looks at it. Barnetta passes the ball within 5 seconds. | Browser test |
+| 3 | When the ball is near the player, one large button «Schiessen» appears. On a PC the space bar stands on it, on a phone it is tapped. It disappears after the shot. No other key is needed. | Browser test on PC and phone |
+| 4 | The ball waits for the player. It is never shot without pressing the button. | Unit test |
+| 5 | The shot goes where the player looks. Whoever looks at the goal always hits the frame, the post or the goalkeeper, never far beside it. | Unit test with many shots |
+| 6 | Whoever only presses the button scores with about every second shot. | Unit test with 1000 shots, 45 to 65 % |
+| 7 | Whoever walks more than 25 metres away stops playing. The normal keys and buttons are back at once. | Browser test |
+| 8 | On a phone the buttons for hopping, sprinting, boxing, «Prcc» and «E» are hidden while playing, so that Barnetta can be seen. The joystick stays. | Picture |
+| 9 | After «Nein» the two practise alone. Nobody passes the ball to the player. | Browser test |
+
+### <a id="proposed-fr-082"></a>FR-082 Mission «Probetraining im Espenmoos»
+
+Why: the first mission in the phone, and the pattern for all others. It replaces aiming and holding for power with the one button of FR-070.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The app «Aufträge» shows «Probetraining im Espenmoos» from the first start, with the sender Tranquillo Barnetta, one sentence on what to do, and the state: open, running or done. | Browser test |
+| 2 | It is started in the app or with «Ja» at the pitch. Both lead to the same game. | Browser test of both ways |
+| 3 | After a start in the app, one sentence on the screen says where to go, and a signpost with the distance and a mark on both maps lead to the pitch. | Browser test, picture |
+| 4 | One round has five passes. The screen shows goals and passes, for example «2 Tore, 3 von 5 Zuspiel». | Browser test |
+| 5 | With three goals the mission is done: Barnetta says so, and the app shows a tick. With fewer goals the next five passes follow, nothing is lost. | Unit test, browser test |
+| 6 | The mission can be stopped in the app at any time. Walking away ends the round, the mission stays open. | Browser test |
+| 7 | The state is kept after a reload. | Browser test |
+| 8 | A finished mission can be played again. | Browser test |
+| 9 | Title, sentences, place, number of passes and goals are content in `missions.json`. Another mission made of the same kinds of steps needs no program code ([NFR-012](#nfr-012)). | Unit test with an invented mission |
+
+The other missions of [plan-006](plan/plan-006-missions.md) are not part of this.
+
+### Open questions
+
+| # | Question | Proposal |
+|---:|---|---|
+| 1 | Is the phone also at the edge while driving? | Yes |
+| 2 | Is shooting really only one button, without aiming by hand and without holding for power? | Yes, the direction of view is enough |
+| 3 | Is the mission there from the start, or only after the mission with Pipo as planned before? | From the start, as the first mission |
+| 4 | Is there a reward for three goals? | Only praise from Barnetta and the tick |
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |

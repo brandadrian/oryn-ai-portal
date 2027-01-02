@@ -2,6 +2,8 @@
 
 Status: **Draft**. Nothing is built before Adrian has approved this plan. Adrian chose mission 1 on 2 January 2027.
 
+Mission «Probetraining im Espenmoos» goes first, as the pattern for all others. Its requirements are [proposed](../software-requirements-specification.md#proposed-fr-082), it is built after the conversion of [plan-005](plan-005-code-structure.md) and after Adrian's confirmation. The other missions wait.
+
 Requirements: [FR-071](../software-requirements-specification.md#fr-071) to [FR-082](../software-requirements-specification.md#fr-082) and [NFR-012](../software-requirements-specification.md#nfr-012). The phone is [FR-069](../software-requirements-specification.md#fr-069), the training at Espenmoos [FR-070](../software-requirements-specification.md#fr-070), the OpenAir [FR-083](../software-requirements-specification.md#fr-083) in [plan-004](plan-004-events.md).
 
 ## Goal

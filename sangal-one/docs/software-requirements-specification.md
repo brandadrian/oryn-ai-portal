@@ -994,6 +994,27 @@ How the counts become game numbers (assumption): about a tenth of a day's people
 
 Sources: [passers-by in the Multergasse, city of St. Gallen](https://daten.stadt.sg.ch/explore/assets/fussganger-stgaller-innenstadt-multergasse/), average of all days of 2025; [passengers at the stations, city of St. Gallen](https://daten.stadt.sg.ch/explore/assets/passagierfrequenz/) (SBB, SOB and Thurbo, without Appenzeller Bahnen).
 
+Adrian added on the same day that the hotspots of St. Gallen should be livelier in general. The further places of the game:
+
+| Place | Today | PC | Phone | What people do |
+|---|---:|---:|---:|---|
+| Klosterplatz | 3 | 30 | 12 | Walk, stand in groups, take photos, sit on the lawn in fine weather |
+| Marktgasse with the Vadian monument | 3 | 20 | 9 | Walk, shop, talk at the monument |
+| Spisergasse | 11 | 20 | 10 | Walk, shop, wait at shop windows |
+| Blumenbergplatz | 0 | 12 | 6 | Walk, cross, wait |
+| Broderbrunnen | only following walkers | 15 | 7 | Meet and talk at the fountain, wait |
+| Roter Platz | only following walkers | 20 | 8 | Sit in the red lounge, talk |
+| Neumarkt and Vadianstrasse | only following walkers | 20 | 8 | Walk, shop, wait for the bus |
+| Stadtpark (theatre, museums) | only following walkers | 20 | 8 | Stroll, sit on benches and on the grass |
+| Grabenhalle (evening events) | only following walkers | 15 | 7 | Stand in groups; FR-115 takes precedence |
+| University (HSG) | only following walkers | 25 | 10 | Walk between buildings, sit on steps, talk |
+
+"Today" counts the fixed walks within 35 m. All numbers of this table are assumptions. The stadium and Olma have crowds of their own with their events.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 14 | At every place of both tables the people do something that fits: stand and talk, sit, shop at a stall or a window, wait, or walk. Not everybody walks. | Adrian looks at each place |
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |

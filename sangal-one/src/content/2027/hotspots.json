@@ -264,10 +264,10 @@
         {
           "name": "Stadion",
           "hint": "FC St. Gallen, Winkeln",
-          "x": -5320,
-          "z": 1890,
-          "lookX": -5372,
-          "lookZ": 1810,
+          "x": -5368.8,
+          "z": 1824.1,
+          "lookX": -5355.1,
+          "lookZ": 1786.5,
           "searchWords": "berit sitterstadion kybunpark kybun fcsg afg arena fussball"
         },
         {

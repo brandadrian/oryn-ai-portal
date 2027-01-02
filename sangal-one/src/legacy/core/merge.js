@@ -1,6 +1,7 @@
 // SANGAL ONE · Die fertige Altstadt in wenige Netze zusammenfassen: gleiche Wandbilder mit Farbe je Ecke, Schilder auf gemeinsamen Bildtafeln
 import * as T from 'three';
 import { releaseCanvasAfterUpload } from '../../world/rendering/canvas-memory';
+import { isPlaster } from '../../world/building-kit/facade-materials';
 import { releaseSigns } from '../city/facades.js';
 import { DETAIL } from './quality/levels.js';
 import { S, floor, mesh, sky } from './renderer.js';
@@ -82,7 +83,7 @@ export function setup() {
         continue;
       let fit = null,
         target;
-      if (t.plaster) {
+      if (isPlaster(t)) {
         target = walls.get(t);
         if (!target)
           walls.set(

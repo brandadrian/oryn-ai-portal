@@ -9,6 +9,9 @@ export const distanceBetween = (from: Point, to: Point): number => Math.hypot(to
 /** Direction from one place to another: 0 looks south (+z), a quarter turn looks east (+x). */
 export const directionTo = (from: Point, to: Point): number => Math.atan2(to.x - from.x, to.z - from.z);
 
+/** Turn of something that lies flat on a wall. Its right is the direction from one end to the other. */
+export const directionOfWall = (from: Point, to: Point): number => Math.atan2(from.z - to.z, to.x - from.x);
+
 /** The smaller turn from one direction to another, between -π and π. */
 export const turnBetween = (from: number, to: number): number =>
   Math.atan2(Math.sin(to - from), Math.cos(to - from));

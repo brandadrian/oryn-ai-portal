@@ -4,8 +4,10 @@ import football from '../../content/2027/football.json';
 import multergasse from '../../content/2027/multergasse.json';
 import mustard from '../../content/2027/mustard.json';
 import neumarkt from '../../content/2027/neumarkt.json';
+import oldTownShops from '../../content/2027/old-town-shops.json';
 import phone from '../../content/2027/phone.json';
 import scooters from '../../content/2027/scooters.json';
+import spisergasse from '../../content/2027/spisergasse.json';
 import underpasses from '../../content/2027/underpasses.json';
 import voices from '../../content/2027/voices.json';
 import { setupAll } from '../../legacy/setup-all.js';
@@ -23,6 +25,8 @@ export const year: CityYear = {
     radio,
     scooters,
     sounds,
+    oldTownShops,
+    spisergasse,
     underpasses,
     voices,
   } as unknown as YearContent,

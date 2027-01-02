@@ -49,6 +49,18 @@ export const createPlayerFigureKit = (isFine: boolean): PlayerFigureKit => ({
   materials: createFigureMaterials(),
 });
 
+/** Eyes of the simple head, measured from the middle of its skull. */
+export const SKULL_EYES = { x: 0.043, y: 0.022, z: 0.103 };
+
+/** Only what makes the head recognisable: hair, glasses, moustache or toothpick, around the middle of the skull. */
+export function createHeadFeatures(kit: PlayerFigureKit, id: CharacterId): Group {
+  const group = new Group();
+  const parts = new PartCollector(kit.materials.plain);
+  FEATURES[id](parts, kit);
+  parts.build(group);
+  return group;
+}
+
 /** Builds a figure of the player: finer than the passers-by, with the same joints. */
 export function createPlayerFigure(kit: PlayerFigureKit, id: CharacterId): PlayerFigure {
   const look = PLAYER_LOOKS[id];

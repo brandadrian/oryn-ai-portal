@@ -15,6 +15,14 @@
     {
       "id": "woman-bob",
       "file": "assets/models/2027/people/woman-bob.glb"
+    },
+    {
+      "id": "saba",
+      "file": "assets/models/2027/people/saba.glb"
+    },
+    {
+      "id": "ueli",
+      "file": "assets/models/2027/people/ueli.glb"
     }
   ],
   "looks": [
@@ -57,6 +65,16 @@
       "id": "woman-bob-blue",
       "model": "woman-bob",
       "picture": "assets/models/2027/people/woman-bob-blue.webp"
+    },
+    {
+      "id": "saba-player",
+      "model": "saba",
+      "picture": "assets/models/2027/people/saba-player.webp"
+    },
+    {
+      "id": "ueli-player",
+      "model": "ueli",
+      "picture": "assets/models/2027/people/ueli-player.webp"
     }
   ],
   "people": {
@@ -64,5 +82,9 @@
       "man": ["man-navy", "man-olive", "man-older-grey", "man-older-brown"],
       "woman": ["woman-red", "woman-cream", "woman-bob-green", "woman-bob-blue"]
     }
+  },
+  "players": {
+    "saba": { "look": "saba-player", "eyes": { "x": 0.0323, "y": 1.642, "z": 0.1436 } },
+    "ueli": { "look": "ueli-player", "eyes": { "x": 0.0315, "y": 1.764, "z": 0.1402 } }
   }
 }

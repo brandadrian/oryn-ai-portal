@@ -1,4 +1,4 @@
-# Interiors (FR-115 to FR-117)
+# Interiors (FR-115, FR-118)
 
 Looked up on 2 January 2027. Texts only: no photo has been viewed yet. No picture was copied.
 

@@ -52,7 +52,7 @@ function isMeadow(x: number, z: number): boolean {
     isWaiting = true;
     return false;
   }
-  return isGreen(mapOfTile(tile), x, z) && !game.districtSolid(x, z);
+  return isGreen(mapOfTile(tile), x, z) && !game.districtSolid(x, z) && !parts.water.isOnDeck(x, z);
 }
 
 const isOwnGround = (x: number, z: number): boolean =>

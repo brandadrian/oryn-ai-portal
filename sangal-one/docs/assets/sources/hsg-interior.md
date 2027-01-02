@@ -79,13 +79,14 @@ Both ways are real. Whoever comes from the terrace can go through the main build
 | Seats | 642 | Documented | 1, 3 |
 | Use | Mostly courses of the assessment year and bachelor | Documented | 8 |
 | Outline | Quarter circle: a quarter-circle copper roof in the west wing marks it from outside | Documented | 2 |
-| Seating | Rows as arcs around the stage, rising steeply towards the back, continuous light desks, light wooden seats, two aisles | Seen | P8 |
-| Stage | Low curved platform with grey carpet at the focus of the arcs, grey curtain behind | Seen | P8 |
-| Lectern | Light lectern with the university sign on the front (1997) | Seen | P9 |
-| Screen | One large projection screen on the wall beside the stage, in a dark frame | Seen (2013) | P8 |
-| Walls | Board-marked concrete at the sides, a wooden door at stage level | Seen | P8 |
-| Inner windows | A band of windows high in the wall looks into the library, shelves can be seen | Seen | P8 |
-| Ceiling | Dark wooden slats, recessed downlights, a lighting truss with spotlights above the stage | Seen | P8 |
+| Seating | Rows as arcs around the stage, rising towards the back, continuous desks with a grey top and a light wooden edge, single shell chairs of light moulded wood, two aisles | Seen | P0, P8 |
+| Gallery | A raised gallery at the back with its own rows behind a wooden parapet, a band of windows with blinds behind it, concrete wall with a door below | Seen | P0 |
+| Stage | Low platform at the focus of the arcs with a wooden front, red-brown floor in front of the first row, dark grey curtain behind | Seen | P0, P8 |
+| Lectern | Wooden lectern with a white sign of the university on the front | Seen | P0, P9 |
+| Screens | Three projection screens side by side on the front wall, the picture on the middle one, dark panels between them | Seen (today) | P0 |
+| Walls | Board-marked concrete at the sides and under the gallery, a wooden door at stage level, green exit signs | Seen | P0, P8 |
+| Windows | A band of windows high at the back, behind the gallery. In 2013 shelves of the library could be seen through them, today blinds | Seen | P0, P8 |
+| Ceiling | Wooden slats in a warm mid brown between radial concrete beams, round recessed downlights, a lighting truss with about ten spotlights above the stage | Seen | P0, P8 |
 | Power | Almost every seat has a power outlet since the renovation | Documented | 6 |
 
 ### Dimensions for the game (all estimates)
@@ -96,18 +97,18 @@ Chosen so that the quarter circle holds about 642 seats with the seat sizes usua
 |---|---|---|
 | Opening angle of the fan | 90° | Quarter-circle roof (source 2) |
 | Radius of the first row | 5.0 m from the centre of the stage | Stage and space for the lectern |
-| Number of rows | 19 | |
+| Number of rows | 19: 16 in the fan, 3 on the gallery | P0 |
 | Row depth | 0.95 m (seat and desk) | Usual in lecture halls |
-| Rise per row | 0.30 m, last row 5.4 m above the stage | P8 looks steep |
+| Rise per row | 0.22 m in the fan; gallery floor 4.5 m above the stage, its rows rise 0.35 m | P0: the fan rises gently, the gallery sits high |
 | Seat width | 0.55 m | Usual |
 | Aisles | Two radial aisles, 1.2 m wide, with steps of 0.15 m | P8 |
 | Seats that result | About 650 | Close to the documented 642 |
 | Walkway behind the last row | 1.5 m, outer radius about 23.6 m | |
 | Stage | Radius 3.5 m, 0.4 m high | P8 |
 | Ceiling | 9 m above the stage, 3.5 m above the last row, falling towards the back | P8 |
-| Screen | 6 × 4.5 m, lower edge 2.0 m above the stage | P8 |
-| Inner windows | 8 windows, 1.6 × 2.4 m, lower edge 6 m above the stage | P8 |
-| Colours | Desks `#dcd8cf`, seats `#c49a6c`, ceiling slats `#5b4131`, concrete `#b9b4aa`, carpet `#6d6d6b`, curtain `#8d8d8a`, screen frame `#2b2b2b` | From P8 |
+| Screens | Three, each 5.5 × 4.0 m, 0.8 m apart, lower edge 3.2 m above the stage | P0 |
+| Windows at the back | 10 windows, 1.6 × 2.4 m, lower edge 1.2 m above the gallery floor | P0, P8 |
+| Colours | Desk top `#b3b1aa`, desk edge and chairs `#c9a27a`, ceiling slats `#a8714a`, concrete `#b9b4aa`, floor in front `#7a3f2c`, curtain `#5c5c5c`, panels between the screens `#3a3a3a` | From P0 |
 
 Position on the campus: the quarter circle of the copper roof can be seen in the aerial photos and in the footprint of swissBUILDINGS3D, which the game already loads. The exact position of the door and the stage is to be taken from there when building.
 
@@ -145,6 +146,7 @@ The architecture of both buildings is also a work. The game already shows the ou
 
 | # | Photo | Shows | Author | Licence |
 |---|---|---|---|---|
+| P0 | Photo of the Audimax during a conference, sent by Adrian on 2 January 2027 | **Audimax today**: rows, chairs, gallery, three screens, ceiling, stage | unknown | Unknown, therefore **not in the repository**. Only looked at; people and slides not used |
 | P1 | [Erdgeschoss des Hauptgebäudes, in der Mitte die grosse Treppe, hinten die Keramikplatten von Joan Miro (2010)](https://commons.wikimedia.org/wiki/File:Innenansichten_Hauptgeb%C3%A4ude_nach_der_Sanierung_2010_Erdgeschoss_des_Hauptgeb%C3%A4udes,_in_der_Mitte_die_grosse_Treppe,_hinten_die_Keramikplatten_von_Joan_Miro_(November_2010)_HSGH_022-002146-15.jpg) | Entrance hall 01, stair, columns, floor | Hanspeter Schiess, HSG archive | CC BY-SA 4.0 |
 | P2 | [Erdgeschoss des Hauptgebäudes, in der Mitte die grosse Treppe (2010)](https://commons.wikimedia.org/wiki/File:Innenansichten_Hauptgeb%C3%A4ude_nach_der_Sanierung_2010_Erdgeschoss_des_Hauptgeb%C3%A4udes,_in_der_Mitte_die_grosse_Treppe_(November_2010)_HSGH_022-002146-16.jpg) | Stair, upright | HSG archive | CC BY-SA 4.0 |
 | P3 | [1. Obergeschoss, in der Mitte die grosse Treppe (2010)](https://commons.wikimedia.org/wiki/File:Innenansichten_Hauptgeb%C3%A4ude_nach_der_Sanierung_2010_1._Obergeschoss_des_Hauptgeb%C3%A4udes,_in_der_Mitte_die_grosse_Treppe_(August_2010)_HSGH_022-002146-11.jpg) | Upper floor of the hall | HSG archive | CC BY-SA 4.0 |
@@ -177,9 +179,9 @@ More photos of the main building (69 files, among them the Aula and photos of 19
 
 ## What is missing
 
-No public photo of the Audimax after the renovation of 2019–2021 was found, and no plan with dimensions. Own photos would help most at these spots, from a public event or an open day:
+No public photo of the Audimax after the renovation of 2019–2021 was found, and no plan with dimensions. Adrian's photo P0 shows the hall today from the side of the rows. Own photos would still help at these spots:
 
-1. Audimax from the last row towards the stage, and from the stage upwards (rows, seats, desks today).
+1. Audimax from the stage upwards, and the gallery from close by.
 2. The stage: lectern, screens, where the beamer hangs.
 3. The doors of the Audimax from the foyer, and the room plate.
 4. The foyer 09 and the «Avenue» today, with the floor pattern.

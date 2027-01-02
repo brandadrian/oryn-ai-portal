@@ -95,10 +95,10 @@ function drawOctagonSide(work: AbbeyWork, tower: LocalFrame, eighth: number): vo
 /** Tower: shaft, gallery, clock floor, octagon and spire */
 export function drawLaurenzenTower(work: AbbeyWork, tower: LocalFrame): void {
   const { sculptor } = work;
-  sweep(sculptor, tower, cornerOutline(4.35, 4.5, 3.5, 0.1), SHAFT, STONE);
-  sweep(sculptor, tower, cornerOutline(3.4, 3.45, 2.6, 0.05), CLOCK_FLOOR, STONE);
-  sweep(sculptor, tower, EIGHT_CORNERS, OCTAGON, STONE);
-  sweep(sculptor, tower, EIGHT_CORNERS, SPIRE, GREEN, { material: sculptor.materials.sheet });
+  sweep(sculptor, tower, [cornerOutline(4.35, 4.5, 3.5, 0.1), SHAFT], STONE);
+  sweep(sculptor, tower, [cornerOutline(3.4, 3.45, 2.6, 0.05), CLOCK_FLOOR], STONE);
+  sweep(sculptor, tower, [EIGHT_CORNERS, OCTAGON], STONE);
+  sweep(sculptor, tower, [EIGHT_CORNERS, SPIRE], GREEN, { material: sculptor.materials.sheet });
   sculptor.ball(tower, [0, 76.3, 0], 0.4);
   tower.part('part', [0, 77.4, 0], [0.07, 2, 0.07], 0x3b4340);
   tower.part('part', [0.35, 78, 0], [0.9, 0.35, 0.04], GOLD);

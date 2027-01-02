@@ -23,7 +23,7 @@ export class LocalFrame {
     [this.x, this.z, this.turn] = [x, z, turn];
   }
 
-  readonly at: PlaceAt = (along, up, out = 0) => [
+  readonly at: PlaceAt = (along, up, out) => [
     this.x + along * Math.cos(this.turn) + out * Math.sin(this.turn),
     up,
     this.z - along * Math.sin(this.turn) + out * Math.cos(this.turn),

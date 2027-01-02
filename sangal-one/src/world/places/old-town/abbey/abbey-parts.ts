@@ -78,14 +78,13 @@ function createFrame(outer: Path, hole: Path, depth: number, steps = 4): BufferG
     corners.push(...first, ...second, ...third, ...first, ...third, ...fourth);
   };
   for (let i = 1; i < outside.length; i++) {
-    const [a, b, c, d] = [outside[i - 1], outside[i], inside[i], inside[i - 1]].map((point) => [
-      point?.x ?? 0,
-      point?.y ?? 0,
-    ]);
-    if (!a || !b || !c || !d) continue;
-    quad([...a, depth], [...b, depth], [...c, depth], [...d, depth]);
-    quad([...a, 0], [...b, 0], [...b, depth], [...a, depth]);
-    quad([...d, depth], [...c, depth], [...c, 0], [...d, 0]);
+    const [outerA, outerB, innerB, innerA] = [outside[i - 1], outside[i], inside[i], inside[i - 1]].map(
+      (point) => [point?.x ?? 0, point?.y ?? 0],
+    );
+    if (!outerA || !outerB || !innerB || !innerA) continue;
+    quad([...outerA, depth], [...outerB, depth], [...innerB, depth], [...innerA, depth]);
+    quad([...outerA, 0], [...outerB, 0], [...outerB, depth], [...outerA, depth]);
+    quad([...innerA, depth], [...innerB, depth], [...innerB, 0], [...innerA, 0]);
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(corners, 3));

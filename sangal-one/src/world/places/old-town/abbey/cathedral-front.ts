@@ -201,8 +201,8 @@ function drawGableLantern(work: AbbeyWork, frame: LocalFrame, up: number, scale:
 
 /** The curved middle of the front between the two towers, with its shield and the small tower on the gable. */
 export function drawCathedralFront(work: AbbeyWork, cathedral: LocalFrame): void {
-  sweep(work.sculptor, cathedral, lineOf(lower), LOWER_PROFILE, SAND, { isClosed: false, inside: INSIDE });
-  sweep(work.sculptor, cathedral, lineOf(upper), UPPER_PROFILE, SAND, { isClosed: false, inside: INSIDE });
+  sweep(work.sculptor, cathedral, [lineOf(lower), LOWER_PROFILE], SAND, { isClosed: false, inside: INSIDE });
+  sweep(work.sculptor, cathedral, [lineOf(upper), UPPER_PROFILE], SAND, { isClosed: false, inside: INSIDE });
   drawLedge(work, cathedral);
   drawDoorsAndPillars(work, cathedral);
   drawUpperMiddle(work, cathedral);

@@ -95,8 +95,8 @@ function drawArmoryWindow(wing: LocalFrame, along: number, up: number): void {
   wing.part('rund', [along, up, 0.24], [1.2, 1.3, 1.2], 0x8d8b82);
   wing.part('trim', [along, up, 0.34], [0.07, 2.3, 0.04], 0x8a3b30);
   wing.part('trim', [along, up + 0.3, 0.34], [1.2, 0.07, 0.04], 0x8a3b30);
-  for (let k = 0; k < 5; k++) {
-    const angle = ((k + 0.5) * Math.PI) / 5;
+  for (let stone = 0; stone < 5; stone++) {
+    const angle = ((stone + 0.5) * Math.PI) / 5;
     wing.part(
       'trim',
       [along + 0.86 * Math.cos(angle), up + 0.62 + 0.86 * Math.sin(angle), 0.3],
@@ -144,9 +144,9 @@ function clearTowerRoof({ site }: AbbeyWork, { x, z }: AbbeyPlace): void {
     if (!roofTints.includes(material) && material !== flatRoof) continue;
     for (let i = positions.length - 9; i >= 0; i -= 9) {
       const isOnTower = [0, 3, 6].every(
-        (k) =>
-          Math.hypot((positions[i + k] ?? 0) - x, (positions[i + k + 2] ?? 0) - z) < 3.1 &&
-          (positions[i + k + 1] ?? 0) > 18.3,
+        (step) =>
+          Math.hypot((positions[i + step] ?? 0) - x, (positions[i + step + 2] ?? 0) - z) < 3.1 &&
+          (positions[i + step + 1] ?? 0) > 18.3,
       );
       if (!isOnTower) continue;
       positions.splice(i, 9);

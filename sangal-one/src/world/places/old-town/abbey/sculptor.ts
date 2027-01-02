@@ -32,24 +32,48 @@ export interface RingLook {
 
 type Grid = Position[][];
 
+const ORIGIN: Position = [0, 0, 0];
+const cornerOf = (grid: Grid, j: number, i: number): Position => grid[j]?.[i] ?? ORIGIN;
+const difference = (from: Position, to: Position): Position => [
+  from[0] - to[0],
+  from[1] - to[1],
+  from[2] - to[2],
+];
+
 function normalsOf(grid: Grid, sides: number): Position[][] {
   const normalAt = (j: number, i: number): Position => {
     const last = grid.length - 1;
-    const row = grid[j] ?? [];
-    const [next, before] = [row[(i + 1) % sides] ?? [0, 0, 0], row[(i + sides - 1) % sides] ?? [0, 0, 0]];
-    const [above, below] = [
-      grid[Math.min(last, j + 1)]?.[i] ?? [0, 0, 0],
-      grid[Math.max(0, j - 1)]?.[i] ?? [0, 0, 0],
-    ];
-    const across = next.map((value, k) => value - (before[k] ?? 0));
-    const upwards = above.map((value, k) => value - (below[k] ?? 0));
-    const [ax = 0, ay = 0, az = 0] = across;
-    const [ux = 0, uy = 0, uz = 0] = upwards;
+    const [ax, ay, az] = difference(
+      cornerOf(grid, j, (i + 1) % sides),
+      cornerOf(grid, j, (i + sides - 1) % sides),
+    );
+    const [ux, uy, uz] = difference(
+      cornerOf(grid, Math.min(last, j + 1), i),
+      cornerOf(grid, Math.max(0, j - 1), i),
+    );
     const normal: Position = [ay * uz - az * uy, az * ux - ax * uz, ax * uy - ay * ux];
     const length = Math.hypot(...normal) || 1;
     return normal.map((value) => value / length) as Position;
   };
   return grid.map((row, j) => row.map((_, i) => normalAt(j, i)));
+}
+
+/** Corners of every ring, the first corner repeated at the end */
+function ringGrid(
+  at: PlaceAt,
+  [along, out]: readonly [number, number],
+  rings: readonly Ring[],
+  look: RingLook,
+): Grid {
+  const { sides, roundness, spin = 0 } = look;
+  return rings.map(([up, radius]) =>
+    Array.from({ length: sides + 1 }, (_, i) => {
+      const angle = (i / sides) * 2 * Math.PI + spin;
+      const [cosine, sine] = [Math.cos(angle), Math.sin(angle)];
+      const reach = radius / (Math.abs(cosine) ** roundness + Math.abs(sine) ** roundness) ** (1 / roundness);
+      return at(along + reach * cosine, up, out + reach * sine);
+    }),
+  );
 }
 
 /** Works with the shaped faces of the abbey: profiles, rings, lumps and figures. */
@@ -64,19 +88,12 @@ export class Sculptor {
 
   /** Round to square body from rings, smoothly shaded */
   rings(at: PlaceAt, [along, out]: readonly [number, number], rings: readonly Ring[], look: RingLook): void {
-    const { sides, roundness, color, material = this.materials.sheet, spin = 0 } = look;
+    const { sides, color, material = this.materials.sheet } = look;
     const lot = this.faces.lotOf(material);
     const tone = this.faces.colorOf(color);
-    const grid: Grid = rings.map(([up, radius]) =>
-      Array.from({ length: sides + 1 }, (_, i) => {
-        const angle = (i / sides) * 2 * Math.PI + spin;
-        const [cosine, sine] = [Math.cos(angle), Math.sin(angle)];
-        const reach =
-          radius / (Math.abs(cosine) ** roundness + Math.abs(sine) ** roundness) ** (1 / roundness);
-        return at(along + reach * cosine, up, out + reach * sine);
-      }),
-    );
+    const grid = ringGrid(at, [along, out], rings, look);
     const normals = normalsOf(grid, sides);
+    const textureWidth = sides > 12 ? 5 : 2;
     for (let j = 1; j < rings.length; j++) {
       const bandColor = rings[j]?.[2];
       const { r, g, b } = bandColor ? this.faces.colorOf(bandColor) : tone;
@@ -89,10 +106,10 @@ export class Sculptor {
           [j, i + 1],
           [j, i],
         ] as const) {
-          lot.position.push(...(grid[row]?.[column] ?? [0, 0, 0]));
-          lot.normal.push(...(normals[row]?.[column] ?? [0, 0, 0]));
+          lot.position.push(...cornerOf(grid, row, column));
+          lot.normal.push(...cornerOf(normals, row, column));
           lot.color.push(r, g, b);
-          lot.uv.push((column / sides) * (sides > 12 ? 5 : 2), (rings[row]?.[0] ?? 0) / 3);
+          lot.uv.push((column / sides) * textureWidth, (rings[row]?.[0] ?? 0) / 3);
         }
     }
   }

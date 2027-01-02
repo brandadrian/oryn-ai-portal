@@ -10,6 +10,20 @@ const PATINA = 0x6f8f80;
 const DEGREE = Math.PI / 180;
 const ROTUNDA_M = 18.4;
 
+/** Dormers on the roof above a long side */
+function drawDormers(wall: LocalFrame, length: number): void {
+  for (let i = 0; i < 4; i++)
+    for (const row of [0, 1]) {
+      const along = ((i + 0.5 + row * 0.35) * length) / 4 - length / 2;
+      const up = 27.2 + row * 4;
+      const out = -(up - 23.9) / 0.97 - 0.1;
+      if (row && i === 3) continue;
+      wall.part('part', [along, up, out], [0.85, 1, 1.6], 0x8d8272);
+      wall.part('part', [along, up + 0.02, out + 0.8], [0.45, 0.6, 0.06], 0x23282b);
+      wall.part('hip', [along, up + 0.5, out - 1], [1, 0.6, 1.5], 0x6d5040);
+    }
+}
+
 /** Tall windows, ledge, plinth, down pipes and dormers of both long sides */
 function drawLongSides(cathedral: LocalFrame): void {
   for (const side of [1, -1]) {
@@ -32,16 +46,7 @@ function drawLongSides(cathedral: LocalFrame): void {
         if (i === 2 || i === 4)
           wall.part('part', [along - length / count / 2, 13.5, 0.16], [0.14, 19, 0.14], 0x3f4443);
       }
-      for (let i = 0; i < 4; i++)
-        for (const row of [0, 1]) {
-          const along = ((i + 0.5 + row * 0.35) * length) / 4 - length / 2;
-          const up = 27.2 + row * 4;
-          const out = -(up - 23.9) / 0.97 - 0.1;
-          if (row && i === 3) continue;
-          wall.part('part', [along, up, out], [0.85, 1, 1.6], 0x8d8272);
-          wall.part('part', [along, up + 0.02, out + 0.8], [0.45, 0.6, 0.06], 0x23282b);
-          wall.part('hip', [along, up + 0.5, out - 1], [1, 0.6, 1.5], 0x6d5040);
-        }
+      drawDormers(wall, length);
     }
   }
   const door = cathedral.moved(15.05, -87.6, Math.PI / 2);
@@ -182,7 +187,7 @@ function drawRotunda(work: AbbeyWork, cathedral: LocalFrame): void {
       );
     };
     const rotunda = { side, middle, at };
-    sweep(work.sculptor, cathedral, rotundaOutline(rotunda), rotundaProfile(side), 0xd0cec6, {
+    sweep(work.sculptor, cathedral, [rotundaOutline(rotunda), rotundaProfile(side)], 0xd0cec6, {
       isClosed: false,
       inside: [middle, -53],
       material: work.sculptor.materials.plaster,

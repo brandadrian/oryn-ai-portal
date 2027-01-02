@@ -52,8 +52,7 @@ function cornerDirections(sides: readonly Direction[], count: number, isClosed: 
 export function sweep(
   sculptor: Sculptor,
   frame: LocalFrame,
-  outline: readonly OutlinePoint[],
-  profile: readonly ProfileStep[],
+  [outline, profile]: readonly [readonly OutlinePoint[], readonly ProfileStep[]],
   color: number,
   options: SweepOptions = {},
 ): void {
@@ -71,7 +70,7 @@ export function sweep(
     const [toOut, toUp, bandColor] = profile[j] ?? [0, 0];
     for (let i = 0; i < sides.length; i++) {
       const next = (i + 1) % count;
-      frame.polygon(material, bandColor || color, [
+      frame.polygon(material, bandColor ?? color, [
         at(i, fromOut, fromUp),
         at(next, fromOut, fromUp),
         at(next, toOut, toUp),

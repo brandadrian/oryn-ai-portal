@@ -31,7 +31,7 @@ export function cornerOutline(wide: number, deep: number, middle: number, cut: n
       [middle, deep],
       [deep - cut, deep],
     ] as const) {
-      let [along, out] = corner as readonly [number, number];
+      let [along, out] = corner;
       for (let i = 0; i < quarter; i++) [along, out] = [out, -along];
       outline.push([along, out]);
     }
@@ -114,8 +114,8 @@ const SPIRE: Ring[] = [[62.7, 1.35], [63.1, 0.98], [63.5, 1.15], [64, 1.32], [64
 /** Floors, corner columns, dome, lantern, ball and cross */
 function drawTowerBody(work: AbbeyWork, frame: LocalFrame): void {
   const { sculptor } = work;
-  sweep(sculptor, frame, cornerOutline(5.05, 5.35, 2.5, 0.9), LOWER_FLOORS, SAND);
-  sweep(sculptor, frame, cornerOutline(3.8, 4.2, 1.75, 1.3), BELL_FLOOR, SAND);
+  sweep(sculptor, frame, [cornerOutline(5.05, 5.35, 2.5, 0.9), LOWER_FLOORS], SAND);
+  sweep(sculptor, frame, [cornerOutline(3.8, 4.2, 1.75, 1.3), BELL_FLOOR], SAND);
   for (const i of [-1, 1])
     for (const j of [-1, 1]) {
       sculptor.rings(frame.at, [i * 3.72, j * 3.72], CORNER_COLUMN, {
@@ -127,7 +127,7 @@ function drawTowerBody(work: AbbeyWork, frame: LocalFrame): void {
       frame.part('part', [i * 5.75, 39, j * 5.75], [0.55, 1.3, 0.55], LIGHT);
     }
   sculptor.rings(frame.at, [0, 0], DOME, { sides: 32, roundness: 4, color: OLD_PATINA });
-  sweep(sculptor, frame, cornerOutline(1.05, 1.25, 0.55, 0.35), LANTERN, 0x4c5650, {
+  sweep(sculptor, frame, [cornerOutline(1.05, 1.25, 0.55, 0.35), LANTERN], 0x4c5650, {
     material: sculptor.materials.sheet,
   });
   sculptor.rings(frame.at, [0, 0], SPIRE, { sides: 16, roundness: 2.6, color: OLD_PATINA });

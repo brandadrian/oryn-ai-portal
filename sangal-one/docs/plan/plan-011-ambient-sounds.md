@@ -18,7 +18,7 @@ Status: **Confirmed** by Adrian on 2 January 2027 ([FR-094](../software-requirem
 
 Written before any code. Building waits for the conversion of [plan-005](plan-005-code-structure.md).
 
-**Licences:** the 9 files on the branch `sounds-recordings` match author and licence in the [source list](../assets/sources/ambient-sounds.md). 7 are CC0, 2 are CC BY 4.0 (`stadium-cheering`, `terrace-crowd`) and need a credit in the game. 8 files of the download list are still missing: 154758, 343424, 110129, 396811, 205748, 884063, 390120, 662575.
+**Licences:** the 17 files on the branch `sounds-recordings` match author and licence in the [source list](../assets/sources/ambient-sounds.md). 15 are CC0, 2 are CC BY 4.0 (`stadium-cheering`, `terrace-crowd`) and need a credit in the game. The [download list](../assets/sources/ambient-sounds.md#to-download) of 12 is complete. Of the further candidates these are missing and hold nothing up: 642773, 322565, 521590, 688596, 874299, 486690, 149195, 522298, 475652.
 
 ### Interfaces
 
@@ -45,5 +45,13 @@ Files are brought to -23 LUFS with peaks at most -3 dBFS, single sounds (steps, 
 | `stadium-cheering` | -14.1 LUFS | Stadium, from far | whole, 12 s | 0.15 |
 | `steps-gravel` | -27.7 LUFS | Each step on gravel | 4 single steps | 0.1 |
 | `tram-pass-by` | -26.1 LUFS | Passing train | 15 s | 0.25 |
+| `car-idling` | -20.5 LUFS | Standing car, outside | 8 s loop | 0.15 |
+| `car-passing` | -22.2 LUFS | Passing car | 10 s | 0.2 |
+| `bus-inside` | -20.7 LUFS | Inside the bus | 20 s loop | 0.12 |
+| `bus-doors` | -18.6 LUFS | Doors at a stop | one opening and closing, 3 s | 0.15 |
+| `steps-concrete` | -26.8 LUFS | Each step on paving | 6 single steps | 0.1 |
+| `city-crowd` | -30.5 LUFS | Old town, Marktplatz | 30 s loop | 0.08 |
+| `bells-distant` | -22.7 LUFS | Only until Adrian's own bells are there, and only if they fit | 20 s | 0.15 |
+| `wind-trees` | -32.9 LUFS | Parks, open places | 30 s loop | 0.06 |
 
-The car recording must be cut: whole, it takes about 51 MB of memory, more than the 40 MB of [FR-094](../software-requirements-specification.md#proposed-fr-094). The cuts above take about 30 MB together, if all were loaded at once.
+The car recording must be cut: whole, it takes about 51 MB of memory, more than the 40 MB of [FR-094](../software-requirements-specification.md#proposed-fr-094). All cuts above together take about 51 MB too, so the loader has to free the sounds of places that are far away.

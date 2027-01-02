@@ -5,16 +5,21 @@ import type { Districts } from '../place-kit/district-tile';
 import { setHouseLooks } from '../place-kit/house-looks';
 import { tileKeyAt } from '../place-kit/place-surface';
 import { drawArtMuseum } from './art-museum';
+import { arenaObstacles, drawArena } from './arena';
 import { drawBenches } from './benches';
 import { drawCultureMuseum } from './culture-museum/culture-museum';
+import { terraceObstacles } from './culture-museum/terrace-floor';
 import { drawExhibitionHall } from './exhibition-hall';
 import { paintGrounds, plantYoungTrees } from './grounds';
 import { drawHospital } from './hospital';
 import { drawInstitute } from './institute';
 import { drawKirchhoferHouse } from './kirchhofer';
+import { drawLamps, lampsPerTile } from './lamps';
 import { drawLibraryAndSquare } from './library';
 import { createLandmarkMaterials, type LandmarkMaterials } from './materials';
+import { addObstacles } from './obstacles';
 import { drawHall } from './olma';
+import { drawRoofFields } from './roof-fields';
 import type { Site } from './site';
 import { drawTheatre } from './theatre';
 import { drawTonhalle, type OldTownHall } from './tonhalle';
@@ -48,6 +53,23 @@ function addUniversity(onTile: OnTile, content: LandmarksContent): void {
   onTile({ x: -47, z: -928 }, drawInstitute);
 }
 
+function addOlma(onTile: OnTile, { halls, exhibitionHall, roofs, arena }: LandmarksContent): void {
+  for (const { at, halls: near } of halls)
+    onTile(at, (site) => {
+      for (const one of near) drawHall(site, one);
+    });
+  onTile(exhibitionHall.at, (site) => {
+    drawExhibitionHall(site, exhibitionHall);
+  });
+  for (const roof of roofs)
+    onTile(roof.at, (site) => {
+      drawRoofFields(site, roof);
+    });
+  onTile(arena.at, (site) => {
+    drawArena(site, arena);
+  });
+}
+
 /** Landmarks in the west, north and east of the old town */
 export function setUpLandmarks(
   tools: PlaceTools,
@@ -64,13 +86,14 @@ export function setUpLandmarks(
   });
   const onTile = tileDrawer(tools, districts, materials);
   addUniversity(onTile, content);
-  for (const { at, halls } of content.halls)
-    onTile(at, (site) => {
-      for (const one of halls) drawHall(site, one);
+  addOlma(onTile, content);
+  for (const lamps of lampsPerTile(content.lamps)) {
+    const [first] = lamps;
+    if (!first) continue;
+    onTile(first, (site) => {
+      drawLamps(site, lamps);
     });
-  onTile(content.exhibitionHall.at, (site) => {
-    drawExhibitionHall(site, content.exhibitionHall);
-  });
+  }
   onTile(content.cultureMuseum.at, (site) => {
     drawCultureMuseum(site, content.cultureMuseum);
   });
@@ -78,6 +101,8 @@ export function setUpLandmarks(
     onTile(block.at, (site) => {
       drawHospital(site, block);
     });
+  addObstacles(districts, arenaObstacles(content.arena));
+  addObstacles(districts, terraceObstacles(content.cultureMuseum));
   onTile({ x: 264, z: -278 }, drawTheatre);
   onTile({ x: 346, z: -368 }, drawArtMuseum);
   onTile({ x: 275, z: -365 }, (site) => {

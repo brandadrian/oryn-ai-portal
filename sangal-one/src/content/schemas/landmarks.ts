@@ -2,7 +2,15 @@ import { z } from 'zod';
 import { color, pair, text } from './basics';
 import { houseLook, spot } from './place-basics';
 
-const hall = z.strictObject({ house: text, color, signs: z.number().int().nonnegative() });
+const hallNumber = z.enum(['hall2', 'hall3', 'hall4', 'hall5', 'hall7', 'hall9']);
+
+const hall = z.strictObject({
+  house: text,
+  color,
+  signs: z.number().int().nonnegative(),
+  /** Number beside each sign, the longest wall first. The last one repeats. */
+  numbers: z.array(hallNumber).min(1),
+});
 
 /** Distance along a wall or behind it, from and to, in metres */
 const span = pair;
@@ -34,8 +42,9 @@ export type ExhibitionHallContent = z.infer<typeof exhibitionHall>;
 const cultureMuseum = z.strictObject({
   at: spot,
   house: text,
-  /** Start of the entrance front */
+  /** Ends of the entrance front, the left one first */
   frontFrom: pair,
+  frontTo: pair,
   columns: z.strictObject({
     count: z.number().int().min(2),
     stepM: z.number().positive(),
@@ -91,6 +100,61 @@ const youngTree = z.strictObject({
 });
 export type YoungTreeContent = z.infer<typeof youngTree>;
 
+/** Absolute place, x, height, z */
+const place = z.tuple([z.number(), z.number(), z.number()]);
+
+/** What lies on the measured roof of a hall, seen from above */
+const roof = z.strictObject({
+  note: text,
+  at: spot,
+  fields: z.array(
+    z.strictObject({
+      surface: z.enum(['solar', 'planted']),
+      color,
+      /** Counter-clockwise from above */
+      corners: z.tuple([place, place, place, place]),
+    }),
+  ),
+  lights: z.array(
+    z.strictObject({
+      color,
+      /** Width, height and depth */
+      size: z.tuple([z.number().positive(), z.number().positive(), z.number().positive()]),
+      turn: z.number(),
+      spots: z.array(place),
+    }),
+  ),
+});
+export type RoofContent = z.infer<typeof roof>;
+
+/** Open arena with rows of steps. Heights are absolute. */
+const arena = z.strictObject({
+  at: spot,
+  house: text,
+  /** Edge of the sand and, corner by corner, the rim behind it */
+  inner: z.array(pair).min(4),
+  outer: z.array(pair).min(4),
+  sandY: z.number(),
+  rimY: z.number(),
+  /** Reaches below the lowest ground around it */
+  footY: z.number(),
+  rows: z.number().int().positive(),
+  /** Share of the depth that the steps take, the rest is the walk behind them */
+  stepsShare: z.number().positive().max(1),
+  /** The rows step back at both ends */
+  endTreadM: z.number().positive(),
+  rim: z.strictObject({
+    wallM: z.number().positive(),
+    thickM: z.number().positive(),
+    mastM: z.number().positive(),
+  }),
+  colors: z.strictObject({ tread: color, riser: color, wall: color, mast: color }),
+});
+export type ArenaContent = z.infer<typeof arena>;
+
+const lamp = z.strictObject({ ...spot.shape, heightM: z.number().positive(), turn: z.number(), color });
+export type LampContent = z.infer<typeof lamp>;
+
 const ward = z.strictObject({
   house: text,
   color: color.optional(),
@@ -111,11 +175,21 @@ export const landmarks = z.strictObject({
     hospital: text,
     exhibitionHall: text,
     cultureMuseum: text,
+    hall2: text,
+    hall3: text,
+    hall4: text,
+    hall5: text,
+    hall7: text,
+    hall9: text,
   }),
   /** Round benches on the forecourt of the university */
   benches: z.array(spot),
   /** Halls of the Olma, `at` decides the tile */
   halls: z.array(z.strictObject({ at: spot, halls: z.array(hall) })),
+  /** Solar panels, planted fields and lights on the roofs of the Olma */
+  roofs: z.array(roof),
+  arena,
+  lamps: z.array(lamp),
   exhibitionHall,
   cultureMuseum,
   grounds: z.array(ground),

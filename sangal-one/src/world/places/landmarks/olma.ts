@@ -1,15 +1,24 @@
 import type { LandmarksContent } from '../../../content/schemas/landmarks';
 import { hexNumber } from '../place-kit/house-looks';
 import { ribbonWindow, type Facade } from './facade';
+import type { Name } from './name-sheet';
 import { facadesOf, type Site } from './site';
 
 type Hall = LandmarksContent['halls'][number]['halls'][number];
 
 const TRIM = 0x4d5458;
+const NUMBER_SHARE = 85 / 96;
 const FLAGS = [0x1e6b3e, 0xffffff, 0xd8a92c];
 
+/** What the sign of a wall shows */
+interface Sign {
+  number: Name;
+  /** The first one has the flags */
+  isFirst: boolean;
+}
+
 /** Green sign on the wall, with a row of flags before the first one */
-function drawSign(facade: Facade, site: Site, baseY: number, isFirst: boolean): void {
+function drawSign(facade: Facade, site: Site, baseY: number, { number, isFirst }: Sign): void {
   const { length, eave, base } = facade;
   const width = Math.min(20, length * 0.45);
   const height = width / 8;
@@ -19,6 +28,14 @@ function drawSign(facade: Facade, site: Site, baseY: number, isFirst: boolean): 
     facade.at(width / 2, y - base, 0.42),
     facade.at(width / 2, y - base + height, 0.42),
     facade.at(-width / 2, y - base + height, 0.42),
+  ]);
+  const left = width / 2 + 0.8;
+  const side = height * NUMBER_SHARE;
+  site.materials.names.draw(site.faces, number, [
+    facade.at(left, y - base, 0.42),
+    facade.at(left + side, y - base, 0.42),
+    facade.at(left + side, y - base + height, 0.42),
+    facade.at(left, y - base + height, 0.42),
   ]);
   facade.put('part', [0, y + height / 2, 0.3], [width + 0.5, height + 0.4, 0.2], 0x174f2f);
   if (isFirst) drawFlags(facade, site);
@@ -48,7 +65,7 @@ function drawBays(facade: Facade, [eaveY, height]: readonly [number, number]): v
     front.put('part', [middle, (eaveY + eave) / 2, 0.15], [0.22, eave - eaveY, 0.3], 0xbfc4c3);
 }
 
-function drawWall(facade: Facade, site: Site, color: number, sign: number): void {
+function drawWall(facade: Facade, site: Site, color: number, sign: Sign | undefined): void {
   const { length, base, eave } = facade;
   const { concrete, glass, sheetMetal } = site.materials;
   const height = eave - base;
@@ -71,15 +88,19 @@ function drawWall(facade: Facade, site: Site, color: number, sign: number): void
   facade.put('part', [0, band, 0.2], [length + 0.5, 0.22, 0.5], TRIM);
   facade.put('part', [0, eave + 0.7, 0.2], [length + 0.6, 0.22, 0.55], TRIM);
   drawBays(facade, [band, height]);
-  if (sign >= 0) drawSign(facade, site, band, sign === 0);
+  if (sign) drawSign(facade, site, band, sign);
 }
 
 /** Bright halls with sheet metal, a band of glass and the green sign on the longest street walls */
-export function drawHall(site: Site, { house, color, signs }: Hall): void {
+export function drawHall(site: Site, { house, color, signs, numbers }: Hall): void {
   const facades = facadesOf(site, house);
   const signed = facades
     .filter((facade) => facade.wall.isStreet && facade.length > 20)
     .sort((first, second) => second.length - first.length)
     .slice(0, signs);
-  for (const facade of facades) drawWall(facade, site, hexNumber(color), signed.indexOf(facade));
+  for (const facade of facades) {
+    const index = signed.indexOf(facade);
+    const number = numbers[Math.min(index, numbers.length - 1)];
+    drawWall(facade, site, hexNumber(color), number && { number, isFirst: index === 0 });
+  }
 }

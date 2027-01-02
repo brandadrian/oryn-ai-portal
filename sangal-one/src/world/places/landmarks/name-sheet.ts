@@ -22,7 +22,19 @@ interface Field {
 const SHEET = { width: 1024, height: 384 } as const;
 const HALF = { width: 512, height: 96 } as const;
 const STONE_LETTERS = '#6a675f';
+const NUMBER_PX = 85;
 const LARGEST_SHARE = 0.94;
+
+/** Small boards side by side in the last free part of the picture */
+const numberField = (index: number): Field => ({
+  left: 512 + index * NUMBER_PX,
+  top: 288,
+  width: NUMBER_PX,
+  height: 96,
+  color: '#ffffff',
+  font: 'bold 76px Arial',
+  board: '#1e6b3e',
+});
 
 const FIELDS: Record<Name, Field> = {
   olma: { left: 0, top: 0, ...HALF, color: '#ffffff', font: 'bold 64px Arial', board: '#1e6b3e' },
@@ -31,6 +43,12 @@ const FIELDS: Record<Name, Field> = {
   tonhalle: { left: 512, top: 96, ...HALF, color: STONE_LETTERS, font: 'bold 72px Georgia' },
   exhibitionHall: { left: 0, top: 192, width: 1024, height: 96, color: '#4a4b4c', font: '600 62px Arial' },
   cultureMuseum: { left: 0, top: 288, ...HALF, color: '#3b3a37', font: '600 60px Arial' },
+  hall2: numberField(0),
+  hall3: numberField(1),
+  hall4: numberField(2),
+  hall5: numberField(3),
+  hall7: numberField(4),
+  hall9: numberField(5),
 };
 
 /** Paints the names of the landmarks and draws them on their walls */

@@ -59,7 +59,11 @@ describe('St.Galler Kantonalbank Halle', () => {
 describe('young trees at the Olma', () => {
   it('stand in exactly one tile each', () => {
     const planted = [
+      [355, -715],
+      [355, -915],
+      [555, -715],
       [555, -915],
+      [755, -715],
       [555, -1115],
       [755, -915],
       [755, -1115],

@@ -30,6 +30,7 @@ import roadTraffic from '../../content/2027/road-traffic.json';
 import roadVehicles from '../../content/2027/road-vehicles.json';
 import scooters from '../../content/2027/scooters.json';
 import spisergasse from '../../content/2027/spisergasse.json';
+import streetPeople from '../../content/2027/street-people.json';
 import talk from '../../content/2027/talk.json';
 import underpasses from '../../content/2027/underpasses.json';
 import voices from '../../content/2027/voices.json';
@@ -69,6 +70,7 @@ export const year: CityYear = {
     abbey,
     graben,
     spisergasse,
+    streetPeople,
     people,
     rail,
     roadTraffic,

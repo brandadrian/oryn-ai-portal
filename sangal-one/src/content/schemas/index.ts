@@ -31,6 +31,7 @@ import { sounds } from './sounds';
 import { start } from './start';
 import { station } from './station';
 import { streetHouses } from './houses';
+import { streetPeople } from './street-people';
 import { talk } from './talk';
 import { underpasses } from './underpasses';
 import { voices } from './voices';
@@ -44,6 +45,7 @@ export const schemas = {
   'old-town-shops': oldTownShops,
   'road-traffic': roadTraffic,
   'road-vehicles': roadVehicles,
+  'street-people': streetPeople,
   abbey,
   blumenbergplatz,
   bridges,

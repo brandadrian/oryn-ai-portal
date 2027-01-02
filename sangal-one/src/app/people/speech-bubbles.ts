@@ -24,6 +24,23 @@ const SHOW_SECONDS = 2.6;
 const HEAD_HEIGHT = 2.15;
 const EDGE = 0.95;
 
+/** Shows a line above a figure of a scene. If all bubbles are busy, a passer-by loses theirs. */
+export function showBubble(
+  bubbles: readonly Bubble[],
+  owner: BubbleOwner,
+  text: string,
+  milliseconds: number,
+): void {
+  const bubble =
+    bubbles.find(({ p: speaker }) => speaker === owner) ??
+    bubbles.find(({ p: speaker }) => !speaker) ??
+    bubbles.find(({ own }) => !own);
+  if (!bubble) return;
+  bubble.p = owner;
+  bubble.end = performance.now() + milliseconds;
+  bubble.d.textContent = text;
+}
+
 /** The few speech bubbles of the game: a bubble is free while it has no owner. */
 export class SpeechBubbles {
   readonly bubbles: Bubble[];

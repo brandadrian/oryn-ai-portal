@@ -939,6 +939,23 @@ Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked o
 
 Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
 
+### <a id="proposed-fr-122"></a>FR-122 Cars as in reality
+
+Status: **Proposed** on 2 January 2027.
+
+Why: Adrian wants buses and cars to look more real, with windows. Buses are [FR-087](#proposed-fr-087). Cars are still simple shapes with painted windows. Only 2027. Extends [FR-035](#fr-035).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Driving and parked cars use several shapes: small car, hatchback, saloon, estate, SUV and van. They carry no brand sign and copy no particular model. | Picture of all shapes side by side |
+| 2 | Bodies are rounded, with see-through tinted windows, and seats and a steering wheel behind them. A driving car has a driver. | Picture from outside |
+| 3 | Wheels have tyre, rim and wheel arch and turn while driving. | Browser test, picture |
+| 4 | Head lights, tail lights, indicators, mirrors and number plate are there. | Picture from front and back |
+| 5 | The colours stay the mix seen on local roads ([FR-035](#fr-035)). The own car keeps its colour and plate. | Picture |
+| 6 | Near the player a car is shown in full, far away and on a phone in a simpler form. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
+| 7 | One sample car comes first. The other shapes follow after Adrian has confirmed the look. | Adrian looks at the sample |
+| 8 | Shapes and pictures are made by our own scripts, no foreign model or picture. | Review of the source list |
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |

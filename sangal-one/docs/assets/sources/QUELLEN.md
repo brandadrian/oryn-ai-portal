@@ -154,6 +154,7 @@ These photos were only looked at to choose colours, oriels and windows in `src/c
 ## People models of 2027 (FR-089)
 
 Base body, shape changes, skeleton and skin weights: [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2), assets under [CC0](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md), commit 3527e72 of 1 January 2027. Clothes, hair, faces and pictures are made by `tools/models/build_people.py`, also for the player's figures Saba and Ueli. No photo was used. Looked at on 2 January 2027.
+Base body, shape changes, skeleton and skin weights: [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2), assets under [CC0](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md), commit 3527e72 of 1 January 2027. Clothes, hair, faces and pictures are made by `tools/models/build_people.py`. Looked at on 2 January 2027. `people/seated.glb` and its picture are made from these figures by `tools/models/seated_people.py`.
 
 Plants and animals ([FR-104](../software-requirements-specification.md#proposed-fr-104)): facts and proposed models in [flora-and-fauna.md](flora-and-fauna.md).
 
@@ -169,6 +170,9 @@ Shapes and pictures in `public/assets/models/2027/bus/` are made by our own scri
 ## Sample car of 2027 (FR-122)
 
 Shape and picture in `public/assets/models/2027/car/` are made by our own script `tools/models/car.py`. A compact hatchback of no particular make, no foreign picture or model.
+Shape and picture in `public/assets/models/2027/car/` are made by our own script `tools/models/car.py`. Five cars, two vans and a small lorry of no particular make, no foreign picture or model.
+
+Shapes and picture in `public/assets/models/2027/train/` are made by our own script `tools/models/trains.py`: SBB FV-Dosto, Thurbo GTW, SOB Traverso and the Stadler Tango of the Appenzeller Bahnen. Photos on Wikimedia Commons served only to compare shape and colours. Names are written, no logo file is used.
 
 ## Small things on the streets (FR-089 12, 2027)
 

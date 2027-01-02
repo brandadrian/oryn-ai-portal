@@ -56,7 +56,7 @@ def picture():
     for row in range(GLASS_FROM, SIZE):
         sky = max(0.0, 1 - (row - GLASS_FROM) / 280)
         draw.line([(0, row), (SIZE, row)],
-                  (int(30 + 90 * sky), int(46 + 106 * sky), int(58 + 118 * sky), int(125 + 55 * sky)))
+                  (int(30 + 90 * sky), int(46 + 106 * sky), int(58 + 118 * sky), int(74 + 40 * sky)))
     image.save(FOLDER / "car.webp", quality=92, method=6, exact=True)
 
 
@@ -131,7 +131,9 @@ def configure(name):
     values = dict(NAME=name, SECTIONS=tuple(sections), START=start, FRONT=front, BACK=back, W=w, BELT=belt,
                   COWL=cowl, GLASS_Y=glass, SIDE_WINDOWS=windows, ROOF_Y=roof_y, WHEEL_R=c["r"], GLASS_TOP=roof,
                   ARCH=c["r"] + 0.07, AXLES=(front - c["axle"], back + c["rear"]), CLOSED=closed,
-                  BOX=c.get("box"), SEAT_UP=max(0.0, belt - 0.95) * 0.9)
+                  BOX=c.get("box"), SEAT_UP=(up := max(0.0, belt - 0.95) * 0.9),
+                  # Low enough that the head of the driver stays below the roof
+                  SEAT_TOP=min(0.64 + up, roof - 0.94))
     globals().update(values)
 
 
@@ -341,7 +343,7 @@ def outside(trim, lamp, detail):
 def seats(trim):
     up, seat_y = SEAT_UP, COWL - 1.21
     for x in (-0.40, 0.40):
-        trim.soft_box("seat", (x, seat_y, 0.56 + up), (0.50, 0.50, 0.16), 0.06)
+        trim.soft_box("seat", (x, seat_y, SEAT_TOP - 0.08), (0.50, 0.50, 0.16), 0.06)
         trim.soft_box("seat", (x, seat_y - 0.31, 0.91 + up), (0.48, 0.14, 0.66), 0.06)
         trim.soft_box("seat", (x, seat_y - 0.36, 1.30 + up), (0.26, 0.10, 0.17), 0.04)
     bench = max(seat_y - 0.98, ROOF_Y[0] + 0.12)
@@ -350,7 +352,7 @@ def seats(trim):
         trim.soft_box("seat", (0, bench - 0.30, 0.96 + up), (2 * W - 0.40, 0.16, 0.60), 0.07)
 
 
-def inside(trim, driver):
+def inside(trim):
     up, seat_y = SEAT_UP, COWL - 1.21
     rear = max(GLASS_Y[0], BACK + 0.2)
     trim.soft_box("floor", (0, (rear + COWL - 0.1) / 2, 0.34 + up), (2 * W - 0.26, COWL - 0.1 - rear, 0.06), 0.02)
@@ -364,15 +366,6 @@ def inside(trim, driver):
     for a, b in zip(ring, ring[1:]):
         trim.tube("black", a, b, 0.019, 5)
     trim.tube("black", (-0.40, wheel_y, 0.93 + up), (-0.40, wheel_y + 0.25, 0.84 + up), 0.028)
-    # The driver sits on the left, hands on the wheel
-    driver.soft_box("shirt", (-0.40, seat_y - 0.10, 0.88 + up), (0.40, 0.24, 0.52), 0.10)
-    driver.soft_box("skin", (-0.40, seat_y - 0.07, 1.26 + up), (0.20, 0.22, 0.24), 0.08)
-    driver.soft_box("hair", (-0.40, seat_y - 0.10, 1.37 + up), (0.22, 0.23, 0.10), 0.045)
-    for side in (-1, 1):
-        elbow = (-0.40 + side * 0.25, seat_y + 0.20, 0.86 + up)
-        driver.tube("shirt", (-0.40 + side * 0.21, seat_y - 0.08, 1.03 + up), elbow, 0.052)
-        driver.tube("skin", elbow, (-0.40 + side * 0.17, wheel_y - 0.04, 0.95 + up), 0.033)
-        driver.tube("dark", (-0.40 + side * 0.1, seat_y - 0.06, 0.66 + up), (-0.40 + side * 0.12, seat_y + 0.44, 0.68 + up), 0.08)
 
 
 # ---------- Export ----------
@@ -386,12 +379,14 @@ def build(name):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     near, far, parked = empty("near"), empty("far"), empty("parked")
 
-    full = meshes_of("paint", "trim", "glass", "lamp", "driver")
+    full = meshes_of("paint", "trim", "glass", "lamp")
     body(full, detail=True)
     frames(full["paint"], full["trim"])
     arches(full["trim"])
     outside(full["trim"], full["lamp"], detail=True)
-    inside(full["trim"], full["driver"])
+    inside(full["trim"])
+    # The driver sits on the left, hands on the wheel and the head below the roof
+    empty("driver", near, (-0.40, COWL - 1.19, SEAT_TOP - 0.03))
     for key, mesh in full.items():
         mesh.to_object(key, near, smooth=key == "paint")
 

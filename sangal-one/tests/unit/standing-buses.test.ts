@@ -68,7 +68,7 @@ const spots = [0, 50].map((x) => ({ at: [x, 0, 0] as [number, number, number], t
 const createBuses = (hasExtras: boolean) =>
   new StandingBuses(
     {
-      front: modelOf(['body', 'glass', 'lamp', 'extras', 'driver']),
+      front: modelOf(['body', 'glass', 'lamp', 'extras']),
       tail: modelOf(['body', 'glass', 'lamp']),
     },
     { hasExtras, near: 70 },
@@ -116,4 +116,27 @@ test('the current collectors are there in both forms', () => {
       );
   };
   expect(verticesOf(true)).toEqual(verticesOf(false).map((count) => count + 24));
+});
+
+test('every waiting bus has its own seats, on a phone only for the driver', () => {
+  const seatsWith = (hasExtras: boolean) => {
+    const front = modelOf(['body']);
+    for (const name of ['driver', 'seat-0']) {
+      const seat = new Group();
+      seat.name = name;
+      seat.position.z = -2;
+      front.getObjectByName('near')?.add(seat);
+    }
+    const standing = new StandingBuses({ front, tail: modelOf(['body']) }, { hasExtras, near: 70 });
+    const seats = standing.create(spots).levels[0]?.object.children.filter(({ name }) => name) ?? [];
+    return seats.map(({ name, position }) => [name, position.x, Math.round(position.z * 10) / 10]);
+  };
+  // The middle of the front part lies 4.4 m before the middle of the bus
+  expect(seatsWith(true)).toEqual([
+    ['driver', -25, -6.4],
+    ['seat-0', -25, -6.4],
+    ['driver', 25, -6.4],
+    ['seat-0', 25, -6.4],
+  ]);
+  expect(seatsWith(false).map(([name]) => name)).toEqual(['driver', 'driver']);
 });

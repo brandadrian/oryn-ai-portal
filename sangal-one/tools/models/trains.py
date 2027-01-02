@@ -19,7 +19,7 @@ import bpy
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).parent))
-from vehicle_mesh import Mesh, empty  # noqa: E402
+from vehicle_mesh import Mesh, empty, seats as seat_places  # noqa: E402
 
 FOLDER = Path(__file__).resolve().parents[2] / "public/assets/models/2027/train"
 
@@ -74,7 +74,7 @@ def picture():
     for row in range(GLASS_FROM, GLASS_TO):
         sky = max(0.0, 1 - (row - GLASS_FROM) / 260)
         draw.line([(0, row), (SIZE, row)],
-                  (int(28 + 80 * sky), int(40 + 98 * sky), int(50 + 110 * sky), int(120 + 40 * sky)))
+                  (int(28 + 80 * sky), int(40 + 98 * sky), int(50 + 110 * sky), int(92 + 40 * sky)))
     font = ImageFont.truetype("DejaVuSans-Bold.ttf", 76)
     for i, (name, (letters, ground)) in enumerate(SIGNS.items()):
         top = SIGN_TOP + i * SIGN_HIGH
@@ -98,7 +98,7 @@ def row(low, high, first, last, wide, gap):
 
 STYLES = {
     "dosto": dict(
-        height=4.55, bottom=0.34, floors=(0.62, 2.55), seat="seat", body="white",
+        height=4.55, bottom=0.34, floors=(0.50, 2.38), seat="seat", body="white",
         width=((0.34, 1.30), (0.60, 1.38), (1.00, 1.40), (3.00, 1.40), (3.70, 1.29), (4.15, 1.05), (4.40, 0.74), (4.55, 0.40)),
         nose=((0.34, 0.45), (0.80, 0.05), (1.20, 0.0), (1.80, 0.08), (2.20, 0.28), (3.60, 1.05), (4.15, 1.55), (4.40, 2.1), (4.55, 3.0)),
         heights=(0.34, 0.60, 0.95, 1.10, 1.20, 1.50, 1.80, 2.15, 2.35, 2.60, 3.00, 3.10, 3.40, 3.70, 3.82, 4.15, 4.40, 4.55),
@@ -581,17 +581,13 @@ def head(body, lamp):
                   [(0, (top + 98) / SIZE), (right, (top + 98) / SIZE), (right, (top + 2) / SIZE), (0, (top + 2) / SIZE)])
 
 
-def person(mesh, x, y, z, shirt):
-    mesh.soft_box(shirt, (x, y, z + 0.72), (0.40, 0.24, 0.52), 0.09)
-    mesh.soft_box("skin", (x, y + 0.02, z + 1.12), (0.19, 0.21, 0.24), 0.07)
-    mesh.soft_box("hair", (x, y - 0.01, z + 1.22), (0.21, 0.22, 0.10), 0.04)
-
-
 CAB_FLOOR = {"dosto": 1.60, "traverso": 1.20, "gtw": 1.10, "tango": 0.75}
 DRIVER = {"dosto": 3.1, "traverso": 3.1, "gtw": 3.1, "tango": 1.9}  # behind the front
 
 
-def inside(mesh, people):
+def inside(mesh):
+    """Returns the seats that are taken."""
+    taken = []
     last = HALF - ((2.9 if STYLE == "tango" else 4.2) if CAB else 0.5)
     for deck, floor in enumerate(S["floors"]):
         wide = curve(S["width"], floor + 0.5) - 0.06
@@ -614,8 +610,7 @@ def inside(mesh, people):
                     mesh.box(S["seat"], (x, y + facing * 0.10, floor + 0.42), (seat_wide, 0.46, 0.14))
                     mesh.box(S["seat"], (x, y - facing * 0.16, floor + 0.80), (seat_wide, 0.11, 0.72))
                     if (number * 3 + deck + (side > 0)) % 7 == 0:
-                        shirts = ("shirt", "wine", "ochre", "green")
-                        person(people, x + 0.22 * side, y + facing * 0.05, floor, shirts[number % 4])
+                        taken.append((x + 0.22 * side, y + facing * 0.04, floor + 0.46, facing > 0))
             number += 1
             y += 1.0
     if CAB:
@@ -626,6 +621,7 @@ def inside(mesh, people):
         mesh.box("wall", (0, HALF - 4.15 + room * 1.3, 2.0 - room * 0.3), (2.0, 0.05, 1.9))
         mesh.box("seat", (0, y, floor + 0.45), (0.52, 0.5, 0.14))
         mesh.box("seat", (0, y - 0.26, floor + 0.86), (0.50, 0.12, 0.78))
+    return taken
 
 
 def continue_floor(mesh, wide):
@@ -663,11 +659,11 @@ def build(name):
     configure(name)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     near, far = empty("near"), empty("far")
-    full = {key: Mesh() for key in ("body", "glass", "inside", "lamp", "people", "driver", "pantograph", "yellow",
+    full = {key: Mesh() for key in ("body", "glass", "inside", "lamp", "pantograph", "yellow",
                                 "lamp-front", "lamp-tail", "pan-up", "pan-down")}
     shell(full, True)
     around(full["body"], full["lamp"], True)
-    inside(full["inside"], full["people"])
+    seat_places(inside(full["inside"]), empty("people", near))
     if STYLE == "tango":
         tango_strip(full["yellow"])
         if CAB:
@@ -675,7 +671,7 @@ def build(name):
     elif not CAB:
         pantograph(full["pantograph"])
     if CAB:
-        person(full["driver"], 0, HALF - DRIVER[STYLE], CAB_FLOOR[STYLE], "shirt")
+        empty("driver", near, (0, HALF - DRIVER[STYLE] - 0.02, CAB_FLOOR[STYLE] + 0.49))
     for key, mesh in full.items():
         if mesh.faces:
             mesh.to_object(key, near, smooth=key == "body")
@@ -689,7 +685,7 @@ def build(name):
     totals = []
     for root in (near, far):
         total = 0
-        for obj in root.children_recursive:
+        for obj in (o for o in root.children_recursive if o.type == "MESH"):
             obj.data.calc_loop_triangles()
             total += len(obj.data.loop_triangles)
         totals.append(total)

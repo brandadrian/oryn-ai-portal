@@ -12,8 +12,9 @@ function fetchPlaces(){loading||=fetch('data/2027/search.json').then(r=>r.ok?r.j
 for(let [name,kind,X,Z] of l)if(X>w+150&&X<e-150&&Z>n+150&&Z<s-150)all.push({p:[name,kind,X,Z,X,Z],key:plain(name),more:plain(name+' '+kind),rank:kind=='Strasse'?2:kind=='Bushaltestelle'||kind=='Parkplatz'?3:1});show()}).catch(()=>loading=null)}
 function show(){let words=plain(field.value).split(' ').filter(Boolean),on=words.length>0,list=archive.querySelectorAll('h3,nav');for(let e of list)if(e!=found)e.hidden=on
 found.hidden=!on;none.hidden=true;found.replaceChildren();if(!on)return
-let q=words.join(' '),hits=all.filter(e=>words.every(w=>(' '+e.more).includes(' '+w)||w.length>2&&e.more.includes(w))).map(e=>({e,s:e.rank*10+(e.key==q?0:e.key.startsWith(q)?2:(' '+e.key).includes(' '+q)?5:e.rank?12:6)+Math.min(8,hypot(e.p[2]-x,e.p[3]-z)/700)})).sort((a,b)=>a.s-b.s).slice(0,18)
-for(let {e} of hits)found.append(spotButton(e.p));none.hidden=hits.length>0}
+let q=words.join(' '),hits=all.filter(e=>words.every(w=>(' '+e.more).includes(' '+w)||w.length>2&&e.more.includes(w))).map(e=>({e,s:e.rank*10+(e.key==q?0:e.key.startsWith(q)?2:(' '+e.key).includes(' '+q)?5:e.rank?12:plain(e.p[1]).includes(q)?6:13)+Math.min(8,hypot(e.p[2]-x,e.p[3]-z)/700)})).sort((a,b)=>a.s-b.s).slice(0,18)
+// Bei Läden mit gleichem Namen hilft die Entfernung
+for(let {e} of hits){let b=spotButton(e.p);if(e.rank){let d=hypot(e.p[2]-x,e.p[3]-z);b.lastChild.textContent+=', '+(d<950?Math.round(d/10)*10+' m':(d/1000).toFixed(1).replace('.',',')+' km')}found.append(b)};none.hidden=hits.length>0}
 field.oninput=show;field.onfocus=fetchPlaces
 // Tippen steuert nicht die Spielfigur; Enter springt zum ersten Treffer
 for(let t of ['keydown','keyup'])field.addEventListener(t,e=>{e.stopPropagation();if(t=='keydown'&&e.key=='Enter')found.querySelector('button')?.click()})

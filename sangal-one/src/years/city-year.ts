@@ -5,6 +5,7 @@ import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
 import type { DistrictStreetsContent } from '../content/schemas/district-streets';
 import type { DaylightContent } from '../content/schemas/daylight';
+import type { DoenerContent } from '../content/schemas/doener';
 import type { DreiweierenContent } from '../content/schemas/dreiweieren';
 import type { HotspotsContent } from '../content/schemas/hotspots';
 import type { LoadingContent } from '../content/schemas/loading';
@@ -107,6 +108,7 @@ export interface YearContent {
   /** Former bank at the station square */
   tibits?: TibitsContent;
   kantonalbank?: KantonalbankContent;
+  doener?: DoenerContent;
   bridges?: BridgesContent;
   oldTownFurniture?: OldTownFurnitureContent;
   streetThings?: StreetThingsContent;

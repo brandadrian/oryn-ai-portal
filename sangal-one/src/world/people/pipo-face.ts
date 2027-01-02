@@ -59,16 +59,21 @@ function paintSmile(pen: Context, fill: Fill) {
   }
 }
 
-/** A painted face that belongs to nobody. `shape` is the plain face that all figures share. */
-export function createPipoFace(shape: BufferGeometry): [BufferGeometry, Material] {
+/** A copy of the face with its picture laid on from the front. */
+export function showPictureFromFront(shape: BufferGeometry): BufferGeometry {
   const geometry = shape.clone();
   const { uv, position } = geometry.attributes;
   if (uv && position)
     for (let i = 0; i < uv.count; i++)
       uv.setXY(i, 0.5 + position.getX(i) * 0.94, 0.5 + position.getY(i) * 0.98);
+  return geometry;
+}
+
+/** A painted face that belongs to nobody. `shape` is the plain face that all figures share. */
+export function createPipoFace(shape: BufferGeometry): [BufferGeometry, Material] {
   const picture = paintTexture(256, 256, (pen, fill) => {
     paintSkin(pen, fill);
     paintSmile(pen, fill);
   });
-  return [geometry, createSurface(picture)];
+  return [showPictureFromFront(shape), createSurface(picture)];
 }

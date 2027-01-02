@@ -121,7 +121,9 @@ function moveSun(): void {
 
 function describePlayer(): StatusTexts {
   const { targets: stops }: { targets: readonly TourStop[] } = parts.player;
-  const name = nameOfPlayerPlace(game, parts.shapes.roads, stops, parts.districts.districtStreet);
+  const name =
+    parts.decks.levelOn?.name ??
+    nameOfPlayerPlace(game, parts.shapes.roads, stops, parts.districts.districtStreet);
   const speed = game.drive ? game.v : null;
   if (game.exploring) return describeExploring(name, speed);
   game.idx = nextStopOf(stops, game.idx, game);

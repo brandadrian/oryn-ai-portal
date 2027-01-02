@@ -9,6 +9,7 @@ import pipoGreeting from '../../content/2027/pipo-greeting.json';
 import menus from '../../content/shared/menus.json';
 import models from '../../content/2027/models.json';
 import sounds from '../../content/2027/sounds.json';
+import doener from '../../content/2027/doener.json';
 import dreiweieren from '../../content/2027/dreiweieren.json';
 import type { SignsContent } from '../../content/schemas/signs';
 import signs from '../../content/2027/signs.json';
@@ -114,6 +115,7 @@ export const year: CityYear = {
     // The JSON import widens pairs and words, the content check has checked them
     signs: signs as unknown as SignsContent,
     south,
+    doener,
     dreiweieren,
     stadium,
     oldTownShops,

@@ -1,4 +1,4 @@
-# Interiors (FR-115, FR-118)
+# Interiors (FR-115, FR-118, FR-133)
 
 Looked up on 2 January 2027. No picture was copied. The floor plan of the Grabenhalle was viewed; the website has no photo of the outside.
 
@@ -34,3 +34,14 @@ Outside: `src/world/places/old-town/market-square/bohl9.ts`. Unknown: floors, la
 | Open to visitors outside services and concerts | [kathsg.ch](https://kathsg.ch/ueber-uns/standorte/kathedrale/besichtigungen/) | good |
 
 Unknown: inner measures (take the footprint the game already loads), which door visitors use today.
+
+## Haus des Döners, Spisergasse 41
+
+| Fact | Source | Certainty |
+|---|---|---|
+| Address Spisergasse 41, German franchise, described as its first branch in Switzerland | [neueroeffnung.info](https://www.neueroeffnung.info/st-gallen/haus-des-doeners_236) | good, address also in the next source |
+| Opened on 5 October 2026, long queue | [headtopics, summary of a Tagblatt article](https://ch.headtopics.com/news/doner-fur-funf-rappen-haus-des-doners-eroffnet-in-88483562) | good, the article itself was not readable |
+| Sells Döner, wraps, boxes, plates, nuggets and falafel | neueroeffnung.info | one source |
+| Another branch, in Bremen: large counter at the entrance, black walls, wooden floor, subdued light, plastic hanging plants, armchairs | [Weser Report](https://weserreport.de/2026/04/events/restauranttests/gastrotest/gastrotest-imhaus-des-doeners/) | good for Bremen, only a guess for St. Gallen |
+
+In the game: house `404540461` (Spisergasse 41, 43) in `src/content/2027/spisergasse.json`. Unknown: front, size, layout and look inside in St. Gallen; no picture of it was found.

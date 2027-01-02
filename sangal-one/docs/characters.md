@@ -43,6 +43,7 @@ Each year is its own module ([ADR 0020](adr/0020-one-module-per-year.md), [NFR-0
 | [Walti](#walti) | Regular at the sausage stand | Marktplatz | FR-102 |
 | [Köbi](#koebi) | Street musician | Bärenplatz | FR-113 |
 | [Mirko](#mirko) | Street musician | Marktplatz, Vadian | FR-123 |
+| [The Döner man](#doener-man) | Serves at the Haus des Döners | Spisergasse 41 | FR-133 |
 | [The man with the «Stutz»](#the-man-with-the-stutz) | Passer-by | City centre | FR-053 |
 | [The man with the dog](#the-man-with-the-dog) | Homeless man, planned | Station, Marktplatz | FR-084 |
 | [Sales guy](#sales-guy) | Parody, phone contact | University terrace | FR-058, FR-069, FR-074 |
@@ -318,6 +319,37 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 | Player stays until the end of a tune | «Hvala, merci vilmol!» |
 
 ---
+
+## <a id="doener-man"></a>The Döner man
+
+Status: confirmed by Adrian on 2 January 2027. Built: looks, one greeting, working at the counter. **Planned:** everything else.
+
+**Role:** Runs the Haus des Döners in the game. Invented, without any relation to the real owners of the shop. He has no name.
+
+**Looks**
+- 1.78 m, sturdy.
+- Short brown hair, clean-shaven, painted laughing face that belongs to nobody.
+- Black T-shirt (`#1f1f1f`), dark red apron (`#8e2f2a`), black cap without lettering.
+- **Recognised by:** the apron, the wide smile, the raised hand when somebody comes in.
+
+**Nature and behaviour:** always in a good mood. Calls everybody «Chef», whoever it is. Never annoyed, never pushy. No cliché about his origin, no accent played for laughs.
+
+**Triggers and reactions**
+
+| Trigger | Reaction |
+|---|---|
+| The player comes in | Raises his hand and greets, once per visit |
+| The player orders | Asks for the kind, cuts meat from the spit, hands the Döner over |
+| The player leaves | Says goodbye, also without an order |
+| Nobody is at the counter | Sharpens the knife, wipes the counter, turns to the spit |
+
+**Voice and way of speaking:** generated voice of his own, warm, lively, St. Gallen dialect.
+
+**Typical lines**
+- Greeting: «Hoi Chef! Schö bisch do!», «Sali Chef, chum ine!», «Chef! Du chunsch grad richtig!», «Hoi Chef, hüt gsehsch guet us!», «Ah, de Chef persönlich!», «Hunger, Chef? Do bisch richtig!»
+- Order: «Was dörfs si, Chef?», «Füf Minute? Nei Chef, füf Sekunde!»
+- Handing over: «Bitte sehr, Chef. En Guete!», «Extra vill dri, Chef!»
+- Goodbye: «Tschau Chef, bis morn!», «Mach's guet, Chef!»
 
 ## The man with the «Stutz»
 

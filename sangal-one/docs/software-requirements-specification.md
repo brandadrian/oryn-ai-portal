@@ -182,6 +182,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-137"></a>FR-137 | Market crier, chestnut seller and Pipo's greeting | In 2027 Pipo greets at every start of the game. A Magenbrot crier and a chestnut seller are postponed. Checks: [detail](#proposed-fr-137). | Could | S-01 | UC-01 |
 | <a id="fr-136"></a>FR-136 | Museum quarter as in reality | In 2027 the Kantonsschule am Burggraben, the theatre, the Tonhalle, the museums and the Stadtpark look close to the real ones, also from a few metres away. Checks: [detail](#proposed-fr-136). | Should | S-01 | UC-01, UC-05 |
 | <a id="fr-138"></a>FR-138 | Olma grounds on a normal day | In 2027 the Olma grounds look as they do outside the fair: halls, forecourts, paths, trees, fences and signs, without people or stalls. Checks: [detail](#proposed-fr-138). | Should | S-01 | UC-01, UC-05 |
+| <a id="fr-133"></a>FR-133 | Haus des Döners | In 2027 the player walks into the Haus des Döners at Spisergasse 41, orders a Döner from an always cheerful man who calls everybody «Chef», and eats it. Checks: [detail](#proposed-fr-133). | Should | S-01 | UC-01, UC-05 |
 
 ## Non Functional Requirements
 
@@ -213,6 +214,7 @@ The figures of the game are described in [characters.md](characters.md), an appe
 | Pipo | Rega spotter, phone contact | 2027 | FR-052, FR-069, FR-075, FR-080, FR-137 | [Pipo](characters.md#pipo) |
 | Wurst-Trudi | Bratwurst seller, phone contact | 2027 | FR-068, FR-069 | [Wurst-Trudi](characters.md#wurst-trudi) |
 | Walti | Regular at the sausage stand | 2027 | [FR-102](#fr-102) | [Profile](characters.md#walti) |
+| The Döner man | Serves at the Haus des Döners | 2027 | [FR-133](#fr-133) | [Profile](characters.md#doener-man) |
 | The man with the «Stutz» | Passer-by | 2027 | FR-053 | [Profile](characters.md#the-man-with-the-stutz) |
 | The man with the dog | Homeless man, planned | 2027 | [FR-084](#fr-084) | [Profile](characters.md#the-man-with-the-dog) |
 | Sales guy | Parody, phone contact | 2027 | FR-058, FR-069, FR-074 | [Sales guy](characters.md#sales-guy) |
@@ -1685,6 +1687,40 @@ Why: Adrian asked on 2 January 2027 for more life through voices: somebody who c
 | 9 | The call «Hoi mitänaaaand» of [FR-052](#fr-052) stays, but never follows the greeting directly. | Unit test | Built |
 | 10 | Voices are made with the free voice generator of the game, never after a real person, and sounds are CC0, CC BY with the author named or own ([NFR-005](#nfr-005)). They follow the volume settings ([FR-054](#fr-054)) and never start before the first input. | Check of the source list, unit test | Built for the greeting |
 | 11 | Both figures look like the new people of [FR-089](#proposed-fr-089). | Picture, Adrian compares | Postponed |
+### <a id="proposed-fr-133"></a>FR-133 Haus des Döners
+
+Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. The sample is built, the rest is not. Order of work and tests: [plan-031](plan/plan-031-haus-des-doeners.md).
+
+Why: Adrian asked on 2 January 2027: «mach noch haus der döners in der spisergasse möglichst realistisch, man kann rein und einen döner bestellen. der inhaber ist immer gut gelaunt und begrüsst jeden mit "Chef"». Figure: [the Döner man](characters.md#doener-man). Facts and sources: [interiors.md](assets/sources/interiors.md#haus-des-döners-spisergasse-41). Only 2027.
+
+Before: the house Spisergasse 41/43 with its colour and the shop name as a sign, the front painted and closed.
+
+Relation to other requirements: this is one shop of [FR-016](#fr-016). [FR-118](#proposed-fr-118) keeps all other interiors for later, Adrian asked for this one now.
+
+| 1 | The shop is on the ground floor of Spisergasse 41. It has a real shop window with glass through which the inside is seen, an open door and the name «Haus des Döners» as plain lettering. The neighbouring shops and the upper floors stay as they are. | Picture from the lane, Adrian compares |
+| 2 | The player walks through the door and out again without a loading screen and without getting stuck. The camera stays inside the room and does not show the back of walls. | Browser test on PC and phone |
+| 3 | Inside there are a counter near the entrance, a turning Döner spit with a glowing grill, a display with salad and sauces, a menu board, at least three tables with chairs, lamps and hanging plants, black walls and a wooden floor. | Picture |
+| 4 | Two to four guests sit at the tables or wait at the counter. They leave the way from the door to the counter free. | Picture, browser test |
+| 5 | The man behind the counter greets the player once per visit when they come in, and always with «Chef». The same greeting goes to every player figure. He has at least six greetings in turn and never uses the same one twice in a row. Voice and speech bubble. | Unit test, Adrian listens |
+| 6 | At the counter the game offers «E Döner bstelle». He asks «Was dörfs si, Chef?», and the player picks one of three: «Mit allem», «Ohni Zwieble» or «Mit Scharf». It costs nothing, as the Glace of [FR-110](#proposed-fr-110). | Browser test on PC and phone |
+| 7 | He cuts meat from the spit and hands the Döner over within 4 seconds, with «Bitte sehr, Chef. En Guete!» or another line. | Browser test |
+| 8 | The figure holds the Döner in its hand, it gets smaller with the bites and is eaten within 30 seconds, while walking inside and outside is possible. Water or a vehicle ends it. There is one hand: with a Glace or something from Kiosk Georg in it, nothing can be ordered, and the other way round. | Unit test |
+| 9 | When the player leaves, he calls a goodbye with «Chef». He is never annoyed, also if nothing is ordered. | Unit test, review of the lines |
+| 10 | Quiet sounds inside: sizzling at the spit and a low murmur. The sounds of the lane are muffled. Own or free sounds, listed with their source. | Adrian listens |
+| 11 | The inside is loaded near the shop and removed when the player is far away. From a distance it costs no draw calls. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
+| 12 | The man is invented and has nothing of the real owners: no name, face or voice. No cliché about origin. No copied logo, menu, prices, packaging or advertising. Photos are only looked at ([NFR-005](#nfr-005)). | Review |
+| 13 | Nothing of it exists in 1910 ([NFR-013](#nfr-013)). Lines, kinds and menu board are content entries ([NFR-014](#nfr-014)). | `tools/test.sh years`, content check |
+
+Sample first: the front with the open door, the room with counter and spit, and the man with one greeting. Ordering, eating, guests, all lines and sounds follow after Adrian has confirmed the look.
+
+Not part of this: upper floors, kitchen, toilets, the neighbouring shops, money, opening hours, a mission.
+
+### Open questions for FR-133
+
+Decided by Adrian on 2 January 2027 as proposed. He sent no photo.
+
+| 1 | No picture of this front or of the inside was found. Does Adrian have one or two photos? | Without photos: inside like the described branch in Bremen (black walls, wooden floor, hanging plants), front plain and dark |
+| 2 | Three kinds to pick from, or one Döner with a single press? | Three: «Mit allem», «Ohni Zwieble», «Mit Scharf» |
 
 ## Assumptions and open issues
 

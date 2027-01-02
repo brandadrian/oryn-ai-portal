@@ -11,6 +11,7 @@ import { controls } from './controls';
 import { districtStreets } from './district-streets';
 import { credits } from './credits';
 import { daylight } from './daylight';
+import { doener } from './doener';
 import { dreiweieren } from './dreiweieren';
 import { espenmoos } from './espenmoos';
 import { football } from './football';
@@ -87,6 +88,7 @@ export const schemas = {
   controls,
   credits,
   daylight,
+  doener,
   dreiweieren,
   espenmoos,
   football,

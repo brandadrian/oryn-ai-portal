@@ -28,6 +28,7 @@ TABLE = [
  ('koebi', 'koebi_2', 'Merci fürs Zuelose!', 'Merssi fürs Zueloose!', 'thorsten_low', 0.86, 0.88),
  ('mirko', 'mirko_1', 'Zell mit: das goht uf sibe, nöd uf vier!', 'Zell mit! Das goot uf siibe, nööd uf vier!', 'thorsten_low', 1.04, 0.95),
  ('mirko', 'mirko_2', 'Hvala, merci vilmol!', 'Chwala, merssi vilmol!', 'thorsten_low', 1.04, 0.92),
+ ('doener', 'doener_1', 'Hoi Chef! Schö bisch do!', 'Hoi Scheff! Schöö bisch doo!', 'thorsten_low', 1.1, 0.9),
  ('sales', 'sales_1', 'Ich bin mega busy, lass mal connecten!', 'Ich bin meega bisi! Lass mal konnekten!', 'emotion:amused', 1.06, 1.0),
  ('sales', 'sales_2', 'Das sind easy multiple Hundert!', '[[das zɪnt ˈiːzi maltˈɪpəl hˈʊndərt!]]', 'emotion:amused', 1.06, 0.9),
  ('sales', 'sales_3', 'Sorry, i han grad en Call i de Pipeline.', '[[sˈɔri! iː han ɡrat ən kˈɔːl, ɪ də pˈaɪplaɪn.]]', 'emotion:amused', 1.06, 0.9),

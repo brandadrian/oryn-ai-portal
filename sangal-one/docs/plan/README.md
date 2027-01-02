@@ -38,6 +38,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-036](plan-036-olma-grounds.md) | Olma grounds on a normal day | Sample in progress |
 | [plan-033](plan-033-museum-quarter.md) | Museum quarter from the Kantonsschule to the Olma as in reality | Sample built, not yet seen by Adrian |
 | [plan-036](plan-036-olma-grounds.md) | Olma grounds on a normal day | Sample built, not yet seen by Adrian |
+| [plan-031](plan-031-haus-des-doeners.md) | Haus des Döners to walk into | Sample built, Adrian has not seen it yet |
 
 **Order of work** (Adrian, 2 January 2027): plan-005, then the training at Espenmoos ([FR-070](../software-requirements-specification.md#proposed-fr-070), [FR-082](../software-requirements-specification.md#proposed-fr-082)), the phone at the bottom right and the faster first load ([FR-095](../software-requirements-specification.md#proposed-fr-095)), then light and people with the Marktplatz as the sample, buses and trains, and after that the HSG.
 

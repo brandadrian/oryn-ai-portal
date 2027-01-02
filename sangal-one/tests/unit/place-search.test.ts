@@ -104,7 +104,7 @@ describe('known places', () => {
     expect(new Set(names).size).toBe(names.length);
   });
 
-  it.each(start.places)('the start place %s is one of them', (place) => {
+  it.each(start.places.map(({ name }) => name))('the start place %s is one of them', (place) => {
     expect(names).toContain(place);
   });
 

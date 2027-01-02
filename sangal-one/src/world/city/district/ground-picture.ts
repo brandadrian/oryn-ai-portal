@@ -15,15 +15,15 @@ import type { Context } from '../../rendering/canvas-texture';
 export const GROUND_COLORS: Record<string, string> = {
   paved: '#8b8880',
   gravel: '#8d857a',
-  grass: '#7d9a4c',
-  garden: '#86a054',
+  grass: '#4f8726',
+  garden: '#5c8e2e',
   sand: '#c6b48a',
   wood: '#5f7a3c',
   track: '#a85a44',
   pitch: '#6f9c45',
   water: '#5f8fa6',
 };
-const MEADOW_COLOR = '#98a465';
+const MEADOW_COLOR = '#6a9636';
 const YARD = { width: 3.2, color: '#a19b8e' };
 const STREAM_COLOR = '#6694a8';
 const SIDEWALK = { extra: 3.6, color: '#a7a196' };

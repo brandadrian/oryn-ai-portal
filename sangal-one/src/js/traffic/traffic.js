@@ -7,7 +7,7 @@ let g=c.getContext('2d',{willReadFrequently:true});g.scale(1/s,1/s);g.translate(
 for(let p of blocks){g.beginPath();for(let q of p)g.lineTo(q[0],q[1]);g.closePath();g.fill()}
 for(let [u,v,k] of [...collisions,...MONUMENTS]){g.beginPath();g.arc(u,v,Math.max(k,.3),0,7);g.fill()}
 let px=g.getImageData(0,0,w,h).data,d=GAP.d=new Float32Array(w*h)
-for(let j=0,n=0;j<h;j++)for(let i=0;i<w;i++,n++){let X=GAP.x+(i+.25)*s,Z=GAP.z+(j+.25)*s;d[n]=px[n*4+3]>60||measured&&(footprint(X,Z)||footprint(X+.25,Z)||footprint(X,Z+.25)||footprint(X+.25,Z+.25))?0:1e4}
+for(let j=0,n=0;j<h;j++)for(let i=0;i<w;i++,n++){let X=GAP.x+(i+.25)*s,Z=GAP.z+(j+.25)*s;d[n]=px[n*4+3]>60||(footprint(X,Z)||footprint(X+.25,Z)||footprint(X,Z+.25)||footprint(X+.25,Z+.25))?0:1e4}
 let q=Math.SQRT2;for(let pass of [1,-1]){let from=pass>0?0:w*h-1;for(let n=from;n>=0&&n<w*h;n+=pass){let i=n%w,b=d[n];if(i>0&&i<w-1){let m=n-pass*w;if(m>=0&&m<w*h)b=Math.min(b,d[m]+1,d[m-1]+q,d[m+1]+q);b=Math.min(b,d[n-pass]+1)}d[n]=b}}
 for(let n=0;n<d.length;n++)d[n]=Math.max(0,d[n]*s-.25)}
 

@@ -18,9 +18,9 @@ let t=V().set(r()-.5,r()-.5,r()-.5).cross(n).normalize(),b=V().crossVectors(n,t)
 n.y+=.35;n.normalize();let tilt=r()*.9-.45;b.addScaledVector(n,tilt).normalize()
 for(let [e,f] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]]){let p=c.clone().addScaledVector(t,e*s).addScaledVector(b,f*s);pos.push(p.x,p.y,p.z);nor.push(n.x,n.y,n.z);uv.push((e+1)/2,(f+1)/2)}}
 let g=new T.BufferGeometry;for(let [k,a,m] of [['position',pos,3],['normal',nor,3],['uv',uv,2]])g.setAttribute(k,new T.Float32BufferAttribute(a,m));return g}
-// Standorte: vermessen [x,z,Höhe,Kronenradius] oder geschätzt
+// Vermessene Standorte [x,z,Höhe,Kronenradius]
 function plantTrees(){
-let list=measured?measured.trees:[...trees.filter(([x,z])=>x>-340&&x<212&&z>-415&&z<262).map(([x,z])=>[x,z,8+rand()*5]),...[[-94,-184,13],[-77,-191,12],[-68,-181,13],[-121,-178,12],[-142,-165,11],[-156,-157,11],[-38,-198,10],[-26,-198,10],[-8,-198,10],[-42,-50,8],[-76,146,9],[-68,175,10],[-55,105,8],[-185,-184,10],[-209,-172,11]]].map(([x,z,h])=>[x,z,h,h*.34])
+let list=measured.trees
 let cells=new Map,r=dice(77),O=new T.Object3D,c=new T.Color
 for(let t of list){let k=Math.floor(t[0]/130)+','+Math.floor(t[1]/130)+','+Math.floor(r()*2);if(!cells.has(k))cells.set(k,[]);cells.get(k).push(t)}
 let crowns=[crownGeo(r),crownGeo(r)],trunk=new T.CylinderGeometry(.5,.8,1,7),bark=new T.MeshLambertMaterial({color:0x6b5a48})

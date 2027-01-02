@@ -7,12 +7,12 @@ if(drive)driveVehicle(dt,move,turn);else{let pace=key('ShiftLeft','ShiftRight')?
 if(push){walkTurn=atan2(touchMove[0],-touchMove[1]);a+=sin(walkTurn)*push*dt*1.1;v=push*pace}else{a+=turn*dt*1.78;v=move*pace}pitch=Math.max(-1,Math.min(1.45,pitch+dt*(key('KeyQ')-key('KeyZ'))))}
 let fromX=x,fromZ=z,X=x+sin(a+walkTurn)*v*dt,Z=z-cos(a+walkTurn)*v*dt;
 if(!drive){if(people.some(p=>p.group.visible&&hypot(X-p.group.position.x,Z-p.group.position.z)<.73&&hypot(X-p.group.position.x,Z-p.group.position.z)<hypot(x-p.group.position.x,z-p.group.position.z))){X=x;Z=z}if(!blocked(X,z))x=X;if(!blocked(x,Z))z=Z}
-if(wide)levelStep();lifeStep(dt);if(wide){districtStep(now);districtLife(dt)}
+levelStep();lifeStep(dt);districtStep(now);districtLife(dt)
 moveHero(dt,hypot(x-fromX,z-fromZ),move<0?PI:-walkTurn);placeCamera(dt,now-lastLook<1500)
 if(hypot(x-sx,z-sz)>42){sx=x;sz=z;sun.position.set(x+95,181+standY(),z+28);sun.target.position.set(x,standY(),z);R.shadowMap.needsUpdate=true}
-if(now-lastUI>100){lastUI=now;if(!wide||coreShown)facadeDetail()
+if(now-lastUI>100){lastUI=now;if(coreShown)facadeDetail()
 let nearest=Infinity,label='Altstadt';for(let [p,n] of roads)for(let [X,Z] of p){let l=hypot(x-X,z-Z);if(l<nearest){nearest=l;label=n}}
-if(wide&&(!inCore(x,z)||x>170||x< -290||z>205||z< -370)&&districtStreet(x,z))label=districtStreet(x,z)
+if((!inCore(x,z)||x>170||x< -290||z>205||z< -370)&&districtStreet(x,z))label=districtStreet(x,z)
 for(let [X,Z,N] of targets)if(hypot(X-x,Z-z)<14)label=N
 if(z>73&&z<132&&x>-65&&x<100)label='Klosterplatz'
 loc.textContent=label+'  ·  '+(drive?Math.round(Math.abs(v)*3.6)+' km/h':'Zu Fuss')

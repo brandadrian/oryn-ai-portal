@@ -27,10 +27,9 @@ let drawn=-1e9,waiting=false
 window.shadowTurn=now=>{if(!DETAIL.gap)return
 if(R.shadowMap.needsUpdate||waiting){if(now-drawn<DETAIL.gap){waiting=true;R.shadowMap.needsUpdate=false}else{drawn=now;waiting=false;R.shadowMap.needsUpdate=true}}}
 // Alles einmal zeichnen, auch was hinter der Kamera liegt: so sind Formen, Bilder und Programme schon auf der Grafikkarte, und beim ersten Blick hängt nichts
-if(wide){let culled=[];S.traverse(o=>{if(o.isMesh&&o.frustumCulled){culled.push(o);o.frustumCulled=false}});R.render(S,C);for(let o of culled)o.frustumCulled=true}
+{let culled=[];S.traverse(o=>{if(o.isMesh&&o.frustumCulled){culled.push(o);o.frustumCulled=false}});R.render(S,C);for(let o of culled)o.frustumCulled=true}
 // Figuren: batchCrowd rechnet nur die sichtbaren, die übrigen kosten so nichts
 // Die Szene selbst bewegt sich nie. Ohne diese Zeile würde jede Lage in jedem Bild neu gerechnet
 S.matrixAutoUpdate=false
 for(let p of [...people,hero])p.group.matrixWorldAutoUpdate=false
 }
-if(savedSpot&&!wide)[,x,z,a]=savedSpot

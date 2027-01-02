@@ -1,10 +1,5 @@
 // SANGAL ONE · Gemeinsame Bauteile: Mauerschatten, Blumen, Bildausschnitte, Storen
 // Weicher Schatten am Fuss der Mauer
-function wallShadow(x,z,u,v,dir){
-let a=atan2(z-v,u-x),l=hypot(u-x,v-z)
-function pt(t,y,d){return [x+(u-x)*t+d*sin(a)*dir,y,z+(v-z)*t+d*cos(a)*dir]}
-if(l>1.6)quad(shade,pt(0,.031,.01),pt(1,.031,.01),pt(1,.031,2.1),pt(0,.031,2.1),1,1)
-}
 let produce=mat(picture('produce'))
 let slat=new T.CylinderGeometry(.5,.5,1,10),leafGeo=new T.IcosahedronGeometry(.5,0)
 function floral(X,Z,y,a,len,d=.15){

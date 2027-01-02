@@ -9,7 +9,7 @@ let D=hypot(px-x,pz-z)
 // Fahrzeugen und der Spielfigur ausweichen
 if(D<55){let w=t>1?-1:1;evade(p,px,pz,w*(U-X)/L,w*(V-Z)/L,dt);px+=p.ox;pz+=p.oz;D=hypot(px-x,pz-z)}
 if(!drive&&D<1.1){px=x+(px-x)*1.1/(D||.01);pz=z+(pz-z)*1.1/(D||.01);D=1.1}
-group.visible=D<55&&!p.inside&&!(measured&&footprint(px,pz))&&!collisions.some(([u,v,k])=>Math.abs(u-px)<k&&Math.abs(v-pz)<k)&&hypot(px-C.position.x,pz-C.position.z)>.9
+group.visible=D<55&&!p.inside&&!footprint(px,pz)&&!collisions.some(([u,v,k])=>Math.abs(u-px)<k&&Math.abs(v-pz)<k)&&hypot(px-C.position.x,pz-C.position.z)>.9
 if(!group.visible)continue
 for(let c of group.children)if(c.userData.detail)c.visible=D<16
 group.position.set(px,ground(px,pz)+.026*Math.abs(cos(step))+(p.hop||0),pz)

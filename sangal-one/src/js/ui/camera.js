@@ -21,12 +21,11 @@ knee.rotation.x=hop?.95:1.25*swingLeg*Math.max(0,s*cos(stride))
 arm.rotation.x=hop?-.7:-.8*swingLeg*s*sin(stride)
 }}
 // Abstand, bei dem zwischen Figur/Auto und Kamera kein Hindernis steht
-const solidAt=solid
 function freeDistance(yaw,wanted){
-let r=.22,d=0,solid=wide?cameraSolid:solidAt
+let r=.22,d=0,solid=cameraSolid
 // Fassadenbilder und Vordächer stehen etwas vor der Wand, darum nach hinten mehr Abstand
 if(solid(x-sin(yaw)*.8,z+cos(yaw)*.8))return 0
-let shut=(X,Z)=>solid(X-sin(yaw)*.65,Z+cos(yaw)*.65)||solid(X-r,Z-r)||solid(X+r,Z-r)||solid(X-r,Z+r)||solid(X+r,Z+r)||collisions.some(([u,v,k])=>k>.5&&hypot(u-X,v-Z)<k+.15&&(!wide||sameLevel(u,v)))||fleet.some(o=>o!==ride&&!(ride&&o.front===ride)&&(!wide||sameHeight(o.y))&&Math.abs(o.x-X)<7&&Math.abs(o.z-Z)<7&&rectDistance(o,X,Z)<.25)
+let shut=(X,Z)=>solid(X-sin(yaw)*.65,Z+cos(yaw)*.65)||solid(X-r,Z-r)||solid(X+r,Z-r)||solid(X-r,Z+r)||solid(X+r,Z+r)||collisions.some(([u,v,k])=>k>.5&&hypot(u-X,v-Z)<k+.15&&sameLevel(u,v))||fleet.some(o=>o!==ride&&!(ride&&o.front===ride)&&sameHeight(o.y)&&Math.abs(o.x-X)<7&&Math.abs(o.z-Z)<7&&rectDistance(o,X,Z)<.25)
 while(d<wanted&&!shut(x-sin(yaw)*(d+.15),z+cos(yaw)*(d+.15)))d+=.15
 return Math.min(d,wanted)}
 function placeCamera(dt,dragging){
@@ -44,7 +43,7 @@ let d=camDistance,down=Math.min(pitch,-.1),tight=drive?0:1-d/3.8
 // Nah am Fahrzeug über das Dach schauen
 if(drive){let t=ride.type,near=Math.max(0,t.hl+1.3-d);C.position.set(x-sin(yaw)*d,Math.max(2.15+d*.23,Math.min(t.hgt+.9,2.15+d*.23+near)),z+cos(yaw)*d)}
 else C.position.set(x-sin(yaw)*d*cos(down),1.72+hop*.5+d*(.07-sin(down))+1.3*tight,z+cos(yaw)*d*cos(down))
-C.position.y=wide?cameraHeight(C.position.x,C.position.z,C.position.y+feet()):Math.max(C.position.y+ground(x,z),ground(C.position.x,C.position.z)+.6)
+C.position.y=cameraHeight(C.position.x,C.position.z,C.position.y+feet())
 C.rotation.set(pitch-.6*tight,-yaw,0,'YXZ');sky.position.copy(C.position)
 leafClear.value=d+(drive?ride.type.hl+.4:.5)
 hero.group.visible=!drive&&d>.3

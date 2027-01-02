@@ -1,12 +1,12 @@
 // SANGAL ONE · Quartiere rund um die Altstadt: Kacheln laden, Höhe, Hindernisse und Strassennamen
 // Dateiformat und Ablauf: docs/architecture/districts.md. Die Altstadt selbst bleibt in measured.js
-const districts=measured&&measured.index?{...measured.index,far:measured.far,farGrid:measured.index.far,tiles:new Map,known:new Map(measured.index.tiles.map(([i,j,n])=>[i+','+j,n]))}:null
+const districts={...measured.index,far:measured.far,farGrid:measured.index.far,tiles:new Map,known:new Map(measured.index.tiles.map(([i,j,n])=>[i+','+j,n]))}
 const SMALL_SCREEN=document.documentElement.classList.contains('touch')
 // Abstände in Metern: laden, wieder vergessen, feine Fassaden zeigen und wegräumen, Bäume und Hindernisse
 const VIEW=DETAIL.view
-if(districts)measured.districtsReady=true
+measured.districtsReady=true
 // Die Altstadt wird ausgeblendet, sobald sie weit weg ist
-const coreParts=districts?S.children.filter(o=>(o.isMesh||o.isGroup)&&o!==sky&&o!==floor):[];let coreShown=true
+const coreParts=S.children.filter(o=>(o.isMesh||o.isGroup)&&o!==sky&&o!==floor);let coreShown=true
 const coreSolids=collisions.length
 function tileKey(X,Z){let [x0,z0]=districts.origin,s=districts.tile;return Math.floor((X-x0)/s)+','+Math.floor((Z-z0)/s)}
 function inCore(X,Z){return X>=-345&&X<=225&&Z>=-415&&Z<=254}
@@ -14,7 +14,7 @@ function inCore(X,Z){return X>=-345&&X<=225&&Z>=-415&&Z<=254}
 function tileDistance(t,X,Z){let h=districts.tile/2;return hypot(Math.max(0,Math.abs(X-t.cx)-h),Math.max(0,Math.abs(Z-t.cz)-h))}
 function tileHeight(t,X,Z){let {step,n}=districts,i=Math.min(Math.max((X-t.x0)/step,0),n-1.001),j=Math.min(Math.max((Z-t.z0)/step,0),n-1.001),a=Math.floor(i),b=Math.floor(j),u=i-a,v=j-b,k=b*n+a,h=t.ground
 return (u+v<=1?h[k]+(h[k+1]-h[k])*u+(h[k+n]-h[k])*v:h[k+n+1]+(h[k+n]-h[k+n+1])*(1-u)+(h[k+1]-h[k+n+1])*(1-v))/100}
-function districtGround(X,Z){if(!districts||inCore(X,Z))return null;let t=districts.tiles.get(tileKey(X,Z));return t&&t.ground?tileHeight(t,X,Z):null}
+function districtGround(X,Z){if(inCore(X,Z))return null;let t=districts.tiles.get(tileKey(X,Z));return t&&t.ground?tileHeight(t,X,Z):null}
 // Häuser sind Vielecke; ausserhalb geladener Kacheln ist alles gesperrt
 function inRing(r,X,Z){let c=false;for(let i=0,j=r.length-2;i<r.length;j=i,i+=2){let z=r[i+1],w=r[j+1];if((z>Z)!=(w>Z)&&X<(r[j]-r[i])*(Z-z)/(w-z)+r[i])c=!c}return c}
 function districtSolid(X,Z){let t=districts.tiles.get(tileKey(X,Z));if(!t||!t.ground)return true
@@ -43,7 +43,7 @@ function loadAround(X,Z,d=90){return Promise.all(tilesAround(X,Z,d).map(loadTile
 // Fünfmal je Sekunde: nachladen, wegräumen, Genauigkeit anpassen
 let districtNext=0
 function districtStep(now){
-if(!districts||now<districtNext)return;districtNext=now+200
+if(now<districtNext)return;districtNext=now+200
 let busy=0;for(let t of districts.tiles.values())if(!t.ground)busy++
 // Beim Fahren vorausschauen
 let ahead=drive?Math.min(120,Math.abs(v)*6)*Math.sign(v):0,X=x+sin(a)*ahead,Z=z-cos(a)*ahead

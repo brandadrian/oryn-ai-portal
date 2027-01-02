@@ -180,7 +180,7 @@ for(let k=1;k<D.length;k++){let [a,b,c,y,d]=D[k-1],[e,f,g,h,i]=D[k],v=u+hypot(e-
 
 // Tonhalle (1909): heller Saalbau mit rundem Eingangsrisalit, grossen Bogenfenstern und Mansarddach.
 // Sie steht in der Altstadt (measured.js), HAND in market-houses.js nimmt ihr die Standardfassade
-if(typeof measured!='undefined'&&measured&&HAND['33118382']){let B=placeBuilder(),M=materials(),C=0xf1eadb,C2=0xd9d0bd,C3=0xe9e0cf,halle=collect('tonhalle',g=>{
+if(HAND['33118382']){let B=placeBuilder(),M=materials(),C=0xf1eadb,C2=0xd9d0bd,C3=0xe9e0cf,halle=collect('tonhalle',g=>{
 let ring=(A,m,Y,b,h,c,art)=>{fenster(A,m,Y,b,h,c,'bogen');for(let s of [-1,1])A('part',m+s*b/6,Y,.1,.06,h*.92,.05,0xf4f1ea);A('part',m,Y+h/2+.15,.16,.5,.6,.4,c);if(art)A('part',m,Y-h/2-.35,.2,b*1.25,.5,.45,c)}
 for(let h of measured.houses)if(h[0]=='33118382')for(let q of h[6]){let w=placeFrame(...q.slice(0,7),!!q[7],!!q[8]),A=an(w),{l,y0,y1}=w;if(l<1.5)continue
 let dach=w.raised&&y0<0;if(dach){// Glasdach der Terrasse gegen den Park

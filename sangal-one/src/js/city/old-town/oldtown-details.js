@@ -207,3 +207,11 @@ add('arch',0,2.75,.12,2.1,2.15,1,0xd9b25a);add('ring',0,2.75,.08,2.15,2.15,2,0xa
 for(let i=0;i<5;i++){let a=i*.55-1.1;w.put(new T.TorusGeometry(.5,.07,4,14),0xf2f1ec,a*1.1,6.75+.25*cos(a*2),.55+.1*(i%2),1,.85,1,a*.3,.25);w.put(new T.TorusGeometry(.24,.06,4,10),0xf2f1ec,a*1.1,6.75+.25*cos(a*2),.6+.1*(i%2),1,.85,1,a*.3,.25)}}}
 w.fertig()}
 }
+
+// ---- Fahnen in der Multergasse und Wandlaternen in der Spisergasse ----
+// Für jede Strassenmauer im Gebiet, mit Mindestabstand: draw(d, y, w, h, t, Farbe) setzt ein Stück d Meter vor die Mauer
+function alongWalls(near,apart,draw){let used=[];for(let h of measured.houses)for(let w of h[6]){let [x1,z1,x2,z2]=w,l=hypot(x2-x1,z2-z1),X=(x1+x2)/2,Z=(z1+z2)/2;if(!w[7]||l<5||!near(X,Z))continue
+let nx=(z2-z1)/l,nz=-(x2-x1)/l;if(footprint(X+nx,Z+nz)){nx=-nx;nz=-nz}if(footprint(X+nx*1.5,Z+nz*1.5)||used.some(([u,v])=>hypot(u-X,v-Z)<apart))continue
+used.push([X,Z]);draw((d,y,w,h,t,c)=>box(X+nx*d,y,Z+nz*d,w,h,t,c,atan2(nx,nz)))}}
+alongWalls((X,Z)=>X<-49&&X>-178&&Math.abs(Z+.85*X+72)<12,11,p=>{p(1.05,6,.07,.07,2.1,0x43413d);p(1.15,5.1,.05,1.7,1.7,0xb01620);p(1.15,5.1,.07,1.06,.33,0xfffdf0);p(1.15,5.1,.07,.33,1.06,0xfffdf0)})
+alongWalls((X,Z)=>X>0&&X<130&&Math.abs(Z+40)<14,15,p=>{p(.5,4.5,.07,.07,1,0x232829);p(.95,4.1,.36,.62,.36,0x30302e);p(.95,4.08,.38,.44,.38,0xffe3a6)})

@@ -21,7 +21,7 @@ sangal-one/
 └── src/                   served
     ├── index.html         markup only, loads CSS and scripts
     ├── css/               one file per topic
-    ├── data/city.json     OSM city data of the current city
+    ├── data/city.json     OSM streets and outlines of the old town (names, small map, data preparation)
     ├── data/2027/         measured city: terrain, buildings, tiles of the districts, names, texts
     ├── assets/images/
     │   ├── textures/      Poly Haven (CC0)
@@ -31,7 +31,7 @@ sangal-one/
     │   ├── core/          boot (loads data, then the scripts in order), assets (image paths), renderer, parts, merge, loop
     │   │   └── quality/   levels good, medium, low and the adaptation of low
     │   ├── city/          terrain, facades (facade kit), trees, street, measured, districts, district-build, decks (bridges, underpasses), water
-    │   │   ├── old-town/  houses by street, abbey, market, oldtown-details, landmarks (current city)
+    │   │   ├── old-town/  houses by street, abbey, market, oldtown-details
     │   │   └── places/    hand-built places: station, centre, lounge (Roter Platz), espenmoos, south, muehlegg, stadium, places, churches
     │   ├── people/        people, player, pedestrians, reactions
     │   ├── traffic/       vehicles, traffic, bus-data, bus-rides, district-life (traffic and people in the districts)
@@ -43,16 +43,11 @@ sangal-one/
 The game scripts are classic scripts and share the global scope. The order in `js/core/boot.js` matters:
 `city/street.js` finally places all boxes and surfaces on the terrain and combines them into instances, later files add no more of them.
 
-## Two cities
+## The city
 
-| Address | City | Scripts |
-|---|---|---|
-| `/` | Current city with estimated heights on flat ground | `city.js`, `landmarks.js` |
-| `/?stadt=echt` | Measured old town with real slopes, building heights and roofs and facades of the real streets (plan-001, stages 2 to 4) | `houses*.js`, `measured.js`, `abbey.js`, `market-houses.js`, `market.js`, `data/2027/` |
+The old town comes from measured data (`measured.js` with real slopes, building heights and roofs). The districts from St. Fiden to Winkeln are loaded in tiles around the player, see [docs/architecture/districts.md](docs/architecture/districts.md). Hand-built places are in `src/js/city/places/`. `ground(x,z)` in `terrain.js` gives the height of the ground.
 
-In the measured city the districts from St. Fiden to Winkeln are loaded in tiles around the player, see [docs/architecture/districts.md](docs/architecture/districts.md). Hand-built places are in `src/js/city/places/`. New states are shown at `/vorschau/?stadt=echt` with `tools/preview.sh FOLDER`, the normal address stays as it is.
-
-Everything else is shared. `ground(x,z)` in `terrain.js` gives the height of the ground and is 0 in the current city.
+New states are shown at `/vorschau/` with `tools/preview.sh FOLDER` before they go live. The simplified first city was removed on 2 January 2027, the tag `sangal-one-first-city` holds the last live version with it.
 
 Individual houses are described in `city/old-town/houses.js`, `houses-east.js`, `houses-west.js` and `market-houses.js`: colour, windows, oriel, shop names, `face` for the main side. The key is the OSM building id. All other houses get a random but stable style with their real shop names from `data/2027/houses.json`.
 

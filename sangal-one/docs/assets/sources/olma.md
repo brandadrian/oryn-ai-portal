@@ -61,3 +61,18 @@ Read from the data of the game (`public/data/2027/tiles/`, © swisstopo, © Open
 | Spelteriniplatz | car park | 279, -526 | Flat car park, free for rides |
 
 Free space: about 25 m between Halle 3 and Halle 9 (F3), about 30 m between Halle 9 and the Kantonalbank Halle (F2). The halls have no inside today, their footprints block the way.
+
+## <a id="normal-day"></a>Grounds on a normal day
+
+Research for [FR-138](../../software-requirements-specification.md#proposed-fr-138), read on 2 January 2027.
+
+| Fact | Source |
+|---|---|
+| St.Galler Kantonalbank Halle: 60 x 150 m, opened in 2024 over the motorway. Base of large dark exposed-concrete piers, load-bearing concrete ring, later a lantern on the roof | [Divisare](https://divisare.com/projects/500486-ilg-santer-architects-felix-krumbholz-new-olma-hall), [BauNetz](https://www.baunetz.de/meldungen/Meldungen-Ilg_Santer_Architekten_in_St._Gallen_9604354.html) |
+| Green roof, lantern, canopy and surroundings were missing at the opening and were to follow within four years. Their present state is not verified | as above |
+| Halls 2 and 3 from 1987 along St. Jakob-Strasse, arena in use since 1988 with a car park below, Hall 9 of 1999 in steel, timber, glass and concrete | [Olmapedia](https://olmapedia.ch/bauliche-entwicklung/bauprojekte-ab-1970/) |
+| Hall 7 of 2002 has a roughly triangular footprint and a light-diffusing skin | [World-Architects](https://world-architects.com/en/projects/view/halle-7-olma-messen) |
+| Hall 9 is to be replaced before 2030, no date for the demolition found. It still stands in the game | [Blick](https://www.blick.ch/schweiz/ostschweiz/st-gallen/olma-halle-wird-abgerissen-dann-haette-der-konkurs-gedroht-id19628886.html) |
+| Entrances, halls and open areas | [Hall plan 2026](https://www.olma-messen.ch/wp-content/uploads/2026/02/Hallenuebersichtsplan.pdf) |
+
+Seen on the aerial photo (© swisstopo, SWISSIMAGE, date of the flight not checked): the new hall has a light roof with dark solar panels and a strip with a brown surface and dark blue edges on its north-west side. Around it lies plain asphalt with a light curved path, a gravel area to the west and a green strip with young trees along Splügenstrasse. Hall 9 has a dark roof with small skylights. The arena is an open oval of sand, Hall 7 a triangle with a planted roof.

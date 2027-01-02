@@ -1,9 +1,9 @@
-import { DoubleSide, MeshBasicMaterial } from 'three';
 import type { LandmarksContent } from '../../../content/schemas/landmarks';
 import type { PlaceTools } from '../../building-kit/place-tools';
 import type { Random } from '../../../shared/random';
 import { addGrain, paintTexture, type Context, type Fill } from '../../rendering/canvas-texture';
 import { createPlaceSurface } from '../place-kit/place-surface';
+import { paintNames } from './name-sheet';
 
 type Paint = (context: Context, fill: Fill, random: Random) => void;
 
@@ -109,27 +109,6 @@ const paintSheetMetal: Paint = (context, fill, random) => {
   addGrain(context, 8, random);
 };
 
-interface Writing {
-  width: number;
-  color: string;
-  background?: string;
-  font?: string;
-}
-
-const writing = (text: string, { width, color, background = '', font = 'bold 88px Arial' }: Writing) =>
-  new MeshBasicMaterial({
-    transparent: !background,
-    alphaTest: background ? 0 : 0.4,
-    side: DoubleSide,
-    map: paintTexture(width, 128, (context, fill) => {
-      if (background) fill(0, 0, width, 128, background);
-      context.fillStyle = color;
-      context.font = font;
-      context.textAlign = 'center';
-      context.fillText(text, width / 2, 96, width - 30);
-    }),
-  });
-
 /** Surfaces of the landmarks. The order of painting must not change. */
 export function createLandmarkMaterials({ kit, random }: PlaceTools, labels: LandmarksContent['labels']) {
   const picture = (width: number, paint: Paint, height = width) =>
@@ -151,10 +130,7 @@ export function createLandmarkMaterials({ kit, random }: PlaceTools, labels: Lan
     glass,
     squareGlass,
     greenGlass: createPlaceSurface(picture(256, paintGreenGlass), { roughness: 0.2, metalness: 0.1 }),
-    olma: writing(labels.olma, { width: 1024, color: '#ffffff', background: '#1e6b3e' }),
-    museum: writing(labels.museum, { width: 512, color: '#6a675f', font: 'bold 80px Georgia' }),
-    tonhalle: writing(labels.tonhalle, { width: 512, color: '#6a675f', font: 'bold 76px Georgia' }),
-    hospital: writing(labels.hospital, { width: 1024, color: '#ffffff', background: '#2a5f8f' }),
+    names: paintNames(labels),
     sheetMetal: createPlaceSurface(picture(128, paintSheetMetal), { roughness: 0.5, metalness: 0.2 }),
   };
 }

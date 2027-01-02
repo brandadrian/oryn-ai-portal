@@ -88,7 +88,7 @@ function drawNames(site: Site, walls: Content['walls']): void {
     const front = walls[index];
     if (!front) continue;
     const facade = facadeOf(site, front);
-    site.faces.quad(site.materials.museum, 0xffffff, [
+    site.materials.names.draw(site.faces, 'museum', [
       facade.at(middle - half, 4.05, 0.13),
       facade.at(middle + half, 4.05, 0.13),
       facade.at(middle + half, 4.6, 0.13),

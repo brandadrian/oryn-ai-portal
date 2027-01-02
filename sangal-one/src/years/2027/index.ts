@@ -1,3 +1,4 @@
+import campusPeople from '../../content/2027/campus-people.json';
 import controls from '../../content/2027/controls.json';
 import credits from '../../content/2027/credits.json';
 import hotspots from '../../content/2027/hotspots.json';
@@ -5,10 +6,15 @@ import start from '../../content/2027/start.json';
 import menus from '../../content/shared/menus.json';
 import sounds from '../../content/2027/sounds.json';
 import radio from '../../content/2027/radio.json';
+import centre from '../../content/2027/centre.json';
 import football from '../../content/2027/football.json';
+import grabenhalle from '../../content/2027/grabenhalle.json';
+import lounge from '../../content/2027/lounge.json';
 import multergasse from '../../content/2027/multergasse.json';
 import mustard from '../../content/2027/mustard.json';
 import neumarkt from '../../content/2027/neumarkt.json';
+import blumenbergplatz from '../../content/2027/blumenbergplatz.json';
+import station from '../../content/2027/station.json';
 import oldTownShops from '../../content/2027/old-town-shops.json';
 import people from '../../content/2027/people.json';
 import phone from '../../content/2027/phone.json';
@@ -28,16 +34,22 @@ export const year: CityYear = {
   dataFolder: 'data/2027/',
   // The build checks every file against its schema, which is stricter than the types of the JSON import
   content: {
+    campusPeople,
     controls,
     credits,
     hotspots,
     menus,
     start,
+    centre,
     football,
+    grabenhalle,
+    lounge,
     buses,
     multergasse,
     mustard,
     neumarkt,
+    blumenbergplatz,
+    station,
     phone,
     radio,
     scooters,

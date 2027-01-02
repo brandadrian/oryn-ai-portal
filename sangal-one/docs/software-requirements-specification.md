@@ -941,7 +941,7 @@ Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow
 
 ### <a id="proposed-fr-124"></a>FR-124 Cyclists passing by
 
-Status: **Proposed** on 2 January 2027.
+Status: **Confirmed** by Adrian on 2 January 2027.
 
 Why: Adrian wishes that a cyclist comes by now and then. Only 2027. This is other traffic: the bicycle the player rides is not part of it, and Beat Breu ([FR-069](#fr-069)) stays as before.
 

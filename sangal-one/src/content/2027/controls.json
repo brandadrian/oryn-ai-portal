@@ -1,0 +1,226 @@
+{
+  "touch": [
+    {
+      "title": "Zu Fuss",
+      "entries": [
+        {
+          "key": "Joystick",
+          "effect": "gehen"
+        },
+        {
+          "key": "Wischen",
+          "effect": "umschauen"
+        },
+        {
+          "key": "Hüpfen",
+          "effect": "hüpfen"
+        },
+        {
+          "key": "Sprint",
+          "effect": "ein- und ausschalten"
+        },
+        {
+          "key": "Einsteigen",
+          "effect": "erscheint neben einem Fahrzeug"
+        },
+        {
+          "key": "Boxen",
+          "effect": "nur mit Saba"
+        },
+        {
+          "key": "Prcc",
+          "effect": "Saba brummelt"
+        }
+      ]
+    },
+    {
+      "title": "Im Fahrzeug",
+      "entries": [
+        {
+          "key": "Joystick",
+          "effect": "Gas, Rückwärts und Lenken"
+        },
+        {
+          "key": "Bremsen",
+          "effect": "bremsen"
+        },
+        {
+          "key": "Hupe",
+          "effect": "hupen"
+        },
+        {
+          "key": "Radio",
+          "effect": "Sender wechseln"
+        },
+        {
+          "key": "Aussteigen",
+          "effect": "aussteigen"
+        }
+      ]
+    },
+    {
+      "title": "Im Bus",
+      "entries": [
+        {
+          "key": "Mitfahren",
+          "effect": "einsteigen, der Bus fährt seine Linie"
+        },
+        {
+          "key": "Ansicht",
+          "effect": "von aussen oder von vorne"
+        },
+        {
+          "key": "Aussteigen",
+          "effect": "der Bus hält an"
+        },
+        {
+          "key": "Selber fahren",
+          "effect": "ans Steuer"
+        }
+      ]
+    },
+    {
+      "title": "Überall",
+      "entries": [
+        {
+          "key": "Kleine Karte",
+          "effect": "grosse Karte öffnen, Ort antippen und hinspringen"
+        },
+        {
+          "key": "Hotspots",
+          "effect": "bekannte Orte"
+        },
+        {
+          "key": "Ton",
+          "effect": "ein- und ausschalten"
+        },
+        {
+          "key": "Telefon",
+          "effect": "jemanden anrufen, Aufträge"
+        },
+        {
+          "key": "Zahnrad",
+          "effect": "Einstellungen, Startort und Figur"
+        }
+      ]
+    }
+  ],
+  "keyboard": [
+    {
+      "title": "Zu Fuss",
+      "entries": [
+        {
+          "key": "W A S D",
+          "effect": "gehen und drehen, auch Pfeiltasten"
+        },
+        {
+          "key": "Maus ziehen",
+          "effect": "umschauen"
+        },
+        {
+          "key": "Shift",
+          "effect": "sprinten"
+        },
+        {
+          "key": "Leertaste",
+          "effect": "hüpfen"
+        },
+        {
+          "key": "E",
+          "effect": "in ein Fahrzeug einsteigen"
+        },
+        {
+          "key": "B",
+          "effect": "boxen, nur mit Saba"
+        },
+        {
+          "key": "P",
+          "effect": "Saba brummelt «prcc», Ueli grüsst"
+        }
+      ]
+    },
+    {
+      "title": "Im Fahrzeug",
+      "entries": [
+        {
+          "key": "W A S D",
+          "effect": "Gas, Rückwärts und Lenken"
+        },
+        {
+          "key": "Leertaste",
+          "effect": "bremsen"
+        },
+        {
+          "key": "H",
+          "effect": "hupen"
+        },
+        {
+          "key": "T",
+          "effect": "Radiosender wechseln"
+        },
+        {
+          "key": "E",
+          "effect": "aussteigen"
+        }
+      ]
+    },
+    {
+      "title": "Im Bus",
+      "entries": [
+        {
+          "key": "E",
+          "effect": "mitfahren, der Bus fährt seine Linie"
+        },
+        {
+          "key": "F",
+          "effect": "daneben: selber fahren"
+        },
+        {
+          "key": "F",
+          "effect": "unterwegs: Ansicht von aussen oder vorne"
+        },
+        {
+          "key": "E",
+          "effect": "aussteigen, der Bus hält an"
+        }
+      ]
+    },
+    {
+      "title": "Überall",
+      "entries": [
+        {
+          "key": "M",
+          "effect": "grosse Karte, Ort anklicken und hinspringen"
+        },
+        {
+          "key": "L",
+          "effect": "Hotspots"
+        },
+        {
+          "key": "1 – 9",
+          "effect": "Altstadttour"
+        },
+        {
+          "key": "N",
+          "effect": "Ton ein und aus"
+        },
+        {
+          "key": "C",
+          "effect": "Telefon: Pfeiltasten, Enter, Rücktaste"
+        },
+        {
+          "key": "O",
+          "effect": "Einstellungen"
+        },
+        {
+          "key": "R",
+          "effect": "Startort und Figur wählen"
+        },
+        {
+          "key": "I",
+          "effect": "diese Übersicht"
+        }
+      ]
+    }
+  ]
+}

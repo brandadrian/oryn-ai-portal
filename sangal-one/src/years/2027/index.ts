@@ -1,3 +1,8 @@
+import controls from '../../content/2027/controls.json';
+import credits from '../../content/2027/credits.json';
+import hotspots from '../../content/2027/hotspots.json';
+import start from '../../content/2027/start.json';
+import menus from '../../content/shared/menus.json';
 import sounds from '../../content/2027/sounds.json';
 import radio from '../../content/2027/radio.json';
 import football from '../../content/2027/football.json';
@@ -17,6 +22,11 @@ export const year: CityYear = {
   dataFolder: 'data/2027/',
   // The build checks every file against its schema, which is stricter than the types of the JSON import
   content: {
+    controls,
+    credits,
+    hotspots,
+    menus,
+    start,
     football,
     multergasse,
     mustard,

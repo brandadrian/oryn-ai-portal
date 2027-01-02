@@ -1,5 +1,5 @@
 {
-  "source": "Football ground in St. Gallen Winkeln; the advertising is invented",
+  "source": "Football ground in St. Gallen Winkeln; the advertising boards are invented. Names of the shops: lists of the shopping centre and of the shops themselves, see docs/assets/sources/stadium-2027.md",
   "seatLetters": { "south": "ST. GALLEN", "ends": "1879" },
   "boards": [
     ["SANGAL ONE", "#ffffff", "#0b7a3e"],
@@ -12,18 +12,49 @@
     ["BODENSEE", "#ffffff", "#1d3f73"]
   ],
   "pylonShops": [
-    ["MÖBEL", "#1f4fa0", "#f0c32c"],
-    ["MARKT", "#e0701f", "#ffffff"],
-    ["SPORT", "#ffffff", "#b3202c"],
-    ["MODE", "#22282b", "#ffffff"],
-    ["BUECH", "#ffffff", "#22282b"],
-    ["CAFÉ", "#6b3d2a", "#ffffff"],
-    ["OPTIK", "#ffffff", "#1f4fa0"],
-    ["BLUEME", "#3f7a3a", "#ffffff"],
-    ["KINO", "#b3202c", "#ffffff"],
-    ["BANK", "#ffffff", "#22282b"]
+    ["IKEA", "#1f4fa0", "#f0c32c"],
+    ["coop", "#ffffff", "#e0701f"],
+    ["C&A", "#ffffff", "#c8202c"],
+    ["H&M", "#ffffff", "#c8202c"],
+    ["ZARA", "#ffffff", "#1d2326"],
+    ["MANGO", "#ffffff", "#1d2326"],
+    ["Thalia", "#ffffff", "#0b5b4b"],
+    ["Ochsner Sport", "#ffffff", "#c8202c"],
+    ["NEW YORKER", "#1d2326", "#ffffff"],
+    ["Fust", "#c8202c", "#ffffff"],
+    ["DOUGLAS", "#ffffff", "#1d2326"],
+    ["CHRIST", "#ffffff", "#7a1535"],
+    ["Dosenbach", "#c8202c", "#ffffff"],
+    ["Swisscom", "#ffffff", "#1d3f73"],
+    ["mobilezone", "#ffffff", "#1f4fa0"],
+    ["VISILAB", "#ffffff", "#1f6fb0"],
+    ["CALZEDONIA", "#ffffff", "#1d2326"],
+    ["Chicorée", "#ffffff", "#c2317a"],
+    ["INTERDISCOUNT", "#f0c32c", "#1d2326"],
+    ["JACK & JONES", "#1d2326", "#ffffff"],
+    ["VERO MODA", "#ffffff", "#1d2326"],
+    ["ONLY", "#ffffff", "#1d2326"],
+    ["Läderach", "#ffffff", "#5a3a22"],
+    ["Spiga", "#ffffff", "#3f7a3a"]
   ],
   "pylonTitle": ["Shopping", "Arena"],
-  "signs": { "gate": "ST. GALLEN", "shop": "SHOPPING ARENA", "roof": "ST. GALLEN" },
-  "screen": { "club": "SANGAL ONE", "city": "ST. GALLEN", "score": "2 : 1", "minute": "78'" }
+  "signs": { "gate": "ST. GALLEN", "shop": "Shopping Arena", "roof": "BERIT SITTERSTADION", "hall": "IKEA" },
+  "screen": { "club": "SANGAL ONE", "city": "ST. GALLEN", "score": "2 : 1", "minute": "78'" },
+  "halls": {
+    "317513237": { "wall": "#a9aaa8", "roof": "#9a9ca0" },
+    "392992041": { "wall": "#b0b1ae", "roof": "#96979a" },
+    "392992042": { "wall": "#b4b5b2", "roof": "#94969a" },
+    "392992038": { "wall": "#b9b9b5", "roof": "#a8a8a6" },
+    "392992034": { "wall": "#a8a39a", "roof": "#89817b" },
+    "392992059": { "wall": "#9fa49c", "roof": "#6f7354" },
+    "770635494": { "wall": "#a7aaac", "roof": "#7c7f86" },
+    "392792612": { "wall": "#b5b0a6", "roof": "#7c776e" },
+    "317496104": { "wall": "#8fa39a", "roof": "#6f7554" },
+    "770635489": { "wall": "#a5a8ab", "roof": "#787a84" },
+    "289097662": { "wall": "#aeb0b2", "roof": "#71737d" },
+    "926061008": { "wall": "#8d9296", "roof": "#5d6066" },
+    "1017109019": { "wall": "#9a8f86", "roof": "#5f5c5e" },
+    "289097698": { "wall": "#a3a79b", "roof": "#8a8f78" },
+    "289097648": { "wall": "#9ea3aa", "roof": "#8c909d" }
+  }
 }

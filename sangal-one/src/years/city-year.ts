@@ -16,6 +16,7 @@ import type { SoundsContent } from '../content/schemas/sounds';
 import type { SignsContent } from '../content/schemas/signs';
 import type { SouthContent } from '../content/schemas/south';
 import type { StadiumContent } from '../content/schemas/stadium';
+import type { StadiumStreetsContent } from '../content/schemas/stadium-streets';
 import type { RadioContent } from '../content/schemas/radio';
 import type { CentreContent } from '../content/schemas/centre';
 import type { FootballContent } from '../content/schemas/football';
@@ -94,6 +95,7 @@ export interface YearContent {
   south?: SouthContent;
   dreiweieren?: DreiweierenContent;
   stadium?: StadiumContent;
+  stadiumStreets?: StadiumStreetsContent;
   radio?: RadioContent;
   football?: FootballContent;
   grabenhalle?: GrabenhalleContent;

@@ -8,10 +8,10 @@ import type { StadiumMaterials } from './materials';
 import { CO, SI, Y0, point, toWorld, type Plan, type Spot } from './plan';
 
 export const LOGE = 0.56;
-export const DECK = 5.6;
-export const SLAB = 3.5;
-export const MESH = 18.4;
-export const GAP = 20.5;
+/** Terrace at the foot of the stands */
+export const DECK = 0.23;
+export const MESH = 15.4;
+export const GAP = 19.7;
 export const ROOF_O = 22.6;
 export const ROOF_I = 23.5;
 export const EDGE = 0.1;

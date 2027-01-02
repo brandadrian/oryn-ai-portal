@@ -15,6 +15,7 @@ import type { SignsContent } from '../../content/schemas/signs';
 import signs from '../../content/2027/signs.json';
 import south from '../../content/2027/south.json';
 import stadium from '../../content/2027/stadium.json';
+import stadiumStreets from '../../content/2027/stadium-streets.json';
 import radio from '../../content/2027/radio.json';
 import centre from '../../content/2027/centre.json';
 import churches from '../../content/2027/churches.json';
@@ -118,6 +119,7 @@ export const year: CityYear = {
     doener,
     dreiweieren,
     stadium,
+    stadiumStreets,
     oldTownShops,
     oldTownLandmarks,
     oldTownPaving,

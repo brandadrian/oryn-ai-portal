@@ -155,3 +155,16 @@ export const paintGlass = (): CanvasTexture =>
     floor9(64, 0, 3, 128, '#3a4146');
     floor9(0, 38, 128, 3, '#3a4146');
   });
+
+/** Solar panels: 4 m with four columns and two rows, cells as thin lines. Uses no random numbers. */
+export const paintSolar = (): CanvasTexture => {
+  const map = paintTexture(256, 256, (_context, fill) => {
+    fill(0, 0, 256, 256, '#24365e');
+    for (let x = 0; x < 256; x += 16) fill(x, 0, 1, 256, '#3c507c');
+    for (let y = 0; y < 256; y += 16) fill(0, y, 256, 1, '#34476f');
+    for (let x = 0; x < 256; x += 64) fill(x, 0, 4, 256, '#aeb6c2');
+    for (let y = 0; y < 256; y += 128) fill(0, y, 256, 4, '#aeb6c2');
+  });
+  map.anisotropy = 8;
+  return map;
+};

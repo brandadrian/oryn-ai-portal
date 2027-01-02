@@ -115,31 +115,22 @@ export const paintSign = (text: string, bg: string, fg: string, deep2 = 1024): C
     base7.fillText(text, deep2 / 2, 94, deep2 - 40);
   });
 
-/** Single letters on clear ground */
-export const paintFreeLetters = (text: string, fg: string): CanvasTexture =>
-  paintTexture(2048, 128, (base8) => {
+/** Single letters on clear ground, spread over the whole width with the same gap between them */
+export const paintFreeLetters = (
+  text: string,
+  fg: string,
+  { width = 2048, font = 'bold 150px Arial', baseline = 117 } = {},
+): CanvasTexture =>
+  paintTexture(width, 128, (base8) => {
     base8.fillStyle = fg;
-    base8.font = 'bold 128px Arial';
-    base8.textAlign = 'center';
-    const count = text.length;
-    Array.from(text).forEach((third2, i) => {
-      base8.fillText(third2, (2048 * (i + 0.5)) / count, 110);
-    });
-  });
-
-export const paintPylon = ({ pylonTitle, pylonShops }: StadiumContent): CanvasTexture =>
-  paintTexture(128, 1024, (base9, floor7) => {
-    floor7(0, 0, 128, 1024, '#f1f1ec');
-    floor7(0, 0, 128, 150, '#ffffff');
-    base9.fillStyle = '#1f4fa0';
-    base9.textAlign = 'center';
-    base9.font = 'bold 27px Arial';
-    base9.fillText(pylonTitle[0], 64, 64, 118);
-    base9.fillText(pylonTitle[1], 64, 104, 118);
-    pylonShops.forEach(([tile2, second3, third3], i) => {
-      floor7(10, 170 + i * 78, 108, 62, second3);
-      base9.fillStyle = third3;
-      base9.font = 'bold 27px Arial';
-      base9.fillText(tile2, 64, 211 + i * 78, 96);
+    base8.font = font;
+    const letters = Array.from(text);
+    const widths = letters.map((letter) => base8.measureText(letter).width);
+    const free = width - widths.reduce((sum, one) => sum + one, 0);
+    const gap = free / letters.length;
+    let at = gap / 2;
+    letters.forEach((letter, i) => {
+      base8.fillText(letter, at, baseline);
+      at += (widths[i] ?? 0) + gap;
     });
   });

@@ -12,6 +12,8 @@ const FLOODS = [
   [-61.5, -10, 2],
   [61.5, 10, -2],
 ] as const;
+/** Measures of the sign in the application to the city, without the sign of the sponsor */
+const LETTERS = { width: 74.66, height: 5.3 };
 const LIGHT_STEEL = 0xc5cacc;
 
 /** Frame with two posts, slanting struts and a field of lamps */
@@ -55,8 +57,8 @@ export function drawRoofLetters(bowl: Bowl): void {
   for (const sign of [-1, 1]) {
     const value2 = sign * (sign < 0 ? 63.3 : 61.9);
     const y = Y0 + ROOF_O + 0.9;
-    const deep2 = 29;
-    const rise = 3.5;
+    const deep2 = LETTERS.width / 2;
+    const rise = LETTERS.height;
     for (const [material, options] of [
       [roofLetters, 0],
       [roofShade, -sign * 0.35],
@@ -70,7 +72,7 @@ export function drawRoofLetters(bowl: Bowl): void {
         ],
       });
     bowl.part(point(0, value2 - sign * 0.18, y - 0.05), [deep2 * 2, 0.14, 0.3], STEEL, ANG);
-    for (let material5 = -26; material5 <= 26; material5 += 5.8)
+    for (let material5 = -36; material5 <= 36; material5 += 6)
       bowl.bar(
         point(material5, value2 - sign * 0.3, y + 2.2),
         point(material5, value2 - sign * 2.4, y - 0.3),

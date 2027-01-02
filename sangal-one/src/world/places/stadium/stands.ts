@@ -1,23 +1,26 @@
 // The stands, the gates, the roof and the outer wall, side by side around the oval
 import { CO, SI, HA, TUN, Y0, ANG, point, type Gate } from './plan';
-import {
-  CONCRETE_LIGHT,
-  DECK,
-  EDGE,
-  GAP,
-  GREEN,
-  LOGE,
-  MESH,
-  ROOF_I,
-  ROOF_O,
-  SLAB,
-  STEEL,
-  rake,
-  type Bowl,
-} from './bowl';
+import { DECK, EDGE, GAP, GREEN, LOGE, MESH, ROOF_I, ROOF_O, STEEL, rake, type Bowl } from './bowl';
+import type { Position } from '../../../shared/geometry';
 import type { Uv } from '../place-kit/colored-faces';
 
 const SEAT = 30;
+/** Where the underside of the stands begins, as a share of the way from the pitch to the outline */
+const UNDERSIDE_SHARE = 0.7;
+/** Height and share where the underside begins above a gate */
+const OVER_GATE = [TUN + 1.2, 0.792] as const;
+/** The foot of the walls reaches below the lowest ground */
+const FOOT = -10;
+const ROOF_METAL = 0xc9ced1;
+/** Fields of solar panels on the roof, as shares of the way from the pitch to the outline */
+const SOLAR_FIELDS = [
+  [0.17, 0.5],
+  [0.57, 0.97],
+] as const;
+/** The corners and the inner fields of the long sides have black panels */
+const DARK_PANELS = 0x6f6a66;
+const SOLAR_LIFT_M = 0.14;
+const PANEL_FIELD_M = 4;
 
 interface Side {
   i: number;
@@ -172,14 +175,43 @@ function drawGate(bowl: Bowl, side: Side, gate: Gate): void {
   drawPortal(bowl, gate);
 }
 
-/** Dark top, underside, fascia with a red line */
+/** Solar panels in two rows of fields, with the metal of the roof between them */
+function drawSolarFields(bowl: Bowl, i: number): void {
+  const yAt = (share: number): number =>
+    ROOF_I + 0.7 + ((ROOF_O - ROOF_I + 0.05) * (share - EDGE)) / (1.03 - EDGE) + SOLAR_LIFT_M;
+  const between = (share: number, along: number): Position => {
+    const [first, second] = [bowl.pt(i, share, yAt(share)), bowl.pt(i + 1, share, yAt(share))];
+    return [first[0] + (second[0] - first[0]) * along, first[1], first[2] + (second[2] - first[2]) * along];
+  };
+  const isCorner = Math.abs(bowl.uv(i, 1)[0]) > 62 && Math.abs(bowl.uv(i, 1)[1]) > 42;
+  for (const [low, high] of SOLAR_FIELDS) {
+    const isInnerOnLongSide = low < 0.5 && Math.abs(bowl.uv(i, 1)[1]) > 55;
+    const isDark = isCorner || isInnerOnLongSide;
+    const width = (bowl.sx(i + 1, (low + high) / 2) - bowl.sx(i, (low + high) / 2)) / PANEL_FIELD_M;
+    const depth = Math.hypot(...minus(between(high, 0.5), between(low, 0.5))) / PANEL_FIELD_M;
+    bowl.quad(bowl.materials.solar, isDark ? DARK_PANELS : 0xffffff, {
+      corners: [between(low, 0.05), between(low, 0.95), between(high, 0.95), between(high, 0.05)],
+      uvs: [
+        [0, 0],
+        [width, 0],
+        [width, depth],
+        [0, depth],
+      ],
+    });
+  }
+}
+
+const minus = (to: Position, from: Position): Position => [to[0] - from[0], to[1] - from[1], to[2] - from[2]];
+
+/** Light metal with solar panels, dark underside, fascia with a red line */
 function drawRoof(bowl: Bowl, i: number): void {
   const { roofM } = bowl.materials;
-  bowl.band(roofM, 0x7b8185, i, { t: [EDGE, 1.03], y: [ROOF_I + 0.7, ROOF_O + 0.75], picture: [6, 6] });
+  bowl.band(roofM, ROOF_METAL, i, { t: [EDGE, 1.03], y: [ROOF_I + 0.7, ROOF_O + 0.75], picture: [6, 6] });
   bowl.band(roofM, 0x5c6367, i, { t: [EDGE, 1.03], y: [ROOF_I, ROOF_O], picture: [6, 6] });
   bowl.wall(roofM, 0x30373b, [i, EDGE], [ROOF_I, ROOF_I + 0.55]);
   bowl.wall(roofM, 0x9a3229, [i, EDGE], [ROOF_I + 0.55, ROOF_I + 0.8]);
-  bowl.wall(roofM, 0x3a4145, [i, 1.03], [ROOF_O - 0.1, ROOF_O + 0.85]);
+  bowl.wall(roofM, 0x6d7478, [i, 1.03], [ROOF_O - 0.1, ROOF_O + 0.85]);
+  drawSolarFields(bowl, i);
 }
 
 /** North side: concrete base and the blue glass front */
@@ -204,57 +236,19 @@ function drawNorthFront(bowl: Bowl, i: number): void {
   bowl.part(point((u0 + u1) / 2, (v0 + v1) / 2 - 0.22, Y0 - 2), [3.4, 2.6, 0.25], 0x22282c, rot + Math.PI);
 }
 
-const SHOP_UVS = [
-  [0, 0],
-  [2, 0],
-  [2, 1],
-  [0, 1],
-] as const;
-
-function drawShopWindow(
-  bowl: Bowl,
-  i: number,
-  kind: number,
-  [tile2, y0, y1]: readonly [number, number, number],
-): void {
-  const glasses = bowl.tools.kit.materials.shopWindows;
-  const material = glasses[kind % 6];
-  if (!material) return;
-  bowl.quad(material, 0xffffff, {
-    corners: [
-      bowl.pt(i, tile2, y0),
-      bowl.pt(i + 1, tile2, y0),
-      bowl.pt(i + 1, tile2, y1),
-      bowl.pt(i, tile2, y1),
-    ],
-    uvs: SHOP_UVS,
-  });
-}
-
-/** Shops under the concrete slab, the terrace above them */
-function drawShops(bowl: Bowl, i: number): void {
-  const { concrete } = bowl.materials;
-  bowl.wall(concrete, 0xa5a59f, [i, 0.93], [-12, 0.1]);
-  drawShopWindow(bowl, i, i, [0.93, 0.1, SLAB]);
-  bowl.wall(concrete, 0x33393c, [i, 0.928], [2.95, SLAB]);
-  if (bowl.outer(i)[2] < -13 && bowl.outer(i + 1)[2] < -12.5)
-    drawShopWindow(bowl, i, i + 2, [0.94, -4.3, -0.35]);
-  bowl.band(concrete, 0x9b9b95, i, { t: [0.93, 1.06], y: [SLAB, SLAB] });
-  bowl.wall(concrete, CONCRETE_LIGHT, [i, 1.06], [SLAB, DECK + 0.5], [8, 8]);
-  bowl.band(concrete, 0xb2b0a9, i, { t: [1.045, 1.06], y: [DECK + 0.5, DECK + 0.5] });
-  bowl.wall(concrete, CONCRETE_LIGHT, [i, 1.045], [DECK, DECK + 0.5]);
-}
-
-/** Base with the shops, sloping underside and perforated sheet */
-function drawOuterBase(bowl: Bowl, i: number, isOpen: boolean): void {
+/** Foot of the stands on the terrace, stepped underside and perforated sheet */
+function drawOuterBase(bowl: Bowl, i: number, isOverGate: boolean): void {
   const { concrete, tiers, perf } = bowl.materials;
-  if (isOpen) drawShops(bowl, i);
-  bowl.band(concrete, 0x9f9e98, i, { t: [0.66, 1.06], y: [DECK, DECK] });
-  bowl.wall(concrete, 0x777b7d, [i, 0.7], [DECK, DECK + 2]);
-  bowl.quad(tiers, 0xf4f6f6, {
+  const [low, lowShare] = isOverGate ? OVER_GATE : [DECK + 1.4, UNDERSIDE_SHARE];
+  if (!isOverGate) {
+    bowl.wall(concrete, 0xa5a59f, [i, 1], [FOOT, DECK]);
+    bowl.band(concrete, 0x9f9e98, i, { t: [0.66, 1], y: [DECK, DECK] });
+    bowl.wall(concrete, 0x777b7d, [i, UNDERSIDE_SHARE], [DECK, DECK + 2]);
+  }
+  bowl.quad(tiers, 0xe4e7e7, {
     corners: [
-      bowl.pt(i, 0.7, DECK + 1.4),
-      bowl.pt(i + 1, 0.7, DECK + 1.4),
+      bowl.pt(i, lowShare, low),
+      bowl.pt(i + 1, lowShare, low),
       bowl.pt(i + 1, 1, MESH),
       bowl.pt(i, 1, MESH),
     ],
@@ -265,7 +259,7 @@ function drawOuterBase(bowl: Bowl, i: number, isOpen: boolean): void {
       [0, 1],
     ],
   });
-  bowl.wall(perf, 0xffffff, [i, 1.005], [MESH, GAP], [8, 2.1]);
+  bowl.wall(perf, 0xffffff, [i, 1.005], [MESH - 0.35, GAP], [8, GAP - MESH]);
 }
 
 export function drawStands(bowl: Bowl): void {
@@ -283,6 +277,6 @@ export function drawStands(bowl: Bowl): void {
     else drawRank(bowl, side);
     drawRoof(bowl, i);
     if (side.isMain) drawNorthFront(bowl, i);
-    else drawOuterBase(bowl, i, !gate);
+    else drawOuterBase(bowl, i, gate !== undefined);
   }
 }

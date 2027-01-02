@@ -1,4 +1,7 @@
 {
   "source": "Places that draw their own ground, so that the streets with kerbs are left out there. In metres: west, east, north, south",
-  "ownGround": [{ "place": "Blumenbergplatz", "box": [-345, -170, -345, -135] }]
+  "ownGround": [
+    { "place": "Blumenbergplatz", "box": [-345, -170, -345, -135] },
+    { "place": "Zürcher Strasse at the stadium", "box": [-5600, -5232, 1862, 1926] }
+  ]
 }

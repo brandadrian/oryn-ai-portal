@@ -27,7 +27,14 @@ export const signs = z
     /** Bridges of signs over the lanes, `heading` is the direction in which one drives */
     gantries: z.array(z.strictObject({ at: pair, heading: pair, panels: z.array(panel).min(1) })),
     /** Names of streets; they are put on the nearest wall */
-    plates: z.array(z.strictObject({ at: pair, text })),
+    plates: z.array(
+      z.strictObject({
+        at: pair,
+        text,
+        /** Plate below the name that tells who is meant */
+        note: z.strictObject({ title: text, dates: text, lines: z.array(text).min(1) }).optional(),
+      }),
+    ),
   })
   .refine(
     ({ destinations, posts }) => posts.every(({ boards }) => boards.every(({ to }) => to in destinations)),

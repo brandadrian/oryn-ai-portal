@@ -50,4 +50,16 @@ describe('signs with directions', () => {
     expect(wall?.facing[0]).toBeCloseTo(-1, 1);
     expect(wall?.at[1]).toBeGreaterThanOrEqual(0.6);
   });
+
+  it('stays in front of a slanted wall that is drawn in quarter metres', () => {
+    const [nx, nz] = [Math.cos(0.2), Math.sin(0.2)];
+    const cell = (value: number): number => (Math.floor(value * 4) + 0.5) / 4;
+    const isHouse = (x: number, z: number): boolean => cell(x) * nx + cell(z) * nz > 4;
+    const wall = nearestWall([0, 0], isHouse, 1.6);
+    expect(wall?.facing[0]).toBeCloseTo(-nx, 1);
+    expect(wall?.facing[1]).toBeCloseTo(-nz, 1);
+    const [x, z] = wall?.at ?? [9, 9];
+    const [fx, fz] = wall?.facing ?? [0, 0];
+    for (const end of [-0.8, 0, 0.8]) expect(isHouse(x - fz * end, z + fx * end)).toBe(false);
+  });
 });

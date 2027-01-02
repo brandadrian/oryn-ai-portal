@@ -161,3 +161,11 @@ Shape and picture in `public/assets/models/2027/bus/` are made by our own script
 ## Drei Weieren (FR-110, FR-104, FR-106)
 
 Ducks, bushes, reeds, tufts of grass, the Milchhüsli, its seller and the Glace are made in the program, no model files. The Milchhüsli follows the photo by EtschPat (CC BY-SA 4.0), listed in [photo-references.md](photo-references.md); the photo itself is not used in the game.
+
+## Signs and names of streets (FR-126)
+
+Looked at on 2 January 2027, no picture is used in the game, all faces are drawn in the program.
+
+- Shape of the plates and place of Grüningerplatz: [category on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Gr%C3%BCningerplatz_(St._Gallen)), photos of the plate by Andreas Praefcke (CC BY 4.0) and a geotagged photo of the square.
+- Story on the explanation plate, in our own words: [Paul Grüninger Stiftung](https://www.paul-grueninger.ch/2021/04/30/grueningerplatz/).
+- Bridge of signs: destinations of the lanes on Rosenbergstrasse, © OpenStreetMap contributors (ODbL), read from Overture Maps 2026-12-16.0.

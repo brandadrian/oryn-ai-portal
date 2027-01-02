@@ -6,7 +6,7 @@ Status: **In progress**. Requirement [FR-126](../software-requirements-specifica
 
 | Stage | What | Status |
 |---|---|---|
-| 1 Sample | Three walkers' posts at Marktplatz and Bohl, one bridge of signs on Rosenbergstrasse, six name plates in the old town | Built, waits for Adrian |
+| 1 Sample | Three walkers' posts at Marktplatz and Bohl, one bridge of signs on Rosenbergstrasse, seven name plates in the old town, Grüningerplatz with its explanation plate | Built, waits for Adrian |
 | 2 Names | Plates in the whole city, names and corners from OpenStreetMap, by a tool | Planned |
 | 3 Roads | Road signs at the important junctions, with the motorway and local destinations | Planned |
 | 4 Walkers | Posts at the guide posts of OpenStreetMap and on the ways out of the old town | Planned |
@@ -19,7 +19,7 @@ One entry in `src/content/2027/signs.json`. For a post run `python3 tools/build_
 
 | Requirement | Test | Result |
 |---|---|---|
-| FR-126 1 | Drive to the bridge of signs | Sample built. The junction is an estimate from Adrian's photo |
+| FR-126 1 | Drive to the bridge of signs | Sample built on Rosenbergstrasse westbound before St. Leonhard-Strasse. The lanes there carry the destinations of the photo in OpenStreetMap; the exact metre is an estimate |
 | FR-126 2, 3 | `tests/unit/signs.test.ts`, Adrian follows routes | Unit tests pass. Not followed by Adrian yet |
 | FR-126 4 | Comparison with the map | The three posts stand where posts stood before |
 | FR-126 5 | Add one entry | Not tested by hand |

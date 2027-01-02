@@ -6,7 +6,7 @@ import type { SignsContent } from '../../../content/schemas/signs';
 import { nearestWall, towards } from '../../../domain/city/signs';
 import type { PlaceTools } from '../../building-kit/place-tools';
 import { drawFaces, type Face, type Picture } from './atlas';
-import { lanePanel, namePlate, signals, walkerBoard } from './pictures';
+import { lanePanel, namePlate, notePlate, signals, walkerBoard } from './pictures';
 
 export type SignTools = Pick<PlaceTools, 'groundAt' | 'addObstacle'> & {
   isHouse: (x: number, z: number) => boolean;
@@ -78,7 +78,9 @@ function addGantry(parts: Parts, gantry: SignsContent['gantries'][number], tools
   });
 }
 
-function addPlate(parts: Parts, { at, text }: SignsContent['plates'][number], tools: SignTools): void {
+const NOTE_WIDTH = 0.8;
+
+function addPlate(parts: Parts, { at, text, note }: SignsContent['plates'][number], tools: SignTools): void {
   const picture = namePlate(text);
   const width = picture.width * PLATE.perPixel;
   const wall = nearestWall(at, tools.isHouse, width);
@@ -92,6 +94,15 @@ function addPlate(parts: Parts, { at, text }: SignsContent['plates'][number], to
     right: [nz, -nx],
     size: [width, PLATE.height],
     picture,
+  });
+  if (!note) return;
+  const small = notePlate(note);
+  const tall = (NOTE_WIDTH * small.height) / small.width;
+  parts.faces.push({
+    centre: [x, tools.groundAt(x, z) + PLATE.up - PLATE.height / 2 - 0.08 - tall / 2, z],
+    right: [nz, -nx],
+    size: [NOTE_WIDTH, tall],
+    picture: small,
   });
 }
 

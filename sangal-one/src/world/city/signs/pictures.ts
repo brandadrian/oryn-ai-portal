@@ -139,42 +139,94 @@ export function signals(): Picture {
   };
 }
 
-const NOTCH = 18;
+const EAR = 34;
 
-function traceNotched(context: CanvasRenderingContext2D, inset: number, width: number, height: number): void {
-  const [left, top, right, bottom] = [inset, inset, width - inset, height - inset];
+/** Outline of a plate: straight above and below, both ends bulge out */
+function traceEared(context: CanvasRenderingContext2D, inset: number, width: number, height: number): void {
+  const [top, bottom, middle] = [inset, height - inset, height / 2];
+  const step = (bottom - top) * 0.14;
   context.beginPath();
-  context.moveTo(left + NOTCH, top);
-  context.lineTo(right - NOTCH, top);
-  context.arc(right, top, NOTCH, Math.PI, Math.PI / 2, true);
-  context.lineTo(right, bottom - NOTCH);
-  context.arc(right, bottom, NOTCH, -Math.PI / 2, Math.PI, true);
-  context.lineTo(left + NOTCH, bottom);
-  context.arc(left, bottom, NOTCH, 0, -Math.PI / 2, true);
-  context.lineTo(left, top + NOTCH);
-  context.arc(left, top, NOTCH, Math.PI / 2, 0, true);
+  context.moveTo(inset + EAR, top);
+  context.lineTo(width - inset - EAR, top);
+  // Right end, then the left one as its mirror picture, each from where the outline arrives
+  for (const [end, out, from, to] of [
+    [width - inset, 1, top, bottom],
+    [inset, -1, bottom, top],
+  ] as const) {
+    const root = end - out * EAR;
+    const sign = Math.sign(to - from);
+    context.lineTo(root, from + sign * step);
+    context.bezierCurveTo(end - out * 4, from + sign * step, end, from + sign * step * 1.6, end, middle);
+    context.bezierCurveTo(
+      end,
+      to - sign * step * 1.6,
+      end - out * 4,
+      to - sign * step,
+      root,
+      to - sign * step,
+    );
+    context.lineTo(root, to);
+  }
   context.closePath();
 }
 
-/** Blue enamel plate with a white edge and drawn-in corners */
+/** Blue enamel plate with a white edge and bulging ends */
 export function namePlate(text: string): Picture {
-  const [width, height] = [Math.min(640, 90 + text.length * 34), 108];
+  const [width, height] = [Math.min(640, 130 + text.length * 29), 108];
   return {
     width,
     height,
     paint: (context) => {
-      traceNotched(context, 0, width, height);
+      traceEared(context, 0, width, height);
       context.fillStyle = PLATE_BLUE;
       context.fill();
-      traceNotched(context, 8, width, height);
+      traceEared(context, 8, width, height);
       context.strokeStyle = WHITE;
       context.lineWidth = 4;
       context.stroke();
       context.fillStyle = WHITE;
-      context.font = 'bold 56px Georgia';
+      context.font = 'bold 66px Arial';
       context.textAlign = 'center';
       context.textBaseline = 'middle';
-      context.fillText(text, width / 2, height / 2 + 3, width - 56);
+      // Narrow letters as on the enamel plates of the town
+      context.translate(width / 2, height / 2 + 3);
+      context.scale(0.78, 1);
+      context.fillText(text, 0, 0, (width - 104) / 0.78);
+    },
+  };
+}
+
+/** Small plate below a name: who the place is named after */
+export function notePlate({
+  title,
+  dates,
+  lines,
+}: {
+  title: string;
+  dates: string;
+  lines: string[];
+}): Picture {
+  const [width, height] = [448, 152 + lines.length * 30];
+  return {
+    width,
+    height,
+    paint: (context) => {
+      context.fillStyle = PLATE_BLUE;
+      context.fillRect(0, 0, width, height);
+      context.strokeStyle = WHITE;
+      context.lineWidth = 4;
+      context.strokeRect(10, 10, width - 20, height - 20);
+      context.fillStyle = WHITE;
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.font = 'bold 46px Arial';
+      context.fillText(title, width / 2, 54, width - 40);
+      context.font = 'bold 30px Arial';
+      context.fillText(dates, width / 2, 100, width - 40);
+      context.font = '23px Arial';
+      lines.forEach((line, i) => {
+        context.fillText(line, width / 2, 142 + i * 30, width - 40);
+      });
     },
   };
 }

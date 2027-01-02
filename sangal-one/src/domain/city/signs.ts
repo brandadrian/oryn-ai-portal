@@ -10,8 +10,12 @@ export function towards([x, z]: Place, [toX, toZ]: Place): [number, number] {
 const REACH_M = 12;
 const STEP_M = 0.1;
 const DIRECTIONS = 32;
-const FEEL_M = 0.4;
-const GAP_M = 0.05;
+/** The rays beside the nearest one, which find the run of the wall */
+const FEELERS = 4;
+const FEEL_M = 0.3;
+const GAP_M = 0.06;
+const BEHIND_M = 0.35;
+const FRONT_M = 0.6;
 
 type IsHouse = (x: number, z: number) => boolean;
 
@@ -49,25 +53,34 @@ function nearestRay(place: Place, isHouse: IsHouse): { way: Place; far: number }
   return best;
 }
 
-/** Unit vector along the wall that a ray meets, felt out with two rays beside it */
+/** Unit vector along the wall that a ray meets: a line through where the rays beside it end */
 function along(place: Place, [dx, dz]: Place, far: number, isHouse: IsHouse): [number, number] {
   const [x, z] = place;
-  const hits: Place[] = [-FEEL_M, 0, FEEL_M].map((aside) => {
-    const from: Place = [x + dz * aside, z - dx * aside];
-    const deep = aside ? depth(from, [dx, dz], isHouse) : far;
-    return [from[0] + dx * deep, from[1] + dz * deep];
-  });
-  const [left, middle, right] = hits as [Place, Place, Place];
-  // At a corner one of the side rays misses the wall, then the other one counts
-  for (const [from, to] of [
-    [left, right],
-    [middle, right],
-    [left, middle],
-  ] as const) {
-    const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
-    if (length < 3 * FEEL_M) return towards(from, to);
+  let [count, asides, depths, squares, products] = [0, 0, 0, 0, 0];
+  for (let i = -FEELERS; i <= FEELERS; i++) {
+    const aside = i * FEEL_M;
+    const deep = depth([x + dz * aside, z - dx * aside], [dx, dz], isHouse);
+    // Rays past a corner end somewhere else and do not count
+    if (Math.abs(deep - far) > Math.abs(aside) * 0.6 + 0.3) continue;
+    count++;
+    asides += aside;
+    depths += deep;
+    squares += aside * aside;
+    products += aside * deep;
   }
-  return [dz, -dx];
+  const spread = count * squares - asides * asides;
+  const slope = spread > 0 ? (count * products - asides * depths) / spread : 0;
+  return towards([0, 0], [dz + dx * slope, -dx + dz * slope]);
+}
+
+/** How far the house sticks out in front of the line through `at` along `tangent` */
+function bulge(at: Place, [tx, tz]: Place, [nx, nz]: Place, width: number, isHouse: IsHouse): number {
+  let most = 0;
+  for (let aside = -width / 2; aside <= width / 2; aside += STEP_M) {
+    const from: Place = [at[0] + tx * aside + nx * FRONT_M, at[1] + tz * aside + nz * FRONT_M];
+    most = Math.max(most, FRONT_M - depth(from, [-nx, -nz], isHouse));
+  }
+  return most;
 }
 
 /** The nearest wall around a place with room for a sign this wide, null if no house is close enough */
@@ -81,12 +94,14 @@ export function nearestWall(place: Place, isHouse: IsHouse, width = 0): Wall | n
   const [x, z] = [place[0] + way[0] * far, place[1] + way[1] * far];
   const fits = (shift: number): boolean =>
     [-width / 2, width / 2].every((end) =>
-      isHouse(x + tx * (shift + end) - nx * STEP_M * 2, z + tz * (shift + end) - nz * STEP_M * 2),
+      isHouse(x + tx * (shift + end) - nx * BEHIND_M, z + tz * (shift + end) - nz * BEHIND_M),
     );
   // Near a corner the sign slides along the wall until both ends rest on it
   let shift = 0;
   for (let i = 1; !fits(shift) && i <= width / STEP_M + 1; i++) {
     shift = [i, -i].map((step) => step * STEP_M).find(fits) ?? shift;
   }
-  return { at: [x + tx * shift + nx * GAP_M, z + tz * shift + nz * GAP_M], facing: [nx, nz] };
+  const on: Place = [x + tx * shift, z + tz * shift];
+  const gap = bulge(on, [tx, tz], [nx, nz], width, isHouse) + GAP_M;
+  return { at: [on[0] + nx * gap, on[1] + nz * gap], facing: [nx, nz] };
 }

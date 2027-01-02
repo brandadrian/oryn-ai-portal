@@ -1252,7 +1252,7 @@ Not part of this: running match, fans and derby ([FR-098](#proposed-fr-098)), wh
 | # | Question | Proposal |
 |---:|---|---|
 | 1 | Does the look of the sample fit, and should the rest be built like this? | Yes |
-| 2 | May the shops on the advertising column and the fronts carry their real names as plain text, as elsewhere in the city ([ADR 0015](adr/0015-real-names-of-shops-and-brands.md))? | Yes, without logos |
+| 2 | May the shops on the advertising column and the fronts carry their real names as plain text, as elsewhere in the city? | Already decided for the whole game in [ADR 0015](adr/0015-real-names-of-shops-and-brands.md): yes. Here as plain text without logos |
 
 ## Assumptions and open issues
 

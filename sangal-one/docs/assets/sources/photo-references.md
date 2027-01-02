@@ -454,6 +454,8 @@ Photos from Wikimedia Commons that were looked at for stages 4 and 9, to choose 
 | [Textilbrunnen Bahnhofplatz St. Gallen 2024-02-23 01.jpg](https://commons.wikimedia.org/wiki/File:Textilbrunnen_Bahnhofplatz_St._Gallen_2024-02-23_01.jpg) | Leonhard Lenz | CC0 |
 | [Wasserturm St. Gallen 01 11.jpg](https://commons.wikimedia.org/wiki/File:Wasserturm_St._Gallen_01_11.jpg) | Хрюша | CC BY-SA 3.0 |
 | [Wasserturm St. Gallen 02 11.jpg](https://commons.wikimedia.org/wiki/File:Wasserturm_St._Gallen_02_11.jpg) | Хрюша | CC BY-SA 3.0 |
+| [Reisezentrum im Bahnhof St. Gallen.jpg](https://commons.wikimedia.org/wiki/File:Reisezentrum_im_Bahnhof_St._Gallen.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Sankt Gallen railway station interior 2023.jpg](https://commons.wikimedia.org/wiki/File:Sankt_Gallen_railway_station_interior_2023.jpg) | Smiley.toerist | CC BY-SA 4.0 |
 
 ## Fountains, museums, churches and streets of the old town
 
@@ -870,3 +872,18 @@ Only looked at for shape and colour, no photo is part of the repository. The rig
 | [Sanierung Neumarkt 3/4/5 St. Gallen](https://aepli.ch/referenze/sanierung-neumarkt-3-4-5-st-gallen/) | Aepli Metallbau | All rights reserved |
 | [Neumarkt 1 & 2](https://www.world-architects.com/de/mint-architecture/project/neumarkt-1-and-2), steps and entrance | Mint Architecture | All rights reserved |
 | [Neumarkt 1 from the crossing](https://www.kinderarzthaus.ch/) | Kinderarzthaus | All rights reserved |
+## Hotspots for FR-131
+
+| Photo | Author | Licence |
+| [Bus- und Zughaltestelle Marktplatz Bohl in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Bus-_und_Zughaltestelle_Marktplatz_Bohl_in_St._Gallen_%282026%29.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Bushaltestelle Marktplatz Bohl mit Waaghaus in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Bushaltestelle_Marktplatz_Bohl_mit_Waaghaus_in_St._Gallen_%282026%29.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Waaghaus St. Gallen 2024-02-25 01.jpg](https://commons.wikimedia.org/wiki/File:Waaghaus_St._Gallen_2024-02-25_01.jpg) | Leonhard Lenz | CC0 |
+| [Spisergasse St. Gallen 2024-02-23 01.jpg](https://commons.wikimedia.org/wiki/File:Spisergasse_St._Gallen_2024-02-23_01.jpg) | Leonhard Lenz | CC0 |
+| [Spisergasse St. Gallen 2024-02-23 02.jpg](https://commons.wikimedia.org/wiki/File:Spisergasse_St._Gallen_2024-02-23_02.jpg) | Leonhard Lenz | CC0 |
+| [Multergasse St. Gallen 2024-02-25 01.jpg](https://commons.wikimedia.org/wiki/File:Multergasse_St._Gallen_2024-02-25_01.jpg) | Leonhard Lenz | CC0 |
+| [Broderbrunnen mit UBS und CA gebäuden2020-10-13 13.08.21.jpg](https://commons.wikimedia.org/wiki/File:Broderbrunnen_mit_UBS_und_CA_geb%C3%A4uden2020-10-13_13.08.21.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Broderbrunnen St Gallen May 2011.jpg](https://commons.wikimedia.org/wiki/File:Broderbrunnen_St_Gallen_May_2011.jpg) | WWHenderson20 | CC BY-SA 3.0 |
+| [August Bösch (1857–1911). Broderbrunnen 1896–1899, St. Gallen (2).jpg](https://commons.wikimedia.org/wiki/File:August_B%C3%B6sch_%281857%E2%80%931911%29._Broderbrunnen_1896%E2%80%931899,_St._Gallen_%282%29.jpg) | EinDao | CC BY-SA 4.0 |
+| [StGallen asv2022-10 Karlstor img1.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Karlstor_img1.jpg) | A.Savin | FAL |
+| [St.Gallen Stadtpark 01.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Stadtpark_01.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen Stadtpark 02.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Stadtpark_02.jpg) | albinfo | CC BY-SA 3.0 |

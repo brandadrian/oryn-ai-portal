@@ -6,6 +6,7 @@ import { paintTexture, type Context } from '../../rendering/canvas-texture';
 import { createSurface } from '../../rendering/materials';
 import { BinaryClock } from './binary-clock';
 import { createGlassMaterials, type GlassMaterials } from './glass-pictures';
+import { createPlatformMaterials, type PlatformMaterials } from './platform-pictures';
 import { createRollingStock, type Stock, type StockKind } from './rolling-stock';
 import { createLetters, createSignMaterials, type SignMaterials } from './sign-pictures';
 import { addStationParts } from './station-parts';
@@ -48,7 +49,7 @@ const createOak = (random: () => number): MeshStandardMaterial =>
     }),
   );
 
-export interface StationMaterials extends StoneMaterials, GlassMaterials, SignMaterials {
+export interface StationMaterials extends StoneMaterials, GlassMaterials, SignMaterials, PlatformMaterials {
   binaryClock: BinaryClock;
   stock: Record<StockKind, Stock>;
   oak: MeshStandardMaterial;
@@ -87,6 +88,7 @@ export function createStationMaterials(tools: PlaceTools, place: StationContent)
     ...stone,
     ...glass,
     ...signs,
+    ...createPlatformMaterials(place.labels),
     binaryClock,
     stock,
     oak,

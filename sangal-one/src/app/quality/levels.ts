@@ -32,6 +32,8 @@ export interface QualityLevel {
   /** Widest picture that is loaded, and size of the signs */
   picture: number;
   signs: number;
+  /** Widest picture of a model */
+  modelPicture: number;
   /** Large painted pictures */
   big: boolean;
   /** People and cars */
@@ -60,6 +62,7 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
     ground: 1536,
     mirror: 45,
     picture: 8192,
+    modelPicture: 2048,
     signs: 1,
     big: true,
     crowd: 28,
@@ -85,6 +88,7 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
     ground: 1024,
     mirror: 25,
     picture: 8192,
+    modelPicture: 1024,
     signs: 1,
     big: true,
     crowd: 20,
@@ -110,6 +114,7 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
     ground: 1024,
     mirror: 14,
     picture: 2200,
+    modelPicture: 1024,
     signs: 0.6,
     big: false,
     crowd: 14,

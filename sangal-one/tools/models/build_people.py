@@ -43,7 +43,7 @@ PARENTS = {
 SKIN, SHIRT, TROUSERS, SHOES, HAIR, EYES = range(6)
 # How far clothes and hair stand out from the body, in metres
 OFFSETS = {SKIN: 0.0, SHIRT: 0.011, TROUSERS: 0.009, SHOES: 0.011, HAIR: 0.014, EYES: 0.0}
-SMOOTHING = {SHIRT: 14, TROUSERS: 10, SHOES: 25}
+SMOOTHING = {SHIRT: 45, TROUSERS: 14, SHOES: 25}
 
 FIGURES = {
     # hair: 'short' cap, 'bob' down to the chin, 'long' down to the shoulders
@@ -259,6 +259,50 @@ def hair_fall(skeleton, length):
     return np.array(points), np.array(uvs), faces
 
 
+# Cross sections of a shoe from heel to toe: place along the foot, half width, height of the upper edge
+SHOE_SECTIONS = [(0.0, 0.028, 0.075), (0.07, 0.044, 0.092), (0.25, 0.05, 0.105), (0.42, 0.05, 0.095),
+                 (0.62, 0.053, 0.066), (0.82, 0.052, 0.052), (0.94, 0.043, 0.043), (1.0, 0.022, 0.032)]
+SHOE_AROUND = 10
+
+
+def shoe(foot_points):
+    """A closed shoe around a bare foot, as rings from the heel to the toe."""
+    low, high = foot_points.min(axis=0), foot_points.max(axis=0)
+    middle = (low[0] + high[0]) / 2
+    heel, toe = high[1] + 0.012, low[1] - 0.014
+    points, uvs = [], []
+    for ring, (along, half, height) in enumerate(SHOE_SECTIONS):
+        for k in range(SHOE_AROUND):
+            angle = 2 * math.pi * k / SHOE_AROUND
+            across, up = math.cos(angle), math.sin(angle)
+            # Flat sole, round upper leather
+            z = height / 2 + height / 2 * math.copysign(abs(up) ** (0.35 if up < 0 else 0.8), up)
+            points.append([middle + half * math.copysign(abs(across) ** 0.7, across), heel + (toe - heel) * along, z])
+            uvs.append([ring / (len(SHOE_SECTIONS) - 1), z / 0.11])
+    faces = []
+    for ring in range(len(SHOE_SECTIONS) - 1):
+        for k in range(SHOE_AROUND):
+            i, j = ring * SHOE_AROUND + k, ring * SHOE_AROUND + (k + 1) % SHOE_AROUND
+            faces.append([i, j, j + SHOE_AROUND, i + SHOE_AROUND])
+    faces.append(list(range(SHOE_AROUND))[::-1])
+    faces.append([len(points) - SHOE_AROUND + k for k in range(SHOE_AROUND)])
+    return np.array(points), np.array(uvs), faces
+
+
+def straighten_neckline(positions, faces, zones, skeleton):
+    """The edge between shirt and neck follows one smooth line instead of the edges of the faces."""
+    used = {}
+    for face, zone in zip(faces, zones):
+        for vertex in face:
+            used.setdefault(vertex, set()).add(zone)
+    neck = skeleton['neck_01'][0]
+    for vertex, around in used.items():
+        if around == {SKIN, SHIRT} and np.linalg.norm(positions[vertex] - neck) < 0.16:
+            front = np.clip((neck[1] + 0.02 - positions[vertex][1]) / 0.1, 0, 1)
+            positions[vertex][2] = neck[2] + 0.012 - 0.034 * front
+    return positions
+
+
 def free_square(uvs, faces_uv, size=0.125):
     """A part of the picture that no face uses, for the hair sheet."""
     used = np.zeros((64, 64), bool)
@@ -297,26 +341,43 @@ def assemble(figure):
         bone = KEPT_BONES[int(weights[face].sum(axis=0).argmax())]
         zones.append(zone_of_face(positions[face].mean(axis=0), bone, figure, skeleton))
     positions = dress(positions, faces, zones)
+    positions = straighten_neckline(positions, faces, zones, skeleton)
+    # The bare feet inside the shoes are left out
+    ankle = skeleton['foot_l'][0][2]
+    feet = [i for i, (face, zone) in enumerate(zip(faces, zones))
+            if zone == SHOES and positions[face][:, 2].mean() < ankle + 0.005]
+    foot_vertices = {v for i in feet for v in faces[i]}
+    faces = [face for i, face in enumerate(faces) if i not in set(feet)]
+    faces_uv = [face_uv for i, face_uv in enumerate(faces_uv) if i not in set(feet)]
+    zones = [zone for i, zone in enumerate(zones) if i not in set(feet)]
     for face, face_uv in eyes:
         faces.append(face)
         faces_uv.append(face_uv)
         zones.append(EYES)
 
+    sheets = []
+    for side, sign in [('l', 1), ('r', -1)]:
+        bare = positions[[v for v in foot_vertices if positions[v][0] * sign > 0]]
+        sheets.append((*shoe(bare), SHOES, f'foot_{side}'))
     if figure['hair'] != 'short':
-        points, sheet_uvs, sheet = hair_fall(skeleton, figure['hair'])
-        corner = free_square(uvs, faces_uv)
+        sheets.append((*hair_fall(skeleton, figure['hair']), HAIR, None))
+    for points, sheet_uvs, sheet, zone, bone in sheets:
+        corner = free_square(uvs, faces_uv, 0.125 if zone == HAIR else 0.0625)
         first_vertex, first_uv = len(positions), len(uvs)
         positions = np.vstack([positions, points])
-        uvs = np.vstack([uvs, corner + sheet_uvs * 0.11 + 0.005])
-        head = np.zeros((len(points), len(KEPT_BONES)))
-        falls = np.clip((skeleton['head'][0][2] + 0.02 - points[:, 2]) / 0.19, 0, 1) * 0.6
-        head[:, KEPT_BONES.index('head')] = 1 - falls
-        head[:, KEPT_BONES.index('spine_03')] = falls
-        weights = np.vstack([weights, head])
+        uvs = np.vstack([uvs, corner + sheet_uvs * (0.11 if zone == HAIR else 0.05) + 0.005])
+        own = np.zeros((len(points), len(KEPT_BONES)))
+        if bone:
+            own[:, KEPT_BONES.index(bone)] = 1
+        else:  # long hair hangs from the head onto the shoulders
+            falls = np.clip((skeleton['head'][0][2] + 0.02 - points[:, 2]) / 0.19, 0, 1) * 0.6
+            own[:, KEPT_BONES.index('head')] = 1 - falls
+            own[:, KEPT_BONES.index('spine_03')] = falls
+        weights = np.vstack([weights, own])
         for face in sheet:
             faces.append([first_vertex + v for v in face])
             faces_uv.append([first_uv + v for v in face])
-            zones.append(HAIR)
+            zones.append(zone)
     return positions, uvs, weights, skeleton, faces, faces_uv, zones
 
 
@@ -370,10 +431,11 @@ def paint_pixels(points, normals, zones, look, skeleton, eye_centres):
         shade += cloth * folds(skeleton[f'thigh_{side}'][0] + [0, -0.07, -0.03], 0.15, 0.17, 0.05)
         shade += cloth * folds(skeleton[f'foot_{side}'][0] + [0, 0, 0.09], 0.13, 0.22, 0.04)
     shade += (zones == SHIRT) * folds(skeleton['spine_01'][0] + [0, 0, 0.07], 0.24, 0.1, 0.06)
-    shade += cloth * (0.07 * noise(points, 38) + 0.04 * noise(points, 190))
+    shade[zones == TROUSERS] = 1 + 0.45 * (shade[zones == TROUSERS] - 1)
+    shade += cloth * (0.04 * noise(points, 38) + 0.04 * noise(points, 190))
 
     waist = skeleton['spine_01'][0][2] + 0.03
-    belt = cloth & (np.abs(z - waist) < 0.017)
+    belt = cloth & (np.abs(z - waist) < 0.01)
     rgb[belt] = colour('#25211f')
     neck = skeleton['neck_01'][0]
     collar = (zones == SHIRT) & (np.linalg.norm(points - neck, axis=1) < 0.092) & (z > neck[2] - 0.045)
@@ -383,7 +445,7 @@ def paint_pixels(points, normals, zones, look, skeleton, eye_centres):
     # Trousers: seam in the middle and between the legs
     seam = (zones == TROUSERS) & (np.abs(x) < 0.004) & (y < 0) & (z > waist - 0.2)
     shade[seam] *= 0.7
-    sole = (zones == SHOES) & (z < 0.028)
+    sole = (zones == SHOES) & (z < 0.022)
     rgb[sole] = colour('#b9b3a8')
 
     hair = zones == HAIR

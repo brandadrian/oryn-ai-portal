@@ -25,6 +25,8 @@ export interface Walker extends Walk {
   still?: number;
   waits?: boolean;
   turn?: boolean;
+  /** Standing people stay where they are */
+  heading?: number;
 }
 
 export interface CrowdWorld {
@@ -170,7 +172,8 @@ export class Crowd {
   constructor(private readonly world: CrowdWorld) {}
 
   /** A few walkers per picture, all of them right after a jump */
-  step(people: readonly Walker[], isOutside: boolean, arrived: number): void {
+  step(everyone: readonly Walker[], isOutside: boolean, arrived: number): void {
+    const people = everyone.filter((person) => person.heading === undefined);
     const world = this.world;
     let away = people.filter((person) => person.home).length;
     for (let count = arrived > 0 ? people.length : 5; count > 0; count--) {

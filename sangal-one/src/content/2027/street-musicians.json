@@ -1,0 +1,140 @@
+[
+  {
+    "name": "Köbi",
+    "instrument": "oergeli",
+    "x": -43.2,
+    "z": -43.4,
+    "facing": 2.6,
+    "look": {
+      "shirt": "#f1efe8",
+      "waistcoat": "#6e2028",
+      "trousers": "#6f7276",
+      "hat": "#2f4a38",
+      "beard": "#e8e6e0",
+      "instrument": "#8a3a24"
+    },
+    "tunes": [
+      {
+        "title": "Es Burebüebli man i nid",
+        "speed": 450,
+        "times": 2,
+        "melody": "F#4/2 | A4/4 F#4/2 G4/4 E4/2 | D4/4 F#4/2 F#4/4 D4/2 | C#4/4 E4/2 G4/2 F#4/2 E4/2 | F#4/4 A4/2 A4/4 D5/2 | B4/4 B4/2 B4/2 C#5/2 D5/2 | A4/4 A4/2 A4/4 D5/2 | C#5/4 A4/2 A4/2 B4/2 C#5/2 | D5/4 r/6 F#4/1 F#4/1 | A4/4 F#4/1 F#4/1 G4/4 E4/1 E4/1 | D4/4 F#4/2 F#4/4 D4/1 D4/1 | C#4/4 E4/2 G4/2 F#4/2 E4/1 E4/1 | F#4/4 A4/2 A4/4 D5/2 | B4/4 B4/2 B4/2 C#5/2 D5/2 | A4/4 A4/2 A4/4 D5/2 | C#5/4 A4/2 A4/2 B4/2 C#5/2 | D5/6 r/6",
+        "chords": "- D,A D A D G D A A,D A D A D G D A D",
+        "source": "Volkslied, Bern, seit dem frühen 19. Jahrhundert; Töne nach lieder-archiv.de, Nr. 600004"
+      },
+      {
+        "title": "Vo Luzern uf Wäggis zue",
+        "speed": 420,
+        "times": 2,
+        "melody": "A3/2 D4/2 D4/2 C#4/1 D4/1 | E4/2 B3/2 E4/4 | C#4/2 C#4/1 B4/1 A4/4 | D4/2 D4/1 B4/1 A4/4 | A3/2 D4/2 D4/2 C#4/1 D4/1 | E4/2 B3/2 E4/4 | C#4/2 C#4/1 B4/1 A4/2 C#4/2 | D4/4 r/4 | D5/4 B4/4 | A4/2 A4/1 F#4/1 D4/4 | C#4/2 C#4/1 B4/1 A4/4 | D4/2 D4/1 B4/1 A4/4 | D5/4 B4/4 | A4/2 A4/1 F#4/1 D4/4 | C#4/2 C#4/1 B4/1 A4/2 C#4/2 | D4/6 r/2",
+        "chords": "D G A7 D D G A7 D G D A7 D G D A7 D",
+        "source": "Johann Lüthi (1800–1869), um 1832, gemeinfrei; Töne nach lieder-archiv.de, Nr. 502381"
+      },
+      {
+        "title": "Min Vatter isch en Appezäller",
+        "speed": 400,
+        "times": 3,
+        "melody": "C#4/2 | D4/2 F#4/2 C#4/2 E4/2 | B3/2 B3/2 E4/4 | C#5/1 E4/1 D5/2 B4/1 E4/1 C#5/2 | A4/1 G#4/1 A4/1 C#5/1 E4/2 C#4/2 | D4/2 F#4/2 C#4/2 E4/2 | B3/2 B3/2 E4/4 | C#5/1 E4/1 E4/1 D5/1 B4/1 E4/1 E4/1 C#5/1 | A4/6 r/2",
+        "chords": "- D,A E7 A,E7 A D,A E7 A,E7 A",
+        "source": "Schweizer Scherzlied, gemeinfrei; Töne nach folktunefinder.com, Nr. 62234"
+      }
+    ],
+    "pauseSeconds": 10,
+    "listeners": [
+      {
+        "x": -2.5,
+        "z": 2.4,
+        "shirt": "#3f6f9e",
+        "trousers": "#2c3a4e",
+        "hair": "#5a4030"
+      },
+      {
+        "x": -1.9,
+        "z": 3.6,
+        "shirt": "#c98a3a",
+        "trousers": "#4a4d52",
+        "hair": "#d8b46a"
+      },
+      {
+        "x": 2.4,
+        "z": 2.8,
+        "shirt": "#5d7a4a",
+        "trousers": "#6b4a32",
+        "hair": "#8d8a86"
+      }
+    ],
+    "lines": {
+      "near": "Hock ane, füf Minute Musig tued jedem guet.",
+      "tuneEnd": "Merci fürs Zuelose!"
+    }
+  },
+  {
+    "name": "Mirko",
+    "instrument": "clarinet",
+    "x": -63.1,
+    "z": -134.0,
+    "facing": 0.446,
+    "look": {
+      "shirt": "#3d6a96",
+      "trousers": "#2b3442",
+      "hat": "#6f7276",
+      "hair": "#2a201a",
+      "beard": "#3a2c22",
+      "instrument": "#17181a"
+    },
+    "tunes": [
+      {
+        "title": "Sibeschritt",
+        "speed": 560,
+        "times": 3,
+        "melody": "D5/2 E5/2 F5/2 E5/2 D5/2 C#5/2 D5/2 | A4/4 A4/4 F4/2 G4/2 A4/2 | A#4/2 A4/2 G4/2 A#4/2 A4/2 G4/2 F4/2 | E4/4 A4/4 A4/6 | D5/2 E5/2 F5/2 G5/2 A5/2 G5/2 F5/2 | E5/4 E5/4 D5/2 C#5/2 E5/2 | F5/2 E5/2 D5/2 C#5/2 D5/2 E5/2 C#5/2 | D5/4 D5/4 D5/6",
+        "taps": "4,4,6",
+        "source": "Für SANGAL ONE komponiert"
+      },
+      {
+        "title": "Uf em Bohl",
+        "speed": 520,
+        "times": 4,
+        "melody": "A4/2 A#4/1 C#5/1 D5/2 C#5/1 A#4/1 | C#5/2 A#4/1 C#5/1 A4/4 | A4/1 A#4/1 C#5/1 D5/1 E5/2 E5/2 | F5/1 E5/1 D5/1 C#5/1 D5/4 | E5/2 F5/1 G5/1 F5/2 E5/2 | D5/1 E5/1 D5/1 C#5/1 D5/2 A#4/2 | C#5/1 D5/1 C#5/1 A#4/1 A4/1 G4/1 A#4/1 C#5/1 | A#4/2 A4/6",
+        "taps": "4,4",
+        "source": "Für SANGAL ONE komponiert"
+      },
+      {
+        "title": "Spoote Summer",
+        "speed": 360,
+        "times": 2,
+        "melody": "G4/6 A#4/4 D5/4 | C5/2 A#4/2 A4/2 A#4/4 G4/4 | A4/6 C5/4 D#5/4 | D5/14 | G5/6 F5/4 D#5/4 | D5/2 C5/2 A#4/2 D5/4 C5/4 | A#4/6 A4/4 F#4/4 | G4/14",
+        "taps": "6,4,4",
+        "source": "Für SANGAL ONE komponiert"
+      }
+    ],
+    "pauseSeconds": 10,
+    "listeners": [
+      {
+        "x": -2.4,
+        "z": 2.5,
+        "shirt": "#a8433a",
+        "trousers": "#33363c",
+        "hair": "#3a2a20"
+      },
+      {
+        "x": -1.6,
+        "z": 3.7,
+        "shirt": "#d8d2c4",
+        "trousers": "#3f5a7a",
+        "hair": "#b8894a"
+      },
+      {
+        "x": 2.4,
+        "z": 2.9,
+        "shirt": "#7a5a8a",
+        "trousers": "#2c3a4e",
+        "hair": "#1f1a18"
+      }
+    ],
+    "lines": {
+      "near": "Zell mit: das goht uf sibe, nöd uf vier!",
+      "tuneEnd": "Hvala, merci vilmol!"
+    }
+  }
+]

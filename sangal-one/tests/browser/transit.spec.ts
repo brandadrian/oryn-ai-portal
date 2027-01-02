@@ -80,3 +80,92 @@ test('a train stands at Marktplatz and the player rides it and steps out', async
   expect(await game.page.evaluate(() => (window as unknown as TransitWindow).drive)).toBe(false);
   game.expectNoErrors();
 });
+
+interface FunicularWindow {
+  x: number;
+  z: number;
+}
+
+test('the funicular takes the player from the old town to St. Georgen (FR-109)', async ({ game }) => {
+  // A slow test computer needs more than the 45 seconds of the ride
+  test.setTimeout(240_000);
+  await game.begin();
+  await game.jumpTo({ x: 38, z: 254 });
+  await expect(game.page.locator('#help')).toContainText('Mühleggbahn nach St. Georgen');
+  await game.page.keyboard.press('KeyE');
+  await expect(game.page.locator('#help')).toContainText('Bahn von aussen');
+  await game.page.keyboard.press('KeyF');
+  await expect(game.page.locator('#help')).toContainText('Blick aus der Kabine');
+  await game.page.waitForFunction(() => (window as unknown as FunicularWindow).z > 557, null, {
+    timeout: 180_000,
+  });
+  const top = await game.page.evaluate(() => {
+    const { x, z } = window as unknown as FunicularWindow;
+    return { x, z };
+  });
+  expect(top.x).toBeCloseTo(188.9, 0);
+});
+
+test('the board at Bohl lists three departures and a listed bus really comes', async ({
+  sharedGame: game,
+}) => {
+  test.setTimeout(420_000);
+  await game.jumpTo({ x: 12, z: -210 });
+  await game.page.evaluate(() => {
+    window.a = -Math.PI / 2;
+  });
+  const board = (): Promise<{ line: string; destination: string; due: string }[]> =>
+    game.page.evaluate(() => {
+      const world = window as unknown as {
+        liveBoards: { stops: { bus?: string }; rows: { line: string; destination: string; due: string }[] }[];
+      };
+      return world.liveBoards.find((item) => item.stops.bus)?.rows ?? [];
+    });
+  await expect.poll(async () => (await board()).length).toBe(3);
+
+  // A bus of a line that the board announced stops at Bohl
+  const served = (): Promise<string[]> =>
+    game.page.evaluate(() => {
+      const { fleet } = window as unknown as {
+        fleet: {
+          line?: { ref: string; dest: string; served: { name: string } | null; wait: number } | null;
+        }[];
+      };
+      return fleet.flatMap(({ line }) =>
+        line && line.served?.name === 'Marktplatz Bohl' && line.wait > 0 ? [`${line.ref} ${line.dest}`] : [],
+      );
+    });
+  // Board and buses are read in one go, so that both show the same moment
+  const wrongNow = (): Promise<string[]> =>
+    game.page.evaluate(() => {
+      const world = window as unknown as {
+        liveBoards: { stops: { bus?: string }; rows: { line: string; destination: string; due: string }[] }[];
+        fleet: { x: number; z: number; line?: { ref: string; dest: string } | null }[];
+      };
+      const rows = world.liveBoards.find((item) => item.stops.bus)?.rows ?? [];
+      return rows
+        .filter(({ line, due }) => due === 'jetzt' && /^\d+$/.test(line))
+        .filter(
+          ({ line, destination }) =>
+            !world.fleet.some(
+              (bus) =>
+                bus.line?.ref === line &&
+                bus.line.dest === destination &&
+                Math.min(Math.hypot(bus.x - 6, bus.z + 210), Math.hypot(bus.x + 46, bus.z + 221)) < 70,
+            ),
+        )
+        .map(({ line, destination }) => `${line} ${destination}`);
+    });
+  const announced = new Set<string>();
+  await expect
+    .poll(
+      async () => {
+        for (const { line, destination } of await board()) announced.add(`${line} ${destination}`);
+        expect(await wrongNow(), 'rows that say «jetzt» without a bus at the stop').toEqual([]);
+        return (await served()).filter((bus) => announced.has(bus)).length;
+      },
+      { timeout: 360_000, intervals: [1000] },
+    )
+    .toBeGreaterThan(0);
+  game.expectNoErrors();
+});

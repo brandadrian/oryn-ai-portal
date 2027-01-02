@@ -825,7 +825,7 @@ Status: **Proposed**.
 
 ### <a id="proposed-fr-101"></a>FR-101 Frame rate control
 
-Status: **Confirmed** by Adrian on 2 January 2027. Not built yet.
+Status: **Confirmed** by Adrian on 2 January 2027. Built, tests in [plan-012](plan/plan-012-frame-rate.md).
 
 Why: Adrian asked on 2 January 2027 whether 50 pictures per second are noticeable and wants a control in the settings to try it.
 

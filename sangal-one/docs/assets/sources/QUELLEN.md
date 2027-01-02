@@ -185,3 +185,12 @@ The look of the things is our own, not copied from a photo or a logo.
 Shape and picture in `public/assets/models/2027/car/` are made by our own script `tools/models/car.py`. Five cars, two vans and a small lorry of no particular make, no foreign picture or model.
 
 Shapes and picture in `public/assets/models/2027/train/` are made by our own script `tools/models/trains.py`: SBB FV-Dosto, Thurbo GTW and SOB Traverso. Photos on Wikimedia Commons served only to compare shape and colours. Names are written, no logo file is used.
+
+
+## MAN standard bus of 2027 (FR-087)
+
+Shape and picture in `public/assets/models/2027/bus/` are made by our own scripts `tools/models/man_bus.py` and `man_bus_picture.py`. No foreign picture, logo or model is used. The photos looked at are listed under «Buses, trains and cars» in [photo-references.md](photo-references.md). Measures follow the photos by eye, not a data sheet.
+
+## Drei Weieren (FR-110, FR-104, FR-106)
+
+Ducks, bushes, reeds, tufts of grass, the Milchhüsli, its seller and the Glace are made in the program, no model files. The Milchhüsli follows the photo by EtschPat (CC BY-SA 4.0), listed in [photo-references.md](photo-references.md); the photo itself is not used in the game.

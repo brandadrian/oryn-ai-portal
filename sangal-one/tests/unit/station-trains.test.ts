@@ -52,7 +52,7 @@ test('the full car is shown close by, without people and pantograph where they a
   const painted = new MeshStandardMaterial({ map: new Texture() });
   const model = new Group();
   for (const [form, names] of [
-    ['near', ['body', 'glass', 'people', 'pantograph']],
+    ['near', ['body', 'glass', 'people', 'driver', 'pantograph']],
     ['far', ['far-body']],
   ] as const) {
     const group = new Group();
@@ -68,6 +68,8 @@ test('the full car is shown close by, without people and pantograph where they a
   expect(car).toBeInstanceOf(LOD);
   expect(car.levels.map(({ distance }) => distance)).toEqual([0, 30]);
   expect(car.getObjectByName('people')).toBeUndefined();
+  // On a phone only the driver is on board
+  expect(car.getObjectByName('driver')).toBeDefined();
   expect(car.getObjectByName('pantograph')).toBeDefined();
   expect(((car.getObjectByName('glass') as Mesh).material as MeshStandardMaterial).transparent).toBe(true);
 });

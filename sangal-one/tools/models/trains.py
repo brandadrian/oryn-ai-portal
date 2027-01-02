@@ -5,7 +5,7 @@ Run from the folder sangal-one, needs the Blender module:  pip install bpy==5.3.
 
 Shapes and colours after photos of the real trains, see docs/assets/sources/vehicles-2027.md. Nothing is copied from
 a photo. Blender axes: x to the right, y to the front, z up from the top of the rails.
-Nodes of each car: near (body, glass, inside, lamp, people, pantograph) and far (one mesh). All cars share one
+Nodes of each car: near (body, glass, inside, lamp, people, driver, pantograph) and far (one mesh). All cars share one
 picture with single colours, the tint of the glass and the lettering.
 """
 import math
@@ -561,14 +561,14 @@ def build(name):
     configure(name)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     near, far = empty("near"), empty("far")
-    full = {key: Mesh() for key in ("body", "glass", "inside", "lamp", "people", "pantograph")}
+    full = {key: Mesh() for key in ("body", "glass", "inside", "lamp", "people", "driver", "pantograph")}
     shell(full, True)
     around(full["body"], full["lamp"], True)
     inside(full["inside"], full["people"])
     if not CAB:
         pantograph(full["pantograph"])
     if CAB:
-        person(full["people"], 0, HALF - 3.1, CAB_FLOOR[STYLE], "shirt")
+        person(full["driver"], 0, HALF - 3.1, CAB_FLOOR[STYLE], "shirt")
     for key, mesh in full.items():
         if mesh.faces:
             mesh.to_object(key, near, smooth=key == "body")

@@ -1,8 +1,8 @@
 # Plan 006: Missions
 
-Status: **Draft**. Nothing is built before Adrian has approved this plan. Adrian chose mission 1 on 2 January 2027.
+Status: **In progress**. The training mission is built. The other missions are a draft, nothing of them is built before Adrian has approved this plan.
 
-Mission «Probetraining im Espenmoos» goes first, as the pattern for all others. Its requirements are [proposed](../software-requirements-specification.md#proposed-fr-082), it is built after the conversion of [plan-005](plan-005-code-structure.md) and after Adrian's confirmation. The other missions wait.
+Mission «Probetraining im Espenmoos» is the [pattern for all others](#mission-training). The other missions wait.
 
 Requirements: [FR-071](../software-requirements-specification.md#fr-071) to [FR-082](../software-requirements-specification.md#fr-082) and [NFR-012](../software-requirements-specification.md#nfr-012). The phone is [FR-069](../software-requirements-specification.md#fr-069), the training at Espenmoos [FR-070](../software-requirements-specification.md#fr-070), the OpenAir [FR-083](../software-requirements-specification.md#fr-083) in [plan-004](plan-004-events.md).
 
@@ -163,6 +163,28 @@ A unit test also checks what the schema cannot express: every place and figure e
   ]
 }
 ```
+
+## <a id="mission-training"></a>Built: Probetraining im Espenmoos
+
+| Part | File |
+|---|---|
+| Title, sentences, places, number of passes and goals | `src/content/2027/missions.json`, `football.json` |
+| State of the missions, steps `goTo` and `miniGame` | `src/domain/missions/mission-log.ts` |
+| Question at the pitch, training with one button | `src/domain/football/`, `src/app/football/training-feature.ts` |
+| App «Aufträge», sign at the top, button «Schiessen» | `src/ui/phone/jobs-view.ts`, `src/ui/missions/`, `src/ui/football/` |
+| Light column | `src/world/missions/signpost.ts` |
+| Progress after a reload | `src/app/missions/mission-memory.ts`, in the storage of the browser |
+
+Only these two kinds of steps exist. The schema below is the proposal for the others. Differences: a game has `tries` per round, `goal` and the text `score`, and a place has `direct`, the spot for «Direkt hin».
+
+| Requirement | Test | Result |
+|---|---|---|
+| FR-070 1 to 3, 7 to 9 | `tools/test.sh football` | Passed on PC and emulated phone |
+| FR-070 4 to 6 | `tests/unit/football.test.ts`, 1000 shots | Passed, about every second shot is a goal |
+| FR-082 1 to 8 | `tools/test.sh missions` | Passed on PC and emulated phone |
+| FR-082 5, 9 | `tests/unit/missions.test.ts` with an invented mission | Passed |
+
+Open: «Mitspielen?» and the last sentence of Barnetta have no voice yet, nobody has tried it on a real phone.
 
 ## Mission 1: Management-Seminar an der HSG
 

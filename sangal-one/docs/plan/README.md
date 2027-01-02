@@ -9,7 +9,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-003](plan-003-city-details.md) | More detail in the city, scooters, quality levels, folder structure | In progress |
 | [plan-004](plan-004-events.md) | Events: match day, OLMA, Kinderfest, Aufgetischt, OpenAir | Planned |
 | [plan-005](plan-005-code-structure.md) | Modules, TypeScript, clear folders and dependency rules | In progress, stages 1 to 5 done and live |
-| [plan-006](plan-006-missions.md) | Missions on the phone, first the management seminar at the university | Draft, waits for Adrian's approval |
+| [plan-006](plan-006-missions.md) | Missions on the phone | Training at Espenmoos built, the others are a draft |
 | [plan-007](plan-007-hsg-audimax.md) | HSG as real as possible: hall, foyer and Audimax, mission «Management-Seminar» there | Confirmed, starts after plan-010 and plan-009 |
 | [plan-008](plan-008-passages.md) | Walk through the passages of the old town and the abbey district | Confirmed, starts after plan-007 |
 | [plan-009](plan-009-vehicles.md) | Buses and trains as in reality | Confirmed, starts with the MAN bus after the sample square of plan-010 |

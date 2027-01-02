@@ -144,7 +144,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-079"></a>FR-079 | Camera | The phone has a camera. The player takes photos with it and looks at the last ones. They stay on the device. | Should | S-01 | UC-01, UC-10 |
 | <a id="fr-080"></a>FR-080 | Mission «D Rega landet» | With Pipo on the roof of Kantonsspital the player photographs the Rega (FR-047) while it lands. The photo counts if the helicopter is well in the picture. | Should | S-01 | UC-10 |
 | <a id="fr-081"></a>FR-081 | Mission «Ziitreis 1910» | The Textilmuseum misses a valuable embroidery. The player goes to 1910, follows clues at the same places in both eras and returns it in 2027. The story is marked as invented, facts about the embroidery age have a source. | Should | S-01 | UC-04, UC-10 |
-| <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player has to play five passes and score three goals. Direction and power are chosen with mouse or touch by aiming and holding. | Should | S-01 | UC-10 |
+| <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player scores three goals, five passes make one round. Checks: [detail](#proposed-fr-082). | Should | S-01 | UC-10 |
 | <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. Checks: [detail](#proposed-fr-083). | Should | S-01 | UC-09 |
 | <a id="fr-084"></a>FR-084 | The man with the dog | A friendly homeless man with a dog appears mainly at the station and at Marktplatz and asks once per visit «Hoi, hettsch mer vilicht füf Stutz?». Whatever the answer, he stays kind and is never the butt of a joke. Checks [below](#proposed-fr-084). | Should | S-01 | UC-01 |
 | <a id="fr-086"></a>FR-086 | Schützengarten truck | In 2027 a delivery truck of the Brauerei Schützengarten passes the player now and then in the normal traffic. | Should | S-01 | UC-01 |
@@ -282,7 +282,7 @@ Why: Adrian wants the phone at the bottom right and taken out and operated with 
 
 ### <a id="proposed-fr-070"></a>FR-070 Play along at Espenmoos
 
-Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of [plan-005](plan/plan-005-code-structure.md).
+Status: **Built**, confirmed by Adrian on 2 January 2027. Results: [plan-006](plan/plan-006-missions.md#mission-training).
 
 Why: whoever arrives at the pitch should know at once what can be done there, and should need only one button.
 
@@ -300,7 +300,7 @@ Why: whoever arrives at the pitch should know at once what can be done there, an
 
 ### <a id="proposed-fr-082"></a>FR-082 Mission «Probetraining im Espenmoos»
 
-Status: **Confirmed** by Adrian on 2 January 2027. Built after FR-070.
+Status: **Built**, confirmed by Adrian on 2 January 2027. Results: [plan-006](plan/plan-006-missions.md#mission-training).
 
 Why: the first mission in the phone, and the pattern for all others. It replaces aiming and holding for power with the one button of FR-070.
 

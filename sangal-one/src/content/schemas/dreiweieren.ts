@@ -14,7 +14,7 @@ const treeKind = z.strictObject({
   spread: z.number().positive(),
   /** Height, 1 is as measured */
   height: z.number().positive(),
-  /** Free trunk below the crown in metres */
+  /** Free trunk below the crown in metres. Below zero it is a bush without a trunk */
   clear: z.number(),
 });
 

@@ -120,4 +120,4 @@ Shapes and pictures in `public/assets/models/2027/bus/` are made by our own scri
 
 ## Sample car of 2027 (FR-122)
 
-Shape and picture in `public/assets/models/2027/car/` are made by our own script `tools/models/car.py`. A compact hatchback of no particular make, no foreign picture or model.
+Shape and picture in `public/assets/models/2027/car/` are made by our own script `tools/models/car.py`. Five cars, two vans and a small lorry of no particular make, no foreign picture or model.

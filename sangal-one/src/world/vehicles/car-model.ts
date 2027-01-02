@@ -37,7 +37,7 @@ export function materialsOf(map: Texture): Materials {
   return set;
 }
 
-function paintOf(set: Materials, colour: string): MeshStandardMaterial {
+export function paintOf(set: Materials, colour: string): MeshStandardMaterial {
   let paint = set.paints.get(colour);
   if (!paint) {
     paint = new MeshStandardMaterial({ color: colour, ...PAINT });
@@ -68,7 +68,7 @@ function part(model: Object3D, name: string): Object3D {
   return found;
 }
 
-export function picture(model: Object3D): Texture {
+export function pictureOf(model: Object3D): Texture {
   const trim = part(model, 'trim');
   const map =
     trim instanceof Mesh && trim.material instanceof MeshStandardMaterial ? trim.material.map : null;
@@ -78,7 +78,7 @@ export function picture(model: Object3D): Texture {
 
 /** The names of the meshes start with what they are; those far away have `far-` in front */
 function dress(model: Object3D, colour: string): void {
-  const set = materialsOf(picture(model));
+  const set = materialsOf(pictureOf(model));
   const paint = paintOf(set, colour);
   model.traverse((object) => {
     if (!(object instanceof Mesh)) return;

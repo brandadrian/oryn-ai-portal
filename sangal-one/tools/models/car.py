@@ -4,7 +4,7 @@ Run from the folder sangal-one, needs the Blender module:  pip install bpy==5.3.
     python3 tools/models/car.py
 
 Blender axes: x to the right, y to the front, z up. Nodes: near (paint, trim, glass, lamp, driver, wheel-*),
-far, parked (paint, trim, glass, lamp with the wheels fixed) and the two places of the number plates.
+far, parked (paint, trim with lamps and wheels, glass) and the two places of the number plates.
 The game gives `paint` the colour of the car; every other mesh takes the picture, which holds single
 colours and the tint of the glass.
 """
@@ -398,10 +398,10 @@ def build(name):
         mesh.to_object(f"far-{key}", far, smooth=key == "paint")
 
     # Parked cars are many: see-through, but without the fine parts
-    still = meshes_of("paint", "trim", "glass", "lamp")
+    still = meshes_of("paint", "trim", "glass")
     body(still, detail=False)
     arches(still["trim"])
-    outside(still["trim"], still["lamp"], detail=False)
+    outside(still["trim"], still["trim"], detail=False)
     seats(still["trim"])
     for y in AXLES:
         for side in (-1, 1):

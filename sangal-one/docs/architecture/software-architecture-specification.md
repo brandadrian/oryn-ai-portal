@@ -77,7 +77,7 @@ Order of work: [plan-003](../plan/plan-003-city-details.md).
 
 ## Code rules
 
-Decided by Adrian on 2 January 2027 ([NFR-009](../requirements/software-requirements-specification.md#nfr-009)). They apply to all new code. Existing code follows in stage 6 of [plan-003](../plan/plan-003-city-details.md#stage-6-clean-code).
+Decided by Adrian on 2 January 2027 ([NFR-009](../requirements/software-requirements-specification.md#nfr-009)). They apply to all new code. Existing code follows in [plan-005](../plan/plan-005-code-structure.md), which also defines the folders and the allowed dependencies.
 
 **Three layers.** Each layer only knows the ones to its left:
 

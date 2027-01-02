@@ -149,18 +149,4 @@ Decisions made on the way:
 
 ## Stage 6: Clean code
 
-After Adrian has seen the preview and before the events of [plan-004](plan-004-events.md). The game looks and behaves the same afterwards. One domain after the other, each with its own pull request.
-
-| Spec | Package | Claude | Glimmer 1.5 | Status |
-|---|---|---|---|---|
-| [NFR-009](../requirements/software-requirements-specification.md#nfr-009) | **1 Format and names:** one statement per line, formatter for all files | Opus: tool and settings | – | Planned |
-| [NFR-009](../requirements/software-requirements-specification.md#nfr-009) | **2 Data:** shops, signs, colours, lines, positions and sizes move to `src/data/` with named fields | Opus: fields and loader | Converts the lists to JSON, a script compares them with the original | Planned |
-| [NFR-009](../requirements/software-requirements-specification.md#nfr-009) | **3 Logic:** small functions, English names, named constants, shared helpers, one domain at a time (`core`, `city`, `people`, `traffic`, `audio`) | Opus | Names and comments for single functions | Planned |
-| [NFR-009](../requirements/software-requirements-specification.md#nfr-009) | **4 User interface:** HTML and texts leave the logic, one component for questions to the player | Opus | Texts as JSON | Planned |
-
-**Done when** no content is left in the program, every file follows the [code rules](../architecture/software-architecture-specification.md#code-rules) and the pictures before and after are the same.
-
-| Test | How | Result |
-|---|---|---|
-| NFR-009 | Script that looks for lists of content, German names, long functions and long lines in `src/js/` | Not tested yet |
-| NFR-009 | Twenty views before and after, regression, frame rates | Not tested yet |
+Moved to its own plan: [plan-005](plan-005-code-structure.md). Station, hospital, stadium with Olma and Drei Weieren are built after it, directly in the new structure.

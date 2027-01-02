@@ -8,6 +8,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-002](plan-002-st-gallen-1910.md) | St. Gallen in 1910, at the peak of the embroidery industry | Draft, starts after plan-001 |
 | [plan-003](plan-003-city-details.md) | More detail in the city, scooters, quality levels, folder structure | In progress |
 | [plan-004](plan-004-events.md) | Events: match day, OLMA, Kinderfest, Aufgetischt | Planned |
+| [plan-005](plan-005-code-structure.md) | Modules, TypeScript, clear folders and dependency rules | Approved, starts after the running packages of plan-003 |
 
 This folder only holds plans for the implementation. Ideas that are not planned yet are in [Ideas for later](../ideas/README.md).
 

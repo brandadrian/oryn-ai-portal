@@ -11,7 +11,7 @@ if(push){walkTurn=atan2(touchMove[0],-touchMove[1]);a+=sin(walkTurn)*push*dt*1.1
 let fromX=x,fromZ=z,X=x+sin(a+walkTurn)*v*dt,Z=z-cos(a+walkTurn)*v*dt;
 if(!drive){if(people.some(p=>p.group.visible&&hypot(X-p.group.position.x,Z-p.group.position.z)<.73&&hypot(X-p.group.position.x,Z-p.group.position.z)<hypot(x-p.group.position.x,z-p.group.position.z))){X=x;Z=z}if(!blocked(X,z))x=X;if(!blocked(x,Z))z=Z}
 levelStep();lifeStep(dt);districtStep(now);districtLife(dt)
-moveHero(dt,hypot(x-fromX,z-fromZ),move<0?PI:-starting?PI:-walkTurn);heroStep(dt);placeCamera(dt,now-lastLook<1500);if(starting)startCamera(now)
+moveHero(dt,hypot(x-fromX,z-fromZ),starting||move<0?PI:-walkTurn);heroStep(dt);placeCamera(dt,now-lastLook<1500);if(starting)startCamera(now)
 if(hypot(x-sx,z-sz)>42){sx=x;sz=z;sun.position.set(x+95,181+standY(),z+28);sun.target.position.set(x,standY(),z);R.shadowMap.needsUpdate=true}
 if(now-lastUI>100){lastUI=now;if(coreShown)facadeDetail()
 let nearest=Infinity,label='Altstadt';for(let [p,n] of roads)for(let [X,Z] of p){let l=hypot(x-X,z-Z);if(l<nearest){nearest=l;label=n}}

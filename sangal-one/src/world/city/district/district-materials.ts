@@ -30,6 +30,8 @@ export interface DistrictMaterials {
   shingles: Material;
   /** Coloured boxes of the places */
   boxes: Material;
+  /** The same for boxes that are joined into one body */
+  joinedBoxes: Material;
 }
 
 export interface TreeBodies {
@@ -77,6 +79,8 @@ export function createDistrictMaterials(
   plasters: PlasterPictures,
   roofPicture: Texture | null,
 ): DistrictMaterials {
+  const joinedBoxes = createSurface(null);
+  joinedBoxes.vertexColors = true;
   return {
     farWall: createColored(
       paintTexture(256, 256, (context, fill) => {
@@ -92,6 +96,7 @@ export function createDistrictMaterials(
       }),
     ),
     boxes: createSurface(null),
+    joinedBoxes,
   };
 }
 

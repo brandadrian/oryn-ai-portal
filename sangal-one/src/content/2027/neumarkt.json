@@ -1192,5 +1192,11 @@
       "depth": 9.9
     }
   ],
-  "hiddenHouses": ["107576100", "4087332", "145447437"]
+  "hiddenHouses": ["107576100", "4087332", "145447437"],
+  "labels": {
+    "posterColumn": "KULTUR",
+    "letterBox": "DIE POST",
+    "parkingGarage": "P  Parkgarage Neumarkt",
+    "departures": "5 Rotmonten  2\n1 Winkeln  4\n2 Guggeien  6"
+  }
 }

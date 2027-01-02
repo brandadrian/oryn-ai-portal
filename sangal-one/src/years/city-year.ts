@@ -11,6 +11,7 @@ import type { PhoneContent } from '../content/schemas/phone';
 import type { ScootersContent } from '../content/schemas/scooters';
 import type { ChurchesContent } from '../content/schemas/churches';
 import type { UniversityContent } from '../content/schemas/university';
+import type { EspenmoosContent } from '../content/schemas/espenmoos';
 
 /**
  * Everything that makes up one year of the city. What a year does not list does not exist in it,
@@ -40,4 +41,5 @@ export interface YearContent {
   phone?: PhoneContent;
   churches?: ChurchesContent;
   university?: UniversityContent;
+  espenmoos?: EspenmoosContent;
 }

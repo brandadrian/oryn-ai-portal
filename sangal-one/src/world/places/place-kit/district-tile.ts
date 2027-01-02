@@ -18,6 +18,8 @@ export type Solid = [number, number, number, number, ArrayLike<number>];
 /** A tile of the measured districts while it is being built */
 export interface DistrictTile {
   key: string;
+  /** West edge of the tile */
+  x0: number;
   cx: number;
   cz: number;
   houses: DistrictHouse[];

@@ -183,8 +183,8 @@
       "count": 5
     },
     {
-      "fromX": -143.5,
-      "fromZ": -152.1,
+      "fromX": -136.5,
+      "fromZ": -155.8,
       "toX": -95,
       "toZ": -177.4,
       "count": 8
@@ -307,7 +307,7 @@
       "name": "Grabenhalle",
       "x": -212,
       "z": -300,
-      "radius": 22,
+      "radius": 30,
       "pc": 50,
       "phone": 15,
       "standing": 0.65,

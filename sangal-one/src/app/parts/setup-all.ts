@@ -58,6 +58,8 @@ import * as stand from './people/mustard/stand';
 import * as wurstTrudi from './people/mustard/wurst-trudi';
 import * as mustard from './people/mustard/mustard';
 import * as campusPeople from './people/campus-people';
+import * as glace from './people/glace';
+import * as nature from './city/nature';
 import * as camera from './ui/camera';
 import * as travel from './ui/travel';
 import * as hotspots from './ui/hotspots';
@@ -137,6 +139,8 @@ const IN_ORDER = {
   stand,
   mustard,
   campusPeople,
+  glace,
+  nature,
   camera,
   travel,
   hotspots,

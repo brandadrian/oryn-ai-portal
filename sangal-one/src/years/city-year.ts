@@ -1,6 +1,7 @@
 import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
+import type { DreiweierenContent } from '../content/schemas/dreiweieren';
 import type { HotspotsContent } from '../content/schemas/hotspots';
 import type { MenusContent } from '../content/schemas/menus';
 import type { ModelsContent } from '../content/schemas/models';
@@ -71,6 +72,7 @@ export interface YearContent {
   mustard?: MustardContent;
   sounds?: SoundsContent;
   south?: SouthContent;
+  dreiweieren?: DreiweierenContent;
   stadium?: StadiumContent;
   radio?: RadioContent;
   football?: FootballContent;

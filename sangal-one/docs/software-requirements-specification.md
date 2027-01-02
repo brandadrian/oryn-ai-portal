@@ -1224,7 +1224,7 @@ Why: Adrian asked on 2 January 2027 that the last position is kept in the browse
 
 ### <a id="proposed-fr-132"></a>FR-132 Berit Sitterstadion as in reality
 
-Status: **Proposed** on 2 January 2027. Adrian asked for a proposal with pictures: the sample is built on its own branch first, the rest waits for his yes.
+Status: **Confirmed** by Adrian on 2 January 2027, after the pictures of the sample («stadion ist super»). The sample (points 1 to 7) is built, the rest follows in [plan-030](plan/plan-030-berit-sitterstadion.md).
 
 Why: Adrian asked on 2 January 2027 to make the stadium of St. Gallen still more realistic, with its new name, and to look online at how it and its surroundings look. This supplements [FR-044](#fr-044) and says how it is checked. Facts, sources and the comparison with the game: [stadium-2027.md](assets/sources/stadium-2027.md). Only 2027.
 
@@ -1251,7 +1251,7 @@ Not part of this: running match, fans and derby ([FR-098](#proposed-fr-098)), wh
 
 | # | Question | Proposal |
 |---:|---|---|
-| 1 | Does the look of the sample fit, and should the rest be built like this? | Yes |
+| 1 | Does the look of the sample fit, and should the rest be built like this? | Yes, decided by Adrian on 2 January 2027 |
 | 2 | May the shops on the advertising column and the fronts carry their real names as plain text, as elsewhere in the city? | Already decided for the whole game in [ADR 0015](adr/0015-real-names-of-shops-and-brands.md): yes. Here as plain text without logos |
 
 ## Assumptions and open issues

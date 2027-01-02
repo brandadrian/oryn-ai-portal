@@ -92,7 +92,7 @@ function advance(dt: number, now: number): void {
   parts.vehicles.lifeStep(dt);
   parts.districts.districtStep(now);
   moveTraffic(dt);
-  const facing = start.starting || move < 0 ? Math.PI : -side;
+  const facing = start.starting ? start.facing() : move < 0 ? Math.PI : -side;
   camera.moveHero(dt, Math.hypot(game.x - x, game.z - z), facing);
   game.heroStep(dt);
   moveFeatures(dt);

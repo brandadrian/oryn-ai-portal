@@ -7,9 +7,14 @@ html.starting body > :not(#game, #start, script, #say, #loading) {
   inset: 0;
   overflow: auto;
   box-sizing: border-box;
-  width: min(50vw, 560px);
-  padding: 5vh 3vw 24px;
-  background: linear-gradient(90deg, #0c1a1cf2 72%, #0c1a1c00);
+  /* All cards lie on the dark ground, it only fades out to the right of them */
+  --left: 3vw;
+  --cards: min(44vw, 470px);
+  --margin: 18px;
+  --fade: min(11vw, 160px);
+  width: calc(var(--left) + var(--cards) + var(--margin) + var(--fade));
+  padding: 5vh calc(var(--margin) + var(--fade)) 24px var(--left);
+  background: linear-gradient(90deg, #0c1a1cf2 calc(100% - var(--fade)), #0c1a1c00);
   color: #fff;
   z-index: 12;
   touch-action: pan-y;
@@ -154,8 +159,12 @@ html.starting body > :not(#game, #start, script, #say, #loading) {
 }
 @media (max-height: 560px) and (orientation: landscape) {
   #start {
-    width: 58vw;
-    padding: 10px 3vw 12px calc(3vw + env(safe-area-inset-left));
+    --left: calc(3vw + env(safe-area-inset-left));
+    --cards: calc(52vw - env(safe-area-inset-left));
+    --margin: 10px;
+    --fade: 7vw;
+    padding-top: 10px;
+    padding-bottom: 12px;
   }
   #start h1 img {
     width: 220px;

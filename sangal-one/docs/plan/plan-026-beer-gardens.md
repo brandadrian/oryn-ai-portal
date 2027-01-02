@@ -33,12 +33,12 @@ The first version had tables at or in house walls at Splügen, Neubad, Blumenmar
 
 ### Draw calls
 
-Counted with software rendering, before and after the change.
+Counted with software rendering: before the gardens, with them, and together with PR 125 (more different people, people in every lane).
 
 | Place | Phone (limit 1200) | PC (limit 1800) |
 |---|---:|---:|
-| Marktplatz | 648, now 650 | 861, now 882 |
-| Multergasse | 662, now 663 | 872, now 873 |
-| Neumarkt | 1153, now 1154 | 1684, now 1683 |
+| Marktplatz | 648, 650, 655 | 861, 882, 783 |
+| Multergasse | 662, 663, 640 | 872, 873, 843 |
+| Neumarkt | 1153, 1154, 1155 | 1684, 1683, 1681 |
 
-Triangles at Neumarkt: 1.78 million on a phone (limit 1.8), 3.03 million on a PC (limit 3.5). Counted before some tables were moved away from walls.
+Triangles at Neumarkt together with PR 125: 1.74 million on a phone (limit 1.8), 3.06 million on a PC (limit 3.5). The people of the lanes were watched for 8 seconds near all 20 gardens, nobody walked through a table.

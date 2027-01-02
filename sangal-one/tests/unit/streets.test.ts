@@ -87,17 +87,6 @@ describe('streets with kerbs', () => {
     expect(kerbs.filter(([x, z]) => z < -6 && Math.abs(x) < 2)).toEqual([]);
   });
 
-  it('ends at a square that is painted over it', () => {
-    const along = street([
-      { x: 0, z: 0 },
-      { x: 40, z: 0 },
-    ]);
-    const strips = buildStreetStrips([along], { ...flat, isCovered: (x) => x > 20.3 });
-    const ends = [...strips.values()].flatMap(cornersOf).map(([x]) => x);
-    expect(Math.max(...ends)).toBeGreaterThan(20.2);
-    expect(Math.max(...ends)).toBeLessThan(20.31);
-  });
-
   it('gives paths no kerbs and leaves out places with their own ground', () => {
     expect(buildStreetStrips([street(corner, 'footway')], flat).has(KERB)).toBe(false);
     expect(buildStreetStrips([street(corner)], { ...flat, isLeftOut: () => true }).size).toBe(0);
@@ -114,5 +103,18 @@ describe('streets of the old town', () => {
     const stones = cornersOf(kerb);
     expect(stones.some(([x, z]) => x < 10 && Math.abs(z - 3) < 0.01)).toBe(true);
     expect(stones.filter(([x, z]) => Math.abs(x - 20) < 3.9 && Math.abs(z) < 19)).toEqual([]);
+  });
+});
+
+describe('streets and painted squares', () => {
+  it('ends at a square that is painted over it', () => {
+    const along = street([
+      { x: 0, z: 0 },
+      { x: 40, z: 0 },
+    ]);
+    const strips = buildStreetStrips([along], { ...flat, isCovered: (x) => x > 20.3 });
+    const ends = [...strips.values()].flatMap(cornersOf).map(([x]) => x);
+    expect(Math.max(...ends)).toBeGreaterThan(20.2);
+    expect(Math.max(...ends)).toBeLessThan(20.31);
   });
 });

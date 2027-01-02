@@ -160,12 +160,7 @@ export class DistrictView {
   detail(tile: TileView, distance: number, moment: Moment): boolean {
     const { range, now } = moment;
     this.#detailGround(tile, distance, moment);
-    if (tile.leaves) {
-      this.#tools.treeReach.value = range.tree;
-      tile.leaves.near.visible = tile.leaves.stem.visible = distance < range.tree;
-      // The middle of a tile is further than its border, so look ahead before the far crowns are left out
-      tile.leaves.far.visible = distance > range.tree - TREE_OVERLAP_M - this.#tools.districts.tile * 1.5;
-    }
+    this.#detailTrees(tile, distance, range);
     // The street below the player comes first, then the houses with their doors, then the other streets
     const isHere = distance === 0;
     let hasNewStreets = isHere && this.#detailStreets(tile, distance, now);
@@ -183,6 +178,14 @@ export class DistrictView {
     if (!isHere && now > this.#housesWantedAt + HOUSES_FIRST_MS)
       hasNewStreets = this.#detailStreets(tile, distance, now);
     return hasNewHouses || hasNewStreets;
+  }
+
+  #detailTrees(tile: TileView, distance: number, range: DetailRange): void {
+    if (!tile.leaves) return;
+    this.#tools.treeReach.value = range.tree;
+    tile.leaves.near.visible = tile.leaves.stem.visible = distance < range.tree;
+    // The middle of a tile is further than its border, so look ahead before the far crowns are left out
+    tile.leaves.far.visible = distance > range.tree - TREE_OVERLAP_M - this.#tools.districts.tile * 1.5;
   }
 
   #detailGround(tile: TileView, distance: number, { now, groundPx }: Moment): void {

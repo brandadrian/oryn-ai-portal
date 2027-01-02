@@ -161,6 +161,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-095"></a>FR-095 | Fast first load | At the first visit a loading screen is visible at once and the player can walk sooner, on PC and phone. Checks: [detail](#proposed-fr-095). | Should | S-02 | UC-01 |
 | <a id="fr-097"></a>FR-097 | Start screen tells who and where | The start screen says who each figure is instead of how it looks, and what there is at each start place. Checks: [detail](#proposed-fr-097). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
 | <a id="fr-098"></a>FR-098 | Running match at the stadium | Whoever goes to the stadium finds a running game of FC St. Gallen in front of full stands. Checks: [detail](#proposed-fr-098). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
+| <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -799,6 +800,25 @@ Status: **Proposed**.
 | 2 | Three things are searched in any order: a rubber boot stuck in the mud before the Sitterbühne, a sleeping bag drying on the bank of the Sitter, a tent peg borrowed at a fire place. | Play all orders |
 | 3 | A thing is found within 2 m, no swimming or skill is needed. The signpost shows the area, not the exact spot ([FR-072](#fr-072)). | Play the mission |
 | 4 | At the end the neighbour thanks the player and offers a sausage. The texts are invented. | Read all texts |
+### <a id="proposed-fr-101"></a>FR-101 Frame rate control
+
+Status: **Proposed** on 2 January 2027, not yet confirmed.
+
+Why: Adrian asked on 2 January 2027 whether 50 pictures per second are noticeable and wants a control in the settings to try it.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Next to the picture quality, the settings offer «Bilder pro Sekunde» with 30, 40, 50, 60 and «Unbegrenzt». | Browser test |
+| 2 | The default is «Unbegrenzt»: as today, one picture for each refresh of the screen. | Unit test |
+| 3 | A change works at once, without reloading, and is kept after a restart. | Unit test, browser test |
+| 4 | A switch next to it shows the measured pictures per second in the game, off by default. | Browser test |
+| 5 | With a limit, the average rate is at most 1 picture per second off the chosen one, if the screen and the device are fast enough. A screen refreshing at 60 Hz cannot space 40 or 50 pictures evenly, the settings say so in one line. | Unit test, Adrian tries it |
+| 6 | Walking, driving, traffic and the camera are equally fast at every step. | Unit test |
+| 7 | A limit does not lower the picture size of the level «niedrig» ([FR-040](#fr-040)). | Unit test |
+| 8 | Available on PC and phone, in both years. | Browser test |
+| 9 | The speed tests for [NFR-001](#nfr-001) run without a limit. | `tools/test.sh speed` |
+
+Found in the code: movement and traffic are computed from the elapsed time. One exception: in a bus or train the view swings back to straight ahead by a fixed step per picture, so it would do so more slowly at 30. This is fixed as part of point 6.
 
 ## Assumptions and open issues
 

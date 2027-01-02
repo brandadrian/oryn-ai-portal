@@ -41,6 +41,8 @@ export class CrowdBatch {
       const group = person.group;
       if (!group.visible) continue;
       group.updateMatrixWorld(true);
+      // A figure with a skeleton stands here instead
+      if (group.userData.isModelled) continue;
       group.traverse((object) => {
         if (!isBatchable(object, this.#own)) return;
         const instanced = this.#instancedFor(object.geometry, people.length);

@@ -1,3 +1,4 @@
+import type { StreetMusiciansContent } from '../content/schemas/street-musicians';
 import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
@@ -5,6 +6,7 @@ import type { DistrictStreetsContent } from '../content/schemas/district-streets
 import type { DaylightContent } from '../content/schemas/daylight';
 import type { DreiweierenContent } from '../content/schemas/dreiweieren';
 import type { HotspotsContent } from '../content/schemas/hotspots';
+import type { LoadingContent } from '../content/schemas/loading';
 import type { MenusContent } from '../content/schemas/menus';
 import type { ModelsContent } from '../content/schemas/models';
 import type { StartContent } from '../content/schemas/start';
@@ -34,6 +36,7 @@ import type { GrabenContent } from '../content/schemas/graben';
 import type { StreetPeopleContent } from '../content/schemas/street-people';
 import type { PeopleContent } from '../content/schemas/people';
 import type { OldTownHousesContent } from '../content/schemas/old-town-houses';
+import type { MissionsContent } from '../content/schemas/missions';
 import type { PhoneContent } from '../content/schemas/phone';
 import type { RailContent } from '../content/schemas/rail';
 import type { BusesContent } from '../content/schemas/buses';
@@ -70,6 +73,7 @@ export interface YearContent {
   daylight: DaylightContent;
   hotspots: HotspotsContent;
   start: StartContent;
+  loading: LoadingContent;
   campusPeople?: CampusPeopleContent;
   /** Shapes and pictures of vehicles and figures */
   models?: ModelsContent;
@@ -99,12 +103,15 @@ export interface YearContent {
   spisergasse?: StreetHousesContent;
   people?: PeopleContent;
   streetPeople?: StreetPeopleContent;
+  /** Musicians who play in the street, with their tunes */
+  streetMusicians?: StreetMusiciansContent;
   talk?: TalkContent;
   /** Houses described by hand in the lanes west and east of the Marktgasse and around the market square */
   westLanes?: OldTownHousesContent;
   eastLanes?: OldTownHousesContent;
   marketSquare?: OldTownHousesContent;
   phone?: PhoneContent;
+  missions?: MissionsContent;
   rail?: RailContent;
   districtStreets?: DistrictStreetsContent;
   buses?: BusesContent;

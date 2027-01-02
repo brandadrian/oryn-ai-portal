@@ -35,6 +35,29 @@
     [47.8, 277.5],
     [42.5, 273.2]
   ],
+  "ride": {
+    "seconds": 45,
+    "doorSeconds": 2.5,
+    "rampSeconds": 5,
+    "board": [42, 258],
+    "reach": 8,
+    "exit": [188.9, 557.6, 2.87],
+    "way": [
+      [66.23, 10.77, 283.69],
+      [75.25, 13.72, 293.0],
+      [186.56, 77.2, 553.1]
+    ],
+    "arrival": [0.263, 0.965],
+    "texts": {
+      "board": "Nach St. Georgen. Die Türen schliessen.",
+      "offer": "<strong>E</strong>　Mühleggbahn nach St. Georgen",
+      "riding": "<strong>F</strong>　{view}",
+      "wait": "Die Bahn hält erst oben.",
+      "arrived": "St. Georgen",
+      "viewInside": "Blick aus der Kabine",
+      "viewOutside": "Bahn von aussen"
+    }
+  },
   "labels": {
     "hall": "Bangor",
     "gable": "MÜHLEGGBAHN",

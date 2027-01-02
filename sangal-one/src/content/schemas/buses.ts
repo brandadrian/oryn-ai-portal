@@ -5,6 +5,8 @@ const colour = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'must be a colour such as #
 
 export const buses = z.strictObject({
   source: text,
+  /** Seconds between two departures of one line and direction */
+  headwaySeconds: z.number().int().min(300),
   stops: z.array(z.strictObject({ name: text, x: z.number(), z: z.number() })),
   /** Path: first point and then steps in metres */
   lines: z.array(
@@ -18,6 +20,9 @@ export const buses = z.strictObject({
   ),
   texts: z.strictObject({
     service: text,
+    /** On a departure board: a departure at once, and a board without any */
+    boardNow: text,
+    boardEmpty: text,
     nextStop: text,
     atStop: text,
     terminus: text,

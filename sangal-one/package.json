@@ -19,6 +19,7 @@
     "check": "npm run types && npm run lint && npm run format:check && npm run layers && npm run test && npm run build",
     "test:all": "playwright test --config tests/browser/playwright.config.ts",
     "test:start": "playwright test --config tests/browser/playwright.config.ts start.spec",
+    "test:loading": "playwright test --config tests/browser/playwright.config.ts loading.spec",
     "test:windows": "playwright test --config tests/browser/playwright.config.ts windows.spec",
     "test:hotspots": "playwright test --config tests/browser/playwright.config.ts hotspots.spec",
     "test:glace": "playwright test --config tests/browser/playwright.config.ts glace.spec",
@@ -28,15 +29,18 @@
     "test:trudi": "playwright test --config tests/browser/playwright.config.ts trudi.spec",
     "test:menus": "playwright test --config tests/browser/playwright.config.ts menus.spec",
     "test:football": "playwright test --config tests/browser/playwright.config.ts football.spec",
+    "test:missions": "playwright test --config tests/browser/playwright.config.ts missions.spec",
     "test:sound": "playwright test --config tests/browser/playwright.config.ts sound.spec",
     "test:years": "playwright test --config tests/browser/playwright.config.ts years.spec",
     "test:play": "playwright test --config tests/browser/playwright.config.ts play.spec",
     "test:session": "playwright test --config tests/browser/playwright.config.ts session.spec",
     "test:pictures": "playwright test --config tests/browser/playwright.config.ts pictures.spec",
     "test:memory": "playwright test --config tests/browser/playwright.config.ts memory.spec",
+    "test:models": "playwright test --config tests/browser/playwright.config.ts models.spec",
     "test:transit": "playwright test --config tests/browser/playwright.config.ts transit.spec",
     "test:traffic": "playwright test --config tests/browser/playwright.config.ts traffic.spec",
-    "test:speed": "playwright test --config tests/browser/playwright.config.ts speed.spec"
+    "test:speed": "playwright test --config tests/browser/playwright.config.ts speed.spec",
+    "test:bus": "playwright test --config tests/browser/playwright.config.ts bus.spec"
   },
   "dependencies": {
     "three": "^0.160.0"

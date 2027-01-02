@@ -13,20 +13,35 @@ export function fitWidth(width: number, height: number, maxWidth: number): { wid
   return { width: Math.round(width * scale), height: Math.round(height * scale) };
 }
 
+let pending = 0;
+
+/** Number of pictures that are still on their way. A failed one no longer counts. */
+export const pendingPictures = (): number => pending;
+
 /** Loads a picture as a colour texture. The texture can be used at once and fills itself later. */
 export function loadPicture(url: string, { maxWidth, onLoad }: PictureOptions): Texture {
   const texture = new Texture();
   texture.colorSpace = SRGBColorSpace;
-  new ImageLoader().load(url, (image) => {
-    if (image.width <= maxWidth) {
-      texture.image = image;
-    } else {
-      texture.image = scaleDown(image, maxWidth);
-      releaseCanvasAfterUpload(texture);
-    }
-    texture.needsUpdate = true;
-    onLoad?.();
-  });
+  pending++;
+  const arrived = () => {
+    pending--;
+  };
+  new ImageLoader().load(
+    url,
+    (image) => {
+      arrived();
+      if (image.width <= maxWidth) {
+        texture.image = image;
+      } else {
+        texture.image = scaleDown(image, maxWidth);
+        releaseCanvasAfterUpload(texture);
+      }
+      texture.needsUpdate = true;
+      onLoad?.();
+    },
+    undefined,
+    arrived,
+  );
   return texture;
 }
 

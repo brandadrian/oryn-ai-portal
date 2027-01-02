@@ -7,6 +7,7 @@ import { releaseCanvasAfterUpload } from '../rendering/canvas-memory';
 
 const WHITE = 0xf7f8f6;
 const ORANGE = 0xf0641e;
+const TARGET_GREEN = 0xcafa76;
 const MESH_SIZE = 0.5;
 
 type Corner = readonly [number, number, number];
@@ -99,6 +100,24 @@ export function createGoal(kit: FigureKit): THREE.Group {
     ]),
   );
   return group;
+}
+
+/** Ring with a dot in the middle, drawn over everything so that the keeper never hides it. */
+export function createTarget(): THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial> {
+  const outline = new THREE.Shape().absarc(0, 0, 0.36, 0, Math.PI * 2);
+  outline.holes.push(new THREE.Path().absarc(0, 0, 0.27, 0, Math.PI * 2));
+  const dot = new THREE.Shape().absarc(0, 0, 0.07, 0, Math.PI * 2);
+  const material = new THREE.MeshBasicMaterial({
+    color: TARGET_GREEN,
+    transparent: true,
+    depthTest: false,
+    fog: false,
+    toneMapped: false,
+  });
+  const target = new THREE.Mesh(new THREE.ShapeGeometry([outline, dot], 32), material);
+  target.renderOrder = 10;
+  target.visible = false;
+  return target;
 }
 
 /** All training cones as one mesh. */

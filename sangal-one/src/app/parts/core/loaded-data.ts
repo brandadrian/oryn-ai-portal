@@ -78,20 +78,33 @@ async function loadFootprints(path: string): Promise<Footprints> {
   return { grid, w: image.width, h: image.height };
 }
 
-export async function loadCity(year: CityYear): Promise<void> {
+/** `onFile` is called after each file of the city with the number of loaded and of all files. */
+export async function loadCity(
+  year: CityYear,
+  onFile: (loaded: number, total: number) => void,
+): Promise<void> {
   // A part is only set up in a year whose content names it
   content = year.content as Required<YearContent>;
   dataFolder = year.dataFolder;
+  let total = 0;
+  let loaded = 0;
+  const counted = <File>(file: Promise<File>): Promise<File> => {
+    total++;
+    return file.then((content) => {
+      onFile(++loaded, total);
+      return content;
+    });
+  };
   const [oldTown, city, names, terrain, shapes, foot, index, far, kinds] = await Promise.all([
-    loadJson<{ buildings_roads: MeasuredRoad[] }>('old-town.json'),
-    loadJson<CityFile>('city.json'),
-    loadJson<HouseNames>('houses.json'),
-    loadBytes('terrain.bin'),
-    loadBytes('buildings.bin'),
-    loadFootprints('footprints.png'),
-    loadJson<DistrictIndex>('tiles/index.json'),
-    loadBytes('tiles/far.bin'),
-    loadJson<Record<string, number>>('shop-kinds.json'),
+    counted(loadJson<{ buildings_roads: MeasuredRoad[] }>('old-town.json')),
+    counted(loadJson<CityFile>('city.json')),
+    counted(loadJson<HouseNames>('houses.json')),
+    counted(loadBytes('terrain.bin')),
+    counted(loadBytes('buildings.bin')),
+    counted(loadFootprints('footprints.png')),
+    counted(loadJson<DistrictIndex>('tiles/index.json')),
+    counted(loadBytes('tiles/far.bin')),
+    counted(loadJson<Record<string, number>>('shop-kinds.json')),
   ]);
   data = oldTown.buildings_roads;
   names.kinds = { ...kinds, ...names.kinds };

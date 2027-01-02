@@ -20,7 +20,7 @@ sangal-one/
 │   └── assets/            sources/ (licence of every image, reference photos), images/ (screenshots, not served)
 ├── tools/                 turns the raw geodata into public/data/2027, preview
 ├── material/              downloaded raw geodata, around 400 MB (not in Git)
-└── src/                   served
+└── src/                   source code, built into dist/
     ├── index.html         markup only, loads CSS and scripts
     ├── css/               one file per topic
     ├── data/city.json     OSM streets and outlines of the old town (names, small map, data preparation)
@@ -78,7 +78,7 @@ Textures and city data are loaded at runtime, so open the game via a web server 
 cd src && python3 -m http.server 8000   # http://localhost:8000
 ```
 
-Live: `docker compose up -d` in this folder. Because `src/` is mounted, changes take effect immediately.
+Hosting: `docker compose up -d` serves the folder `site/`. `tools/preview.sh FOLDER` builds the game and shows it under `/vorschau/`. After it was seen there, `tools/publish.sh FOLDER` makes exactly this version live and keeps the version before in `site-before/`.
 
 ## Controls
 

@@ -1,15 +1,13 @@
 #!/bin/sh
-# Builds the game and shows it under /vorschau/ of the live address, without touching the live version.
-# Data and pictures are shared with the live version: new files are added, existing ones stay as they are.
-# Usage: tools/preview.sh FOLDER_OF_THE_LIVE_GAME (the folder with docker-compose.yml)
+# Builds the game and shows it under /vorschau/ of the public address, without touching the live version.
+# Usage: tools/preview.sh FOLDER_OF_THE_LIVE_GAME (the folder with docker-compose.yml and site/)
 set -e
-live=$(cd "$1" && pwd)/src
+site=$(cd "$1" && pwd)/site
 cd "$(dirname "$0")/.."
-tools/node.sh npm run build > /tmp/sangal-build.log 2>&1 || { tail -30 /tmp/sangal-build.log; exit 1; }
-mkdir -p "$live/vorschau"
-rsync -a --ignore-existing public/data/ "$live/data/"
-rsync -a --ignore-existing public/assets/ "$live/assets/"
-rsync -a --delete --exclude data --exclude assets --exclude versionen dist/ "$live/vorschau/"
-ln -sfn ../data "$live/vorschau/data"
-ln -sfn ../assets "$live/vorschau/assets"
+log=$(mktemp)
+tools/node.sh npm run build > "$log" 2>&1 || { tail -30 "$log"; exit 1; }
+rm "$log"
+mkdir -p "$site/vorschau"
+# Files that are the same as in the live version take no extra space
+rsync -a --delete --delay-updates --link-dest="$site/" dist/ "$site/vorschau/"
 echo "Preview updated"

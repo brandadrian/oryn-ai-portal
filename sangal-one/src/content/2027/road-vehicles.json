@@ -35,6 +35,25 @@
       "tone": 1.25,
       "bit": 1
     },
+    "velo": {
+      "name": "Velofahrer",
+      "len": 1.7,
+      "wid": 0.6,
+      "hgt": 1.75,
+      "wb": 1,
+      "acc": 3,
+      "top": 6,
+      "turn": 1.8,
+      "bite": 0.5,
+      "quick": 6,
+      "grip": 6,
+      "brake": 8,
+      "cam": 5,
+      "tone": 1,
+      "bit": 1,
+      "cruise": 4.5,
+      "pedals": true
+    },
     "van": {
       "name": "Lieferwagen",
       "len": 5.4,

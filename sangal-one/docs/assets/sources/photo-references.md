@@ -826,3 +826,16 @@ Photos from Wikimedia Commons that were looked at for stages 4 and 9, to choose 
 | [St-Gallen Altstadt - Vieille-ville de St-Gall 07.jpg](https://commons.wikimedia.org/wiki/File:St-Gallen_Altstadt_-_Vieille-ville_de_St-Gall_07.jpg) | Pablodbds | CC0 |
 | [St.Gallen, Haus Zur Waage, Details. 2020-01-18 21-34-36.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen,_Haus_Zur_Waage,_Details._2020-01-18_21-34-36.jpg) | Shesmax | CC BY-SA 4.0 |
 | [St. Gallen. Multergasse. Zur Laterne. 2021-12-12 16-54-13.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen._Multergasse._Zur_Laterne._2021-12-12_16-54-13.jpg) | Shesmax | CC BY-SA 4.0 |
+
+## Tibits, Bahnhofplatz 1a
+
+Only looked at for shape and colour, no photo is part of the repository. The rights stay with the named pages. No photo shows the west front, it follows the other two.
+
+| Photo or page | Author | Licence |
+|---|---|---|
+| [Tibits St. Gallen, tower and north front (2026)](https://kibernetik.ch/projekte/buchs-sg/) | kibernetik | All rights reserved |
+| [Tibits St. Gallen, facade](https://witwinkel.ch/cases/fililalenportraits) | witwinkel | All rights reserved |
+| [Tibits bereichert Gastroszene in St. Gallen](https://www.falstaff.com/ch/news/tibits-bereichert-gastroszene-in-st-gallen) | tibits, Falstaff | All rights reserved |
+| [Restaurant Tibits](https://thisismysaintgallen.com/restaurant-tibits/) | Clarissa Schwarz | All rights reserved |
+| [Tibits St. Gallen](https://www.happycow.net/reviews/tibits-st-gallen-114055) | HappyCow | All rights reserved |
+| [Essen in der Bankschalterhalle](https://www.saiten.ch/essen-in-der-bankschalterhalle/), history of the building | Saiten | All rights reserved |

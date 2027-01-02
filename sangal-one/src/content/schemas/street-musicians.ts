@@ -15,21 +15,30 @@ const tune = z.strictObject({
   /** How often the tune is played before the pause. */
   times: z.number().int().positive(),
   melody: notes,
-  chords,
+  /** Chords of the bass and the other hand, for instruments that play them. */
+  chords: chords.optional(),
+  /** The tap of his foot: length of the groups of a bar in sixteenths, such as `4,4,6`. */
+  taps: z
+    .string()
+    .regex(/^\d+(,\d+)*$/)
+    .optional(),
   source: text,
 });
 
 const musician = z.strictObject({
   name: text,
+  /** The Örgeli is played sitting, the clarinet standing. */
+  instrument: z.enum(['oergeli', 'clarinet']),
   x: z.number(),
   z: z.number(),
   /** 0 looks south (+z). */
   facing: z.number(),
   look: z.strictObject({
     shirt: color,
-    waistcoat: color,
+    waistcoat: color.optional(),
     trousers: color,
     hat: color,
+    hair: color.optional(),
     beard: color,
     instrument: color,
   }),

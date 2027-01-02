@@ -30,6 +30,7 @@ import * as water from './city/water';
 import * as south from './city/places/south';
 import * as muehlegg from './city/places/muehlegg';
 import * as station from './city/places/station';
+import * as tibits from './city/places/tibits';
 import * as centre from './city/places/centre';
 import * as neumarkt from './city/places/neumarkt';
 import * as stadium from './city/places/stadium';
@@ -49,6 +50,7 @@ import * as reactions from './people/reactions';
 import * as districtLife from './traffic/district-life';
 import * as scooters from './traffic/scooters';
 import * as funicular from './traffic/funicular';
+import * as cyclists from './traffic/cyclists';
 import * as railway from './traffic/railway';
 import * as sound from './audio/sound';
 import * as radio from './audio/radio';
@@ -116,6 +118,7 @@ const IN_ORDER = {
   south,
   muehlegg,
   station,
+  tibits,
   centre,
   neumarkt,
   stadium,
@@ -134,6 +137,7 @@ const IN_ORDER = {
   reactions,
   districtLife,
   scooters,
+  cyclists,
   railway,
   sound,
   radio,

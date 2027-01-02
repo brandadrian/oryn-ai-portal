@@ -35,9 +35,16 @@ const slab = z.strictObject({
   profile: z.array(z.tuple([z.number(), z.number(), z.number()])).min(2),
 });
 
+/** Turned around: the front looks to the building */
+const turned = { turned: z.boolean().optional() };
+
 const platformThing = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.enum(['bench', 'bin', 'poster', 'ticketMachine', 'loudspeaker']), at: pair }),
-  z.strictObject({ kind: z.literal('sector'), at: pair, letter: z.string().regex(/^[A-F]$/) }),
+  z.strictObject({
+    kind: z.enum(['bench', 'bin', 'poster', 'ticketMachine', 'loudspeaker']),
+    at: pair,
+    ...turned,
+  }),
+  z.strictObject({ kind: z.literal('sector'), at: pair, ...turned, letter: z.string().regex(/^[A-F]$/) }),
 ]);
 
 export const station = z.strictObject({
@@ -60,6 +67,8 @@ export const station = z.strictObject({
     posterTitle: text,
     timetable: text,
     ticketMachine: text,
+    /** Info stele on the square: its title and places around it */
+    stele: z.strictObject({ title: text, places: z.array(text).length(4) }),
     /** What goes into the four parts of a bin */
     bins: z.tuple([text, text, text, text]),
     departures: z.array(z.strictObject({ line: text, time: text, to: text })),
@@ -97,18 +106,35 @@ export const station = z.strictObject({
       top: lettering,
     }),
   ),
-  /** Edges of the platforms along the tracks; side is where the track lies */
-  platforms: z.array(
+  /** Platform along the building: edge across the tracks, guide lines for the blind, slabs as in PlatformSlab */
+  platform: z.strictObject({ across: z.number(), guides: z.array(z.number()), slabs: z.array(slab).min(1) }),
+  /** Platforms between two tracks, see PlatformIsland */
+  islands: z.array(
+    z.strictObject({
+      near: z.number(),
+      far: z.number(),
+      middle: pair,
+      guides: z.array(z.number()),
+      profile: z.array(pair).min(2),
+      gaps: z.array(z.tuple([z.number(), z.number(), z.number(), z.number()])),
+    }),
+  ),
+  /** Signals beside the tracks; they face this direction along them */
+  signals: z.array(z.strictObject({ at: pair, faces: z.union([z.literal(-1), z.literal(1)]) })),
+  /** Bus stops with their glass roofs along the tracks; people wait on this side across them */
+  busStops: z.array(
     z.strictObject({
       from: z.number(),
       to: z.number(),
       across: z.number(),
       side: z.union([z.literal(-1), z.literal(1)]),
-      /** Raised platform with its slope, see PlatformSlab; without it only the edge stands above the ground */
-      slabs: z.array(slab).optional(),
-      /** Where a guide line for the blind crosses the platform */
-      guides: z.array(z.number()).optional(),
+      letter: z.string().regex(/^[A-F]$/),
+      lines: z.array(z.strictObject({ line: text, to: text, color })).length(3),
     }),
+  ),
+  /** What stands on the square; turned around it looks away from the tracks */
+  squareThings: z.array(
+    z.strictObject({ kind: z.enum(['bench', 'litter', 'lamp', 'stele']), at: pair, ...turned }),
   ),
   /** What stands or hangs on the raised platforms: along and across the tracks */
   platformThings: z.array(platformThing),
@@ -121,6 +147,8 @@ export const station = z.strictObject({
       far: z.number(),
       pc: z.int().min(0),
       phone: z.int().min(0),
+      /** They wait for the track on the side of the building */
+      turned: z.boolean().optional(),
     }),
   ),
   trains: z.array(

@@ -48,16 +48,27 @@ function paintFloor(random: Random): Texture {
   });
 }
 
+/** Glazed tiles in shifted rows, every one a little different */
 function paintWall(random: Random): Texture {
+  const [width, height] = [TILE_PICTURE / 4, TILE_PICTURE / 8];
+  // Four tones are enough, and more random numbers would change the rest of the city
+  const tones = Array.from({ length: 4 }, () => random() * 12);
   return paintTexture(TILE_PICTURE, TILE_PICTURE, (context, fill) => {
-    fill(0, 0, TILE_PICTURE, TILE_PICTURE, '#dcd8ce');
-    for (let i = 0; i < 4; i++) {
-      const light = random() * 10;
-      fill(i * 128, 0, 128, TILE_PICTURE, `rgb(${214 + light},${209 + light},${199 + light})`);
-      fill(i * 128, 0, 2, TILE_PICTURE, '#a9a498');
-    }
-    fill(0, 0, TILE_PICTURE, 2, '#a9a498');
-    addGrain(context, 9, random);
+    fill(0, 0, TILE_PICTURE, TILE_PICTURE, '#b3aea2');
+    for (let row = 0; row < 8; row++)
+      for (let column = -1; column < 4; column++) {
+        const light = tones[(((column + 4) % 4) * 3 + row * 2 + Math.floor(row / 4)) % 4] ?? 0;
+        const left = (column + (row % 2) / 2) * width;
+        fill(
+          left + 1.5,
+          row * height + 1.5,
+          width - 3,
+          height - 3,
+          `rgb(${211 + light},${208 + light},${199 + light})`,
+        );
+        fill(left + 1.5, row * height + 1.5, width - 3, 2, '#ffffff66');
+      }
+    addGrain(context, 7, random);
   });
 }
 
@@ -109,6 +120,6 @@ export function createMaterials(
       depthWrite: false,
     }),
     plain: new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }),
-    signs: new SignPictures(content.departures),
+    signs: new SignPictures(content.departures, hasBigPictures ? 1 : 0.5),
   };
 }

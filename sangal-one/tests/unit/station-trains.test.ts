@@ -6,7 +6,7 @@ import station from '../../src/content/2027/station.json';
 import { TrackGrid } from '../../src/world/places/station/track-grid';
 import { createRailCar } from '../../src/world/vehicles/station-train';
 
-const { trains, platforms, tiles, axes } = station;
+const { trains, platform, islands, tiles, axes } = station;
 const grid = new TrackGrid(
   { origin: [axes.origin[0] ?? 0, axes.origin[1] ?? 0], along: [axes.along[0] ?? 0, axes.along[1] ?? 0] },
   [],
@@ -44,8 +44,10 @@ test('every car stands on a tile that draws trains', () => {
 });
 
 test('no train reaches over the edge of a platform', () => {
+  // The edges jut out a little over the wall
+  const edges = [platform.across + 0.12, ...islands.flatMap(({ near, far }) => [near - 0.12, far + 0.12])];
   for (const { across, width } of trains)
-    for (const platform of platforms) expect(Math.abs(platform.across - across)).toBeGreaterThan(width / 2);
+    for (const edge of edges) expect(Math.abs(edge - across)).toBeGreaterThan(width / 2);
 });
 
 test('the full car is shown close by, without people and pantograph where they are not wanted', () => {

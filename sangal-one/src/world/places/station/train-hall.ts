@@ -9,6 +9,8 @@ const NEAR = 30;
 const FAR = 55.3;
 const FROM = -124;
 const TO = -3;
+/** Room of the hall, and how high signs reach that hang from its ceiling */
+export const HALL = { from: FROM, to: TO, near: NEAR, far: FAR, ceiling: 11.9 };
 const PIECES = 12;
 const IRON = 0x6d7560;
 const BAY_M = 11;
@@ -30,21 +32,55 @@ function onArch(site: StationSite, along: number, piece: number, up = 0): Positi
   return [x, 0.05 + y + up, z];
 }
 
+/** Glass stands above the ridge as a lantern, with slats below it on both sides */
+const LANTERN = { from: 5, to: 7, up: 0.75, ridge: 0.5 };
+
+function drawLantern(site: StationSite, look: StationLook, [start, end]: [number, number]): void {
+  const { skylight } = look.materials;
+  const { from, to, up, ridge } = LANTERN;
+  const top = (along: number): Position => onArch(site, along, 6, up + ridge);
+  for (const piece of [from, to]) {
+    const eaves = (along: number): Position => onArch(site, along, piece, up);
+    site.quad(skylight, [eaves(start), eaves(end), top(end), top(start)], 9, 2);
+    for (const height of [0.12, 0.42, up])
+      site.rod(onArch(site, start, piece, height), onArch(site, end, piece, height), 0.16, IRON);
+  }
+  // The gables at the open ends of the hall
+  for (const along of [start, end])
+    if (along === FROM || along === TO) {
+      const [left, right] = [from, to].map((piece) => onArch(site, along, piece, up)) as [Position, Position];
+      site.triangle(skylight, [left, right, top(along)], [0, 0, 1, 0, 0.5, 1]);
+    }
+  site.later(() => {
+    site.rod(top(start), top(end), 0.14, IRON);
+    for (let along = start; along < end; along += BAY_M / 4)
+      for (const piece of [from, to]) {
+        site.rod(onArch(site, along, piece, 0), onArch(site, along, piece, up), 0.08, IRON);
+        site.rod(onArch(site, along, piece, up), top(along), 0.06, IRON);
+      }
+  });
+}
+
 function drawCeiling(site: StationSite, look: StationLook, [start, end]: [number, number]): void {
   for (let piece = 0; piece < PIECES; piece++) {
-    const isLight = piece === 5 || piece === 6;
-    site.quad(
-      isLight ? look.materials.skylight : look.materials.hallRoof,
-      [
-        onArch(site, start, piece),
-        onArch(site, end, piece),
-        onArch(site, end, piece + 1),
-        onArch(site, start, piece + 1),
-      ],
-      isLight ? 9 : 6,
-      1,
-    );
+    if (piece >= LANTERN.from && piece < LANTERN.to) continue;
+    for (const [material, up, across, boards] of [
+      [look.materials.hallRoof, 0, 6, 1],
+      [look.materials.roofBoards, -0.1, 5, 2],
+    ] as const)
+      site.quad(
+        material,
+        [
+          onArch(site, start, piece, up),
+          onArch(site, end, piece, up),
+          onArch(site, end, piece + 1, up),
+          onArch(site, start, piece + 1, up),
+        ],
+        across,
+        boards,
+      );
   }
+  drawLantern(site, look, [start, end]);
   site.later(() => {
     for (let piece = 1; piece < PIECES; piece++)
       if (piece !== 6)
@@ -58,6 +94,11 @@ function drawBinder(site: StationSite, along: number): void {
     site.later(
       () => {
         site.rod(onArch(site, along, piece, -0.75), onArch(site, along, piece + 1, -0.75), 0.1, IRON);
+      },
+      () => {
+        // Diagonals of the lattice, they meet in the middle of the piece
+        const [foot, head] = piece < PIECES / 2 ? [-0.75, -0.25] : [-0.25, -0.75];
+        site.rod(onArch(site, along, piece, foot), onArch(site, along, piece + 1, head), 0.06, IRON);
       },
       () => {
         const height = (onArch(site, along, piece, -0.25)[1] + onArch(site, along, piece + 1, -0.25)[1]) / 2;

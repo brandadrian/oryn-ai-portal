@@ -1,6 +1,6 @@
 import { DoubleSide, MeshBasicMaterial, type Texture } from 'three';
 import type { DepartureContent, SignContent } from '../../../content/schemas/underpasses';
-import { paintTexture, type Context, type Fill } from '../../rendering/canvas-texture';
+import { paintTexture, type Context, type Fill, type Paint } from '../../rendering/canvas-texture';
 
 const SIGN_BLUE = '#25348a';
 const EXIT_GREEN = '#12804a';
@@ -9,22 +9,25 @@ const STATION_RED = '#d8232a';
 /** Paints every sign once, signs with the same text share their material. */
 export class SignPictures {
   readonly #departures: readonly DepartureContent[];
+  readonly #scale: number;
   readonly #materials = new Map<string, MeshBasicMaterial>();
 
-  constructor(departures: readonly DepartureContent[]) {
+  /** `scale` makes the pictures smaller, there are many of them and a phone has little memory */
+  constructor(departures: readonly DepartureContent[], scale: number) {
     this.#departures = departures;
+    this.#scale = scale;
   }
 
   sign(sign: SignContent): MeshBasicMaterial {
-    return this.#once(JSON.stringify(sign), () => paintSign(sign));
+    return this.#once(JSON.stringify(sign), () => paintSign(sign, this.#scale));
   }
 
   clock(): MeshBasicMaterial {
-    return this.#once('clock', paintClock);
+    return this.#once('clock', () => paintClock(this.#scale));
   }
 
   departureBoard(): MeshBasicMaterial {
-    return this.#once('departures', () => paintDepartures(this.#departures));
+    return this.#once('departures', () => paintDepartures(this.#departures, this.#scale));
   }
 
   #once(key: string, paint: () => Texture): MeshBasicMaterial {
@@ -39,8 +42,15 @@ export class SignPictures {
   }
 }
 
-const paintSign = ({ left, right, isExit }: SignContent): Texture =>
-  paintTexture(1024, 128, (context, fill) => {
+/** Painted in the coordinates of its full size */
+const paintScaled = (width: number, height: number, scale: number, paint: Paint): Texture =>
+  paintTexture(width * scale, height * scale, (context, fill) => {
+    context.scale(scale, scale);
+    paint(context, fill, width, height);
+  });
+
+const paintSign = ({ left, right, isExit }: SignContent, scale: number): Texture =>
+  paintScaled(1024, 128, scale, (context, fill) => {
     fill(0, 0, 1024, 128, isExit ? EXIT_GREEN : SIGN_BLUE);
     context.fillStyle = '#fff';
     context.font = 'bold 76px Arial';
@@ -59,8 +69,8 @@ function paintDisc(context: Context, y: number, radius: number, color: string): 
 }
 
 /** Station clock that always shows the same time. */
-const paintClock = (): Texture =>
-  paintTexture(256, 256, (context, fill) => {
+const paintClock = (scale: number): Texture =>
+  paintScaled(256, 256, scale, (context, fill) => {
     fill(0, 0, 256, 256, '#3c4043');
     context.translate(128, 128);
     paintDisc(context, 0, 122, '#fff');
@@ -79,8 +89,8 @@ const paintClock = (): Texture =>
     paintDisc(context, -74, 13, STATION_RED);
   });
 
-const paintDepartures = (departures: readonly DepartureContent[]): Texture =>
-  paintTexture(1024, 512, (context, fill) => {
+const paintDepartures = (departures: readonly DepartureContent[], scale: number): Texture =>
+  paintScaled(1024, 512, scale, (context, fill) => {
     fill(0, 0, 1024, 512, '#14255e');
     context.fillStyle = '#fff';
     context.font = 'bold 46px Arial';

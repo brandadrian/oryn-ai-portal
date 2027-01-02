@@ -1,4 +1,4 @@
-import { drawHangingSigns, drawPlatformEdges, drawPlatformFurniture } from './platform-furniture';
+import { drawHangingSigns } from './platform-furniture';
 import { drawPlatformRoofs } from './platform-roofs';
 import { drawSlabs } from './platform-slab-view';
 import { drawPlatformThings } from './platform-things';
@@ -8,9 +8,7 @@ import { drawTrainHall } from './train-hall';
 
 /** Platforms, their roofs and the great hall, signs, clocks and benches */
 export const drawPlatforms: DrawStationPart = (site, look) => {
-  drawPlatformEdges(site, look.place.platforms);
   drawSlabs(site, look);
-  drawPlatformFurniture(site);
   drawPlatformThings(site, look);
   drawHangingSigns(site, look);
   drawPlatformRoofs(site, look);

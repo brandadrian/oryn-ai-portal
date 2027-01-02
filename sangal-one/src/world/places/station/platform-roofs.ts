@@ -1,92 +1,59 @@
-import type { Position } from '../../../shared/geometry';
-import { drawFirstRoof } from './first-platform-roof';
+import { drawPlatformRoof, type PlatformRoof } from './platform-roof';
 import type { StationLook } from './station-look';
 import type { StationSite } from './station-site';
 
 const GREEN = 0x5d6a62;
 const GREY = 0x6b7073;
-const SECTION_M = 10;
 
-/** Flat roof over a platform: from and to along the tracks, near and far side, their heights */
-interface Roof {
-  from: number;
-  to: number;
-  near: number;
-  far: number;
-  nearHeight: number;
-  farHeight: number;
-  color: number;
-}
+const first = { far: 30.4, color: GREEN, section: 5, level: 29, lamps: [25, 28], hasGutter: true };
+/** The roof of platforms 6 and 7 falls to its middle from both sides */
+const last = { from: -150, to: -2, color: GREY, section: 4, level: 74.5 };
 
-function drawRoofSection(
-  site: StationSite,
-  look: StationLook,
-  roof: Roof,
-  [start, end]: [number, number],
-): void {
-  const { near, far, nearHeight, farHeight, color } = roof;
-  const [x, z] = site.grid.spot((start + end) / 2, (near + far) / 2);
-  if (!site.isMine(x, z)) return;
-  const ground = site.groundAt(x, z);
-  const at = (along: number, across: number, y: number): Position => {
-    const [atX, atZ] = site.grid.spot(along, across);
-    return [atX, ground + y, atZ];
-  };
-  const { hallRoof, roofGlass } = look.materials;
-  site.quad(
-    hallRoof,
-    [
-      at(start, near, nearHeight),
-      at(end, near, nearHeight),
-      at(end, far, farHeight),
-      at(start, far, farHeight),
-    ],
-    5,
-    3,
-  );
-  site.quad(
-    roofGlass,
-    [
-      at(start, near, nearHeight - 0.16),
-      at(end, near, nearHeight - 0.16),
-      at(end, far, farHeight - 0.16),
-      at(start, far, farHeight - 0.16),
-    ],
-    6,
-    2,
-  );
-  for (const [across, y] of [
-    [near, nearHeight],
-    [far, farHeight],
-  ] as const)
-    site.part(
-      'stBox',
-      at((start + end) / 2, across, y - 0.08),
-      [end - start, 0.3, 0.14],
-      site.grid.turn,
-      color,
-    );
-  site.later(() => {
-    for (let along = start + 2.5; along < end; along += 5)
-      site.rod(at(along, near, nearHeight - 0.3), at(along, far, farHeight - 0.3), 0.14, color);
-  });
-}
-
-function drawRoof(site: StationSite, look: StationLook, roof: Roof): void {
-  for (let start = roof.from; start < roof.to; start += SECTION_M)
-    drawRoofSection(site, look, roof, [start, Math.min(start + SECTION_M, roof.to)]);
-}
-
-const ROOFS: [number, number, number, number, number, number, number][] = [
-  [-126, -4, 54.6, 62.2, 5.9, 4.7, GREEN],
-  [-150, -2, 69.2, 72.4, 4.7, 4.2, GREY],
-  [-150, -2, 72.4, 75.8, 4.2, 4.7, GREY],
+const ROOFS: PlatformRoof[] = [
+  // Platform 1: in front of the hall, and beside it, where the building steps back
+  { ...first, from: -124, to: -3, near: 22.8, height: { near: 5.1, far: 4.7 } },
+  {
+    ...first,
+    from: -3,
+    to: 30,
+    near: 20.5,
+    height: { near: 5.1, far: 4.7 },
+    columns: { from: 2, to: 30, step: 7, across: 29.8, width: 0.26, hasPipe: true },
+  },
+  // Platforms 4 and 5: held by the columns of the hall
+  {
+    from: -124,
+    to: -3,
+    near: 54.6,
+    far: 62.2,
+    height: { near: 5.5, far: 4.5 },
+    color: GREEN,
+    section: 5.5,
+    level: 59.5,
+    lamps: [56.4, 59.6],
+    hasGutter: true,
+  },
+  { ...last, near: 69.2, far: 72.4, height: { near: 4.6, far: 4.1 }, lamps: [70.4], hasGutter: true },
+  {
+    ...last,
+    near: 72.4,
+    far: 75.8,
+    height: { near: 4.1, far: 4.6 },
+    lamps: [75],
+    columns: { from: -146, to: 0, step: 8, across: 74.3, width: 0.22 },
+  },
 ];
 
-/** Flat roofs of platforms 4/5 and 6/7 with their posts, and the roof of platform 1 along the building */
+/** Signs just beside the edge still hang from the roof */
+const EAVES_M = 0.3;
+
+/** One of these roofs is above this place; the hall does not count */
+export const isUnderRoof = (along: number, across: number): boolean =>
+  ROOFS.some(
+    ({ from, to, near, far }) => along > from && along < to && across >= near && across <= far + EAVES_M,
+  );
+
+/** Roofs of platforms 1, 4/5 and 6/7; 2/3 lies in the great hall */
 export function drawPlatformRoofs(site: StationSite, look: StationLook): void {
-  for (const [from, to, near, far, nearHeight, farHeight, color] of ROOFS)
-    drawRoof(site, look, { from, to, near, far, nearHeight, farHeight, color });
-  for (let along = -146; along < 0; along += 8) site.post([along, 74.3], 4.3, GREY, 0.11);
-  drawFirstRoof(site, look);
+  for (const roof of ROOFS) drawPlatformRoof(site, look, roof);
 }

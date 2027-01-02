@@ -263,6 +263,7 @@ Stage 1 and 2 come first and go live together. The packages of stage 4 are indep
 | [FR-075](../software-requirements-specification.md#fr-075) | **3** Pipo, content only: proves [NFR-012](../software-requirements-specification.md#nfr-012) | S | Sonnet | First JSON | Planned |
 | [FR-082](../software-requirements-specification.md#fr-082) | **4A** Passes and goals | M | Opus: ball, aiming | First JSON | Planned |
 | [FR-078](../software-requirements-specification.md#fr-078) | **4B** Swimming | M | Opus: movement, water | First JSON | Planned |
+| [FR-093](../software-requirements-specification.md#proposed-fr-093) | **4B** Rules for all waters, built together with FR-078 after the conversion of [plan-005](plan-005-code-structure.md): depth per water in `src/content/`, wading and swimming in `src/domain/`, sound, vehicles stop at the shore. Only after confirmation | M | Opus: movement, water | – | Proposed |
 | [FR-079](../software-requirements-specification.md#fr-079), [FR-080](../software-requirements-specification.md#fr-080) | **4C** Camera and Rega photo | M | Opus: is the helicopter in the picture | First JSON | Planned |
 | [FR-076](../software-requirements-specification.md#fr-076), [FR-077](../software-requirements-specification.md#fr-077) | **4D** OpenAir and piglet race, with plan-004 | M | Sonnet, Opus for the race | First JSON | Planned |
 | [FR-081](../software-requirements-specification.md#fr-081) | **4E** Ziitreis, with plan-002 | L | Opus: two eras | First JSON | Planned |
@@ -285,6 +286,7 @@ Each mission has a browser test that plays it from the call to the end on PC and
 | FR-076 | Find the things in every order | Not tested yet |
 | FR-077 | Win and lose a race | Not tested yet |
 | FR-078 | Enter and leave the water everywhere along the shore of all three ponds | Not tested yet |
+| FR-093 | All checks of the requirement on PC and phone | Not tested yet |
 | FR-079 | Take, look at and delete photos, without storage too, memory on the phone | Not tested yet |
 | FR-080 | Photo during the landing, too early, too far, behind a wall. Only the first counts | Not tested yet |
 | FR-081 | Switch the era at every step, reload in both eras | Not tested yet |

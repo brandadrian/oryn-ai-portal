@@ -146,6 +146,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-081"></a>FR-081 | Mission «Ziitreis 1910» | The Textilmuseum misses a valuable embroidery. The player goes to 1910, follows clues at the same places in both eras and returns it in 2027. The story is marked as invented, facts about the embroidery age have a source. | Should | S-01 | UC-04, UC-10 |
 | <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player has to play five passes and score three goals. Direction and power are chosen with mouse or touch by aiming and holding. | Should | S-01 | UC-10 |
 | <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. | Should | S-01 | UC-09 |
+| <a id="fr-093"></a>FR-093 | Swimming and wading | Where there is water, the figure swims if it is deep and wades if it is shallow. Nobody can drown. Extends FR-078 to all waters, in both years. Checks: [detail](#proposed-fr-093). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -273,6 +274,36 @@ Decided by Adrian on 2 January 2027 as proposed.
 | 1 | Should the way lead through the famous hall of the main building, as the real way does, or straight into the library building? | Both doors work, the signpost leads through the main building |
 | 2 | What stands at the places of the art works? | A plain placeholder without motif, for example a band of plain coloured tiles where Miró's frieze is, so that the wall is not empty |
 | 3 | Are the upper floors of the main building walkable? | No, only up to the first landing of the stair |
+
+### <a id="proposed-fr-093"></a>FR-093 Swimming and wading
+
+Status: **Proposed**. Nothing is built before Adrian has confirmed it.
+
+Why: Adrian wants the figure to be able to swim wherever there is water. [FR-078](#fr-078) only covers the three ponds of Drei Weieren and stays as it is. This requirement adds the rules for all waters and for both years.
+
+Today, according to the code and not yet tried in the game: water is no obstacle. The ground below a water area is lowered to 0.8 m under the surface, so the figure and also cars go into it and move on the bottom. Streams drawn as lines are only painted on the ground. No real depth is known.
+
+```mermaid
+flowchart LR
+	Land["On land"] -->|"walk in"| Wade["Wading"]
+	Wade -->|"deep water"| Swim["Swimming"]
+	Swim -->|"shore or jetty"| Wade
+	Wade --> Land
+```
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Which waters are deep is content of the year: at first the three ponds of Drei Weieren and the Sitter. All other water is shallow. | Content check, unit test |
+| 2 | In shallow water (streams, Steinach, small ponds and pools) the figure wades, at most knee-deep and a little slower than on land. Fountains stay obstacles. | Browser test at the Steinach and at a pool |
+| 3 | In deep water the figure starts to swim by itself, without a button, once it is more than about 2 m from the shore. Head and shoulders stay above the surface. | Browser test at all three ponds and the Sitter |
+| 4 | It gets out by swimming to the shore or a jetty, everywhere along the shore. It never gets stuck at a wall or a steep bank. | Browser test around the whole shore of all three ponds |
+| 5 | Swimming is about half as fast as walking. Sprint makes it a little faster. There is no diving. | Measurement |
+| 6 | The controls are those of walking: keys and mouse on a PC, joystick and swiping on a phone. While swimming, hopping, punching and the camera of the phone are not offered. | Browser test on PC and phone |
+| 7 | Nobody drowns: there is no breath, no energy and no damage. The figure can stay in the water as long as it likes. | Unit test, browser test |
+| 8 | Splashes and swimming strokes are heard. The sounds are generated in the game and follow its volume setting. | Adrian listens |
+| 9 | No vehicle goes into water. Cars and scooters stop at the edge. Bridges and fords that are roads stay passable. | Browser test at a pond, at the Sitter and across a bridge |
+| 10 | The movement uses the skeleton of the people ([FR-089](#proposed-fr-089), point 10, [pull request 41](https://github.com/brandadrian/oryn-ai-portal/pull/41)). Until it exists, the simple figure moves its arms, and the change to the skeleton needs no new rules. | Review, picture |
+| 11 | The rules are the same in 2027 and 1910. The waters and their depth belong to one year each ([NFR-013](#nfr-013)). | Test of the years |
 
 ## Assumptions and open issues
 

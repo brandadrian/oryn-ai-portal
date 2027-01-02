@@ -175,6 +175,8 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-118"></a>FR-118 | Walk into buildings | Later: a list of buildings the player can walk into, see [list](#proposed-fr-118). | Could | S-01 | UC-05 |
 | <a id="fr-105"></a>FR-105 | Displays, signs and posters | In 2027 the departure boards show the buses and trains that really come in the game, map, tasks, hints and buttons look alike and are easy to read, and the city has invented posters. Three parts, each built on its own. Checks: [detail](#proposed-fr-105). | Should | S-01 | UC-01, UC-02 |
 | <a id="fr-120"></a>FR-120 | Continue after a reload | After the page is reloaded, the player stands where they were, without the start screen. Checks: [detail](#proposed-fr-120). | Should | S-01 | UC-01 |
+| <a id="fr-130"></a>FR-130 | Station as in reality | In 2027 the platforms, the Bahnhofplatz and the buildings around the station look close to the real ones, also from a few metres away. Checks: [detail](#proposed-fr-130). | Should | S-01 | UC-01 |
+| <a id="fr-131"></a>FR-131 | Hotspots as in reality | In 2027 the best known places of the city centre get the details that make them recognisable from nearby. Checks: [detail](#proposed-fr-131). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -1302,6 +1304,75 @@ Why: Adrian asked on 2 January 2027 that the last position is kept in the browse
 | 5 | If the saved place cannot be read or lies outside the city, the start screen is shown. If it is inside a house, for example after an update, the player stands at the nearest free place. | Unit test |
 | 6 | A place in the address has priority over the saved place. The start screen stays reachable from the game. | Browser test |
 | 7 | If the page is interrupted several times in a row, the start screen is shown, as today. | Unit test |
+
+### <a id="proposed-fr-130"></a>FR-130 Station as in reality
+
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-028](plan/plan-028-station.md).
+
+Why: Adrian asked on 2 January 2027 to make everything around the station more realistic, with photos as reference. Only 2027 ([NFR-013](#nfr-013)). Extends [FR-050](#fr-050).
+
+What exists: station building, glass cube with binary clock, Rathaus, Hauptpost, Fachhochschule, roofs, overhead wires and the square stand at their real places. From nearby, many parts are still plain boxes. The parts are ordered by effect and built in this order.
+
+| # | Part | Today | Requirement | Checked by |
+|---:|---|---|---|---|
+| 1 | Platform edge and ground | Box with thin lines, plain grey | Light concrete slab that juts out over a dark wall, one wide band of white tactile lines with fields at the junctions, asphalt with visible grain and joints. | Picture at platform 1, Adrian compares |
+| 2 | Columns and roofs | Square columns with a block as foot, flat underside | Steel columns with foot, flanges and brackets. Under the roof: beams, boards, gutter and lamps. | Picture at platform 1 |
+| 3 | Train hall | Plain arch | Steel trusses, timber underside and a glazed strip in the middle that lets daylight in. | Picture along the tracks |
+| 4 | Tracks | Flat ballast | Sleepers, fastenings and dark ballast near the player, signals, catenary masts in lattice form. | Picture from the platform end |
+| 5 | Things on the platform | Benches, boards and bins of a few boxes, no machine | Benches with slats and armrests, bins for sorted waste, ticket machine, station clock, loudspeakers, sector letters, railings with bars around the stairs. | Picture, count per platform |
+| 6 | People who wait | Hardly anyone | On each platform at least 6 people on PC and 3 on a phone stand, sit, look at the board or have luggage. They use the people of [FR-089](#proposed-fr-089). | Count, browser test |
+| 7 | Underpass and stairs | Plain walls | Entrances with handrails, steps with marked edges, tiles, lamps and direction signs. | Walk from the square to platform 1 |
+| 8 | Bahnhofplatz | Roofs and steles of boxes | Glass and steel roofs on the bus platforms, steles with readable signs, joints in the slabs, kerbs, tree pits, slim lamps, market stall at the entrance. | Picture from the square |
+| 9 | Station building and Hauptpost | Good from afar | Doors with wood and glass, lamps, window depth, rough stone at the base, SBB lettering as plain text. | Picture from 10 m |
+| 10 | Rathaus and glass cube | One painted picture as facade | Panels with real depth, edges and reflections, entrance with doors. Cube with visible frosted panels. | Picture from 10 m |
+
+For all parts:
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 11 | The player can walk everywhere as today: every platform, the stairs and the underpass stay reachable. | Browser test |
+| 12 | The game keeps within [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). At the station the number of draw calls stays within the limits of the speed test. It is measured before the first part. | `tools/test.sh speed` and `memory` |
+| 13 | Texts, positions and colours are content with named fields ([NFR-014](#nfr-014)). | Content check |
+| 14 | Photos are only looked at, with their source in the list. No logo and no advertisement is copied ([NFR-005](#nfr-005)). | Review |
+
+Sample first: platform 1 with parts 1, 2, 5 and 6. The rest is built after Adrian has confirmed its look.
+
+Not part of this, because it has its own requirement or thread: trains ([FR-088](#proposed-fr-088)), real times on the boards ([FR-105](#proposed-fr-105)), people who walk (FR-111), the small park with fountain and ice cream (FR-129), signposts (FR-126), beer gardens (FR-128). The station hall from inside is on the list of [FR-118](#proposed-fr-118) and comes later, as Adrian decided on 2 January 2027.
+
+Sources: photos of Wikimedia Commons, section «Railway station, Hauptpost, Rathaus» in [photo-references.md](assets/sources/photo-references.md).
+
+### <a id="proposed-fr-131"></a>FR-131 Hotspots as in reality
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built after [FR-130](#proposed-fr-130).
+
+Why: Adrian asked on 2 January 2027 to make the hotspots of the city as realistic as possible, with details. Only 2027 ([NFR-013](#nfr-013)). Extends [FR-033](#fr-033). Six places, in this order:
+
+| # | Place | Requirement | Checked by |
+|---:|---|---|---|
+| 1 | Marktplatz and Bohl | Waaghaus with shutters, window grilles, arches with depth and a green and gold clock. The white stop roof with ribs and glass in between, benches and at least 8 waiting people on PC, 4 on a phone. Overhead wires with their holders. | Picture at the stop and in front of the Waaghaus |
+| 2 | Spisergasse | Oriels with painted and carved fields, wrought iron lanterns on curved arms, awnings, goods and boards in front of the shops, a drain line in the cobbles. | Picture from both ends |
+| 3 | Multergasse and Vadian | Balconies with iron bars, window frames with depth, lamps on wires across the lane. The Vadian figure with folds, face and hands instead of balls and sticks. | Picture in the lane, picture from 5 m |
+| 4 | Broderbrunnen | Figures with real body shapes, bronze with green and dark patches, shield with ornaments, water that runs and ripples in the basin. | Picture from 5 m, Adrian looks at the water |
+| 5 | Klosterplatz and Karlstor | Rubble stone, relief and small barred windows at the Karlstor. Window depth and ornaments at the cathedral front, edges between lawn and path. | Picture per building |
+| 6 | Blumenbergplatz | Worn road markings, kerbs, masts and traffic lights with real shapes, window depth at the large houses. | Picture from the crossing |
+
+For all places:
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 7 | Each place is compared with at least three photos before it is built. What is already good stays as it is. | List in the plan |
+| 8 | Each place is one pull request with pictures before and after. | Review |
+| 9 | Points 11 to 14 of [FR-130](#proposed-fr-130) apply here too. | As there |
+
+Sample first: the Waaghaus and the stop roof at Marktplatz Bohl.
+
+Not compared in detail yet: Klosterplatz and Blumenbergplatz. Their points can change after step 7, then Adrian is told.
+
+Not part of this: the Stadtpark, which moved to FR-136 (museum quarter to OLMA), Drei Weieren ([FR-110](#proposed-fr-110)), Neumarkt and the banks (FR-119), Roter Platz, kerbs and grounds of the whole city ([FR-089](#proposed-fr-089)), guests outside restaurants (FR-128).
+
+Decision of Adrian on 2 January 2027: the order is right, more places come later.
+
+Sources: photos of Wikimedia Commons, section «Hotspots for FR-131» in [photo-references.md](assets/sources/photo-references.md).
 
 ## Assumptions and open issues
 

@@ -28,7 +28,7 @@ function drawTrackNumber(
   [track, middle, side]: [number, number, number],
 ): void {
   const at = (aside: number, y: number): Position =>
-    site.grid.position(along + side * 0.09, across - side * aside, y);
+    site.grid.position(along + side * 0.09, across + side * aside, y);
   const left = (track - 1) / TRACKS_ON_PICTURE;
   const right = track / TRACKS_ON_PICTURE;
   const material = look.materials.trackNumbers;
@@ -49,7 +49,7 @@ function drawDepartures(site: StationSite, look: StationLook, [along, across]: [
   const top = site.groundAt(x, z) + 3.5;
   for (const side of [-1, 1]) {
     const at = (aside: number, y: number): Position =>
-      site.grid.position(along - 6 + side * 0.13, across - side * aside, top + y);
+      site.grid.position(along - 6 + side * 0.13, across + side * aside, top + y);
     site.quad(look.materials.departures, [at(-1.3, -0.35), at(1.3, -0.35), at(1.3, 0.35), at(-1.3, 0.35)]);
   }
   site.box([along - 6, across, 3.5], [0.22, 0.8, 2.75], 0x23282c);
@@ -66,8 +66,8 @@ export function drawTrackSigns(site: StationSite, look: StationLook): void {
       for (const side of [-1, 1]) {
         if (first === second) drawTrackNumber(site, look, place, [first, 0, side]);
         else {
-          drawTrackNumber(site, look, place, [side > 0 ? second : first, -0.5, side]);
-          drawTrackNumber(site, look, place, [side > 0 ? first : second, 0.5, side]);
+          drawTrackNumber(site, look, place, [side > 0 ? first : second, -0.5, side]);
+          drawTrackNumber(site, look, place, [side > 0 ? second : first, 0.5, side]);
         }
       }
       site.box([along, across, 3.7], [0.14, 0.94, first === second ? 0.94 : 1.94], 0x1d3f7c);

@@ -11,12 +11,15 @@ import {
 } from '../../domain/people/place-crowd';
 import { createRandom } from '../../shared/random';
 import { createBench, createGlass } from '../../world/people/bench';
+import { createSuitcase } from '../../world/people/suitcase';
+import type { WaitingGroup } from '../../world/places/station/waiting-groups';
 import type { PasserShapes } from '../../world/people/passer-shapes';
 import { spawnPasser, type CityPasser } from './passers';
 
 /** A place is filled and its benches are shown up to this distance */
 const FILL_M = 120;
 const FIRST_SEED = 4100;
+const WAITING_SEED = 4300;
 /** Standing people need a path to have a direction of view */
 const NO_STEP_M = 0.001;
 
@@ -32,11 +35,14 @@ export interface PlaceWorld {
 
 interface Settings {
   places: readonly Place[];
+  /** People on the platforms, they stay where they are */
+  waiting: readonly WaitingGroup[];
   passerGroups: Parameters<typeof passingBy>[0];
   level: string;
 }
 
 export class PlaceCrowds {
+  readonly #arrived = new Set<WaitingGroup>();
   #benches = new Map<Place, ReturnType<typeof createBench>[]>();
 
   constructor(
@@ -50,12 +56,28 @@ export class PlaceCrowds {
   /** One place per call at most, so that no picture takes long */
   update(): void {
     const me = this.world.player();
-    const isNear = (place: Place) => Math.hypot(place.x - me.x, place.z - me.z) < FILL_M;
+    const isNear = (place: { x: number; z: number }) => Math.hypot(place.x - me.x, place.z - me.z) < FILL_M;
     for (const [place, benches] of this.#benches) for (const bench of benches) bench.visible = isNear(place);
     const next = this.settings.places.find(
       (place) => !this.#benches.has(place) && isNear(place) && this.world.isKnown(place),
     );
-    if (next) this.#fill(next);
+    if (next) {
+      this.#fill(next);
+      return;
+    }
+    const group = this.settings.waiting.find((each) => !this.#arrived.has(each) && isNear(each));
+    if (group) this.#wait(group);
+  }
+
+  #wait(group: WaitingGroup): void {
+    this.#arrived.add(group);
+    const { waiting, level } = this.settings;
+    const random = createRandom(WAITING_SEED + waiting.indexOf(group));
+    for (const [number, spot] of group.people(numberAt(group, level)).entries()) {
+      const person = this.#stand(spot, random);
+      person.sits = spot.sits;
+      if (spot.hasSuitcase) person.group.add(createSuitcase(number));
+    }
   }
 
   #fill(place: Place): void {

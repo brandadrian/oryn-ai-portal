@@ -1,6 +1,8 @@
 import type { Position } from '../../../shared/geometry';
 import type { StationLook } from './station-look';
+import { platformTop } from './platform-slab-view';
 import type { StationSite } from './station-site';
+import { drawSteelColumn } from './steel-column';
 
 /** Great hall from platform 1 to 4/5: green arched iron binders, a wooden ceiling, glass in the ridge */
 const NEAR = 30;
@@ -10,6 +12,7 @@ const TO = -3;
 const PIECES = 12;
 const IRON = 0x6d7560;
 const BAY_M = 11;
+const COLUMN = { top: 5.6, width: 0.34 };
 
 /** Across the tracks and height of the arch at piece k */
 function arc(piece: number): [number, number] {
@@ -86,15 +89,13 @@ function drawBinder(site: StationSite, along: number): void {
   }
 }
 
-function drawColumns(site: StationSite, along: number): void {
+function drawColumns(site: StationSite, look: StationLook, along: number): void {
   for (const [across, side] of [
     [NEAR, 1],
     [FAR, -1],
   ] as const) {
-    if (site.post([along, across], 5.6, IRON, 0.19)) {
-      site.box([along, across, 0.9], [0.56, 1.8, 0.56], IRON);
-      site.box([along, across, 0.15], [0.8, 0.35, 0.8], 0x8c8b84);
-    }
+    const floor = platformTop(site, look, [along, across]);
+    drawSteelColumn(site, { along, across, floor, ...COLUMN, color: IRON });
     const foot = (): Position => site.grid.position(along, across, 3.9 + 0.05);
     site.rod(foot(), site.grid.position(along, across + side * 1.5, 6.9 + 0.05), 0.14, IRON);
     site.rod(foot(), site.grid.position(along, across - side * 1.6, 5.2 + 0.05), 0.12, IRON);
@@ -139,7 +140,7 @@ export function drawTrainHall(site: StationSite, look: StationLook): void {
     const [x, z] = site.grid.spot(Math.min(along + 5.5, TO), 43);
     if (site.isMine(x, z) && end > along) drawCeiling(site, look, [along, end]);
     drawBinder(site, along);
-    drawColumns(site, along);
+    drawColumns(site, look, along);
   }
   for (const across of [NEAR, FAR])
     for (let along = FROM; along < TO; along += BAY_M)

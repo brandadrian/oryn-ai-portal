@@ -2,7 +2,7 @@ import type { MeshStandardMaterial, Texture } from 'three';
 import type { StationContent } from '../../../content/schemas/station';
 import type { Random } from '../../../shared/random';
 import type { Lettering } from '../lettering';
-import { paintTexture, type Context } from '../../rendering/canvas-texture';
+import { paintTexture, type Context, type Fill } from '../../rendering/canvas-texture';
 import { createSurface } from '../../rendering/materials';
 
 type Labels = StationContent['labels'];
@@ -129,23 +129,27 @@ function paintLandscape(context: Context): void {
   context.fill();
 }
 
-/** Poster of the lake on the left half, timetable on the right half */
+/** Poster of the lake on the left half, timetable on the right half, 512 pixels wide and 256 high */
+export function paintPosterInto(context: Context, fill: Fill, random: Random, labels: Labels): void {
+  fill(0, 0, 512, 256, '#f4f1e8');
+  fill(0, 0, 256, 70, '#2f6f8f');
+  paintLandscape(context);
+  context.fillStyle = '#fff';
+  context.font = 'bold 34px Georgia';
+  context.fillText(labels.posterTitle, 40, 48);
+  fill(256, 0, 256, 40, '#c3202a');
+  context.font = 'bold 24px Arial';
+  context.fillText(labels.timetable, 270, 29);
+  for (let row = 0; row < 17; row++) {
+    fill(268, 52 + row * 11.5, 20, 6, '#33383b');
+    for (let column = 0; column < 9; column++)
+      if (random() < 0.8) fill(296 + column * 23, 52 + row * 11.5, 16, 5, '#70767a');
+  }
+}
+
 const paintPoster = (random: Random, labels: Labels): Texture =>
   paintTexture(512, 256, (context, fill) => {
-    fill(0, 0, 512, 256, '#f4f1e8');
-    fill(0, 0, 256, 70, '#2f6f8f');
-    paintLandscape(context);
-    context.fillStyle = '#fff';
-    context.font = 'bold 34px Georgia';
-    context.fillText(labels.posterTitle, 40, 48);
-    fill(256, 0, 256, 40, '#c3202a');
-    context.font = 'bold 24px Arial';
-    context.fillText(labels.timetable, 270, 29);
-    for (let row = 0; row < 17; row++) {
-      fill(268, 52 + row * 11.5, 20, 6, '#33383b');
-      for (let column = 0; column < 9; column++)
-        if (random() < 0.8) fill(296 + column * 23, 52 + row * 11.5, 16, 5, '#70767a');
-    }
+    paintPosterInto(context, fill, random, labels);
   });
 
 export interface SignMaterials {

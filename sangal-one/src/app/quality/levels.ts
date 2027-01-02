@@ -1,5 +1,6 @@
 // Quality good, middle and low. The choice counts from the next start, because pictures and shadows are made then
 import type { DetailRange } from '../../world/city/district/district-view';
+import type { GrassDetail } from '../../world/nature/grass-field';
 import type { ViewRange } from '../../domain/city/tile-loader';
 
 /** The names are stored in browsers and in links, so they stay as they are */
@@ -27,6 +28,8 @@ export interface QualityLevel {
   sharp: number;
   view: ViewRange & DetailRange;
   walls: number;
+  /** Blades of grass: metres from the player and tufts per square metre. null draws only the picture */
+  grass: GrassDetail | null;
   /** Width of the painted ground nearby */
   ground: number;
   /** Trees up to this distance from a pond are reflected with leaves */
@@ -53,9 +56,9 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
     pixels: 2,
     near: 75,
     hood: 120,
-    far: Infinity,
-    part: Infinity,
-    small: Infinity,
+    far: 260,
+    part: 330,
+    small: 200,
     soft: true,
     shadow: 2048,
     bias: 0.048,
@@ -64,6 +67,7 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
     sharp: 8,
     view: { load: 470, drop: 700, fine: 85, rough: 150, tree: 130, solid: 60 },
     walls: 150,
+    grass: { reach: 26, density: 14 },
     ground: 1536,
     mirror: 45,
     picture: 8192,
@@ -92,6 +96,7 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
     sharp: 4,
     view: { load: 400, drop: 610, fine: 65, rough: 120, tree: 90, solid: 60 },
     walls: 120,
+    grass: { reach: 18, density: 9 },
     ground: 1024,
     mirror: 25,
     picture: 8192,
@@ -120,6 +125,7 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
     sharp: 2,
     view: { load: 330, drop: 520, fine: 50, rough: 100, tree: 60, solid: 60 },
     walls: 90,
+    grass: null,
     ground: 1024,
     mirror: 14,
     picture: 2200,

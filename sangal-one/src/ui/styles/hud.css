@@ -1,0 +1,305 @@
+/* One look for everything that lies over the picture, see FR-105 part B */
+:root {
+  --hud-surface: #102022e6;
+  --hud-surface-hover: #253e34f2;
+  --hud-line: #ffffff40;
+  --hud-text: #fff;
+  --hud-accent: #cafa76;
+  --hud-on-accent: #102022;
+  --hud-radius: 14px;
+  --hud-shadow: 0 4px 16px #0006;
+  --hud-font: 600 14px/1.3 Arial, sans-serif;
+  --hud-button: 40px;
+  --hud-gap: 8px;
+  --hud-right: 3vw;
+  --hud-top: calc(5vh + 60px);
+  --hud-row: calc(var(--hud-button) + var(--hud-gap));
+}
+/* A finger needs more room than a mouse */
+html.touch {
+  --hud-button: 44px;
+}
+
+/* Surfaces: the sentence of a mission, hints, the line of a bus and the help line */
+#mission,
+#say,
+#help,
+#busLine,
+#loc {
+  box-sizing: border-box;
+  color: var(--hud-text);
+  background: var(--hud-surface);
+  border: 1px solid var(--hud-line);
+  border-radius: var(--hud-radius);
+  box-shadow: var(--hud-shadow);
+  font: var(--hud-font);
+  text-shadow: none;
+}
+#mission,
+#say {
+  padding: 10px 18px;
+  font-size: 15px;
+}
+#say {
+  width: max-content;
+  max-width: min(560px, 90vw);
+  text-align: center;
+  white-space: normal;
+}
+/* Comes from below, so that it never touches the mission above it on its way */
+#say:not(.on) {
+  transform: translate(-50%, 8px);
+}
+#help {
+  padding: 11px 18px;
+  font-weight: 400;
+}
+#help strong,
+#mission .way {
+  color: var(--hud-accent);
+}
+
+/* The map and the name of the town below it */
+#map {
+  border: 2px solid var(--hud-accent);
+  box-shadow:
+    0 0 0 4px var(--hud-surface),
+    var(--hud-shadow);
+}
+#loc {
+  display: table;
+  margin: 0 auto;
+  padding: 4px 11px;
+}
+
+/* Buttons at the right edge */
+#guideTrigger,
+#soundTrigger,
+#settingsTrigger,
+#infoTrigger {
+  position: absolute;
+  right: var(--hud-right);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: var(--hud-button);
+  padding: 0 14px;
+  color: var(--hud-text);
+  background: var(--hud-surface);
+  border: 1px solid var(--hud-line);
+  border-radius: var(--hud-radius);
+  box-shadow: var(--hud-shadow);
+  font: var(--hud-font);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#guideTrigger {
+  top: var(--hud-top);
+}
+#soundTrigger {
+  top: calc(var(--hud-top) + var(--hud-row));
+}
+#settingsTrigger,
+#infoTrigger {
+  top: calc(var(--hud-top) + 2 * var(--hud-row));
+  width: var(--hud-button);
+  padding: 0;
+}
+#settingsTrigger {
+  right: calc(var(--hud-right) + var(--hud-row));
+}
+#infoTrigger {
+  font: italic 700 18px Georgia;
+}
+:is(#guideTrigger, #soundTrigger, #settingsTrigger, #infoTrigger):is(:hover, :focus-visible) {
+  background: var(--hud-surface-hover);
+  border-color: var(--hud-accent);
+}
+:is(#guideTrigger, #soundTrigger) kbd {
+  padding: 3px 7px;
+  color: var(--hud-on-accent);
+  background: var(--hud-accent);
+  border-radius: 5px;
+  font: 700 12px Arial;
+}
+#big:not([hidden]) ~ :is(#guideTrigger, #soundTrigger, #settingsTrigger, #infoTrigger) {
+  display: none;
+}
+
+/* Buttons for the thumb */
+#tc button {
+  color: var(--hud-text);
+  background: var(--hud-surface);
+  border: 2px solid var(--hud-line);
+  box-shadow: var(--hud-shadow);
+  font: 700 14px/1.1 Arial;
+}
+#tc .btns button.on {
+  color: var(--hud-on-accent);
+  background: var(--hud-accent);
+}
+
+/* A mission and the line of a bus share the place at the top: the bus comes below */
+body:has(#mission:not([hidden])) #busLine {
+  top: calc(5vh + 96px);
+}
+body:has(#mission:not([hidden])):has(#busLine:not([hidden])) #say {
+  top: calc(5vh + 176px);
+}
+
+/* On a phone: map at the top left, menu at the top right, the name of the place between them */
+html.touch {
+  --hud-corner: calc(12px + env(safe-area-inset-top));
+  --hud-left: calc(12px + env(safe-area-inset-left));
+  --hud-right: calc(12px + env(safe-area-inset-right));
+}
+html.touch footer {
+  top: var(--hud-corner);
+  bottom: auto;
+  left: var(--hud-left);
+}
+html.touch #map {
+  margin-bottom: 8px;
+}
+html.touch #loc {
+  padding: 2px 10px;
+}
+html.touch aside {
+  top: var(--hud-corner);
+  right: calc(var(--hud-right) + var(--hud-row));
+}
+html.touch #msg {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: var(--hud-button);
+  font-size: 17px;
+  line-height: 1.2;
+}
+html.touch #count:empty {
+  display: none;
+}
+#moreTrigger {
+  position: absolute;
+  top: var(--hud-corner);
+  right: var(--hud-right);
+  display: grid;
+  place-items: center;
+  width: var(--hud-button);
+  height: var(--hud-button);
+  padding: 0;
+  color: var(--hud-text);
+  background: var(--hud-surface);
+  border: 1px solid var(--hud-line);
+  border-radius: var(--hud-radius);
+  box-shadow: var(--hud-shadow);
+  font: var(--hud-font);
+  touch-action: manipulation;
+}
+#moreTrigger[aria-expanded='true'] {
+  color: var(--hud-on-accent);
+  background: var(--hud-accent);
+}
+/* Above the phone in the hand */
+#more {
+  position: absolute;
+  z-index: 9;
+  top: calc(var(--hud-corner) + var(--hud-row));
+  right: var(--hud-right);
+  min-width: 180px;
+  overflow: hidden;
+  background: #102022fa;
+  border: 1px solid var(--hud-accent);
+  border-radius: var(--hud-radius);
+  box-shadow: var(--hud-shadow);
+}
+#more > button {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 18px;
+  color: var(--hud-text);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font: 600 16px Arial;
+  text-align: left;
+}
+#more > button + button {
+  border-top: 1px solid var(--hud-line);
+}
+#more > button.on {
+  color: var(--hud-on-accent);
+  background: var(--hud-accent);
+}
+#more[hidden],
+html:not(.driving) #more > .bT,
+html.riding #more > .bT,
+#big:not([hidden]) ~ :is(#moreTrigger, #more) {
+  display: none;
+}
+
+@media (orientation: landscape) {
+  /* Between the map and the name of the place */
+  html.touch:not(.training) #mission {
+    max-width: min(300px, 40vw);
+  }
+  html.touch #placeCard {
+    width: min(300px, 40vw);
+  }
+  html.touch #say {
+    max-width: min(320px, 42vw);
+  }
+  /* Between the map and the phone in the hand */
+  html.touch:has(#phone.open) #say {
+    left: calc(50vw - 155px);
+    max-width: calc(100vw - 540px);
+  }
+  /* A long name of a place would reach under the phone in the hand */
+  html.touch:has(#phone.open) aside {
+    display: none;
+  }
+}
+@media (orientation: portrait) {
+  /* Map and menu fill the top: texts come below them, one under the other, left of the phone */
+  html.touch {
+    --hud-below: calc(var(--hud-corner) + 128px);
+    --hud-between: calc(100vw - 124px);
+  }
+  html.touch #msg {
+    max-width: calc(100vw - 210px);
+  }
+  html.touch:not(.training) #mission {
+    top: var(--hud-below);
+    width: max-content;
+    max-width: 90vw;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+  html.touch #say {
+    max-width: var(--hud-between);
+  }
+  html.touch #busLine {
+    top: var(--hud-below);
+    box-sizing: border-box;
+    grid-template-columns: auto minmax(0, auto);
+    width: max-content;
+    max-width: var(--hud-between);
+  }
+  html.touch #busLine :is(span, small) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html.touch body:has(:is(#mission, #busLine):not([hidden])) #say,
+  html.touch body:has(#mission:not([hidden])) #busLine {
+    top: calc(var(--hud-below) + 92px);
+  }
+  html.touch body:has(#mission:not([hidden])):has(#busLine:not([hidden])) #say {
+    top: calc(var(--hud-below) + 159px);
+  }
+}

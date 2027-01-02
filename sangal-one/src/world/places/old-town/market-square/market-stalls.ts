@@ -4,8 +4,6 @@ import type { MarketSite } from './market-site';
 /** Props of the streets that the former script street.js draws */
 export interface StreetProps {
   stall: (place: [x: number, z: number, angle: number], kind: number, color: number) => void;
-  /** Café tables with a dark umbrella */
-  terrace: (x: number, z: number, color: number) => void;
   bicycle: (x: number, z: number, angle: number) => void;
 }
 
@@ -38,17 +36,10 @@ function drawBicycleStand(site: MarketSite, props: StreetProps): void {
   }
 }
 
-/** The seven stalls of the daily market, café tables and the bicycle stand. The benches are in street-things.json */
+/** The seven stalls of the daily market and the bicycle stand. The benches are in street-things.json */
 export function drawMarketStalls(site: MarketSite, props: StreetProps): void {
   STALLS.forEach(([x, z], i) => {
     props.stall([x, z, 0.49], i % 4, STALL_COLORS[i % 5] ?? STALL_COLORS[0]);
   });
-  for (const [x, z] of [
-    [-46, -194],
-    [-41.5, -194.3],
-    [-37, -194.6],
-    [-32.5, -194.9],
-  ] as const)
-    props.terrace(x, z, 0xf3f1ea);
   drawBicycleStand(site, props);
 }

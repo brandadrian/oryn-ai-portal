@@ -3,14 +3,11 @@ import { CylinderGeometry, type BufferGeometry } from 'three';
 import { pickFrom } from '../../../shared/random';
 import type { CityBatch } from '../../building-kit/city-batch';
 import type { PlaceTools } from '../../building-kit/place-tools';
-import { createPartDrawer } from './turned-box';
 
 export type FurnitureTools = Pick<PlaceTools, 'shapes' | 'random' | 'addObstacle'>;
 type Place = readonly [x: number, z: number];
 
 export const METAL = 0x2a3232;
-const DARK_METAL = 0x2b3436;
-const WOOD = 0xb58862;
 /** Everything in the old town that is not built along a street stands in this direction */
 const TURN = 0.32;
 
@@ -77,51 +74,6 @@ export function drawPlanter(batch: CityBatch, tools: FurnitureTools, [x, z]: Pla
     batch.box([...at], [0.12, 0.11, 0.12], pickFrom(FLOWER_COLORS, random), 0, shapes.leaf);
   }
   tools.addObstacle({ x, z }, 0.32);
-}
-
-export interface CafeTable {
-  at: Place;
-  /** Colour of the umbrella */
-  umbrella?: number | undefined;
-  isDark?: boolean | undefined;
-}
-
-/** Small round table with three chairs. */
-export function drawCafeTable(
-  batch: CityBatch,
-  { shapes, addObstacle }: FurnitureTools,
-  umbrellaShape: BufferGeometry,
-  { at: [x, z], umbrella, isDark = false }: CafeTable,
-): void {
-  const disc = (up: number, [width, height]: readonly [number, number], color: number, turn = 0) => {
-    batch.box([x, up, z], [width, height, width], color, turn, shapes.cylinder);
-  };
-  addObstacle({ x, z }, 0.53);
-  disc(0.4, [0.065, 0.8], DARK_METAL);
-  disc(0.05, [0.47, 0.05], DARK_METAL);
-  disc(0.78, [0.91, 0.075], isDark ? DARK_METAL : 0xe9e1cb);
-  if (umbrella !== undefined) {
-    disc(1.45, [0.052, 2.86], 0xbfa075);
-    batch.box([x, 2.52, z], [3.42, 0.64, 3.42], umbrella, 0.28, umbrellaShape);
-    disc(2.19, [3.42, 0.14], umbrella, 0.28);
-    disc(2.89, [0.1, 0.11], DARK_METAL);
-  }
-  for (let chair = 0; chair < 3; chair++) {
-    const turn = (chair * 2 * Math.PI) / 3 + TURN;
-    drawChair(batch, [x, z, turn], isDark ? DARK_METAL : WOOD);
-    const cup = [x + 0.32 * Math.sin(turn), 0.86, z + 0.32 * Math.cos(turn)] as const;
-    batch.box([...cup], [0.089, 0.102, 0.089], 0xf7ece2, 0, shapes.cylinder);
-  }
-}
-
-function drawChair(batch: CityBatch, place: readonly [number, number, number], color: number): void {
-  const part = createPartDrawer(batch, place);
-  part([0, 0.46, 0.8], [0.45, 0.06, 0.43], color);
-  for (const side of [-1, 1]) {
-    part([0.19 * side, 0.46, 0.98], [0.026, 0.92, 0.026], DARK_METAL);
-    part([0.19 * side, 0.225, 0.63], [0.026, 0.45, 0.026], DARK_METAL);
-  }
-  for (let slat = 0; slat < 3; slat++) part([0, 0.67 + slat * 0.093, 0.98], [0.43, 0.071, 0.035], color);
 }
 
 export function drawBench(batch: CityBatch, [x, z]: Place): void {

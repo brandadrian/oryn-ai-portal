@@ -94,3 +94,9 @@ def empty(name, parent=None, origin=(0, 0, 0)):
     bpy.context.scene.collection.objects.link(obj)
     obj.parent = parent
     return obj
+
+
+def seats(places, parent):
+    """Where people sit, for seated_people.py: the top of the cushion below the hips, looking ahead or back."""
+    for i, (x, y, z, ahead) in enumerate(places):
+        empty(f"seat-{i}", parent, (x, y, z)).rotation_euler.z = 0 if ahead else math.pi

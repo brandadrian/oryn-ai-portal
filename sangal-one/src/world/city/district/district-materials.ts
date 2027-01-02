@@ -5,6 +5,7 @@ import {
   IcosahedronGeometry,
   MeshLambertMaterial,
   MeshStandardMaterial,
+  Vector3,
   type BufferGeometry,
   type Material,
   type Texture,
@@ -28,6 +29,8 @@ export interface DistrictMaterials {
   flatRoof: Material;
   /** Walls with wooden shingles */
   shingles: Material;
+  /** Stone blocks for garages and walls that hold up a slope */
+  masonry: Material;
   /** Coloured boxes of the places */
   boxes: Material;
 }
@@ -71,6 +74,22 @@ function paintShingles(context: Context, fill: Fill, random: Random): void {
   addGrain(context, 16, random);
 }
 
+/** Seed of its own, so that the pictures painted after it stay the same */
+const MASONRY_SEED = 79;
+
+function paintMasonry(context: Context, fill: Fill, random: Random): void {
+  fill(0, 0, 256, 256, '#8c877d');
+  for (let row = 0; row < 8; row++)
+    for (let left = -random() * 60; left < 256;) {
+      const width = 36 + random() * 40;
+      const tone = Math.trunc(170 + random() * 60);
+      fill(left + 1.5, row * 32 + 1.5, width - 3, 29, `rgb(${tone},${tone - 3},${tone - 10})`);
+      fill(left + 1.5, row * 32 + 26, width - 3, 4.5, '#0000001c');
+      left += width;
+    }
+  addGrain(context, 34, random);
+}
+
 /** The pictures are painted one after the other, each takes the next random numbers. */
 export function createDistrictMaterials(
   random: Random,
@@ -91,12 +110,33 @@ export function createDistrictMaterials(
         paintShingles(context, fill, random);
       }),
     ),
+    masonry: createColored(
+      paintTexture(256, 256, (context, fill) => {
+        paintMasonry(context, fill, createRandomFor(MASONRY_SEED));
+      }),
+    ),
     boxes: createSurface(null),
   };
 }
 
+/** An uneven ball with soft light, so that a tree far away has no hard facets */
+function createFarCrown(): BufferGeometry {
+  const geometry = new IcosahedronGeometry(1, 1);
+  const position = geometry.getAttribute('position');
+  const normal = geometry.getAttribute('normal');
+  const point = new Vector3();
+  for (let i = 0; i < position.count; i++) {
+    point.fromBufferAttribute(position, i);
+    // The same corner of two triangles has to move in the same way
+    const bump = 1 + 0.16 * Math.sin(point.x * 7.3 + point.y * 3.1) * Math.cos(point.z * 5.7);
+    normal.setXYZ(i, point.x, point.y + 0.25, point.z);
+    position.setXYZ(i, point.x * bump, point.y * bump, point.z * bump);
+  }
+  return geometry;
+}
+
 export const createTreeBodies = (): TreeBodies => ({
-  farCrown: new IcosahedronGeometry(1, 1),
+  farCrown: createFarCrown(),
   farLeaves: new MeshLambertMaterial({ color: 0xffffff }),
   nearCrown: createCrown(createRandomFor(CROWN_SEED)),
   trunk: new CylinderGeometry(0.5, 0.8, 1, 5),

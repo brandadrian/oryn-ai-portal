@@ -17,9 +17,12 @@ export function setup(): void {
     isDriving: () => game.drive,
     isNearVehicle: () => parts.funicular.isNear() || Boolean(parts.vehicles.nearVehicle()),
     isMapOpen: parts.menuHost.isMapOpen,
+    isCarried: () => parts.funicular.riding,
     labelRideButtons: (enterButton, secondButton) => {
       game.busButtons(enterButton, secondButton);
-      if (parts.funicular.riding) secondButton.style.display = 'block';
+      if (!parts.funicular.riding) return;
+      secondButton.style.display = 'block';
+      secondButton.textContent = content.buses.texts.buttonLook;
     },
     onWalk: (direction) => {
       touchMove = direction;

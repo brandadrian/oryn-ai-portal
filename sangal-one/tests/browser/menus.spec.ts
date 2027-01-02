@@ -27,7 +27,7 @@ const overlap = (one: Box, other: Box): boolean =>
 
 test('a limit of the pictures per second works at once and is kept', async ({ game }) => {
   await game.begin();
-  await game.page.locator('#settingsTrigger').click();
+  await game.pressMenuButton('#settingsTrigger');
   await game.page.locator('#settings [data-frames="30"]').click();
   await game.page.locator('#rateButton').click();
   await expect(game.page.locator('#frameCounter')).toHaveText(/^\d+ Bilder\/s$/);
@@ -38,7 +38,7 @@ test('a limit of the pictures per second works at once and is kept', async ({ ga
 });
 
 test('the settings show every control at its own place', async ({ sharedGame: game }, { outputDir }) => {
-  await game.page.locator('#settingsTrigger').click();
+  await game.pressMenuButton('#settingsTrigger');
   const panel = game.page.locator('#settings');
   await expect(panel).toBeVisible();
   const controls = await boxesOf(panel.locator('button, input, h3, article p:not(:has(button))'));

@@ -9,6 +9,7 @@ import type { NetWorld } from '../../../domain/traffic/district-net-types';
 import { DistrictTraffic } from '../../../domain/traffic/district-traffic';
 import { Crowd } from '../../../domain/traffic/passers-by';
 import { createRoadLines } from '../../../domain/traffic/road-lines';
+import { obstacleOf, prepareParkedModels, shapesOfParked, showParkedModels } from './parked-models';
 import { furnishTile, type Furniture, type FurnitureWorld } from '../../../domain/traffic/street-furniture';
 import { createLineCheck } from '../../../domain/transit/bus-line-cells';
 import { createCarBody } from '../../../world/vehicles/car-body';
@@ -17,6 +18,8 @@ import {
   drawFurniture,
   type FurnitureLook,
 } from '../../../world/vehicles/street-furniture';
+import { addTileSigns } from '../city/signs';
+import { addTileThings } from '../city/street-things';
 import { content } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
@@ -197,8 +200,12 @@ function furnish(tile: FurnishedTile, parent: Group, world: FurnitureWorld, look
   const { lamps, cars } = furnishTile(tile, world, random);
   const group = drawFurniture({ lamps, cars }, look, (x, z) => parts.districts.tileHeight(tile, x, z));
   for (const [x, z] of lamps) tile.trunks.push([x, z, LAMP_RADIUS]);
-  for (const [, , , circles] of cars) tile.trunks.push(...circles);
+  const shapes = shapesOfParked(tile.i * 5 + tile.j, cars, districtGap);
+  cars.forEach((car, i) => tile.trunks.push(...obstacleOf(car, shapes[i])));
+  prepareParkedModels(group, shapes);
   tile.life = { group, lamps, cars };
+  addTileSigns(tile, group);
+  addTileThings(tile, group);
   parent.add(group);
   // The obstacles are collected again, now with these
   districts().near = '';
@@ -221,8 +228,10 @@ function createStreetLights(): () => void {
       const tile = tileOf(key);
       if (!tile?.group) continue;
       const distance = parts.districts.tileDistance(tile, game.x, game.z);
-      if (tile.life) tile.life.group.visible = distance < showReach;
-      else if (distance < least) {
+      if (tile.life) {
+        tile.life.group.visible = distance < showReach;
+        showParkedModels(tile.life.group, distance);
+      } else if (distance < least) {
         least = distance;
         nearest = [tile, tile.group];
       }

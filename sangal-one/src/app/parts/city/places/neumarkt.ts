@@ -5,9 +5,9 @@ import { parts } from '../../parts';
 
 export function setup(): void {
   const place = content.neumarkt;
-  const { landmark, paintHooks, QUARTER_HOUSES, tileHooks } = parts.districtBuild;
+  const { collect, landmark, paintHooks, QUARTER_HOUSES, tileHooks } = parts.districtBuild;
   for (const houseId of place.hiddenHouses) QUARTER_HOUSES[houseId] = { hide: true };
-  const neumarkt = new Neumarkt(place);
+  const neumarkt = new Neumarkt(place, { collect, detailDistance: parts.levels.DETAIL.walls });
   landmark(NEUMARKT_TILE, (tile, group, batch) => {
     const heightOnTile = parts.districts.tileHeight;
     neumarkt.draw(parts.placeTools.placeTools(), { tile, group, batch, heightOnTile });

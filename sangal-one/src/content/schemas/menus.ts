@@ -26,7 +26,7 @@ export const menus = z.strictObject({
   info: z.strictObject({ title: text, creditsTitle: text, trigger: text, description: text }),
   guide: z.strictObject({ title: text, note: text, search: text, nothingFound: text }),
   map: z.strictObject({ touchHelp: text, mouseHelp: text, loading: text, failed: text }),
-  touch: z.strictObject({ enter: text, leave: text, enterKey: text, brake: text, hop: text }),
+  touch: z.strictObject({ enter: text, leave: text, brake: text, hop: text, menu: text }),
 });
 
 export type MenusContent = z.infer<typeof menus>;

@@ -26,6 +26,8 @@ export interface AmbienceWorld {
   trains: () => readonly (Point & { speed: number })[];
   fountains: () => readonly Place[];
   sausageStands: () => readonly Place[];
+  /** Restaurants with guests outside */
+  beerGardens: () => readonly Place[];
   /** Figures that stand or walk in the city */
   people: () => Iterable<Point>;
   /** Those of them that walk */
@@ -35,7 +37,7 @@ export interface AmbienceWorld {
 const CLINK_VOLUME = 0.07;
 const CROWD_STEP_SHARE = 0.6;
 /** Sounds with a place that come from people and follow how many are to be seen */
-const OF_PEOPLE = new Set(['cityCrowd', 'terrace']);
+const OF_PEOPLE = new Set(['cityCrowd', 'terrace', 'gardenLaughter']);
 const PLAN_AHEAD = 0.3;
 const SILENT = { idle: 0, slow: 0, fast: 0, rate: 1 };
 const CAR_RANGE = 55;
@@ -50,6 +52,7 @@ const NOW_AND_THEN: Record<string, readonly [number, number] | undefined> = {
   stadium: [12, 30],
   splash: [3, 10],
   laughter: [9, 25],
+  gardenLaughter: [12, 35],
 };
 
 /** The recordings: cars, bus, trains, steps and the sounds of places. */
@@ -84,7 +87,10 @@ export class RecordedSounds {
   }
 
   updatePlaces(studio: Studio, listener: Point): void {
+    const gardens = this.#world.beerGardens();
     const live: Record<string, readonly Place[]> = {
+      terrace: [...(this.#content.recordings.terrace?.places ?? []), ...gardens],
+      gardenLaughter: gardens,
       fountain: this.#world.fountains(),
       sausages: this.#world.sausageStands(),
     };

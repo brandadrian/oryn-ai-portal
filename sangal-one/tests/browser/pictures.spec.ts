@@ -72,7 +72,9 @@ for (const view of views as View[]) {
         Object.assign(window, { x, z, a: angle, pitch, v: 0, camDistance: distance });
         for (const { group } of [...window.people, ...window.fleet]) if (group) group.visible = false;
         window.S.traverse((object) => {
-          if ('isSprite' in object) object.visible = false;
+          // The soft shadows of all people are one mesh, it still holds those of the people hidden above
+          const isShadow = 'material' in object && object.material === window.blob;
+          if ('isSprite' in object || isShadow) object.visible = false;
         });
         window.placeCamera(1, false);
         window.hero.group.visible = false;

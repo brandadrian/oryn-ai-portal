@@ -150,7 +150,7 @@ function drawEntrance(site: SouthSite, changingRooms: string): void {
   place.box([0, eave + 0.08, deep + 0.07], [2.3, 0.12, 0.1], TEAL);
   for (const sign2 of [-1, 1]) {
     place.quad(
-      materials.tile,
+      materials.tileAged,
       [
         [sign2 * 1.75, 103.95, deep + 0.55],
         [sign2 * 1.95, 103.95, deep - 0.6],
@@ -195,7 +195,11 @@ function drawShaftAndLadder(site: SouthSite): void {
 
 /** Eastern changing house at the Mannenweier: a bent building, after a photograph from the south */
 export function drawEastBath(site: SouthSite, changingRooms: string): void {
-  drawMeasuredShape(site.batch, site.tile, { id: HOUSE, pick: onlyRoof(site.materials.tile), metres: 2.6 });
+  drawMeasuredShape(site.batch, site.tile, {
+    id: HOUSE,
+    pick: onlyRoof(site.materials.tileAged),
+    metres: 2.6,
+  });
   drawWings(site);
   drawMiddle(site);
   drawEntrance(site, changingRooms);

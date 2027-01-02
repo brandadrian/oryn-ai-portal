@@ -1,4 +1,11 @@
-import { DoubleSide, MeshLambertMaterial, Vector3, type BufferGeometry, type IUniform } from 'three';
+import {
+  DoubleSide,
+  MeshLambertMaterial,
+  Vector3,
+  type BufferGeometry,
+  type IUniform,
+  type Texture,
+} from 'three';
 import type { Random } from '../../shared/random';
 import { paintTexture } from '../rendering/canvas-texture';
 import { createGeometry } from '../rendering/meshes';
@@ -50,6 +57,30 @@ export function createCrown(random: Random): BufferGeometry {
   return createGeometry(lists);
 }
 
+const CORNERS_OF_LEAF = 6;
+/** One leaf of so many is left for far away */
+const FAR_LEAVES = 3;
+
+/** The same crown with fewer but larger leaves, for trees that are far away. */
+export function thinCrown(crown: BufferGeometry): BufferGeometry {
+  const { position, normal, uv } = crown.attributes;
+  const lists = { position: [] as number[], normal: [] as number[], uv: [] as number[] };
+  if (!position || !normal || !uv) return crown;
+  const [corner, middle] = [new Vector3(), new Vector3()];
+  for (let first = 0; first < position.count; first += CORNERS_OF_LEAF * FAR_LEAVES) {
+    middle.set(0, 0, 0);
+    for (let i = first; i < first + CORNERS_OF_LEAF; i++)
+      middle.addScaledVector(corner.fromBufferAttribute(position, i), 1 / CORNERS_OF_LEAF);
+    for (let i = first; i < first + CORNERS_OF_LEAF; i++) {
+      corner.fromBufferAttribute(position, i).sub(middle).multiplyScalar(Math.sqrt(FAR_LEAVES)).add(middle);
+      lists.position.push(corner.x, corner.y, corner.z);
+      lists.normal.push(normal.getX(i), normal.getY(i), normal.getZ(i));
+      lists.uv.push(uv.getX(i), uv.getY(i));
+    }
+  }
+  return createGeometry(lists);
+}
+
 function addLeaf(
   lists: { position: number[]; normal: number[]; uv: number[] },
   at: Vector3,
@@ -74,44 +105,146 @@ function addLeaf(
   }
 }
 
-const LEAVES_PX = 256;
+const LEAVES_PX = 512;
+/** Width of the part of the picture with one kind of leaf */
+const KIND_PX = LEAVES_PX / 2;
+const LEAVES_PER_CARD = 85;
+
+type Outline = (context: CanvasRenderingContext2D) => void;
+
+/** One closed line through points given around the leaf, the stalk is at the left */
+function tracePoints(
+  context: CanvasRenderingContext2D,
+  points: readonly (readonly [number, number])[],
+): void {
+  context.beginPath();
+  for (const [x, y] of points) context.lineTo(x, y);
+  context.closePath();
+  context.fill();
+}
+
+/** A star with `tips` points, `depth` says how deep it is cut between them */
+const lobed =
+  (tips: number, depth: number, size: number): Outline =>
+  (context) => {
+    const points = Array.from({ length: tips * 2 }, (_, i): [number, number] => {
+      const angle = (i / (tips * 2)) * Math.PI * 2;
+      const radius = size * (i % 2 ? 1 - depth : 1);
+      return [Math.cos(angle) * radius, Math.sin(angle) * radius];
+    });
+    tracePoints(context, points);
+  };
+
+/** Lime: a heart with a tip */
+const heart: Outline = (context) => {
+  context.beginPath();
+  context.moveTo(-9, 0);
+  context.bezierCurveTo(-18, -18, 8, -15, 19, 0);
+  context.bezierCurveTo(8, 15, -18, 18, -9, 0);
+  context.fill();
+};
+
+/** Beech: oval with a tip at both ends */
+const oval: Outline = (context) => {
+  context.beginPath();
+  context.moveTo(-18, 0);
+  context.quadraticCurveTo(0, -17, 18, 0);
+  context.quadraticCurveTo(0, 17, -18, 0);
+  context.fill();
+};
+
+/** Chestnut: long leaflets from one point */
+const hand: Outline = (context) => {
+  for (let finger = -2; finger <= 2; finger++) {
+    context.save();
+    context.rotate(finger * 0.62);
+    context.beginPath();
+    context.ellipse(15, 0, 15 - Math.abs(finger) * 2.5, 4.6, 0, 0, 7);
+    context.fill();
+    context.restore();
+  }
+};
+
+/** Lime, maple, beech and chestnut, and how much of each green they have */
+const KINDS: readonly { draw: Outline; tint: readonly [red: number, blue: number] }[] = [
+  { draw: heart, tint: [0.9, 0.58] },
+  { draw: lobed(5, 0.48, 17), tint: [0.84, 0.55] },
+  { draw: oval, tint: [0.76, 0.6] },
+  { draw: hand, tint: [0.8, 0.52] },
+];
 
 function paintLeaves(context: CanvasRenderingContext2D, random: Random): void {
   context.clearRect(0, 0, LEAVES_PX, LEAVES_PX);
-  for (let i = 0; i < 210; i++) {
-    const angle = random() * 7;
-    const distance = Math.sqrt(random()) * 104;
-    const tone = 120 + random() * 110;
-    context.save();
-    context.translate(128 + distance * Math.cos(angle), 128 + distance * Math.sin(angle));
-    context.rotate(random() * 7);
-    context.fillStyle = `rgb(${Math.trunc(tone * 0.86)},${Math.trunc(tone)},${Math.trunc(tone * 0.6)})`;
-    context.beginPath();
-    context.ellipse(0, 0, 15 + random() * 7, 7 + random() * 3, 0, 0, 7);
-    context.fill();
-    context.fillStyle = '#00000022';
-    context.fillRect(-15, -0.7, 30, 1.4);
-    context.restore();
-  }
+  KINDS.forEach(({ draw, tint: [red, blue] }, kind) => {
+    const [middleX, middleY] = [((kind % 2) + 0.5) * KIND_PX, (Math.floor(kind / 2) + 0.5) * KIND_PX];
+    for (let i = 0; i < LEAVES_PER_CARD; i++) {
+      const angle = random() * 7;
+      const distance = Math.sqrt(random()) * 100;
+      const tone = 120 + random() * 110;
+      context.save();
+      context.translate(middleX + distance * Math.cos(angle), middleY + distance * Math.sin(angle));
+      context.rotate(random() * 7);
+      context.fillStyle = `rgb(${Math.trunc(tone * red)},${Math.trunc(tone)},${Math.trunc(tone * blue)})`;
+      draw(context);
+      context.fillStyle = '#00000026';
+      context.fillRect(-13, -0.7, 28, 1.4);
+      context.restore();
+    }
+  });
 }
 
-/** Leaves closer to the camera than `clearance` are left out, with a soft edge, so that they do not hide the player. */
-export function createLeafMaterial(random: Random, clearance: IUniform<number>): MeshLambertMaterial {
+/** Which tree this is, from its place: the same for all its leaves */
+const TREE_KIND = `
+#ifdef USE_INSTANCING
+float treeHash=fract(sin(dot(instanceMatrix[3].xz,vec2(12.9898,78.233)))*43758.5453);
+#else
+float treeHash=0.;
+#endif
+vMapUv=vMapUv*.5+.5*vec2(mod(floor(treeHash*4.),2.),floor(treeHash*2.));
+// Six corners make one leaf
+vLeaf=fract(float(gl_VertexID/6)*.61803);`;
+
+/** Taller or broader crowns */
+const TREE_SHAPE = `
+#ifdef USE_INSTANCING
+float shapeHash=fract(sin(dot(instanceMatrix[3].xz,vec2(39.346,11.135)))*24634.6345);
+transformed.xz*=.88+.24*shapeHash;
+transformed.y*=1.1-.18*shapeHash;
+#endif`;
+
+/**
+ * Leaves closer to the camera than `clearance` are left out, one whole leaf after the other, so that they do not
+ * hide the player and no pattern of dots shows.
+ */
+export function createLeafMaterial(
+  random: Random,
+  clearance: IUniform<number>,
+  picture: Texture | null = null,
+): MeshLambertMaterial {
   const material = new MeshLambertMaterial({
     alphaTest: 0.45,
+    // Soft edges of the leaves where the picture is smoothed
+    alphaToCoverage: true,
     side: DoubleSide,
-    map: paintTexture(LEAVES_PX, LEAVES_PX, (context) => {
-      paintLeaves(context, random);
-    }),
+    map:
+      picture ??
+      paintTexture(LEAVES_PX, LEAVES_PX, (context) => {
+        paintLeaves(context, random);
+      }),
   });
   material.onBeforeCompile = (shader) => {
     shader.uniforms.leafClear = clearance;
+    shader.vertexShader =
+      'varying float vLeaf;\n' +
+      shader.vertexShader
+        .replace('#include <uv_vertex>', `#include <uv_vertex>\n${TREE_KIND}`)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>\n${TREE_SHAPE}`);
     shader.fragmentShader =
-      'uniform float leafClear;\n' +
+      'uniform float leafClear;varying float vLeaf;\n' +
       shader.fragmentShader
         .replace(
           '#include <alphatest_fragment>',
-          '#include <alphatest_fragment>\nif(smoothstep(leafClear,leafClear+2.5,vFogDepth)<=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))))discard;',
+          '#include <alphatest_fragment>\nif(smoothstep(leafClear,leafClear+2.5,vFogDepth)<=vLeaf*.98+.01)discard;',
         )
         // Both sides are lit in the same way: all normals point away from the middle of the crown
         .replace(

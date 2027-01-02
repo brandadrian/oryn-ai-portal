@@ -76,7 +76,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-011"></a>FR-011 | Switch era | The player can switch the era and stays at the same place. FR-009 applies here too. | Shall | S-01 | UC-04 |
 | <a id="fr-012"></a>FR-012 | Key places 1910 | The embroidery exchange, Marktplatz, Hotel Hecht and the abbey district are recognisable in 1910. | Shall | S-01 | UC-05 |
 | <a id="fr-013"></a>FR-013 | No punching | The game contains no punching and no dodging, except for the character Saba (FR-049). Pedestrians do not attack. | Shall | S-01 | UC-01 |
-| <a id="fr-014"></a>FR-014 | Touch controls | All functions required by a "Shall" can also be used without a keyboard. On phones the joystick is on the right and the buttons are on the left. | Shall | S-01 | UC-01 to UC-07 |
+| <a id="fr-014"></a>FR-014 | Touch controls | All functions required by a "Shall" can also be used without a keyboard. On phones the joystick is on the right and the buttons are on the left, as few as possible ([FR-127](#proposed-fr-127)). | Shall | S-01 | UC-01 to UC-07 |
 | <a id="fr-015"></a>FR-015 | Show sources | The game shows the sources and licences of the images and data used. | Shall | S-04 | UC-06 |
 | <a id="fr-016"></a>FR-016 | Visit shops | The player can enter selected shops. The two restaurants of the first version were removed at Adrian's request on 1 January 2027, because the city should look realistic. | Could | S-01 | UC-05 |
 | <a id="fr-017"></a>FR-017 | Era-appropriate streets | Pedestrians and vehicles match the selected era. | Shall | S-01 | UC-01 |
@@ -111,7 +111,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-046"></a>FR-046 | Appenzeller Bahn | A train of the Appenzeller Bahnen in its current colours passes through the city every few minutes on its real track, from the station over Marktplatz and Spisertor, and stops at its stops. Traffic and pedestrians keep clear of it. | Shall | S-01 | UC-01, UC-02 |
 | <a id="fr-047"></a>FR-047 | Rega at the hospital | From time to time a Rega helicopter flies to Kantonsspital, lands there and leaves again. The rotor is only heard nearby. | Should | S-01 | UC-01 |
 | <a id="fr-048"></a>FR-048 | Choose the start | At the start the player chooses where to begin: Marktplatz (default), railway station, university, Olma, Drei Weieren or stadium. | Shall | S-01 | UC-01 |
-| <a id="fr-049"></a>FR-049 | Two characters | At the start the player chooses between Saba (stout, sometimes grumbles "prcc", also on request with the key P or a button on the phone, can punch pedestrians, who stagger or run away, without blood) and Ueli (a typical Swiss man). Both are drawn in the style of the game. | Shall | S-01 | UC-01 |
+| <a id="fr-049"></a>FR-049 | Two characters | At the start the player chooses between Saba (stout, sometimes grumbles "prcc", on a PC also on request with the key P, can punch pedestrians, who stagger or run away, without blood) and Ueli (a typical Swiss man). Both are drawn in the style of the game. | Shall | S-01 | UC-01 |
 | <a id="fr-050"></a>FR-050 | Squares and station | Blumenbergplatz and the railway station with its surroundings come as close to reality as possible, based on recent photos and map data. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-051"></a>FR-051 | Drei Weieren | The three ponds with bath houses, jetties, paths and surroundings are detailed. Details: [FR-110](#proposed-fr-110). | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-052"></a>FR-052 | Pipo | A cheerful, freely designed Rega spotter named Pipo stands at Marktplatz and at the station. When the player comes near he calls «Hoi mitänaaaand» with voice and speech bubble, and he cheers when the Rega flies. | Shall | S-01 | UC-01 |
@@ -175,6 +175,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-118"></a>FR-118 | Walk into buildings | Later: a list of buildings the player can walk into, see [list](#proposed-fr-118). | Could | S-01 | UC-05 |
 | <a id="fr-105"></a>FR-105 | Displays, signs and posters | In 2027 the departure boards show the buses and trains that really come in the game, map, tasks, hints and buttons look alike and are easy to read, and the city has invented posters. Three parts, each built on its own. Checks: [detail](#proposed-fr-105). | Should | S-01 | UC-01, UC-02 |
 | <a id="fr-120"></a>FR-120 | Continue after a reload | After the page is reloaded, the player stands where they were, without the start screen. Checks: [detail](#proposed-fr-120). | Should | S-01 | UC-01 |
+| <a id="fr-127"></a>FR-127 | Simple touch controls | On a phone the joystick, at most three buttons and one menu button are enough, and nothing covers the figure. Checks: [detail](#proposed-fr-127). | Should | S-01 | UC-01 to UC-07 |
 | <a id="fr-130"></a>FR-130 | Station as in reality | In 2027 the platforms, the Bahnhofplatz and the buildings around the station look close to the real ones, also from a few metres away. Checks: [detail](#proposed-fr-130). | Should | S-01 | UC-01 |
 | <a id="fr-131"></a>FR-131 | Hotspots as in reality | In 2027 the best known places of the city centre get the details that make them recognisable from nearby. Checks: [detail](#proposed-fr-131). | Should | S-01 | UC-01 |
 
@@ -947,7 +948,7 @@ Decided by Adrian on 2 January 2027 as proposed.
 
 ### <a id="proposed-fr-106"></a>FR-106 Natural grass
 
-Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked on 2 January 2027 for more natural grass. Today meadows are one flat, evenly tinted picture. The other surfaces are covered by [FR-089](#proposed-fr-089), point 11.
+Status: **Confirmed** by Adrian on 2 January 2027. Built as a sample on 2 January 2027: `world/nature/grass-field.ts`, looks and areas in `content/2027/grass.json`, high grass on open land at the edge of the town by the number of houses (`edgeOfTown`), speed and memory not tested yet. Adrian asked on 2 January 2027 for more natural grass. Today meadows are one flat, evenly tinted picture. The other surfaces are covered by [FR-089](#proposed-fr-089), point 11.
 
 | # | Requirement | Checked by |
 |---:|---|---|
@@ -1017,7 +1018,7 @@ Licences read on 2 January 2027 from the Freesound pages. Nobody has listened to
 
 ### <a id="proposed-fr-109"></a>FR-109 Ride the Mühleggbahn
 
-Status: **Confirmed** by Adrian on 2 January 2027. The sample, the ride up, is being built in [plan-015](plan/plan-015-muehleggbahn.md). 2027 only.
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work and state in [plan-015](plan/plan-015-muehleggbahn.md). 2027 only.
 
 Why: Adrian asked on 2 January 2027 to be able to ride the funicular, with a kiosk at the top in St. Georgen.
 
@@ -1046,14 +1047,14 @@ Status: **Confirmed** by Adrian on 2 January 2027: draft A, two towers, in the d
 |---:|---|---|
 | 1 | The logo is a mark and the lettering «SANGAL ONE». It keeps the look of today: dark blue-green, white italic, «ONE» in light yellow-green. | Adrian compares |
 | 2 | It is self-drawn as SVG, the lettering as paths from a font with a free licence, both listed in the sources ([NFR-005](#nfr-005)). It uses no coat of arms and no logo of the city, the canton, a club or a company. | Review |
-| 3 | The logo is seen on the start screen, on the loading screen ([FR-092](#proposed-fr-092), [FR-095](#proposed-fr-095)) and at the top left in the game. | Browser test on PC and phone |
+| 3 | The logo is seen on the start screen, on the loading screen ([FR-092](#proposed-fr-092), [FR-095](#proposed-fr-095)) and at the top left in the game. On a phone not during the game, the map has that corner ([FR-127](#proposed-fr-127)). | Browser test on PC and phone |
 | 4 | The mark alone is the browser icon and the icon on the home screen of a phone. It can be told apart at 16 px. | Open the game, save it to the home screen |
 | 5 | The README of the game shows the logo, readable on light and dark ground. | Look at GitHub in both themes |
 | 6 | The logo appears without a wait and without a further font, all files together are at most 20 KB, apart from the PNG app icon. | Size check |
 
 ### <a id="proposed-fr-115"></a>FR-115 Grabenhalle alive outside
 
-Status: **Confirmed** by Adrian on 2 January 2027. Sample built, not yet seen by Adrian. 2027 only ([NFR-013](#nfr-013)). It adds to [FR-043](#fr-043). Sources: [interiors.md](assets/sources/interiors.md#grabenhalle-unterer-graben-17).
+Status: **Confirmed** by Adrian on 2 January 2027. Sample confirmed by Adrian on 2 January 2027, who asked for rock music. Rock music and the full number of people are built. 2027 only ([NFR-013](#nfr-013)). It adds to [FR-043](#fr-043). Sources: [interiors.md](assets/sources/interiors.md#grabenhalle-unterer-graben-17).
 
 Why: Adrian, 2 January 2027: something is always going on at the Grabenhalle. Everything outside is finished first; going inside comes later ([FR-118](#proposed-fr-118)).
 
@@ -1065,6 +1066,7 @@ Why: Adrian, 2 January 2027: something is always going on at the Grabenhalle. Ev
 | 4 | Muffled music, made in the game, is heard near the hall and gets clearer at the door (FR-096 point 6, [pull request 65](https://github.com/brandadrian/oryn-ai-portal/pull/65)). It follows the volume settings. No real song or band. | Walk to the door |
 | 5 | A PC keeps 60 frames per second, the phone goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` |
 | 6 | The existing texts of the place stay. | Review |
+| 7 | The music is rock of an invented band, made in the game: drums, bass and distorted guitar, no known song. From far away it is quiet and muffled, near the entrance louder and clear. | Adrian listens, unit test |
 
 Sample first: the entrance front with ten people. The rest after Adrian has confirmed the look.
 
@@ -1094,7 +1096,7 @@ Status: **Later**. Adrian, 2 January 2027: the outside is finished first. Nothin
 
 ### <a id="proposed-fr-110"></a>FR-110 Drei Weieren as in reality
 
-Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. The sample is built, the rest is not.
+Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. Points 12 to 14 follow his wish of the same day to make the ponds nicer after pictures from the web; he approved the plan in advance. Work and results: [plan-024](plan/plan-024-drei-weieren.md).
 
 Why: Adrian asked on 2 January 2027 to make the ponds as realistic as possible, with research online for the pictures, and to add the Milchhüsli, where one can get a Glace. This requirement supplements [FR-051](#fr-051) and says how it is checked. Facts and sources: [drei-weieren-2027.md](assets/sources/drei-weieren-2027.md). Only 2027.
 
@@ -1113,10 +1115,13 @@ What exists: western changing house with jetty, eastern changing house, women's 
 | 9 | Jumping into the water, swimming or getting into a vehicle ends the Glace. A new one can be fetched afterwards. | Unit test |
 | 10 | Speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` before and after |
 | 11 | No photo or part of a photo is used as a picture in the game unless it is CC0 or CC BY and listed ([NFR-005](#nfr-005)). Data of the city is named as source. 1910 stays unchanged ([NFR-013](#nfr-013)). | Review, test of the years |
+| 12 | Trees at the shore have crowns down to the water where the photos show it, with dense bushes, reeds and water lilies between them. This holds for all three ponds. | Pictures before and after, next to photos |
+| 13 | The water is dark green and calm, and trees, bushes, reeds, ducks and houses are reflected in it. | Pictures before and after |
+| 14 | The water reaches under the jetty of the western changing house up to the wall. The jetty can be reached on foot. | Walk onto the jetty, unit test of the shore |
 
-Sample first: Mannenweier with the western changing house and its jetty, the Milchhüsli with Glace, together with the jetty samples of [FR-104](#proposed-fr-104) and [FR-106](#proposed-fr-106). The rest is built after Adrian has confirmed the look.
+Sample first: Mannenweier with the western changing house and its jetty, the Milchhüsli with Glace, together with the jetty samples of [FR-104](#proposed-fr-104) and [FR-106](#proposed-fr-106).
 
-Not part of this and unchanged: swimming ([FR-078](#fr-078), [FR-093](#proposed-fr-093)), plants, animals and grass ([FR-104](#proposed-fr-104), [FR-106](#proposed-fr-106)), sounds and bathing people (FR-108), existing texts about places.
+Not part of this and unchanged: swimming ([FR-078](#fr-078), [FR-093](#proposed-fr-093)), further animals and the grass of the city ([FR-104](#proposed-fr-104), [FR-106](#proposed-fr-106)), sounds and bathing people (FR-108), existing texts about places.
 
 ### Open questions for FR-110
 
@@ -1253,6 +1258,27 @@ Bars: Adrian added on 2 January 2027 that people stand in front of bars, talk an
 |---:|---|---|
 | 15 | In front of bars people stand in groups of two to four with a glass in the hand and talk: at the Marktplatz, the Südbar and Café Seeger 12 people each on a PC and 6 on a phone, at the other bars of the old town 4 and 2. The numbers are assumptions. | Walk past the bars |
 
+### <a id="proposed-fr-125"></a>FR-125 Saba and Ueli in the style of the new people
+
+Status: **Confirmed** by Adrian on 2 January 2027. The sample is built ([plan-025](plan/plan-025-player-figures.md)) and waits for Adrian's look. Adrian asked on 2 January 2027 for the two player characters in the same style as the new people of [FR-089](#proposed-fr-089). It changes the looks of [FR-049](#fr-049).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Saba and Ueli are built like the new people: same free base body with skeleton (CC0), same proportions, folds in the clothes, relaxed standing and walking without sliding feet. | Picture next to new people, Adrian compares |
+| 2 | Both stay recognisable by hair, clothes and build as in [characters.md](characters.md): Saba with grey curls, toothpick, belly and dark red shirt; Ueli with moustache, gold glasses and edelweiss shirt. | Picture from the front and the side, Adrian compares |
+| 3 | Ueli is tall and slim, about 1.88 m, Saba about 1.75 m and wide, as already confirmed in the [character changes](#proposed-characters). | Picture of both side by side |
+| 4 | The faces stay stylised. No photo and no lifelike portrait of a real person is used, and nothing private. | Review of the change ([NFR-005](#nfr-005)) |
+| 5 | Everything the characters can do today still works: walking, running, bike, scooter, riding along, Probetraining, Saba's punch and the choice of the character at the start. | Unit tests, browser tests on PC or Mac |
+| 6 | The speed and memory goals hold on PC and phone ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). Until the model is loaded, or if it is missing, today's figure is shown. | `tools/test.sh speed` and `memory` |
+| 7 | 2027 only ([NFR-013](#nfr-013)). | Test of the years |
+| 8 | While they stand, on the start screen and in the game, both breathe, look around and shift their weight from one leg to the other. The feet stay in place. It stops as soon as they walk, punch, greet or hold a vehicle. | Unit tests, picture sequence, Adrian looks |
+| 9 | Each does it in their own way: Saba slowly and with more sway, Ueli upright and looking around more often. | Unit test, Adrian looks |
+| 10 | With «reduced motion» in the system settings they do not do this. | Unit test |
+
+Points 8 to 10: Adrian said yes to movement while standing on 2 January 2027 and allowed building it as a sample. He has not seen it yet.
+
+Order: first a sample of both in the preview. It is switched on in the game after Adrian likes it.
+
 ### <a id="proposed-fr-121"></a>FR-121 Buses and cars honk
 
 Status: **Confirmed** by Adrian on 2 January 2027. Built, checked by unit tests, not heard yet.
@@ -1305,6 +1331,81 @@ Why: Adrian asked on 2 January 2027 that the last position is kept in the browse
 | 6 | A place in the address has priority over the saved place. The start screen stays reachable from the game. | Browser test |
 | 7 | If the page is interrupted several times in a row, the start screen is shown, as today. | Unit test |
 
+### <a id="proposed-fr-119"></a>FR-119 Banks, Tibits and Neumarkt closer to reality
+
+Status: **Confirmed** by Adrian on 2 January 2027. In progress, see [plan-019](plan/plan-019-banks-tibits-neumarkt.md). Adrian asked for nicer Kantonalbank, Raiffeisen and Tibits buildings and a more realistic Neumarkt.
+
+Why: these places are well known. Today the Tibits house is a standard town house, the headquarters of the Kantonalbank has no look of its own, and the Neumarkt and the houses at the Red Square are flat.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Tibits, Bahnhofplatz 1a (former Eidgenössische Bank): light sandstone front with its division into base, floors and roof, framed windows, the small round entrance hall with the three-part relief above it (drawn neutrally, not copied), tall ground-floor windows and the lettering «tibits». | Pictures next to photos, Adrian compares |
+| 2 | St.Galler Kantonalbank, headquarters in St.-Leonhard-Strasse: its real outline, number of floors, materials and window grid, a ground floor all of glass so that the building seems to float, the entrances and the name. The branch in Multergasse also shows its name. | Pictures next to photos, Adrian compares |
+| 3 | Raiffeisen houses at Raiffeisenplatz: windows and piers with depth, visible entrances and lettering. Number 8 has dark, long, flat clinker bricks, five floors, a set-back top floor and box windows on the stairs to the west. | Pictures next to photos, Adrian compares |
+| 4 | Neumarkt 1 to 5: window frames, joints and panels with depth instead of a flat picture, glass that reflects the sky, deep shop windows with canopies, clear entrances and structures on the roofs. Shops and signs stay where they are. | Pictures before and after, Adrian compares |
+| 5 | Names are written as plain text, without copied logos or advertising. Art is a neutral placeholder. No photos of others are stored in the repository ([NFR-005](#nfr-005)). | Review |
+| 6 | 2027 only ([NFR-013](#nfr-013)). The look is content where possible ([NFR-014](#nfr-014)). The speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | Test of the years, `tools/test.sh speed` and `memory` before and after |
+
+Sample first: the Tibits house. The others are built after Adrian has seen it in the preview.
+
+Not part of this: interiors ([FR-118](https://github.com/brandadrian/oryn-ai-portal/pull/84)), ground, kerbs, trees and street furniture, and the existing place descriptions, which stay unchanged.
+
+Sources: [tibits, event rooms](https://www.tibits.ch/tl_files/content/file/catering/Angebot/tibits_Eventlocation_StGallen.pdf), [Saiten on the Tibits house](https://www.saiten.ch/essen-in-der-bankschalterhalle/), [RLC on the Kantonalbank](https://www.rlc.ch/de/referenzen/hauptsitz-st-galler-kantonalbank-st-gallen-263), [Raiffeisenplatz 8](https://www.swiss-arc.ch/de/projekt/neubau-geschaeftshaus-raiffeisen-schweiz/13187405), [Aepli on Neumarkt 3 to 5](https://www.aepli.ch/referenze/sanierung-neumarkt-3-4-5-st-gallen/), [Mint on Neumarkt 1 and 2](https://world-architects.com/de/mint-architecture/project/neumarkt-1-and-2). Photos are compared before building.
+
+### <a id="proposed-fr-126"></a>FR-126 Signposts with directions
+
+Status: **Confirmed** by Adrian on 2 January 2027, with street names in the whole city and the further destinations. Order of work in [plan-023](plan/plan-023-signs.md). Adrian wished for road signs with directions, and for more of those that already exist.
+
+Already in the game (2027):
+
+| Where | What |
+|---|---|
+| Marktplatz and Bohl, three places | Posts with the names Marktplatz, Kloster, Bahnhof, Museen, Spisergasse, the same on all three and without arrows |
+| Blumenbergplatz, four places | Road signs with arrows: Gossau, Herisau, Altstätten, Appenzell, Rotmonten, Wildpark, Universität, Zentrum, parking |
+| University, two places | Campus posts with a lit panel |
+| Blumenbergplatz, Multergasse | Street name plates. Blue signs at the Graben and signs at the south station and church |
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | More road signs for drivers at the important junctions, in the Swiss colours: blue for main roads, green for the motorway, white for local destinations. The four at Blumenbergplatz stay as they are. | Drive the main roads, pictures |
+| 2 | Signs for walkers in the old town and on the ways out of it, to Kloster, Bahnhof, Marktplatz and Drei Weieren, with an arrow on every board. The three posts at Marktplatz and Bohl get arrows and only the destinations that make sense from there. | Walk to each destination by following the signs |
+| 3 | Every arrow points the way one has to go from that post. The direction is computed from the positions of the post and the next junction towards the destination, not typed by hand. | Unit test of all arrows, Adrian follows three routes |
+| 4 | Places of the posts are the real ones where OpenStreetMap has them (31 guide posts for hikers in the game area). Where it has none, for example for road signs, they stand at the junction and the list says so. | Comparison with the map, review |
+| 5 | A sign is one entry in the content: place, destinations and kind, no program code ([NFR-014](#nfr-014)). | Add one by hand |
+| 6 | The frame rate and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` before and after |
+| 7 | 2027 only. 1910 gets its own signs in a later requirement ([NFR-013](#nfr-013)). No logos are copied ([NFR-005](#nfr-005)). | Test of the years, review |
+
+Sample first: the posts at Marktplatz and Bohl and one road junction.
+
+### Decisions for FR-126
+
+Decided by Adrian on 2 January 2027.
+
+| # | Question | Decision |
+|---:|---|---|
+| 1 | Street name plates in the whole city as well? | Yes |
+| 2 | Destinations for walkers besides Kloster, Bahnhof, Marktplatz and Drei Weieren? | Stadion, Universität and OpenAir as well |
+
+Style, after photos Adrian showed on 2 January 2027: name plates are blue enamel with a white edge and drawn-in corners. A plate that explains a name hangs only where one hangs in reality, with an own short text.
+### <a id="proposed-fr-127"></a>FR-127 Simple touch controls
+
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-035](plan/plan-035-simple-touch.md). Changes [FR-014](#fr-014), [FR-049](#fr-049) and [FR-114](#proposed-fr-114).
+
+Why: Adrian finds the controls on the phone too complicated, with too many buttons. Today nine buttons are visible on foot with Saba. Five of them cover the figure, one is only called «E» and one «Prcc».
+
+![Sketch: today, on foot, beside a car, in the car, menu open](assets/images/touch-controls.svg)
+
+| 1 | The joystick stays at the bottom right. Pulled a little the figure walks, pulled to the edge it runs, and the ring lights up. There is no sprint button. | Unit test, browser test |
+| 2 | One wide action button at the bottom left names what is possible right now, for example «Einsteigen», «Ausleihen», «Mitfahren» or «Aussteigen». Without anything to do it is not there. No button is called «E». | Browser test on foot, beside and in a vehicle |
+| 3 | Below it are two small buttons, always at the same two places: on foot «Hüpfen» and, with Saba, «Boxen», in a vehicle «Bremse» and «Hupe». | Browser test |
+| 4 | A second way to ride («Selber fahren», «Ansicht») takes the place of «Boxen». So there are never more than three buttons at the bottom left. | Browser test beside a bus |
+| 5 | There is no button for «Prcc». Saba still grumbles on his own, on a PC also with the key P. | Browser test |
+| 6 | One menu button at the top right opens a short list: Hotspots, sound, settings, controls, and the radio in a vehicle that has one. A tap beside the list closes it. The city goes on meanwhile. | Browser test |
+| 7 | The small map is at the top left without the logo and without «St. Gallen CH». In a vehicle the speed stands below the map. | Picture |
+| 8 | Held upright and across, no button covers the figure, another button or a text. Every button is at least 44 x 44 px with text of at least 14 px. | The test compares the areas |
+| 9 | Looking around by swiping, the large map, the phone ([FR-069](#fr-069)) and shooting by a tap ([FR-070](#proposed-fr-070)) stay as they are. On a PC nothing changes. | Existing browser tests |
+
+Talking and buying need no action button: questions of people already appear with their own answers when the player walks up to them. The look comes from `hud.css` of [FR-105](#proposed-fr-105) part B.
 ### <a id="proposed-fr-130"></a>FR-130 Station as in reality
 
 Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-028](plan/plan-028-station.md).
@@ -1328,8 +1429,6 @@ What exists: station building, glass cube with binary clock, Rathaus, Hauptpost,
 
 For all parts:
 
-| # | Requirement | Checked by |
-|---:|---|---|
 | 11 | The player can walk everywhere as today: every platform, the stairs and the underpass stay reachable. | Browser test |
 | 12 | The game keeps within [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). At the station the number of draw calls stays within the limits of the speed test. It is measured before the first part. | `tools/test.sh speed` and `memory` |
 | 13 | Texts, positions and colours are content with named fields ([NFR-014](#nfr-014)). | Content check |
@@ -1358,8 +1457,6 @@ Why: Adrian asked on 2 January 2027 to make the hotspots of the city as realisti
 
 For all places:
 
-| # | Requirement | Checked by |
-|---:|---|---|
 | 7 | Each place is compared with at least three photos before it is built. What is already good stays as it is. | List in the plan |
 | 8 | Each place is one pull request with pictures before and after. | Review |
 | 9 | Points 11 to 14 of [FR-130](#proposed-fr-130) apply here too. | As there |
@@ -1373,6 +1470,58 @@ Not part of this: the Stadtpark, which moved to FR-136 (museum quarter to OLMA),
 Decision of Adrian on 2 January 2027: the order is right, more places come later.
 
 Sources: photos of Wikimedia Commons, section «Hotspots for FR-131» in [photo-references.md](assets/sources/photo-references.md).
+### <a id="proposed-fr-128"></a>FR-128 Restaurants with guests outside
+
+Status: **Confirmed** by Adrian on 2 January 2027. Adrian liked the sample on the same day: «gartenbeiz mache überall in dem stil das ist cool». Built at all places below, see [plan-026](plan/plan-026-beer-gardens.md). Speed, memory and sound are not tested yet.
+
+Why: Adrian asked on 2 January 2027 for the gardens of Gasthof Schwanen, Splügen and Wirtschaft zur alten Post, with sunshades, guests and the sound of a restaurant (clinking, talking, laughing), and for the restaurants at US-Mex and Blumenbergplatz. His measure: «einfach dezent belebter». Only 2027 ([NFR-013](#nfr-013)).
+
+What existed before: café tables at several places of the old town, among them four in front of US-Mex, all without guests. The terrace sound of [FR-108](#proposed-fr-108-lively) plays at 13 places, at none of the three gardens. People who stand in front of bars with a glass are part of FR-111 and are not repeated here.
+
+| 1 | Every place of the first table below has tables, chairs or benches and sunshades outside, on the side where they are in reality. Trees or a pergola only where a photo or Adrian confirms them. | Picture per place, Adrian compares |
+| 2 | On a PC about a third of the tables are taken, with two to four guests each. They sit, talk and have drinks. On a phone about half as many guests. | Count per place |
+| 3 | The guests are the new people of [FR-089](#proposed-fr-089). They look different from each other and do not all move at the same time. | Adrian looks |
+| 4 | Talking, clinking glasses and now and then a laugh are heard, quietly and only nearby: not louder than the terraces of today, silent beyond 28 m. It gets quieter with fewer visible guests. No word can be understood. No new recording. | Unit test of the level, Adrian listens |
+| 5 | The way to the door, the pavement and the carriageway stay free, and the player can walk past. | Walk to each door |
+| 6 | The name of a restaurant is plain text. No logo is copied, no photo without a free licence is in the repository ([NFR-005](#nfr-005)). | Review |
+| 7 | «Beer garden» is one building block. Another restaurant is one entry in the content: place, direction, tables. The sunshade colour and the share of taken tables are the same for all ([NFR-009](#nfr-009), [NFR-014](#nfr-014)). | Add one entry |
+| 8 | The speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). If not, the number of guests goes down first. | `tools/test.sh speed` and `memory` |
+| 9 | Nothing of it appears in 1910. | Test of the years |
+
+Point 2 replaces point 12 of FR-111 («more than half of their tables»), also for the tables that are already in the game. Decided by Adrian on 2 January 2027: «ein drittel der tische besetzt ja».
+
+#### Places
+
+Asked for by Adrian. The numbers of tables are assumptions.
+
+| Place | Address | Outside according to | In the game today | Tables |
+|---|---|---|---|---:|
+| Gasthof Schwanen | Webergasse 23 | [Cvent](https://www.cvent.com/venues/st-gallen/hotel/schwanen-hotel-restaurant/venue-fc8a3b53-9fe6-424d-8ee4-fa5f99775bb6): 80 seats outside. [Closed since October 2023](https://stgallen24.ch/articles/334610-der-schwanen-soll-zu-neuem-leben-erwachen), future open (August 2025) | House and name | 12 |
+| Restaurant Splügen | St. Georgen-Strasse 4 | [Own website](https://www.xn--restaurantsplgen-vzb.ch/about): summer garden | House. The garden lies at the car park, on the side away from the abbey (Adrian, 2 January 2027) | 8 |
+| Wirtschaft zur alten Post | Gallusstrasse 4 | [MySwitzerland](https://www.myswitzerland.com/de-de/erlebnisse/essen-trinken/restaurant/wirtschaft-zur-alten-post/): terrace, street café in summer | House | 6 |
+| US-Mex | Bohl 4 | [Restaurant Guru](https://restaurantguru.com/US-Mex-Saint-Gallen): outdoor seating | House, name, 4 tables | 4, as today |
+| Restaurant at Blumenbergplatz 6 | Blumenbergplatz 6 | [Speisekarte.menu](https://speisekarte.menu/restaurants/st-gallen/blumenberg): seats outside on the square, under the name Blumenberg. [Lunchgate](https://www.lunchgate.ch/restaurant/paparazzo-bar/) and the map data name Paparazzo Bar there | House | 4 |
+
+Proposed in addition, built after the places above. The numbers of tables are assumptions.
+
+| Place | Outside according to | Tables |
+|---|---|---:|
+| Restaurant Marktplatz, Neugasse 2 | [MySwitzerland](https://www.myswitzerland.com/de-ch/erlebnisse/essen-trinken/restaurant/restaurant-marktplatz/): garden terrace on two floors. One floor is built | 5 |
+| Drahtseilbähnli, St. Georgen-Strasse 3 | [Falstaff](https://www.falstaff.com/en/listings/outdoor-dining-area-restaurants-in-st-gallen), [Restaurant Guru](https://de.restaurantguru.com/outdoor-Saint-Gallen-m9640) | 4 |
+| Genuss Manufaktur Neubad, Bankgasse 6 | [Falstaff](https://www.falstaff.com/en/listings/outdoor-dining-area-restaurants-in-st-gallen) | 3 |
+| Hans im Glück, Osteria San Gallo, Stars and Stripes, Burgermeister at Spisertor | [Restaurant Guru](https://de.restaurantguru.com/outdoor-Saint-Gallen-m9640), from reviews | 4, 1, 4, 4. At Osteria San Gallo the street leaves no more room |
+
+The café tables that were in the game before have the same look and guests now: Bärenplatz, Starbucks and Kölbener with 3 tables each, Gallusstrasse, Blumenmarkt, Bierfalken, Café Olé and Blum Kaffee with 2 each. The group in Marktgasse stood inside a house and is gone. The terraces at Seeger, südbar, Neugasse, Roter Platz and Neumarkt keep their own look ([FR-056](#fr-056)) and have guests now.
+
+No source for seats outside was found for the Meeting Point at Blumenbergplatz 9, so it is left out.
+
+Sample first: Wirtschaft zur alten Post, because its side to the street is known. The rest followed after Adrian had confirmed the look.
+
+#### Open questions for FR-128
+
+| # | Question | Proposal |
+| 1 | Schwanen is closed in reality. Show it open with guests? | Yes |
+| 2 | On which side of the house is the garden of Schwanen? No plan or free photo was found that shows it. A newspaper places the house [at Gallusplatz](https://www.businessclassost.ch/article/228156-wqlbmhch). | On the side of Gallusplatz. Built like this, still an assumption |
 
 ## Assumptions and open issues
 

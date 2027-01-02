@@ -1,7 +1,7 @@
 import type { HouseDrawing } from './house-drawing';
-import type { Mason, Opening } from './mason';
+import type { Mason, Opening } from '../../building-kit/masonry/mason';
 import { GROUND } from './storeys';
-import type { Span } from './wall-surface';
+import type { Span } from '../../building-kit/masonry/wall-surface';
 
 const LINTEL = 3.9;
 /** Opening of the small round hall in front of the door */

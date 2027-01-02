@@ -111,4 +111,4 @@ python3 tools/build_bus.py OUT.js  # bus lines and stops (js/traffic/bus-data.js
 ## Controls
 
 PC: WASD walk/drive, drag the mouse to look around, Shift sprint, space bar hop (brake in the car), E enter/leave vehicles, next to a bus E rides along and F drives it, F changes the view in the bus, H horn, T radio station, N sound on/off,
-M map (click a place to jump there), L hotspots, I all controls and picture quality, 1–9 places, R restart. Phone: joystick on the right (walks in the pushed direction), buttons on the left, swipe to look around, tap the small map to open the large one, tap a place to jump there.
+M map (click a place to jump there), L hotspots, I all controls and picture quality, 1–9 places, R restart. Phone: joystick on the right (walks in the pushed direction, pulled to the edge it runs), a button on the left names what is possible, the menu is at the top right, swipe to look around, tap the small map to open the large one, tap a place to jump there.

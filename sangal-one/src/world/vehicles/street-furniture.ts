@@ -2,6 +2,9 @@
 import * as THREE from 'three';
 import type { Furniture } from '../../domain/traffic/street-furniture';
 
+/** Name of the mesh with the plain parked cars, for the models that stand in for them nearby */
+export const PARKED_CARS = 'parked-cars';
+
 const LAMP_PARTS = [
   [2.3, 0.11, 4.6, 0x3a3f42],
   [0.3, 0.2, 0.6, 0x3a3f42],
@@ -53,6 +56,18 @@ function addInstances(
   return mesh;
 }
 
+const BAY = { width: 2, length: 5.4, lift: 0.125, color: 0x6c6a67 };
+const BAY_MATERIAL = new THREE.MeshStandardMaterial({
+  color: BAY.color,
+  roughness: 0.95,
+  polygonOffset: true,
+  polygonOffsetFactor: -2,
+  polygonOffsetUnits: -2,
+});
+
+const createBay = (): THREE.BufferGeometry =>
+  new THREE.PlaneGeometry(BAY.width, BAY.length).rotateX(-Math.PI / 2).translate(0, BAY.lift, 0);
+
 function drawCars(
   group: THREE.Group,
   place: THREE.Object3D,
@@ -61,6 +76,8 @@ function drawCars(
   y: (x: number, z: number) => number,
 ): void {
   const mesh = addInstances(group, look.car(), look.carMaterial, furniture.cars.length);
+  // Asphalt under each car, tilted like the car, over kerb and sidewalk
+  const bays = addInstances(group, createBay(), BAY_MATERIAL, furniture.cars.length);
   const color = new THREE.Color();
   const len = look.carType.wb / 2;
   const width = look.carType.hw * 0.85;
@@ -79,7 +96,10 @@ function drawCars(
     place.updateMatrix();
     mesh.setMatrixAt(i, place.matrix);
     mesh.setColorAt(i, color.set(look.paints[paint] ?? 0));
+    bays.setMatrixAt(i, place.matrix);
   });
+  bays.castShadow = false;
+  bays.computeBoundingSphere();
   mesh.computeBoundingSphere();
 }
 
@@ -101,6 +121,11 @@ export function drawFurniture(
     });
     mesh.computeBoundingSphere();
   }
-  if (furniture.cars.length) drawCars(group, place, furniture, look, y);
+  if (furniture.cars.length) {
+    const at = group.children.length;
+    drawCars(group, place, furniture, look, y);
+    const cars = group.children[at];
+    if (cars) cars.name = PARKED_CARS;
+  }
   return group;
 }

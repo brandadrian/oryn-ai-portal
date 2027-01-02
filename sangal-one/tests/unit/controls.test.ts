@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deflectionAt, steeringKeys, walkingDirection } from '../../src/domain/controls/joystick';
+import { deflectionAt, isRunning, steeringKeys, walkingDirection } from '../../src/domain/controls/joystick';
 import { lookPitch, lookTurn, viewTowards } from '../../src/domain/controls/looking';
 import { tourStop } from '../../src/domain/controls/tour-keys';
 import { startCameraFor } from '../../src/ui/start/start-camera';
@@ -24,6 +24,17 @@ describe('joystick', () => {
     const [right, down] = deflectionAt({ x: 450, y: 650 }, STICK);
     expect(Math.hypot(right, down)).toBeCloseTo(1);
     expect(down / right).toBeCloseTo(4 / 3);
+  });
+
+  it.each([
+    ['walks when pulled a little', [0, -0.5], false, false],
+    ['walks just before the edge', [0, -0.9], false, false],
+    ['runs at the edge in every direction', [0.6, 0.8], false, true],
+    ['goes on running a little further in', [0, -0.9], true, true],
+    ['walks again in the middle', [0, -0.7], true, false],
+    ['stands still when let go', [0, 0], true, false],
+  ] as const)('%s', (_, deflection, ranBefore, expected) => {
+    expect(isRunning(deflection, ranBefore)).toBe(expected);
   });
 
   it('ignores a trembling thumb while walking', () => {

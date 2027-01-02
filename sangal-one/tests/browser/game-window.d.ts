@@ -13,6 +13,8 @@ declare global {
     drive: boolean;
     keys: Record<string, number>;
     camDistance: number;
+    cx: number;
+    cz: number;
     ownCar: { x: number; z: number };
     S: Object3D;
     readonly shirtGeo: BufferGeometry;
@@ -22,6 +24,8 @@ declare global {
     people: { group?: Object3D; out?: { t: number } | null }[];
     chooseCharacter: (name: string) => void;
     fleet: { group?: Object3D }[];
+    /** Material of the soft shadows */
+    blob: unknown;
     readonly playerPhone: {
       readonly screen: { toggle: (isOpen?: boolean) => void; readonly isOpen: boolean };
       readonly callStep: string | null;

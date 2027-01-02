@@ -6,6 +6,7 @@ import { playHouse } from './house';
 import { playLaendler } from './laendler';
 import { playLofi } from './lofi';
 import { playPolka } from './polka';
+import { playRock } from './rock';
 import { improvise, type Band, type ImprovisedStyle, type Step, type StylePlayer } from './style';
 import { playSynthwave } from './synthwave';
 
@@ -14,6 +15,7 @@ const IMPROVISED: Record<ImprovisedStation['style'], ImprovisedStyle> = {
   lofi: playLofi,
   laendler: playLaendler,
   synthwave: playSynthwave,
+  rock: playRock,
 };
 
 const COMPOSED: Record<SongStation['style'], (song: Song, to: Instrument, step: Step) => void> = {

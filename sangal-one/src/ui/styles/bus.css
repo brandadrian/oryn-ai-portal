@@ -1,4 +1,4 @@
-/* Anzeige im Bus und zweiter Knopf zum Einsteigen */
+/* Anzeige im Bus */
 #busLine {
   position: absolute;
   left: 50%;
@@ -60,24 +60,11 @@
   opacity: 1;
   transition: none;
 }
-#tc .bF {
-  display: none;
-  left: 164px;
-  bottom: 10px;
-  width: 64px;
-  height: 64px;
-  font-size: 12px;
-  background: #a81920c8;
-}
-html.riding #tc :is(.bS, .bN, .bT, .stick) {
-  display: none;
-}
 html.touch #busLine {
   top: calc(8px + env(safe-area-inset-top));
 }
 @media (orientation: portrait) {
   html.touch #busLine {
-    top: calc(5vh + 148px);
     max-width: 80vw;
   }
 }

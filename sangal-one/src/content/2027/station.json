@@ -607,22 +607,55 @@
   "trains": [
     {
       "from": -172,
-      "carLength": 24.5,
-      "cars": 7,
       "across": 37.35,
       "stock": "intercity",
-      "width": 2.9,
-      "height": 4.05
+      "width": 2.8,
+      "height": 4.55,
+      "cars": [
+        { "look": "train-dosto-head", "length": 25.1, "isTurned": true },
+        { "look": "train-dosto-mid", "length": 25.06, "hasPantograph": true },
+        { "look": "train-dosto-mid", "length": 25.06 },
+        { "look": "train-dosto-mid", "length": 25.06 },
+        { "look": "train-dosto-mid", "length": 25.06 },
+        { "look": "train-dosto-mid", "length": 25.06 },
+        { "look": "train-dosto-mid", "length": 25.06, "hasPantograph": true },
+        { "look": "train-dosto-head", "length": 25.1 }
+      ]
+    },
+    {
+      "from": -150,
+      "across": 48,
+      "stock": "copper",
+      "width": 2.82,
+      "height": 4.05,
+      "cars": [
+        { "look": "train-traverso-head", "length": 19.9, "isTurned": true },
+        { "look": "train-traverso-mid", "length": 18.4, "hasPantograph": true },
+        { "look": "train-traverso-mid", "length": 18.4 },
+        { "look": "train-traverso-mid", "length": 18.4 },
+        { "look": "train-traverso-mid", "length": 18.4 },
+        { "look": "train-traverso-mid", "length": 18.4 },
+        { "look": "train-traverso-mid", "length": 18.4, "hasPantograph": true },
+        { "look": "train-traverso-head", "length": 19.9 }
+      ]
     },
     {
       "from": -96,
-      "carLength": 19,
-      "cars": 4,
       "across": 63.1,
       "stock": "regional",
-      "width": 2.85,
-      "height": 4.1
+      "width": 3.0,
+      "height": 3.8,
+      "cars": [
+        { "look": "train-gtw-head", "length": 17.45, "isTurned": true },
+        { "look": "train-gtw-mid", "length": 15.05 },
+        { "look": "train-gtw-drive", "length": 4.5, "hasPantograph": true },
+        { "look": "train-gtw-head", "length": 17.45 }
+      ]
     }
+  ],
+  "buses": [
+    { "from": -24.35, "across": -28.7, "line": "5", "destination": "Rotmonten" },
+    { "from": 28.65, "across": -28.7, "line": "6", "destination": "Heiligkreuz" }
   ],
   "tiles": {
     "-1,2": {

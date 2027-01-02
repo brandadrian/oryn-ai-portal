@@ -15,16 +15,14 @@ html.touch #tc {
 html.touch #help {
   display: none;
 }
-html.touch footer {
-  bottom: auto;
-  top: calc(5vh + 52px);
+/* The map has the corner of the logo, which stays on the start and loading screen */
+html.touch header,
+html.touch:not(.driving) #loc {
+  display: none;
 }
 html.touch #map {
   width: 84px;
   height: 84px;
-}
-html.touch header img {
-  height: 36px;
 }
 #tc .stick {
   position: fixed;
@@ -35,7 +33,14 @@ html.touch header img {
   border-radius: 50%;
   background: #ffffff14;
   border: 2px solid #ffffff40;
+  box-sizing: border-box;
   z-index: 5;
+}
+#tc .stick.run {
+  border: 4px solid var(--hud-accent);
+}
+#tc .stick.run .knob {
+  background: var(--hud-accent);
 }
 #tc .knob {
   position: absolute;
@@ -47,50 +52,57 @@ html.touch header img {
   background: #ffffffb0;
   box-shadow: 0 2px 8px #0006;
 }
+/* One wide button for what is possible right now, below it two small places. All end left of the figure. */
 #tc .btns {
+  --place: 66px;
+  --gap: 8px;
   pointer-events: none;
   position: fixed;
-  left: calc(16px + env(safe-area-inset-left));
+  left: calc(12px + env(safe-area-inset-left));
   bottom: calc(20px + env(safe-area-inset-bottom));
-  width: 230px;
-  height: 190px;
+  width: calc(2 * var(--place) + var(--gap));
+  height: 110px;
   z-index: 5;
 }
 #tc button {
   pointer-events: auto;
   position: absolute;
-  border: 2px solid #ffffff55;
-  background: #101c22b8;
-  color: #fff;
-  font: bold 13px Arial;
-  border-radius: 50%;
+  box-sizing: border-box;
+  border-radius: 24px;
   padding: 0;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
-#tc button.on {
-  background: #cdff85;
-  color: #102022;
-}
-#tc .bE {
-  left: 90px;
-  bottom: 6px;
-  width: 64px;
-  height: 64px;
-}
-#tc .bS {
+#tc .btns button {
   left: 0;
   bottom: 0;
-  width: 78px;
-  height: 78px;
-  font-size: 14px;
+  width: var(--place);
+  height: 48px;
 }
-#tc .bH {
-  left: 94px;
-  bottom: 80px;
-  width: 60px;
-  height: 60px;
-  font-size: 12px;
+#tc .btns .bE {
+  bottom: calc(48px + var(--gap));
+  width: 100%;
+  height: 54px;
+  border-radius: 27px;
+  font-size: 17px;
+  color: var(--hud-on-accent);
+  background: var(--hud-accent);
+}
+#tc .btns .bE.on {
+  background: var(--hud-text);
+}
+#tc .btns :is(.bN, .bP, .bF) {
+  left: calc(var(--place) + var(--gap));
+}
+#tc .bE:not(.open),
+#tc :is(.bN, .bP, .bF),
+html.riding #tc :is(.bS, .stick),
+#tc.carried .bS {
+  display: none;
+}
+html.driving:not(.riding) #tc .bN,
+html.boxer:not(.driving) #tc:not(.two-ways) .bP {
+  display: block;
 }
 #big:not([hidden]) ~ #tc :is(.stick, .btns) {
   display: none;
@@ -120,16 +132,15 @@ html.touch header img {
   position: static;
   width: 46px;
   height: 46px;
-  font-size: 12px;
 }
 #tc .bM:not(.open) {
   display: none;
 }
 @media (orientation: portrait) {
-  #tc .top {
-    left: calc(3vw + env(safe-area-inset-left));
-    transform: none;
-    top: calc(5vh + 180px);
+  /* Little width: the buttons end before the figure in the middle */
+  #tc .btns {
+    --gap: 6px;
+    left: calc(8px + env(safe-area-inset-left));
   }
   #tc .btns,
   #tc .stick {

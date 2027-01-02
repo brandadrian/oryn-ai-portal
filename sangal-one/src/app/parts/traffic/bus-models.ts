@@ -5,6 +5,7 @@ import type { BusTail } from '../../../world/vehicles/bus-fit';
 import type { RoadVehicle } from '../../traffic/road-vehicle';
 import { BusModel, type BusModelDetail } from '../../../world/vehicles/bus-model';
 import { gameModels } from '../core/game-models';
+import { parts } from '../parts';
 
 /** The looks of the parts of each kind of bus, from the front */
 const LOOKS: Record<string, readonly string[] | undefined> = {
@@ -41,6 +42,7 @@ async function dress(piece: BusPiece, look: string, detail: BusModelDetail): Pro
   if (!model) return;
   models.set(piece, new BusModel(model, detail));
   piece.group.add(model);
+  parts.seated.seatPeople(model);
   former.removeFromParent();
 }
 

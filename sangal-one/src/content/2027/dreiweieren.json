@@ -4,48 +4,247 @@
     "sign": "Glace",
     "question": "E Glace hole?",
     "flavours": [
-      { "key": "J", "text": "Vanille", "color": "#f3e2a8" },
-      { "key": "K", "text": "Erdbeer", "color": "#e8737f" },
-      { "key": "L", "text": "Schoggi", "color": "#6b4330" }
+      {
+        "key": "J",
+        "text": "Vanille",
+        "color": "#f3e2a8"
+      },
+      {
+        "key": "K",
+        "text": "Erdbeer",
+        "color": "#e8737f"
+      },
+      {
+        "key": "L",
+        "text": "Schoggi",
+        "color": "#6b4330"
+      }
     ],
     "sellerLine": "Do isch dini Glace, en Guete!",
     "at": [725.3, 340.7],
     "turn": -1.05
   },
   "treeKinds": {
-    "willow": { "leaf": "#d2e39a", "trunk": "#6f624c", "width": 1.25, "height": 1.05 },
-    "alder": { "leaf": "#90bd66", "trunk": "#4e4438", "width": 0.75, "height": 1.1 },
-    "lime": { "leaf": "#b4da70", "trunk": "#6b5a48", "width": 1.0, "height": 1.0 }
+    "beech": {
+      "form": "round",
+      "leaf": "#8ea25f",
+      "trunk": "#6f6a60",
+      "spread": 0.42,
+      "height": 1.0,
+      "clear": 1.4
+    },
+    "copperBeech": {
+      "form": "round",
+      "leaf": "#7d4a52",
+      "trunk": "#6a645c",
+      "spread": 0.42,
+      "height": 1.0,
+      "clear": 1.2
+    },
+    "willow": {
+      "form": "hanging",
+      "leaf": "#b3c07c",
+      "trunk": "#6f624c",
+      "spread": 0.44,
+      "height": 0.8,
+      "clear": 0.3
+    },
+    "alder": {
+      "form": "round",
+      "leaf": "#7f9659",
+      "trunk": "#4e4438",
+      "spread": 0.3,
+      "height": 1.0,
+      "clear": 0.9
+    },
+    "lime": {
+      "form": "round",
+      "leaf": "#9fb566",
+      "trunk": "#6b5a48",
+      "spread": 0.4,
+      "height": 1.0,
+      "clear": 1.8
+    },
+    "sapling": {
+      "form": "round",
+      "leaf": "#93aa62",
+      "trunk": "#5d5243",
+      "spread": 0.4,
+      "height": 0.9,
+      "clear": 0.5
+    },
+    "shrub": {
+      "form": "round",
+      "leaf": "#84985a",
+      "trunk": "#4e4438",
+      "spread": 0.62,
+      "height": 1.0,
+      "clear": -0.3
+    }
   },
   "areas": [
     {
-      "name": "Steg am Mannenweier",
-      "at": [615, 472],
-      "radius": 75,
-      "trees": ["willow", "alder", "lime"],
-      "bushes": {
-        "color": "#557f33",
-        "at": [
-          [588, 496],
-          [592, 494],
-          [640, 470],
-          [643, 466],
-          [600, 499],
-          [652, 458]
-        ]
-      },
-      "reeds": [
-        [575, 490],
-        [568, 492],
-        [655, 445],
-        [662, 440]
+      "name": "Mannenweier",
+      "at": [612, 440],
+      "radius": 140,
+      "trees": ["beech", "alder", "lime", "willow", "beech", "lime", "copperBeech", "alder", "beech"],
+      "smallTree": "sapling",
+      "thickets": [
+        {
+          "from": [514, 446],
+          "to": [546, 432],
+          "height": [1.5, 3.5]
+        },
+        {
+          "from": [552, 430],
+          "to": [694, 361],
+          "height": [1.6, 4.5]
+        },
+        {
+          "from": [579, 493],
+          "to": [590, 487],
+          "height": [1.2, 2.6]
+        }
       ],
-      "animals": [{ "kind": "duck", "count": 6, "at": [622, 450], "radius": 12 }],
-      "meadow": {
-        "greens": ["#3f7320", "#4f8726", "#5c8e2e", "#6a9636"],
-        "flowers": ["#f4f1e6", "#e7c93c"],
-        "height": 0.28
-      }
+      "reeds": [
+        {
+          "from": [560, 505],
+          "to": [550, 511]
+        },
+        {
+          "from": [656, 445],
+          "to": [662, 441]
+        },
+        {
+          "from": [522, 481],
+          "to": [526, 488]
+        }
+      ],
+      "animals": [
+        {
+          "kind": "duck",
+          "count": 6,
+          "at": [622, 450],
+          "radius": 12
+        }
+      ],
+      "lilies": []
+    },
+    {
+      "name": "Buebenweier",
+      "at": [835, 305],
+      "radius": 130,
+      "trees": ["lime", "beech", "alder", "willow", "beech"],
+      "smallTree": "sapling",
+      "thickets": [
+        {
+          "from": [769, 373],
+          "to": [780, 373],
+          "height": [1.2, 2.8]
+        },
+        {
+          "from": [828, 362],
+          "to": [905, 335],
+          "height": [1.2, 3]
+        },
+        {
+          "from": [748, 303],
+          "to": [790, 277],
+          "height": [0.9, 1.8]
+        }
+      ],
+      "reeds": [
+        {
+          "from": [913, 327],
+          "to": [917, 298]
+        },
+        {
+          "from": [916, 288],
+          "to": [905, 268]
+        },
+        {
+          "from": [765, 373],
+          "to": [778, 373]
+        },
+        {
+          "from": [818, 370],
+          "to": [832, 361]
+        }
+      ],
+      "animals": [
+        {
+          "kind": "duck",
+          "count": 5,
+          "at": [880, 300],
+          "radius": 14
+        }
+      ],
+      "lilies": [
+        {
+          "at": [822, 362],
+          "radius": 4,
+          "count": 46
+        },
+        {
+          "at": [908, 322],
+          "radius": 5,
+          "count": 60
+        }
+      ]
+    },
+    {
+      "name": "Frauenweier",
+      "at": [1030, 260],
+      "radius": 140,
+      "trees": ["beech", "alder", "lime", "willow", "beech"],
+      "smallTree": "sapling",
+      "thickets": [
+        {
+          "from": [946, 338],
+          "to": [1012, 300],
+          "height": [1.2, 3.2]
+        },
+        {
+          "from": [1018, 298],
+          "to": [1030, 293],
+          "height": [1.2, 2.6]
+        },
+        {
+          "from": [1050, 287],
+          "to": [1118, 262],
+          "height": [1.2, 3.2]
+        }
+      ],
+      "reeds": [
+        {
+          "from": [931, 318],
+          "to": [928, 288]
+        },
+        {
+          "from": [946, 338],
+          "to": [962, 338]
+        },
+        {
+          "from": [1060, 284],
+          "to": [1078, 277]
+        }
+      ],
+      "animals": [
+        {
+          "kind": "duck",
+          "count": 5,
+          "at": [985, 290],
+          "radius": 14
+        }
+      ],
+      "lilies": [
+        {
+          "at": [941, 331],
+          "radius": 5,
+          "count": 60
+        }
+      ]
     }
-  ]
+  ],
+  "shoreReach": 14
 }

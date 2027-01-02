@@ -172,7 +172,7 @@ function addControls(scooters: RentalScooters): void {
     labelScooterButtons(texts, nearby(), {
       enter,
       horn: document.querySelector('#tc .bN'),
-      radio: document.querySelector('#tc .bT'),
+      radio: document.querySelector('.bT'),
     });
   };
 }

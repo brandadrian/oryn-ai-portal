@@ -137,14 +137,26 @@ export const station = z.strictObject({
   trains: z.array(
     z.strictObject({
       from: z.number(),
-      carLength: metres,
-      cars: z.int().positive(),
       across: z.number(),
-      stock: z.enum(['intercity', 'regional']),
+      /** Plain look, until the models are loaded */
+      stock: z.enum(['intercity', 'copper', 'regional']),
       width: metres,
       height: metres,
+      /** From the rear to the front of the train; look is an entry of models.json */
+      cars: z
+        .array(
+          z.strictObject({
+            look: text,
+            length: metres,
+            isTurned: z.boolean().optional(),
+            hasPantograph: z.boolean().optional(),
+          }),
+        )
+        .min(1),
     }),
   ),
+  /** Articulated buses that wait on the square: place of the rear, line and destination of buses.json */
+  buses: z.array(z.strictObject({ from: z.number(), across: z.number(), line: text, destination: text })),
   /** What is drawn on which tile, and the middle of its fine details */
   tiles: z.record(text, z.strictObject({ centre: pair, parts: z.array(partName) })),
   hiddenHouses: z.array(houseId),

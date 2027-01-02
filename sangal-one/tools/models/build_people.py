@@ -20,19 +20,19 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from PIL import Image
 
-DATA, OUT = Path(sys.argv[-2]), Path(sys.argv[-1])
+from people_kit import (BODY, EYES, HAIR, HIDDEN, KEPT_BONES, SHIRT, SHOES, SKIN, TRIM, TROUSERS, colour, noise,
+                        rotation_between)
+from player_figures import (PLAYER_LOOKS, PLAYERS, fill_trunk, hang_forearms, paint_edelweiss,
+                            paint_outfit, scale_body, shirt_collar, straight_trousers, thicken_limbs)
+
+DATA, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+# Names after the two folders build only these figures
+ONLY = sys.argv[3:]
 TRIANGLES = 11500
 PICTURE_PX = 1024
 METRES_PER_UNIT = 0.1
 ARM_FROM_VERTICAL = math.radians(4.5)
 LEG_FROM_VERTICAL = math.radians(1)
-KEPT_BONES = [
-    'pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head',
-    'clavicle_l', 'upperarm_l', 'lowerarm_l', 'hand_l',
-    'clavicle_r', 'upperarm_r', 'lowerarm_r', 'hand_r',
-    'thigh_l', 'calf_l', 'foot_l',
-    'thigh_r', 'calf_r', 'foot_r',
-]
 PARENTS = {
     'pelvis': None, 'spine_01': 'pelvis', 'spine_02': 'spine_01', 'spine_03': 'spine_02',
     'neck_01': 'spine_03', 'head': 'neck_01',
@@ -43,7 +43,6 @@ PARENTS = {
        for s in 'lr' for bone, parent in [('thigh', 'pelvis'), ('calf', 'thigh'), ('foot', 'calf')]},
 }
 
-SKIN, SHIRT, TROUSERS, SHOES, HAIR, EYES, HIDDEN, BODY = range(8)
 # How far clothes stand out from the body, in metres, and over which distance they reach that at their edge
 CLOTH_M = {SHIRT: 0.011, TROUSERS: 0.009, SHOES: 0.011}
 EDGE_M = 0.02
@@ -61,6 +60,9 @@ HAIRLINES = {
               (90, 0.026), (106, 0.024), (118, -0.02), (136, -0.056), (180, -0.07)],
     'high': [(0, 0.078), (20, 0.084), (38, 0.082), (52, 0.05), (64, 0.01), (72, -0.012), (80, -0.012),
              (90, 0.012), (106, 0.01), (118, -0.018), (136, -0.05), (180, -0.064)],
+    # Without sideburns, the curls of the game cover its edge
+    'curly': [(0, 0.064), (24, 0.066), (40, 0.06), (54, 0.046), (64, 0.03), (72, 0.02), (80, 0.02),
+              (90, 0.03), (106, 0.024), (118, -0.02), (136, -0.056), (180, -0.07)],
 }
 
 FIGURES = {
@@ -74,6 +76,7 @@ FIGURES = {
               'volume': 0.013, 'face': {'mouth/mouth-angles-up': 0.7, 'eyebrows/eyebrows-trans-up': 0.5}},
     'woman-bob': {'gender': 'female', 'age': 'young', 'hair': 'bob', 'sleeves': 'long', 'hairline': 'usual',
                   'volume': 0.016, 'face': {'mouth/mouth-angles-up': 0.35, 'eyebrows/eyebrows-trans-up': 0.7}},
+    **PLAYERS,
 }
 
 # One picture per look. A new look is a new line here (or a painted picture) and an entry in models.json
@@ -95,6 +98,7 @@ LOOKS = {
         'green': dict(brow=0.018, skin='#cf9c81', hair='#a5814f', shirt='#3f6b5b', trousers='#2d2c30', shoes='#4a3a30'),
         'blue': dict(skin='#ba8466', hair='#2d211a', shirt='#5b7f9c', trousers='#b3a58a', shoes='#ece8df'),
     },
+    **PLAYER_LOOKS,
 }
 
 
@@ -125,10 +129,13 @@ def apply_target(positions, name, strength=1.0):
         positions[int(index)] += strength * np.array([float(v) for v in delta])
 
 
-def morph(base, gender, age, face):
+def morph(base, gender, age, face, weight=0.0):
     positions = base.copy()
     apply_target(positions, f'macrodetails/caucasian-{gender}-{age}')
-    apply_target(positions, f'macrodetails/universal-{gender}-{age}-averagemuscle-averageweight')
+    apply_target(positions, f'macrodetails/universal-{gender}-{age}-averagemuscle-averageweight', 1 - abs(weight))
+    if weight:
+        end = 'maxweight' if weight > 0 else 'minweight'
+        apply_target(positions, f'macrodetails/universal-{gender}-{age}-averagemuscle-{end}', abs(weight))
     for name, strength in face.items():
         apply_target(positions, name, strength)
     # MakeHuman: decimetres with y up and z to the front. Blender: metres with z up, front is -y
@@ -167,13 +174,6 @@ def read_weights(count):
             weights[vertex, column] += weight
     total = weights.sum(axis=1, keepdims=True)
     return weights / np.where(total == 0, 1, total)
-
-
-def rotation_between(a, b):
-    a, b = a / np.linalg.norm(a), b / np.linalg.norm(b)
-    axis, cos = np.cross(a, b), float(a @ b)
-    skew = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
-    return np.eye(3) + skew + skew @ skew / (1 + cos)
 
 
 def lower_arms(positions, weights, skeleton, from_vertical=ARM_FROM_VERTICAL):
@@ -251,10 +251,13 @@ class Cut:
         self.neck = skeleton['neck_01'][0]
         self.eye = eyes[0][2]
         self.collar_drop = figure.get('collar_drop', 0)
-        self.waist = skeleton['spine_01'][0][2] + 0.03
-        self.shoes = skeleton['foot_l'][0][2] + 0.035
+        self.neck_width = figure.get('neck', NECK_M)
+        self.waist = skeleton['spine_01'][0][2] + 0.03 + figure.get('waist', 0)
+        self.loose_hem = 'height' not in figure  # the shirts of the players end at the belt
+        self.shoes = skeleton['foot_l'][0][2] + figure.get('hem', 0.035)
         elbow, shoulder = skeleton['lowerarm_l'][0][2], skeleton['upperarm_l'][0][2]
-        self.cuff = skeleton['hand_l'][0][2] + 0.015 if figure['sleeves'] == 'long' else (elbow + shoulder) / 2
+        sleeve = shoulder + figure.get('cuff', 0.5) * (elbow - shoulder)
+        self.cuff = skeleton['hand_l'][0][2] + 0.015 if figure['sleeves'] == 'long' else sleeve
 
     def collar(self, y):
         """The collar lies lower in front than at the nape."""
@@ -263,9 +266,9 @@ class Cut:
     def zones(self, points, known):
         y, z = points[:, 1], points[:, 2]
         zone = np.full(len(points), SHIRT)
-        zone[z < self.waist - 0.02] = TROUSERS  # hidden below the hem
+        zone[z < self.waist - (0.02 if self.loose_hem else 0)] = TROUSERS  # hidden below the hem
         zone[z < self.shoes] = SHOES
-        zone[(z > self.collar(y)) & ((np.abs(points[:, 0]) < NECK_M) | (z > self.neck[2] + 0.06))] = SKIN
+        zone[(z > self.collar(y)) & ((np.abs(points[:, 0]) < self.neck_width) | (z > self.neck[2] + 0.06))] = SKIN
         arm = known[:, ARM] > 0.5
         zone[arm] = np.where(z[arm] > self.cuff, SHIRT, SKIN)
         zone[(known[:, HEAD] > 0.5) & (zone == SKIN) & (known[:, ABOVE_HAIRLINE] > 0)] = HAIR
@@ -283,7 +286,7 @@ class Cut:
         edge = np.where(arm, z - self.cuff, self.collar(y) - z)
         result[shirt] *= 0.3 + 0.7 * smooth_step(edge[shirt] / EDGE_M)
         # Loose above the hem
-        loose = shirt & ~arm
+        loose = shirt & ~arm & self.loose_hem
         result[loose] += 0.009 * (1 - smooth_step((z[loose] - self.waist) / 0.1))
         hair = zone == HAIR
         result[hair] = volume * smooth_step(known[hair, ABOVE_HAIRLINE] / 0.032)
@@ -489,6 +492,29 @@ def eye_middles(positions, groups):
     return [positions[sorted({v for face, _ in groups[f'helper-{s}-eye'] for v in face})].mean(axis=0) for s in 'lr']
 
 
+# Share of the picture
+EYE_SQUARE = 0.0625
+
+
+def spread_eyes(positions, uvs, faces, faces_uv, centres):
+    """Every eye gets a large square of its own in the picture, so that the pupils are round."""
+    faces_uv = list(faces_uv)
+    result = []
+    for centre in centres:
+        corner = free_square(uvs, faces_uv + result, EYE_SQUARE)
+        first = len(uvs)
+        own = [face for face in faces if positions[face][:, 0].mean() * centre[0] > 0]
+        places = np.concatenate([positions[face] for face in own])
+        flat = (places - centre)[:, [0, 2]]
+        flat = flat / (2.2 * np.abs(flat).max()) + 0.5
+        uvs = np.vstack([uvs, corner + flat * EYE_SQUARE])
+        for face in own:
+            result.append(list(range(first, first + len(face))))
+            first += len(face)
+    ordered = [face for centre in centres for face in faces if positions[face][:, 0].mean() * centre[0] > 0]
+    return uvs, list(zip(ordered, result))
+
+
 def mouth_middle(positions, faces, eyes):
     """The line between the lips: where the profile of the face steps back below the nose."""
     surface = surface_of(positions, faces)
@@ -501,17 +527,29 @@ def mouth_middle(positions, faces, eyes):
 
 def assemble(figure):
     base, uvs, groups = read_obj()
-    positions = morph(base, figure['gender'], figure['age'], figure['face'])
+    positions = morph(base, figure['gender'], figure['age'], figure['face'], figure.get('weight', 0.0))
     body = groups['body']
     eyes = groups['helper-l-eye'] + groups['helper-r-eye']
+    is_player = 'height' in figure
+    if is_player:
+        used = sorted({v for face, _ in body for v in face})
+        positions[:, 2] -= positions[used, 2].min()
+        positions = scale_body(positions, used, figure)
     skeleton = read_skeleton(positions, groups)
     weights = read_weights(len(positions))
     for side in 'lr':  # the eyes belong to the helpers and have no weights of their own
         used = sorted({v for face, _ in groups[f'helper-{side}-eye'] for v in face})
         weights[used] = 0
         weights[used, KEPT_BONES.index('head')] = 1
-    positions = close_legs(positions, weights, skeleton)
-    positions = lower_arms(positions, weights, skeleton)
+    if is_player:
+        positions = thicken_limbs(positions, weights, skeleton, figure['limbs'])
+        positions = close_legs(positions, weights, skeleton, math.radians(figure['legs']))
+        positions = lower_arms(positions, weights, skeleton, math.radians(figure['arms']))
+        positions = hang_forearms(positions, weights, skeleton, math.radians(figure['forearms']))
+        positions = straight_trousers(positions, weights, skeleton, 1.35)
+    else:
+        positions = close_legs(positions, weights, skeleton)
+        positions = lower_arms(positions, weights, skeleton)
     ground = positions[sorted({v for face, _ in body for v in face}), 2].min()
     positions[:, 2] -= ground
     skeleton = {bone: tuple(point - [0, 0, ground] for point in ends) for bone, ends in skeleton.items()}
@@ -525,6 +563,8 @@ def assemble(figure):
                            np.array([known[face].mean(axis=0) for face in faces])))
     thickness = cut.thickness(positions, known, figure['volume'])
     positions = dress(positions, faces, zones, skeleton, known, thickness)
+    if is_player:
+        positions = fill_trunk(positions, faces, weights, skeleton, figure, cut.waist)
     surface = surface_of(positions, faces)
     # The bare feet inside the shoes are left out
     ankle = skeleton['foot_l'][0][2]
@@ -535,6 +575,8 @@ def assemble(figure):
     faces_uv = [face_uv for i, face_uv in enumerate(faces_uv) if i not in feet]
     zones = [zone for i, zone in enumerate(zones) if i not in feet]
     on_body = len(faces)
+    if is_player:
+        uvs, eyes = spread_eyes(positions, uvs, [face for face, _ in eyes], faces_uv, eye_centres)
     for face, face_uv in eyes:
         faces.append(face)
         faces_uv.append(face_uv)
@@ -550,13 +592,21 @@ def assemble(figure):
         above, below = (elbow, wrist) if figure['sleeves'] == 'long' else (shoulder, elbow)
         at = above + (below - above) * (above[2] - cut.cuff) / (above[2] - below[2])
         high, thick = (0.03, 0.006) if figure['sleeves'] == 'long' else (0.016, 0.007)
-        pieces.append((*band(surface, at, lambda y: cut.cuff, high, thick, 18), [], SHIRT, 'arm'))
-    neck_way = skeleton['neck_01'][1] - skeleton['neck_01'][0]
-    collar_middle = skeleton['neck_01'][0] + neck_way * 0.1
-    pieces.append((*band(surface, collar_middle, cut.collar, 0.022, 0.008), [], SHIRT, 'torso'))
-    # The sweater ends in a loose edge over the trousers
-    hip = np.array([0, skeleton['spine_01'][0][1], cut.waist])
-    pieces.append((*band(surface, hip, lambda y: cut.waist - 0.008, 0.05, 0.01, 36), [], SHIRT, 'torso'))
+        if is_player:  # turned up, so they stand out from the sleeve
+            high, thick = 0.042, 0.011
+        edge = TRIM if is_player else SHIRT
+        pieces.append((*band(surface, at, lambda y: cut.cuff, high, thick, 18), [], edge, 'arm'))
+    if is_player:
+        on_figure = sorted({v for face in faces[:on_body] for v in face})
+        collar = shirt_collar(positions[on_figure], skeleton, known[on_figure, ARM], cut.collar)
+        pieces.append((*collar, [], TRIM, 'torso'))
+    else:
+        neck_way = skeleton['neck_01'][1] - skeleton['neck_01'][0]
+        collar_middle = skeleton['neck_01'][0] + neck_way * 0.1
+        pieces.append((*band(surface, collar_middle, cut.collar, 0.022, 0.008), [], SHIRT, 'torso'))
+        # The sweater ends in a loose edge over the trousers
+        hip = np.array([0, skeleton['spine_01'][0][1], cut.waist])
+        pieces.append((*band(surface, hip, lambda y: cut.waist - 0.008, 0.05, 0.01, 36), [], SHIRT, 'torso'))
     if figure['hair'] != 'short':
         pieces.append((*hair_fall(surface, eye_centres, figure['hair'], figure['volume']), HAIR, None))
 
@@ -592,30 +642,6 @@ def assemble(figure):
 
 # ---------------------------------------------------------------------------------------------------- picture
 
-def colour(hex_text):
-    return np.array([int(hex_text[i:i + 2], 16) for i in (1, 3, 5)], float)
-
-
-def noise(points, scale):
-    """Smooth value noise in space, -1 to 1."""
-    p = points * scale
-    base = np.floor(p).astype(np.int64)
-    t = p - base
-    t = t * t * (3 - 2 * t)
-
-    def value(offset):
-        q = base + offset
-        h = (q[:, 0] * 73856093) ^ (q[:, 1] * 19349663) ^ (q[:, 2] * 83492791)
-        return ((h * 2654435761) % 2003) / 1001.0 - 1
-
-    result = np.zeros(len(points))
-    for corner in range(8):
-        offset = np.array([corner & 1, corner >> 1 & 1, corner >> 2 & 1])
-        weight = np.prod(np.where(offset, t, 1 - t), axis=1)
-        result += weight * value(offset)
-    return result
-
-
 def paint_pixels(points, normals, zones, known, look, body):
     """Colour of every pixel from its place on the body: material, folds, seams, face and soft shading."""
     skeleton, eye_centres, cut = body['skeleton'], body['eyes'], body['cut']
@@ -624,6 +650,7 @@ def paint_pixels(points, normals, zones, known, look, body):
     for zone, name in [(SKIN, 'skin'), (SHIRT, 'shirt'), (TROUSERS, 'trousers'), (SHOES, 'shoes'), (HAIR, 'hair')]:
         rgb[zones == zone] = colour(look[name])
     rgb[zones == EYES] = colour('#dcd6d0')
+    rgb[zones == TRIM] = colour(look.get('collar', look['shirt']))
     shade = np.ones(len(points))
     cloth = (zones == SHIRT) | (zones == TROUSERS)
 
@@ -645,11 +672,15 @@ def paint_pixels(points, normals, zones, known, look, body):
     shade += cloth * (0.04 * noise(points, 38) + 0.04 * noise(points, 190))
 
     waist = cut.waist
+    if 'edelweiss' in look:
+        paint_edelweiss(rgb, points, zones == SHIRT, skeleton)
     # Trousers: seam in the middle and between the legs
     seam = (zones == TROUSERS) & (np.abs(x) < 0.004) & (y < 0) & (z > waist - 0.2)
     shade[seam] *= 0.7
     sole = (zones == SHOES) & (z < 0.022)
-    rgb[sole] = colour('#b9b3a8')
+    rgb[sole] = colour(look.get('sole', '#b9b3a8'))
+    if 'belt' in look:
+        paint_outfit(rgb, points, zones, look, skeleton, waist, known[:, ARM] < 0.5)
 
     hair = zones == HAIR
     eye = eye_centres[0][2]
@@ -679,16 +710,24 @@ def paint_pixels(points, normals, zones, known, look, body):
         # Lashes along the upper lid
         across = (x - middle[0]) * side
         lid = face & (np.abs(across) < 0.0165) & (np.abs(z - middle[2] - 0.0075 + 14 * across ** 2) < 0.0016)
-        shade[lid] *= 0.6
+        shade[lid] *= look.get('lid', 0.6)
         # Brows: thin, arched, tapering outwards. They do not drop towards the nose, which would look grim
         along = (across + 0.016) / 0.042
         arch = middle[2] + look.get('brow', 0.0195) + 0.0055 * np.sin((0.3 + 0.62 * np.clip(along, 0, 1)) * math.pi)
-        half = 0.0034 * np.sqrt(np.clip(along * 3, 0, 1)) * (1 - 0.75 * np.clip(along, 0, 1) ** 1.5)
+        half = look.get('brow_half', 0.0034) * np.sqrt(np.clip(along * 3, 0, 1))
+        half = half * (1 - 0.75 * np.clip(along, 0, 1) ** 1.5)
         soft = np.clip((half - np.abs(z - arch)) / 0.0012 + 0.5, 0, 1) * ((along > 0) & (along < 1)) * face
         share = (0.7 * soft * (1 + 0.25 * noise(points, 900)))[:, None]
-        rgb = (1 - share) * rgb + share * 0.8 * colour(look['hair'])
+        rgb = (1 - share) * rgb + share * 0.8 * colour(look.get('brow_hair', look['hair']))
     mouth = body['mouth']
     smile = mouth[2] + 7 * x ** 2
+    if 'stubble' in look:
+        # Around the mouth and along the jaw, without a hard edge
+        depth = mouth[2] + 0.013 + 0.9 * np.maximum(np.abs(x) - 0.035, 0) - z
+        # It fades out towards the ears and down the neck
+        fade = smooth_step((eye_centres[0][1] + 0.075 - y) / 0.06) * smooth_step((z - eye + 0.15) / 0.045)
+        share = (0.3 * smooth_step(depth / 0.022) * fade * (1 + 0.5 * noise(points, 620)) * skin)[:, None]
+        rgb = (1 - share) * rgb + share * colour(look['stubble'])
     lips = np.clip(1.3 - ((x / 0.0245) ** 2 + ((z - smile) / 0.0085) ** 2), 0, 1) * face
     share = (0.5 * np.clip(lips * 2.2, 0, 1) * look.get('lips', 1))[:, None]
     rgb = (1 - share) * rgb + share * (0.55 * colour(look['skin']) + 0.45 * colour('#a8423f'))
@@ -820,10 +859,16 @@ def export(name, positions, uvs, weights, skeleton, faces, faces_uv, **_):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, figure in FIGURES.items():
+        if ONLY and name not in ONLY:
+            continue
         body = assemble(figure)
         paint(name, body)
         triangles, height = export(name, **body)
         print(f'{name}: {triangles} triangles, {height:.2f} m')
+        if name in PLAYERS:
+            # Where the game puts glasses and hair, for models.json: glTF has y up and z to the front
+            left = body['eyes'][0]
+            print(f'  eyes: x {abs(left[0]):.4f}, y {left[2]:.4f}, z {-left[1]:.4f}')
 
 
 main()

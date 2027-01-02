@@ -196,8 +196,10 @@ function paintLeaves(context: CanvasRenderingContext2D, random: Random): void {
   });
 }
 
-export const createLeafPicture = (random: Random): Texture =>
-  paintTexture(LEAVES_PX, LEAVES_PX, (context) => {
+/** `share` below 1 makes the picture smaller, the leaves stay as long. */
+export const createLeafPicture = (random: Random, share = 1): Texture =>
+  paintTexture(LEAVES_PX * share, LEAVES_PX * share, (context) => {
+    context.scale(share, share);
     paintLeaves(context, random);
   });
 

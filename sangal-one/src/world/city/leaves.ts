@@ -30,11 +30,15 @@ const COLOR = `
 float leafGrey=dot(diffuseColor.rgb,vec3(.3,.59,.11));
 diffuseColor.rgb=mix(vec3(leafGrey),diffuseColor.rgb,.9)*vCrownLight*vec3(.74,.78,.7);`;
 
+/** A phone has little memory and gets a picture of half the width. */
+export const paintLeafPicture = (isLarge: boolean): Texture =>
+  createLeafPicture(createRandomFor(PICTURE_SEED), isLarge ? 1 : 0.5);
+
 /** Without `wind` the leaves stand still. Materials with the same look share one `picture`. */
 export function createLeaves(
   clearance: IUniform<number>,
   wind: IUniform<number> | null,
-  picture: Texture = createLeafPicture(createRandomFor(PICTURE_SEED)),
+  picture: Texture,
 ): MeshLambertMaterial {
   const material = createStillLeaves(clearance, picture);
   const former = material.onBeforeCompile.bind(material);

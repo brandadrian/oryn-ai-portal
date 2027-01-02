@@ -191,7 +191,7 @@ export class GrassField {
     if (height === null) return false;
     const look = this.#ground.lookAt(x, z);
     this.#put(this.#tufts, index, [x, height, z], [1, look.height * (0.6 + size * 0.7), turn]);
-    color.set(pick(look.greens, random)).multiplyScalar(0.9 + light * 0.3);
+    color.set(pick(look.greens, random)).multiplyScalar(0.72 + light * 0.3);
     this.#tufts.setColorAt(index, color);
     return true;
   }

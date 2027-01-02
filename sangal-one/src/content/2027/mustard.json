@@ -15,6 +15,22 @@
       "facing": 0
     }
   ],
+  "guest": {
+    "name": "Walti",
+    "stand": "Metzgerei Rietmann",
+    "right": -1.9,
+    "front": 0.7,
+    "lines": {
+      "call": "Hets no Würst?",
+      "reply": "Für di immer, Walti. Aber ohni Senf!",
+      "agree": "Sowieso ohni!",
+      "waiting": [
+        "Mmh, das schmöckt bis an Bahnhof!",
+        "Nume no eini. Oder zwei.",
+        "Uf e gueti Wurst wart i au füf Minute."
+      ]
+    }
+  },
   "menuBoard": ["St. Galler", "Bratwurst", "mit Bürli", "", "Senf?", "auf eigene", "Verantwortung"],
   "question": {
     "label": "Bratwurst mit oder ohne Senf?",

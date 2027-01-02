@@ -99,3 +99,23 @@ test('a voice is loaded once, however often it speaks', async ({ sharedGame: gam
   expect(files).toHaveLength(1);
   game.expectNoErrors();
 });
+
+const requested = (game: GamePage, part: string) =>
+  game.page.evaluate(
+    (name) => performance.getEntriesByType('resource').filter((entry) => entry.name.includes(name)).length,
+    part,
+  );
+
+test('recordings are loaded from the game and heard in the car', async ({ sharedGame: game }) => {
+  await game.page.evaluate(() => {
+    window.ownCar.x = window.x + 2.5;
+    window.ownCar.z = window.z;
+    window.toggleRide();
+  });
+  await expect.poll(() => requested(game, 'assets/sounds/2027/car-idle.mp3')).toBe(1);
+  expect(await loudest(game, 'master')).toBeGreaterThan(SILENCE);
+  await game.page.evaluate(() => {
+    window.toggleRide();
+  });
+  game.expectNoErrors();
+});

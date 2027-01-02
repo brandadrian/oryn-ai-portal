@@ -1,0 +1,46 @@
+{
+  "kiosk": {
+    "name": "Milchhüsli",
+    "sign": "Glace",
+    "question": "E Glace hole?",
+    "flavours": [
+      { "key": "J", "text": "Vanille", "color": "#f3e2a8" },
+      { "key": "K", "text": "Erdbeer", "color": "#e8737f" },
+      { "key": "L", "text": "Schoggi", "color": "#6b4330" }
+    ],
+    "sellerLine": "Do isch dini Glace, en Guete!",
+    "at": [725.3, 340.7],
+    "turn": -1.05
+  },
+  "treeKinds": {
+    "willow": { "leaf": "#9fb35c", "trunk": "#6f624c", "width": 1.25, "height": 1.05 },
+    "alder": { "leaf": "#3f6b2c", "trunk": "#4e4438", "width": 0.75, "height": 1.1 },
+    "lime": { "leaf": "#6a9a35", "trunk": "#6b5a48", "width": 1.0, "height": 1.0 }
+  },
+  "areas": [
+    {
+      "name": "Steg am Mannenweier",
+      "at": [615, 472],
+      "radius": 75,
+      "trees": ["willow", "alder", "lime"],
+      "bushes": {
+        "color": "#557f33",
+        "at": [
+          [588, 496],
+          [592, 494],
+          [640, 470],
+          [643, 466],
+          [600, 499],
+          [652, 458]
+        ]
+      },
+      "reeds": [
+        [575, 490],
+        [568, 492],
+        [655, 445],
+        [662, 440]
+      ],
+      "animals": [{ "kind": "duck", "count": 6, "at": [622, 450], "radius": 12 }]
+    }
+  ]
+}

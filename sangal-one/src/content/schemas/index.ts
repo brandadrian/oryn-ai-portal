@@ -10,6 +10,7 @@ import { controls } from './controls';
 import { districtStreets } from './district-streets';
 import { credits } from './credits';
 import { daylight } from './daylight';
+import { dreiweieren } from './dreiweieren';
 import { espenmoos } from './espenmoos';
 import { football } from './football';
 import { grass } from './grass';
@@ -17,8 +18,10 @@ import { graben } from './graben';
 import { grabenhalle } from './grabenhalle';
 import { hotspots } from './hotspots';
 import { landmarks } from './landmarks';
+import { loading } from './loading';
 import { lounge } from './lounge';
 import { menus } from './menus';
+import { missions } from './missions';
 import { models } from './models';
 import { muehlegg } from './muehlegg';
 import { multergasse } from './multergasse';
@@ -42,6 +45,7 @@ import { stadium } from './stadium';
 import { start } from './start';
 import { station } from './station';
 import { streetHouses } from './houses';
+import { streetMusicians } from './street-musicians';
 import { streetPeople } from './street-people';
 import { talk } from './talk';
 import { underpasses } from './underpasses';
@@ -60,6 +64,7 @@ export const schemas = {
   'district-streets': districtStreets,
   'road-traffic': roadTraffic,
   'road-vehicles': roadVehicles,
+  'street-musicians': streetMusicians,
   'street-people': streetPeople,
   'west-lanes': oldTownHouses,
   abbey,
@@ -71,6 +76,7 @@ export const schemas = {
   controls,
   credits,
   daylight,
+  dreiweieren,
   espenmoos,
   football,
   graben,
@@ -78,8 +84,10 @@ export const schemas = {
   grabenhalle,
   hotspots,
   landmarks,
+  loading,
   lounge,
   menus,
+  missions,
   models,
   muehlegg,
   multergasse,

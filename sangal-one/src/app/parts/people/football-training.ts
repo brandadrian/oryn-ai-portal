@@ -8,18 +8,29 @@ import { game } from '../core/state';
 
 export let footballTraining: FootballTraining;
 
+/** True while the player shoots from the fixed view and nothing else can be used. */
+export const isShooting = (): boolean => footballTraining.round.isRunning;
+
 export function setup(): void {
   footballTraining = new FootballTraining(content.football, {
     ...parts.calledPeople.gameWorld,
     player: () => ({
       x: game.x,
       z: game.z,
-      direction: Math.PI - game.a,
       pace: Math.abs(game.v),
       isOnFoot: !game.drive,
     }),
     isLoaded: ({ x, z }) =>
       Boolean((parts.districts.districts as DistrictMap).tiles.get(parts.districts.tileKey(x, z))?.ground),
+    holdPlayer: ({ x, z }, direction) => {
+      Object.assign(game, { x, z, a: Math.PI - direction, v: 0 });
+    },
+    releaseControls: () => {
+      game.keys = {};
+      parts.calledPeople.playerPhone.screen.toggle(false);
+    },
+    showView: parts.camera.showFixedView,
+    mission: parts.missions.missions.linkOf('football'),
     showPlayerKick: (progress) => {
       poseKick(parts.people.hero.limbs[1], progress);
     },

@@ -12,9 +12,9 @@ export interface FarTravelWorld {
   nearestOutside: (target: Point) => Point | null;
   /** Tells where the player is going, null after the arrival. */
   setTarget: (target: Point | null) => void;
-  onDeparture: () => void;
+  onDeparture: (target: Point, reach: number) => void;
   onArrival: (place: Point) => void;
-  onFailure: () => void;
+  onFailure: (retry: () => void) => void;
 }
 
 /** Jump to a part of the city that is not loaded yet. A new jump replaces the one before. */
@@ -34,7 +34,7 @@ export class FarTravel {
       z: Math.max(north + EDGE_M, Math.min(south - EDGE_M, wish.z)),
     };
     this.#world.setTarget(target);
-    this.#world.onDeparture();
+    this.#world.onDeparture(target, LOAD_RADIUS_M);
     let place: Point | null = null;
     // Tiles at the target can be dropped while the player still stands at the old place: then load them again
     for (let i = 0; i < ATTEMPTS && !place; i++) {
@@ -44,7 +44,7 @@ export class FarTravel {
     }
     this.#world.setTarget(null);
     if (!place) {
-      this.#world.onFailure();
+      this.#world.onFailure(() => void this.go(wish, then));
       return;
     }
     this.#world.onArrival(place);

@@ -1,12 +1,10 @@
 import type { Material } from 'three';
 import type { BathPictures } from './bath-pictures';
-import { BLUE } from './bath-house';
 import type { HandPlace } from './hand-place';
-import { drawMeasuredShape, onlyRoof } from './measured-shape';
+import { drawMeasuredShape } from './measured-shape';
 import { placeAt, type SouthSite } from './site';
 
 const STORE_HOUSE = '100300387';
-const MILK_HOUSE = '125682255';
 const LENGTH = 7.6;
 const WIDTH = 3.3;
 const FLOOR = 105.75;
@@ -156,38 +154,4 @@ export function drawStoreHouse(site: SouthSite, pictures: BathPictures): void {
   drawHead(place, [materials.cream, pictures.swirl], middle);
   drawSpire(site, place, pictures.slate, middle);
   drawDeck(site, place);
-}
-
-/** Milchhüsli: kiosk with a steep, mossy roof */
-export function drawMilkHouse(site: SouthSite, shopWindow: Material): void {
-  drawMeasuredShape(site.batch, site.tile, { id: MILK_HOUSE, pick: onlyRoof(site.materials.tileMoss) });
-  const place = placeAt(site, 725.3, 340.7, -1.05);
-  const y = site.tools.groundAt(725.3, 340.7) + 0.1;
-  const [length, width] = [4.7, 3.5];
-  for (const sign2 of [-1, 1]) {
-    place.wall(site.materials.mint, [-length / 2, length / 2], [y, y + 2.5], (sign2 * width) / 2);
-    place.side(site.materials.mint, (sign2 * length) / 2, [y, y + 2.5], [-width / 2, width / 2]);
-    for (const along3 of [-length / 2 + 0.07, 0, length / 2 - 0.07])
-      place.box([along3, y + 1.25, sign2 * (width / 2 + 0.03)], [0.14, 2.5, 0.1], BLUE);
-    for (const deep2 of [-width / 2 + 0.07, width / 2 - 0.07])
-      place.box([sign2 * (length / 2 + 0.03), y + 1.25, deep2], [0.1, 2.5, 0.14], BLUE);
-    for (const item2 of [0.12, 0.95, 2.42]) {
-      place.box([0, y + item2, sign2 * (width / 2 + 0.03)], [length, 0.13, 0.1], BLUE);
-      place.box([sign2 * (length / 2 + 0.03), y + item2, 0], [0.1, 0.13, width], BLUE);
-    }
-  }
-  const front = width / 2 + 0.06;
-  place.quad(shopWindow, [
-    [-length / 2 + 0.3, y + 1, front],
-    [length / 2 - 0.3, y + 1, front],
-    [length / 2 - 0.3, y + 2.35, front],
-    [-length / 2 + 0.3, y + 2.35, front],
-  ]);
-  place.box([0, y + 1, width / 2 + 0.25], [length - 0.4, 0.07, 0.5], 0xe9ece8);
-  for (const [along4, color] of [
-    [-1.6, 0x2b62a8],
-    [1.2, 0xd7392f],
-  ] as const)
-    place.box([along4, y + 0.55, width / 2 + 1.1], [0.6, 1, 0.05], color, 0, 0);
-  place.solid(site.tile, [-length / 2, length / 2], [-width / 2, width / 2]);
 }

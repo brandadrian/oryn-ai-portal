@@ -14,7 +14,7 @@ const PLAYER_ARROW = [
 
 export interface SmallMapScene {
   player: Point & { angle: number };
-  /** Next stop of the tour */
+  /** Aim of the running mission, or next stop of the tour */
   goal: Point | null;
   /** The player's own car while nobody drives it */
   car: Point | null;

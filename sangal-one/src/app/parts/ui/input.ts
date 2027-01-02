@@ -36,11 +36,11 @@ function toggleMap(): void {
 }
 
 export function setup(): void {
-  const { guide, info, menuHost, settings, start, vehicles } = parts;
+  const { guide, info, loading, menuHost, settings, start, vehicles } = parts;
   const { isMapOpen, isWindowOpen, largeMap } = menuHost;
   lastLook = -9999;
   attachGameKeys({
-    isLocked: () => start.starting || settings.settings.open,
+    isLocked: () => start.starting || settings.settings.open || loading.gate.isCovering,
     isGuideOpen: () => guide.archive.open,
     isInfoOpen: () => info.info.open,
     isMapOpen,
@@ -57,12 +57,13 @@ export function setup(): void {
     },
     hop: parts.camera.startHop,
     enterVehicle: () => {
-      vehicles.toggleRide();
+      if (!parts.funicular.use()) vehicles.toggleRide();
     },
     secondRide: () => {
-      game.secondRide();
+      if (parts.funicular.riding) parts.funicular.toggleView();
+      else game.secondRide();
     },
     goToTourStop,
   });
-  attachMouseLook(() => isWindowOpen() || isMapOpen(), look);
+  attachMouseLook(() => isWindowOpen() || isMapOpen() || loading.gate.isCovering, look);
 }

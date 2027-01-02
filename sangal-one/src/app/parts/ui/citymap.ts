@@ -58,7 +58,11 @@ export function mapPieces(
 
 export function drawCityMap(canvas: HTMLCanvasElement): void {
   const car = game.drive ? null : { x: game.cx, z: game.cz };
-  map.draw(canvas, { player: { x: game.x, z: game.z, angle: game.a }, car });
+  map.draw(canvas, {
+    player: { x: game.x, z: game.z, angle: game.a },
+    car,
+    goal: parts.missions.missions.target,
+  });
 }
 
 function isFree(x: number, z: number): boolean {
@@ -96,19 +100,23 @@ function createJourneys(): FarTravel {
     setTarget: (target) => {
       travelTarget = target;
     },
-    onDeparture() {
+    onDeparture(target, reach) {
+      // Behind the start screen the journey is only a preview
+      if (!parts.start.starting) parts.loading.gate.jumpBegins({ target, reach });
       if (!parts.start.starting && travelTarget) session.remember({ ...travelTarget, angle: game.a });
       parts.menuHost.largeMap().hidden = true;
       parts.vehicles.say(loading);
     },
     onArrival({ x, z }) {
+      parts.loading.gate.open();
       Object.assign(game, { x, z, districtNext: 0 });
       cityDistricts().near = '';
       parts.districts.districtStep(performance.now());
       parts.travel.land();
     },
-    onFailure: () => {
+    onFailure: (retry) => {
       parts.vehicles.say(failed);
+      parts.loading.gate.jumpFailed(retry);
     },
   });
 }
@@ -142,6 +150,7 @@ export function setup(): void {
   if (spot)
     travelFar(spot.x, spot.z, () => {
       if (spot.angle) game.a = spot.angle;
+      parts.loading.coverStart();
     });
   void parts.districts.loadAround(game.x, game.z, levels.DETAIL.view.load);
 

@@ -36,7 +36,7 @@ const GRAIN = `diffuseColor.rgb*=1.+.7*(texture2D(grit,vGrit*.43).g-.5)
 const LAWN = `float lawn=smoothstep(.015,.05,diffuseColor.g-max(diffuseColor.r,diffuseColor.b));
 vec3 turfMix=.5*(texture2D(turf,vGrit*.31).rgb+texture2D(turf,mat2(.77,.64,-.64,.77)*vGrit*.19).rgb);
 float patches=clamp(.5+4.*(texture2D(grit,vGrit*.0013).g-.5)+3.*(texture2D(grit,mat2(.6,.8,-.8,.6)*vGrit*.0041).g-.5),0.,1.);
-diffuseColor.rgb*=mix(vec3(1.),dot(turfMix,vec3(.2126,.7152,.0722))/.241*mix(vec3(.74,.88,.8),vec3(1.28,1.1,.9),patches),lawn);`;
+diffuseColor.rgb*=mix(vec3(1.),dot(turfMix,vec3(.2126,.7152,.0722))/.241*mix(vec3(.6,.76,.62),vec3(1.,.94,.7),patches),lawn);`;
 
 /** Lays the noise over a material, by the place on the ground. */
 export function addGrit(

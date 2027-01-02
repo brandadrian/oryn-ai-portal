@@ -50,6 +50,7 @@ import talk from '../../content/2027/talk.json';
 import westLanes from '../../content/2027/west-lanes.json';
 import eastLanes from '../../content/2027/east-lanes.json';
 import marketSquare from '../../content/2027/market-square.json';
+import tibits from '../../content/2027/tibits.json';
 import underpasses from '../../content/2027/underpasses.json';
 import voices from '../../content/2027/voices.json';
 import waters from '../../content/2027/waters.json';
@@ -85,6 +86,7 @@ export const year: CityYear = {
     neumarkt,
     blumenbergplatz,
     station,
+    tibits,
     bridges,
     oldTownFurniture,
     // The JSON import widens the words of `kind` and `material`, the content check has checked them

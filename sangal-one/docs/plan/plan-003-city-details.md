@@ -203,3 +203,18 @@ Confirmed by Adrian on 2 January 2027 ([FR-095](../software-requirements-specifi
 |---|---|---|
 | FR-095 | All checks of the requirement, start time before and after each package | Points 1, 2 and 5 built (pictures to be looked at by Adrian). 6 and 7 prepared for `/vorschau/` only, not tried with nginx. 8 built. 9: walkable places are found after the start, painted textures are unchanged because their random numbers also shape the city. Points 3, 4: not measured yet |
 
+## Stage 10: Sample Tibits
+
+Confirmed by Adrian on 2 January 2027 (FR-119, written on the branch `docs/fr-119-banks-tibits-neumarkt`). Only row 1, the Tibits. It is built twice, once by Sonnet and once by Opus, and Adrian picks one from the pictures before the other houses are built.
+
+| Spec | Package | Claude | Glimmer 1.5 | Status |
+|---|---|---|---|---|
+| FR-119 1, 5, 6 | **10A** Tibits by Opus: `src/world/places/tibits/`, `src/content/2027/tibits.json` | Opus: comparison with Sonnet | – | Built, waits for Adrian's choice |
+
+**Done when** Adrian has picked one version.
+
+| Test | How | Result |
+|---|---|---|
+| FR-119 1, 5, 6 | `npm run check` with `tests/unit/tibits.test.ts`: windows, lettering, position, triangles | Passed on 2 January 2027, 833 tests. 13,881 triangles, 8,524 more only close by |
+| FR-119 1 | Pictures of both versions from the same three places, next to photos | Not tested yet |
+| FR-119 6 | Speed and memory on PC and phone | Not tested yet |

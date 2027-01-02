@@ -162,7 +162,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). | Should | S-01 | UC-01 |
 | <a id="fr-103"></a>FR-103 | Choose the season | Later, the player chooses spring, summer (default), autumn or winter in the settings. Checks: [detail](#proposed-fr-103). | Could | S-01 | UC-08 |
 | <a id="fr-102"></a>FR-102 | Hungry guest at the sausage stand | A friendly regular at Wurst-Trudi's stand on Marktplatz asks «Hets no Würst?» when the player comes near, and Trudi answers. Checks: [detail](#proposed-fr-102). | Could | S-01 | UC-01 |
-| <a id="fr-104"></a>FR-104 | Mission «Uf a d Olma» | A phone call invites the player to the OLMA, and accepting it switches the event on. Checks: [detail](#proposed-fr-104). | Should | S-01 | UC-09, UC-10 |
+| <a id="fr-107"></a>FR-107 | Mission «Uf a d Olma» | A phone call invites the player to the OLMA, and accepting it switches the event on. Checks: [detail](#proposed-fr-107). | Should | S-01 | UC-09, UC-10 |
 
 ## Non Functional Requirements
 
@@ -448,7 +448,7 @@ Why: Adrian named the four seasons as a possible wish on 2 January 2027.
 | 3 | While the OLMA is chosen it is autumn. After it ends, the chosen season is back. | Browser test |
 | 4 | The speed and memory goals hold in every season ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | Measurement |
 
-### <a id="proposed-fr-104"></a>FR-104 Mission «Uf a d Olma» (detail)
+### <a id="proposed-fr-107"></a>FR-107 Mission «Uf a d Olma» (detail)
 
 Status: **Proposed**, waits for Adrian's confirmation of the steps. Not built. Decided by Adrian on 2 January 2027: a mission leads to the OLMA, in addition to the choice in the menus ([FR-060](#fr-060)). It needs the OLMA ([FR-064](#proposed-fr-064)), the phone ([FR-069](#fr-069)) and the missions ([FR-071](#fr-071)).
 

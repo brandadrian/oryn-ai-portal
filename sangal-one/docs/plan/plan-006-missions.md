@@ -204,7 +204,7 @@ The hall is loaded when the player enters and removed when they leave ([NFR-011]
 |---|---|---|---|---|
 | **Bsuech bim Pipo** [FR-075](../software-requirements-specification.md#fr-075) | Mission 1 | Pipo at Marktplatz has lost his binoculars. `talk`, `find` at the station, `handOver` | Nothing new | S |
 | **Uf a s OpenAir** [FR-076](../software-requirements-specification.md#fr-076) | Pipo | A tent neighbour misses a rubber boot, a sleeping bag and a peg. `goTo`, `find`, `handOver` | OpenAir of plan-004 | S |
-| **Uf a d Olma** [FR-104](../software-requirements-specification.md#proposed-fr-104) | Mission 1 | A friend calls, the OLMA starts, meet at the entrance, taste and eat. `talk`, `goTo`, new step to switch the event | OLMA of plan-004 | M |
+| **Uf a d Olma** [FR-107](../software-requirements-specification.md#proposed-fr-107) | Mission 1 | A friend calls, the OLMA starts, meet at the entrance, taste and eat. `talk`, `goTo`, new step to switch the event | OLMA of plan-004 | M |
 | **Söilirenne** [FR-077](../software-requirements-specification.md#fr-077) | Mission 1 | Choose a piglet and cheer it to the finish by tapping in rhythm. `talk`, `miniGame` | OLMA of plan-004, game `pigletRace` | M |
 | **Bade i de Drei Weiere** [FR-078](../software-requirements-specification.md#fr-078) | Pipo | Jump in from the jetty, swim a round, chat on the shore. `goTo`, `swim`, `talk` | Swimming, Drei Weieren (FR-051) | M |
 | **D Rega landet** [FR-080](../software-requirements-specification.md#fr-080) | Pipo | Pipo waits on the roof. `goTo`, `talk`, `photo`, `talk` | Hospital with a way to the roof (FR-043), Rega (FR-047), camera ([FR-079](../software-requirements-specification.md#fr-079)) | M |

@@ -69,17 +69,17 @@ The position of both doors and of the quarter circle is taken from the footprint
 
 ### Lines of the sales guy
 
-Replaces the rounds of the example in plan-006. **Open:** Adrian has not read these lines yet. He reads them before the voices are made.
+Replaces the rounds of the example in plan-006. Checked on 2 January 2027 against the character profiles Adrian confirmed (sales guy: Denglisch, over-motivated, never offended, a new offer after every no, ETFs only in general; Jakob: boasts, but it never fits together, never mean, never says how he earns money). Adrian said the lines are fine as long as they fit these profiles.
 
 | Round | He says | Answer | His reply | Goes on |
 |---:|---|---|---|---|
-| 1 | «Nur e chliini Unterschrift, denn hesch en ETF uf di ganz Welt!» | «Nei merci. I unterschriibe nüt.» | «Kei Problem! I leg der d Broschüre do ane.» | yes |
+| 1 | «Nur e chliini Unterschrift, denn hesch en ETF uf di ganz Welt!» | «Nei merci. I unterschriibe nüt.» | «Kei Problem! Lass mal connecten, i leg der d Broschüre do ane.» | yes |
 | | | «Wo muess i unterschriibe?» | «Do, do und do! … Oh. De Stift goht nöd.» | no |
 | | | «Isch de Beamer au drin?» | «De Beamer nöd, aber tuusigi vo Firme!» | no |
-| 2 | «Nur hüt: en Sparplan, jede Monet ganz automatisch!» | «Nei, hüt flick i nur de Beamer.» | «Super Prioritäte. Respekt!» | yes |
+| 2 | «Nur hüt: en Sparplan, jede Monet ganz automatisch!» | «Nei, hüt flick i nur de Beamer.» | «Perfekt, denn mached mer es Meeting! Nach em Beamer, win-win!» | yes |
 | | | «I muess no drüber schlofe.» | «Perfekt, i warte do. Di ganz Nacht!» | no |
 | 3 | «Was bruuchts, dass mir hüt no closed?» | «En Kafi. Für di. Dusse.» | «Triple Shot? I bi scho weg!» | yes |
-| | | «I frog d Wurst-Trudi.» | «Die mit em Senf?! Nögschte Call!» | yes |
+| | | «I frog d Wurst-Trudi.» | «Die mit de Handtäsche?! Nögschte Call!» | yes |
 | | | «E besseri Offerte.» | «Mega! I ha no 48 Slides!» | no |
 
 All replies stay friendly, he is never offended. No line names a real fund or provider or says what to buy.
@@ -87,8 +87,9 @@ All replies stay friendly, he is never offended. No line names a real fund or pr
 ### Lines of Jakob (examples)
 
 - «Ich chönt täglich Millione verdiene i dem Büsney!»
-- «Mini Jacht staht im Bodesee. Ich ha nume no kei Bootsprüefig.»
-- «Mini Uhr isch so tüür, i trau mi nöd, si aazlege. Drum weiss i nie, wie spot es isch.»
+- «Mini Jacht liit am Bodesee.» (Es ist ein Pedalo.)
+- «Mini Uhr isch so exklusiv, die lauft nume a Fiirtäg.» (Sie steht still.)
+- «De Koffer? Nume für mini Visitechärtli!» (Er springt auf, drin liegt ein Sandwich.)
 
 ### New step
 
@@ -113,5 +114,4 @@ The three questions are in the [requirements](../software-requirements-specifica
 
 | # | Question | Proposal |
 |---:|---|---|
-| 0 | Are the lines of the sales guy and Jakob right? | Adrian reads them before the voices are made (package 3) |
 | 1 | Can you take photos of the Audimax and the foyer, for example at a public event? | Yes, the list of spots is at the end of the source file. Until then the estimates apply |

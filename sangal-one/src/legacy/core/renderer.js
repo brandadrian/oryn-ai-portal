@@ -1,54 +1,43 @@
-// SANGAL ONE · Szene, Kamera, Licht, Hilfsfunktionen und Grundmaterialien
-import { loadPicture } from '../../world/rendering/picture-loader';
+// SANGAL ONE · Scene, camera, light and the surfaces of the city. Former names for world/rendering/ and world/city/
+import { BoxGeometry, RepeatWrapping, Scene } from 'three';
+import { CITY_SEED, createRandom } from '../../shared/random';
+import { CityBatch } from '../../world/building-kit/city-batch';
+import { addSky, createCitySurfaces } from '../../world/city/city-surfaces';
 import { addGrain, paintTexture } from '../../world/rendering/canvas-texture';
 import { createSurface } from '../../world/rendering/materials';
 import { addMesh } from '../../world/rendering/meshes';
-import { CityBatch } from '../../world/building-kit/city-batch';
-import { CITY_SEED, createRandom } from '../../shared/random';
-import * as T from 'three';
-import { game } from './state.js';
-import { DETAIL } from './quality/levels.js';
+import { loadPicture } from '../../world/rendering/picture-loader';
+import {
+  addLights,
+  createCamera,
+  createRenderer,
+  fitCamera,
+  resizeRenderer,
+} from '../../world/rendering/view';
 import { images } from './assets.js';
+import { DETAIL } from './quality/levels.js';
+import { game } from './state.js';
 
-export let S,
-  C,
-  R,
-  sin,
-  cos,
-  hypot,
-  atan2,
-  sky,
-  sun,
-  stone,
-  floor,
-  grass,
-  street,
-  roof,
-  loader,
-  abbeyPaving,
-  square,
-  cube,
-  signs,
-  cells,
-  shade;
-export const PI = Math.PI;
+export let S, C, R, sky, sun, cube;
+export let stone, grass, street, roof, abbeyPaving;
+export const { PI, sin, cos, hypot, atan2 } = Math;
 export const rand = createRandom(CITY_SEED);
-export const pick = (a) => a[Math.floor(rand() * a.length)];
+export const pick = (items) => items[Math.floor(rand() * items.length)];
 // keepCanvas: for pictures that are painted again later
-export const tex = (w, h, fn, keepCanvas = false) => paintTexture(w, h, fn, { keepCanvas });
-export const grain = (g, k) => addGrain(g, k, rand);
+export const tex = (width, height, paint, keepCanvas = false) =>
+  paintTexture(width, height, paint, { keepCanvas });
+export const grain = (context, strength) => addGrain(context, strength, rand);
 export const mat = (map, color) => createSurface(map, color);
-export function mesh(geo, m, x = 0, y = 0, z = 0, parent = S) {
-  return addMesh(parent, geo, m, [x, y, z]);
-}
-export function picture(n) {
-  let t = loadPicture(images[n], {
+export const mesh = (body, material, x = 0, y = 0, z = 0, parent = S) =>
+  addMesh(parent, body, material, [x, y, z]);
+export function picture(name) {
+  const texture = loadPicture(images[name], {
     maxWidth: DETAIL.picture,
     onLoad: () => (R.shadowMap.needsUpdate = true),
   });
-  t.wrapS = t.wrapT = T.RepeatWrapping;
-  t.anisotropy = DETAIL.sharp;
-  return t;
+  texture.wrapS = texture.wrapT = RepeatWrapping;
+  texture.anisotropy = DETAIL.sharp;
+  return texture;
 }
 // Former names for world/building-kit/city-batch.ts
 export const tri = (m, a, b, c, uvs) => game.batch.triangle(m, [a, b, c], uvs);
@@ -56,171 +45,21 @@ export const quad = (m, a, b, c, d, w, h) => game.batch.quad(m, [a, b, c, d], w,
 export const fill = (p, y, m) => game.batch.area(m, p, y);
 export const box = (x, y, z, w, h, d, color, a = 0, geo = cube) =>
   game.batch.box([x, y, z], [w, h, d], color, a, geo);
+
 export function setup() {
-  S = new T.Scene();
-  C = new T.PerspectiveCamera(70, 1, 0.14, 1050);
-  R = new T.WebGLRenderer({ antialias: true });
-  ({ sin, cos, hypot, atan2 } = Math);
+  S = new Scene();
+  C = createCamera();
+  R = createRenderer(DETAIL);
   R.domElement.id = 'game';
   document.body.append(R.domElement);
   window.onresize = () => {
-    C.aspect = innerWidth / innerHeight;
-    C.updateProjectionMatrix();
-    R.setPixelRatio(Math.min(DETAIL.pixels, window.devicePixelRatio));
-    R.setSize(innerWidth, innerHeight);
+    fitCamera(C);
+    resizeRenderer(R, DETAIL.pixels);
   };
   window.onresize();
-  sky = mesh(
-    new T.SphereGeometry(870, 48, 36),
-    new T.MeshBasicMaterial({
-      side: T.BackSide,
-      map: tex(2048, 1024, (g, f) => {
-        let grad = g.createLinearGradient(0, 130, 0, 525);
-        grad.addColorStop(0, '#285891');
-        grad.addColorStop(0.68, '#90b9de');
-        grad.addColorStop(1, '#fff3dc');
-        f(0, 0, 2048, 1024, grad);
-        for (let i = 0; i < 80; i++) {
-          let x = rand() * 2048,
-            y = rand() * 360 + 130;
-          for (let j = 0; j < 90; j++) {
-            let a = x + rand() * 160,
-              b = y + rand() * 24,
-              r = rand() * 45 + 4,
-              l = g.createRadialGradient(a, b, 0, a, b, r);
-            l.addColorStop(0, '#fffdf524');
-            l.addColorStop(1, '#ffffff00');
-            f(a - r, b - r, r * 2, r * 2, l);
-          }
-        }
-      }),
-    }),
-  );
-  sky.castShadow = false;
-  S.fog = new T.FogExp2(0xe7e3dc, 0.0034);
-  sky.material.fog = false;
-  S.add(new T.HemisphereLight(0xe3ecff, 0xeadcc6, 1.65));
-  sun = new T.DirectionalLight(0xfff0de, 2.42);
-  S.add(sun, sun.target);
-  sun.castShadow = true;
-  R.shadowMap.enabled = true;
-  R.shadowMap.type = DETAIL.soft ? T.PCFSoftShadowMap : T.PCFShadowMap;
-  R.shadowMap.autoUpdate = false;
-  sun.shadow.mapSize.setScalar(DETAIL.shadow);
-  Object.assign(sun.shadow.camera, { left: -100, right: 100, top: 100, bottom: -100, far: 400 });
-  sun.shadow.camera.updateProjectionMatrix();
-  sun.shadow.normalBias = DETAIL.bias;
-  sun.shadow.bias = -0.00012;
-  stone = mat(
-    tex(512, 512, (g, f) => {
-      f(0, 0, 512, 512, '#827a70');
-      for (let y = 0; y < 32; y++)
-        for (let x = -1; x < 24; x++) {
-          let v = 155 + rand() * 48;
-          f(
-            ((x + (y % 2) * 0.5) * 512) / 24,
-            y * 16,
-            20.3,
-            15,
-            'rgb(' + v + ',' + (v - 6) + ',' + (v - 15) + ')',
-          );
-        }
-      grain(g, 52);
-    }),
-  );
-  stone.map.repeat.set(330, 330);
-  floor = mesh(new T.PlaneGeometry(1600, 1600), stone, -200, -0.025);
-  floor.rotation.x = -PI / 2;
-  floor.castShadow = false;
-  grass = mat(
-    tex(512, 512, (g, f) => {
-      f(0, 0, 512, 512, '#91a74e');
-      grain(g, 98);
-    }),
-  );
-  street = mat(
-    tex(256, 256, (g, f) => {
-      f(0, 0, 256, 256, '#686662');
-      grain(g, 48);
-    }),
-  );
-  roof = mat(
-    tex(256, 256, (g, f) => {
-      for (let y = 0; y < 16; y++)
-        for (let x = 0; x < 16; x++) {
-          f(16 * x, 16 * y, 16, 16, pick(['#904b35', '#854430', '#894c38', '#874936']));
-          f(16 * x, 16 * y, 16, 2, '#432818');
-        }
-      grain(g, 30);
-    }),
-  );
-  loader = new T.TextureLoader();
-  sky.material.map = picture('sky');
-  sky.rotation.y = 2.6;
-  stone.map = picture('patterned_cobblestone');
-  stone.map.repeat.set(548, 548);
-  stone.color.setRGB(2, 2.03, 2.08);
-  stone.normalMap = picture('patterned_cobblestone-n');
-  stone.normalMap.colorSpace = T.NoColorSpace;
-  stone.normalMap.repeat.copy(stone.map.repeat);
-  stone.normalScale.set(0.48, 0.48);
-  stone.roughness = 0.76;
-  grass.map = picture('leafy_grass');
-  grass.color.setRGB(0.74, 1.42, 0.58);
-  abbeyPaving = mat(picture('cobblestone_square'));
-  abbeyPaving.normalMap = picture('cobblestone_square-n');
-  abbeyPaving.normalMap.colorSpace = T.NoColorSpace;
-  abbeyPaving.normalScale.set(0.54, 0.54);
-  square = mesh(new T.PlaneGeometry(199, 85), abbeyPaving, 19, -0.012, 112);
-  abbeyPaving.color.setRGB(1.23, 1.2, 1.16);
-  square.rotation.x = -Math.PI / 2;
-  square.castShadow = false;
-  abbeyPaving.map.repeat.set(94, 40);
-  abbeyPaving.normalMap.repeat.set(94, 40);
-  roof.map = picture('roof_tiles_14');
-  roof.color.set(0xdf9c7a);
-  cube = new T.BoxGeometry();
+  sky = addSky(S, picture);
+  sun = addLights(S, DETAIL);
+  ({ paving: stone, grass, street, roof, abbeyPaving } = createCitySurfaces(rand, picture));
+  cube = new BoxGeometry();
   game.batch = new CityBatch(cube);
-  signs = [
-    'CAFÉ',
-    'BOUTIQUE',
-    'U H R E N',
-    'BÄCKEREI',
-    'ATELIER',
-    'BÜCHER',
-    'TEXTIL',
-    'APOTHEKE',
-    'CHOCOLATERIE',
-    'KONDITOREI',
-    'KAFFEEHAUS',
-    'BRASSERIE',
-  ].map((n, i) =>
-    mat(
-      tex(512, 64, (g, f) => {
-        f(0, 0, 512, 64, ['#273334', '#452933', '#2d373b', '#233f36'][i % 4]);
-        g.fillStyle = '#fff2d3';
-        g.font = 'bold 32px Georgia';
-        g.textAlign = 'center';
-        g.fillText(n, 256, 44);
-      }),
-    ),
-  );
-  cells = Array.from({ length: 8 }, (_, i) => [
-    (i % 4) * 0.25 + 0.004,
-    i < 4 ? 0.005 : 0.507,
-    ((i % 4) + 1) * 0.25 - 0.004,
-    i < 4 ? 0.493 : 0.995,
-  ]);
-  shade = mat(
-    tex(64, 128, (g, f) => {
-      let k = g.createLinearGradient(0, 0, 0, 128);
-      k.addColorStop(0, '#1c141000');
-      k.addColorStop(0.65, '#21171222');
-      k.addColorStop(1, '#20171498');
-      f(0, 0, 64, 128, k);
-    }),
-  );
-  shade.transparent = true;
-  shade.depthWrite = false;
-  shade.map.wrapT = T.ClampToEdgeWrapping;
 }

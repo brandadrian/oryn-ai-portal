@@ -1,0 +1,73 @@
+import { TorusGeometry } from 'three';
+import { createRandom } from '../../../shared/random';
+import type { PartTaker } from './part-collector';
+import type { FigureShapes } from './shapes';
+import { createHairShell, type HairLook } from './skull';
+
+/** Start of the curls, another value moves every lock. */
+const CURL_SEED = 7;
+const CURL_TONES = [0x2f2e30, 0x3c3b3d, 0x4b4a4c, 0x5d5c5e, 0x737274];
+const TEMPLE_TONES = [0x8d8c8e, 0x777678, 0xa3a2a4];
+/** Turn between two neighbours of a spiral that covers a ball evenly. */
+const GOLDEN_ANGLE = 2.39996;
+
+const HAIR: HairLook = {
+  color: 0x343335,
+  grey: 0x6b6a6c,
+  line: (x, z) => {
+    if (z > 0.1) return 0.5 + 0.2 * z - 0.12 * Math.abs(x);
+    return z > -0.3 ? -0.05 : -0.5;
+  },
+  thickness: 0.1,
+};
+
+/** A wide, slightly crooked mouth with a toothpick, folds beside the nose and grey curls. */
+export function addSabaFeatures(head: PartTaker, shapes: FigureShapes): void {
+  const { ball, rod } = shapes;
+  for (let i = -4; i <= 4; i++)
+    head.add(
+      ball,
+      0x8a4a40,
+      [i * 0.0092 + 0.004, -0.068 + i * i * 0.00075 + i * 0.0006, 0.117 - i * i * 0.0008],
+      [0.0125, 0.0075, 0.012],
+    );
+  head.add(ball, 0xbe7767, [0.003, -0.0735, 0.115], [0.042, 0.011, 0.016]);
+  head.add(rod(0.0016, 0.0011, 0.085), 0xe9d3a0, [-0.05, -0.066, 0.142], undefined, {
+    turn: [1.25, 0, 0.72],
+  });
+  for (const side of [-1, 1])
+    head.add(ball, 0xbd8463, [side * 0.041, -0.046, 0.109], [0.007, 0.042, 0.012], {
+      turn: [0.1, 0, side * 0.42],
+    });
+  head.add(createHairShell(shapes.createFineBall(), HAIR), 0, [0, 0, 0]);
+  addCurls(head, shapes.isFine);
+}
+
+/** Face and neck stay free. */
+const isBare = (x: number, y: number, z: number): boolean =>
+  (z > 0.16 && y < 0.36 + z * 0.1) || (y < -0.3 && z > -0.25) || (Math.abs(x) > 0.75 && y < -0.1 && z > -0.2);
+
+/** Many small rings all around the head, brighter at the temples. */
+function addCurls(head: PartTaker, isFine: boolean): void {
+  const random = createRandom(CURL_SEED);
+  const curl = new TorusGeometry(0.0088, 0.0056, isFine ? 5 : 3, isFine ? 8 : 5);
+  const count = isFine ? 900 : 330;
+  for (let i = 0; i < count; i++) {
+    const y = 1 - ((i + 0.5) / count) * 1.62;
+    const angle = i * GOLDEN_ANGLE;
+    const radius = Math.sqrt(Math.max(0, 1 - y * y));
+    const x = Math.sin(angle) * radius;
+    const z = Math.cos(angle) * radius;
+    if (isBare(x, y, z)) continue;
+    const away = 1.02 + random() * 0.12;
+    const isTemple = Math.abs(x) > 0.72 && y < 0.35;
+    const tone = isTemple ? TEMPLE_TONES[i % 3] : CURL_TONES[Math.floor(random() * CURL_TONES.length)];
+    head.add(
+      curl,
+      tone ?? 0,
+      [x * 0.142 * away, 0.054 + y * 0.137 * away, -0.026 + z * 0.139 * away],
+      [1.1 + random() * 0.5, 1.1 + random() * 0.5, 1.3],
+      { turn: [random() * 3, random() * 3, random() * 3] },
+    );
+  }
+}

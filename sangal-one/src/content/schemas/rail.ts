@@ -49,6 +49,11 @@ export const rail = z.strictObject({
       noRoom: text,
       mapEnd: text,
       left: text,
+      /** Help line while riding, with {view} */
+      helpRiding: text,
+      viewOutside: text,
+      viewFront: text,
+      helpBoard: text,
     }),
     lastStops: z.tuple([text, text]),
     platformSides: z.record(text, pair),

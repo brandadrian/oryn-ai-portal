@@ -1,0 +1,14 @@
+{
+  "source": "Measured outlines in the tiles, these places were looked at on photos",
+  "stoneShores": [{ "east": 640, "reach": 130, "level": 101 }],
+  "withoutShore": [
+    [703, 360, 2.6],
+    [706, 363, 2.6],
+    [709, 366, 2.6],
+    [712, 369.5, 2.6],
+    [714.5, 373.5, 2.6],
+    [716, 378, 2.6],
+    [717.5, 382, 2.6],
+    [718.5, 386, 2.4]
+  ]
+}

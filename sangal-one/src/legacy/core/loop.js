@@ -16,6 +16,7 @@ import { coreShown, districtStep, districtStreet, inCore } from '../city/distric
 import { districtLife } from '../traffic/district-life.js';
 import { railwayStep } from '../traffic/railway.js';
 import { moveHero, placeCamera } from '../ui/camera.js';
+import { playerPhone } from '../people/called-people.js';
 import { mustard } from '../people/mustard/mustard.js';
 import { facadeDetail } from '../city/facades.js';
 import { roads } from './parts.js';
@@ -90,6 +91,7 @@ export function step(now) {
   moveHero(dt, hypot(game.x - fromX, game.z - fromZ), starting || move < 0 ? PI : -walkTurn);
   game.heroStep(dt);
   mustard.update(dt);
+  playerPhone?.update(dt);
   placeCamera(dt, now - lastLook < 1500);
   if (starting) startCamera(now);
   if (hypot(game.x - game.sx, game.z - game.sz) > 42) {

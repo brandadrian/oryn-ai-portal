@@ -60,6 +60,7 @@ export function setup() {
                 ['Kleine Karte', 'grosse Karte öffnen, Ort antippen und hinspringen'],
                 ['Hotspots', 'bekannte Orte'],
                 ['Ton', 'ein- und ausschalten'],
+                ['Telefon', 'jemanden anrufen, Aufträge'],
                 ['Zahnrad', 'Einstellungen, Startort und Figur'],
               ],
             ],
@@ -103,6 +104,7 @@ export function setup() {
                 ['L', 'Hotspots'],
                 ['1 – 9', 'Altstadttour'],
                 ['N', 'Ton ein und aus'],
+                ['C', 'Telefon: Pfeiltasten, Enter, Rücktaste'],
                 ['O', 'Einstellungen'],
                 ['R', 'Startort und Figur wählen'],
                 ['I', 'diese Übersicht'],
@@ -124,7 +126,7 @@ export function setup() {
             '</dl></article>',
         )
         .join('') +
-      '</div><article id=credits><h3>Nachweise</h3><p>Strassen und Orte: © <a href="https://www.openstreetmap.org/copyright" target=_blank rel=noopener>OpenStreetMap-Mitwirkende</a>, ODbL. Gelände, Gebäudeformen und Baumstandorte: © swisstopo. Laternen und Brunnen: Stadt St.Gallen, CC BY. Standorte der Scooter: sharedmobility.ch, Bundesamt für Energie.</p><p>Oberflächen und Himmel: Poly Haven, CC0 (Leafy Grass, Patterned Cobblestone, Cobblestone Square, Roof Tiles 14, Kloofendal 48d Partly Cloudy PureSky).</p><p>Die Fassaden sind im Spiel gebaut und frei nach der Stadt gestaltet. Bäume, Marktware und Gesichter der Passanten sind KI-generierte Bilder. Musik und Geräusche entstehen im Spiel. Die Stimmen sind computererzeugt mit Piper und frei lizenzierten Sprachmodellen (Thorsten-Voice und Kerstin, CC0; LJ Speech, gemeinfrei).</p><p>Die Dame am Rednerpult der Universität ist eine freundliche Parodie auf Magdalena Martullo-Blocher; die Stimme ist computererzeugt und nicht ihre. Alle anderen Figuren sind erfunden.</p></article>';
+      '</div><article id=credits><h3>Nachweise</h3><p>Strassen und Orte: © <a href="https://www.openstreetmap.org/copyright" target=_blank rel=noopener>OpenStreetMap-Mitwirkende</a>, ODbL. Gelände, Gebäudeformen und Baumstandorte: © swisstopo. Laternen und Brunnen: Stadt St.Gallen, CC BY. Standorte der Scooter: sharedmobility.ch, Bundesamt für Energie.</p><p>Oberflächen und Himmel: Poly Haven, CC0 (Leafy Grass, Patterned Cobblestone, Cobblestone Square, Roof Tiles 14, Kloofendal 48d Partly Cloudy PureSky).</p><p>Die Fassaden sind im Spiel gebaut und frei nach der Stadt gestaltet. Bäume, Marktware und Gesichter der Passanten sind KI-generierte Bilder. Musik und Geräusche entstehen im Spiel. Die Stimmen sind computererzeugt mit Piper und frei lizenzierten Sprachmodellen (Thorsten-Voice und Kerstin, CC0; LJ Speech, gemeinfrei).</p><p>Beat Breu, den man anrufen kann, ist eine freundliche Parodie auf den Radrennfahrer. Seine Sätze sind erfunden, seine Stimme ist nicht nachgeahmt.</p><p>Die Dame am Rednerpult der Universität ist eine freundliche Parodie auf Magdalena Martullo-Blocher; die Stimme ist computererzeugt und nicht ihre. Alle anderen Figuren sind erfunden.</p></article>';
     infoTrigger.id = 'infoTrigger';
     infoTrigger.textContent = 'i';
     infoTrigger.title = 'Steuerung und Nachweise';

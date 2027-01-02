@@ -4,8 +4,9 @@ import voices from '../../content/voices.json';
 import scooters from '../../content/scooters.json';
 import multergasse from '../../content/multergasse.json';
 import neumarkt from '../../content/neumarkt.json';
+import phone from '../../content/phone.json';
 
-export const content = { mustard, voices, scooters, multergasse, neumarkt };
+export const content = { mustard, voices, scooters, multergasse, neumarkt, phone };
 export let data;
 export let measured;
 

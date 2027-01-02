@@ -1,8 +1,8 @@
 # plan-010: Nicer details with pictures and models
 
-Status: Draft, waits for Adrian's confirmation of [FR-089](../software-requirements-specification.md#proposed-fr-089) and [ADR 0021](../adr/0021-models-with-picture-textures.md).
+Status: **Confirmed** by Adrian on 2 January 2027, together with [FR-089](../software-requirements-specification.md#proposed-fr-089) and [ADR 0021](../adr/0021-models-with-picture-textures.md).
 
-Starts after the conversion of [plan-005](plan-005-code-structure.md), the mission «Probetraining im Espenmoos» and [plan-007](plan-007-hsg-audimax.md). It builds the shapes for [plan-009](https://github.com/brandadrian/oryn-ai-portal/pull/39), which is adjusted once this is confirmed.
+Starts after the conversion of [plan-005](plan-005-code-structure.md), the mission «Probetraining im Espenmoos» and [plan-007](plan-007-hsg-audimax.md). It builds the shapes for [plan-009](https://github.com/brandadrian/oryn-ai-portal/pull/39), which is adjusted to this.
 
 ## Pictures or real shape
 

@@ -172,7 +172,7 @@ Nothing here is built before Adrian has confirmed it. Each one has its own statu
 
 ### <a id="proposed-fr-089"></a>FR-089 Nicer details with pictures and models
 
-Status: **Proposed** on 2 January 2027. Order of work in [plan-010](plan/plan-010-models-and-pictures.md), decision in [ADR 0021](adr/0021-models-with-picture-textures.md).
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-010](plan/plan-010-models-and-pictures.md), decision in [ADR 0021](adr/0021-models-with-picture-textures.md).
 
 Why: buses, people and other details should look better and be easy to add. Today they are made of plain coloured shapes in the program. The detail comes mainly from pictures. What buses and trains must look like is in FR-087 and FR-088 ([pull request 39](https://github.com/brandadrian/oryn-ai-portal/pull/39)), the figures are described in [pull request 32](https://github.com/brandadrian/oryn-ai-portal/pull/32). This requirement only says how they are built in.
 
@@ -191,7 +191,9 @@ Not part of this: gameplay, map, traffic rules, missions, and photos on the fron
 
 ### Open questions for FR-089
 
-| # | Question | Proposal |
+Decided by Adrian on 2 January 2027 as proposed.
+
+| # | Question | Decision |
 |---:|---|---|
 | 1 | Does «mainly with pictures» mean: simple clean shapes, with the details painted on them as pictures? | Yes. Shape stays real where pictures cannot do it: outline, glass, interior, wheels, collectors, arms and legs |
 | 2 | Where do the pictures come from? | Own photos of Adrian for the buses, painted by a script where no photo exists, CC0 for people |

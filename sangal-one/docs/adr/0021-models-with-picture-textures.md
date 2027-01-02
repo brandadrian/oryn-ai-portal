@@ -1,7 +1,7 @@
 # 0021 - Models with picture textures
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2027-01-02

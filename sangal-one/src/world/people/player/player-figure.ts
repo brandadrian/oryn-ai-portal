@@ -9,7 +9,7 @@ import { addSabaFeatures, addSabaModelFeatures } from './saba-head';
 import { createFigureShapes, type FigureShapes, type Ring } from './shapes';
 import { createSkull } from './skull';
 import { addTorso } from './torso';
-import { addUeliFeatures } from './ueli-head';
+import { addUeliFeatures, addUeliModelFeatures } from './ueli-head';
 
 export interface PlayerFigure {
   /** Everything that goes into the group of the player. */
@@ -57,7 +57,7 @@ export function createHeadFeatures(kit: PlayerFigureKit, id: CharacterId): Group
   const group = new Group();
   const parts = new PartCollector(kit.materials.plain);
   if (id === 'saba') addSabaModelFeatures(parts, kit.shapes);
-  else FEATURES[id](parts, kit);
+  else addUeliModelFeatures(parts, kit.shapes, kit.materials.shiny);
   parts.build(group);
   return group;
 }

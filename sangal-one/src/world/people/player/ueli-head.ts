@@ -36,6 +36,14 @@ export function addUeliFeatures(head: PartTaker, shapes: FigureShapes, shiny: Ma
   addGlasses(head, shapes, shiny);
 }
 
+/** Glasses and moustache for the modelled head, which has hair and a mouth of its own. */
+export function addUeliModelFeatures(head: PartTaker, shapes: FigureShapes, shiny: Material): void {
+  for (const side of [-1, 1]) addHalfMoustache(head, shapes.ball, side);
+  // Closes the gap under the nose
+  head.add(shapes.ball, MOUSTACHE_TONES[0] ?? 0, [0, -0.047, 0.128], [0.03, 0.02, 0.024]);
+  addGlasses(head, shapes, shiny);
+}
+
 function addHalfMoustache(head: PartTaker, ball: BufferGeometry, side: number): void {
   for (let i = 0; i < MOUSTACHE_STRANDS; i++) {
     const out = i / (MOUSTACHE_STRANDS - 1);

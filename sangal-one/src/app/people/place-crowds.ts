@@ -64,11 +64,11 @@ export class PlaceCrowds {
     const count = crowdOf(place, numberAt(place, level), passingBy(passerGroups, place));
     const plan = planCrowd(place, count, this.world.isFreeAround(place), random);
     for (const walk of plan.walks) this.#add(walk, random);
-    for (const spot of plan.standing) {
+    for (const [number, spot] of plan.standing.entries()) {
       const person = this.#stand(spot, random);
       if (!place.glass) continue;
       person.holdsGlass = true;
-      person.group.add(createGlass());
+      person.group.add(createGlass(number));
     }
     for (const spot of plan.sitting) this.#stand(spot, random).sits = true;
     this.#benches.set(

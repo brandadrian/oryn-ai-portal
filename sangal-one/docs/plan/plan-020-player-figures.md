@@ -8,7 +8,7 @@ Goal: both figures can be compared next to the new people. Done when Adrian like
 
 | Spec | Package | Claude | Local model | Status |
 |---|---|---|---|---|
-| FR-125 1-4 | `saba` and `ueli` in `tools/models/build_people.py`: build, height, clothes, hair; toothpick, moustache, glasses | Opus | none | Done; the heads follow the better heads of FR-111 |
+| FR-125 1-4 | `saba` and `ueli` in `tools/models/build_people.py`: build, height, clothes, hair; toothpick, moustache, glasses | Opus | none | Done |
 | FR-125 5-7 | The player figure uses `src/world/people/model-person.ts` for walking, running, bike, scooter, riding along and punch, with today's figure as fallback (`world/people/player/model-figure.ts` copies its joints) | Opus | none | Done |
 
 ## Stage 2: switch on

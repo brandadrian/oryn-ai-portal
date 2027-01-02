@@ -19,14 +19,13 @@ const base = z.strictObject({ id, hint: text, place: id });
 const step = z.discriminatedUnion('type', [
   /** Done within `radius` metres of the place */
   base.extend({ type: z.literal('goTo'), radius: z.number().positive() }),
-  /** Done after `goal` hits. After `tries` the next round begins, the hits stay. */
+  /** Done after `goal` hits */
   base.extend({
     type: z.literal('miniGame'),
     /** Name of a short game that is connected with the missions, so far only `football` */
     game: id,
-    tries: count,
     goal: count,
-    /** Shown while playing, with {hits}, {tries} and {of} */
+    /** Shown while playing, with {hits} and {goal} */
     score: text,
   }),
 ]);

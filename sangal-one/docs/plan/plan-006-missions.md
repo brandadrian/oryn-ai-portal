@@ -168,19 +168,19 @@ A unit test also checks what the schema cannot express: every place and figure e
 
 | Part | File |
 |---|---|
-| Title, sentences, places, number of passes and goals | `src/content/2027/missions.json`, `football.json` |
+| Title, sentences, places, number of goals | `src/content/2027/missions.json`, `football.json` |
 | State of the missions, steps `goTo` and `miniGame` | `src/domain/missions/mission-log.ts` |
-| Question at the pitch, training with one button | `src/domain/football/`, `src/app/football/training-feature.ts` |
-| App «Aufträge», sign at the top, button «Schiessen» | `src/ui/phone/jobs-view.ts`, `src/ui/missions/`, `src/ui/football/` |
+| Question at the pitch, fixed view to aim and shoot | `src/domain/football/`, `src/app/football/{training-feature,shooting-round}.ts`, `src/ui/football/shooting-screen.ts` |
+| App «Aufträge», sign at the top | `src/ui/phone/jobs-view.ts`, `src/ui/missions/` |
 | Light column | `src/world/missions/signpost.ts` |
 | Progress after a reload | `src/app/missions/mission-memory.ts`, in the storage of the browser |
 
-Only these two kinds of steps exist. The schema below is the proposal for the others. Differences: a game has `tries` per round, `goal` and the text `score`, and a place has `direct`, the spot for «Direkt hin».
+Only these two kinds of steps exist. The schema below is the proposal for the others. Differences: a game has `goal` and the text `score`, and a place has `direct`, the spot for «Direkt hin».
 
 | Requirement | Test | Result |
 |---|---|---|
-| FR-070 1 to 3, 7 to 9 | `tools/test.sh football` | Passed on PC and emulated phone |
-| FR-070 4 to 6 | `tests/unit/football.test.ts`, 1000 shots | Passed, about every second shot is a goal |
+| FR-070 1 to 3, 6 to 10 | `tools/test.sh football`, also upright | Passed on PC and emulated phone |
+| FR-070 2, 4 to 6 | `tests/unit/football.test.ts`, 1000 shots | Passed, 50 to 75 % of the shots are goals, the corners are the best |
 | FR-082 1 to 8 | `tools/test.sh missions` | Passed on PC and emulated phone |
 | FR-082 5, 9 | `tests/unit/missions.test.ts` with an invented mission | Passed |
 
@@ -238,7 +238,7 @@ A mission only arrives when everything it needs is in the game. Until then it is
 
 - **Camera:** an app of the phone. It shows the view of the player with a frame and a shutter button. The last 12 photos stay on the device and can be deleted. The start of the landing makes the phone vibrate, so nobody misses it. If the photo fails, the Rega comes again after a minute.
 - **Roof:** the lift in the entrance hall leads to a viewing place at the edge. The landing place itself stays closed.
-- **Espenmoos:** aim with mouse or finger, hold for power, release. Zellweger and Barnetta are friendly parodies, marked in the info menu, with a plain face and a neutral voice. Their lines are harmless and only about football. They are built with [FR-070](../software-requirements-specification.md#fr-070).
+- **Espenmoos:** fixed view, aim with mouse, arrow keys or finger, one press shoots. Zellweger and Barnetta are friendly parodies, marked in the info menu, with a plain face and a neutral voice. Their lines are harmless and only about football. They are built with [FR-070](../software-requirements-specification.md#fr-070).
 
 ### Ziitreis 1910
 

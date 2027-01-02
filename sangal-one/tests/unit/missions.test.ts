@@ -32,9 +32,8 @@ const invented = schema.parse({
           hint: 'Triff!',
           place: 'wall',
           game: 'football',
-          tries: 2,
           goal: 2,
-          score: '{hits} Träffer, {tries}/{of}',
+          score: '{hits}/{goal} Träffer',
         },
       ],
       completion: 'Super!',
@@ -60,7 +59,7 @@ test('a mission starts open, runs after the start and can be stopped at no cost'
   expect(log.target).toBeNull();
 });
 
-test('the training is done after three goals, a missed round loses nothing', () => {
+test('the training is done after three goals, misses cost nothing', () => {
   const { log, kept } = createLog();
   const mission = log.missionWith('football');
   if (!mission) throw new Error('No mission');
@@ -68,12 +67,9 @@ test('the training is done after three goals, a missed round loses nothing', () 
   expect(log.arrive(FAR)).toBe(false);
   expect(log.scoreText('football')).toBeNull();
   expect(log.arrive(real.places.espenmoos ?? FAR)).toBe(true);
-  for (let pass = 1; pass <= 5; pass++) log.countTry('football');
   log.countHit('football');
   log.countHit('football');
-  expect(log.scoreText('football')).toBe('2 Tore, 5 von 5 Zuspiel');
-  log.countTry('football');
-  expect(log.scoreText('football')).toBe('2 Tore, 1 von 5 Zuspiel');
+  expect(log.scoreText('football')).toBe('2 von 3 Goal');
   expect(log.countHit('football')).toBe(mission);
   expect(log.stateOf(mission)).toBe('done');
   expect(kept.at(-1)).toEqual({ done: [mission.id], running: null });
@@ -97,9 +93,8 @@ test('an invented mission of the same kinds of steps runs without program code',
   expect(log.target?.name).toBe('Muur');
   expect(log.countHit('football')).toBeNull();
   expect(log.arrive({ x: 195, z: 0 })).toBe(true);
-  log.countTry('football');
   log.countHit('football');
-  expect(log.scoreText('football')).toBe('1 Träffer, 1/2');
+  expect(log.scoreText('football')).toBe('1/2 Träffer');
   expect(log.countHit('football')?.completion).toBe('Super!');
 });
 

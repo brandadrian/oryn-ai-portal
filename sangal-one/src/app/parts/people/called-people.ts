@@ -134,7 +134,7 @@ export function setup(): void {
       isDriving: game.drive,
       isUnderground: Boolean((parts.decks.levelOn as { under?: boolean } | null)?.under),
     }),
-    isPaused: isAnyWindowOpen,
+    isPaused: () => isAnyWindowOpen() || parts.footballTraining.isShooting(),
     groundAt: (x, z) => game.ground(x, z),
     clearanceAt: (x, z) => (parts.player.hit(x, z) ? 0 : parts.traffic.gapAt(x, z)),
     vehicleDistance,

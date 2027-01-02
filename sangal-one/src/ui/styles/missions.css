@@ -32,59 +32,84 @@
   display: grid;
 }
 
-/* The one button of the training */
-#shoot {
+/* Aiming and shooting from the fixed view: nothing else is on the screen */
+html.training
+  :is(
+    header,
+    aside,
+    footer,
+    #help,
+    #tc,
+    #phone,
+    #phoneTrigger,
+    #soundTrigger,
+    #settingsTrigger,
+    #guideTrigger,
+    #infoTrigger,
+    #busLine,
+    #placeCard
+  ) {
+  display: none !important;
+}
+#shooting {
   position: fixed;
-  left: 66%;
-  bottom: calc(11vh + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 20px 40px;
-  font: 800 22px Arial;
-  color: #102022;
-  background: #cafa76;
-  border: 3px solid #102022;
-  border-radius: 40px;
-  box-shadow: 0 6px 24px #0008;
-  z-index: 6;
-  cursor: pointer;
+  inset: 0;
+  z-index: 7;
+  cursor: none;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
-#shoot[hidden] {
+#shooting[hidden] {
   display: none;
 }
-#shoot kbd {
-  order: 1;
-  padding: 3px 22px;
-  font: 700 12px Arial;
-  color: #fff;
-  background: #102022;
-  border-radius: 6px;
-}
-html.touch #shoot {
-  left: calc(16px + env(safe-area-inset-left));
+#shooting button {
+  position: absolute;
+  right: calc(18px + env(safe-area-inset-right));
   bottom: calc(18px + env(safe-area-inset-bottom));
-  transform: none;
-  width: 112px;
-  height: 112px;
-  padding: 0;
-  place-content: center;
-  font-size: 17px;
-  border-radius: 50%;
+  padding: 13px 24px;
+  font: 700 15px Arial;
+  color: #fff;
+  background: #102022e6;
+  border: 1px solid #ffffff60;
+  border-radius: 24px;
+  cursor: pointer;
 }
-html.touch #shoot kbd,
-html.touch.training #tc .btns {
-  display: none;
+#shooting p {
+  position: absolute;
+  left: calc(18px + env(safe-area-inset-left));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  margin: 0;
+  padding: 13px 0;
+  font: 600 15px Arial;
+  text-shadow: 0 1px 4px #000c;
+  pointer-events: none;
 }
-@media (orientation: portrait) {
-  html.touch #shoot {
-    bottom: calc(46px + env(safe-area-inset-bottom));
-  }
+#shooting .result {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  transform: translate(-50%, -50%) scale(0.7);
+  font: italic 1000 clamp(52px, 11vmin, 110px) Arial;
+  text-shadow: 0 4px 24px #000a;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
 }
-#big:not([hidden]) ~ :is(#shoot, #mission) {
+#shooting .result.on {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+html.training #mission {
+  font-size: clamp(26px, 5vmin, 40px);
+  font-weight: 800;
+  max-width: 92vw;
+  padding: 12px 28px;
+  white-space: nowrap;
+}
+#big:not([hidden]) ~ #mission {
   display: none;
 }
 

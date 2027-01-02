@@ -3,7 +3,6 @@ import { TrainingTalk } from '../../src/app/football/training-talk';
 import football from '../../src/content/2027/football.json';
 import { football as schema } from '../../src/content/schemas/football';
 import voices from '../../src/content/2027/voices.json';
-import { aimShot } from '../../src/domain/football/aim';
 import {
   Ball,
   BALL_RADIUS,
@@ -13,6 +12,7 @@ import {
 } from '../../src/domain/football/ball';
 import { GOAL, isInsideGoal, touchGoal, type GoalContact } from '../../src/domain/football/goal-frame';
 import { PitchFrame } from '../../src/domain/football/pitch-frame';
+import { placeInGoal, shootingView } from '../../src/domain/football/shooting-view';
 import { Training, type TrainingEvent } from '../../src/domain/football/training';
 
 const FRAME = 1 / 60;
@@ -95,31 +95,55 @@ describe('the goal', () => {
   });
 });
 
-describe('aiming', () => {
-  const from = { x: 4, z: 12 };
-  it('follows the eyes of the player', () => {
-    const direction = Math.atan2(-2 - from.x, -from.z);
-    const target = aimShot({ ...from, direction, pace: 0 }, from, () => 0.5);
-    expect(target.x).toBeCloseTo(-2);
-  });
+describe('the fixed view', () => {
+  const ball = content.shotFrom;
+  const ASPECTS = { pc: 1920 / 1080, upright: 390 / 844, sideways: 844 / 390 };
 
-  it.each([-4.5, -3.6, 0, 2, 4.5])('never goes far beside the goal when the player looks at %f', (across) => {
-    const random = repeatable();
-    const direction = Math.atan2(across - from.x, -from.z);
-    for (let i = 0; i < 200; i++) {
-      const { x, y } = aimShot({ ...from, direction, pace: 0 }, from, random);
-      expect(Math.abs(x)).toBeLessThan(GOAL.halfWidth + 0.1);
-      expect(y).toBeLessThan(GOAL.height);
+  /** Where a place of the training area is in the picture. */
+  function inPicture(aspect: number, place: { x: number; y: number; z: number }) {
+    const view = shootingView(ball, aspect);
+    const down = place.y - view.y;
+    const away = view.z - place.z;
+    const forwards = away * Math.cos(view.pitch) + down * Math.sin(view.pitch);
+    const upwards = down * Math.cos(view.pitch) - away * Math.sin(view.pitch);
+    return {
+      right: (place.x - view.x) / forwards / view.halfWidth,
+      up: upwards / forwards / view.halfHeight,
+    };
+  }
+
+  it.each(Object.entries(ASPECTS))('shows the goal and the ball completely: %s', (_name, aspect) => {
+    const places = [-1, 1].flatMap((side) => [
+      { x: side * GOAL.halfWidth, y: GOAL.height, z: 0 },
+      { x: side * GOAL.halfWidth, y: 0, z: 0 },
+      { x: ball.x + side * BALL_RADIUS, y: 0, z: ball.z + BALL_RADIUS },
+    ]);
+    for (const place of places) {
+      const { right, up } = inPicture(aspect, place);
+      expect(Math.abs(right)).toBeLessThan(0.97);
+      expect(Math.abs(up)).toBeLessThan(0.97);
     }
   });
 
-  it('goes into the field when the player looks there', () => {
-    const target = aimShot({ ...from, direction: 0, pace: 0 }, from, repeatable());
-    expect(target.z).toBeGreaterThan(from.z + 10);
+  it.each(Object.entries(ASPECTS))('finds the place behind a point of the picture: %s', (_name, aspect) => {
+    for (const place of [
+      { x: -2.5, y: 0.4 },
+      { x: 3.1, y: 2.1 },
+    ]) {
+      const found = placeInGoal(shootingView(ball, aspect), inPicture(aspect, { ...place, z: 0 }));
+      expect(found.x).toBeCloseTo(place.x);
+      expect(found.y).toBeCloseTo(place.y);
+    }
+  });
+
+  it('takes the nearest place inside the frame for a point beside the goal', () => {
+    const { x, y } = placeInGoal(shootingView(ball, ASPECTS.pc), { right: 1, up: 1 });
+    expect(x).toBeCloseTo(GOAL.halfWidth - 0.1);
+    expect(y).toBeCloseTo(GOAL.height - 0.1);
   });
 });
 
-const standing = { x: 3, z: 12, direction: Math.PI, pace: 0 };
+const standing = { x: 3, z: 12, pace: 0 };
 
 describe('the training', () => {
   function practise(seconds: number, player: typeof standing | null, seed = 7) {
@@ -143,65 +167,76 @@ describe('the training', () => {
 
   it('only practises alone as long as the player has not joined', () => {
     const { events } = practise(60, standing);
-    expect(events).toEqual(['greeting']);
+    expect(events).toEqual([]);
   });
 });
 
+/** Goes on until the ball lies ready and returns how long that took. */
+function waitForBall(training: Training): number {
+  let time = 0;
+  for (; time < 20 && !training.canShoot; time += FRAME) training.update(FRAME, null);
+  return time;
+}
+
 describe('playing along', () => {
-  /** Plays on and shoots as soon as it is possible. */
-  function play(training: Training, shots: number, player = standing): void {
+  /** Share of goals when many shots go to places chosen by `target`. */
+  function goalShare(target: () => { x: number; y: number }, shots = 1000): number {
+    const training = new Training(content, repeatable());
     training.join();
-    for (let time = 0; time < shots * 60 && training.tally.shot < shots; time += FRAME) {
-      training.update(FRAME, player);
-      training.shoot();
+    for (let shot = 0; shot < shots; shot++) {
+      waitForBall(training);
+      expect(training.shoot(target())).toBe(true);
+      while (training.step === 'shot') training.update(FRAME, null);
     }
-    for (let time = 0; time < 5; time += FRAME) training.update(FRAME, player);
+    const { tally } = training;
+    expect(tally.shot).toBe(shots);
+    expect(tally.goal + tally.save + tally.miss).toBe(shots);
+    return tally.goal / shots;
   }
 
-  it('passes within five seconds, and the ball waits for the button', () => {
+  it('lays the ball ready, and it waits there without an end', () => {
     const training = new Training(content, repeatable());
     for (let time = 0; time < 7.3; time += FRAME) training.update(FRAME, standing);
     training.join();
-    expect(training.shoot()).toBe(false);
-    for (let time = 0; time < 5; time += FRAME) training.update(FRAME, standing);
-    expect(training.tally.passToPlayer).toBe(1);
-    for (let time = 0; time < 120; time += FRAME) training.update(FRAME, standing);
-    expect(training.step).toBe('atPlayer');
+    expect(training.shoot({ x: 0, y: 1 })).toBe(false);
+    expect(waitForBall(training)).toBeLessThan(4);
+    expect(training.ball.place).toMatchObject(content.shotFrom);
+    for (let time = 0; time < 120; time += FRAME) training.update(FRAME, null);
     expect(training.canShoot).toBe(true);
     expect(training.tally.shot).toBe(0);
-    expect(training.shoot()).toBe(true);
-    expect(training.canShoot).toBe(false);
   });
 
-  it('is never shot by running into it', () => {
+  it('has the next ball ready within four seconds after every shot', () => {
     const training = new Training(content, repeatable());
     training.join();
-    const running = { ...standing, pace: 7 };
-    for (let time = 0; time < 60; time += FRAME) training.update(FRAME, running);
-    expect(training.tally.shot).toBe(0);
+    const random = repeatable(3);
+    for (let shot = 0; shot < 60; shot++) {
+      waitForBall(training);
+      training.shoot({ x: (random() - 0.5) * 7, y: random() * 2.3 + 0.1 });
+      expect(waitForBall(training)).toBeLessThan(4);
+    }
   });
 
-  it('lets about every second shot in for a player who only presses the button', () => {
-    const atStart = { ...content.player, direction: 0, pace: 0 };
-    atStart.direction = Math.atan2(-atStart.x, -atStart.z);
-    const training = new Training(content, repeatable());
-    play(training, 1000, atStart);
-    const { tally } = training;
-    expect(tally.shot).toBe(1000);
-    expect(tally.goal + tally.save + tally.miss).toBe(1000);
-    expect(tally.goal / tally.shot).toBeGreaterThan(0.45);
-    expect(tally.goal / tally.shot).toBeLessThan(0.65);
+  it('lets 50 to 75 % of the shots in, most of them in the corners', () => {
+    const random = repeatable(11);
+    const anywhere = goalShare(() => ({ x: (random() - 0.5) * 7, y: 0.15 + random() * 2.15 }));
+    expect(anywhere).toBeGreaterThan(0.5);
+    expect(anywhere).toBeLessThan(0.75);
+    const middle = goalShare(() => ({ x: 0, y: 1 }), 300);
+    const corner = goalShare(() => ({ x: 3.3, y: 2.1 }), 300);
+    expect(middle).toBeLessThan(0.5);
+    expect(corner).toBeGreaterThan(0.75);
   });
+});
 
-  it('takes the ball back when the player leaves it', () => {
+describe('the end of playing along', () => {
+  it('goes back to practising alone after the end', () => {
     const training = new Training(content, repeatable());
     training.join();
-    const isPassed = () => training.step === 'toPlayer';
-    for (let time = 0; time < 20 && !isPassed(); time += FRAME) training.update(FRAME, standing);
-    expect(isPassed()).toBe(true);
+    waitForBall(training);
     training.leave();
+    expect(training.canShoot).toBe(false);
     for (let time = 0; time < 60; time += FRAME) training.update(FRAME, standing);
-    expect(training.tally.passReceived).toBe(0);
     expect(training.tally.passToPlayer).toBe(1);
     expect(['atPasser', 'toKeeper', 'atKeeper', 'toPasser']).toContain(training.step);
   });

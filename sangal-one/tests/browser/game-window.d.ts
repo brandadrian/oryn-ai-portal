@@ -40,13 +40,18 @@ declare global {
     readonly footballTraining: {
       readonly isActive: boolean;
       readonly invitation: { readonly state: string };
+      readonly round: { readonly target: { x: number; y: number } | null };
       readonly training: {
+        readonly canShoot: boolean;
         readonly step: string;
         readonly tally: Record<'shot' | 'goal' | 'save' | 'miss' | 'passToPlayer', number>;
         readonly keeper: { place: { x: number; z: number }; dive: object | null; stretch: number };
         readonly passer: { place: { x: number; z: number } };
       };
-      readonly frame: { toWorld: (place: { x: number; z: number }) => { x: number; z: number } };
+      readonly frame: {
+        readonly origin: { x: number; z: number };
+        toWorld: (place: { x: number; z: number }) => { x: number; z: number };
+      };
     };
     readonly missions: {
       readonly target: { x: number; z: number } | null;
@@ -66,6 +71,7 @@ declare global {
     hit: (x: number, z: number) => boolean;
     blocked: (x: number, z: number) => boolean;
     solid: (x: number, z: number) => boolean;
+    ground: (x: number, z: number) => number;
     gc: () => void;
   }
 }

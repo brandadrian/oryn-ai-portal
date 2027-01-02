@@ -9,14 +9,7 @@ export interface MissionProgress {
   running: string | null;
 }
 
-export interface MissionScore {
-  hits: number;
-  tries: number;
-}
-
 type GameStep = Extract<MissionStep, { type: 'miniGame' }>;
-
-const NO_SCORE: MissionScore = { hits: 0, tries: 0 };
 
 /** Which missions are open, running or done. One runs at a time and goes on step by step. */
 export class MissionLog {
@@ -26,7 +19,7 @@ export class MissionLog {
   readonly #done: Set<string>;
   #running: Mission | null;
   #step = 0;
-  #score = NO_SCORE;
+  #hits = 0;
 
   constructor(
     content: Pick<MissionsContent, 'missions' | 'places'>,
@@ -51,10 +44,6 @@ export class MissionLog {
   /** Where the current step leads, or null. */
   get target(): MissionPlace | null {
     return this.step ? this.#placeOf(this.step) : null;
-  }
-
-  get score(): MissionScore {
-    return this.#score;
   }
 
   stateOf({ id }: Mission): MissionState {
@@ -96,20 +85,12 @@ export class MissionLog {
     return true;
   }
 
-  /** One more try in a game. After a full round the next one begins, what was hit stays. */
-  countTry(game: string): void {
-    const step = this.#gameStep(game);
-    if (!step) return;
-    const { hits, tries } = this.#score;
-    this.#score = { hits, tries: tries >= step.tries ? 1 : tries + 1 };
-  }
-
   /** One more hit in a game. Returns the mission if it is done with that. */
   countHit(game: string): Mission | null {
     const step = this.#gameStep(game);
     if (!step) return null;
-    this.#score = { ...this.#score, hits: this.#score.hits + 1 };
-    if (this.#score.hits < step.goal) return null;
+    this.#hits += 1;
+    if (this.#hits < step.goal) return null;
     return this.#goOn();
   }
 
@@ -117,18 +98,14 @@ export class MissionLog {
   scoreText(game: string): string | null {
     const step = this.#gameStep(game);
     if (!step) return null;
-    const values = { ...this.#score, of: step.tries };
-    return Object.entries(values).reduce(
-      (text, [name, value]) => text.replace(`{${name}}`, String(value)),
-      step.score,
-    );
+    return step.score.replace('{hits}', String(this.#hits)).replace('{goal}', String(step.goal));
   }
 
   /** Next step. Returns the mission if this was the last one. */
   #goOn(): Mission | null {
     const mission = this.#running;
     this.#step += 1;
-    this.#score = NO_SCORE;
+    this.#hits = 0;
     if (!mission || this.step) return null;
     this.#done.add(mission.id);
     this.#run(null);
@@ -138,7 +115,7 @@ export class MissionLog {
   #run(mission: Mission | null): void {
     this.#running = mission;
     this.#step = 0;
-    this.#score = NO_SCORE;
+    this.#hits = 0;
     this.#keep({ done: [...this.#done], running: mission?.id ?? null });
   }
 

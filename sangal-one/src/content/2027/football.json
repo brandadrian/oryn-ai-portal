@@ -1,13 +1,13 @@
 {
   "goal": { "x": 1481.62, "z": -1476.05, "facing": -2.1039 },
   "passer": { "x": -3.4, "z": 8.6 },
-  "player": { "x": 3, "z": 13.7 },
+  "shotFrom": { "x": 0, "z": 11 },
   "spareBalls": [
-    { "x": -3.6, "z": 14.3 },
-    { "x": -4.1, "z": 14.1 },
-    { "x": -3.9, "z": 14.7 },
-    { "x": -4.5, "z": 14.6 },
-    { "x": -4.2, "z": 15.2 }
+    { "x": -4.3, "z": 8.3 },
+    { "x": -4.7, "z": 8.6 },
+    { "x": -4.3, "z": 8.9 },
+    { "x": -4.8, "z": 9.1 },
+    { "x": -4.5, "z": 9.4 }
   ],
   "cones": [
     { "x": -6, "z": 4 },
@@ -24,7 +24,12 @@
     "yes": { "key": "J", "text": "Ja" },
     "no": { "key": "N", "text": "Nein" }
   },
-  "shoot": { "text": "Schiessen", "key": "Leertaste" },
+  "shooting": {
+    "help": "Ins Goal ziele und drücke",
+    "stop": "Aufhören",
+    "done": "Gschafft!",
+    "results": { "goal": "Goal!", "save": "Gehalten!", "post": "Pfosten!", "miss": "Daneben!" }
+  },
   "note": "Parodie",
   "lines": {
     "greeting": [

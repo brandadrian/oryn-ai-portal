@@ -17,6 +17,7 @@ import { landmarks } from './landmarks';
 import { lounge } from './lounge';
 import { menus } from './menus';
 import { missions } from './missions';
+import { models } from './models';
 import { muehlegg } from './muehlegg';
 import { multergasse } from './multergasse';
 import { mustard } from './mustard';
@@ -75,6 +76,7 @@ export const schemas = {
   lounge,
   menus,
   missions,
+  models,
   muehlegg,
   multergasse,
   mustard,

@@ -58,7 +58,7 @@ export interface GameState {
   askOff: () => void;
   rideAlong: Step;
   secondRide: () => unknown;
-  insideCamera: () => void;
+  insideCamera: (dt: number) => void;
   busHelp: () => string;
   /** Labels the buttons for getting in and for the second way to ride */
   busButtons: (enter: HTMLElement, second: HTMLElement) => void;

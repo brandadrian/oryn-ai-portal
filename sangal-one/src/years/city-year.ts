@@ -3,6 +3,7 @@ import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
 import type { HotspotsContent } from '../content/schemas/hotspots';
 import type { MenusContent } from '../content/schemas/menus';
+import type { ModelsContent } from '../content/schemas/models';
 import type { StartContent } from '../content/schemas/start';
 import type { SoundsContent } from '../content/schemas/sounds';
 import type { SouthContent } from '../content/schemas/south';
@@ -66,6 +67,8 @@ export interface YearContent {
   hotspots: HotspotsContent;
   start: StartContent;
   campusPeople?: CampusPeopleContent;
+  /** Shapes and pictures of vehicles and figures */
+  models?: ModelsContent;
   mustard?: MustardContent;
   sounds?: SoundsContent;
   south?: SouthContent;

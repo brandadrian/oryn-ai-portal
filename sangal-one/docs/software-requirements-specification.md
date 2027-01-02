@@ -1070,7 +1070,7 @@ Status: **Later**. Adrian, 2 January 2027: the outside is finished first. Nothin
 
 ### <a id="proposed-fr-110"></a>FR-110 Drei Weieren as in reality
 
-Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. The sample is built, the rest is not.
+Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. Points 12 to 14 follow his wish of the same day to make the ponds nicer after pictures from the web; he approved the plan in advance. Work and results: [plan-022](plan/plan-022-drei-weieren.md).
 
 Why: Adrian asked on 2 January 2027 to make the ponds as realistic as possible, with research online for the pictures, and to add the Milchhüsli, where one can get a Glace. This requirement supplements [FR-051](#fr-051) and says how it is checked. Facts and sources: [drei-weieren-2027.md](assets/sources/drei-weieren-2027.md). Only 2027.
 
@@ -1089,10 +1089,13 @@ What exists: western changing house with jetty, eastern changing house, women's 
 | 9 | Jumping into the water, swimming or getting into a vehicle ends the Glace. A new one can be fetched afterwards. | Unit test |
 | 10 | Speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` before and after |
 | 11 | No photo or part of a photo is used as a picture in the game unless it is CC0 or CC BY and listed ([NFR-005](#nfr-005)). Data of the city is named as source. 1910 stays unchanged ([NFR-013](#nfr-013)). | Review, test of the years |
+| 12 | Trees at the shore have crowns down to the water where the photos show it, with dense bushes, reeds and water lilies between them. This holds for all three ponds. | Pictures before and after, next to photos |
+| 13 | The water is dark green and calm, and trees, bushes, reeds, ducks and houses are reflected in it. | Pictures before and after |
+| 14 | The water reaches under the jetty of the western changing house up to the wall. The jetty can be reached on foot. | Walk onto the jetty, unit test of the shore |
 
-Sample first: Mannenweier with the western changing house and its jetty, the Milchhüsli with Glace, together with the jetty samples of [FR-104](#proposed-fr-104) and [FR-106](#proposed-fr-106). The rest is built after Adrian has confirmed the look.
+Sample first: Mannenweier with the western changing house and its jetty, the Milchhüsli with Glace, together with the jetty samples of [FR-104](#proposed-fr-104) and [FR-106](#proposed-fr-106).
 
-Not part of this and unchanged: swimming ([FR-078](#fr-078), [FR-093](#proposed-fr-093)), plants, animals and grass ([FR-104](#proposed-fr-104), [FR-106](#proposed-fr-106)), sounds and bathing people (FR-108), existing texts about places.
+Not part of this and unchanged: swimming ([FR-078](#fr-078), [FR-093](#proposed-fr-093)), further animals and the grass of the city ([FR-104](#proposed-fr-104), [FR-106](#proposed-fr-106)), sounds and bathing people (FR-108), existing texts about places.
 
 ### Open questions for FR-110
 

@@ -62,7 +62,7 @@ function createSurfaceGeometry(areas: readonly WaterArea[]): BufferGeometry {
 
 export class WaterView {
   readonly #options: WaterOptions;
-  readonly #levels = new WaterLevels();
+  readonly #levels: WaterLevels;
   readonly #time: IUniform<number> = { value: 0 };
   readonly #surface: Material;
   readonly #gate = createWaterGate();
@@ -72,6 +72,7 @@ export class WaterView {
   constructor(options: WaterOptions) {
     const { scene, sky, renderer, random } = options;
     this.#options = options;
+    this.#levels = new WaterLevels(options.content.bentShores);
     this.#surface = createWaterMaterial(this.#time);
     renderer.localClippingEnabled = true;
     this.#reflection = new Reflection(scene, sky, this.#gate);

@@ -162,6 +162,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). | Should | S-01 | UC-01 |
 | <a id="fr-103"></a>FR-103 | Choose the season | Later, the player chooses spring, summer (default), autumn or winter in the settings. Checks: [detail](#proposed-fr-103). | Could | S-01 | UC-08 |
 | <a id="fr-102"></a>FR-102 | Hungry guest at the sausage stand | A friendly regular at Wurst-Trudi's stand on Marktplatz asks «Hets no Würst?» when the player comes near, and Trudi answers. Checks: [detail](#proposed-fr-102). | Could | S-01 | UC-01 |
+| <a id="fr-113"></a>FR-113 | Street musician at Bärenplatz | An invented street musician plays Swiss folk tunes at Bärenplatz, passers-by listen, and he greets whoever stays. Checks: [detail](#proposed-fr-113). | Could | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -857,6 +858,27 @@ Why: Adrian asked on 2 January 2027 for one more figure: a somewhat fat man at t
 | 4 | Their lines never overlap, and Trudi's «Wötsch e Wurst?» to the player comes after this exchange. | Unit test, Adrian listens |
 | 5 | While the player stays near, he now and then says one of the other lines of his profile, at most once every 20 seconds. | Unit test |
 | 6 | He has his own generated voice, different from the other figures. The joke is never about his body. | Adrian listens, review of the lines |
+
+### <a id="proposed-fr-113"></a>FR-113 Street musician at Bärenplatz
+
+Status: **Proposed**, waits for Adrian. Nothing is built.
+
+Why: Adrian asked on 2 January 2027 for a street musician at Bärenplatz. Figure: [Köbi](characters.md#koebi). Only 2027.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Köbi, an invented musician, sits on a stool beside the bear on Bärenplatz, facing the square, with his open instrument case in front of him. He is always there, does not move away and does not block the way. Only in 2027, never in 1910 ([NFR-013](#nfr-013)). | Browser test of both years, picture |
+| 2 | He looks like the new people of [FR-089](#proposed-fr-089): joints, clothes of his profile, and his arms and fingers move with the Schwyzerörgeli while he plays and rest in the pauses. | Picture, Adrian compares |
+| 3 | He plays three tunes in turn, with a pause of about 10 seconds after each: «Vo Luzern uf Wäggis zue», «Min Vatter isch en Appezäller» and «Es Buurebüebli man i nid». | Unit test of the order, Adrian listens |
+| 4 | The music is made in the game from own notes. Tune and performance are public domain or own. A recording would need CC0 or CC BY for the performance too, never NonCommercial. Every tune is listed with its source ([NFR-005](#nfr-005)). | Review against the source list |
+| 5 | The music comes from his place: full within 5 m, quieter with distance, silent beyond 35 m, and it comes from the left or right as he stands. | Unit test of the level, Adrian walks around |
+| 6 | It follows the volumes «everything» and «city» ([FR-054](#fr-054)) and is silent when the sound is off. | Unit test |
+| 7 | It does not cover the murmur of [FR-108](#proposed-fr-108), which stays audible next to him, nor the car radio ([FR-027](#fr-027)): with the radio on, the radio is clearly louder. | Unit test of the levels, Adrian listens |
+| 8 | Two or three passers-by stand in a half circle at some distance, change now and then, and clap briefly after a tune. They do not block the way. | Browser test, picture |
+| 9 | When the player stays within 4 m for 3 seconds, he nods and says with voice and speech bubble «Hock ane, füf Minute Musig tued jedem guet.», at most once per visit. A new visit starts after the player was more than 30 m away. | Unit test |
+| 10 | When the player stays until the end of a tune, he lifts his hat: «Merci fürs Zuelose!». There is no money: a coin in the case is only part of the picture. | Unit test, picture |
+| 11 | He has his own generated voice, different from the other figures. He does not speak while another figure near the player speaks. | Unit test, Adrian listens |
+| 12 | Name, place, look, tunes and lines are one entry in the content of 2027. A further musician is a new entry without program code ([NFR-014](#nfr-014)). | Unit test with an invented second musician |
 
 ## Assumptions and open issues
 

@@ -29,7 +29,7 @@ export function annexColumns(): Spot[] {
 }
 
 /** Beside the wall the low ground reaches below the terrace, so that no slope sticks out of the wall. */
-const LOW_GROUND = { west: -152, north: -57, south: 28, east: -104, eastBesideWall: -93, wallEnd: 11 };
+const LOW_GROUND = { west: -152, north: -57, south: 28, east: -102, eastBesideWall: -93, wallEnd: 11 };
 
 /** Ground below the building, as far as the wall. The height data holds a slope there. */
 export function isBelowAnnex([along, across]: Spot): boolean {

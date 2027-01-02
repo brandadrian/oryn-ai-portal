@@ -183,8 +183,9 @@ function drawBackWall(bowl: Bowl, foot: number): void {
 /** Columns and the wall behind them */
 export function addAnnexSolids(tile: StadiumTile): void {
   for (const at of annexColumns()) tile.trunks.push([...toWorld(...at), ANNEX.columnM / 2]);
-  const { wall, north, courtSouth } = ANNEX;
-  const [near, far] = [wall - 0.2, wall + 0.6];
+  const { wall, east, north, courtSouth } = ANNEX;
+  // As far as the front above, which nobody on the terrace may walk through
+  const [near, far] = [wall - 0.2, east];
   addOutline(
     tile,
     [

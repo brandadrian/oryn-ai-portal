@@ -36,7 +36,8 @@
     "test:memory": "playwright test --config tests/browser/playwright.config.ts memory.spec",
     "test:transit": "playwright test --config tests/browser/playwright.config.ts transit.spec",
     "test:traffic": "playwright test --config tests/browser/playwright.config.ts traffic.spec",
-    "test:speed": "playwright test --config tests/browser/playwright.config.ts speed.spec"
+    "test:speed": "playwright test --config tests/browser/playwright.config.ts speed.spec",
+    "test:bus": "playwright test --config tests/browser/playwright.config.ts bus.spec"
   },
   "dependencies": {
     "three": "^0.160.0"

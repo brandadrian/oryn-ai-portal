@@ -147,7 +147,7 @@ export function idle(): void {
   placeCar(0);
 }
 
-export function placeCamera(): void {
+export function placeRideCamera(): void {
   const camera = parts.renderer.C;
   const [from, to] = tube;
   const isDeep = travelled > from + EDGE_M && travelled < to - EDGE_M;

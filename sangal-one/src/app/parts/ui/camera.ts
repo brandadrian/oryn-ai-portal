@@ -139,7 +139,7 @@ export function placeCamera(dt: number, isLooking: boolean): void {
     return;
   }
   if (parts.funicular.riding) {
-    parts.funicular.placeCamera();
+    parts.funicular.placeRideCamera();
     return;
   }
   if (game.passenger && game.busInside) {

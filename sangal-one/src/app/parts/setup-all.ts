@@ -60,6 +60,7 @@ import * as mustard from './people/mustard/mustard';
 import * as campusPeople from './people/campus-people';
 import * as camera from './ui/camera';
 import * as travel from './ui/travel';
+import * as loading from './ui/loading';
 import * as hotspots from './ui/hotspots';
 import * as citymap from './ui/citymap';
 import * as guide from './ui/guide';
@@ -140,6 +141,7 @@ const IN_ORDER = {
   campusPeople,
   camera,
   travel,
+  loading,
   hotspots,
   citymap,
   guide,
@@ -161,4 +163,5 @@ Object.assign(parts, { ...IN_ORDER, ...WITHOUT_SETUP } satisfies Parts);
 
 export function setupAll(): void {
   for (const part of Object.values(IN_ORDER)) part.setup();
+  loading.finishStart();
 }

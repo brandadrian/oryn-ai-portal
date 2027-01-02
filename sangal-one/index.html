@@ -8,8 +8,130 @@
     />
     <title>SANGAL ONE • St. Gallen</title>
     <link rel="icon" href="data:," />
+    <style>
+      /* The loading screen needs nothing but this page, so that it is there at once */
+      #loading {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        background: #0c1a1c;
+        color: #fff;
+        font:
+          15px/1.4 Arial,
+          sans-serif;
+        text-align: center;
+      }
+      #loading[hidden] {
+        display: none;
+      }
+      #loading-picture {
+        position: absolute;
+        inset: 0;
+        background: center / cover no-repeat;
+      }
+      #loading .box {
+        position: relative;
+        box-sizing: border-box;
+        width: min(520px, 100%);
+        margin: 0 12px max(6vh, env(safe-area-inset-bottom));
+        padding: 18px 22px;
+        border-radius: 12px;
+        background: #0c1a1ce6;
+      }
+      #loading-logo:not(:empty) {
+        margin-bottom: 10px;
+      }
+      #loading-logo img {
+        max-width: 100%;
+        max-height: 160px;
+      }
+      #loading .title {
+        font:
+          italic 900 34px Arial,
+          sans-serif;
+        letter-spacing: -1.5px;
+      }
+      #loading .title i {
+        color: #cafa76;
+      }
+      #loading-name {
+        display: block;
+        font-size: 18px;
+        color: #cafa76;
+      }
+      #loading [role='progressbar'] {
+        height: 8px;
+        margin: 12px 0;
+        overflow: hidden;
+        border-radius: 4px;
+        background: #ffffff24;
+      }
+      #loading-bar {
+        width: 0;
+        height: 100%;
+        background: #cafa76;
+      }
+      #loading p {
+        margin: 6px 0 0;
+      }
+      #loading-saying {
+        color: #c2d0cf;
+      }
+      #loading-choices:not(:empty) {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      #loading button {
+        padding: 10px 18px;
+        border: 0;
+        border-radius: 9px;
+        background: #fff;
+        color: #102022;
+        font:
+          600 15px Arial,
+          sans-serif;
+        cursor: pointer;
+      }
+    </style>
   </head>
   <body>
+    <div id="loading">
+      <div id="loading-picture"></div>
+      <div class="box">
+        <!-- Place for the logo, it takes no room while it is empty -->
+        <div id="loading-logo"></div>
+        <div class="title">SANGAL <i>ONE</i></div>
+        <strong id="loading-name"></strong>
+        <div role="progressbar" aria-label="Lädt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="loading-bar"></div>
+        </div>
+        <p id="loading-saying"></p>
+        <p id="loading-message" role="alert"></p>
+        <div id="loading-choices"></div>
+      </div>
+    </div>
+    <script>
+      {
+        const sayings = __SAYINGS__;
+        document.getElementById('loading-saying').textContent =
+          sayings[Math.floor(Math.random() * sayings.length)];
+        // Without the code of the game nothing else would ever say that something went wrong
+        const offerReload = (event) => {
+          if (!event.target.matches?.('script, link[rel="stylesheet"], link[rel="modulepreload"]')) return;
+          const again = document.createElement('button');
+          again.textContent = 'Nomol probiere';
+          again.onclick = () => location.reload();
+          document.getElementById('loading-message').textContent = 'Das Spiel konnte nicht geladen werden.';
+          document.getElementById('loading-choices').replaceChildren(again);
+        };
+        window.addEventListener('error', offerReload, true);
+      }
+    </script>
     <header>
       <b>SANGAL <i>ONE</i></b
       ><small>ST. GALLEN　/　SOMMER</small>

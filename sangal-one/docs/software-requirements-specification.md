@@ -730,7 +730,7 @@ Not measured: a real phone and Adrian's Windows PC. A test with an emulated phon
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 1 | Within 1 second after opening the page a loading screen with a progress bar and a saying is visible. It is part of `index.html` and needs no other file. It goes over into the start screen and has the look of [FR-092](#proposed-fr-092). | Browser test with limited connection |
+| 1 | Within 1 second after opening the page a loading screen with a progress bar and a saying is visible. It is part of `index.html` and needs no other file. It stays until the first picture of the city is drawn, then goes over into the start screen. It has the look of [FR-092](#proposed-fr-092) and a place for the logo. | Browser test with limited connection |
 | 2 | The progress is real (downloaded and built parts), never goes back, and an error offers «Nomol probiere». | Unit test, browser test with blocked files |
 | 3 | First visit, «Los gehts» pressed at once: the player can walk after at most 5 seconds on a PC with 50 Mbit/s and at most 10 seconds on the iPhone 15 Pro with 20 Mbit/s. This sharpens [NFR-003](#nfr-003). The times are goals that still have to be proven. | Browser test for the download, Adrian times phone and PC |
 | 4 | Up to walking at most 7 MB are downloaded. | Browser test |

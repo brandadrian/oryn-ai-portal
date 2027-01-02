@@ -19,6 +19,7 @@
     "check": "npm run types && npm run lint && npm run format:check && npm run layers && npm run test && npm run build",
     "test:all": "playwright test --config tests/browser/playwright.config.ts",
     "test:start": "playwright test --config tests/browser/playwright.config.ts start.spec",
+    "test:loading": "playwright test --config tests/browser/playwright.config.ts loading.spec",
     "test:windows": "playwright test --config tests/browser/playwright.config.ts windows.spec",
     "test:hotspots": "playwright test --config tests/browser/playwright.config.ts hotspots.spec",
     "test:pipo": "playwright test --config tests/browser/playwright.config.ts pipo.spec",

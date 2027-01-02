@@ -4,7 +4,7 @@ A plan describes the order of work for one larger step. What the game must do is
 
 | Plan | Goal | Status |
 |---|---|---|
-| [plan-001](plan-001-st-gallen-2027.md) | St. Gallen as it is today, in 2027 | In progress, stages 1 to 3 done, stages 4 and 5 implemented and in review |
+| [plan-001](plan-001-st-gallen-2027.md) | St. Gallen as it is today, in 2027 | In progress, stages 1 to 9 implemented, stages 10 to 14 planned |
 | [plan-002](plan-002-st-gallen-1910.md) | St. Gallen in 1910, at the peak of the embroidery industry | Draft, starts after plan-001 |
 
 Ideas that are not planned yet are collected in [Ideas for later](ideas.md).
@@ -26,5 +26,6 @@ The simpler model is enough for clear routine work and uses less of the usage li
 | **Opus** | Terrain and building data, driving and traffic, landmarks modelled by hand, merging parallel work, performance, finding difficult errors |
 | **Sonnet** | Single houses and streets with the finished facade kit, shops and signs, delivery missions, simple controls, collecting sources, documentation |
 | **Haiku** | Small, clearly described edits such as texts, colours and lists |
+| **Glimmer 1.5** (local model) | Sorting and assigning data, drafts of texts and lists, short code from an exact description. Runs on our own computer and uses no usage limit. Claude checks every result |
 
 These are recommendations from the work so far, not measured comparisons. The newest version of each model is the right choice.

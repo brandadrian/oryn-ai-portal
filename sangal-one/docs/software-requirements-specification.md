@@ -54,6 +54,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 - UC-05 Visit a place or shop
 - UC-06 View the sources
 - UC-07 Complete a delivery (later)
+- UC-08 Adjust the picture quality to the device
 
 ## Functional Requirements
 
@@ -96,20 +97,26 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | FR-035 | Real colours of vehicles | Buses, trains and the Mühleggbahn have their current colours, checked against recent photos. Cars have the mix of colours seen on local roads. | Shall | S-01 | UC-01, UC-02 |
 | FR-036 | Labelled city buses | City buses carry the lettering VBSG and show the line number and destination of the real network. | Shall | S-01 | UC-02 |
 | FR-037 | Ride along on the bus | The player can board a city bus as a passenger, ride along and get off again. Driving it is still possible (FR-005). | Shall | S-01 | UC-02 |
-| FR-038 | Hotspots | A list of places lets the player jump there with one click. | Should | S-01 | UC-03 |
+| FR-038 | Hotspots | A list of places lets the player jump there with one click. It mainly holds sights that visitors of the city know, and only few shops. | Should | S-01 | UC-03 |
 | FR-039 | Show controls | An info button and a key show all controls. | Should | S-01 | UC-06 |
+| FR-040 | Quality levels | The player can switch between good, medium and low quality in the game. Desktop starts with good and a phone with low, and the choice is kept for the next visit. At good, all details and the full resolution stay, nothing is reduced automatically. | Shall | S-01 | UC-08 |
+| FR-041 | Rental scooters | Electric scooters stand at several places in the whole city. The player can rent one, ride it and leave it anywhere. | Shall | S-01 | UC-02 |
+| FR-042 | Shopping streets | Neumarkt, the whole Multergasse and Marktplatz have detailed facades, shop fronts with windows, signs and goods, and street furniture. | Shall | S-01 | UC-01, UC-05 |
+| FR-043 | Grabenhalle, hospital and park | Grabenhalle, Kantonsspital and Stadtpark are modelled by hand with their surroundings. The park has its paths, trees, benches and lawns. | Shall | S-01 | UC-01, UC-05 |
+| FR-044 | Stadium surroundings | The football stadium in Winkeln and the area around it are detailed: shopping arena, squares, access roads, parking and stops. | Shall | S-01 | UC-01, UC-05 |
+| FR-045 | Olma surroundings | The Olma grounds are detailed: halls, entrances, open areas and the neighbouring streets. | Shall | S-01 | UC-01, UC-05 |
 
 ## Non Functional Requirements
 
 | ID | Name | Description | Weight | Stakeholder |
 |---|---|---|---|---|
 | NFR-001 | Smooth on PC | On a PC with a dedicated graphics card the game runs in Full HD with at least 60 frames per second. | Should | S-02 |
-| NFR-002 | Smooth on phone | On a current mid-range phone the game runs with at least 30 frames per second. | Should | S-02 |
+| NFR-002 | Smooth on phone | On a current mid-range phone the game runs at the quality level low with at least 30 frames per second. | Should | S-02 |
 | NFR-003 | Fast start | With a 50 Mbit/s connection the player can start walking after 10 seconds at most. | Should | S-02 |
 | NFR-004 | No installation | The game runs in current versions of Chrome, Firefox, Safari and Edge. | Shall | S-02 |
 | NFR-005 | Clarified rights | Source and licence are documented for every image and data set used. | Shall | S-04 |
 | NFR-006 | Originality | Characters, icons, controls and music are not taken from an existing game. Music is our own or freely licensed. | Shall | S-01 |
-| NFR-007 | Maintainability | Program, data, images and documentation are stored separately. | Shall | S-01 |
+| NFR-007 | Maintainability | Program, data, images and documentation with its sources are stored in separate folders. The program is divided by domain, and settings such as the quality levels are defined in one place only. | Shall | S-01 |
 | NFR-008 | Privacy | The game collects no personal data and loads nothing from third-party servers during play. | Shall | S-02 |
 
 ## Assumptions and open issues

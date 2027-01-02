@@ -40,19 +40,38 @@ flowchart LR
 
 ```
 sangal-one/
+├── README.md
 ├── docker-compose.yml
-├── docs/                requirements, architecture
-│   └── plan/            plan-001, plan-002
-├── src/                 served
-│   ├── index.html
-│   ├── css/
-│   ├── js/              world, game, districts
-│   ├── data/            common, 2027, 1910
-│   └── assets/          img, models, audio, each with common, 2027, 1910
-├── tools/               data preparation
-├── material/            raw material for 2027, 1910 and maps
-└── QUELLEN.md           source and licence per file
+├── docs/
+│   ├── requirements/    Software Requirements Specification
+│   ├── architecture/    this document, districts
+│   ├── plan/            plans and ideas
+│   ├── sources/         sources and licences (QUELLEN.md), reference photos
+│   └── images/          screenshots
+├── tools/               data preparation and preview
+├── material/            raw material, not in Git
+└── src/                 served
+    ├── index.html
+    ├── css/
+    ├── assets/images/   textures, generated
+    ├── data/            2027, later 1910
+    ├── versionen/       older versions as single files
+    └── js/
+        ├── vendor/      three.js
+        ├── core/        start, renderer, main loop, mesh merging
+        │   └── quality/ levels (good, medium, low) and adaptation of the level low
+        ├── city/        terrain, districts, facades, streets, trees, water, bridges
+        │   ├── old-town/  houses by street, abbey, market
+        │   └── places/    station, stadium, Olma, hospital, churches and other places built by hand
+        ├── people/      player, pedestrians, reactions
+        ├── traffic/     vehicles, traffic, buses, scooters
+        ├── audio/       sounds, radio
+        └── ui/          input, touch, camera, map, hotspots, info, settings
 ```
+
+This structure is built in stage 11 of [plan-001](plan/plan-001-st-gallen-2027.md). Until then the [README](../README.md) describes the folders.
+
+**Quality levels:** `core/quality/` defines all values of the three levels, for example viewing distances, shadows, resolution and number of pedestrians. All other files read them from there and do not ask themselves whether the device is a phone. The switch belongs to `ui/`. A new level takes effect after a short reload at the same place, because textures and shadows are created at the start.
 
 ## Principles
 

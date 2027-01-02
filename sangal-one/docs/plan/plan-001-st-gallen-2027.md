@@ -1,6 +1,6 @@
 # Plan 001: St. Gallen 2027
 
-Status: **In progress**, started on 1 January 2027. Stages 1 to 3 are done. Stages 4 (whole old town), 5 (life) and 7 to 9 (whole city) are implemented and wait for Adrian's review at `/?stadt=echt`. The test on a real phone is open. Place information (FR-018) appears near 89 known places. Brühlgasse, Löwengasse, Hechtgasse, Augustinergasse, Magnihalden and most of Spitalgasse have generated facades, because no free photos were found. Stage 6 is open. Stages 7 to 9 (from St. Fiden to Winkeln) were added at Adrian's request on 1 January 2027. See [Districts](../districts.md) and the state of stage 9 below.
+Status: **In progress**, started on 1 January 2027. Stages 1 to 3 are done. Stages 4 (whole old town), 5 (life) and 7 to 9 (whole city) are implemented and wait for Adrian's review at `/?stadt=echt`. The test on a real phone is open. Place information (FR-018) appears near 89 known places. Brühlgasse, Löwengasse, Hechtgasse, Augustinergasse, Magnihalden and most of Spitalgasse have generated facades, because no free photos were found. Stage 6 is open. Stages 7 to 9 (from St. Fiden to Winkeln) were added at Adrian's request on 1 January 2027. See [Districts](../districts.md) and the state of stage 9 below. Stages 10 to 14 were added on 2 January 2027 at his request, stage 10 waits for his approval.
 
 Requirements: [Software Requirements Specification](../software-requirements-specification.md). Architecture: [Software Architecture Specification](../software-architecture-specification.md). Next: [Plan 002](plan-002-st-gallen-1910.md).
 
@@ -82,6 +82,11 @@ The last column is a recommendation, explained in the [plan overview](README.md#
 | 7 | **Loading around the player:** cut the world into tiles, load and unload them while moving, simplified distant houses, wider limits for walking, driving, traffic and the large map | FR-004, FR-009, FR-010 (2027), FR-017, NFR-001 to NFR-003 | The old town runs from tiles at least as smoothly as before, also on a phone | Opus: changes the base of the game |
 | 8 | **Whole city from St. Fiden to Winkeln:** terrain, houses with real height and roof, streets, trees and names. Facades are generated to suit the district | FR-004, FR-010 (2027), FR-015, FR-028 to FR-031, NFR-005 | The player can walk and drive from St. Fiden to Winkeln without a loading screen | Opus: geodata and performance |
 | 9 | **Known places of the districts by hand:** for example railway station, university, Rosenberg villas, Drei Weieren, cantonal hospital, Olma, the football stadium of FC St. Gallen in Winkeln (requested by Adrian) and Sitter bridges | FR-018, FR-030, FR-032 to FR-037 | Each district has places that Adrian recognises | Sonnet for single buildings, Opus for bridges, station and merging |
+| 10 | **Requirements and plan** for the wishes of 2 January 2027 | FR-038, FR-040 to FR-045, NFR-007 | Adrian agrees with stages 11 to 14 | Opus, first draft of the requirements by Glimmer 1.5 |
+| 11 | **Folder structure:** documentation, sources, images and program separated, program divided by domain. Files are only moved, the game does not change | NFR-007 | The [target structure](../software-architecture-specification.md#folders) is in place, pictures before and after are the same | Opus: touches almost every file |
+| 12 | **Quality levels:** good, medium and low in one place, switch in the game | FR-040, NFR-001, NFR-002 | Desktop shows everything at good. A phone starts with low and can switch | Opus |
+| 13 | **More detail in the city:** the packages below | FR-033, FR-038, FR-041 to FR-045 | Photo and game are compared side by side for each place | See the packages |
+| 14 | **Merge:** test on PC and emulated phone, preview, sources | NFR-001 to NFR-005 | No script errors, frame rates of stage 12 are kept | Opus |
 
 ### Parallel packages of stage 9
 
@@ -99,9 +104,9 @@ Each package has its own files, so that several agents can work at the same time
 | I **More detail** for Marktplatz, old town and abbey district, then further sights by how well known they are | `world/market.js`, `world/abbey.js`, `districts/places.js` | Photo and game are compared side by side | Opus |
 | F **Data by the local model:** kinds of shops, house colours from photos | `data/2027/shop-kinds.json`, first version of `districts/muehlegg.js`, texts | A check by hand finds few errors | Local model, checked by Claude |
 
-**State on 2 January 2027:** packages A to I are merged on the branch `plan-001-stage-9` and shown in the preview. They wait for Adrian's review. Open points:
+**State on 2 January 2027:** packages A to I are merged into `main` and shown in the preview. They wait for Adrian's review. Open points:
 
-- No test on a real phone yet, only emulated (iPhone 13).
+- On Adrian's phone the first version stuttered. A lighter version is in the preview, its test on his phone is open.
 - Oberstrasse has generated facades. Olma halls and hospital are built from measured shapes, no free photos were found.
 - Neudorf church, Naturmuseum and Botanischer Garten lie east of the map data.
 - Buses leave their line at some junctions (75 to 100 % of the time on it) and show `Umleitung` there. Trains stand at the station and do not move.
@@ -109,6 +114,23 @@ Each package has its own files, so that several agents can work at the same time
 
 Priorities set by Adrian on 1 January 2027: railway station, Marktplatz, old town, abbey district, Roter Platz, stadium in Winkeln, Espenmoos, Drei Weieren and St. Georgen come before all other sights. Each of them is compared with a free photo side by side. Photos are only a reference and are not used in the game.
 Intermediate states are committed to the branch `plan-001-stage-9` and shown in the preview. The normal address stays as it is until Adrian decides.
+
+### Parallel packages of stage 13
+
+Each package has its own files below `src/js/`, so that they can be built at the same time. Small, checkable work is done by the local model **Glimmer 1.5** with `tools/ask_local.py`, Claude checks it and builds the rest.
+
+| Package | Files | Done when | Glimmer 1.5 | Claude model |
+|---|---|---|---|---|
+| J **Neumarkt, Multergasse, Marktplatz** | `city/old-town/multergasse.js`, `city/old-town/market.js`, `city/places/neumarkt.js` | Every house in Multergasse has its own front with shop, sign and window display | Assigns shops to houses, writes market stalls and benches from an exact description | Opus for the fronts, Sonnet for shops |
+| K **Grabenhalle, Kantonsspital, Stadtpark** | `city/places/grabenhalle.js`, `hospital.js`, `city-park.js` | The three places are recognisable next to a free photo, the park can be walked through | Trees, benches, info texts | Opus for the buildings, Sonnet for the park |
+| L **Stadium and Olma with surroundings** | `city/places/stadium.js`, `olma.js` | Squares, access roads, parking and stops look like on the aerial image | Info texts, parked cars, flags, fences | Opus |
+| M **Scooters and hotspots** | `traffic/scooters.js`, `ui/place-info.js` | Scooters can be rented and ridden in the whole city. The hotspot list mainly holds sights | Scooter model, hotspot list, info texts | Sonnet, Opus for riding |
+
+Brand names of shops stay as they are until O-03 is decided.
+
+**Glimmer 1.5 so far:** it sorted the kinds of shops (`data/2027/shop-kinds.json`), drafted the place texts (`data/2027/place-texts.json`) and the first version of the Mühleggbahn station. Claude checked and corrected all of it.
+
+### Notes
 
 The delivery missions (FR-020) were moved out of this plan at Adrian's request on 1 January 2027. The draft is kept in the branch `delivery-missions-draft`.
 NFR-007 applies to every stage. Stage 3 is the most important checkpoint: only when one street looks right is the rest built.

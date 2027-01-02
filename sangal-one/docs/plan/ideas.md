@@ -1,6 +1,6 @@
 # Ideas for later
 
-Status: **Collected**, not planned. Adrian's ideas from 1 January 2027. None of them is part of a stage yet.
+Status: **Collected**, not planned. Adrian's ideas from 1 and 2 January 2027. None of them is part of a stage yet.
 An idea is built only after it has a requirement in the [Software Requirements Specification](../software-requirements-specification.md) and a stage in a plan.
 
 ## Events
@@ -49,6 +49,12 @@ An idea is built only after it has a requirement in the [Software Requirements S
 | Pedestrians with a strong St. Gallen dialect | Texts or voices, stage 5 |
 | Well-known people from St. Gallen as guest appearances | Consent of each person |
 | Seagulls stealing food at Drei Weieren | New area, animals |
+
+## New places
+
+| Idea | Needs |
+|---|---|
+| Säntispark in Abtwil: go inside for bathing, slides and sport. Adrian wants the city to look good first | Map data west of Winkeln, interior, swimming and sliding |
 
 ## Weather and atmosphere
 

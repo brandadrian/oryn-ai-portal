@@ -1153,6 +1153,7 @@ Sample: the stop Marktplatz Bohl and one platform at the station.
 | B3 | On a phone text is at least 14 px and buttons at least 44 x 44 px. Text contrast is at least 4.5:1. | Browser test |
 | B4 | Keys, functions and the places of the controls stay as they are. | Existing tests |
 | B5 | The content of the phone ([FR-069](#fr-069)) and the start texts ([FR-097](#proposed-fr-097)) are not changed here. | Review |
+| B6 | On the start screen all cards lie on the dark ground. It fades out only to the right of them and leaves the figure free. Wish of Adrian on 2 January 2027. | Picture at several widths |
 
 Sample: map, task box, one hint and the buttons, on PC and phone.
 

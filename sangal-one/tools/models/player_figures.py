@@ -7,7 +7,7 @@ import math
 
 import numpy as np
 
-from people_kit import KEPT_BONES, SHIRT, SHOES, SKIN, TRIM, TROUSERS, colour, rotation_between
+from people_kit import KEPT_BONES, SHIRT, SHOES, SKIN, TROUSERS, colour, rotation_between
 
 # Half the breadth from shoulder to shoulder before the figure is made broader
 SHOULDER = 0.17

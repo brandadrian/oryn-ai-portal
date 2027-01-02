@@ -140,6 +140,17 @@ Licences read on 2 January 2027 as above. Adrian downloaded them. None is NonCom
 | Crickets | [Garden in Epalinges, Switzerland](https://freesound.org/people/Defelozedd94/sounds/522298/) | Defelozedd94 | CC0 | Later |
 | Crickets | [Night with crickets](https://freesound.org/people/o_ciz/sounds/475652/) | o_ciz | CC0 | Later |
 
+## Grumble of Saba
+
+In addition to Adrian's own recording ([FR-049](../../software-requirements-specification.md#fr-049)). The grumble itself stays open until Adrian's recording is there ([O-05](../../software-requirements-specification.md#assumptions-and-open-issues)).
+
+| Recording | Author | Licence | Length | Use |
+|---|---|---|---:|---|
+| [Grumpy old man](https://freesound.org/people/husky70/sounds/157564/) | husky70 | CC0 | 0:10 | Possible |
+| [Man growling and grunting](https://freesound.org/people/craigsmith/sounds/481734/) | craigsmith | CC0 | 0:10 | Possible |
+| [Mumbling male, short](https://freesound.org/s/264770/) | pfranzen | CC BY 4.0 | 0:04 | Possible, with credit |
+| [Male groaning, mumbling](https://freesound.org/people/Luzanne0/sounds/445333/) | Luzanne0 | CC BY-NC 3.0 | 0:11 | Not used: NonCommercial |
+
 ## Gaps
 
 | Missing | Way out |

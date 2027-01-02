@@ -604,7 +604,7 @@ Why: Adrian asked on 2 January 2027 for more natural surroundings, cars too, wit
 
 ### <a id="proposed-fr-096"></a>FR-096 More ambient sounds
 
-Status: **Proposed**, waits for Adrian.
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-011](plan/plan-011-ambient-sounds.md).
 
 Why: Adrian downloaded more recordings on 2 January 2027. Candidates and licences: [ambient-sounds.md](assets/sources/ambient-sounds.md#more-candidates-fr-096). The rules of [FR-094](#proposed-fr-094) apply too (size, licence, volume, years). 2027 first.
 

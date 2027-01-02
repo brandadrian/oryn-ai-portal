@@ -16,7 +16,11 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-010](plan-010-models-and-pictures.md) | Nicer buses, people and details with pictures and models | Confirmed, starts after the conversion, the training, the phone and the faster load |
 | [plan-011](plan-011-ambient-sounds.md) | Natural ambient sounds from recordings | Confirmed, starts after the conversion and once the recordings are there |
 | [plan-012](plan-012-frame-rate.md) | Limit and show the pictures per second | Done, Adrian tries it on a real screen |
+<<<<<<< HEAD
 | [plan-013](plan-013-street-musician.md) | Street musician at Bärenplatz | Built, waits for Adrian to see and hear it |
+=======
+| [plan-013](plan-013-muehleggbahn.md) | Ride the Mühleggbahn to St. Georgen | Sample built, waits for the look |
+>>>>>>> 90c5731477fea884937be56b99eb26bf7e16007c
 
 **Order of work** (Adrian, 2 January 2027): plan-005, then the training at Espenmoos ([FR-070](../software-requirements-specification.md#proposed-fr-070), [FR-082](../software-requirements-specification.md#proposed-fr-082)), the phone at the bottom right and the faster first load ([FR-095](../software-requirements-specification.md#proposed-fr-095)), then light and people with the Marktplatz as the sample, buses and trains, and after that the HSG.
 

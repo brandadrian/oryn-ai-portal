@@ -48,6 +48,7 @@ import * as busRides from './traffic/bus-rides';
 import * as reactions from './people/reactions';
 import * as districtLife from './traffic/district-life';
 import * as scooters from './traffic/scooters';
+import * as funicular from './traffic/funicular';
 import * as railway from './traffic/railway';
 import * as sound from './audio/sound';
 import * as radio from './audio/radio';
@@ -142,6 +143,7 @@ const IN_ORDER = {
   campusPeople,
   musicians,
   camera,
+  funicular,
   travel,
   loading,
   hotspots,

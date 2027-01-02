@@ -51,6 +51,7 @@ export interface Parts {
   reactions: typeof import('./people/reactions');
   districtLife: typeof import('./traffic/district-life');
   scooters: typeof import('./traffic/scooters');
+  funicular: typeof import('./traffic/funicular');
   railway: typeof import('./traffic/railway');
   sound: typeof import('./audio/sound');
   radio: typeof import('./audio/radio');

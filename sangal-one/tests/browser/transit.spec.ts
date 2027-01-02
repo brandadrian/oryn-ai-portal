@@ -80,3 +80,28 @@ test('a train stands at Marktplatz and the player rides it and steps out', async
   expect(await game.page.evaluate(() => (window as unknown as TransitWindow).drive)).toBe(false);
   game.expectNoErrors();
 });
+
+interface FunicularWindow {
+  x: number;
+  z: number;
+}
+
+test('the funicular takes the player from the old town to St. Georgen (FR-109)', async ({ game }) => {
+  // A slow test computer needs more than the 45 seconds of the ride
+  test.setTimeout(240_000);
+  await game.begin();
+  await game.jumpTo({ x: 38, z: 254 });
+  await expect(game.page.locator('#help')).toContainText('Mühleggbahn nach St. Georgen');
+  await game.page.keyboard.press('KeyE');
+  await expect(game.page.locator('#help')).toContainText('Bahn von aussen');
+  await game.page.keyboard.press('KeyF');
+  await expect(game.page.locator('#help')).toContainText('Blick aus der Kabine');
+  await game.page.waitForFunction(() => (window as unknown as FunicularWindow).z > 557, null, {
+    timeout: 180_000,
+  });
+  const top = await game.page.evaluate(() => {
+    const { x, z } = window as unknown as FunicularWindow;
+    return { x, z };
+  });
+  expect(top.x).toBeCloseTo(188.9, 0);
+});

@@ -166,6 +166,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-107"></a>FR-107 | Mission «Uf a d Olma» | A phone call invites the player to the OLMA, and accepting it switches the event on. Checks: [detail](#proposed-fr-107). | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
 | <a id="fr-106"></a>FR-106 | Natural grass | Lawns and meadows look natural, with blades, flowers and patches near the player. Checks: [detail](#proposed-fr-106). | Could | S-01 | UC-01 |
+| <a id="fr-109"></a>FR-109 | Ride the Mühleggbahn | In 2027 the player rides the funicular from the old town to St. Georgen and back and visits the kiosk at the upper station. Checks: [detail](#proposed-fr-109). | Should | S-01 | UC-01, UC-05 |
 
 | <a id="fr-108"></a>FR-108 | Murmur, Drei Weieren and organ | Where people stand, a quiet murmur is heard. At Drei Weieren there are music from loudspeakers, splashing and far laughter. Near St. Laurenzen an organ is heard. Checks: [detail](#proposed-fr-108). | Could | S-01 | UC-01 |
 
@@ -974,6 +975,7 @@ Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked o
 
 Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
 
+<<<<<<< HEAD
 ### <a id="proposed-fr-108"></a>FR-108 Murmur, Drei Weieren and organ
 
 Status: **Confirmed** by Adrian on 2 January 2027. Built, tests in [plan-011](plan/plan-011-ambient-sounds.md).
@@ -1009,6 +1011,30 @@ Licences read on 2 January 2027 from the Freesound pages. Nobody has listened to
 | Music | none | own | | Made in the game |
 | Organ | none needed, Bach is made in the game | own | | Made in the game |
 | Organ, only if the made one does not convince | [Organ chords, no known piece](https://freesound.org/people/Beetlemuse/sounds/527206/), Beetlemuse | CC0 | 0:43 | Optional |
+=======
+### <a id="proposed-fr-109"></a>FR-109 Ride the Mühleggbahn
+
+Status: **Confirmed** by Adrian on 2 January 2027. The sample, the ride up, is being built in [plan-013](plan/plan-013-muehleggbahn.md). 2027 only.
+
+Why: Adrian asked on 2 January 2027 to be able to ride the funicular, with a kiosk at the top in St. Georgen.
+
+There already: the valley station with a short stretch of track, a car and the tunnel mouth, and the upper station with the kiosk as a painted front and a table. Both cars stand still, nobody can board, the kiosk does nothing. Facts, sources and the recordings needed: [muehleggbahn.md](assets/sources/muehleggbahn.md).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The player walks into the valley station and into the upper station in St. Georgen. Nothing blocks the way to the car. | Browser test, Adrian walks in |
+| 2 | Near the car a button and the key for getting into vehicles let the player board. The doors close and the car starts without a driver. | Browser test |
+| 3 | The ride shows the cabin from inside, and from outside as long as it is outside the tunnel. The view can be switched as in the train. Inside the tunnel, its walls and lamps pass by in the light of the car. | Adrian rides |
+| 4 | A ride takes about 45 seconds from closing to opening the doors (the real one about 90). At the other end the player gets out into the station and walks on. The way back works the same. | Unit test, browser test |
+| 5 | If the car is at the other station, a button calls it. It arrives within 15 seconds. A display shows that it is coming. | Unit test |
+| 6 | The car looks like the one of today: red, glazed on three sides, doors at both ends, no seats. | Picture beside a photo ([FR-035](#fr-035)) |
+| 7 | At the kiosk the player buys a coffee, an ice cream or a nut croissant. The figure holds it for a while, as with the mustard. Prices and texts are invented. | Browser test |
+| 8 | A friendly, invented person serves at the kiosk. No real member of the staff is shown. | Review of texts and figure |
+| 9 | Sounds for the ride, the doors, the signal and the arrival, from Adrian's recordings or, until then, from free ones. They load only near the stations. The rules of [FR-094](#proposed-fr-094) apply. | Adrian listens, test of the licence list |
+| 10 | Works on PC and phone. Frame rate and memory stay within [NFR-001](#nfr-001) and [NFR-002](#nfr-002). 1910 is unchanged ([NFR-013](#nfr-013)). | `tools/test.sh speed`, `memory`, `years` |
+
+Sample first: the ride from the valley station up with the cabin and the tunnel. The way back and the kiosk follow after Adrian has confirmed the look.
+>>>>>>> 90c5731477fea884937be56b99eb26bf7e16007c
 
 ## Assumptions and open issues
 

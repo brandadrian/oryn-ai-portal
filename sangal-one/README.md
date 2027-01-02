@@ -1,6 +1,6 @@
 # SANGAL ONE
 
-3D game in the old town of St. Gallen (summer): walk around freely, drive a car, visit shops, use the shop guide.
+3D game in St. Gallen (summer): walk around freely, drive a car, ride the bus, visit shops, use the shop guide.
 Live at **https://sangalone.oryn.brandadrian.com**, served statically by nginx (`docker-compose.yml`). Traefik in oryn-gateway reads the labels.
 
 The planned extension to 2027 and 1910 is described in the [documentation](docs/README.md).
@@ -17,7 +17,7 @@ sangal-one/
 ├── material/              downloaded raw geodata, around 400 MB (not in Git)
 └── src/                   served
     ├── index.html         markup only, loads CSS and scripts
-    ├── css/               game.css, shop.css, guide.css, touch.css, life.css
+    ├── css/               game.css, shop.css, guide.css, touch.css, life.css, info.css, bus.css
     ├── data/city.json     OSM city data (buildings/streets, trees)
     ├── data/2027/         measured old town: terrain, buildings, footprints, trees, lights, fountains, house numbers and shop names
     ├── assets/img/
@@ -28,8 +28,9 @@ sangal-one/
     │   ├── assets.js      image paths
     │   ├── touch.js       touch controls (only active on touch devices)
     │   ├── boot.js        loads the city data, then the game scripts in order
-    │   ├── world/         renderer, terrain, parts, facades (facade kit), trees, street, people: builds the scene. Current city: city, landmarks. Measured city: measured, houses (Spisergasse), houses-east, houses-west, market-houses (one entry per known house), abbey (cathedral, St. Laurenzen), market (Waaghaus, Karlstor, Marktplatz, Bohl)
-    │   └── game/          player, pedestrians, vehicles, traffic, reactions, sound, radio, camera, travel, shops, guide, input, loop: game logic
+    │   ├── world/         renderer, terrain, parts, facades (facade kit), trees, street, people: builds the scene. Current city: city, landmarks. Measured city: measured, houses (Spisergasse), houses-east, houses-west, market-houses (one entry per known house), abbey (cathedral, St. Laurenzen), market (Waaghaus, Karlstor, Marktplatz, Bohl), oldtown-details (fountains, paving, museums, hotels), merge (few meshes and textures). Districts: districts, district-build, decks (bridges, underpasses), water
+    │   └── game/          player, pedestrians, vehicles, traffic, reactions, sound, radio, camera, travel, shops, guide, input, loop: game logic. bus-data and bus-rides (lines, riding along), district-life (traffic and people in the districts), place-info (texts, hotspots)
+    │   └── districts/     hand-built places: station, centre, lounge (Roter Platz), espenmoos, south (Drei Weieren, St. Georgen), muehlegg, stadium, places (university, Olma, theatre, hospital), churches
     └── versionen/         older versions as single files (altstadt, blaue-stunde)
 ```
 
@@ -60,6 +61,8 @@ tools/.venv/bin/python tools/build_2027.py
 tools/fetch_city.sh                # districts, about 1 GB of raw data
 systemd-run --user --scope -p MemoryMax=5G tools/.venv/bin/python tools/build_city.py
 python3 tools/shops_2027.py        # house numbers and shops from OpenStreetMap
+python3 tools/build_decks.py       # bridges and underpasses
+python3 tools/build_bus.py OUT.js  # bus lines and stops (js/game/bus-data.js) from OpenStreetMap routes
 ```
 
 `tools/ask_local.py "question" picture.jpg` sends small, checkable work to a local language model. It sorted the shops (`data/2027/shop-kinds.json`) and drafted the place texts (`data/2027/place-texts.json`), both were checked afterwards.
@@ -76,5 +79,5 @@ Live: `docker compose up -d` in this folder. Because `src/` is mounted, changes 
 
 ## Controls
 
-PC: WASD walk/drive, drag the mouse to look around, Shift sprint, space bar hop (brake in the car), E enter/leave vehicles, H horn, T radio station, N sound on/off,
+PC: WASD walk/drive, drag the mouse to look around, Shift sprint, space bar hop (brake in the car), E enter/leave vehicles, next to a bus E rides along and F drives it, F changes the view in the bus, H horn, T radio station, N sound on/off,
 M map (click a place to jump there), L hotspots, I all controls, 1–9 places, R restart. Phone: joystick on the right (walks in the pushed direction), buttons on the left, swipe to look around, tap the small map to open the large one, tap a place to jump there.

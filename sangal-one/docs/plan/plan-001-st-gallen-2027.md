@@ -1,6 +1,6 @@
 # Plan 001: St. Gallen 2027
 
-Status: **In progress**, started on 1 January 2027. Stages 1 to 3 are done. Stages 4 (whole old town) and 5 (life) are implemented and wait for Adrian's review at `/?stadt=echt`. The test on a real phone is open. Still missing from stage 4 is the place information (FR-018). Brühlgasse, Löwengasse, Hechtgasse, Augustinergasse, Magnihalden and most of Spitalgasse have generated facades, because no free photos were found. Stage 6 is open. Stages 7 to 9 (from St. Fiden to Winkeln) were added at Adrian's request on 1 January 2027. Stages 7 and 8 are implemented, see [Districts](../districts.md), and stage 9 is in progress.
+Status: **In progress**, started on 1 January 2027. Stages 1 to 3 are done. Stages 4 (whole old town), 5 (life) and 7 to 9 (whole city) are implemented and wait for Adrian's review at `/?stadt=echt`. The test on a real phone is open. Place information (FR-018) appears near 89 known places. Brühlgasse, Löwengasse, Hechtgasse, Augustinergasse, Magnihalden and most of Spitalgasse have generated facades, because no free photos were found. Stage 6 is open. Stages 7 to 9 (from St. Fiden to Winkeln) were added at Adrian's request on 1 January 2027. See [Districts](../districts.md) and the state of stage 9 below.
 
 Requirements: [Software Requirements Specification](../software-requirements-specification.md). Architecture: [Software Architecture Specification](../software-architecture-specification.md). Next: [Plan 002](plan-002-st-gallen-1910.md).
 
@@ -98,6 +98,14 @@ Each package has its own files, so that several agents can work at the same time
 | H **Public transport and cars:** current colours, VBSG lettering, lines and destinations, riding along | `game/bus-rides.js`, `game/bus-data.js`, bodies in `game/vehicles.js` | FR-035 to FR-037 are met | Opus |
 | I **More detail** for Marktplatz, old town and abbey district, then further sights by how well known they are | `world/market.js`, `world/abbey.js`, `districts/places.js` | Photo and game are compared side by side | Opus |
 | F **Data by the local model:** kinds of shops, house colours from photos | `data/2027/shop-kinds.json`, first version of `districts/muehlegg.js`, texts | A check by hand finds few errors | Local model, checked by Claude |
+
+**State on 2 January 2027:** packages A to I are merged on the branch `plan-001-stage-9` and shown in the preview. They wait for Adrian's review. Open points:
+
+- No test on a real phone yet, only emulated (iPhone 13).
+- Oberstrasse has generated facades. Olma halls and hospital are built from measured shapes, no free photos were found.
+- Neudorf church, Naturmuseum and Botanischer Garten lie east of the map data.
+- Buses leave their line at some junctions (75 to 100 % of the time on it) and show `Umleitung` there. Trains stand at the station and do not move.
+- Veranda of the bath house at Drei Weieren cannot be walked on.
 
 Priorities set by Adrian on 1 January 2027: railway station, Marktplatz, old town, abbey district, Roter Platz, stadium in Winkeln, Espenmoos, Drei Weieren and St. Georgen come before all other sights. Each of them is compared with a free photo side by side. Photos are only a reference and are not used in the game.
 Intermediate states are committed to the branch `plan-001-stage-9` and shown in the preview. The normal address stays as it is until Adrian decides.

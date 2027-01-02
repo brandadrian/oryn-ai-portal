@@ -49,7 +49,17 @@ Kinds of houses: `town` (tall, sloped roof), `villa`, `block` (flat, tall), `mod
 
 New files must be listed in `boot.js` after `district-build.js`. Use own names only inside `{ ... }`, all scripts share one scope.
 
+**Several tiles at once:** `tileHooks.push((t, phase) => ...)` runs for every tile, phase 0 before the houses are drawn and phase 1 after the hand-built places. `paintHooks.push((t, g, phase) => ...)` paints on the ground picture of a tile (canvas `g`, metres, origin in the centre), phase 0 below the streets, phase 1 on top. `QUARTER_HOUSES` also knows `shingle: true` for walls with wooden shingles.
+
+**Hotspots and texts:** `game/place-info.js` holds the list of hotspots `[name, area, x, z, look x, look z]`. `data/2027/place-texts.json` holds the texts `[name, x, z, text]` that appear within 38 m.
+
 **Test address:** `?stadt=echt#x,z,angle` starts at a place.
+
+## Traffic and buses
+
+`game/district-life.js` builds the lanes around the player from the streets of the loaded tiles, in small steps. Streets with a bus line are open to buses even if they are narrow. Living streets such as Bahnhofplatz are open to buses only. Lanes on bridges carry `deck: true`, vehicles placed there start at `deckTop`.
+
+`game/bus-data.js` holds lines, termini and stops. `game/bus-rides.js` writes line, destination and plates on the buses, moves the joints, lets buses stop, and handles riding along. `passenger` is the bus the player rides in, or null. A bus that cannot follow its line shows `Umleitung`. Liveries are in `BUS_LOOKS` in `vehicles.js`, paint of cars in `CAR_PAINTS`, trains in `STOCK` in `districts/station.js`.
 
 ## Bridges and underpasses
 

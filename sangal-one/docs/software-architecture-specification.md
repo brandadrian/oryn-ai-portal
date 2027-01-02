@@ -46,7 +46,7 @@ sangal-one/
 ├── src/                 served
 │   ├── index.html
 │   ├── css/
-│   ├── js/              core, world, player, vehicles, traffic, missions, audio, ui as ES modules
+│   ├── js/              world, game, districts
 │   ├── data/            common, 2027, 1910
 │   └── assets/          img, models, audio, each with common, 2027, 1910
 ├── tools/               data preparation

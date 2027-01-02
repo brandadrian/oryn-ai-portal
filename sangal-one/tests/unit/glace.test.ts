@@ -30,3 +30,9 @@ describe('Glace from the Milchhüsli', () => {
     expect(glace.secondsLeft).toBe(0);
   });
 });
+
+it('does not begin to eat when the clock jumps back', () => {
+  const glace = new Glace();
+  glace.update(-2, { isDriving: false, isInWater: false });
+  expect(glace.secondsLeft).toBe(0);
+});

@@ -1,18 +1,20 @@
-/* In the pocket: looks out at the right edge, so that everybody sees there is a phone */
+/* In the pocket: looks out at the bottom right, so that everybody sees there is a phone */
 #phoneTrigger {
-  --width: 104px;
-  --visible: 56px;
+  --width: 124px;
+  --height: 140px;
+  --visible: 76px;
   position: fixed;
-  top: calc(5vh + 208px);
-  right: calc(var(--visible) + env(safe-area-inset-right) - var(--width));
+  right: 3vw;
+  bottom: calc(var(--visible) - var(--height));
   box-sizing: border-box;
   display: grid;
+  grid-template-columns: auto 1fr;
   justify-items: start;
   align-content: start;
-  gap: 9px;
+  gap: 6px 10px;
   width: var(--width);
-  height: 190px;
-  padding: 12px 0 0 11px;
+  height: var(--height);
+  padding: 8px 0 0 10px;
   color: #fff;
   background: linear-gradient(170deg, #14303a, #1f5a4a 55%, #6d9a3c);
   border: 5px solid #0a1214;
@@ -23,10 +25,11 @@
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transform: rotate(-5deg);
+  transform: rotate(-3deg);
   transition: transform 0.28s ease-out;
 }
 #phoneTrigger .clock {
+  grid-column: 1 / -1;
   font: 700 12px Arial;
 }
 #phoneTrigger .icon {
@@ -41,10 +44,14 @@
   width: 22px;
   height: 22px;
 }
+#phoneTrigger .keys {
+  display: flex;
+  gap: 4px;
+}
 #phoneTrigger kbd {
   display: grid;
   place-items: center;
-  width: 34px;
+  width: 28px;
   height: 30px;
   font: 700 15px Arial;
   color: #102022;
@@ -52,16 +59,16 @@
   border-radius: 8px;
 }
 html:not(.touch) #phoneTrigger:hover {
-  transform: translateX(-16px) rotate(-3deg);
+  transform: translateY(-12px) rotate(-2deg);
 }
 #phoneTrigger.taken-out {
-  transform: translateX(150%);
+  transform: translateY(150%);
 }
 #big:not([hidden]) ~ :is(#phone, #phoneTrigger) {
   display: none;
 }
 
-/* The case, slides in from the right */
+/* The case, slides up from below */
 #phone {
   position: fixed;
   right: 3vw;
@@ -81,7 +88,7 @@ html:not(.touch) #phoneTrigger:hover {
     inset 0 0 0 3px #000;
   z-index: 7;
   visibility: hidden;
-  transform: translateX(125%) rotate(5deg);
+  transform: translateY(125%) rotate(5deg);
   transform-origin: bottom right;
   transition:
     transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.1),
@@ -319,24 +326,49 @@ html:not(.touch) #phone .hang-up:is(:hover, .selected) {
   background: #e0443f;
 }
 
-html.touch #phone {
-  right: calc(10px + env(safe-area-inset-right));
-  bottom: calc(6px + env(safe-area-inset-bottom));
+/* A narrow window: the help line makes room for the phone in the pocket and in the hand */
+@media (max-width: 1300px) {
+  html:not(.touch):has(#phoneTrigger) #help {
+    bottom: 90px;
+  }
+}
+@media (max-width: 1050px) {
+  html:not(.touch):has(#phone.open) #help {
+    right: calc(3vw + 272px);
+  }
+}
+
+/* On a phone the joystick has the corner: the pocket is at the right edge just above it */
+html.touch #phoneTrigger {
+  --width: 96px;
+  --height: 150px;
+  --visible: 54px;
+  right: calc(var(--visible) + env(safe-area-inset-right) - var(--width));
+  bottom: calc(176px + env(safe-area-inset-bottom));
+  grid-template-columns: auto;
+  gap: 8px;
+  transform: rotate(-5deg);
+}
+html.touch #phoneTrigger.taken-out {
+  transform: translateX(150%);
+}
+@media (orientation: portrait) {
+  /* Above the joystick and the buttons, below the round buttons at the top */
+  html.touch #phone {
+    right: calc(10px + env(safe-area-inset-right));
+    bottom: calc(196px + env(safe-area-inset-bottom));
+    height: clamp(260px, calc(100vh - 420px), 460px);
+  }
 }
 @media (orientation: landscape) {
-  /* Between the place name and the joystick there is little room, so the other buttons move aside */
+  /* Left of the joystick; between the place name and the joystick there is little room, so the other buttons move aside */
   html.touch #phoneTrigger {
+    --height: 100px;
     --visible: 50px;
-    top: calc(5vh + 66px);
-    height: 108px;
-    gap: 8px;
-    padding: 9px 0 0 7px;
+    bottom: calc(150px + env(safe-area-inset-bottom));
+    padding: 7px 0 0 7px;
     border-width: 4px;
     border-radius: 16px;
-    transform: none;
-  }
-  html.touch #phoneTrigger.taken-out {
-    transform: translateX(150%);
   }
   html.touch #phoneTrigger .icon {
     height: 30px;
@@ -347,7 +379,13 @@ html.touch #phone {
   html.touch:has(#phoneTrigger) #settingsTrigger {
     right: calc(104px + env(safe-area-inset-right));
   }
+  /* While the phone is out, the sentence of a mission and a question in the middle wait */
+  html.touch:has(#phone.open) :is(#mission, .questionButtons) {
+    visibility: hidden;
+  }
   html.touch #phone {
+    right: calc(150px + env(safe-area-inset-right));
+    bottom: calc(6px + env(safe-area-inset-bottom));
     height: min(460px, calc(100vh - 14px));
   }
   /* Little height: «Auflegen» is enough to leave a call */

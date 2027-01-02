@@ -146,6 +146,10 @@ test('after «Ja» one fixed view to aim and shoot, «Aufhören» ends it', asyn
   await expect.poll(() => shots(game)).toBe(before.shots + 2);
   expect(await cameraPlace(game), 'the camera does not move').toEqual(before.camera);
 
+  // Arrow up aims here, it does not take the phone out
+  await page.keyboard.press('ArrowUp');
+  expect(await page.evaluate(() => window.playerPhone.screen.isOpen)).toBe(false);
+
   if (isPhone) await page.getByText('Aufhören').tap();
   else await page.keyboard.press('Escape');
   await expect(page.locator('#shooting')).toBeHidden();

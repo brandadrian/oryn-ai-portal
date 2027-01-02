@@ -86,67 +86,108 @@ for (const contact of phone.contacts) {
   });
 }
 
-test('the phone always looks out at the right edge and covers nothing', async ({ sharedGame: game }, {
-  outputDir,
-  project,
-}) => {
+/** Names of the controls and texts under this part of the phone. */
+function coveredBy(page: Page, selector: string): Promise<string[]> {
+  return page.evaluate((part) => {
+    const box = (node: Element) => node.getBoundingClientRect();
+    const phonePart = box(document.querySelector(part) ?? document.body);
+    return [...document.querySelectorAll('button, .stick, header, aside, footer, #help, #map')]
+      .filter((node) => node.id !== 'phoneTrigger' && !node.closest('#phone') && box(node).width > 0)
+      .filter((node) => {
+        const other = box(node);
+        return (
+          other.right > phonePart.left &&
+          other.left < phonePart.right &&
+          other.bottom > phonePart.top &&
+          other.top < phonePart.bottom
+        );
+      })
+      .map((node) => node.id || node.className || node.tagName);
+  }, selector);
+}
+
+test('the phone looks out at the bottom right and covers nothing, in the pocket and in the hand', async ({
+  sharedGame: game,
+}, { outputDir, project }) => {
   const { page } = game;
   const size = page.viewportSize() ?? { width: 0, height: 0 };
   const isPhone = Boolean(project.use.hasTouch);
-  const sizes = isPhone ? [size, { width: size.height, height: size.width }] : [size];
+  // A phone is also held upright, a PC window is also narrow
+  const other = isPhone ? { width: size.height, height: size.width } : { width: 1000, height: size.height };
   await page.evaluate(() => {
     window.playerPhone.screen.toggle(false);
   });
-  for (const [index, viewport] of sizes.entries()) {
+  for (const [index, viewport] of [size, other].entries()) {
     await page.setViewportSize(viewport);
     await page.waitForTimeout(500);
     await page.screenshot({ path: `${outputDir}/../phone-pocket-${index}.png` });
-    const found = await page.evaluate(() => {
-      const box = (node: Element) => node.getBoundingClientRect();
-      const pocket = box(document.querySelector('#phoneTrigger') ?? document.body);
-      const others = [...document.querySelectorAll('button, .stick, aside, #help, #map')].filter(
-        (node) => node.id !== 'phoneTrigger' && !node.closest('#phone') && box(node).width > 0,
-      );
-      const covered = others.filter((node) => {
-        const other = box(node);
-        return (
-          other.right > pocket.left &&
-          other.left < pocket.right &&
-          other.bottom > pocket.top &&
-          other.top < pocket.bottom
-        );
-      });
-      const names = covered.map((node) => node.id || node.className || node.tagName);
-      return { visible: window.innerWidth - pocket.left, bottom: pocket.bottom, names };
-    });
-    expect(found.names, 'covered controls').toEqual([]);
-    expect(found.visible).toBeGreaterThan(44);
-    expect(found.bottom).toBeLessThan(viewport.height);
+    const pocket = await page.locator('#phoneTrigger').boundingBox();
+    if (!pocket) throw new Error('no phone in the pocket');
+    const visible = isPhone ? viewport.width - pocket.x : viewport.height - pocket.y;
+    expect(visible).toBeGreaterThanOrEqual(44);
+    expect(pocket.x + pocket.width / 2).toBeGreaterThan(viewport.width / 2);
+    // On a phone the joystick has the corner, the phone sits just above it. On a PC it is in the corner itself.
+    const stick = isPhone ? await page.locator('.stick').boundingBox() : null;
+    const gap = (stick?.y ?? viewport.height) - (pocket.y + pocket.height);
+    expect(gap).toBeLessThan(isPhone ? 40 : 0);
+    if (isPhone) expect(gap).toBeGreaterThanOrEqual(0);
+    expect(await coveredBy(page, '#phoneTrigger'), 'covered by the pocket').toEqual([]);
+
+    await page.locator('#phoneTrigger').click();
+    await expect(page.locator('#phone .apps')).toBeVisible();
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `${outputDir}/../phone-open-${index}.png` });
+    await expect(page.locator('#phoneTrigger')).not.toBeInViewport();
+    expect(await coveredBy(page, '#phone'), 'covered by the open phone').toEqual([]);
+    await page.locator('#phone .navigation button').last().click();
+    await expect(page.locator('#phoneTrigger')).toBeInViewport();
   }
   await page.setViewportSize(size);
-  await page.locator('#phoneTrigger').click();
-  await expect(page.locator('#phone .apps')).toBeVisible();
-  await expect(page.locator('#phoneTrigger')).not.toBeInViewport();
-  await page.locator('#phone .navigation button').last().click();
-  await expect(page.locator('#phoneTrigger')).toBeInViewport();
   game.expectNoErrors();
 });
 
-test('the keys C, arrows, Enter and Backspace work the phone', async ({ sharedGame: game }, { project }) => {
+test('arrow up, C, arrows, Enter and Backspace work the phone', async ({ sharedGame: game }, { project }) => {
   test.skip(Boolean(project.use.hasTouch), 'phones have no keys');
   await game.page.evaluate(() => {
     window.playerPhone.screen.toggle(false);
   });
   const { keyboard } = game.page;
+  const isOpen = () => game.page.evaluate(() => window.playerPhone.screen.isOpen);
   const start = await game.position();
-  await keyboard.press('KeyC');
+  await keyboard.press('ArrowUp');
+  expect(await isOpen()).toBe(true);
   await keyboard.press('Enter');
   await keyboard.press('ArrowDown');
   await keyboard.press('ArrowDown');
   await expect(game.page.locator('#phone .contacts .selected')).toContainText('Beat Breu');
   await keyboard.press('Backspace');
   await expect(game.page.locator('#phone .apps')).toBeVisible();
+  await keyboard.press('Backspace');
+  expect(await isOpen()).toBe(false);
   await keyboard.press('KeyC');
-  expect(await game.page.evaluate(() => window.playerPhone.screen.isOpen)).toBe(false);
+  expect(await isOpen()).toBe(true);
+  await keyboard.press('KeyC');
+  expect(await isOpen()).toBe(false);
   expect(await game.position(), 'the arrow keys do not move the player').toEqual(start);
+});
+
+test('only W A S D move the player, also while the phone is out', async ({ sharedGame: game }, {
+  project,
+}) => {
+  test.skip(Boolean(project.use.hasTouch), 'phones have no keys');
+  const { keyboard } = game.page;
+  await game.page.evaluate(() => {
+    window.playerPhone.screen.toggle(false);
+  });
+  const start = await game.position();
+  await keyboard.down('ArrowDown');
+  await game.page.waitForTimeout(600);
+  await keyboard.up('ArrowDown');
+  expect(await game.position()).toEqual(start);
+  await keyboard.press('KeyC');
+  await keyboard.down('KeyW');
+  await expect.poll(() => game.position()).not.toEqual(start);
+  await keyboard.up('KeyW');
+  await keyboard.press('KeyC');
+  game.expectNoErrors();
 });

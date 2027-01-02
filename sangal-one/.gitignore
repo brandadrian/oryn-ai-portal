@@ -2,3 +2,10 @@ material/
 tools/.venv/
 __pycache__/
 src/vorschau/
+node_modules/
+dist/
+dist-test/
+test-results/
+test-references/
+site/
+site-before/

@@ -1,5 +1,5 @@
-"""Turns the raw geodata around the old town into tiles (src/data/2027/tiles). Run tools/fetch_2027.sh and tools/fetch_city.sh first.
-Format of the files: docs/architecture/districts.md. Options: --only I,J (one tile, repeatable), --no-trees."""
+"""Turns the raw geodata around the old town into tiles (public/data/2027/tiles). Run tools/fetch_2027.sh and tools/fetch_city.sh first.
+Format of the files: docs/districts.md. Options: --only I,J (one tile, repeatable), --no-trees."""
 import gc, json, math, multiprocessing, os, pickle, sys, struct, zipfile, glob, collections
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -8,7 +8,7 @@ from scipy import ndimage
 from buildings_2027 import load
 from walls import Surroundings, curved
 
-RAW, OUT = 'material/2027/', 'src/data/2027/tiles/'
+RAW, OUT = 'material/2027/', 'public/data/2027/tiles/'
 CORE = (-345, 225, -415, 255)           # old town, built by build_2027.py
 TILE, I0, I1, J0, J1 = 200, -31, 12, -11, 16    # first and last column and row, tile 0,0 starts at the corner of the old town
 STEP, N = 5, 41                         # terrain grid of a tile

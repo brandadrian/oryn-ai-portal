@@ -11,14 +11,16 @@ The planned extension to 2027 and 1910 is described in the [documentation](docs/
 sangal-one/
 ├── docker-compose.yml     nginx + Traefik labels
 ├── docs/                  see docs/README.md
-│   ├── requirements/      what the game must do
-│   ├── architecture/      how it is built, districts
+│   ├── software-requirements-specification.md   what the game must do
+│   ├── software-architecture-specification.md   how it is built
+│   ├── districts.md       the districts
+│   ├── adr/               why it is built this way
 │   ├── plan/              implementation plans
 │   ├── ideas/             ideas without a plan
 │   └── assets/            sources/ (licence of every image, reference photos), images/ (screenshots, not served)
-├── tools/                 turns the raw geodata into src/data/2027, preview
+├── tools/                 turns the raw geodata into public/data/2027, preview
 ├── material/              downloaded raw geodata, around 400 MB (not in Git)
-└── src/                   served
+└── src/                   source code, built into dist/
     ├── index.html         markup only, loads CSS and scripts
     ├── css/               one file per topic
     ├── data/city.json     OSM streets and outlines of the old town (names, small map, data preparation)
@@ -45,7 +47,7 @@ The game scripts are classic scripts and share the global scope. The order in `j
 
 ## The city
 
-The old town comes from measured data (`measured.js` with real slopes, building heights and roofs). The districts from St. Fiden to Winkeln are loaded in tiles around the player, see [docs/architecture/districts.md](docs/architecture/districts.md). Hand-built places are in `src/js/city/places/`. `ground(x,z)` in `terrain.js` gives the height of the ground.
+The old town comes from measured data (`measured.js` with real slopes, building heights and roofs). The districts from St. Fiden to Winkeln are loaded in tiles around the player, see [docs/districts.md](docs/districts.md). Hand-built places are in `src/legacy/city/places/`. `ground(x,z)` in `terrain.js` gives the height of the ground.
 
 New states are shown at `/vorschau/` with `tools/preview.sh FOLDER` before they go live. The simplified first city was removed on 2 January 2027, the tag `sangal-one-first-city` holds the last live version with it.
 
@@ -76,7 +78,7 @@ Textures and city data are loaded at runtime, so open the game via a web server 
 cd src && python3 -m http.server 8000   # http://localhost:8000
 ```
 
-Live: `docker compose up -d` in this folder. Because `src/` is mounted, changes take effect immediately.
+Hosting: `docker compose up -d` serves the folder `site/`. `tools/preview.sh FOLDER` builds the game and shows it under `/vorschau/`. After it was seen there, `tools/publish.sh FOLDER` makes exactly this version live and keeps the version before in `site-before/`.
 
 ## Controls
 

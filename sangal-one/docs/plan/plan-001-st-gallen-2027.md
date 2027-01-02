@@ -1,8 +1,8 @@
 # Plan 001: St. Gallen 2027
 
-Status: **In progress**, started on 1 January 2027. Stages 1 to 3 are done. Stages 4 (whole old town), 5 (life) and 7 to 9 (whole city) are implemented. The measured city is the only city since 2 January 2027 and live at the normal address. The test on a real phone is open. Place information (FR-018) appears near 89 known places. Brühlgasse, Löwengasse, Hechtgasse, Augustinergasse, Magnihalden and most of Spitalgasse have generated facades, because no free photos were found. Stage 6 is open. Stages 7 to 9 (from St. Fiden to Winkeln) were added at Adrian's request on 1 January 2027. See [Districts](../architecture/districts.md) and the state of stage 9 below. The wishes of 2 January 2027 (more detail, scooters, quality levels) are in [plan-003](plan-003-city-details.md).
+Status: **In progress**, started on 1 January 2027. Stages 1 to 3 are done. Stages 4 (whole old town), 5 (life) and 7 to 9 (whole city) are implemented. The measured city is the only city since 2 January 2027 and live at the normal address. The test on a real phone is open. Place information (FR-018) appears near 89 known places. Brühlgasse, Löwengasse, Hechtgasse, Augustinergasse, Magnihalden and most of Spitalgasse have generated facades, because no free photos were found. Stage 6 is open. Stages 7 to 9 (from St. Fiden to Winkeln) were added at Adrian's request on 1 January 2027. See [Districts](../districts.md) and the state of stage 9 below. The wishes of 2 January 2027 (more detail, scooters, quality levels) are in [plan-003](plan-003-city-details.md).
 
-Requirements: [Software Requirements Specification](../requirements/software-requirements-specification.md). Architecture: [Software Architecture Specification](../architecture/software-architecture-specification.md). Next: [Plan 002](plan-002-st-gallen-1910.md).
+Requirements: [Software Requirements Specification](../software-requirements-specification.md). Architecture: [Software Architecture Specification](../software-architecture-specification.md). Next: [Plan 002](plan-002-st-gallen-1910.md).
 
 ## Goal
 

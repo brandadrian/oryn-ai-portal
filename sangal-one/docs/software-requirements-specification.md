@@ -1,0 +1,157 @@
+# SANGAL ONE Software Requirements Specification
+
+Status: **Draft**
+
+## Introduction
+
+This document specifies what the system must do. How it is built is described in the [Software Architecture Specification](software-architecture-specification.md).
+
+Weights used to categorize the requirements:
+
+- **Shall:** Indicates a mandatory requirement that must be implemented to meet the system's objectives.
+- **Should:** Represents a highly desirable requirement that is not mandatory but would significantly enhance the system if included.
+- **May:** Denotes an optional requirement that could be implemented if resources and time allow, but is not critical to the system's success.
+
+## Customer Problems or Needs
+
+- Adrian wants to explore St. Gallen freely in a game, today and in 1910.
+- The current game only shows the old town in summer and contains punching, which is no longer wanted.
+- Places on the map cannot be clicked today, and the space bar does not make the character hop.
+- The game lacks the feel of an open-world game: the character is not visible, there is hardly any traffic and nothing to do.
+
+## Stakeholders
+
+| Id | Stakeholder | Role |
+|---|---|---|
+| S-01 | Adrian | Client, approves the plan and the stages. |
+| S-02 | Player | Plays in the browser on a PC or phone. |
+| S-03 | Development | Implements and operates the game. |
+| S-04 | Rights holders | Provide maps, photos and geodata under their terms. |
+
+## Overall description
+
+The player chooses an era and stands in St. Gallen. They walk, run, hop or drive through the city, open the map, jump to a place with a click and switch the era there.
+
+## Scope
+
+**In scope**
+- Old town with abbey district, Marktplatz and Bohl in the eras 2027 and 1910. For 2027 also the city from St. Fiden to Winkeln, after the old town.
+- Free exploration on foot and by vehicle, on PC and phone.
+- Lively streets. Simple delivery missions come later.
+
+**Out of scope**
+- Weapons and violence. The only exception is a harmless, cartoon-like punch of the character Saba (FR-049).
+- Police, a long story and a character editor.
+- Multiplayer mode and user accounts.
+- A scientifically exact reconstruction of 1910.
+
+## Use case specification
+
+- UC-01 Explore the city on foot
+- UC-02 Drive a vehicle
+- UC-03 Jump to a place on the map
+- UC-04 Switch the era
+- UC-05 Visit a place or shop
+- UC-06 View the sources
+- UC-07 Complete a delivery (later)
+- UC-08 Adjust the picture quality to the device
+- UC-09 Visit an event (later)
+
+## Functional Requirements
+
+| ID | Name | Description | Weight | Stakeholder | Use case |
+|---|---|---|---|---|---|
+| <a id="fr-001"></a>FR-001 | Walk and run | The player can walk and run in all directions. | Shall | S-01 | UC-01 |
+| <a id="fr-002"></a>FR-002 | Hop | On foot, the space bar makes the character hop and land on the ground again. | Shall | S-01 | UC-01 |
+| <a id="fr-003"></a>FR-003 | Look around | The player can change the viewing direction with the mouse or a finger. | Shall | S-02 | UC-01 |
+| <a id="fr-004"></a>FR-004 | Obstacles | The character and the vehicle cannot pass through buildings. | Shall | S-02 | UC-01, UC-02 |
+| <a id="fr-005"></a>FR-005 | Drive | The player can enter, leave and drive any car, van or bus on the street. In the vehicle, the space bar brakes. | Shall | S-01 | UC-02 |
+| <a id="fr-006"></a>FR-006 | Minimap | A small map shows the position and viewing direction. A click or tap on it opens the large map. | Shall | S-02 | UC-01, UC-02 |
+| <a id="fr-007"></a>FR-007 | Large map | The player can open and close the large map. | Shall | S-01 | UC-03 |
+| <a id="fr-008"></a>FR-008 | Jump by click | A click or tap on the large map moves the character to that place and closes the map. | Shall | S-01 | UC-03 |
+| <a id="fr-009"></a>FR-009 | Safe destination | If the destination is inside a building or not walkable, the character lands at the nearest walkable spot. | Shall | S-02 | UC-03 |
+| <a id="fr-010"></a>FR-010 | Two eras | The city is playable in the eras 2027 and 1910. | Shall | S-01 | UC-04 |
+| <a id="fr-011"></a>FR-011 | Switch era | The player can switch the era and stays at the same place. FR-009 applies here too. | Shall | S-01 | UC-04 |
+| <a id="fr-012"></a>FR-012 | Key places 1910 | The embroidery exchange, Marktplatz, Hotel Hecht and the abbey district are recognisable in 1910. | Shall | S-01 | UC-05 |
+| <a id="fr-013"></a>FR-013 | No punching | The game contains no punching and no dodging, except for the character Saba (FR-049). Pedestrians do not attack. | Shall | S-01 | UC-01 |
+| <a id="fr-014"></a>FR-014 | Touch controls | All functions required by a "Shall" can also be used without a keyboard. On phones the joystick is on the right and the buttons are on the left. | Shall | S-01 | UC-01 to UC-07 |
+| <a id="fr-015"></a>FR-015 | Show sources | The game shows the sources and licences of the images and data used. | Shall | S-04 | UC-06 |
+| <a id="fr-016"></a>FR-016 | Visit shops | The player can enter selected shops. The two restaurants of the first version were removed at Adrian's request on 1 January 2027, because the city should look realistic. | Could | S-01 | UC-05 |
+| <a id="fr-017"></a>FR-017 | Era-appropriate streets | Pedestrians and vehicles match the selected era. | Shall | S-01 | UC-01 |
+| <a id="fr-018"></a>FR-018 | Place information | At important places the player briefly learns what they see and what is documented or approximated. | Should | S-02 | UC-05 |
+| <a id="fr-019"></a>FR-019 | Experience embroidery | In 1910 the player can see an embroidery workshop from the inside. | Should | S-01 | UC-05 |
+| <a id="fr-020"></a>FR-020 | Delivery missions | The player can accept a delivery, sees the destination on the map and in the city, and receives money on arrival within the time limit. Postponed, not part of plan-001. | Could | S-01 | UC-07 |
+| <a id="fr-021"></a>FR-021 | View from behind | On foot and in the vehicle, the player sees the character or vehicle from behind. Buildings do not block the view. | Shall | S-01 | UC-01, UC-02 |
+| <a id="fr-022"></a>FR-022 | Vehicle types | There are at least three vehicle types that drive noticeably differently, for example small car, van and bus. | Shall | S-01 | UC-02 |
+| <a id="fr-023"></a>FR-023 | Traffic | Vehicles drive along the streets and brake for obstacles, pedestrians and other vehicles. | Shall | S-01 | UC-01, UC-02 |
+| <a id="fr-024"></a>FR-024 | Reacting pedestrians | Pedestrians step aside for vehicles and react to the horn. | Shall | S-01 | UC-01, UC-02 |
+| <a id="fr-025"></a>FR-025 | Driving feel | Vehicles slide slightly in fast turns, and the camera follows with a slight delay. | Shall | S-01 | UC-02 |
+| <a id="fr-026"></a>FR-026 | Engine sound | The engine sound follows the speed. All sounds can be switched off. Background noise of city and road stays far quieter than the other sounds. | Shall | S-01 | UC-02 |
+| <a id="fr-027"></a>FR-027 | Car radio | In vehicles of 2027 the player can switch the radio on and off and change the station. One station plays Balkan music and one plays polkas. | Shall | S-01 | UC-02 |
+| <a id="fr-028"></a>FR-028 | Measured buildings | Every building of the old town stands at its real place with its real height and roof shape. | Shall | S-01 | UC-01, UC-02 |
+| <a id="fr-029"></a>FR-029 | Real terrain | Streets and squares have the real slope, and characters and vehicles follow it. | Shall | S-01 | UC-01, UC-02 |
+| <a id="fr-030"></a>FR-030 | Recognisable facades | Facades have windows, colours and ground floors matching their street. Important buildings are individually modelled. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-031"></a>FR-031 | Trees and street furniture | Trees, street lights and fountains stand at their real position. | Should | S-01 | UC-01 |
+| <a id="fr-032"></a>FR-032 | Whole city | The player can walk and drive from St. Fiden to Winkeln including St. Georgen, Rotmonten and Rosenberg, without a loading screen. | Shall | S-01 | UC-01, UC-02 |
+| <a id="fr-033"></a>FR-033 | Known places | These places are modelled by hand from real pictures and sources, in this order: railway station with underpass, Marktplatz, old town, abbey district, Roter Platz, football stadium of FC St. Gallen in Winkeln, Espenmoos, Drei Weieren, St. Georgen with the Mühleggbahn. Other sights follow by how well known they are. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-034"></a>FR-034 | Above and below ground | The player can walk and drive over bridges and below them, and walk through underpasses. | Shall | S-01 | UC-01, UC-02 |
+| <a id="fr-035"></a>FR-035 | Real colours of vehicles | Buses, trains and the Mühleggbahn have their current colours, checked against recent photos. Cars have the mix of colours seen on local roads. | Shall | S-01 | UC-01, UC-02 |
+| <a id="fr-036"></a>FR-036 | Labelled city buses | City buses carry the lettering VBSG and show the line number and destination of the real network. | Shall | S-01 | UC-02 |
+| <a id="fr-037"></a>FR-037 | Ride along on the bus | The player can board a city bus as a passenger, ride along and get off again. Driving it is still possible (FR-005). | Shall | S-01 | UC-02 |
+| <a id="fr-038"></a>FR-038 | Hotspots | A list of places lets the player jump there with one click. It mainly holds sights that visitors of the city know, and only few shops. A search field above the list filters while typing, also without umlauts, with parts of words and with common other names, and finds shops, restaurants, stops and streets of the whole city. | Should | S-01 | UC-03 |
+| <a id="fr-039"></a>FR-039 | Show controls | An info button and a key show all controls. | Should | S-01 | UC-06 |
+| <a id="fr-040"></a>FR-040 | Quality levels | The player can switch between good, medium and low quality in the game. Desktop starts with good and a phone with low, and the choice is kept for the next visit. At good, all details and the full resolution stay, nothing is reduced automatically. | Shall | S-01 | UC-08 |
+| <a id="fr-041"></a>FR-041 | Rental scooters | Electric scooters stand at several places in the whole city. The player can rent one, ride it and leave it anywhere. | Shall | S-01 | UC-02 |
+| <a id="fr-042"></a>FR-042 | Shopping streets | Neumarkt, the whole Multergasse and Marktplatz have detailed facades, shop fronts with windows, signs and goods, and street furniture. Marktplatz comes as close to reality as possible, with Rondelle, cinema Scala, McDonald's, Waaghaus, Coop City and US-Mex. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-043"></a>FR-043 | Grabenhalle, hospital and park | Grabenhalle, Kantonsspital and Stadtpark are modelled by hand with their surroundings. The park has its paths, trees, benches and lawns. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-044"></a>FR-044 | Stadium surroundings | The football stadium in Winkeln and the area around it are detailed: shopping arena, squares, access roads, parking and stops. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-045"></a>FR-045 | Olma surroundings | The Olma grounds are detailed: halls, entrances, open areas and the neighbouring streets. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-046"></a>FR-046 | Appenzeller Bahn | A train of the Appenzeller Bahnen in its current colours passes through the city every few minutes on its real track, from the station over Marktplatz and Spisertor, and stops at its stops. Traffic and pedestrians keep clear of it. | Shall | S-01 | UC-01, UC-02 |
+| <a id="fr-047"></a>FR-047 | Rega at the hospital | From time to time a Rega helicopter flies to Kantonsspital, lands there and leaves again. The rotor is only heard nearby. | Should | S-01 | UC-01 |
+| <a id="fr-048"></a>FR-048 | Choose the start | At the start the player chooses where to begin: Marktplatz (default), railway station, university, Olma, Drei Weieren or stadium. | Shall | S-01 | UC-01 |
+| <a id="fr-049"></a>FR-049 | Two characters | At the start the player chooses between Saba (stout, sometimes grumbles "prcc", also on request with the key P or a button on the phone, can punch pedestrians, who stagger or run away, without blood) and Ueli (a typical Swiss man). Both are drawn in the style of the game. | Shall | S-01 | UC-01 |
+| <a id="fr-050"></a>FR-050 | Squares and station | Blumenbergplatz and the railway station with its surroundings come as close to reality as possible, based on recent photos and map data. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-051"></a>FR-051 | Drei Weieren | The three ponds with bath houses, jetties, paths and surroundings are detailed. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-052"></a>FR-052 | Pipo | A cheerful, freely designed Rega spotter named Pipo stands at Marktplatz and at the station. When the player comes near he calls «Hoiii mitenaaand» with voice and speech bubble, and he cheers when the Rega flies. | Shall | S-01 | UC-01 |
+| <a id="fr-053"></a>FR-053 | The man with the «Stutz» | Every few minutes a passer-by walks up to the player in the centre and asks «Heschmer no en Stutz?». The player gives a franc or declines, he reacts kindly and walks on. He looks like anybody else. | Shall | S-01 | UC-01 |
+| <a id="fr-054"></a>FR-054 | Settings | A gear symbol opens the settings: picture quality, volume for everything, for the city and for the radio, start place and character. The choices are kept for the next visit. | Shall | S-01 | UC-08 |
+| <a id="fr-055"></a>FR-055 | Credits | The start screen names OpenStreetMap and swisstopo with a link to the licence. The info symbol shows all credits. Nothing covers the picture during play. | Shall | S-01 | UC-06 |
+| <a id="fr-056"></a>FR-056 | Oberer Graben | Café Seeger, südbar, News Café Musikbar in the building of the St. Galler Tagblatt and their surroundings have the facades, terraces and signs of today. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-057"></a>FR-057 | University | The university on Rosenberg and its surroundings are detailed. The hotspot leads to the figures of FR-058. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-058"></a>FR-058 | Figures at the university | Invented business students and a boastful businessman named Jakob talk to the player with voice and speech bubble. A friendly parody of Magdalena Martullo-Blocher only says documented or harmless sentences and is marked as a parody in the info menu. Voices are generated, no real voice or face is copied. | Shall | S-01 | UC-01 |
+| <a id="fr-059"></a>FR-059 | Spoken lines | Figures speak with intelligible voices from a freely licensed speech generator. The sentences are made before, the game loads nothing from other servers. | Should | S-01 | UC-01 |
+| <a id="fr-060"></a>FR-060 | Choose the event | The player chooses between normal day, match day, OLMA, Kinderfest and Aufgetischt in the settings and on the start screen. Normal day is the default. Only one event is active at a time. | Shall | S-01 | UC-09 |
+| <a id="fr-061"></a>FR-061 | Event layer | An event adds stalls, decoration and crowds to existing places. Its objects are loaded only when the event is active and are gone when it ends. A normal day is as fast as before. | Shall | S-01 | UC-09 |
+| <a id="fr-062"></a>FR-062 | Crowds | Audience, parades and fans consist of many simple figures that walk on set paths or stand at set places. Vehicles do not drive through them. | Shall | S-01 | UC-09 |
+| <a id="fr-063"></a>FR-063 | Match day | Fans in green and white walk from the station and the old town to the stadium, with flags, scarves and invented chants. The stands are full and there are food stands outside. | Shall | S-01 | UC-09 |
+| <a id="fr-064"></a>FR-064 | OLMA | The Olma grounds show market stalls, animals, fairground rides and the piglet race. The food stands sell bratwurst, without mustard. | Shall | S-01 | UC-09 |
+| <a id="fr-065"></a>FR-065 | Kinderfest | Children in white with flower wreaths walk in a parade through the old town. There are stands with bratwurst. | Should | S-01 | UC-09 |
+| <a id="fr-066"></a>FR-066 | Aufgetischt | Jugglers, acrobats and musicians perform at several places in the old town. The audience stands around them in circles, and a hat collects coins. | Should | S-01 | UC-09 |
+| <a id="fr-067"></a>FR-067 | Event sounds | All sounds of the events are generated in the game. Real chants, songs or recordings are not used. | Shall | S-01 | UC-09 |
+| <a id="fr-068"></a>FR-068 | Bratwurst and mustard | Two bratwurst stands, Metzgerei Schmid at the station and Metzgerei Rietmann at Marktplatz, sell a bratwurst with or without mustard. Whoever takes mustard is chased on foot through the street by an outraged grandmother who scolds in dialect, until the player is far enough away or she gives up. Nobody is hurt. | Shall | S-01 | UC-01, UC-05 |
+
+## Non Functional Requirements
+
+| ID | Name | Description | Weight | Stakeholder |
+|---|---|---|---|---|
+| <a id="nfr-001"></a>NFR-001 | Smooth on PC | On a PC with a dedicated graphics card the game runs in Full HD with at least 60 frames per second. | Should | S-02 |
+| <a id="nfr-002"></a>NFR-002 | Smooth on phone | On a current mid-range phone the game runs at the quality level low with at least 30 frames per second. | Should | S-02 |
+| <a id="nfr-003"></a>NFR-003 | Fast start | With a 50 Mbit/s connection the player can start walking after 10 seconds at most. | Should | S-02 |
+| <a id="nfr-004"></a>NFR-004 | No installation | The game runs in current versions of Chrome, Firefox, Safari and Edge. | Shall | S-02 |
+| <a id="nfr-005"></a>NFR-005 | Clarified rights | Source and licence are documented for every image and data set used. | Shall | S-04 |
+| <a id="nfr-006"></a>NFR-006 | Originality | Characters, icons, controls and music are not taken from an existing game. Music is our own or freely licensed. | Shall | S-01 |
+| <a id="nfr-007"></a>NFR-007 | Maintainability | Program, data, images and documentation with its sources are stored in separate folders. The program is divided by domain, and settings such as the quality levels are defined in one place only. | Shall | S-01 |
+| <a id="nfr-008"></a>NFR-008 | Privacy | The game collects no personal data and loads nothing from third-party servers during play. | Shall | S-02 |
+| <a id="nfr-009"></a>NFR-009 | Clean code in three layers | Data, logic and user interface are separate. Content such as shops, signs, colours, lines, sizes and positions is stored in files with named fields below `public/data/`, not in the program. Functions are small and have one task, names are English and say what they mean, there are no unexplained numbers, duplicates or dead code. The code is strict TypeScript in ES modules without global variables. Types, linter, dependency rules, content files and unit tests of the logic are checked by one command, and a violation stops the build. The structure is in [plan-005](plan/plan-005-code-structure.md), the rules are in the [architecture](software-architecture-specification.md#code-rules). | Shall | S-01 |
+
+## Assumptions and open issues
+
+| # | Topic | Affects | Owner | Status |
+|---:|---|---|---|---|
+| A-01 | 1910 is the best year for the heyday of embroidery, based on exports and available photos. | FR-010, FR-012 | S-01 | Assumption, reasons in [plan-002](plan/plan-002-st-gallen-1910.md) |
+| A-02 | The game is developed further in the folder `sangal-one`, not in a new repository. | NFR-007 | S-01 | Assumption, derived from the request to rename its `html` folder to `src` |
+| A-03 | The map of 1899 is close enough to 1910 if the map of 1911 cannot be used. | FR-010, FR-012 | S-03 | Assumption, checked in the test area |
+| O-01 | How large is the playable area? | FR-010 | S-01 | Decided on 1 January 2027: old town first, around 660 x 680 m. Extended by Adrian on the same day: afterwards from St. Fiden to Winkeln including Rosenberg, around 8.3 x 4.7 km, see stages 7 to 9 in [plan-001](plan/plan-001-st-gallen-2027.md) |
+| O-02 | Should missions be included from the start? | FR-020 | S-01 | Decided by Adrian on 1 January 2027: not for now. Delivery missions come later. A draft is kept in the branch `delivery-missions-draft` |
+| O-03 | Should real brand names and logos stay in the public game? Proposal: replace them with invented names. | FR-016, NFR-005 | S-01 | Decided by Adrian on 2 January 2027: real names stay, the game is only for himself. The address and the repository are public, a password was offered |
+| O-04 | Usage rights for the city map of 1911. | FR-010 | S-03 | Open |

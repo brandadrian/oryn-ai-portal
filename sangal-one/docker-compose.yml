@@ -1,12 +1,13 @@
 # SANGAL ONE (statisches 3D-Spiel, St. Gallen) unter https://sangalone.oryn.brandadrian.com
 # Ältere Fassungen: /versionen/altstadt.html, /versionen/blaue-stunde.html · Aufbau siehe README.md
 # Start:  docker compose up -d   (Traefik im oryn-gateway liest die Labels, dort ist nichts einzutragen)
+# Ausgeliefert wird der gebaute Stand in site/: tools/preview.sh legt die Vorschau an, tools/publish.sh schaltet sie live
 services:
   sangalone:
     image: nginx:alpine
     restart: unless-stopped
     volumes:
-      - ./src:/usr/share/nginx/html:ro
+      - ./site:/usr/share/nginx/html:ro
     labels:
       - traefik.enable=true
       - traefik.http.routers.sangalone-oryn.rule=Host(`sangalone.oryn.brandadrian.com`)

@@ -1,9 +1,9 @@
-"""Bridges of the districts: joins the ways flagged as bridge, gives them heights and writes src/js/city/deck-data.js.
+"""Bridges of the districts: joins the ways flagged as bridge, gives them heights and writes src/legacy/city/deck-data.js.
 Run after tools/build_city.py, from the root of the project. Options: --osm FILE --tiles DIR --frame FILE --out FILE.
-Format of a deck: docs/architecture/districts.md (one list per piece between two junctions, decimetres)."""
+Format of a deck: docs/districts.md (one list per piece between two junctions, decimetres)."""
 import argparse, collections, glob, json, math, re, struct
 import numpy as np
-A = argparse.ArgumentParser(); A.add_argument('--osm', default='material/2027/osm_city.json'); A.add_argument('--tiles', default='src/data/2027/tiles/'); A.add_argument('--frame', default='tools/lv95_to_game.json'); A.add_argument('--out', default='src/js/city/deck-data.js'); A = A.parse_args()
+A = argparse.ArgumentParser(); A.add_argument('--osm', default='material/2027/osm_city.json'); A.add_argument('--tiles', default='public/data/2027/tiles/'); A.add_argument('--frame', default='tools/lv95_to_game.json'); A.add_argument('--out', default='src/legacy/city/deck-data.js'); A = A.parse_args()
 T = json.load(open(A.frame)); C = np.array(T['centre']); M = np.array(T['matrix'])
 def game(lon, lat):     # same formulas as in build_city.py
     a, b = (np.asarray(lat) * 3600 - 169028.66) / 10000, (np.asarray(lon) * 3600 - 26782.5) / 10000

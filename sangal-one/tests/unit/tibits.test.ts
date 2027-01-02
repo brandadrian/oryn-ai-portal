@@ -7,11 +7,11 @@ import type { TileContent } from '../../src/domain/city/tile';
 import { createRandomFor } from '../../src/shared/random';
 import { CityBatch } from '../../src/world/building-kit/city-batch';
 import type { HouseDrawing, TibitsMaterials } from '../../src/world/places/tibits/house-drawing';
-import { Mason } from '../../src/world/places/tibits/mason';
+import { Mason } from '../../src/world/building-kit/masonry/mason';
 import { readColors } from '../../src/world/places/tibits/materials';
 import type { SurveyedTile } from '../../src/world/places/tibits/surveyed-shell';
 import { drawHouse } from '../../src/world/places/tibits/tibits';
-import { FlatSurface, RoundSurface } from '../../src/world/places/tibits/wall-surface';
+import { FlatSurface, RoundSurface } from '../../src/world/building-kit/masonry/wall-surface';
 
 const place = tibits.parse(content);
 const TILE_CENTRE = { cx: -445, cz: 85 };

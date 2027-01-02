@@ -2,12 +2,18 @@
 // Figures: src/world/people/player, rules: src/domain/people and src/app/people
 import { parts } from '../parts';
 import { PlayerTemper, type Passerby, type TemperWorld } from '../../people/player-temper';
-import { PlayerWardrobe, rememberedCharacter } from '../../people/player-wardrobe';
+import { PlayerWardrobe, rememberedCharacter, type LoadModel } from '../../people/player-wardrobe';
 import { PlayerSounds } from '../../../audio/player-sounds';
 import type { StartContent } from '../../../content/schemas/start';
 import { isBoxer, type CharacterId } from '../../../domain/people/player-character';
 import { DizzyStars } from '../../../world/people/player/dizzy-stars';
-import { createPlayerFigureKit } from '../../../world/people/player/player-figure';
+import {
+  createHeadFeatures,
+  createPlayerFigureKit,
+  type PlayerFigureKit,
+} from '../../../world/people/player/player-figure';
+import { createModelFigure } from '../../../world/people/player/model-figure';
+import { gameModels } from '../core/game-models';
 import { content } from '../core/loaded-data';
 import { game } from '../core/state';
 import { isReading, isSettingsOpen, isStartOpen } from '../open-windows';
@@ -64,13 +70,27 @@ const createWorld = (): TemperWorld => ({
   now: () => performance.now(),
 });
 
+/** The models wait for the first picture of the game, so that the start does not take longer. */
+let showFirstFrame: () => void;
+const firstFrame = new Promise<void>((resolve) => (showFirstFrame = resolve));
+
+const loadModel =
+  (kit: PlayerFigureKit): LoadModel =>
+  async (id, figure) => {
+    const entry = content.models.players?.[id];
+    await firstFrame;
+    const model = entry && (await gameModels().create(entry.look));
+    return model ? createModelFigure(model, figure, createHeadFeatures(kit, id), entry.eyes) : null;
+  };
+
 export function setup(): void {
   CHARACTERS = content.start.characters;
   const figureKit = createPlayerFigureKit(parts.levels.LEVEL !== 'niedrig');
-  wardrobe = new PlayerWardrobe(parts.people.hero, figureKit, parts.people.blob);
+  wardrobe = new PlayerWardrobe(parts.people.hero, figureKit, parts.people.blob, loadModel(figureKit));
   chooseCharacter(rememberedCharacter());
   temper = new PlayerTemper(createWorld());
   game.heroStep = (seconds) => {
+    showFirstFrame();
     temper.update(seconds);
   };
   addEventListener('keydown', ({ code, repeat }) => {

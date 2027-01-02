@@ -14,6 +14,7 @@ The command changes content files only, runs the check and sends its complaints 
 | [Hotspot](hotspot.md) | [two hotspots](examples/hotspot.md) | Right at the first attempt |
 | [Hand-built place](place.md) | – | Not for the local model, only its content |
 | [Recording](sound.md) | – | Not tried yet |
+| [Poster](poster.md) | – | Not for the local model |
 | [Converting a former script of a place](converting-places.md) | – | Not for the local model |
 
 More guides follow in stage 6 of [plan-005](../plan/plan-005-code-structure.md).

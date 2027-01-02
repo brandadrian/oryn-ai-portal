@@ -1,5 +1,6 @@
 import type { Material, MeshStandardMaterial } from 'three';
 import { clipToOldTown, type GroundPoint } from '../../domain/city/old-town-area';
+import { oldTownHalfWidth } from '../../domain/city/road-kinds';
 import { roundCorners } from '../../domain/city/smooth-line';
 import { buildFlushStreets, type PavedStreet } from '../../domain/city/street-strips';
 import type { Random } from '../../shared/random';
@@ -19,8 +20,6 @@ export type MapLine = readonly [
 
 /** Ways without asphalt: the paving of the old town shows there */
 const PAVED_KINDS = ['pedestrian', 'footway', 'steps', 'path', 'cycleway', 'corridor', 'platform'];
-const HALF_WIDTH_M: Partial<Record<string, number>> = { service: 2.1, residential: 3 };
-const USUAL_HALF_WIDTH_M = 4;
 const KERB_COLOR = 0xb9b4aa;
 const METRES_PER_PICTURE = 6;
 const MEADOW_UP_M = 0.012;
@@ -51,7 +50,7 @@ export function drawStreets(
     const isPaved = PAVED_KINDS.includes(kind) || (kind === 'service' && points.some(isOnAbbeySquare));
     if (isPaved) continue;
     const line = clipToOldTown(points).map(([x, z]) => ({ x, z }));
-    streets.push({ line, half: HALF_WIDTH_M[kind] ?? USUAL_HALF_WIDTH_M });
+    streets.push({ line, half: oldTownHalfWidth(kind) });
   }
   const strips = buildFlushStreets(streets);
   addTriangles(batch, street, strips.asphalt);

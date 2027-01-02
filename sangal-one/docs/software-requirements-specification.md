@@ -1382,7 +1382,7 @@ Decided by Adrian on 2 January 2027.
 Style, after photos Adrian showed on 2 January 2027: name plates are blue enamel with a white edge and drawn-in corners. A plate that explains a name hangs only where one hangs in reality, with an own short text.
 ### <a id="proposed-fr-127"></a>FR-127 Simple touch controls
 
-Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-024](plan/plan-024-simple-touch.md). Changes [FR-014](#fr-014), [FR-049](#fr-049) and [FR-114](#proposed-fr-114).
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-026](plan/plan-026-simple-touch.md). Changes [FR-014](#fr-014), [FR-049](#fr-049) and [FR-114](#proposed-fr-114).
 
 Why: Adrian finds the controls on the phone too complicated, with too many buttons. Today nine buttons are visible on foot with Saba. Five of them cover the figure, one is only called «E» and one «Prcc».
 

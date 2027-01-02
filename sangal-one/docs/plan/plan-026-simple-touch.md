@@ -1,4 +1,4 @@
-# Plan 024: Simple touch controls
+# Plan 026: Simple touch controls
 
 Status: **Built**, waits for the browser run on a real graphics card and for Adrian on his iPhone. [FR-127](../software-requirements-specification.md#proposed-fr-127) confirmed by Adrian on 2 January 2027, to be built at once. It builds on the style of [plan-017](plan-017-displays.md) part B ([pull request 103](https://github.com/brandadrian/oryn-ai-portal/pull/103)) and is merged after it.
 

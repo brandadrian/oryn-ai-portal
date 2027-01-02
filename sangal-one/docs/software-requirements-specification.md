@@ -125,7 +125,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-060"></a>FR-060 | Choose the event | The player chooses between normal day, match day, OLMA, Kinderfest, Aufgetischt and OpenAir in the settings and on the start screen. Normal day is the default. Only one event is active at a time. | Shall | S-01 | UC-09 |
 | <a id="fr-061"></a>FR-061 | Event layer | An event adds stalls, decoration and crowds to existing places. Its objects are loaded only when the event is active and are gone when it ends. A normal day is as fast as before. | Shall | S-01 | UC-09 |
 | <a id="fr-062"></a>FR-062 | Crowds | Audience, parades and fans consist of many simple figures that walk on set paths or stand at set places. Vehicles do not drive through them. | Shall | S-01 | UC-09 |
-| <a id="fr-063"></a>FR-063 | Match day | Fans in green and white walk from the station and the old town to the stadium, with flags, scarves and invented chants. The stands are full and there are food stands outside. | Shall | S-01 | UC-09 |
+| <a id="fr-063"></a>FR-063 | Match day | Fans in green and white walk from Bahnhof Winkeln to the stadium, with flags, scarves and invented chants. The stands are full and there are food stands outside. | Shall | S-01 | UC-09 |
 | <a id="fr-064"></a>FR-064 | OLMA | The Olma grounds show market stalls, animals, fairground rides and the piglet race. The food stands sell bratwurst, without mustard. | Shall | S-01 | UC-09 |
 | <a id="fr-065"></a>FR-065 | Kinderfest | Children in white with flower wreaths walk in a parade through the old town. There are stands with bratwurst. | Should | S-01 | UC-09 |
 | <a id="fr-066"></a>FR-066 | Aufgetischt | Jugglers, acrobats and musicians perform at several places in the old town. The audience stands around them in circles, and a hat collects coins. | Should | S-01 | UC-09 |
@@ -157,6 +157,8 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-094"></a>FR-094 | Natural ambient sounds | City and vehicles sound natural through recordings that fit the place, the distance and the speed. Checks: [detail](#proposed-fr-094). | Should | S-01 | UC-01, UC-02 |
 | <a id="fr-096"></a>FR-096 | More ambient sounds | Footsteps that fit the ground, echo in narrow places and typical sounds of St. Gallen add to [FR-094](#proposed-fr-094). Checks: [detail](#proposed-fr-096). | Could | S-01 | UC-01 |
 | <a id="fr-095"></a>FR-095 | Fast first load | At the first visit a loading screen is visible at once and the player can walk sooner, on PC and phone. Checks: [detail](#proposed-fr-095). | Should | S-02 | UC-01 |
+| <a id="fr-097"></a>FR-097 | Start screen tells who and where | The start screen says who each figure is instead of how it looks, and what there is at each start place. Checks: [detail](#proposed-fr-097). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
+| <a id="fr-098"></a>FR-098 | Running match at the stadium | Whoever goes to the stadium finds a running game of FC St. Gallen in front of full stands. Checks: [detail](#proposed-fr-098). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -653,6 +655,60 @@ Not measured: a real phone and Adrian's Windows PC. A test with an emulated phon
 | 7 | At the second visit unchanged files are not downloaded again, and a new version is there at once. | Browser test, check after publishing |
 | 8 | At the first visit the game opens when the surroundings within 150 m of the start place are built. The rest of the city comes in the background and may appear in the distance. The same applies to [FR-092](#proposed-fr-092) point 1. | Browser test |
 | 9 | Computing that is not needed to start (walkable places, painted textures) happens later or in a worker, without visible stutter. | Start time before and after, `tools/test.sh speed` |
+
+### <a id="proposed-fr-097"></a>FR-097 Start screen tells who and where
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet, it waits until the conversion of [plan-005](plan/plan-005-code-structure.md) is done.
+
+Why: Adrian wants the figures to be described more personally, who they are and not how they look, and a few words for every start place about what is there and what is special. Today the figure texts mostly describe looks. A place card shows the short hint of the hotspot (for example «FC St. Gallen, Winkeln»), and phones show only the name.
+
+Texts, in German as in the game. The names stay.
+
+| Figure | Text |
+|---|---|
+| Saba | Die Ruhe selbst. Sagt wenig, brummt lieber. Wirkt grummlig, meint es aber nie böse. Und kann boxen. |
+| Ueli | Grüsst alle und jeden, ist immer pünktlich und würde sich nie vordrängeln. |
+
+| Place | Text |
+|---|---|
+| Marktplatz | Rondelle und Vadian. Wurst-Trudi grilliert, Pipo wartet auf die Rega. |
+| Bahnhof | Züge und Appenzeller Bahn. Dazu eine Bratwurst bei Wurst-Trudi. |
+| Universität | Die HSG auf dem Rosenberg, mit Studis, Sales Guy und Jakob. |
+| Olma | Die grossen Messehallen. Scooter stehen bereit. |
+| Drei Weieren | Drei Weiher mit Badehäusern, hoch über der Stadt. |
+| Stadion | FC St. Gallen im Kybunpark: Spieler auf dem Rasen, 2:1 in der 78. Minute. |
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Each figure card shows the text above, without a description of looks. | Content check |
+| 2 | Each of the six places has the text above, stored in `src/content/2027/start.json` and checked by its schema. | Content check, unit test |
+| 3 | On a PC the text stands on the place card, below the existing short description. On a phone the cards show only the names, and the text of the chosen place stands below them. | Browser test on PC and phone |
+| 4 | On a phone in portrait and landscape all figures, places and «Los gehts» can still be reached, and no text is cut off. | Browser test, picture |
+| 5 | A text names only what is in the game at that place on a normal day. | Review |
+| 6 | The texts belong to 2027 ([NFR-013](#nfr-013)). | `tools/test.sh years` |
+| 7 | All existing descriptions of places (old town, stadium, squares, hotspot list, map, short description on the place cards) stay unchanged. The new texts are only added on the start screen. | Review: `hotspots.json` unchanged |
+
+Not part of this: a match with spectators at the stadium. Today the players are standing figures and the stands are empty, the match day is [FR-063](#fr-063).
+
+
+### <a id="proposed-fr-098"></a>FR-098 Running match at the stadium
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Low priority: Adrian decided on 2 January 2027 that it comes later, at the end, together with the stadium surroundings ([FR-044](#fr-044)).
+
+Why: Adrian wants fans on the stands and a running match of FC St. Gallen, always, not only on a chosen match day (Adrian on 2 January 2027). Decided by Adrian on 2 January 2027: the stadium is built first, the march of the fans from Bahnhof Winkeln comes later ([FR-063](#fr-063)), and the opponent is the city rival SC Brühl (changed by Adrian the same day). Players of both teams are invented, both clubs and their fans are shown in a friendly way. Home colours of SC Brühl: green, white and red ([Football Kit Archive, home kit 2024/25](https://www.footballkitarchive.com/id/sc-bruhl-st-gallen-2024-25-home-kit), a collector's site, to be checked against the club before building). [FR-063](#fr-063) already asks for the way of the fans, full stands, food stands and invented chants, but not for a match on the pitch. Today 22 standing figures are on the pitch and the stands are empty. [FR-044](#fr-044) covers only the building and its surroundings.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | There is no choice to make: whenever the player comes to the stadium, a match is running. | Browser test |
+| 2 | Two teams of eleven move and pass the ball, the goalkeepers stay at their goals, now and then there is a shot and a goal. | Browser test, Adrian watches it |
+| 3 | The video walls show the real score and minute of this match. A match lasts about 5 minutes, then the next one starts. | Unit test, browser test |
+| 4 | The stands are full ([FR-063](#fr-063)). The fans jump and cheer at a goal of FC St. Gallen. | Browser test, picture |
+| 5 | Sounds of the crowd are generated in the game and follow the volume setting ([FR-067](#fr-067)). | Adrian listens |
+| 6 | The player can get into the stadium and watch. The pitch is closed during the match. | Browser test |
+| 7 | No real player is copied: no names, no faces. The opponent is SC Brühl in its colours, with a neutral placeholder instead of the crest. | Content check |
+| 8 | Players and spectators are loaded and computed only near the stadium. The rest of the city runs as fast as before, and the speed goals still hold at the stadium on PC and phone ([NFR-001](#nfr-001)). | Measurement, browser test |
+
+Not part of this: taking part in the match. The training at Espenmoos ([FR-070](#fr-070), [FR-082](#fr-082)) stays as it is.
 
 ## Assumptions and open issues
 

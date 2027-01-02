@@ -165,6 +165,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-107"></a>FR-107 | Mission «Uf a d Olma» | A phone call invites the player to the OLMA, and accepting it switches the event on. Checks: [detail](#proposed-fr-107). | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
 | <a id="fr-106"></a>FR-106 | Natural grass | Lawns and meadows look natural, with blades, flowers and patches near the player. Checks: [detail](#proposed-fr-106). | Could | S-01 | UC-01 |
+| <a id="fr-114"></a>FR-114 | Logo of the game | The game has its own logo: on the start screen, on the loading screens, as browser and app icon and in the README. Checks: [detail](#proposed-fr-114). | Could | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -938,6 +939,19 @@ Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked o
 | 6 | 2027 only ([NFR-013](#nfr-013)). Pictures are self-made or CC0 and listed ([NFR-005](#nfr-005)). | Test of the years, review |
 
 Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
+
+### <a id="proposed-fr-114"></a>FR-114 Logo of the game
+
+Status: **Confirmed** by Adrian on 2 January 2027: draft A, two towers, in the dark version. Implementation and tests: [plan-014](plan/plan-014-logo.md).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The logo is a mark and the lettering «SANGAL ONE». It keeps the look of today: dark blue-green, white italic, «ONE» in light yellow-green. | Adrian compares |
+| 2 | It is self-drawn as SVG, the lettering as paths from a font with a free licence, both listed in the sources ([NFR-005](#nfr-005)). It uses no coat of arms and no logo of the city, the canton, a club or a company. | Review |
+| 3 | The logo is seen on the start screen, on the loading screen ([FR-092](#proposed-fr-092), [FR-095](#proposed-fr-095)) and at the top left in the game. | Browser test on PC and phone |
+| 4 | The mark alone is the browser icon and the icon on the home screen of a phone. It can be told apart at 16 px. | Open the game, save it to the home screen |
+| 5 | The README of the game shows the logo, readable on light and dark ground. | Look at GitHub in both themes |
+| 6 | The logo appears without a wait and without a further font, all files together are at most 20 KB, apart from the PNG app icon. | Size check |
 
 ## Assumptions and open issues
 

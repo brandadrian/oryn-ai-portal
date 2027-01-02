@@ -146,7 +146,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-081"></a>FR-081 | Mission «Ziitreis 1910» | The Textilmuseum misses a valuable embroidery. The player goes to 1910, follows clues at the same places in both eras and returns it in 2027. The story is marked as invented, facts about the embroidery age have a source. | Should | S-01 | UC-04, UC-10 |
 | <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player has to play five passes and score three goals. Direction and power are chosen with mouse or touch by aiming and holding. | Should | S-01 | UC-10 |
 | <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. | Should | S-01 | UC-09 |
-| <a id="fr-085"></a>FR-085 | Passages through houses | In the old town and the abbey district the player can walk through the small passages through and under houses, for example between Marktplatz and Neugasse and at the Klosterhof. Proposed, checks in [Changes in detail](#proposed-fr-085). | Should | S-01 | UC-01 |
+| <a id="fr-085"></a>FR-085 | Passages through houses | In the old town and the abbey district the player can walk through the small passages through and under houses, for example between Marktplatz and Neugasse and at the Klosterhof. Checks in [Changes in detail](#proposed-fr-085). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -277,7 +277,7 @@ Decided by Adrian on 2 January 2027 as proposed.
 
 ### <a id="proposed-fr-085"></a>FR-085 Passages through houses
 
-Status: **Proposed**, waits for Adrian's confirmation. Built after [plan-005](plan/plan-005-code-structure.md), the training at Espenmoos and the HSG, see [plan-008](plan/plan-008-passages.md).
+Status: **Confirmed** by Adrian on 2 January 2027. Built after [plan-005](plan/plan-005-code-structure.md), the training at Espenmoos and the HSG, see [plan-008](plan/plan-008-passages.md).
 
 Why: Adrian wants to walk through the small passages of the city, as people do in the real St. Gallen. The letters mean the passages of [passages.md](assets/sources/passages.md).
 
@@ -293,11 +293,13 @@ Why: Adrian wants to walk through the small passages of the city, as people do i
 
 Not part of this: underground passages, corridors inside shops, houses as rooms to enter.
 
-#### Open questions
+#### Decisions
 
-| # | Question | Proposal |
+Decided by Adrian on 2 January 2027 as proposed.
+
+| # | Question | Decision |
 |---:|---|---|
-| 1 | Are A to I and K the passages meant, or is one missing? | Take these. Adrian names or photographs a missing one |
+| 1 | Are A to I and K the passages meant, or is one missing? | These. A missing one is added when Adrian names or photographs it |
 | 2 | On foot only? | Yes, no scooter and no car |
 | 3 | Shop corridors between Neugasse and Hinterlauben too? | No, they belong to shops |
 

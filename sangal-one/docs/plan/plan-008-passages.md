@@ -1,6 +1,6 @@
 # Plan 008: Passages through houses
 
-Status: **Draft**. Waits for the confirmation of [FR-085](../software-requirements-specification.md#proposed-fr-085). No code before that.
+Status: **Confirmed** by Adrian on 2 January 2027, together with [FR-085](../software-requirements-specification.md#proposed-fr-085). Building starts after plan-005, the training at Espenmoos and plan-007.
 
 Places and values: [passages.md](../assets/sources/passages.md).
 

@@ -1,3 +1,4 @@
+import campusPeople from '../../content/2027/campus-people.json';
 import controls from '../../content/2027/controls.json';
 import credits from '../../content/2027/credits.json';
 import hotspots from '../../content/2027/hotspots.json';
@@ -8,6 +9,7 @@ import radio from '../../content/2027/radio.json';
 import centre from '../../content/2027/centre.json';
 import football from '../../content/2027/football.json';
 import grabenhalle from '../../content/2027/grabenhalle.json';
+import lounge from '../../content/2027/lounge.json';
 import multergasse from '../../content/2027/multergasse.json';
 import mustard from '../../content/2027/mustard.json';
 import neumarkt from '../../content/2027/neumarkt.json';
@@ -34,11 +36,13 @@ export const year: CityYear = {
     centre,
     football,
     grabenhalle,
+    campusPeople,
     controls,
     credits,
     hotspots,
     menus,
     start,
+    lounge,
     buses,
     multergasse,
     mustard,

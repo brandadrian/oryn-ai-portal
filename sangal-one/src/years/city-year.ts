@@ -1,3 +1,4 @@
+import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
 import type { HotspotsContent } from '../content/schemas/hotspots';
@@ -8,6 +9,7 @@ import type { RadioContent } from '../content/schemas/radio';
 import type { CentreContent } from '../content/schemas/centre';
 import type { FootballContent } from '../content/schemas/football';
 import type { GrabenhalleContent } from '../content/schemas/grabenhalle';
+import type { LoungeContent } from '../content/schemas/lounge';
 import type { MultergasseContent } from '../content/schemas/multergasse';
 import type { TalkContent } from '../content/schemas/talk';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
@@ -45,11 +47,13 @@ export interface YearContent {
   credits: CreditsContent;
   hotspots: HotspotsContent;
   start: StartContent;
+  campusPeople?: CampusPeopleContent;
   mustard?: MustardContent;
   sounds?: SoundsContent;
   radio?: RadioContent;
   football?: FootballContent;
   grabenhalle?: GrabenhalleContent;
+  lounge?: LoungeContent;
   underpasses?: UnderpassesContent;
   scooters?: ScootersContent;
   multergasse?: MultergasseContent;

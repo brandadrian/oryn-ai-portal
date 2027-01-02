@@ -12,7 +12,7 @@ let q=Math.SQRT2;for(let pass of [1,-1]){let from=pass>0?0:w*h-1;for(let n=from;
 for(let n=0;n<d.length;n++)d[n]=Math.max(0,d[n]*s-.25)}
 
 // Getrennte Fahrbahnen am Graben: nur in Zeichenrichtung befahrbar; kurze Querverbindungen bleiben frei
-const ONE_WAY=new Set([28653911,8079171,137896221,74284012,74284014,74284255,140561108,28653791,310025503]),NO_TRAFFIC=new Set([8081627])
+const ONE_WAY=new Set([28653911,8079171,137896221,74284012,74284014,74284255,28653791,310025503]),NO_TRAFFIC=new Set([8081627])
 const NET_EDGE=[-338,217,-408,247]
 function carStreet(id,p,h){return !NO_TRAFFIC.has(+id)&&(['primary','secondary','tertiary','residential'].includes(h)||h=='living_street'&&p.every(([X,Z])=>Z<-160||X<-190))}
 const segs=[],crossings=[]

@@ -670,3 +670,65 @@ Photos from Wikimedia Commons that were looked at for stages 4 and 9, to choose 
 | [VBSG 104 20210917E225.jpg](https://commons.wikimedia.org/wiki/File:VBSG_104_20210917E225.jpg) | Markus Giger | CC BY-SA 4.0 |
 | [VBSG 135 20210917E236.jpg](https://commons.wikimedia.org/wiki/File:VBSG_135_20210917E236.jpg) | Markus Giger | CC BY-SA 4.0 |
 | [VBSG 216 20210917E309.jpg](https://commons.wikimedia.org/wiki/File:VBSG_216_20210917E309.jpg) | Markus Giger | CC BY-SA 4.0 |
+
+## Oberer Graben, Seeger, südbar and News
+
+| Photo or page | Author | Licence |
+|---|---|---|
+| [Trogenerbahn.jpg](https://commons.wikimedia.org/wiki/File:Trogenerbahn.jpg) | Dimelina | CC BY-SA 3.0 |
+| [- panoramio (4612).jpg](https://commons.wikimedia.org/wiki/File:-_panoramio_%284612%29.jpg) | Rene Nueesch | CC BY 3.0 |
+| [Overhead lines, St. Gallen (1Y7A2153).jpg](https://commons.wikimedia.org/wiki/File:Overhead_lines,_St._Gallen_%281Y7A2153%29.jpg) | Matti Blume | CC BY-SA 4.0 |
+| [St. Gallen -WikiCon- 2018 by-RaBoe 090.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-WikiCon-_2018_by-RaBoe_090.jpg) | © Ra Boe / Wikipedia | CC BY-SA 3.0 de |
+| [St. Gallen -WikiCon- 2018 by-RaBoe 091.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-WikiCon-_2018_by-RaBoe_091.jpg) | © Ra Boe / Wikipedia | CC BY-SA 3.0 de |
+| [St. Gallen -WikiCon- 2018 by-RaBoe 092.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-WikiCon-_2018_by-RaBoe_092.jpg) | © Ra Boe / Wikipedia | CC BY-SA 3.0 de |
+| [Mapillary (805025293522662, z bjhSByvAh32eYT8O8Obg) (himmelbuerger) 2015-10-21 10H49M35S000.jpg](https://commons.wikimedia.org/wiki/File:Mapillary_%28805025293522662,_z_bjhSByvAh32eYT8O8Obg%29_%28himmelbuerger%29_2015-10-21_10H49M35S000.jpg) | himmelbuerger | CC BY-SA 4.0 |
+| [Mapillary (894260651134904, z bjhSByvAh32eYT8O8Obg) (himmelbuerger) 2015-10-21 10H49M40S000.jpg](https://commons.wikimedia.org/wiki/File:Mapillary_%28894260651134904,_z_bjhSByvAh32eYT8O8Obg%29_%28himmelbuerger%29_2015-10-21_10H49M40S000.jpg) | himmelbuerger | CC BY-SA 4.0 |
+| [Mapillary (1088783478199241, z bjhSByvAh32eYT8O8Obg) (himmelbuerger) 2015-10-21 10H49M44S000.jpg](https://commons.wikimedia.org/wiki/File:Mapillary_%281088783478199241,_z_bjhSByvAh32eYT8O8Obg%29_%28himmelbuerger%29_2015-10-21_10H49M44S000.jpg) | himmelbuerger | CC BY-SA 4.0 |
+| [Mapillary (480573863393269, z bjhSByvAh32eYT8O8Obg) (himmelbuerger) 2015-10-21 10H49M46S000.jpg](https://commons.wikimedia.org/wiki/File:Mapillary_%28480573863393269,_z_bjhSByvAh32eYT8O8Obg%29_%28himmelbuerger%29_2015-10-21_10H49M46S000.jpg) | himmelbuerger | CC BY-SA 4.0 |
+| [Mapillary (199184641850147, z bjhSByvAh32eYT8O8Obg) (himmelbuerger) 2015-10-21 10H49M50S000.jpg](https://commons.wikimedia.org/wiki/File:Mapillary_%28199184641850147,_z_bjhSByvAh32eYT8O8Obg%29_%28himmelbuerger%29_2015-10-21_10H49M50S000.jpg) | himmelbuerger | CC BY-SA 4.0 |
+| [Mapillary (456156705642991, z bjhSByvAh32eYT8O8Obg) (himmelbuerger) 2015-10-21 10H49M48S000.jpg](https://commons.wikimedia.org/wiki/File:Mapillary_%28456156705642991,_z_bjhSByvAh32eYT8O8Obg%29_%28himmelbuerger%29_2015-10-21_10H49M48S000.jpg) | himmelbuerger | CC BY-SA 4.0 |
+| [Mapillary (307292560791986, z bjhSByvAh32eYT8O8Obg) (himmelbuerger) 2015-10-21 10H49M56S000.jpg](https://commons.wikimedia.org/wiki/File:Mapillary_%28307292560791986,_z_bjhSByvAh32eYT8O8Obg%29_%28himmelbuerger%29_2015-10-21_10H49M56S000.jpg) | himmelbuerger | CC BY-SA 4.0 |
+| [Multertor, SG, 2014.JPG](https://commons.wikimedia.org/wiki/File:Multertor,_SG,_2014.JPG) | Bahnfrend | CC BY-SA 4.0 |
+| [Cinema Palace, St. Gallen (1Y7A2155).jpg](https://commons.wikimedia.org/wiki/File:Cinema_Palace,_St._Gallen_%281Y7A2155%29.jpg) | Matti Blume | CC BY-SA 4.0 |
+| [Mapillary (911333972931427, z bjhSByvAh32eYT8O8Obg) (himmelbuerger) 2015-10-21 10H49M31S000.jpg](https://commons.wikimedia.org/wiki/File:Mapillary_%28911333972931427,_z_bjhSByvAh32eYT8O8Obg%29_%28himmelbuerger%29_2015-10-21_10H49M31S000.jpg) | himmelbuerger | CC BY-SA 4.0 |
+| [Mapillary (265495261953835, z bjhSByvAh32eYT8O8Obg) (himmelbuerger) 2015-10-21 10H49M33S000.jpg](https://commons.wikimedia.org/wiki/File:Mapillary_%28265495261953835,_z_bjhSByvAh32eYT8O8Obg%29_%28himmelbuerger%29_2015-10-21_10H49M33S000.jpg) | himmelbuerger | CC BY-SA 4.0 |
+| [Mapillary (1154156081722982, z bjhSByvAh32eYT8O8Obg) (himmelbuerger) 2015-10-21 10H49M37S000.jpg](https://commons.wikimedia.org/wiki/File:Mapillary_%281154156081722982,_z_bjhSByvAh32eYT8O8Obg%29_%28himmelbuerger%29_2015-10-21_10H49M37S000.jpg) | himmelbuerger | CC BY-SA 4.0 |
+| [Mapillary (784496698710532, z bjhSByvAh32eYT8O8Obg) (himmelbuerger) 2015-10-21 10H49M42S000.jpg](https://commons.wikimedia.org/wiki/File:Mapillary_%28784496698710532,_z_bjhSByvAh32eYT8O8Obg%29_%28himmelbuerger%29_2015-10-21_10H49M42S000.jpg) | himmelbuerger | CC BY-SA 4.0 |
+| [Mapillary (170775034924013, z bjhSByvAh32eYT8O8Obg) (himmelbuerger) 2015-10-21 10H49M52S000.jpg](https://commons.wikimedia.org/wiki/File:Mapillary_%28170775034924013,_z_bjhSByvAh32eYT8O8Obg%29_%28himmelbuerger%29_2015-10-21_10H49M52S000.jpg) | himmelbuerger | CC BY-SA 4.0 |
+| [world-architects.com/fr/projects/view/seegerhaus-stgallen-kernsanierung](https://world-architects.com/fr/projects/view/seegerhaus-stgallen-kernsanierung) | Fotos Seegerhaus © cocc.ch | all rights reserved, only looked at |
+| [archello.com/fr/project/seeger](https://archello.com/fr/project/seeger) | COCC. and coherent | all rights reserved, only read |
+| [newscafebar.ch](https://newscafebar.ch/) | News Café Bar | all rights reserved, only looked at |
+| [suedbar.ch](https://suedbar.ch/) | südbar | all rights reserved, only looked at |
+| [paerkli.ch](https://www.paerkli.ch/) | Café im Pärkli | all rights reserved, only looked at |
+| [dominikgehl.com/st-gallen-geschaeftshaus-schibenertor](https://dominikgehl.com/st-gallen-geschaeftshaus-schibenertor) | Dominik Gehl | all rights reserved, only looked at (interior) |
+
+## Marktplatz and Bohl
+
+| Photo or page | Author | Licence |
+|---|---|---|
+| [07 Marktplatz Fassadenfotos.pdf (67 Seiten, Fassaden aller Häuser am Platz, PDF 2018, Fotos ca. 2007-2018)](https://www.stadt.sg.ch/home/raum-umwelt/staedtische-projekte/neugestaltung-marktplatz--bohl-und-blumenmarkt/neugestaltung-marktplatz--bohl-und-blumenmarkt.html) | Stadt St.Gallen, Wettbewerbsunterlagen | no free licence, only looked at |
+| [Rondelle_1-scaled.jpg (Auslage Bäckerei Schwyter in der Rondelle, 2025)](https://schwyter.com/standort-rondelle/) | Bäckerei Schwyter | no free licence |
+| [Rondelle 1953 (Postkarte mit Dach von oben)](https://www.heimatschutz-sgai.ch/aktuelles-detail/heimatschutz-will-rondelle-retten-und-auf-neue-marktstaende-verzichten) | Heimatschutz St.Gallen/Appenzell I.Rh. | no free licence |
+| [Rondelle mit Flatties, 23.03.2026](https://stgallen24.ch/articles/370267-flatties-heisst-der-neue-burgerladen) | stgallen24 | no free licence |
+| [Abfahrender Zug, Haltestelle Marktplatz Bohl in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Abfahrender_Zug,_Haltestelle_Marktplatz_Bohl_in_St._Gallen_%282026%29.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Bus- und Zughaltestelle Marktplatz Bohl in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Bus-_und_Zughaltestelle_Marktplatz_Bohl_in_St._Gallen_%282026%29.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Bushaltestelle Marktplatz Bohl mit Waaghaus in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Bushaltestelle_Marktplatz_Bohl_mit_Waaghaus_in_St._Gallen_%282026%29.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Marktplatz, SG, 2014.JPG](https://commons.wikimedia.org/wiki/File:Marktplatz,_SG,_2014.JPG) | Bahnfrend | CC BY-SA 4.0 |
+| [St.Gallen Marktplatz 01.jpg, 03.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Marktplatz_01.jpg) | albinfo | CC BY-SA 3.0 |
+| [WikiCon 2018, St. Gallen (1Y7A2189).jpg](https://commons.wikimedia.org/wiki/File:WikiCon_2018,_St._Gallen_%281Y7A2189%29.jpg) | see file page | see file page |
+| [St. Gallen trolleybus 175 Marktplatz, 2014.JPG](https://commons.wikimedia.org/wiki/File:St._Gallen_trolleybus_175_Marktplatz,_2014.JPG) | Bahnfrend | CC BY-SA 4.0 |
+
+## Blumenbergplatz and Grabenhalle
+
+| Photo or page | Author | Licence |
+|---|---|---|
+| [Cinema Palace, St. Gallen (1Y7A2155).jpg](https://commons.wikimedia.org/wiki/File:Cinema_Palace,_St._Gallen_%281Y7A2155%29.jpg) | Matti Blume | CC BY-SA 4.0 |
+| [Overhead lines, St. Gallen (1Y7A2153).jpg](https://commons.wikimedia.org/wiki/File:Overhead_lines,_St._Gallen_%281Y7A2153%29.jpg) | Matti Blume | CC BY-SA 4.0 |
+| [Restaurant Alt St. Gallen.jpg](https://commons.wikimedia.org/wiki/File:Restaurant_Alt_St._Gallen.jpg) | Knowledge2need | CC BY-SA 4.0 |
+| [Trogenerbahn.jpg](https://commons.wikimedia.org/wiki/File:Trogenerbahn.jpg) | Dimelina | CC BY-SA 3.0 |
+| [StGallen asv2022-10 Rosenbergtunnel SBB Westportal.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Rosenbergtunnel_SBB_Westportal.jpg) | A.Savin | FAL (Free Art License) |
+| [St. Gallen - Swisstopo colour aerial photograph 392939.tif](https://commons.wikimedia.org/wiki/File:St._Gallen_-_Swisstopo_colour_aerial_photograph_392939.tif) | swisstopo | see file page |
+| [saiten.ch/wp-content/uploads/2024/09/346_Saiten_Juli_August_2024.pdf](https://www.saiten.ch/wp-content/uploads/2024/09/346_Saiten_Juli_August_2024.pdf) | Saiten / Archiv Grabenhalle | all rights reserved, only looked at |
+| [grabenhalle.ch](https://www.grabenhalle.ch/) | Grabenhalle | all rights reserved, only looked at |
+| [swisstopo.admin.ch/de/orthobilder-swissimage-10-cm](https://www.swisstopo.admin.ch/de/orthobilder-swissimage-10-cm) | swisstopo | free with attribution |
+| [openstreetmap.org](https://www.openstreetmap.org/) | OpenStreetMap-contributors | ODbL |

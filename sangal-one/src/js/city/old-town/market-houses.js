@@ -62,3 +62,30 @@ const HAND={'33118382':{wall:placed(plasterTex(12),0xf1eadb),roof:slateRoof,own:
 '290512542':{wall:placed(plasterTex(20,true),0xb9b1a1),roof:schiefer,own:true},'295062461':{wall:placed(null,0xd9dcdc),own:true},'295062463':{wall:placed(plasterTex(16),0xbd7c5e),roof:schiefer,own:true},'109648925':{wall:placed(plasterTex(14),0xf1eee6),helm:placed(plasterTex(18),0x5c7268)},
  // Roter Platz und Umgebung
  '145470796':{wall:placed(plasterTex(16),0xb9b4ac),own:true},'1527':{wall:placed(plasterTex(12),0xd3d4d5),own:true}}
+
+// Blumenbergplatz, Unterer Graben und Anfang der Rosenbergstrasse
+Object.assign(HOUSES,{
+'396544239':{color:0xc99d63,stone:0xaeaca2,axis:3.05,group:2,w:1.2,h:2.05,hood:true,floors:4,shops:['Escape Bar','mit & ohne'],signColor:'#2b2d2f',signText:'#f1ead8',baseColor:0x8f8f89,face:[-217.7,-194]}, // Unterer Graben 1, gelber Backstein
+'396544235':{color:0xc99d63,stone:0xaeaca2,axis:3.05,group:2,w:1.2,h:2.05,hood:true,floors:4,shops:['Escape Company','mit & ohne'],signColor:'#2b2d2f',signText:'#f1ead8',baseColor:0x8f8f89,face:[-220.7,-214]},
+'396544237':{color:0xefd9b4,stone:0x9c9d98,axis:2.3,w:1,h:1.65,floors:3,shops:['Marija Coiffeur','Hair Lounge'],signColor:'#efe9dc',signText:'#5a4a44',face:[-242.1,-227]}, // Blumenbergplatz 2 und 4
+'396544240':{color:0xe9dcc4,stone:0x9fa09a,shutter:0x6d7671,axis:2.2,floors:2,shops:['Paparazzo Bar'],signColor:'#26282b',signText:'#e9c15a',face:[-242.9,-239.2]}, // 6
+'311073800':{color:0xe6ddc9,stone:0xb3ac9b,shutter:0x6c7a72,axis:2.5,floors:3,shops:['Star Worldwide','Little'],signColor:'#3a3f44',awning:0x6a7ba3,face:[-224.6,-244.5]}, // Unterer Graben 13
+'311073795':{color:0xd9d2c2,stone:0xa8a294,axis:2.4,shops:['Barber Swiss'],signColor:'#20262c',signText:'#ffffff',face:[-223.5,-236]}, // 11
+'396544238':{color:0xe3e1da,stone:0xb5b4ae,axis:2.7,group:2,shops:[''],signColor:'#4c5154',face:[-222.3,-226.6]}, // 9
+'311104321':{color:0xc25a3d,stone:0xe9e0cb,sash:0xf3ecda,shutter:0xa9ada6,axis:2.25,w:.95,h:1.5,hood:true,floors:2,shop:false,face:[-205,-279.5]}, // Augustinergasse 23, Alt St. Gallen
+'311073794':{color:0xd9c7a6,stone:0xa59b87,axis:2.2,floors:1,shops:['Maverick’s'],signColor:'#33241b',signText:'#e6b65a',face:[-209,-265.5]},
+'424712635':{color:0xefe6cf,stone:0xb9b09c,shutter:0x9c3a30,axis:2.1,w:.9,h:1.45,floors:2,shop:false,face:[-296,-213.4]}, // Rosenbergstrasse 2
+'308735868':{color:0xe6dfd0,stone:0xb9b6ac,axis:2.9,group:2,w:1.1,h:1.9,hood:true,band:true,floors:4,shops:[''],signColor:'#8f8f8a',baseColor:0x94958f,face:[-307,-200]}, // 4 bis 12
+'117856200':{color:0xd9dad6,stone:0x8d9294,axis:2.6,group:2,w:1.3,h:1.6,floors:5,shops:['Golfyr','Goldhaus'],signColor:'#3c4642',baseColor:0x8d9a90,face:[-250.4,-188.7]}, // Blumenbergplatz 1
+'117856196':{color:0xc3ccd3,stone:0x6f7c87,sash:0x59646d,axis:3.8,group:3,w:1.25,h:1.75,floors:6,shops:['Reisebüro Agustoni','Kulturbüro'],signColor:'#2d4a66',signText:'#ffffff',face:[-262.6,-200]}, // 3
+'117856182':{color:0xefefec,stone:0xc3c6c6,sash:0x6c7378,axis:3,group:2,w:1.2,h:1.45,floors:7,shop:false}, // Rosenbergstrasse 3
+'117856160':{color:0xdedbd1,stone:0xa7a59d,axis:2.8,group:2,w:1.2,h:1.6,floors:5,shops:['Migros Bank'],signColor:'#1f6b46',signText:'#ffffff',face:[-264,-159.5]},
+'629798002':{color:0xf1f1ee,stone:0xd3d5d4,sash:0x4c5459,axis:3.6,group:3,w:1.3,h:1.75,shop:false} // Zwinglistrasse 2
+})
+// Gelber Backstein: Läuferverband mit hellen Fugen
+const backstein=placed(tex(256,256,(g,f)=>{let r=dice(611);f(0,0,256,256,'#b9ad94');for(let y=0;y<32;y++)for(let x=-1;x<11;x++){let l=r(),s=.84+r()*.26;f(x*25.6+(y%2)*12.8+1,y*8+1,23.6,6.4,l<.12?`rgb(${190*s|0},${112*s|0},${66*s|0})`:`rgb(${214*s|0},${168*s|0},${104*s|0})`)}grain(g,16)}),0xf4ead8)
+for(let id of ['396544239','396544235'])Object.defineProperty(HOUSES[id],'wall',{get:()=>backstein,set(){},enumerable:true})
+const dunkleZiegel=mat(roof.map,0x9a7566);dunkleZiegel.userData.placed=true
+Object.assign(HAND,{'396544239':{wall:backstein,roof:slateRoof},'396544235':{wall:backstein,roof:slateRoof},'396544237':{roof:dunkleZiegel},'311104321':{roof:dunkleZiegel},
+// Eigene Fassaden: Palace, Blumenbergplatz 5/7 und 9 in blumenbergplatz.js, Grabenhalle in grabenhalle.js
+'424712634':{wall:placed(plasterTex(22,true),0xc2beb2),roof:dunkleZiegel,own:true},'308388005':{wall:placed(plasterTex(14),0xf0e6cd),roof:dunkleZiegel,own:true},'308388007':{wall:placed(plasterTex(12),0xaab7c2),own:true},'308388008':{wall:placed(plasterTex(20,true),0xa39c90),roof:dunkleZiegel,own:true}})

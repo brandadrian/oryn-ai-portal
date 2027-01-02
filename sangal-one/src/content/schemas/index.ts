@@ -1,3 +1,4 @@
+import { blumenbergplatz } from './blumenbergplatz';
 import { centre } from './centre';
 import { football } from './football';
 import { grabenhalle } from './grabenhalle';
@@ -15,6 +16,7 @@ import { underpasses } from './underpasses';
 import { voices } from './voices';
 
 export const schemas = {
+  blumenbergplatz,
   centre,
   football,
   grabenhalle,

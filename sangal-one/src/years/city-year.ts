@@ -1,5 +1,6 @@
 import type { SoundsContent } from '../content/schemas/sounds';
 import type { RadioContent } from '../content/schemas/radio';
+import type { BlumenbergplatzContent } from '../content/schemas/blumenbergplatz';
 import type { CentreContent } from '../content/schemas/centre';
 import type { FootballContent } from '../content/schemas/football';
 import type { GrabenhalleContent } from '../content/schemas/grabenhalle';
@@ -26,6 +27,7 @@ export interface CityYear {
 
 export interface YearContent {
   voices: Record<string, string>;
+  blumenbergplatz?: BlumenbergplatzContent;
   centre?: CentreContent;
   mustard?: MustardContent;
   sounds?: SoundsContent;

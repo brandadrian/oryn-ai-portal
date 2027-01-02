@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import buses from '../../src/content/2027/buses.json';
 import people from '../../src/content/2027/people.json';
 import traffic from '../../src/content/2027/road-traffic.json';
-import { crowdOf, numberAt, passingBy, planCrowd } from '../../src/domain/people/place-crowd';
+import { crowdOf, numberAt, passingBy, planCrowd, type BusyPlace } from '../../src/domain/people/place-crowd';
 import { carriageways, isOnStreet, keepsOffStreets, type Line } from '../../src/domain/people/street-rule';
 import type { Way } from '../../src/domain/traffic/old-town-net';
 import { createRandom } from '../../src/shared/random';
@@ -12,6 +12,8 @@ const { buildings_roads: ways } = JSON.parse(readFileSync('public/data/2027/old-
   buildings_roads: Way[];
 };
 const allStreets = carriageways(ways, traffic.oldTown as Parameters<typeof carriageways>[1], buses.lines);
+type Crowd = BusyPlace & { pc: number; phone: number };
+
 /** The old town and what is around it, where the fixed walks and places of the test lie */
 const streets = allStreets.filter(
   ({ from }) => from[0] > -900 && from[0] < 700 && from[1] > -1000 && from[1] < 600,
@@ -53,7 +55,7 @@ test(
   'the people of the busy places stay off the streets and reach their number (FR-111)',
   () => {
     const isFree = (x: number, z: number) => !isOnStreet([x, z], streets);
-    for (const place of people.places) {
+    for (const place of people.places as (Crowd & { name: string })[]) {
       const count = crowdOf(place, numberAt(place, 'gut'), passingBy(people.passerGroups, place));
       const plan = planCrowd(place, count, isFree, createRandom(1));
       expect(plan.walks.length, place.name).toBe(count.walking);

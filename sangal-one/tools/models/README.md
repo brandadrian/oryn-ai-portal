@@ -40,3 +40,7 @@ Call it only when the model is needed, never during the start.
 
 Blender as a Python package, no window needed: `pip install bpy==5.3.1 numpy pillow` with Python 3.13.
 Each kind has its own script. `build_people.py` describes its call at the top. Names after the two folders build only these figures, for example `saba ueli`. The figures of the player are listed under `players` in `models.json`, with the place of the eyes that the script prints; hair, glasses, moustache and toothpick are put there by the game.
+
+## Standard bus (FR-087)
+
+`man_bus.py` makes `bus/man.glb`, `man_bus_picture.py` its picture, both after `bus_layout.py`. Every surface takes its colour from the picture. The names of the parts are used by `src/world/vehicles/bus-model.ts`, which also gives glass, lacquer and lamps their own materials.

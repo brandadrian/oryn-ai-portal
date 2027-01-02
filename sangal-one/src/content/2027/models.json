@@ -23,6 +23,10 @@
     {
       "id": "ueli",
       "file": "assets/models/2027/people/ueli.glb"
+    },
+    {
+      "id": "bus-man",
+      "file": "assets/models/2027/bus/man.glb"
     }
   ],
   "looks": [
@@ -75,6 +79,11 @@
       "id": "ueli-player",
       "model": "ueli",
       "picture": "assets/models/2027/people/ueli-player.webp"
+    },
+    {
+      "id": "bus-man-vbsg",
+      "model": "bus-man",
+      "picture": "assets/models/2027/bus/man.webp"
     }
   ],
   "people": {

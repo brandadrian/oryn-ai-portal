@@ -45,7 +45,12 @@ interface Moving {
 function movePlayer(dt: number, move: number): number {
   const { key } = parts.input;
   const stick = parts.touch.touchMove;
-  const turn = key('KeyD', 'ArrowRight') - key('KeyA', 'ArrowLeft') || stick[0];
+  const turn = key('KeyD') - key('KeyA') || stick[0];
+  if (parts.funicular.riding) {
+    parts.funicular.advance(dt, turn);
+    return 0;
+  }
+  parts.funicular.idle();
   if (game.drive) {
     parts.vehicles.driveVehicle(dt, move, turn);
     return 0;
@@ -68,18 +73,20 @@ function moveTraffic(dt: number): void {
 
 function moveFeatures(dt: number): void {
   const mustard: { mustard: Moving } = parts.mustard;
+  const missions: { missions?: Moving } = parts.missions;
   const phone: { playerPhone?: Moving } = parts.calledPeople;
   const football: { footballTraining?: Moving } = parts.footballTraining;
   mustard.mustard.update(dt);
+  missions.missions?.update(dt);
   phone.playerPhone?.update(dt);
   football.footballTraining?.update(dt);
 }
 
 function advance(dt: number, now: number): void {
   const { camera, input, start } = parts;
-  if (start.starting) game.keys = {};
+  if (start.starting || parts.loading.gate.isCovering) game.keys = {};
   const { x, z } = game;
-  const move = input.key('KeyW', 'ArrowUp') - input.key('KeyS', 'ArrowDown');
+  const move = input.key('KeyW') - input.key('KeyS');
   const side = movePlayer(dt, move);
   parts.decks.levelStep();
   parts.vehicles.lifeStep(dt);
@@ -132,6 +139,8 @@ function updateDisplay(): void {
 }
 
 function helpText(): string {
+  const funicular = parts.funicular.help();
+  if (funicular) return funicular;
   const busHelp = game.busHelp();
   if (busHelp) return busHelp;
   if (game.drive) return LEAVE;

@@ -5,13 +5,15 @@ import { gameModels } from '../core/game-models';
 import { NearFigures } from '../../people/near-figures';
 import { PlaceCrowds, type Place } from '../../people/place-crowds';
 import { carriageways, isOnStreet, type Carriageway } from '../../../domain/people/street-rule';
-import { spawnGroups, spawnPasser, type CityPasser } from '../../people/passers';
+import { spawnGroups, spawnPasser, spawnStanding, type CityPasser } from '../../people/passers';
 import type { Hero } from '../../people/player-wardrobe';
 import { addBlobShadow } from '../../../world/people/passer';
 import { createPasserShapes, paintSoftShadow, type PasserShapes } from '../../../world/people/passer-shapes';
 import { CrowdBatch } from '../../../world/people/crowd-batch';
 import { content, data } from '../core/loaded-data';
 import { game } from '../core/state';
+import { standingSpots } from '../../../domain/people/standing-groups';
+import { createRandom } from '../../../shared/random';
 
 /** Place of the player's own car, the traffic puts the car into it */
 export let car: Group;
@@ -24,6 +26,8 @@ export let trousers: BufferGeometry;
 export let sleeves: BufferGeometry;
 export let hero: Hero;
 export const people: CityPasser[] = [];
+/** Own sequence, so that the visitors do not change the look of the rest of the city */
+const VISITOR_SEED = 115;
 let shapes: PasserShapes;
 let crowd: CrowdBatch;
 let nearFigures: NearFigures | null = null;
@@ -109,4 +113,6 @@ export function setup(): void {
   hero = spawnPasser(shapes, scene, people, { x: 0, z: 0, u: 0, v: 1 }, random);
   people.pop();
   hero.group.scale.setScalar(1);
+  const visitors = standingSpots(content.grabenhalle.visitors);
+  spawnStanding(shapes, scene, people, visitors, createRandom(VISITOR_SEED));
 }

@@ -1,12 +1,16 @@
 import { distanceBetween, type Point } from '../../shared/geometry';
-import { aimShot, shotSpeed, type FootballPlayer } from './aim';
-import { Ball, BALL_RADIUS, passVelocity, predictCrossing, shotVelocity, type Place3 } from './ball';
+import { Ball, BALL_RADIUS, passVelocity, predictCrossing, shotVelocity } from './ball';
 import { isInsideGoal, touchGoal } from './goal-frame';
 import { Keeper } from './keeper';
 import { Passer } from './passer';
+import type { GoalPlace } from './shooting-view';
 
-export type TrainingEvent =
-  'greeting' | 'passToPlayer' | 'passReceived' | 'shot' | 'save' | 'goal' | 'post' | 'miss';
+/** Somebody who walks across the pitch, `pace` in metres per second. */
+export interface Walker extends Point {
+  pace: number;
+}
+
+export type TrainingEvent = 'greeting' | 'passToPlayer' | 'save' | 'goal' | 'post' | 'miss';
 
 export type TrainingStep =
   | 'atPasser'
@@ -23,27 +27,28 @@ export type TrainingStep =
 /** Where everybody stands, in metres from the middle of the goal line. */
 export interface TrainingLayout {
   passer: Point;
+  /** From here the player shoots. */
+  shotFrom: Point;
   spareBalls: readonly Point[];
 }
 
-const NOTICE_DISTANCE = 13;
-const FORGET_DISTANCE = 32;
-const TOUCH_DISTANCE = 0.72;
-const TRAP_SECONDS = 0.45;
-const RUNNING_PACE = 4.5;
+/** A pass this near is there. */
+const ARRIVED_DISTANCE = 0.2;
+const SHOT_SPEED = 17;
 const LONGEST_SHOT = 4;
 const PATIENCE_SECONDS = 9;
-const NO_PLAYER: FootballPlayer = { x: 1e6, z: 1e6, direction: 0, pace: 0 };
+const NO_WALKER: Walker = { x: 1e6, z: 1e6, pace: 0 };
+/** How long the two wait, alone and while the player takes part. */
+const PAUSE = { beforePass: { alone: 1.1, playing: 0.3 }, afterShot: { alone: 1.9, playing: 0.8 } };
 /** From here the ball is still worth a run. */
 const FETCH_AREA = { halfWidth: 20, nearest: 1, farthest: 27 };
-const PLAY_AREA = { halfWidth: 15, nearest: 4, farthest: 24 };
 
 const isIn = ({ x, z }: Point, area: typeof FETCH_AREA): boolean =>
   Math.abs(x) < area.halfWidth && z > area.nearest && z < area.farthest;
 
 /**
- * Passing and shooting practice with a goalkeeper: the ball wanders between passer and keeper,
- * and as soon as the player is near, the player gets it and shoots.
+ * Passing and shooting practice with a goalkeeper: the ball wanders between passer and keeper.
+ * For a player who takes part it comes to the spot for the shot and waits there.
  */
 export class Training {
   readonly keeper: Keeper;
@@ -51,10 +56,9 @@ export class Training {
   readonly balls: readonly Ball[];
   /** The ball in play. */
   ball: Ball;
-  readonly tally: Record<TrainingEvent, number> = {
+  readonly tally: Record<TrainingEvent | 'shot', number> = {
     greeting: 0,
     passToPlayer: 0,
-    passReceived: 0,
     shot: 0,
     save: 0,
     goal: 0,
@@ -67,9 +71,10 @@ export class Training {
   #isBlocked: (place: Point) => boolean;
   #clock = 0;
   #events: TrainingEvent[] = [];
-  #player = NO_PLAYER;
-  #hasGreeted = false;
+  #walker = NO_WALKER;
   #hasOutcome = false;
+  #isPlaying = false;
+  #joined = false;
 
   constructor(
     layout: TrainingLayout,
@@ -85,17 +90,56 @@ export class Training {
     this.balls = [this.ball, ...layout.spareBalls.map((place) => new Ball(place))];
   }
 
-  /** Moves everything on and tells what happened. Without a player the two practise alone. */
-  update(seconds: number, player: FootballPlayer | null): TrainingEvent[] {
+  /** True while the player takes part. */
+  get isPlaying(): boolean {
+    return this.#isPlaying;
+  }
+
+  /** True while the ball lies ready for the shot. */
+  get canShoot(): boolean {
+    return this.#isPlaying && this.step === 'atPlayer';
+  }
+
+  /** The player takes part from now on. The passer has the ball, so the first pass comes at once. */
+  join(): void {
+    this.#isPlaying = true;
+    this.keeper.isHolding = false;
+    Object.assign(this.passer.place, this.passer.home);
+    const { x, z } = this.passer.foot;
+    this.ball.carryTo({ x, y: BALL_RADIUS, z });
+    this.#go('atPasser');
+    this.#joined = true;
+  }
+
+  /** The two practise alone again. */
+  leave(): void {
+    this.#isPlaying = false;
+    if (this.step === 'atPlayer' || this.step === 'toPlayer') this.#go('passerFetches');
+  }
+
+  /** Shoots at a place in the goal. Returns false while no ball is ready. */
+  shoot(target: GoalPlace): boolean {
+    if (!this.canShoot) return false;
+    const { ball } = this;
+    ball.kick(shotVelocity(ball.place, { ...target, z: 0 }, SHOT_SPEED));
+    this.keeper.react(predictCrossing(ball, this.keeper.place.z));
+    this.#hasOutcome = false;
+    this.#go('shot');
+    this.tally.shot++;
+    return true;
+  }
+
+  /** Moves everything on and tells what happened. `walker` is a player who walks between the balls. */
+  update(seconds: number, walker: Walker | null): TrainingEvent[] {
     this.#events = [];
     this.#clock += seconds;
-    this.#player = player ?? NO_PLAYER;
-    this.#greet();
+    this.#walker = walker ?? NO_WALKER;
+    if (this.#joined) this.#tell('greeting');
+    this.#joined = false;
     this.#moveBalls(seconds);
     this.#moveKeeper(seconds);
     this.passer.update(seconds);
     this.#steps[this.step](seconds);
-    this.#letPlayerTouch();
     return this.#events;
   }
 
@@ -117,12 +161,11 @@ export class Training {
     },
     toPlayer: (seconds) => {
       this.passer.goHome(this.ball.place, seconds);
-      const isPlayerGone = distanceBetween(this.ball.place, this.#player) > 7 && !this.ball.isMoving;
-      if (isPlayerGone || this.#clock > PATIENCE_SECONDS) this.#go('passerFetches');
+      const isThere = distanceBetween(this.ball.place, this.#layout.shotFrom) < ARRIVED_DISTANCE;
+      if (isThere || !this.ball.isMoving || this.#clock > PATIENCE_SECONDS) this.#layReady();
     },
     atPlayer: (seconds) => {
       this.passer.goHome(this.ball.place, seconds);
-      if (this.#clock > TRAP_SECONDS) this.#shoot();
     },
     shot: (seconds) => {
       this.passer.goHome(this.ball.place, seconds);
@@ -131,7 +174,9 @@ export class Training {
     },
     afterShot: (seconds) => {
       this.passer.goHome(this.ball.place, seconds);
-      if (this.#clock > 1.9 && !this.keeper.dive) this.#bringBallBack();
+      if (this.#isPlaying) {
+        if (this.#clock > PAUSE.afterShot.playing) this.#takeNextBall();
+      } else if (this.#clock > PAUSE.afterShot.alone && !this.keeper.dive) this.#bringBallBack();
     },
     keeperFetches: (seconds) => {
       const target = { x: this.ball.place.x, z: Math.max(-1.45, this.ball.place.z) };
@@ -155,17 +200,6 @@ export class Training {
     this.#events.push(event);
   }
 
-  #greet(): void {
-    const distance = Math.min(
-      distanceBetween(this.#player, this.passer.place),
-      distanceBetween(this.#player, this.keeper.place),
-    );
-    if (distance > FORGET_DISTANCE) this.#hasGreeted = false;
-    if (this.#hasGreeted || distance > NOTICE_DISTANCE) return;
-    this.#hasGreeted = true;
-    this.#tell('greeting');
-  }
-
   #moveBalls(seconds: number): void {
     for (const ball of this.balls) {
       const isActive = ball === this.ball;
@@ -184,12 +218,12 @@ export class Training {
     }
   }
 
-  /** Balls lying around roll away when the player walks into them. */
+  /** Balls lying around roll away when the walker walks into them. */
   #nudge(ball: Ball): void {
-    const distance = distanceBetween(ball.place, this.#player);
-    if (distance > 0.45 || distance === 0 || this.#player.pace < 0.5) return;
-    const speed = 1.2 * this.#player.pace;
-    const { x, z } = this.#player;
+    const distance = distanceBetween(ball.place, this.#walker);
+    if (distance > 0.45 || distance === 0 || this.#walker.pace < 0.5) return;
+    const speed = 1.2 * this.#walker.pace;
+    const { x, z } = this.#walker;
     ball.kick({
       x: ((ball.place.x - x) / distance) * speed,
       y: 0,
@@ -204,15 +238,16 @@ export class Training {
   }
 
   #waitAtPasser(seconds: number): void {
-    const isPlayerReady = this.#hasGreeted && isIn(this.#player, PLAY_AREA);
-    const target = isPlayerReady ? this.#player : this.keeper.place;
+    const isPlaying = this.#isPlaying;
+    const target = isPlaying ? this.#layout.shotFrom : this.keeper.place;
     const isHome = this.passer.goHome(target, seconds);
     this.passer.lead(this.ball, seconds);
-    if (!isHome || this.#clock < 1.1 || !this.passer.isLookingAt(target)) return;
+    const pause = isPlaying ? PAUSE.beforePass.playing : PAUSE.beforePass.alone;
+    if (!isHome || this.#clock < pause || !this.passer.isLookingAt(target)) return;
     this.passer.startKick();
-    this.ball.kick(passVelocity(this.ball.place, target, isPlayerReady ? 1.4 : 2.5));
-    this.#go(isPlayerReady ? 'toPlayer' : 'toKeeper');
-    if (isPlayerReady) this.#tell('passToPlayer');
+    this.ball.kick(passVelocity(this.ball.place, target, isPlaying ? 1.4 : 2.5));
+    this.#go(isPlaying ? 'toPlayer' : 'toKeeper');
+    if (isPlaying) this.#tell('passToPlayer');
   }
 
   #giveToKeeper(): void {
@@ -228,33 +263,9 @@ export class Training {
     this.#go('toPasser');
   }
 
-  #letPlayerTouch(): void {
-    const { ball, step } = this;
-    const isPlayable =
-      step === 'toPlayer' ||
-      step === 'toKeeper' ||
-      step === 'toPasser' ||
-      step === 'passerFetches' ||
-      (step === 'afterShot' && !this.keeper.isHolding);
-    if (!isPlayable || ball.place.y > 0.9 || this.#player.z < 2) return;
-    if (distanceBetween(ball.place, this.#player) > TOUCH_DISTANCE) return;
-    if (step === 'toPlayer') this.#tell('passReceived');
-    if (this.#player.pace > RUNNING_PACE) {
-      this.#shoot();
-      return;
-    }
-    ball.carryTo({ ...ball.place, y: BALL_RADIUS });
+  #layReady(): void {
+    this.ball.carryTo({ ...this.#layout.shotFrom, y: BALL_RADIUS });
     this.#go('atPlayer');
-  }
-
-  #shoot(): void {
-    const { ball } = this;
-    const from: Place3 = { ...ball.place };
-    ball.kick(shotVelocity(from, aimShot(this.#player, from, this.#random), shotSpeed(this.#player.pace)));
-    this.keeper.react(predictCrossing(ball, this.keeper.place.z));
-    this.#hasOutcome = false;
-    this.#go('shot');
-    this.#tell('shot');
   }
 
   #letKeeperSave(): void {
@@ -281,10 +292,27 @@ export class Training {
     else this.#go('passerFetches');
   }
 
+  /** While the player takes part nobody fetches balls: the passer has enough of them beside him. */
+  #takeNextBall(): void {
+    const { keeper } = this;
+    if (keeper.isHolding) {
+      keeper.isHolding = false;
+      this.ball.kick({ x: -4, y: 2.5, z: 3 });
+    }
+    this.ball = this.#nextBall();
+    const { x, z } = this.passer.foot;
+    this.ball.carryTo({ x, y: BALL_RADIUS, z });
+    this.#go('atPasser');
+  }
+
+  #nextBall(): Ball {
+    return this.balls[(this.balls.indexOf(this.ball) + 1) % this.balls.length] ?? this.ball;
+  }
+
   /** The ball is too far away, so the next one comes from the pile. After a round the lost ones are back there. */
   #takeSpareBall(): void {
-    const next = (this.balls.indexOf(this.ball) + 1) % this.balls.length;
-    this.ball = this.balls[next] ?? this.ball;
+    this.ball = this.#nextBall();
+    const next = this.balls.indexOf(this.ball);
     const pile = this.#layout.spareBalls;
     const { x, z } = pile[next % pile.length] ?? this.passer.foot;
     if (!isIn(this.ball.place, FETCH_AREA)) this.ball.carryTo({ x, y: BALL_RADIUS, z });

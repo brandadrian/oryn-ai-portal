@@ -258,8 +258,8 @@ Stage 1 and 2 come first and go live together. The packages of stage 4 are indep
 | Spec | Package | Size | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|---|
 | [FR-071](../software-requirements-specification.md#fr-071), [FR-072](../software-requirements-specification.md#fr-072), [NFR-012](../software-requirements-specification.md#nfr-012) | **1** Rules in `domain/missions/`, content and schema, app «Aufträge» in `ui/phone/`, hint in `ui/missions/`, signpost in `world/missions/`, connected in `app/missions/` | L | Opus: everything else builds on it | Test cases after a pattern | Planned |
-| [FR-073](../software-requirements-specification.md#fr-073) | **2A** Lecture hall: proposed to move to [plan-007](plan-007-hsg-audimax.md), the real Audimax | M | Opus: first new room | – | Planned |
-| [FR-074](../software-requirements-specification.md#fr-074) | **2B** Proposed to move to [plan-007](plan-007-hsg-audimax.md). Dialogue and beamer game: `domain/mini-games/`, `ui/mini-games/`, lines and voices | M | Opus | – | Planned |
+| [FR-073](../software-requirements-specification.md#fr-073) | **2A** Lecture hall: moved to [plan-007](plan-007-hsg-audimax.md), the real Audimax | M | Opus: first new room | – | Planned |
+| [FR-074](../software-requirements-specification.md#fr-074) | **2B** Moved to [plan-007](plan-007-hsg-audimax.md). Dialogue and beamer game: `domain/mini-games/`, `ui/mini-games/`, lines and voices | M | Opus | – | Planned |
 | [FR-075](../software-requirements-specification.md#fr-075) | **3** Pipo, content only: proves [NFR-012](../software-requirements-specification.md#nfr-012) | S | Sonnet | First JSON | Planned |
 | [FR-082](../software-requirements-specification.md#fr-082) | **4A** Passes and goals | M | Opus: ball, aiming | First JSON | Planned |
 | [FR-078](../software-requirements-specification.md#fr-078) | **4B** Swimming | M | Opus: movement, water | First JSON | Planned |

@@ -1,6 +1,6 @@
 # Plan 007: HSG Audimax and the management seminar
 
-Status: **Draft**. Nothing is built before Adrian has confirmed the [proposed FR-073](../software-requirements-specification.md#proposed-fr-073) and [FR-074](../software-requirements-specification.md#proposed-fr-074) and this plan.
+Status: **Confirmed** by Adrian on 2 January 2027, together with [FR-073](../software-requirements-specification.md#proposed-fr-073) and [FR-074](../software-requirements-specification.md#proposed-fr-074). Building starts after the mission «Probetraining im Espenmoos» is done.
 
 Adrian asked on 2 January 2027 for the university to be built as real as possible, with the mission in the auditorium, after the conversion of [plan-005](plan-005-code-structure.md) and after the mission «Probetraining im Espenmoos» of [plan-006](plan-006-missions.md). This plan replaces packages **2A** and **2B** of plan-006. The mission system (stage 1 of plan-006) is used, not built again.
 
@@ -69,7 +69,7 @@ The position of both doors and of the quarter circle is taken from the footprint
 
 ### Lines of the sales guy
 
-Replaces the rounds of the example in plan-006. Adrian reads them before the voices are made.
+Replaces the rounds of the example in plan-006. **Open:** Adrian has not read these lines yet. He reads them before the voices are made.
 
 | Round | He says | Answer | His reply | Goes on |
 |---:|---|---|---|---|
@@ -113,4 +113,5 @@ The three questions are in the [requirements](../software-requirements-specifica
 
 | # | Question | Proposal |
 |---:|---|---|
+| 0 | Are the lines of the sales guy and Jakob right? | Adrian reads them before the voices are made (package 3) |
 | 1 | Can you take photos of the Audimax and the foyer, for example at a public event? | Yes, the list of spots is at the end of the source file. Until then the estimates apply |

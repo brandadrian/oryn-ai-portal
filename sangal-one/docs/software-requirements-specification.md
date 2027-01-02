@@ -135,8 +135,8 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-070"></a>FR-070 | Training at Espenmoos | Marc Zellweger stands in goal and Tranquillo Barnetta passes the ball, also to the player. Both are friendly parodies with the same rules as Beat Breu in FR-069, their lines are only about football. | Shall | S-01 | UC-01 |
 | <a id="fr-071"></a>FR-071 | Missions | Missions arrive in the app «Aufträge» of the phone. The player accepts them there and can stop them at any time. A mission has a goal, steps and an end. A finished mission unlocks others. A mission cannot be lost: after a mistake the player tries the step again. | Shall | S-01 | UC-10 |
 | <a id="fr-072"></a>FR-072 | Way and progress | During a mission the next step stands on the screen and a signpost points to the next place, also on both maps. The progress is saved after every step and survives a reload and a change of the era. | Shall | S-01 | UC-10 |
-| <a id="fr-073"></a>FR-073 | Lecture hall | The player can enter a lecture hall of the university and leave it again. It has rising rows of seats, a lectern, a screen and a beamer. | Shall | S-01 | UC-05, UC-10 |
-| <a id="fr-074"></a>FR-074 | Mission «Management-Seminar an der HSG» | The player gets rid of the sales guy without signing anything and repairs the beamer in a short game with mouse or touch. Then the seminar starts. The rules of FR-058 apply to all figures in the hall. | Shall | S-01 | UC-10 |
+| <a id="fr-073"></a>FR-073 | Audimax of the HSG | The player walks through the hall of the main building 01 and a passage into the foyer of the library building 09 and into the Audimax 09-010, built after photos and the values of [hsg-interior.md](assets/sources/hsg-interior.md). Art works are plain placeholders, upper floors are closed. Checks: [details](#proposed-fr-073). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-05, UC-10 |
+| <a id="fr-074"></a>FR-074 | Mission «Management-Seminar an der HSG» | After the training at Espenmoos. The player gets rid of the sales guy in front of the Audimax without signing anything and repairs the beamer. Then Martullo-Blocher, a marked parody, starts the seminar. The rules of FR-058 apply. Checks: [details](#proposed-fr-074). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-10 |
 | <a id="fr-075"></a>FR-075 | Mission «Bsuech bim Pipo» | The player visits Pipo and brings him his lost binoculars. | Should | S-01 | UC-10 |
 | <a id="fr-076"></a>FR-076 | Mission «Uf a s OpenAir» | The player goes to the OpenAir (FR-083) and finds the lost things of a tent neighbour. | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-077"></a>FR-077 | Mission «Söilirenne» | At the Olma (FR-064) the player cheers a piglet to the finish. There are no bets with money. | Should | S-01 | UC-09, UC-10 |
@@ -228,6 +228,8 @@ The other missions of [plan-006](plan/plan-006-missions.md) are not part of this
 
 ### <a id="proposed-fr-073"></a>FR-073 Audimax of the HSG (new version)
 
+Status: **Confirmed** by Adrian on 2 January 2027, the short text is in the table above. The checks below stay here until the plan is done.
+
 Why: Adrian wants the university as real as possible. The research in [hsg-interior.md](assets/sources/hsg-interior.md) shows that the Audimax is not in the main building but in the library building (room 09-010, 642 seats). This version replaces the «lecture hall» of the table above. Values marked there as estimates may change once own photos exist.
 
 | # | Requirement | Checked by |
@@ -245,6 +247,8 @@ Why: Adrian wants the university as real as possible. The research in [hsg-inter
 
 ### <a id="proposed-fr-074"></a>FR-074 Mission «Management-Seminar an der HSG» (new version)
 
+Status: **Confirmed** by Adrian on 2 January 2027, the short text is in the table above. The checks below stay here until the plan is done.
+
 Why: the mission now plays in the real Audimax, comes after the training at Espenmoos, and the sales guy stands in front of the door. Replaces the text of the table above.
 
 | # | Requirement | Checked by |
@@ -261,7 +265,9 @@ Why: the mission now plays in the real Audimax, comes after the training at Espe
 
 ### Open questions for FR-073 and FR-074
 
-| # | Question | Proposal |
+Decided by Adrian on 2 January 2027 as proposed.
+
+| # | Question | Decision |
 |---:|---|---|
 | 1 | Should the way lead through the famous hall of the main building, as the real way does, or straight into the library building? | Both doors work, the signpost leads through the main building |
 | 2 | What stands at the places of the art works? | A plain placeholder without motif, for example a band of plain coloured tiles where Miró's frieze is, so that the wall is not empty |

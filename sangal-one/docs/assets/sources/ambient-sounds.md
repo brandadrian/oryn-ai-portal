@@ -117,6 +117,29 @@ All CC0, no credit needed. Log in at Freesound, download the original, do not re
 | 11 | Wind in trees | [alppdcjr12](https://freesound.org/people/alppdcjr12/sounds/662575/) |
 | 12 | Fountain | [jhumbucker](https://freesound.org/people/jhumbucker/sounds/193784/) |
 
+## More candidates (FR-096)
+
+Licences read on 2 January 2027 as above. Adrian downloaded them. None is NonCommercial, so no replacement is needed.
+
+| For | Recording | Author | Licence | Use |
+|---|---|---|---|---|
+| Sausages | [Sizzling sausages, a dishwasher hums behind](https://freesound.org/people/topklang/sounds/563892/) | topklang | CC0 | Use |
+| Sausages | [Sausages on a brazier](https://freesound.org/people/nicoproson/sounds/642773/) | nicoproson | CC0 | Use |
+| Cobblestones | [Man walking, recorded 1984 in Finland](https://freesound.org/people/YleArkisto/sounds/322565/) | YleArkisto | CC BY 4.0 | Use, cut single steps |
+| Stone | [Six steps in hiking boots](https://freesound.org/people/Fission9/sounds/521590/) | Fission9 | CC0 | Use |
+| Gravel | [Four steps in hiking boots](https://freesound.org/people/Fission9/sounds/521588/) | Fission9 | CC0 | Use |
+| Gravel | [Walk on a gravel path, some wind and birds](https://freesound.org/people/Sadiquecat/sounds/688596/) | Sadiquecat | CC0 | Use |
+| Rain | [Rain on a car roof](https://freesound.org/people/gyzhor/sounds/874299/) | gyzhor | CC0 | Later |
+| Rain | [Rain heard inside a car](https://freesound.org/people/SpaceJoe/sounds/486690/) | SpaceJoe | CC0 | Later |
+| Funicular | [Ride on the Montmartre funicular, may carry French announcements](https://freesound.org/people/Mxsmanic/sounds/149195/) | Mxsmanic | CC0 | Use a part without voices |
+| Funicular | [Cable winch](https://freesound.org/people/Mxsmanic/sounds/149205/) | Mxsmanic | not checked | Only after the licence is read |
+| Stadium | [Imitation of an Inter Milan chant](https://freesound.org/people/AxelTheCocker02/sounds/733614/) | AxelTheCocker02 | CC0 | Not used: a real club chant (FR-067) |
+| Stadium | [Cheering, heard from far](https://freesound.org/people/Dan_AudioFile/sounds/654085/) | Dan_AudioFile | CC BY 4.0 | Use |
+| Bar | [Terrace in Montreal, French voices](https://freesound.org/people/JFBSAUVE/sounds/19773/) | JFBSAUVE | CC BY 4.0 | Only if no word is understood |
+| Bar | [Restaurant in Berlin, indoors](https://freesound.org/people/BonnyOrbit/sounds/334140/) | BonnyOrbit | CC0 | Later |
+| Crickets | [Garden in Epalinges, Switzerland](https://freesound.org/people/Defelozedd94/sounds/522298/) | Defelozedd94 | CC0 | Later |
+| Crickets | [Night with crickets](https://freesound.org/people/o_ciz/sounds/475652/) | o_ciz | CC0 | Later |
+
 ## Gaps
 
 | Missing | Way out |

@@ -155,6 +155,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-092"></a>FR-092 | Loading screen at the start place | After the choice of the start place, a loading screen with a picture of the place, real progress and a St. Gallen saying stays until the surroundings are built. Checks: [detail](#proposed-fr-092). | Should | S-01 | UC-01 |
 | <a id="fr-093"></a>FR-093 | Swimming and wading | Where there is water, the figure swims if it is deep and wades if it is shallow. Nobody can drown. Extends FR-078 to all waters, in both years. Checks: [detail](#proposed-fr-093). | Should | S-01 | UC-01 |
 | <a id="fr-094"></a>FR-094 | Natural ambient sounds | City and vehicles sound natural through recordings that fit the place, the distance and the speed. Checks: [detail](#proposed-fr-094). | Should | S-01 | UC-01, UC-02 |
+| <a id="fr-096"></a>FR-096 | More ambient sounds | Footsteps that fit the ground, echo in narrow places and typical sounds of St. Gallen add to [FR-094](#proposed-fr-094). Checks: [detail](#proposed-fr-096). | Could | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -600,6 +601,25 @@ Why: Adrian asked on 2 January 2027 for more natural surroundings, cars too, wit
 | 8 | 2027 and 1910 have their own files and entries. In 1910 no car, electric train or modern voice is heard ([NFR-013](#nfr-013)). | `tools/test.sh years`, Adrian listens |
 | 9 | A new sound needs only a file and an entry with a short guide ([NFR-014](#nfr-014)). | Add one sound by the guide |
 | 10 | Every file is CC0, public domain, CC BY or Adrian's own, is listed with source, author, licence and changes, CC BY authors are named in the game, and nothing is loaded from other servers ([NFR-005](#nfr-005), [NFR-008](#nfr-008)). | Test that every file has an entry |
+
+### <a id="proposed-fr-096"></a>FR-096 More ambient sounds
+
+Status: **Proposed**, waits for Adrian.
+
+Why: Adrian downloaded more recordings on 2 January 2027. Candidates and licences: [ambient-sounds.md](assets/sources/ambient-sounds.md#more-candidates-fr-096). The rules of [FR-094](#proposed-fr-094) apply too (size, licence, volume, years). 2027 first.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Footsteps sound different on cobblestones, asphalt, gravel and grass. | Walk over each |
+| 2 | In underpasses and narrow lanes, steps and voices echo, on open squares they do not. | Walk from Marktplatz into an underpass |
+| 3 | Sausages sizzle at Wurst-Trudi's stand and get louder when coming closer. | Walk to the stand |
+| 4 | The funicular is heard near the valley station of the Mühleggbahn. Riding it is not part of this requirement. | Walk there |
+| 5 | Near the stadium a crowd is heard from far away, louder on match day. No real chants ([FR-067](#fr-067)). | Walk to the stadium |
+| 6 | Music from Grabenhalle and Südbar is muffled and gets clear at the door. The music is generated in the game. | Walk to both doors |
+| 7 | An own voice announces the next stop in the bus ([ADR 0016](adr/0016-own-sounds-and-prepared-voices.md)). | Ride two stops |
+| 8 | Pipo is heard singing two lanes away, with an own song and voice. | Come near Pipo |
+| 9 | Someone grumbles quietly when the player passes with mustard, at most once a minute. | Buy mustard and walk |
+| 10 | Rain on the car roof and the moods of morning, evening and night (birds, bar, crickets) come only once the game has rain and times of day. Today it has neither. | With that later requirement |
 
 ## Assumptions and open issues
 

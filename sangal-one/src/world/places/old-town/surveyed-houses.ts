@@ -1,6 +1,6 @@
 import type { OldTownSurvey, SurveyedHouse, SurveyedWall } from './east-tools';
 
-type Corner = readonly [x: number, y: number, z: number];
+type Corner = [x: number, y: number, z: number];
 type Triangle = readonly [Corner, Corner, Corner];
 /** Measured triangle with its normal of length 1 */
 export type MeasuredTriangle = (corners: [Corner, Corner, Corner], normal: [number, number, number]) => void;

@@ -5,9 +5,7 @@ import { game } from '../../core/state.js';
 import { drawAlongWalls } from '../../../world/places/old-town/details/along-walls';
 import { drawOldTownDetails } from '../../../world/places/old-town/details/old-town-details';
 import { eastSite } from './east-place-tools.js';
-import { WERKFORM, Werk, wandRahmen } from './werk.js';
-
-export { WERKFORM, Werk, wandRahmen };
+export { WERKFORM, Werk, wandRahmen } from './werk.js';
 // For every wall at a street in the area: draw(d, y, w, h, t, colour) puts a piece d metres in front of the wall
 export function alongWalls(near, apart, draw) {
   drawAlongWalls(eastSite().tools, game.batch, near, apart, (piece) =>

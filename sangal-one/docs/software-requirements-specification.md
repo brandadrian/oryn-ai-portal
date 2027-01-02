@@ -285,7 +285,7 @@ Why: Adrian wants the phone at the bottom right and taken out and operated with 
 
 ### <a id="proposed-fr-070"></a>FR-070 Play along at Espenmoos
 
-Status: **Proposed** on 2 January 2027 as a simpler version, waits for Adrian's confirmation. He played the first version in the preview: walking, looking and waiting for the ball at the same time was too complicated. That version does not go live.
+Status: **Confirmed** by Adrian on 2 January 2027 as a simpler version. He played the first version in the preview: walking, looking and waiting for the ball at the same time was too complicated. That version does not go live.
 
 Why: one fixed view, aim, shoot. Nothing else to understand.
 
@@ -304,7 +304,7 @@ Why: one fixed view, aim, shoot. Nothing else to understand.
 
 ### <a id="proposed-fr-082"></a>FR-082 Mission «Probetraining im Espenmoos»
 
-Status: **Confirmed** by Adrian on 2 January 2027. Rows 4 to 6 are **proposed** anew together with the simpler FR-070.
+Status: **Confirmed** by Adrian on 2 January 2027. Rows 4 to 6 changed on the same day together with the simpler FR-070.
 
 Why: the first mission in the phone, and the pattern for all others. It uses the fixed view of FR-070.
 

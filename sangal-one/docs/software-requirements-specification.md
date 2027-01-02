@@ -939,6 +939,38 @@ Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked o
 
 Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
 
+### <a id="proposed-fr-126"></a>FR-126 Signposts with directions
+
+Status: **Proposed** on 2 January 2027, waits for Adrian. Adrian wished on 2 January 2027 for road signs with directions, and for more of those that already exist.
+
+Already in the game (2027):
+
+| Where | What |
+|---|---|
+| Marktplatz and Bohl, three places | Posts with the names Marktplatz, Kloster, Bahnhof, Museen, Spisergasse, the same on all three and without arrows |
+| Blumenbergplatz, four places | Road signs with arrows: Gossau, Herisau, Altstätten, Appenzell, Rotmonten, Wildpark, Universität, Zentrum, parking |
+| University, two places | Campus posts with a lit panel |
+| Blumenbergplatz, Multergasse | Street name plates. Blue signs at the Graben and signs at the south station and church |
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | More road signs for drivers at the important junctions, in the Swiss colours: blue for main roads, green for the motorway, white for local destinations. The four at Blumenbergplatz stay as they are. | Drive the main roads, pictures |
+| 2 | Signs for walkers in the old town and on the ways out of it, to Kloster, Bahnhof, Marktplatz and Drei Weieren, with an arrow on every board. The three posts at Marktplatz and Bohl get arrows and only the destinations that make sense from there. | Walk to each destination by following the signs |
+| 3 | Every arrow points the way one has to go from that post. The direction is computed from the positions of the post and the next junction towards the destination, not typed by hand. | Unit test of all arrows, Adrian follows three routes |
+| 4 | Places of the posts are the real ones where OpenStreetMap has them (31 guide posts for hikers in the game area). Where it has none, for example for road signs, they stand at the junction and the list says so. | Comparison with the map, review |
+| 5 | A sign is one entry in the content: place, destinations and kind, no program code ([NFR-014](#nfr-014)). | Add one by hand |
+| 6 | The frame rate and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` before and after |
+| 7 | 2027 only. 1910 gets its own signs in a later requirement ([NFR-013](#nfr-013)). No logos are copied ([NFR-005](#nfr-005)). | Test of the years, review |
+
+Sample first: the posts at Marktplatz and Bohl and one road junction.
+
+### Open questions for FR-126
+
+| # | Question | Proposal |
+|---:|---|---|
+| 1 | Should street name plates be added in the whole city as well? | Yes, at the junctions, names from OpenStreetMap |
+| 2 | Are the destinations Kloster, Bahnhof, Marktplatz and Drei Weieren enough for walkers? | Add Stadion, Universität and OpenAir |
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |

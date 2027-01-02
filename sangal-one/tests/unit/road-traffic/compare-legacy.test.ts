@@ -100,13 +100,14 @@ vi.mock('../../../src/legacy/audio/sound.js', () => ({
   sfxBus: null,
   tone: () => 0,
 }));
-vi.mock('../../../src/legacy/core/loaded-data.js', async () => {
-  const e = await import('./environment');
-  return {
-    data: e.oldTown.buildings_roads,
-    content: { scooters: (await import('../../../src/content/2027/scooters.json')).default },
-  };
-});
+vi.mock('../../../src/legacy/core/loaded-data.js', async () => ({
+  data: (await import('./environment')).oldTown.buildings_roads,
+  content: {
+    scooters: (await import('../../../src/content/2027/scooters.json')).default,
+    roadTraffic: (await import('../../../src/content/2027/road-traffic.json')).default,
+    roadVehicles: (await import('../../../src/content/2027/road-vehicles.json')).default,
+  },
+}));
 vi.mock('../../../src/legacy/core/quality/levels.js', () => ({
   DETAIL: { big: true, crowd: 30, lights: [60, 170], build: 4, cars: 14 },
   LEVEL: 'gut',

@@ -1,0 +1,130 @@
+// All vehicles near the player: who touches whom, where a vehicle fits and which one is next to the player
+import type { Point } from '../../shared/geometry';
+import { beyond, rectDistance, rectsMeet, type VehicleType } from './vehicle';
+
+/** A vehicle as the former scripts keep it. Fields beyond these belong to buses, trains and scooters. */
+export interface Vehicle {
+  type: VehicleType;
+  x: number;
+  z: number;
+  a: number;
+  v: number;
+  /** Height of the ground below, set when the vehicle is placed */
+  y?: number;
+  /** The front part, for the back parts of articulated buses and for scooters */
+  front?: Vehicle;
+  /** Time when the player left it, 0 while nobody left it */
+  left: number;
+  ai: unknown;
+}
+
+export type Area = readonly [west: number, east: number, north: number, south: number];
+
+/** The first vehicle that the rectangle of `me` at (x, z, a) would touch. */
+export function meetsVehicle(
+  fleet: readonly Vehicle[],
+  me: Vehicle,
+  pose: { x: number; z: number; a: number },
+  pad = 0,
+): Vehicle | null {
+  for (const other of fleet)
+    if (
+      other !== me &&
+      other.front !== me &&
+      !(Math.abs((other.y ?? NaN) - (me.y ?? NaN)) > 2.5) &&
+      rectsMeet({ ...pose, hl: me.type.hl, hw: me.type.hw }, other, pad)
+    )
+      return other;
+  return null;
+}
+
+export interface Surroundings {
+  area: Area;
+  /** Free space around a point in metres, 0 in houses */
+  gapAt: (x: number, z: number) => number;
+  isSolid: (x: number, z: number) => boolean;
+  /** Trees, lamps and stands: [x, z, radius] */
+  posts: readonly (readonly [number, number, number])[];
+  /** Is the post at the same level as the player's vehicle? Only asked for the vehicle of the player. */
+  isPostReachable: (me: Vehicle, x: number, z: number) => boolean;
+  fleet: readonly Vehicle[];
+}
+
+function touchesPost(me: Vehicle, pose: { x: number; z: number; a: number }, world: Surroundings): boolean {
+  const { hl, hw } = me.type;
+  const sin = Math.sin(pose.a);
+  const cos = Math.cos(pose.a);
+  for (const [u, w, k] of world.posts) {
+    const dx = u - pose.x;
+    const dz = w - pose.z;
+    if (Math.abs(dx) > 9 || Math.abs(dz) > 9 || !world.isPostReachable(me, u, w)) continue;
+    const p = Math.max(0, Math.abs(dx * sin - dz * cos) - hl);
+    const q = Math.max(0, Math.abs(dx * cos + dz * sin) - hw);
+    if (p * p + q * q < k * k) return true;
+  }
+  return false;
+}
+
+function touchesHouse(me: Vehicle, pose: { x: number; z: number; a: number }, world: Surroundings): boolean {
+  const { hl, hw } = me.type;
+  const sin = Math.sin(pose.a);
+  const cos = Math.cos(pose.a);
+  const l = hl - 0.25;
+  const n = Math.ceil(l / 0.9);
+  for (let i = -n; i <= n; i++)
+    for (let j = -1; j <= 1; j += 2) {
+      const p = (i / n) * l;
+      const q = j * hw * (Math.abs(i) === n ? 0.86 : 1);
+      if (world.isSolid(pose.x + sin * p + cos * q, pose.z - cos * p + sin * q)) return true;
+    }
+  return false;
+}
+
+/** Does the vehicle fit there? Points around it against houses, circles against trees, lamps and stands. */
+export function isPoseFree(
+  me: Vehicle,
+  pose: { x: number; z: number; a: number },
+  world: Surroundings,
+): boolean {
+  const over = beyond(me.type, pose, world.area);
+  if (over && over > beyond(me.type, me, world.area)) return false;
+  if (world.gapAt(pose.x, pose.z) < me.type.hl + me.type.hw + 1) {
+    if (touchesHouse(me, pose, world)) return false;
+    if (touchesPost(me, pose, world)) return false;
+  }
+  return !meetsVehicle(world.fleet, me, pose);
+}
+
+/** The vehicle next to the player that can be entered, or its front part. */
+export function nearestVehicle(
+  fleet: readonly Vehicle[],
+  player: Point,
+  canReach: (vehicle: Vehicle) => boolean,
+): Vehicle | null {
+  let best: Vehicle | null = null;
+  let min = 3.6;
+  for (const vehicle of fleet) {
+    const d = rectDistance(vehicle, player.x, player.z);
+    if (d < min && canReach(vehicle)) {
+      min = d;
+      best = vehicle;
+    }
+  }
+  return best?.front ?? best;
+}
+
+/** Steps out on the first free spot beside the vehicle: [forwards, to the right]. */
+export function findStepOut(
+  pose: { x: number; z: number; a: number },
+  spots: readonly (readonly [number, number])[],
+  isFree: (x: number, z: number) => boolean,
+): Point | null {
+  const sin = Math.sin(pose.a);
+  const cos = Math.cos(pose.a);
+  for (const [p, q] of spots) {
+    const x = pose.x + sin * p + cos * q;
+    const z = pose.z - cos * p + sin * q;
+    if (isFree(x, z)) return { x, z };
+  }
+  return null;
+}

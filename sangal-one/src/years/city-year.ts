@@ -3,6 +3,8 @@ import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
 import type { PhoneContent } from '../content/schemas/phone';
+import type { RoadTrafficContent } from '../content/schemas/road-traffic';
+import type { RoadVehiclesContent } from '../content/schemas/road-vehicles';
 import type { ScootersContent } from '../content/schemas/scooters';
 
 /**
@@ -25,4 +27,6 @@ export interface YearContent {
   multergasse?: MultergasseContent;
   neumarkt?: NeumarktContent;
   phone?: PhoneContent;
+  roadTraffic?: RoadTrafficContent;
+  roadVehicles?: RoadVehiclesContent;
 }

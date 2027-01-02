@@ -1154,6 +1154,7 @@ Sample: the stop Marktplatz Bohl and one platform at the station.
 | B4 | Keys, functions and the places of the controls stay as they are. | Existing tests |
 | B5 | The content of the phone ([FR-069](#fr-069)) and the start texts ([FR-097](#proposed-fr-097)) are not changed here. | Review |
 | B6 | On the start screen all cards lie on the dark ground. It fades out only to the right of them and leaves the figure free. Wish of Adrian on 2 January 2027. | Picture at several widths |
+| B7 | On the start screen no object close to the camera and no trunk close by stands in the picture beside the figure, at any start place. The direction is `turn` in `start.json`. Wish of Adrian on 2 January 2027. | Picture of each start place, PC and phone |
 
 Sample: map, task box, one hint and the buttons, on PC and phone.
 

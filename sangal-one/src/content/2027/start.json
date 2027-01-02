@@ -1,12 +1,28 @@
 {
   "lead": "St. Gallen im Sommer, zu Fuss und auf Rädern.",
   "places": [
-    { "name": "Marktplatz", "text": "Rondelle und Vadian. Wurst-Trudi grilliert, Pipo wartet auf die Rega." },
-    { "name": "Bahnhof", "text": "Züge und Appenzeller Bahn. Dazu eine Bratwurst bei Wurst-Trudi." },
-    { "name": "Universität", "text": "Die HSG auf dem Rosenberg, mit Studis, Sales Guy und Jakob." },
-    { "name": "Olma", "text": "Die grossen Messehallen. Scooter stehen bereit." },
-    { "name": "Drei Weieren", "text": "Drei Weiher mit Badehäusern, hoch über der Stadt." },
-    { "name": "Stadion", "text": "FC St. Gallen im Kybunpark: Spieler auf dem Rasen, 2:1 in der 78. Minute." }
+    {
+      "name": "Marktplatz",
+      "turn": 42,
+      "text": "Rondelle und Vadian. Wurst-Trudi grilliert, Pipo wartet auf die Rega."
+    },
+    {
+      "name": "Bahnhof",
+      "turn": -20,
+      "text": "Züge und Appenzeller Bahn. Dazu eine Bratwurst bei Wurst-Trudi."
+    },
+    {
+      "name": "Universität",
+      "turn": -40,
+      "text": "Die HSG auf dem Rosenberg, mit Studis, Sales Guy und Jakob."
+    },
+    { "name": "Olma", "turn": -30, "text": "Die grossen Messehallen. Scooter stehen bereit." },
+    { "name": "Drei Weieren", "turn": 22, "text": "Drei Weiher mit Badehäusern, hoch über der Stadt." },
+    {
+      "name": "Stadion",
+      "turn": -25,
+      "text": "FC St. Gallen im Kybunpark: Spieler auf dem Rasen, 2:1 in der 78. Minute."
+    }
   ],
   "characters": {
     "saba": {

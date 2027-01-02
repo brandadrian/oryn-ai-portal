@@ -25,6 +25,11 @@ export interface DistrictTile {
   houses: DistrictHouse[];
   /** Roof triangles, three corners of x, y, z in 2 cm steps from the middle of the tile */
   shapes: ArrayLike<number>;
+  /** Column and row of the tile */
+  i: number;
+  j: number;
+  /** Brooks: name, line x, z, … in centimetres from the middle of the tile */
+  streams: [unknown, number[]][];
   solids: Solid[];
   /** Round obstacles: x, z, radius */
   trunks: [number, number, number][];

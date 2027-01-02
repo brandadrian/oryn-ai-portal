@@ -1,5 +1,6 @@
 import { churches } from './churches';
 import { university } from './university';
+import { muehlegg } from './muehlegg';
 import { espenmoos } from './espenmoos';
 import { football } from './football';
 import { radio } from './radio';
@@ -18,6 +19,7 @@ import { voices } from './voices';
 export const schemas = {
   churches,
   university,
+  muehlegg,
   espenmoos,
   football,
   multergasse,

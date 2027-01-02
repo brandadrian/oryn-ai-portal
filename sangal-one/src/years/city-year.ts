@@ -11,6 +11,7 @@ import type { PhoneContent } from '../content/schemas/phone';
 import type { ScootersContent } from '../content/schemas/scooters';
 import type { ChurchesContent } from '../content/schemas/churches';
 import type { UniversityContent } from '../content/schemas/university';
+import type { MuehleggContent } from '../content/schemas/muehlegg';
 import type { EspenmoosContent } from '../content/schemas/espenmoos';
 
 /**
@@ -41,5 +42,6 @@ export interface YearContent {
   phone?: PhoneContent;
   churches?: ChurchesContent;
   university?: UniversityContent;
+  muehlegg?: MuehleggContent;
   espenmoos?: EspenmoosContent;
 }

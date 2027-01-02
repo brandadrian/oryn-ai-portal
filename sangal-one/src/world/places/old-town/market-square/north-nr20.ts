@@ -10,8 +10,9 @@ const STONE = 0x9fa39c;
 
 function drawUpperFloors(front: PhotoFront): void {
   const { wallOf } = front.kit.site.city;
-  for (const column of [1080, 1158]) drawNarrowArch(front, column, [150, 200], 0.55, STONE);
-  for (const column of [1078, 1120, 1167]) drawNarrowArch(front, column, [418, 474], 0.5, STONE);
+  for (const column of [1080, 1158]) drawNarrowArch(front, column, [150, 200], { half: 0.55, color: STONE });
+  for (const column of [1078, 1120, 1167])
+    drawNarrowArch(front, column, [418, 474], { half: 0.5, color: STONE });
   drawWindows(front, [[1080, 1158], 30], [235, 280], STONE, { hood: 1 });
   drawWindows(front, [[1080, 1158], 32], [325, 380], STONE);
   for (const column of [1080, 1158])

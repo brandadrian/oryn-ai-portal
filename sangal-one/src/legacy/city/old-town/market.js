@@ -56,6 +56,10 @@ import { drawBohl1Arcade } from '../../../world/places/old-town/market-square/bo
 import { drawBohl1Front } from '../../../world/places/old-town/market-square/bohl1-front';
 import { drawBohl1Tower } from '../../../world/places/old-town/market-square/bohl1-tower';
 import { drawBohl9 } from '../../../world/places/old-town/market-square/bohl9';
+import { drawBohl11, drawSchwertgasse1 } from '../../../world/places/old-town/market-square/bohl11';
+import { drawBohl2 } from '../../../world/places/old-town/market-square/bohl2';
+import { drawBohl4 } from '../../../world/places/old-town/market-square/bohl4';
+import { drawBohl6 } from '../../../world/places/old-town/market-square/bohl6';
 import { drawKarlstor } from '../../../world/places/old-town/market-square/karlstor';
 import { drawWaaghaus } from '../../../world/places/old-town/market-square/waaghaus';
 import {
@@ -382,218 +386,12 @@ export function setup() {
     drawBohl1Tower(photo);
     drawBohl9(photo);
 
-    // ---- Bohl 11: Holy Cow!, weisses Raster ----
-    {
-      let f = foto([20.8, -224.6, 38.2, -225.3], -2.8, 10.2, [28, 450, 318, 45]),
-        c = 0xf0efe9;
-      for (let [a, b] of [
-        [58, 101],
-        [118, 166],
-        [184, 235],
-      ])
-        for (let p of gleich(73, 406, 5)) {
-          f.win([p], 72, a, b, 0x9fb0b4, { n: 0, s: 0xf7f7f3, d: 0.02, glas: 0xb5cdd6 });
-          f.box(p + 12, p + 14, a, b, 0.1, 0x7c8f95);
-        }
-      for (let i = 0; i < 6; i++) {
-        let p = 32 + i * 82.6;
-        f.box(p - 4, p + 4, 46, 238, 0.2, c);
-      }
-      for (let p of [52, 110, 176, 242]) f.band(p - 4, p + 4, 0.22, c);
-      f.part(0, f.H + 0.12, 0.7, f.l + 1.6, 0.3, 3, 0xd9d8d1);
-      f.part(0, f.H + 0.3, 0.7, f.l + 1.7, 0.08, 3.1, 0x6e7376);
-      f.box(28, 450, 266, 318, 0.06, 0x3c4245);
-      f.shop(32, 120, 268, 315, 3, 2);
-      f.shop(124, 190, 268, 317, 3, 3);
-      f.shop(194, 290, 268, 315, 3, 2);
-      f.shop(294, 446, 268, 315, 5, 3);
-      f.store(30, 300, 246, 258, 2, '#3f4447');
-      f.schild('HOLY COW!', '#e8b62c', 110, 252, 1.05, 2.05, ARIAL, '#1f2224');
-      f.schild('GOURMET BURGERS', '#f2eee0', 262, 252, 0.7, 2.05, ARIAL, '#3f4447');
-    }
-    // ---- Schwertgasse 1 ----
-    {
-      let f = foto([38.5, -232.2, 49.6, -233.4], -2.85, 10.6, [520, 945, 565, 82]),
-        c = 0xa9aaa8;
-      for (let r of [
-        [108, 157],
-        [200, 250],
-        [303, 349],
-        [391, 436],
-      ])
-        f.win([585, 666, 799, 880], 44, ...r, c, { sh: 0xa4a6a8 });
-      f.band(80, 92, 0.7, 0x6b6560);
-      f.box(520, 945, 446, 565, 0.07, 0xb9b8b2);
-      for (let [a, b] of [
-        [556, 606],
-        [646, 716],
-        [748, 820],
-        [862, 906],
-      ])
-        f.shop(a, b, 470, 562, 3, 2);
-      f.schild('OSTERIA SAN GALLO', '#f1ead9', 732, 454, 0.85, 0.14, GEORGIA, '#3b3f43');
-      f.gaube([585, 662, 788, 864], 26, 34, 64);
-    }
+    drawBohl11(photo);
+    drawSchwertgasse1(photo);
+    drawBohl6(photo);
+    drawBohl4(photo);
+    drawBohl2(photo);
 
-    // ---- Bohl 6: Coop City, Putzbau und Metallbau ----
-    {
-      const rot = '#f0561e';
-      let f = foto([-1.4, -192.45, -26.2, -191.5], -3.1, 14.8, [497, 972, 985, 628]),
-        c = 0xa9a8a1;
-      for (let [a, b] of [
-        [650, 675],
-        [711, 738],
-        [774, 801],
-        [838, 864],
-      ])
-        f.win(gleich(552, 917, 6), 44, a, b, c, { n: 2, d: 0.02, s: 0xe3e2dc });
-      for (let p of [692, 757, 821]) f.gitter(893, 966, p - 15, p, 1, 0x5e6365);
-      f.band(868, 931, 0.1, 0xb9b7ae);
-      for (let i = 1; i < 12; i++) f.box(497 + i * 40, 498 + i * 40, 868, 931, 0.12, 0x9d9b92);
-      f.box(497, 972, 931, 985, 0.05, 0xb0aea5);
-      f.shop(533, 612, 936, 983, 1, 4);
-      for (let [a, b, v] of [
-        [633, 682, 4],
-        [691, 738, 0],
-        [748, 797, 0],
-        [808, 914, 2],
-        [920, 965, 1],
-      ])
-        f.shop(a, b, 936, 979, v, 2);
-      f.part(f.X(566), f.Y(926), 0.95, 7, 0.08, 1.8, 0x5d7f78);
-      f.rod([f.X(535), f.Y(905), 0.1], [f.X(535), f.Y(925), 1.7], 0.03, 0x3a3f43);
-      f.rod([f.X(600), f.Y(905), 0.1], [f.X(600), f.Y(925), 1.7], 0.03, 0x3a3f43);
-      f.schild('coop city', rot, 578, 888, 1.55, 0.18, 'bold 66px Arial');
-      f.schild('coop city', rot, 665, 918, 0.7, 0.16);
-      f.part(0, f.H + 0.1, 0.15, f.l, 0.35, 0.5, 0xcfcdc4);
-      // Metallbau bis um die Ecke zur Brühlgasse
-      for (let [w, n, base] of [
-        [[9.8, -192.4, -1.4, -192], 1, -3.05],
-        [[18.7, -153.4, 9.8, -192.4], 4, -2.6],
-      ]) {
-        let k = n * 415,
-          f = foto(w, base, 12.75, [0, k, 565, 0]),
-          c = 0xaab0b3,
-          c2 = 0x8f969a,
-          dk = 0x3a3430;
-        for (let r of [
-          [28, 92],
-          [150, 220],
-        ])
-          for (let i = 0; i < n * 6; i++) {
-            let p = (i + 0.5) * 69.2;
-            f.win([p + 7], 44, ...r, dk, { n: 0, s: dk, d: 0.02, glas: 0xc9d4dc });
-            f.box(p - 28, p - 16, ...r, 0.08, 0xc9cdcf);
-          }
-        for (let i = 0; i < n * 3; i++) {
-          let p = (i + 0.5) * 138.3;
-          f.win([p + 7], 110, 276, 352, dk, { n: 0, s: dk, d: 0.02, glas: 0xc9d4dc });
-          f.box(p - 64, p - 52, 276, 352, 0.08, 0xc9cdcf);
-          f.shop(p - 62, p + 62, 438, 542, i % 3 == 1 ? 4 : 1, 1, 0x5a5f62);
-        }
-        for (let i = 0; i <= n * 3; i++) f.box(i * 138.3 - 5, i * 138.3 + 5, 8, 545, 0.17, c);
-        for (let i = 0; i < n * 3; i++) f.box((i + 0.5) * 138.3 - 4, (i + 0.5) * 138.3 + 4, 8, 228, 0.14, c);
-        for (let p of [12, 98, 142, 226, 270, 358, 432]) f.band(p - 4, p + 4, 0.15, c);
-        f.box(0, k, 545, 565, 0.15, 0x55595b);
-        f.schild('coop city', rot, n > 1 ? k - 170 : 210, 396, 1.2, 0.22, 'bold 66px Arial');
-      }
-    }
-    // ---- Bohl 4: US-Mex ----
-    {
-      let f = foto([-26.35, -191.25, -40, -189.95], -3, 15.1, [1003, 1390, 1205, 676]),
-        c = 0xb9b5a6,
-        dk = 0x2f3336,
-        rund = (p, t, u, a) => {
-          let h = f.Y(t) - f.Y(u);
-          f.sheet(archPane(a, h - a, h), archGlass, f.X(p), f.Y(u), 0.05);
-          f.lump(archRing(a, h - a, h, 0.13, 0.12), f.X(p), f.Y(u), 0.02, 1, 1, 1, c);
-          f.part(f.X(p), f.Y(u) + h / 2, 0.07, 0.05, h, 0.04, 0xf2f0ea);
-        };
-      for (let p of [1055, 1079, 1103, 1158, 1199, 1241, 1299, 1321, 1343]) rund(p, 708, 743, 0.29);
-      f.band(745, 752, 0.18, c);
-      f.band(674, 688, 0.75, 0x8d8b82);
-      f.win([1078, 1199, 1318], 36, 785, 843, c);
-      f.win([1155, 1243], 18, 785, 843, c, { n: 0 });
-      f.win([1078, 1199, 1318], 36, 880, 942, c);
-      f.box(1003, 1390, 962, 1205, 0.1, 0xcbc8bb);
-      f.band(962, 970, 0.24, c);
-      for (let p of [1041, 1103, 1164, 1226, 1288, 1349])
-        f.win([p], 38, 985, 1026, c, { n: 3, s: dk, d: 0.13 });
-      f.band(1030, 1034, 0.16, c);
-      f.band(1076, 1086, 0.2, c);
-      f.schild('US-MEX', '#c93a2b', 1191, 1055, 1.75, 0.2, 'bold 58px Georgia');
-      for (let p of [1118, 1268]) {
-        f.lump(ball, f.X(p), f.Y(1055), 0.14, 0.5, 0.6, 0.1, 0x3a2f2a);
-        f.lump(cyl, f.X(p), f.Y(1045), 0.14, 1, 0.08, 0.12, 0x3a2f2a);
-      }
-      for (let [a, b] of [
-        [1033, 1069],
-        [1098, 1145],
-        [1170, 1220],
-        [1248, 1296],
-        [1320, 1369],
-      ])
-        f.shop(a, b, 1092, 1200, 3, 2, dk, 0.13);
-      for (let p of [1083, 1158, 1234, 1308]) {
-        f.part(f.X(p), f.Y(1125), 0.3, 0.22, 0.4, 0.25, 0xf3e3b8);
-        f.part(f.X(p), f.Y(1158), 0.14, 0.34, 0.75, 0.08, 0x2b2e30);
-      }
-      f.gaube([1082, 1204, 1318], 26, 628, 658, 0x3f4143);
-    }
-    // ---- Bohl 2: Läderach und Restaurant 90 Grad, Glaskasten und rote Bänder ----
-    {
-      const rot = 0x8e2230,
-        eis = 0xa9c4cc;
-      let f = foto([-40.8, -190.15, -53.4, -188.05], -2.9, 12.5, [1495, 1892, 1120, 636]),
-        band = (f, a, b, t, u) => {
-          let n = Math.round((f.X(b) - f.X(a)) / 1.25);
-          f.win([(a + b) / 2], b - a, t, u - 12, rot, { n: n - 1, s: 0x3d4f58, d: 0.02, glas: 0xa8bccb });
-          f.box(a, b, u - 6, u, 0.2, rot);
-          f.box(a, b, u - 12, u - 6, 0.08, 0x3d4f58);
-          f.box(a, b, t - 3, t, 0.14, 0x55343a);
-        };
-      for (let [t, u] of [
-        [652, 698],
-        [730, 776],
-        [813, 860],
-      ])
-        band(f, 1512, 1886, t, u);
-      f.part(0, f.H + 0.15, 0.8, f.l + 2, 0.3, 3.4, 0xc9c8c0);
-      f.part(0, f.H + 0.33, 0.8, f.l + 2.1, 0.08, 3.5, 0x6d7274);
-      f.box(1495, 1892, 892, 1004, 0.5, 0x5f7f88);
-      f.quad(archGlass, -f.l / 2, f.l / 2, f.Y(1002), f.Y(894), 0.53, 3, 1);
-      for (let i = 0; i <= 10; i++)
-        f.part((i / 10 - 0.5) * f.l, f.Y(948), 0.52, 0.05, f.Y(892) - f.Y(1004), 0.1, 0x8fa9b0);
-      for (let p of [893, 940, 965, 1003]) f.part(0, f.Y(p), 0.52, f.l, 0.07, 0.12, 0x8fa9b0);
-      f.schild('90°', '#e02a2a', 1566, 980, 1.5, 0.62, 'italic bold 64px Georgia');
-      f.schild('Läderach', '#e0b56a', 1845, 968, 1.25, 0.62, 'bold 54px Georgia');
-      f.shop(1500, 1660, 1008, 1118, 3, 3);
-      f.shop(1672, 1760, 1008, 1118, 2, 2);
-      f.shop(1766, 1888, 1008, 1118, 2, 2);
-      for (let p of [1664, 1760, 1890]) f.lump(cyl, f.X(p), f.Y(1062), 0.3, 0.3, 3.6, 0.3, 0xa8884f);
-      let s = foto([-55.1, -186, -51.95, -168.15], -2.75, 12.9, [45, 482, 432, 70]);
-      for (let [t, u] of [
-        [88, 123],
-        [153, 190],
-        [222, 259],
-      ]) {
-        band(s, 53, 333, t + 2, u);
-        band(s, 352, 458, t + 2, u);
-      }
-      s.part(0, s.H + 0.15, 0.8, s.l + 2, 0.3, 3.4, 0xc9c8c0);
-      s.part(0, s.H + 0.33, 0.8, s.l + 2.1, 0.08, 3.5, 0x6d7274);
-      s.shop(56, 330, 290, 332, 3, 7, 0x6a5a44);
-      for (let p of [85, 125, 198, 235, 298]) s.lump(cyl, s.X(p), s.Y(311), 0.24, 0.28, 1.9, 0.28, 0xe4ddca);
-      s.box(50, 334, 333, 368, 0.45, 0x7f9fa6);
-      s.quad(archGlass, s.X(50), s.X(334), s.Y(367), s.Y(334), 0.48, 4, 0.5);
-      s.schild('Läderach', '#e0b56a', 98, 350, 1.25, 0.56, 'bold 54px Georgia');
-      s.schild('90°', '#e02a2a', 262, 350, 1.4, 0.56, 'italic bold 64px Georgia');
-      s.win([192], 278, 372, 424, 0x5f6f74, { n: 7, s: 0x6f868c, glas: eis });
-      s.win([404], 108, 290, 330, 0x5f6f74, { n: 0, s: 0x7c9096, glas: eis });
-      s.box(350, 460, 333, 368, 0.3, 0x7f9fa6);
-      s.shop(364, 458, 372, 428, 1, 2);
-      s.schild('Leu Boutique', '#f4f1e8', 405, 350, 0.8, 0.34);
-    }
     // ---- Marktgasse 3: Rietmann ----
     {
       let f = foto([-51.9, -168.15, -50, -158.45], -2.6, 12.45, [508, 880, 588, 62]),

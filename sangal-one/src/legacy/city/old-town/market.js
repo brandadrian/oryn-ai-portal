@@ -39,524 +39,76 @@ import { HAND, rubble, slateRoof } from './market-houses.js';
 import { collisions } from '../trees.js';
 import { HOUSES } from './houses.js';
 import { cycle, stall, terrasse } from '../street.js';
+import { placeTools } from '../place-tools.js';
+import { archCurve, shapeOf } from '../../../world/places/old-town/market-square/arch-shapes';
+import { MarketFace } from '../../../world/places/old-town/market-square/market-face';
+import {
+  carve as carveFaces,
+  createLetters,
+  createMarketSite,
+} from '../../../world/places/old-town/market-square/market-site';
+import { drawWaaghaus } from '../../../world/places/old-town/market-square/waaghaus';
+import {
+  drawArchWindow,
+  drawPane,
+  drawRoundDoor,
+  drawShutters,
+} from '../../../world/places/old-town/market-square/window-parts';
 
 export let marketFurniture;
 export function setup() {
   {
-    const cyl = new T.CylinderGeometry(0.5, 0.5, 1, 12),
-      thin = new T.CylinderGeometry(0.5, 0.5, 1, 6),
-      torus = new T.TorusGeometry(0.4, 0.1, 6, 14),
-      G = game.ground;
-    const flat = (g) => {
-      g = g.toNonIndexed();
-      g.computeVertexNormals();
-      return g;
-    };
-    // Pyramidenstumpf mit Grundseite 1 und oberer Seite k
-    const stump = (k) =>
-      (stump[k] ||= flat(new T.CylinderGeometry(0.7071 * k, 0.7071, 1, 4).rotateY(PI / 4)));
-    // Kleinteile in echter Höhe, je Ort und Form zu Instanzen gebündelt
-    const lumps = new Map(),
-      O = new T.Object3D(),
-      V = (...a) => new T.Vector3(...a);
-    function keep(site, geo, c) {
-      O.updateMatrix();
-      if (!lumps.has(site)) lumps.set(site, new Map());
-      let s = lumps.get(site);
-      if (!s.has(geo)) s.set(geo, []);
-      s.get(geo).push([O.matrix.clone(), c]);
-    }
-    function lump(site, geo, x, y, z, w, h, d, c, rot = 0, tilt = 0, nod = 0) {
-      O.position.set(x, y, z);
-      O.rotation.set(nod, rot, tilt, 'YXZ');
-      O.scale.set(w, h, d);
-      keep(site, geo, c);
-    }
-    function rod(site, a, b, r, c, geo = thin) {
-      let p = V(...a),
-        q = V(...b),
-        d = q.clone().sub(p),
-        l = d.length();
-      O.position.copy(p.add(q).multiplyScalar(0.5));
-      O.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
-      O.scale.set(r * 2, l, r * 2);
-      keep(site, geo, c);
-    }
-    function flushLumps() {
-      for (let s of lumps.values())
-        for (let [geo, list] of s) {
-          let o = new T.InstancedMesh(geo, flatColor, list.length),
-            c = new T.Color();
-          list.forEach(([m, k], i) => {
-            o.setMatrixAt(i, m);
-            o.setColorAt(i, c.set(k));
-          });
-          o.computeBoundingSphere();
-          o.castShadow = o.receiveShadow = true;
-          S.add(o);
-        }
-    }
-    // Wandebene: m nach rechts, y über dem Mauerfuss, d nach aussen; stufe [von, bis, vor]: vorspringendes Mittelstück
-    function face(x, z, u, v, y0, site, stufe) {
-      let l = hypot(u - x, v - z),
-        rot = atan2(z - v, u - x),
-        pt = (m, y, d = 0) => {
-          if (stufe && m >= stufe[0] && m <= stufe[1]) d += stufe[2];
-          return [
-            (x + u) / 2 + m * cos(rot) + d * sin(rot),
-            y0 + y,
-            (z + v) / 2 - m * sin(rot) + d * cos(rot),
-          ];
-        };
+    const site = createMarketSite(placeTools(), game.batch, S, {
+        tileTints: TILE_TINTS,
+        flatRoof,
+        clock,
+      }),
+      { bodies, glass, arches } = site,
+      { cylinder: cyl, thin, ring: torus, stump } = bodies,
+      G = game.ground,
+      V = (...a) => new T.Vector3(...a),
+      O = new T.Object3D();
+    const lump = (place, geo, x, y, z, w, h, d, c, rot = 0, tilt = 0, nod = 0) =>
+      site.lumps.add(
+        place,
+        geo,
+        [
+          [x, y, z],
+          [w, h, d],
+        ],
+        c,
+        [rot, tilt, nod],
+      );
+    const rod = (place, a, b, r, c, geo) => site.lumps.rod(place, [a, b], r, c, geo);
+    // Wandebene: m nach rechts, y über dem Mauerfuss, d nach aussen
+    function face(x, z, u, v, y0, place, stufe) {
+      const f = new MarketFace(site, [x, z, u, v], y0, place, stufe);
       return {
-        l,
-        rot,
-        pt,
-        part: (m, y, d, w, h, t, c, tilt, kind = 'part') => put(kind, ...pt(m, y, d), rot, w, h, t, c, tilt),
-        lump: (geo, m, y, d, w, h, t, c, tilt, nod) =>
-          lump(site, geo, ...pt(m, y, d), w, h, t, c, rot, tilt, nod),
-        rod: (a, b, r, c, geo) => rod(site, pt(...a), pt(...b), r, c, geo),
-        // Ebene Form direkt in die Sammelgeometrie, spart Zeichenaufrufe
-        sheet: (geo, mt, m, y, d) => {
-          let p = geo.attributes.position,
-            t = geo.attributes.uv,
-            ix = geo.index.array;
-          for (let i = 0; i < ix.length; i += 3) {
-            let k = [ix[i], ix[i + 1], ix[i + 2]];
-            tri(
-              mt,
-              ...k.map((j) => pt(m + p.getX(j), y + p.getY(j), d)),
-              k.flatMap((j) => [t.getX(j), t.getY(j)]),
-            );
-          }
-        },
-        mesh: (geo, mt, m, y, d) => {
-          let o = mesh(geo, mt, ...pt(m, y, d));
-          o.rotation.y = rot;
-          return o;
-        },
-        quad: (mt, L, R, b, t, d, w = 1, h = 1) =>
-          quad(mt, pt(L, b, d), pt(R, b, d), pt(R, t, d), pt(L, t, d), w, h),
+        face: f,
+        l: f.length,
+        rot: f.turn,
+        pt: (m, y, d = 0) => f.at(m, y, d),
+        part: (m, y, d, w, h, t, c, tilt, kind) => f.part([m, y, d], [w, h, t], c, tilt, kind),
+        lump: (geo, m, y, d, w, h, t, c, tilt, nod) => f.lump(geo, [m, y, d], [w, h, t], c, [tilt, nod]),
+        rod: (a, b, r, c, geo) => f.rod(a, b, r, c, geo),
+        sheet: (geo, mt, m, y, d) => f.sheet(geo, mt, [m, y, d]),
+        mesh: (geo, mt, m, y, d) => f.mesh(geo, mt, [m, y, d]),
+        quad: (mt, L, R, b, t, d, w, h) => f.quad(mt, [L, R], [b, t], d, w && [w, h]),
       };
     }
-    // Bogen: halbe Breite a, Kämpfer s, Scheitel h (h-s>a gibt einen Spitzbogen)
-    function curve(a, s, h, n = 8) {
-      let r = h - s,
-        R = (a * a + r * r) / (2 * a),
-        e = Math.asin(Math.min(1, r / R)),
-        p = [];
-      for (let i = 0; i <= n; i++) {
-        let w = (e * i) / n;
-        p.push([-a + R - R * cos(w), s + R * sin(w)]);
-      }
-      return [
-        ...p,
-        ...p
-          .slice(0, -1)
-          .reverse()
-          .map(([x, y]) => [-x, y]),
-      ];
-    }
-    const shapeOf = (p) => {
-        let s = new T.Shape();
-        p.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y)));
-        return s;
-      },
-      arches = {};
-    function archRing(a, s, h, t, d) {
-      return (arches['r' + [a, s, h, t, d]] ||= new T.ExtrudeGeometry(
-        shapeOf([
-          [-a, 0],
-          ...curve(a, s, h),
-          [a, 0],
-          [a + t, 0],
-          ...curve(a + t, s, h + t).reverse(),
-          [-a - t, 0],
-        ]),
-        { depth: d, bevelEnabled: false },
-      ));
-    }
-    function archPane(a, s, h) {
-      return (arches['p' + [a, s, h]] ||= (() => {
-        let g = new T.ShapeGeometry(shapeOf([[-a, 0], ...curve(a, s, h), [a, 0]])),
-          p = g.attributes.position;
-        for (let i = 0; i < p.count; i++) g.attributes.uv.setXY(i, p.getX(i) / a / 2 + 0.5, p.getY(i) / h);
-        return g;
-      })());
-    }
+    const curve = (a, s, h, n) => archCurve([a, s, h], n),
+      archRing = (a, s, h, t, d) => arches.ring([a, s, h], t, d),
+      archPane = (a, s, h) => arches.pane([a, s, h]);
     let marketClean;
-    const glasT = new T.MeshStandardMaterial({
-      color: 0xd2e3da,
-      transparent: true,
-      opacity: 0.5,
-      roughness: 0.2,
-      side: T.DoubleSide,
-      depthWrite: false,
-    });
-    glasT.userData.placed = true;
-    const archGlass = paneMat.clone(),
-      gloom = placed(null, 0x3a3632);
-    archGlass.userData.placed = true;
-    const letters = (text, c, font = 'bold 88px Georgia', w = 512) => {
-      let m = placed(
-        tex(w, 128, (g) => {
-          g.clearRect(0, 0, w, 128);
-          g.fillStyle = c;
-          g.font = font;
-          g.textAlign = 'center';
-          g.fillText(text, w / 2, 92, w - 10);
-        }),
-      );
-      m.alphaTest = 0.45;
-      return m;
-    };
-    // Dreiecke der Vermessung entfernen, wo ein gebautes Teil sie ersetzt
-    function carve(m, test) {
-      let q = game.groups.get(m);
-      if (!q) return;
-      let [v, t] = q,
-        V2 = [],
-        U = [];
-      for (let i = 0, k = 0; i < v.length; i += 9, k += 6)
-        if (!test([0, 3, 6].map((j) => v.slice(i + j, i + j + 3)))) {
-          for (let j = 0; j < 9; j++) V2.push(v[i + j]);
-          for (let j = 0; j < 6; j++) U.push(t[k + j]);
-        }
-      q[0] = V2;
-      q[1] = U;
-    }
-    // Fensterpaar mit hölzernen Läden
-    function shutters(f, m, y, w, h, c) {
-      for (let s of [-1, 1])
-        for (let k of ['shutter', 'shutterFar'])
-          f.part(m + s * (w * 0.77 + 0.12), y, 0.05, w * 0.5, h * 1.04, 1, c, 0, k);
-    }
-    function pane(f, m, y, w, h, c, bars = 2, d = 0.03) {
-      f.part(m, y, d, w, h, 1, 0xdfe6ea, 0, 'pane');
-      for (let [k, e] of [
-        ['frame', c],
-        ['sash', 0xffffff],
-      ])
-        f.part(m, y, d - 0.01, w, h, 1, e, 0, k);
-      f.part(m, y, d, w, h, 1, c, 0, 'frameFar');
-      for (let i = 1; i < bars; i++) f.part(m + (i / bars - 0.5) * w, y, d + 0.03, 0.09, h, 0.08, 0xf2f0ea);
-    }
-    function archWindow(f, m, y, a, s, h, c, wood) {
-      f.sheet(archPane(a, s, h), archGlass, m, y, 0.34);
-      f.lump(archRing(a, s, h, 0.16, 0.12), m, y, 0.32, 1, 1, 1, c);
-      f.part(m, y - 0.07, 0.4, a * 2 + 0.5, 0.14, 0.3, c);
-      for (let i = -1; i < 2; i++)
-        f.part(m + i * a * 0.5, y + h * 0.46, 0.37, 0.05, h * 0.88, 0.05, 0xf4f2ec);
-      for (let i = 1; i < 5; i++) f.part(m, y + i * h * 0.19, 0.37, a * 1.95, 0.045, 0.05, 0xf4f2ec);
-      if (wood)
-        for (let e of [-1, 1]) {
-          let L = e * (a + 0.2),
-            R = e * (a * 1.95 + 0.2),
-            q = [
-              [L, 0],
-              [L, h * 0.98],
-              [(L + R) / 2, h * 0.93],
-              [R, s * 0.95],
-              [R, 0],
-            ];
-          f.lump(
-            (arches['s' + [e, a, s, h]] ||= new T.ExtrudeGeometry(shapeOf(q), {
-              depth: 0.07,
-              bevelEnabled: false,
-            })),
-            m,
-            y,
-            0.32,
-            1,
-            1,
-            1,
-            wood,
-          );
-          for (let k of [0.2, 0.75]) f.part(m + (L + R) / 2, y + h * k, 0.42, a * 0.9, 0.1, 0.05, 0x565b5c);
-        }
-    }
-    function roundDoor(f, m, y, a, s, h, c, t, d) {
-      f.sheet(archPane(a, s, h), archGlass, m, y, d);
-      f.lump(archRing(a, s, h, t, d ? 0.22 : 0.14), m, y, d ? d + 0.05 : 0.02, 1, 1, 1, c);
-      for (let k of [-0.34, 0.34])
-        f.part(m + k * a * 2, y + h * 0.45, d + 0.05, 0.1, h * 0.9, 0.08, 0x8f8a80);
-      f.part(m, y + s, d + 0.05, a * 2, 0.14, 0.1, 0x8f8a80);
-      f.part(m, y + s * 0.5, d + 0.05, 0.08, s, 0.08, 0xb9b4a8);
-    }
+    const { clear: glasT, arch: archGlass, gloom } = glass,
+      letters = createLetters;
+    const carve = (m, test) => carveFaces(game.batch, m, test);
+    const shutters = (f, m, y, w, h, c) => drawShutters(f.face, [m, y], [w, h], c),
+      pane = (f, m, y, w, h, c, bars, d) => drawPane(f.face, [m, y, d], [w, h], c, bars),
+      archWindow = (f, m, y, a, s, h, c, wood) => drawArchWindow(f.face, [m, y], [a, s, h], c, wood),
+      roundDoor = (f, m, y, a, s, h, c, t, d) => drawRoundDoor(f.face, [m, y, d], [a, s, h], c, t);
 
-    // ---- Waaghaus: Treppengiebel, Uhr, Bogentore, Laternentürmchen ----
-    {
-      const grey = 0x8d8a83,
-        wood = 0x74797a,
-        dark = 0x45403a;
-      // Vereinfachte Turmspitze der Vermessung durch das gebaute Türmchen ersetzen
-      for (let m of [whiteWall, ...TILE_TINTS, flatRoof])
-        carve(m, (p) => p.every((q) => hypot(q[0] - 40.6, q[2] + 197.7) < 2) && p.some((q) => q[1] > 15));
-      const clockFace = placed(
-        tex(512, 512, (g, f) => {
-          f(0, 0, 512, 512, '#17493c');
-          f(20, 20, 472, 472, '#a8302e');
-          g.lineWidth = 7;
-          g.strokeStyle = '#ecd6b4';
-          for (let [X, Y] of [
-            [70, 70],
-            [442, 70],
-            [70, 442],
-            [442, 442],
-          ])
-            for (let i = 0; i < 4; i++) {
-              g.beginPath();
-              g.arc(X + (i % 2 ? 18 : -18), Y + (i > 1 ? 18 : -18), 15, i, i + 5);
-              g.stroke();
-            }
-          let disc = (r, c) => {
-            g.fillStyle = c;
-            g.beginPath();
-            g.arc(256, 256, r, 0, 7);
-            g.fill();
-          };
-          disc(232, '#d9c58a');
-          disc(224, '#163f36');
-          disc(150, '#d9c58a');
-          disc(144, '#163f36');
-          g.fillStyle = '#e6d49a';
-          g.font = 'bold 50px Georgia';
-          g.textAlign = 'center';
-          g.translate(256, 256);
-          'XII I II III IV V VI VII VIII IX X XI'.split(' ').forEach((n) => {
-            g.fillText(n, 0, -170, 54);
-            g.rotate(PI / 6);
-          });
-          for (let i = 0; i < 16; i++) {
-            g.rotate(PI / 8);
-            g.beginPath();
-            g.moveTo(-12, -40);
-            g.lineTo(0, i % 2 ? -72 : -98);
-            g.lineTo(12, -40);
-            g.fill();
-          }
-          for (let [a, l, w] of [
-            [0.95, 196, 13],
-            [2.45, 140, 18],
-          ]) {
-            g.save();
-            g.rotate(a);
-            f(-w / 2, -l, w, l + 46, '#f0dfa6');
-            g.restore();
-          }
-        }),
-      );
-      function gable(x, z, u, v, y0, back, ground2) {
-        let f = face(x, z, u, v, y0, 'waag'),
-          l = f.l / 2 + 0.06,
-          n = 10,
-          up = 0.7,
-          w = (l - 0.95) / n,
-          e0 = 9.55,
-          p = [
-            [-l, 0],
-            [l, 0],
-          ];
-        for (let k = 0; k <= n; k++)
-          p.push([l - k * w, e0 + k * up], [l - (k < n ? k + 1 : k) * w, e0 + k * up]);
-        p.pop();
-        let left = p
-          .slice(2)
-          .map(([a, b]) => [-a, b])
-          .reverse();
-        let s = shapeOf([...p, ...left]);
-        for (let [m, y, a, h, t] of ground2)
-          s.holes.push(shapeOf([[m - a, y], ...curve(a, h, t).map(([a, b]) => [m + a, y + b]), [m + a, y]]));
-        let g = new T.ExtrudeGeometry(s, { depth: 0.3 + back, bevelEnabled: false }),
-          q = g.attributes.uv;
-        for (let i = 0; i < q.count; i++) q.setXY(i, q.getX(i) / 3, q.getY(i) / 3);
-        f.mesh(g, whiteWall, 0, 0, -back);
-        for (let k = 0; k < n; k++)
-          for (let e of [-1, 1])
-            f.part(
-              e * (l - (k + 0.5) * w + 0.03),
-              e0 + k * up + 0.05,
-              (0.3 - back) / 2,
-              w + 0.14,
-              0.1,
-              0.46 + back,
-              dark,
-            );
-        f.part(0, e0 + n * up + 0.05, (0.3 - back) / 2, 2.1, 0.12, 0.5 + back, dark);
-        return [f, e0 + n * up];
-      }
-      // Westgiebel am Bohl
-      {
-        let hole = [
-            [-3.85, 0, 1.55, 1.9, 3.45],
-            [3.85, 0, 1.75, 1.95, 3.7],
-          ],
-          [f, top] = gable(24.48, -210.18, 19.99, -195.66, -2.95, 0.45, hole);
-        for (let [m, y, a, s, h] of hole) roundDoor(f, m, y, a, s, h, grey, 0.34, 0.03);
-        for (let [m, a, s, h] of hole.map((h) => [h[0], h[2], h[3], h[4]]))
-          f.lump(archRing(a, s, h, 0.42, 0.1), m, 0, 0.26, 1, 1, 1, grey);
-        archWindow(f, 0, 4.75, 0.82, 1.1, 1.95, grey, wood);
-        archWindow(f, 0, 8.35, 0.78, 1.05, 1.85, grey, wood);
-        let g = (m, y, w, h, b, c) => {
-          for (let [k, d] of [
-            ['pane', 0.33],
-            ['frame', 0.3],
-            ['frameFar', 0.33],
-            ['sash', 0.33],
-          ])
-            f.part(m, y, d, w, h, 1, k == 'pane' ? 0xdfe6ea : k == 'sash' ? 0xffffff : grey, 0, k);
-          if (b) f.part(m, y, 0.37, 0.12, h, 0.06, 0xf2f0ea);
-          if (c)
-            for (let e of [-1, 1])
-              for (let k of ['shutter', 'shutterFar'])
-                f.part(m + e * (w / 2 + 0.42), y, 0.32, 0.7, h * 1.12, 1, wood, 0, k);
-        };
-        for (let e of [-1, 1]) {
-          g(e * 3.85, 5.5, 1.5, 1.35, 1, 1);
-          g(e * 3.75, 9, 0.85, 0.9, 0, 0);
-        }
-        // Uhr, Mondkugel und Bärenaufsatz
-        f.part(0, 13.05, 0.36, 2.65, 2.65, 0.14, 0x17493c);
-        f.quad(clockFace, -1.28, 1.28, 11.77, 14.33, 0.44);
-        f.part(0, 15.35, 0.36, 0.72, 0.72, 0.1, 0x17493c);
-        f.lump(ball, 0, 15.35, 0.46, 0.34, 0.34, 0.34, 0xe4b85e);
-        let b = 0x4c443b;
-        f.lump(cube, 0, top + 0.2, -0.05, 1.5, 0.2, 0.7, b);
-        f.lump(cube, 0, top + 0.68, -0.05, 0.95, 0.8, 0.5, b);
-        f.lump(cube, 0, top + 0.68, 0.18, 0.55, 0.6, 0.1, 0x2f2a25);
-        f.lump(ball, 0, top + 0.62, 0.24, 0.24, 0.46, 0.12, 0x6b6053);
-        f.lump(cube, 0, top + 1.14, -0.05, 1.3, 0.13, 0.66, b);
-        f.lump(stump(0.05), 0, top + 1.36, -0.05, 1.3, 0.32, 0.66, b);
-        for (let e of [-1, 1]) f.lump(ball, e * 0.62, top + 0.44, -0.05, 0.3, 0.5, 0.4, b);
-      }
-      // Ostgiebel, gleich gebaut
-      {
-        let hole = [
-            [-3.9, 0, 1.5, 1.7, 3.2],
-            [3.9, 0, 1.5, 1.7, 3.2],
-          ],
-          [f] = gable(56.95, -184.47, 58.18, -200.24, -2.2 - 0.75, 0.9, hole);
-        for (let [m, y, a, s, h] of hole) {
-          roundDoor(f, m, y, a, s, h, grey, 0.3, 0.03);
-          f.lump(archRing(a, s, h, 0.36, 0.1), m, 0, 0.26, 1, 1, 1, grey);
-        }
-        archWindow(f, 0, 5, 0.8, 1.05, 1.85, grey, wood);
-        archWindow(f, 0, 8.5, 0.75, 1, 1.75, grey, wood);
-        for (let m of [-3.9, 3.9])
-          for (let [k, d] of [
-            ['pane', 0.33],
-            ['frame', 0.3],
-            ['frameFar', 0.33],
-            ['sash', 0.33],
-          ])
-            f.part(m, 5.7, d, 1.4, 1.3, 1, k == 'pane' ? 0xdfe6ea : k == 'sash' ? 0xffffff : grey, 0, k);
-      }
-      // Längsseiten: Fensterreihe mit grauen Läden, Bogentore, Dachgauben
-      for (let [x, z, u, v, y, doors] of [
-        [19.99, -195.55, 56.93, -184.55, -2.6, [1, 6]],
-        [58.17, -200.16, 24.43, -210.2, -2.8, [2, 6]],
-      ]) {
-        let f = face(x, z, u, v, y, 'waag'),
-          n = 9,
-          s = (f.l - 2) / n;
-        for (let j = 0; j < n; j++) {
-          let m = (j + 0.5) * s - f.l / 2 + 1;
-          pane(f, m, 6.05, 1.35, 1.35, grey);
-          shutters(f, m, 6.05, 1.25, 1.35, wood);
-        }
-        for (let j of doors) {
-          let m = (j + 0.05) * s - f.l / 2 + 1;
-          f.part(m, 1.7, -0.1, 2.3, 3.4, 0.2, 0xf4f0e6);
-          roundDoor(f, m, 0, 1.1, 1.85, 2.95, grey, 0.34, 0.05);
-        }
-        f.part(0, 8.2, 0.12, f.l - 0.6, 0.28, 0.34, 0x6b5b4a);
-        f.part(0, 0.18, 0.06, f.l, 0.4, 0.12, 0xa9a59b);
-        for (let [k, c, y2] of [
-          [6, 0.5, 9.9],
-          [3, 1, 12.6],
-        ])
-          for (let i = 0; i < k; i++) {
-            let m = ((i + c * 0.5 + 0.25) * f.l) / k - f.l / 2;
-            if (c == 1 && i == 1) m += 3;
-            let d = -(y2 - 8.4) / 1.02;
-            f.part(m, y2, d - 0.1, 1.15, 1, 1.5, 0x6a4b3c);
-            f.part(m, y2 + 0.02, d + 0.66, 0.72, 0.68, 1, 0xdfe6ea, 0, 'pane');
-            f.part(m, y2 + 0.02, d + 0.64, 0.72, 0.68, 1, 0xe9e4d8, 0, 'frameFar');
-            f.part(m, y2 + 0.68, d - 0.25, 1.5, 0.1, 2.1, 0x8d4a35);
-            f.part(m, y2 + 0.6, d + 0.78, 1.5, 0.1, 0.14, 0x5a4034);
-          }
-      }
-      // Dachreiter: achteckige Laterne mit Kupferzwiebel, Kugel und Fahne
-      {
-        let X = 40.6,
-          Z = -197.7,
-          R = -0.29,
-          cu = 0x6fa890,
-          st = 0xc9c0ab,
-          L = (g, y, w, h, c) => lump('waag', g, X, y, Z, w, h, w, c, R),
-          oct = new T.CylinderGeometry(0.5, 0.5, 1, 8),
-          skirt = new T.CylinderGeometry(0.42, 0.5, 1, 8);
-        L(skirt, 13.25, 3, 1.3, 0x4f4a45);
-        L(oct, 13.98, 2.7, 0.18, st);
-        for (let i = 0; i < 8; i++) {
-          let a = R + (i * PI) / 4 + PI / 8,
-            x = X + 1.06 * sin(a),
-            z = Z + 1.06 * cos(a);
-          lump('waag', cyl, x, 15, z, 0.24, 1.9, 0.24, st);
-          lump('waag', cube, x, 14.28, z, 0.34, 0.4, 0.34, st, a);
-          lump(
-            'waag',
-            cube,
-            X + 1.02 * sin(a + PI / 8),
-            14.3,
-            Z + 1.02 * cos(a + PI / 8),
-            0.72,
-            0.34,
-            0.1,
-            st,
-            a + PI / 8,
-          );
-          lump(
-            'waag',
-            cube,
-            X + 1.02 * sin(a + PI / 8),
-            15.72,
-            Z + 1.02 * cos(a + PI / 8),
-            0.72,
-            0.3,
-            0.14,
-            st,
-            a + PI / 8,
-          );
-        }
-        L(oct, 16, 2.75, 0.22, st);
-        L(ball, 15.2, 0.6, 0.7, 0x6b5a35);
-        let on = new T.LatheGeometry(
-            [
-              [1.5, 0],
-              [1.42, 0.12],
-              [0.86, 0.42],
-              [0.84, 0.55],
-              [1.1, 0.8],
-              [1.2, 1.12],
-              [1.08, 1.45],
-              [0.72, 1.78],
-              [0.4, 2.05],
-              [0.24, 2.4],
-              [0.3, 2.62],
-              [0.16, 2.85],
-              [0.1, 3.6],
-              [0.03, 4.3],
-            ].map((p) => V(...p)),
-            16,
-          ),
-          o = mesh(on, placed(plasterTex(16), cu), X, 16.1, Z);
-        o.rotation.y = R;
-        L(ball, 20.3, 0.26, 0.26, 0xe4b85e);
-        rod('waag', [X, 20.3, Z], [X, 21.6, Z], 0.025, 0xd9b25a);
-        lump('waag', cube, X + 0.3 * cos(R), 21.3, Z - 0.3 * sin(R), 0.6, 0.3, 0.03, 0xd9b25a, R);
-      }
-    }
+    drawWaaghaus(site);
 
     // ---- Karlstor: Bruchstein, Spitzbogen, Relief, Treppe zur Moosbruggstrasse ----
     {
@@ -3262,7 +2814,7 @@ export function setup() {
           collisions.push([x, z, 0.6]);
         }
       }
-      flushLumps();
+      site.lumps.addTo(S, flatColor);
     };
   }
 }

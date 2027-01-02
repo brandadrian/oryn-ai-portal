@@ -70,6 +70,7 @@ export interface Parts {
   nature: typeof import('./city/nature');
   campusPeople: typeof import('./people/campus-people');
   musicians: typeof import('./people/musicians');
+  pipoGreeting: typeof import('./people/pipo-greeting');
   camera: typeof import('./ui/camera');
   travel: typeof import('./ui/travel');
   loading: typeof import('./ui/loading');

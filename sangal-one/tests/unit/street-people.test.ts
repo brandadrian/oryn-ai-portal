@@ -19,6 +19,7 @@ const view = (over: Partial<PipoView> = {}): PipoView => ({
   towardsPlayer: 1,
   isSameLevel: true,
   isSoundReady: true,
+  isHelloHeld: false,
   helicopter: null,
   ...over,
 });
@@ -33,6 +34,19 @@ function createPipo() {
   };
   return { rules, said, run };
 }
+
+describe('Pipo at the start of the game', () => {
+  test('waves and says the greeting, without the usual call on top', () => {
+    const { rules, said, run } = createPipo();
+    run(3, { isHelloHeld: true });
+    rules.greetStart({ text: 'Hoi mitenand', sound: 'h o i' });
+    expect(rules.mode).toBe('greet');
+    run(40, { isHelloHeld: true });
+    run(3);
+    expect(said).toContain('Hoi mitenand');
+    expect(said).not.toContain(lines.hello.text);
+  });
+});
 
 describe('Pipo', () => {
   const hello = lines.hello.text;

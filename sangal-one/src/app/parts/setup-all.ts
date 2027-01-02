@@ -65,6 +65,7 @@ import * as wurstTrudi from './people/mustard/wurst-trudi';
 import * as mustard from './people/mustard/mustard';
 import * as campusPeople from './people/campus-people';
 import * as musicians from './people/musicians';
+import * as pipoGreeting from './people/pipo-greeting';
 import * as glace from './people/glace';
 import * as nature from './city/nature';
 import * as camera from './ui/camera';
@@ -155,6 +156,7 @@ const IN_ORDER = {
   mustard,
   campusPeople,
   musicians,
+  pipoGreeting,
   glace,
   nature,
   camera,

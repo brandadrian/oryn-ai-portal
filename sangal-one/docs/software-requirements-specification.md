@@ -178,6 +178,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-127"></a>FR-127 | Simple touch controls | On a phone the joystick, at most three buttons and one menu button are enough, and nothing covers the figure. Checks: [detail](#proposed-fr-127). | Should | S-01 | UC-01 to UC-07 |
 | <a id="fr-130"></a>FR-130 | Station as in reality | In 2027 the platforms, the Bahnhofplatz and the buildings around the station look close to the real ones, also from a few metres away. Checks: [detail](#proposed-fr-130). | Should | S-01 | UC-01 |
 | <a id="fr-131"></a>FR-131 | Hotspots as in reality | In 2027 the best known places of the city centre get the details that make them recognisable from nearby. Checks: [detail](#proposed-fr-131). | Should | S-01 | UC-01 |
+| <a id="fr-137"></a>FR-137 | Market crier, chestnut seller and Pipo's greeting | In 2027 Pipo greets at every start of the game. A Magenbrot crier and a chestnut seller are postponed. Checks: [detail](#proposed-fr-137). | Could | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -206,7 +207,7 @@ The figures of the game are described in [characters.md](characters.md), an appe
 |---|---|---|---|---|
 | Saba | Player character | 2027 | FR-049, FR-013 | [Saba](characters.md#saba) |
 | Ueli | Player character | 2027 | FR-049 | [Ueli](characters.md#ueli) |
-| Pipo | Rega spotter, phone contact | 2027 | FR-052, FR-069, FR-075, FR-080 | [Pipo](characters.md#pipo) |
+| Pipo | Rega spotter, phone contact | 2027 | FR-052, FR-069, FR-075, FR-080, FR-137 | [Pipo](characters.md#pipo) |
 | Wurst-Trudi | Bratwurst seller, phone contact | 2027 | FR-068, FR-069 | [Wurst-Trudi](characters.md#wurst-trudi) |
 | Walti | Regular at the sausage stand | 2027 | [FR-102](#fr-102) | [Profile](characters.md#walti) |
 | The man with the «Stutz» | Passer-by | 2027 | FR-053 | [Profile](characters.md#the-man-with-the-stutz) |
@@ -1555,6 +1556,28 @@ Sample first: Wirtschaft zur alten Post, because its side to the street is known
 | # | Question | Proposal |
 | 1 | Schwanen is closed in reality. Show it open with guests? | Yes |
 | 2 | On which side of the house is the garden of Schwanen? No plan or free photo was found that shows it. A newspaper places the house [at Gallusplatz](https://www.businessclassost.ch/article/228156-wqlbmhch). | On the side of Gallusplatz. Built like this, still an assumption |
+
+### <a id="proposed-fr-137"></a>FR-137 Market crier, chestnut seller and Pipo's greeting
+
+Status: **Confirmed** by Adrian on 2 January 2027. Pipo's greeting is built in [plan-034](plan/plan-034-pipo-greeting.md), checked by unit tests, not looked at or heard in the running game yet.
+
+The Magenbrot crier and the chestnut seller are **postponed** by Adrian on 2 January 2027 until there are better recordings. Their first version is not part of the game. It is on the branch `feat/fr-137-market-callers`, commit `aaf8e80`.
+
+Why: Adrian asked on 2 January 2027 for more life through voices: somebody who cries «Rohner Magebrot!» as on a market, hot chestnuts at the station, and a greeting of Pipo at the start. Only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)).
+
+| # | Requirement | Checked by | State |
+|---:|---|---|---|
+| 1 | An invented market crier stands at a Magenbrot stand on Marktplatz. The stand says «Rohner Magenbrot» in plain letters, not a copied logo, and the figure stands for nobody of the company. It blocks no way. Only in 2027. | Unit test of the place, picture | Postponed |
+| 2 | The crier calls only «Rohner Magebrot!», drawn out as on a market, in three slightly different intonations in turn. | Unit test, Adrian listens | Postponed |
+| 3 | The call is only heard near the stand, comes from its place and has pauses in between, so that it does not get on one's nerves. | Unit test of distance and pause, Adrian walks around | Postponed |
+| 4 | An invented chestnut seller with a stall and an oven stands all year on Bahnhofplatz, outside at the main entrance and not on the platforms. The wooden stall with a roof is also the market stall at the entrance of FR-130, no second one is built. It overlaps nothing and leaves ways and entrances free. Its place is one value in the content. | Unit test of the place, look in the running game | Postponed |
+| 5 | The seller calls «Heissi Maroni!» when the player is near, with pauses. | Unit test | Postponed |
+| 6 | With E, on a phone with the button, the player buys a bag of chestnuts, in the same way as at Wurst-Trudi's sausage stand ([FR-068](#fr-068)). | Unit test, browser test on PC and phone | Postponed |
+| 7 | At every start of the game, after «Los gehts», Pipo says «Hoi mitenand», once per start. Away from him it comes as a short radio call with subtitle, near him he waves and says it directly. | Unit test, Adrian listens | Built |
+| 8 | When the game goes on after a reload ([FR-120](#proposed-fr-120)), the greeting comes after the first click or key press, when the browser allows sound. | Unit test, browser test | Built |
+| 9 | The call «Hoi mitänaaaand» of [FR-052](#fr-052) stays, but never follows the greeting directly. | Unit test | Built |
+| 10 | Voices are made with the free voice generator of the game, never after a real person, and sounds are CC0, CC BY with the author named or own ([NFR-005](#nfr-005)). They follow the volume settings ([FR-054](#fr-054)) and never start before the first input. | Check of the source list, unit test | Built for the greeting |
+| 11 | Both figures look like the new people of [FR-089](#proposed-fr-089). | Picture, Adrian compares | Postponed |
 
 ## Assumptions and open issues
 

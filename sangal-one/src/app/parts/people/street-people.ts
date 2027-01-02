@@ -110,6 +110,7 @@ export function setup(): void {
     isCovered: isReading,
     isPlayerOnGround: () => !parts.decks.levelOn,
     isSoundReady: () => !parts.sound.soundOn || parts.sound.playing(),
+    isHelloHeld: () => parts.start.starting || parts.pipoGreeting.isHelloHeld(),
     // No rescue helicopter flies yet
     helicopter: () => null,
     bubbles: () => parts.reactions.bubbles,

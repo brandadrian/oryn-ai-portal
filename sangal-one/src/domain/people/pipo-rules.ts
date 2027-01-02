@@ -17,6 +17,8 @@ export interface PipoView {
   isSameLevel: boolean;
   /** Sound is off, or the browser already allows it. */
   isSoundReady: boolean;
+  /** The greeting at the start of the game is about to come or was just said. */
+  isHelloHeld: boolean;
   /** Direction to the flying rescue helicopter, null if there is none nearby. */
   helicopter: number | null;
 }
@@ -84,6 +86,14 @@ export class PipoRules {
     this.#isPlayerAway = true;
   }
 
+  /** The greeting at the start of the game, with a wave, instead of the usual call. */
+  greetStart(line: SoundedLine): void {
+    this.#greetedAt = this.#clock;
+    this.#isPlayerAway = false;
+    this.#enter('greet', 3.4);
+    this.#speak(line, HELLO_MS);
+  }
+
   /** Lets time pass and returns the direction he wants to look. */
   step(view: PipoView, seconds: number): number {
     this.#clock += seconds;
@@ -145,6 +155,8 @@ export class PipoRules {
   }
 
   #passTime(view: PipoView, isClose: boolean): void {
+    // Whoever was near while the call waited has been greeted with it
+    if (view.isHelloHeld && view.distance < GREET_DISTANCE) this.#isPlayerAway = false;
     if (this.#shouldGreet(view)) {
       this.#greetedAt = this.#clock;
       this.#isPlayerAway = false;
@@ -164,6 +176,7 @@ export class PipoRules {
 
   #shouldGreet(view: PipoView): boolean {
     return (
+      !view.isHelloHeld &&
       view.distance < GREET_DISTANCE &&
       view.isSameLevel &&
       this.#isPlayerAway &&

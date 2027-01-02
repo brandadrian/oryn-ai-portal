@@ -27,6 +27,7 @@ import { models } from './models';
 import { muehlegg } from './muehlegg';
 import { multergasse } from './multergasse';
 import { mustard } from './mustard';
+import { pipoGreeting } from './pipo-greeting';
 import { neumarkt } from './neumarkt';
 import { oldTownFurniture } from './old-town-furniture';
 import { oldTownHouses } from './old-town-houses';
@@ -102,6 +103,7 @@ export const schemas = {
   mustard,
   neumarkt,
   people,
+  'pipo-greeting': pipoGreeting,
   phone,
   posters,
   radio,

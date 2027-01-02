@@ -1,7 +1,7 @@
 import type { Group } from 'three';
 import type { StreetSounds } from '../../audio/street-sounds';
 import { lookUpAngle, stoolPlace } from '../../domain/people/pipo-place';
-import { PipoRules } from '../../domain/people/pipo-rules';
+import { PipoRules, type SoundedLine } from '../../domain/people/pipo-rules';
 import { directionTo, distanceBetween, type Point } from '../../shared/geometry';
 import type { PipoFigure } from '../../world/people/pipo';
 import { PipoMotion } from '../../world/people/pipo-motion';
@@ -14,6 +14,8 @@ const SHOW_DISTANCE = 95;
 const HELICOPTER_RANGE = 450;
 const CLICK_RANGE = 25;
 const SAME_LEVEL = 3;
+/** From so near he greets himself at the start, from further away over the radio. */
+const NEAR_DISTANCE = 16;
 /** How far up he looks when there is nothing in the sky. */
 const USUAL_LOOK_UP = 0.55;
 
@@ -61,6 +63,16 @@ export class PipoStand implements Point {
     this.#openPlace(isAway);
   }
 
+  /** Says the greeting of the start if the player is near enough to see him wave. */
+  greetStart(line: SoundedLine): boolean {
+    const player = this.#world.player();
+    const height = this.#world.groundAt(this.x, this.z);
+    const isNear = distanceBetween(this, player) < NEAR_DISTANCE && Math.abs(player.y - height) < SAME_LEVEL;
+    if (this.#isAway || !isNear) return false;
+    this.#rules.greetStart(line);
+    return true;
+  }
+
   step(seconds: number): void {
     const player = this.#world.player();
     const distance = distanceBetween(this, player);
@@ -89,6 +101,7 @@ export class PipoStand implements Point {
         towardsPlayer: directionTo(this, player),
         isSameLevel: Math.abs(player.y - place.y) < SAME_LEVEL,
         isSoundReady: world.isSoundReady(),
+        isHelloHeld: world.isHelloHeld(),
         helicopter: helicopter && directionTo(this, helicopter),
       },
       seconds,

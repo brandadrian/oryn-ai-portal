@@ -1,6 +1,7 @@
 // Draws the districts, see world/city/district/
 import { Group, type Material, type MeshStandardMaterial, type Texture } from 'three';
 import type { CityTile } from '../../../domain/city/tile';
+import type { Point } from '../../../shared/geometry';
 import { addBatchTo } from '../../../world/building-kit/batch-meshes';
 import { CityBatch } from '../../../world/building-kit/city-batch';
 import {
@@ -87,6 +88,16 @@ export const detailTile = (tile: TileView, distance: number): boolean =>
     groundPx: parts.levels.DETAIL.ground,
   });
 
+/** The sample of the Oberstrasse has its real width and draws its own markings */
+function shapeStreet(name: unknown, line: readonly Point[]) {
+  const { oberstrasse } = content;
+  const middle = line[Math.floor(line.length / 2)];
+  if (!middle || name !== oberstrasse.street.name) return {};
+  const { from, to, width } = oberstrasse.street;
+  const isBetween = middle.x < from[0] && middle.x > to[0];
+  return isBetween ? { half: width / 2, hasNoCentreLine: true } : {};
+}
+
 /** The horizon begins a little before the tiles end */
 const OVERLAP_M = 60;
 
@@ -118,6 +129,7 @@ export function setup(): void {
     kit: parts.facades.cityKit,
     clock: { parent: scene, face: parts.shapes.clock },
     lookOf,
+    shapeStreet,
     addGrit: withGrit,
     heightAboveGround: (x, z) => (parts.decks.deckTop(x, z) ?? 0) - game.ground(x, z),
     collect,

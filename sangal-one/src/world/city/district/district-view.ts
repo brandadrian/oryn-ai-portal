@@ -2,7 +2,7 @@
 import { DoubleSide, Group, InstancedMesh, MeshStandardMaterial, type Material, type Object3D } from 'three';
 import { partsOnGround } from '../../../domain/city/ground-lines';
 import type { DistrictMap } from '../../../domain/city/district-map';
-import { buildStreetStrips } from '../../../domain/city/street-strips';
+import { buildStreetStrips, type StreetWay } from '../../../domain/city/street-strips';
 import { isInOldTown } from '../../../domain/city/old-town-area';
 import { heightInTile, type CityTile, type TilePlace } from '../../../domain/city/tile';
 import type { LevelMap } from '../../../domain/levels/level-map';
@@ -45,6 +45,8 @@ export interface DistrictTools extends HouseDetailTools {
   additions: DistrictAdditions;
   /** Places that draw their own ground, as west, east, north, south */
   ownGround: readonly (readonly [number, number, number, number])[];
+  /** What differs from the usual look of a street, by its name and middle */
+  shapeStreet: (name: unknown, line: readonly Point[]) => Partial<StreetWay>;
   materials: DistrictMaterials;
   trees: TreeBodies;
   leaves: Material;
@@ -209,14 +211,13 @@ export class DistrictView {
 
   #buildStreets(tile: TileView) {
     const { districts, levels, addGrit, ownGround } = this.#tools;
-    const ways = this.#ways.roadsOf(tile).map(([, kind, , isOneWay, line]) => ({
-      kind,
-      isOneWay: Boolean(isOneWay),
-      line: Array.from({ length: line.length / 2 }, (_, i) => ({
-        x: tile.cx + (line[i * 2] ?? 0) / 100,
-        z: tile.cz + (line[i * 2 + 1] ?? 0) / 100,
-      })),
-    }));
+    const ways = this.#ways.roadsOf(tile).map(([name, kind, , isOneWay, flat]) => {
+      const line = Array.from({ length: flat.length / 2 }, (_, i) => ({
+        x: tile.cx + (flat[i * 2] ?? 0) / 100,
+        z: tile.cz + (flat[i * 2 + 1] ?? 0) / 100,
+      }));
+      return { kind, isOneWay: Boolean(isOneWay), line, ...this.#tools.shapeStreet(name, line) };
+    });
     const strips = buildStreetStrips(ways, {
       // Only the last corners reach into the neighbour
       heightAt: (x, z) => districts.heightAt(x, z) ?? heightInTile(tile, districts, x, z),

@@ -37,6 +37,7 @@ import { people } from './people';
 import { phone } from './phone';
 import { posters } from './posters';
 import { radio } from './radio';
+import { oberstrasse } from './oberstrasse';
 import { rail } from './rail';
 import { roadTraffic } from './road-traffic';
 import { roadVehicles } from './road-vehicles';
@@ -101,6 +102,7 @@ export const schemas = {
   multergasse,
   mustard,
   neumarkt,
+  oberstrasse,
   people,
   phone,
   posters,

@@ -30,6 +30,7 @@ import type { KantonalbankContent } from '../content/schemas/kantonalbank';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
+import type { OberstrasseContent } from '../content/schemas/oberstrasse';
 import type { BlumenbergplatzContent } from '../content/schemas/blumenbergplatz';
 import type { StationContent } from '../content/schemas/station';
 import type { StreetHousesContent } from '../content/schemas/houses';
@@ -98,6 +99,8 @@ export interface YearContent {
   scooters?: ScootersContent;
   multergasse?: MultergasseContent;
   neumarkt?: NeumarktContent;
+  /** A street that is drawn as on the aerial photo */
+  oberstrasse?: OberstrasseContent;
   blumenbergplatz?: BlumenbergplatzContent;
   station?: StationContent;
   /** Former bank at the station square */

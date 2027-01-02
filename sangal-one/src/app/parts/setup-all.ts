@@ -33,6 +33,7 @@ import * as station from './city/places/station';
 import * as tibits from './city/places/tibits';
 import * as kantonalbank from './city/places/kantonalbank';
 import * as centre from './city/places/centre';
+import * as oberstrasse from './city/places/oberstrasse';
 import * as neumarkt from './city/places/neumarkt';
 import * as stadium from './city/places/stadium';
 import * as places from './city/places/places';
@@ -125,6 +126,7 @@ const IN_ORDER = {
   tibits,
   kantonalbank,
   centre,
+  oberstrasse,
   neumarkt,
   stadium,
   places,

@@ -12,6 +12,10 @@ import { roundCorners, sidesOf, splitLine } from './smooth-line';
 export interface StreetWay {
   kind: string;
   isOneWay: boolean;
+  /** Half width in metres instead of the usual one of its kind */
+  half?: number;
+  /** Its markings are drawn by somebody else */
+  hasNoCentreLine?: boolean;
   /** Middle of the way in metres */
   line: readonly Point[];
 }
@@ -51,17 +55,19 @@ interface Way {
   half: number;
   color: string;
   isOneWay: boolean;
+  hasNoCentreLine: boolean;
   points: Point[];
   /** To the right of every point, one metre long or a little more in bends */
   sides: Point[];
 }
 
-function prepare({ kind: raw, isOneWay, line }: StreetWay): Way {
+function prepare({ kind: raw, isOneWay, line, half, hasNoCentreLine = false }: StreetWay): Way {
   const kind = roadKindOf(raw);
   const [width, own] = ROAD_LOOKS[kind] ?? UNKNOWN_ROAD;
   const color = NARROW_KINDS.has(kind) ? own : ASPHALT;
   const points = splitLine(roundCorners(line), STEP_M);
-  return { kind, half: width / 2, color, isOneWay, points, sides: sidesOf(points) };
+  const sides = sidesOf(points);
+  return { kind, half: half ?? width / 2, color, isOneWay, hasNoCentreLine, points, sides };
 }
 
 const distanceToSegment = (x: number, z: number, from: Point, to: Point): number => {
@@ -221,7 +227,8 @@ export function buildStreetStrips(streets: readonly StreetWay[], world: StripWor
   for (const way of ways) {
     drawCarriageway(builder, way);
     if (KINDS_WITH_SIDEWALK.has(way.kind)) drawEdges(builder, way, carRoads);
-    if (KINDS_WITH_CENTRE_LINE.has(way.kind) && !way.isOneWay) drawCentreLine(builder, way);
+    if (KINDS_WITH_CENTRE_LINE.has(way.kind) && !way.isOneWay && !way.hasNoCentreLine)
+      drawCentreLine(builder, way);
   }
   return builder.strips;
 }
@@ -241,7 +248,15 @@ export function buildFlushStreets(streets: readonly PavedStreet[]): { asphalt: n
     .filter(({ line }) => line.length > 1)
     .map(({ line, half }): Way => {
       const points = splitLine(roundCorners(line), FLUSH.step);
-      return { kind: '', half, color: 'asphalt', isOneWay: true, points, sides: sidesOf(points) };
+      return {
+        kind: '',
+        half,
+        color: 'asphalt',
+        isOneWay: true,
+        hasNoCentreLine: true,
+        points,
+        sides: sidesOf(points),
+      };
     });
   for (const way of ways) {
     drawLanes(builder, way, way.half * WIDTH_LIFT, FLUSH.widest);

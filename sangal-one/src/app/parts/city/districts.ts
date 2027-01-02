@@ -2,12 +2,13 @@
 import { Group, Mesh, type Object3D } from 'three';
 import { DistrictMap } from '../../../domain/city/district-map';
 import { distanceToOldTown, isInOldTown } from '../../../domain/city/old-town-area';
+import { clearStreet, gradeTile } from '../../../domain/city/street-grade';
 import { nameOfPlace } from '../../../domain/city/street-name';
 import { heightInTile, isLoaded, readTileFile, type TilePlace } from '../../../domain/city/tile';
 import { TileLoader } from '../../../domain/city/tile-loader';
 import type { TileView } from '../../../world/city/district/tile-view';
 import type { QualityLevel } from '../../quality/levels';
-import { dataFolder, measured } from '../core/loaded-data';
+import { content, dataFolder, measured } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
 
@@ -90,7 +91,11 @@ const createLoader = (): TileLoader<TileView> =>
   new TileLoader(districts, VIEW, {
     fetchTile,
     build: (place, file) => {
-      parts.districtBuild.buildTile(readTileFile(place, file, districts, (x, z) => game.ground(x, z)));
+      const tile = readTileFile(place, file, districts, (x, z) => game.ground(x, z));
+      const { oberstrasse } = content;
+      gradeTile(tile, districts, oberstrasse.grade);
+      clearStreet(tile, oberstrasse.grade, oberstrasse.street.width / 2);
+      parts.districtBuild.buildTile(tile);
     },
     detail: (tile, distance) => {
       if (parts.districtBuild.detailTile(tile, distance)) parts.renderer.R.shadowMap.needsUpdate = true;

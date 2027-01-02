@@ -34,6 +34,8 @@ import streetThings from '../../content/2027/street-things.json';
 import multergasse from '../../content/2027/multergasse.json';
 import mustard from '../../content/2027/mustard.json';
 import neumarkt from '../../content/2027/neumarkt.json';
+import type { OberstrasseContent } from '../../content/schemas/oberstrasse';
+import oberstrasse from '../../content/2027/oberstrasse.json';
 import blumenbergplatz from '../../content/2027/blumenbergplatz.json';
 import station from '../../content/2027/station.json';
 import oldTownShops from '../../content/2027/old-town-shops.json';
@@ -94,6 +96,7 @@ export const year: CityYear = {
     multergasse,
     mustard,
     neumarkt,
+    oberstrasse: oberstrasse as unknown as OberstrasseContent,
     blumenbergplatz,
     station,
     tibits,

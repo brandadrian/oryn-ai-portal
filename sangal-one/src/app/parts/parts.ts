@@ -36,6 +36,7 @@ export interface Parts {
   tibits: typeof import('./city/places/tibits');
   kantonalbank: typeof import('./city/places/kantonalbank');
   centre: typeof import('./city/places/centre');
+  oberstrasse: typeof import('./city/places/oberstrasse');
   neumarkt: typeof import('./city/places/neumarkt');
   stadium: typeof import('./city/places/stadium');
   places: typeof import('./city/places/places');

@@ -3,7 +3,9 @@ import {
   BackSide,
   BoxGeometry,
   BufferAttribute,
+  CircleGeometry,
   Curve,
+  DoubleSide,
   Group,
   Mesh,
   MeshBasicMaterial,
@@ -24,6 +26,7 @@ const LAMPS_EVERY_M = 12;
 const SLEEPERS_EVERY_M = 1.4;
 const LIGHT_M = 30;
 const DIM = 0.16;
+const DAYLIGHT = 0xdfe9ee;
 
 class Lifted {
   constructor(
@@ -43,8 +46,8 @@ class Lifted {
 
 export interface RideTunnel {
   group: Group;
-  /** Lights the walls around the car, `metres` along the way */
-  light: (metres: number) => void;
+  /** Lights the walls around the car, `metres` along the way. `direction` is 1 uphill and -1 downhill */
+  light: (metres: number, direction: number) => void;
 }
 
 /** The middle of the tube: a part of the way, lifted */
@@ -118,6 +121,16 @@ export function createRideTunnel(
   group.add(
     new Mesh(tube, new MeshBasicMaterial({ map: rock, side: BackSide, vertexColors: true, fog: false })),
   );
+  // Daylight at both ends
+  for (const metres of [from, to]) {
+    const day = new Mesh(
+      new CircleGeometry(RADIUS, 20),
+      new MeshBasicMaterial({ color: DAYLIGHT, side: DoubleSide, fog: false }),
+    );
+    day.position.copy(way.at(metres, 0, AXIS));
+    day.lookAt(way.at(metres + (metres === from ? 1 : -1), 0, AXIS));
+    group.add(day);
+  }
   const track = new Group();
   layTrack(track, way, [from, to]);
   mergeMeshes(track);
@@ -125,10 +138,10 @@ export function createRideTunnel(
 
   return {
     group,
-    light: (metres) => {
+    light: (metres, direction) => {
       for (let ring = 0; ring <= segments; ring++) {
-        const ahead = from + (ring / segments) * length - metres;
-        // The headlights reach further uphill than downhill
+        const ahead = (from + (ring / segments) * length - metres) * direction;
+        // The headlights reach further ahead than back
         const reach = ahead > 0 ? LIGHT_M : LIGHT_M / 3;
         const shine = DIM + (1 - DIM) * Math.max(0, 1 - Math.abs(ahead) / reach);
         for (let side = 0; side <= SIDES; side++)

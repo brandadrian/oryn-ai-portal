@@ -50,7 +50,7 @@ function movePlayer(dt: number, move: number): number {
     parts.funicular.advance(dt, turn);
     return 0;
   }
-  parts.funicular.idle();
+  parts.funicular.advance(dt, 0);
   if (game.drive) {
     parts.vehicles.driveVehicle(dt, move, turn);
     return 0;

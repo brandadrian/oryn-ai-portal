@@ -18,7 +18,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-016](plan-016-grabenhalle.md) | Grabenhalle alive outside | Sample built, Adrian looks at it |
 | [plan-012](plan-012-frame-rate.md) | Limit and show the pictures per second | Done, Adrian tries it on a real screen |
 | [plan-013](plan-013-street-musician.md) | Street musician at Bärenplatz | Built, waits for Adrian to see and hear it |
-| [plan-015](plan-015-muehleggbahn.md) | Ride the Mühleggbahn to St. Georgen | Sample built, waits for the look |
+| [plan-015](plan-015-muehleggbahn.md) | Ride the Mühleggbahn to St. Georgen | Ride up live, way back, call button and kiosk built, walking into the stations open |
 | [plan-014](plan-014-logo.md) | Logo of the game | Implemented, look in the running game open |
 | [plan-017](plan-017-displays.md) | Departure boards, one style for the screen, posters | In progress |
 | [plan-018](plan-018-continue-after-reload.md) | Go on at the last place after a reload | Built, browser tests open |

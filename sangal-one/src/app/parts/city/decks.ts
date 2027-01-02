@@ -77,6 +77,12 @@ export function levelReset(): void {
   levelOn = null;
 }
 
+/** The player gets out of a vehicle here. `height` is the one of its floor. */
+export function arriveAt(x: number, z: number, height: number): void {
+  levelReset();
+  player.arriveAt({ x, z }, height);
+}
+
 /** Asks something as if the player stood on the ordinary ground, for a jump by map. */
 export function onGround<Answer>(ask: () => Answer): Answer {
   const { height, floor } = player;

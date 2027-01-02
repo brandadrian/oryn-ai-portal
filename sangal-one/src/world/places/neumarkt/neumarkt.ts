@@ -45,7 +45,7 @@ const createProps = (labels: PropLabels): Record<NeumarktContent['props'][number
   parkingPavilion: parkingPavilion(labels),
   fountain,
   stele,
-  stopPost: stopPost(labels),
+  stopPost,
 });
 
 const middleOf = (walls: readonly NeumarktWall[]): Point => ({

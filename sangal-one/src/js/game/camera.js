@@ -26,10 +26,11 @@ function freeDistance(yaw,wanted){
 let r=.22,d=0,solid=wide?cameraSolid:solidAt
 // Fassadenbilder und Vordächer stehen etwas vor der Wand, darum nach hinten mehr Abstand
 if(solid(x-sin(yaw)*.8,z+cos(yaw)*.8))return 0
-let shut=(X,Z)=>solid(X-sin(yaw)*.65,Z+cos(yaw)*.65)||solid(X-r,Z-r)||solid(X+r,Z-r)||solid(X-r,Z+r)||solid(X+r,Z+r)||collisions.some(([u,v,k])=>k>.5&&hypot(u-X,v-Z)<k+.15&&(!wide||sameLevel(u,v)))||fleet.some(o=>o!==ride&&(!wide||sameHeight(o.y))&&Math.abs(o.x-X)<7&&Math.abs(o.z-Z)<7&&rectDistance(o,X,Z)<.25)
+let shut=(X,Z)=>solid(X-sin(yaw)*.65,Z+cos(yaw)*.65)||solid(X-r,Z-r)||solid(X+r,Z-r)||solid(X-r,Z+r)||solid(X+r,Z+r)||collisions.some(([u,v,k])=>k>.5&&hypot(u-X,v-Z)<k+.15&&(!wide||sameLevel(u,v)))||fleet.some(o=>o!==ride&&!(ride&&o.front===ride)&&(!wide||sameHeight(o.y))&&Math.abs(o.x-X)<7&&Math.abs(o.z-Z)<7&&rectDistance(o,X,Z)<.25)
 while(d<wanted&&!shut(x-sin(yaw)*(d+.15),z+cos(yaw)*(d+.15)))d+=.15
 return Math.min(d,wanted)}
 function placeCamera(dt,dragging){
+if(passenger&&busInside)return insideCamera()
 if(drive&&!dragging&&Math.abs(v)>1){let k=Math.exp(-dt*2.5);carLook*=k;pitch=-.24+(pitch+.24)*k}
 if(!drive)carLook=camLag=0
 // Im Fahrzeug folgt die Kamera mit leichter Verzögerung

@@ -14,6 +14,8 @@ const SCRIPTS=[
  "js/game/pedestrians.js",
  "js/game/vehicles.js",
  "js/game/traffic.js",
+ "js/game/bus-data.js",
+ "js/game/bus-rides.js",
  "js/game/reactions.js",
  "js/game/sound.js",
  "js/game/radio.js",

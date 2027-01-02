@@ -56,7 +56,10 @@ let lanes=[],cross={}
 bits.forEach((b,chain)=>{if(length(b.p)<13)return
 let mid=smoothPath(resample(b.p),4),rev=[...mid].reverse(),want=b.h=='residential'||b.h=='living_street'?1.6:1.9,A,B=null
 if(b.one)A=laneBeside(mid,0,-3.2,3.2)
-else{A=laneBeside(mid,want,1.4,4.6);B=laneBeside(rev,want,1.4,4.6);if(!A||!B){B=null;A=laneBeside(mid,0,-3.2,3.2)||laneBeside(mid,0,-8,8)}}
+else{A=laneBeside(mid,want,1.4,4.6);B=laneBeside(rev,want,1.4,4.6)
+// Engstelle: die Mittellinie etwas zur Seite rücken, damit beide Richtungen Platz haben
+for(let e of [.8,-.8,1.6,-1.6,2.4,-2.4])if(!A||!B){let m=mid.map(([X,Z],i)=>{let [a,b]=mid[Math.max(0,i-1)],[c,d]=mid[Math.min(mid.length-1,i+1)],l=hypot(c-a,d-b)||1;return [X-(d-b)/l*e,Z+(c-a)/l*e]});A=laneBeside(m,want,1.4,4.6);B=laneBeside([...m].reverse(),want,1.4,4.6)}
+if(!A||!B){B=null;A=laneBeside(mid,0,-3.2,3.2)||laneBeside(mid,0,-8,8)}}
 for(let [p,m] of [[A,b.p],[B,[...b.p].reverse()]])if(p)lanes.push({p,chain,from:find(id(m[0])),to:find(id(m.at(-1))),lim:b.h=='living_street'?5:b.h=='residential'?6.6:9,cut:[0,0]})})
 for(let l of lanes){(cross[l.from]||=[]).push([l,0]);(cross[l.to]||=[]).push([l,1])}
 // Spurenden zurücknehmen, bis sie an der Kreuzung genug Platz zueinander haben
@@ -66,7 +69,7 @@ for(let e of ends){let [l,w]=e,n=l.p.length-l.cut[0]-l.cut[1];if(n<9)continue
 let q=w?l.p[l.p.length-1-l.cut[1]]:l.p[l.cut[0]]
 if(round<(l.p.length<26?4:7)||ends.some(([o])=>o.chain!=l.chain&&o.p.slice(o.cut[0],o.p.length-o.cut[1]).some(r=>hypot(r[0]-q[0],r[1]-q[1])<3.4)))trim.push(e)}
 if(!trim.length)break;for(let [l,w] of trim)l.cut[w]++}}
-let keep=p=>p[0]<NET_EDGE[0]+9||p[0]>NET_EDGE[1]-9||p[1]<NET_EDGE[2]+9||p[1]>NET_EDGE[3]-9
+let keep=p=>p[0]<NET_EDGE[0]+18||p[0]>NET_EDGE[1]-18||p[1]<NET_EDGE[2]+18||p[1]>NET_EDGE[3]-18
 for(let l of lanes){l.p=l.p.slice(l.cut[0],l.p.length-l.cut[1]);l.seg=makeSeg(l.p,{lane:true,lim:l.lim,exit:keep(l.p.at(-1))});segs.push(l.seg)}
 // Verbindungen über die Kreuzung als weiche Kurven
 for(let ends of Object.values(cross)){let spot={busy:[],list:[]};crossings.push(spot)
@@ -96,7 +99,7 @@ px_=s.x[i]+(s.x[i+1]-s.x[i])*f;pz_=s.z[i]+(s.z[i+1]-s.z[i])*f}
 buildStreets()
 
 // Fahrzeuge setzen
-const ON_TOUCH=document.documentElement.classList.contains('touch'),TRAFFIC_MIX=ON_TOUCH?['klein','bus','van','klein','klein','van','klein']:['klein','bus','van','klein','klein','van','klein','bus','klein','van','klein','klein']
+const ON_TOUCH=document.documentElement.classList.contains('touch'),TRAFFIC_MIX=ON_TOUCH?['klein','gelenk','van','klein','klein','bus','klein']:['klein','gelenk','van','klein','klein','bus','klein','doppel','klein','van','klein','post','klein']
 const AHEAD=34,RING=[28,150]
 let trafficOn=true,lastSpot=[x,z],trafficMade=0
 // Sichtlinie von der Kamera: im Bild und nicht von Häusern verdeckt?
@@ -108,11 +111,14 @@ return true}
 function seenCar(X,Z,A,hl){return seen(X,Z)||seen(X+sin(A)*hl,Z-cos(A)*hl,1.5)||seen(X-sin(A)*hl,Z+cos(A)*hl,1.5)}
 // An einer freien Stelle nahe der Spielfigur einsetzen, ausser Sicht (anfangs und nach einem Sprung auch sichtbar)
 function enterTraffic(ve,open){
+if(ve===ride)return false
 let t=ve.type
-for(let n=0;n<24;n++){let s=segs[Math.floor(Math.random()*segs.length)];if(!s.lane||!(s.ok&t.bit)||s.len<t.len+6)continue
-let d=t.hl+2+Math.random()*(s.len-t.len-4);onPath([s],d);let X=px_,Z=pz_,l=hypot(X-x,Z-z);if(l<RING[0]||l>RING[1])continue
+for(let n=0;n<24;n++){let s=segs[Math.floor(Math.random()*segs.length)];if(!s.lane||!(s.ok&t.bit)||s.len<t.hl*2+6)continue
+let d=t.hl+2+Math.random()*(s.len-t.hl*2-4);onPath([s],d);let X=px_,Z=pz_,l=hypot(X-x,Z-z);if(l<RING[0]||l>RING[1])continue
 onPath([s],d+t.wb/2);let u=px_,w=pz_;onPath([s],d-t.wb/2);let A=atan2(u-px_,-(w-pz_));X=(u+px_)/2;Z=(w+pz_)/2
 if(fleet.some(o=>o!==ve&&hypot(o.x-X,o.z-Z)<9+t.hl+o.type.hl)||!open&&seenCar(X,Z,A,t.hl))continue
+// Busse nur auf einer Strasse, durch die ihre Linie fährt
+if(t.bit==4&&!boardLine(ve,X,Z,A,n>18))continue
 if(ve.ai)releaseTraffic(ve)
 ve.ai={path:[s],s:d,stuck:0,wait:0,hold:[],from:0,to:0,at:0,honk:0,back:0,rub:0,cruise:.85+Math.random()*.3};ve.v=Math.min(4,s.lim);ve.x=X;ve.z=Z;ve.a=A;ve.left=0;extendPath(ve);return true}
 return false}
@@ -120,7 +126,7 @@ function releaseTraffic(ve){if(!ve.ai)return;for(let s of ve.ai.hold)s.spot.busy
 function extendPath(ve){let p=ve.ai.path,l=-ve.ai.s;for(let s of p)l+=s.len
 while(l<AHEAD){let s=p.at(-1),o=s.to.filter(o=>o.ok&ve.type.bit);if(!o.length)break
 // Geradeaus etwas häufiger als abbiegen
-let n=o[Math.floor(Math.random()*o.length)];if(n.lim<7&&Math.random()<.4)n=o[Math.floor(Math.random()*o.length)];p.push(n);l+=n.len}}
+let n=o[Math.floor(Math.random()*o.length)];if(n.lim<7&&Math.random()<.4)n=o[Math.floor(Math.random()*o.length)];if(ve.line&&o.length>1)n=followLine(ve,o);p.push(n);l+=n.len}}
 function mayCross(ve,s){for(let o of s.spot.busy)if(o!==ve&&o.ai&&o.ai.hold.some(h=>s.foes.has(h)))return false
 // Nicht in die Kreuzung fahren, wenn dahinter kein Platz ist
 for(let d=1;d<ve.type.len+3;d+=3){onPath([s.next],Math.min(d,s.next.len));for(let o of fleet)if(o!==ve&&Math.abs(o.v)<.6&&rectDistance(o,px_,pz_)<1.2)return false}
@@ -153,7 +159,7 @@ if(trafficMade<TRAFFIC_MIX.length&&segs.length)for(;trafficMade<TRAFFIC_MIX.leng
 let jump=hypot(x-lastSpot[0],z-lastSpot[1])>45;lastSpot[0]=x;lastSpot[1]=z
 nearPeople.length=0;for(let p of people)if(p.group.visible)nearPeople.push(p)
 // Verlassene Fahrzeuge bleiben stehen; erst wenn mehrere weit weg stehen, fahren die ältesten wieder mit
-let parked=0,oldest=null;for(let ve of fleet)if(!ve.ai&&ve!==ride&&ve!==ownCar&&ve.left){parked++;if(hypot(ve.x-x,ve.z-z)>120&&(!oldest||ve.left<oldest.left)&&!seenCar(ve.x,ve.z,ve.a,ve.type.hl))oldest=ve}
+let parked=0,oldest=null;for(let ve of fleet)if(!ve.ai&&ve!==ride&&ve!==ownCar&&ve.left&&!ve.front){parked++;if(hypot(ve.x-x,ve.z-z)>120&&(!oldest||ve.left<oldest.left)&&!seenCar(ve.x,ve.z,ve.a,ve.type.hl))oldest=ve}
 if(parked>4&&oldest)enterTraffic(oldest,false)
 for(let ve of fleet){if(ve===ride||ve===ownCar||ve.left)continue
 if(!ve.ai){if(jump||Math.random()<dt*2)enterTraffic(ve,jump);continue}
@@ -169,6 +175,7 @@ for(let s of ai.path){let d=start-t.hl
 if(start+s.len>-t.hl){if(d<=0)want=Math.min(want,s.lim*ai.cruise);else want=Math.min(want,Math.sqrt(s.lim*s.lim+2*brake*.5*d))}
 if(!s.lane&&i&&start+s.len>0&&!ai.hold.includes(s)&&d<reach+4){if(d<=ve.v*ve.v/2/brake+5&&mayCross(ve,s)){ai.hold.push(s);s.spot.busy.push(ve)}else limit(d-.4)}
 start+=s.len;i++}
+if(t.bit==4)busStops(ve,limit,dt)
 let end=ai.path.at(-1);if(end.exit&&start<t.hl+1.5){if(!enterTraffic(ve,false))limit(start-t.hl);if(ve.ai!==ai)return}
 let free=freeAhead(ve,reach),foe=scanHit
 // Streift das Heck beim Abbiegen fast die Spielfigur, gilt sie als Hindernis
@@ -200,5 +207,5 @@ let o=meetsVehicle(ve,X,Z,A,.06);if(o&&!rectsMeet(ve.x,ve.z,ve.a,t.hl,t.hw,o,.05
 if(!clearPeople(ve,X,Z,A)){ve.v=0;return}
 ve.x=X;ve.z=Z;ve.a=A;ai.s=s
 // Hinter dem Heck liegende Abschnitte ablegen; Kreuzung freigeben
-while(ai.path.length>1&&ai.s-t.hl-.5>ai.path[0].len){let p=ai.path.shift();ai.s-=p.len;ai.at-=p.len;let k=ai.hold.indexOf(p);if(k>=0){ai.hold.splice(k,1);p.spot.busy.splice(p.spot.busy.indexOf(ve),1)}}
+while(ai.path.length>1&&ai.s-t.rear-.5>ai.path[0].len){let p=ai.path.shift();ai.s-=p.len;ai.at-=p.len;let k=ai.hold.indexOf(p);if(k>=0){ai.hold.splice(k,1);p.spot.busy.splice(p.spot.busy.indexOf(ve),1)}}
 extendPath(ve)}

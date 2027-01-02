@@ -173,7 +173,7 @@ let add=(geo,m,n)=>{let o=new T.InstancedMesh(geo,m,n);o.castShadow=o.receiveSha
 if(lamps.length){let o=add(lampGeo,painted,lamps.length);lamps.forEach(([X,Z],i)=>{O.position.set(X,y(X,Z),Z);O.updateMatrix();o.setMatrixAt(i,O.matrix);t.trunks.push([X,Z,.14])});o.computeBoundingSphere()}
 if(cars.length){parkedGeo||=carBody(VEHICLES.klein,0xf2f2f2);let o=add(parkedGeo,paintwork,cars.length),k=VEHICLES.klein,l=k.wb/2,w=k.hw*.85;O.rotation.order='YXZ'
 cars.forEach(([X,Z,A,three],i)=>{let s=sin(A),e=cos(A),f=y(X+s*l,Z-e*l),b=y(X-s*l,Z+e*l);O.position.set(X,(f+b)/2,Z);O.rotation.set(atan2(f-b,l*2),-A,atan2(y(X+e*w,Z+s*w)-y(X-e*w,Z-s*w),w*2));O.updateMatrix();o.setMatrixAt(i,O.matrix)
-o.setColorAt(i,c.set([0xd9dbdc,0x3b3f45,0x8a1f1c,0x2c4a6e,0xb9bdc0,0x55606a,0xf0eee8,0x6d7f6a][Math.floor(r()*8)]));t.trunks.push(...three)});o.computeBoundingSphere()}
+o.setColorAt(i,c.set(CAR_PAINTS[Math.floor(r()*CAR_PAINTS.length)]));t.trunks.push(...three)});o.computeBoundingSphere()}
 t.life={group,lamps,cars};t.group.add(group);districts.near='';R.shadowMap.needsUpdate=true}
 let lightNext=0
 function streetLights(){let now=performance.now();if(now<lightNext)return;lightNext=now+70

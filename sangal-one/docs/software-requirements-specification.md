@@ -125,7 +125,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-060"></a>FR-060 | Choose the event | The player chooses between normal day, match day, OLMA, Kinderfest, Aufgetischt and OpenAir in the settings and on the start screen. Normal day is the default. Only one event is active at a time. | Shall | S-01 | UC-09 |
 | <a id="fr-061"></a>FR-061 | Event layer | An event adds stalls, decoration and crowds to existing places. Its objects are loaded only when the event is active and are gone when it ends. A normal day is as fast as before. | Shall | S-01 | UC-09 |
 | <a id="fr-062"></a>FR-062 | Crowds | Audience, parades and fans consist of many simple figures that walk on set paths or stand at set places. Vehicles do not drive through them. | Shall | S-01 | UC-09 |
-| <a id="fr-063"></a>FR-063 | Match day | Fans in green and white walk from the station and the old town to the stadium, with flags, scarves and invented chants. The stands are full and there are food stands outside. | Shall | S-01 | UC-09 |
+| <a id="fr-063"></a>FR-063 | Match day | Fans in green and white walk from Bahnhof Winkeln to the stadium, with flags, scarves and invented chants. The stands are full and there are food stands outside. | Shall | S-01 | UC-09 |
 | <a id="fr-064"></a>FR-064 | OLMA | The Olma grounds show market stalls, animals, fairground rides and the piglet race. The food stands sell bratwurst, without mustard. | Shall | S-01 | UC-09 |
 | <a id="fr-065"></a>FR-065 | Kinderfest | Children in white with flower wreaths walk in a parade through the old town. There are stands with bratwurst. | Should | S-01 | UC-09 |
 | <a id="fr-066"></a>FR-066 | Aufgetischt | Jugglers, acrobats and musicians perform at several places in the old town. The audience stands around them in circles, and a hat collects coins. | Should | S-01 | UC-09 |
@@ -158,7 +158,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-096"></a>FR-096 | More ambient sounds | Footsteps that fit the ground, echo in narrow places and typical sounds of St. Gallen add to [FR-094](#proposed-fr-094). Checks: [detail](#proposed-fr-096). | Could | S-01 | UC-01 |
 | <a id="fr-095"></a>FR-095 | Fast first load | At the first visit a loading screen is visible at once and the player can walk sooner, on PC and phone. Checks: [detail](#proposed-fr-095). | Should | S-02 | UC-01 |
 | <a id="fr-097"></a>FR-097 | Start screen tells who and where | The start screen says who each figure is instead of how it looks, and what there is at each start place. Checks: [detail](#proposed-fr-097). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
-| <a id="fr-098"></a>FR-098 | Running match at the stadium | Whoever goes to the stadium finds a running game of FC St. Gallen in front of full stands. Checks: [detail](#proposed-fr-098). | Should | S-01 | UC-01 |
+| <a id="fr-098"></a>FR-098 | Running match at the stadium | Whoever goes to the stadium finds a running game of FC St. Gallen in front of full stands. Checks: [detail](#proposed-fr-098). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -693,9 +693,9 @@ Not part of this: a match with spectators at the stadium. Today the players are 
 
 ### <a id="proposed-fr-098"></a>FR-098 Running match at the stadium
 
-Status: **Proposed** on 2 January 2027, waiting for Adrian's confirmation. Nothing is built before that.
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet, it waits until the conversion of [plan-005](plan/plan-005-code-structure.md) is done.
 
-Why: Adrian wants fans on the stands and a running match of FC St. Gallen, always, not only on a chosen match day (Adrian on 2 January 2027). Still open, proposed: only the stadium first and the march of the fans later (FR-063), and an invented opponent (point 7). [FR-063](#fr-063) already asks for the way of the fans, full stands, food stands and invented chants, but not for a match on the pitch. Today 22 standing figures are on the pitch and the stands are empty. [FR-044](#fr-044) covers only the building and its surroundings.
+Why: Adrian wants fans on the stands and a running match of FC St. Gallen, always, not only on a chosen match day (Adrian on 2 January 2027). Decided by Adrian on 2 January 2027: the stadium is built first, the march of the fans from Bahnhof Winkeln comes later ([FR-063](#fr-063)), and the opponent is an invented club such as «FC Bodensee». [FR-063](#fr-063) already asks for the way of the fans, full stands, food stands and invented chants, but not for a match on the pitch. Today 22 standing figures are on the pitch and the stands are empty. [FR-044](#fr-044) covers only the building and its surroundings.
 
 | # | Requirement | Checked by |
 |---:|---|---|
@@ -705,7 +705,7 @@ Why: Adrian wants fans on the stands and a running match of FC St. Gallen, alway
 | 4 | The stands are full ([FR-063](#fr-063)). The fans jump and cheer at a goal of FC St. Gallen. | Browser test, picture |
 | 5 | Sounds of the crowd are generated in the game and follow the volume setting ([FR-067](#fr-067)). | Adrian listens |
 | 6 | The player can get into the stadium and watch. The pitch is closed during the match. | Browser test |
-| 7 | No real player is copied: no names, no faces. The opponent is an invented club. | Content check |
+| 7 | No real player is copied: no names, no faces. The opponent is an invented club such as «FC Bodensee». | Content check |
 | 8 | Players and spectators are loaded and computed only near the stadium. The rest of the city runs as fast as before, and the speed goals still hold at the stadium on PC and phone ([NFR-001](#nfr-001)). | Measurement, browser test |
 
 Not part of this: taking part in the match. The training at Espenmoos ([FR-070](#fr-070), [FR-082](#fr-082)) stays as it is.

@@ -1,4 +1,4 @@
-# Plan 019: Saba and Ueli as modelled figures
+# Plan 020: Saba and Ueli as modelled figures
 
 Requirement: [FR-125](../software-requirements-specification.md#proposed-fr-125). Starts when the face fix of the new people (FR-111) is on its branch. Time estimates are estimates.
 

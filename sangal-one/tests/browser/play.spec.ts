@@ -65,3 +65,29 @@ test('the car drives', async ({ sharedGame: game }) => {
   });
   game.expectNoErrors();
 });
+
+test('Saba hits a passer-by with B, who runs away', async ({ sharedGame: game }) => {
+  await game.jumpTo({ x: -151, z: -153 });
+  await game.page.evaluate(() => {
+    window.chooseCharacter('saba');
+  });
+  // People walk on, so the player steps in front of somebody and tries again if the punch misses
+  await expect
+    .poll(async () => {
+      await game.page.evaluate(() => {
+        const near = window.people.find(({ group }) => group?.visible)?.group?.position;
+        if (!near) return;
+        window.x = near.x;
+        window.z = near.z + 1.2;
+        window.a = 0;
+      });
+      await game.page.keyboard.press('KeyB');
+      await game.page.waitForTimeout(400);
+      return game.page.evaluate(() => window.people.some(({ out }) => out));
+    })
+    .toBe(true);
+  await expect
+    .poll(() => game.page.evaluate(() => window.people.some(({ out }) => out)), { timeout: 15_000 })
+    .toBe(false);
+  game.expectNoErrors();
+});

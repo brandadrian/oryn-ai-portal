@@ -123,6 +123,8 @@ Adrian and Claude define and prepare, a local model builds. So a finished specif
 | Vehicle type | One entry, one drawing function after an example | `content/2027/`, `world/vehicles/` |
 | Place | One folder after the model of the underpass | `content/2027/`, `world/places/` |
 
+The first two are ready: [sentence](../guides/sentence.md) and [hotspot](../guides/hotspot.md), see [all guides](../guides/README.md).
+
 Each guide fits on one page: which files, one complete example, allowed values, the check. `tools/node.sh npm run check` names file, entry and reason in plain words when something is wrong. At the end Glimmer 1.5 adds one new thing of each of the first four kinds with guide and specification only. The result goes into the [findings](../glimmer-findings.md), what fails improves the guide.
 
 **When to test:** while a part is being converted, compiler, linter, folder rules and build are enough. When it is finished, its requirements are checked once with the tests that belong to it. All browser tests and the check of the public address run before the live version changes. Two copies can be tested at the same time with `GAME_PORT=4176 tools/test.sh …`.

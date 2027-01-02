@@ -14,8 +14,14 @@ export interface BusyPlace {
   benches?: readonly Bench[] | undefined;
 }
 
-/** Direction of view in degrees: 0 looks to +z, 90 to +x */
-export type Bench = readonly [x: number, z: number, degrees: number];
+/** `turn` is the direction of view in degrees: 0 looks to +z, 90 to +x */
+export interface Bench {
+  x: number;
+  z: number;
+  turn: number;
+  /** Another place draws it, only its people are added here */
+  isBuilt?: boolean | undefined;
+}
 
 export interface Seated {
   x: number;
@@ -85,9 +91,10 @@ export function planCrowd(
   };
 
   if (place.benches) {
-    plan.benches.push(...place.benches.map(fixedBench));
-    taken.push(...plan.benches);
-    plan.sitting.push(...seatsInTurn(plan.benches).slice(0, count.sitting));
+    const benches = place.benches.map(fixedBench);
+    plan.benches.push(...benches.filter((_, index) => !place.benches?.[index]?.isBuilt));
+    taken.push(...benches);
+    plan.sitting.push(...seatsInTurn(benches).slice(0, count.sitting));
   }
   while (!place.benches && plan.sitting.length < count.sitting) {
     const bench = find(() => benchAt(spot(), random() * 2 * Math.PI, isOpen, isFree));
@@ -115,7 +122,7 @@ export function planCrowd(
   return plan;
 }
 
-const fixedBench = ([x, z, degrees]: Bench): Seated => ({ x, z, angle: (degrees * Math.PI) / 180 });
+const fixedBench = ({ x, z, turn }: Bench): Seated => ({ x, z, angle: (turn * Math.PI) / 180 });
 
 const seatOf = ({ x, z, angle }: Seated, side: number): Seated => ({
   x: x + Math.cos(angle) * side * SEAT_M,

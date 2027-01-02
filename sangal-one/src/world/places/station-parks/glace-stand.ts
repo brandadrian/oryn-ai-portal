@@ -13,8 +13,6 @@ const ROOF = { overhang: 0.22, stripes: 9 };
 const STEEL = 0xb9bdbd;
 const WAFER = 0xc9924e;
 const SIGN = { half: 0.95, height: 0.24 };
-/** The name is painted eight times as wide as high, `place.wall` shows one picture */
-const ONE_PICTURE_M = 99;
 
 type StandLook = StationParksContent['stand'];
 
@@ -94,12 +92,12 @@ export function drawGlaceStand(
     [2 * SIGN.half + 0.06, SIGN.height + 0.05, 0.03],
     0xf4f1e6,
   );
-  place.wall(
-    site.tools.kit.signs.get(look.name, sign, letters),
-    [-SIGN.half, SIGN.half],
-    [bottom, bottom + SIGN.height],
-    front,
-    ONE_PICTURE_M,
-  );
+  const top = bottom + SIGN.height;
+  place.quad(site.tools.kit.signs.get(look.name, sign, letters), [
+    [-SIGN.half, bottom, front],
+    [SIGN.half, bottom, front],
+    [SIGN.half, top, front],
+    [-SIGN.half, top, front],
+  ]);
   place.solid(site.tile, [-HALF, HALF], [-SIDE, SIDE]);
 }

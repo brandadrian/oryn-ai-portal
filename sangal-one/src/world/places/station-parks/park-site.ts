@@ -18,6 +18,8 @@ export interface ParkSite {
 
 /** Names of the round bodies in the kit */
 export const POST = 'parkPost';
+/** The same with more corners, for wide discs */
+export const DISC = 'parkDisc';
 export const LEAF = 'parkLeaf';
 
 const plain = new MeshStandardMaterial({ roughness: 0.85 });
@@ -25,6 +27,7 @@ const plain = new MeshStandardMaterial({ roughness: 0.85 });
 /** The kit only has boxes, so the parks bring a round post and a leaf */
 export function addParkParts({ kit }: PlaceTools): void {
   kit.parts[POST] ??= [new CylinderGeometry(0.5, 0.5, 1, 14), plain];
+  kit.parts[DISC] ??= [new CylinderGeometry(0.5, 0.5, 1, 32), plain];
   kit.parts[LEAF] ??= [new IcosahedronGeometry(0.5, 0), plain];
 }
 

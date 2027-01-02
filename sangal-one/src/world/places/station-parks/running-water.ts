@@ -6,104 +6,137 @@ import {
   Mesh,
   MeshStandardMaterial,
   PlaneGeometry,
+  RingGeometry,
   TubeGeometry,
   Vector3,
+  type BufferGeometry,
   type IUniform,
-  type Texture,
 } from 'three';
-import { paintTexture } from '../../rendering/canvas-texture';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { createWaterMaterial } from '../../city/water/water-materials';
 
-const PICTURE_PX = 64;
-const STREAKS = 26;
-const FALLS_PER_SECOND = 1.7;
-const FOAM_BEATS_PER_SECOND = 1.3;
 const JET_RADIUS_M = 0.022;
+const FOAM_RADIUS_M = 0.2;
+/** Width of the shallow water around a sculpture */
+const POOL_M = 0.9;
 const SURFACE_COLOR = 0x3f6a6c;
+/** Streaks that run down the jet */
+const STREAKS = `float s=sin((vUv.x*9.-waterTime*11.)+sin(vUv.y*12.6)*1.5)*sin(vUv.x*23.-waterTime*17.+vUv.y*6.3);
+diffuseColor.a=.5+.35*s;`;
+/** Rings that run outwards from the middle and fade */
+const RINGS = `float r=length(vUv-.5)*2.;
+diffuseColor.a=(1.-smoothstep(.55,1.,r))*(.3+.45*max(0.,sin(r*13.-waterTime*9.))+.5*(1.-smoothstep(0.,.3,r)));`;
 
-/** Bright streaks on a clear ground. They run along the jet, so that it seems to fall. */
-function paintStreaks(): Texture {
-  return paintTexture(PICTURE_PX, PICTURE_PX, (context) => {
-    context.clearRect(0, 0, PICTURE_PX, PICTURE_PX);
-    for (let streak = 0; streak < STREAKS; streak++) {
-      const along = (streak * 37) % PICTURE_PX;
-      context.fillStyle = `rgba(255,255,255,${0.35 + ((streak * 13) % 10) / 20})`;
-      context.fillRect(along, (streak * 23) % PICTURE_PX, 14 + ((streak * 7) % 20), 3);
-    }
+/** Clear white water whose pattern is computed, so that it needs no picture in the memory */
+function createSpray(time: IUniform<number>, pattern: string): MeshStandardMaterial {
+  const spray = new MeshStandardMaterial({
+    color: 0xe6f3f6,
+    roughness: 0.15,
+    transparent: true,
+    depthWrite: false,
+    defines: { STANDARD: '', USE_UV: '' },
   });
+  spray.onBeforeCompile = (shader) => {
+    shader.uniforms.waterTime = time;
+    shader.fragmentShader =
+      'uniform float waterTime;\n' +
+      shader.fragmentShader.replace(
+        '#include <alphamap_fragment>',
+        `#include <alphamap_fragment>\n${pattern}`,
+      );
+  };
+  // Without a key of their own both would share the program of the first
+  spray.customProgramCacheKey = () => pattern;
+  return spray;
 }
 
-function paintFoam(): Texture {
-  return paintTexture(PICTURE_PX, PICTURE_PX, (context) => {
-    const middle = PICTURE_PX / 2;
-    const shine = context.createRadialGradient(middle, middle, 2, middle, middle, middle);
-    shine.addColorStop(0, 'rgba(255,255,255,0.9)');
-    shine.addColorStop(0.45, 'rgba(255,255,255,0.25)');
-    shine.addColorStop(0.6, 'rgba(255,255,255,0.45)');
-    shine.addColorStop(1, 'rgba(255,255,255,0)');
-    context.fillStyle = shine;
-    context.fillRect(0, 0, PICTURE_PX, PICTURE_PX);
-  });
-}
-
-interface Materials {
-  surface: MeshStandardMaterial;
-  jet: MeshStandardMaterial;
-  foam: MeshStandardMaterial;
-  time: IUniform<number>;
-}
-
-function createMaterials(): Materials {
+function createMaterials() {
   const time = { value: 0 };
   const surface = createWaterMaterial(time);
   surface.color.set(SURFACE_COLOR);
-  const clear = { transparent: true, depthWrite: false, roughness: 0.15 };
-  return {
-    time,
-    surface,
-    jet: new MeshStandardMaterial({ ...clear, color: 0xe6f3f6, map: paintStreaks() }),
-    foam: new MeshStandardMaterial({ ...clear, map: paintFoam() }),
-  };
+  return { time, surface, jet: createSpray(time, STREAKS), foam: createSpray(time, RINGS) };
 }
 
-let shared: Materials | undefined;
+let shared: ReturnType<typeof createMaterials> | undefined;
+const materials = (): ReturnType<typeof createMaterials> => (shared ??= createMaterials());
 
-export interface WaterShape {
-  /** Length and width of the surface */
-  size: readonly [length: number, width: number];
-  /** Mouth of the spout above the surface and how far the jet reaches, along the width */
-  mouth: readonly [height: number, back: number];
-  reach: number;
-}
-
-/** Stands with its surface at the origin. The water only moves while it is in the picture. */
-export function createRunningWater({
-  size: [length, width],
-  mouth: [height, back],
-  reach,
-}: WaterShape): Group {
-  const { surface, jet, foam, time } = (shared ??= createMaterials());
-  const group = new Group();
-  const pool = new Mesh(new PlaneGeometry(length, width).rotateX(-Math.PI / 2), surface);
-  const fall = new CatmullRomCurve3([
-    new Vector3(0, height, back),
-    new Vector3(0, height * 0.9, back + reach * 0.45),
-    new Vector3(0, height * 0.55, back + reach * 0.8),
-    new Vector3(0, 0, back + reach),
-  ]);
-  const stream = new Mesh(new TubeGeometry(fall, 12, JET_RADIUS_M, 7), jet);
-  const splash = new Mesh(new CircleGeometry(0.2, 18).rotateX(-Math.PI / 2), foam);
-  splash.position.set(0, 0.012, back + reach);
-  splash.renderOrder = 1;
+/** Waves as long as the surface is in the picture, the jets beside it move with it */
+function addSurface(group: Group, shape: BufferGeometry): void {
+  const { surface, time } = materials();
+  const pool = new Mesh(shape.rotateX(-Math.PI / 2), surface);
   pool.onBeforeRender = () => {
     time.value = performance.now() / 1000;
   };
-  stream.onBeforeRender = () => {
-    const now = performance.now() / 1000;
-    if (jet.map) jet.map.offset.x = -((now * FALLS_PER_SECOND) % 1);
-    const beat = (now * FOAM_BEATS_PER_SECOND) % 1;
-    splash.scale.setScalar(0.75 + beat * 0.5);
-  };
-  group.add(pool, stream, splash);
+  group.add(pool);
+}
+
+/** Jets and foam are one mesh each, however many there are */
+function addSpray(group: Group, jets: BufferGeometry[], foams: BufferGeometry[]): void {
+  const { jet, foam } = materials();
+  group.add(new Mesh(mergeGeometries(jets), jet));
+  if (!foams.length) return;
+  const splash = new Mesh(mergeGeometries(foams), foam);
+  splash.position.y = 0.012;
+  splash.renderOrder = 1;
+  group.add(splash);
+}
+
+export interface Jet {
+  /** Mouth above the surface and how far it is from the middle */
+  height: number;
+  from: number;
+  reach: number;
+  /** Direction in radians, 0 falls to +z */
+  turn: number;
+}
+
+function jetShape({ height, from, reach, turn }: Jet): BufferGeometry {
+  const way = [
+    [height, 0],
+    [height * 0.9, 0.45],
+    [height * 0.55, 0.8],
+    [0, 1],
+  ].map(([up = 0, share = 0]) => new Vector3(0, up, from + reach * share));
+  return new TubeGeometry(new CatmullRomCurve3(way), 12, JET_RADIUS_M, 7).rotateY(turn);
+}
+
+const foamShape = ({ from, reach, turn }: Jet): BufferGeometry =>
+  new CircleGeometry(FOAM_RADIUS_M, 18)
+    .rotateX(-Math.PI / 2)
+    .translate((from + reach) * Math.sin(turn), 0, (from + reach) * Math.cos(turn));
+
+/** Water of a basin with its jets. Stands with the surface at the origin. */
+export function createBasinWater(
+  size: { length: number; width: number } | { radius: number },
+  jets: readonly Jet[],
+): Group {
+  const group = new Group();
+  const shape =
+    'radius' in size ? new CircleGeometry(size.radius, 32) : new PlaneGeometry(size.length, size.width);
+  addSurface(group, shape);
+  addSpray(group, jets.map(jetShape), jets.map(foamShape));
+  return group;
+}
+
+/** Half the width and depth of a sculpture */
+type Girth = readonly [width: number, depth: number];
+
+/** Water that runs down a sculpture and stands in a shallow ring around it. Stands with its foot at the origin. */
+export function createRunningFilm(
+  height: number,
+  [foot, top]: readonly [Girth, Girth],
+  streams: number,
+): Group {
+  const group = new Group();
+  addSurface(group, new RingGeometry(foot[0] * 0.6, foot[0] + POOL_M, 32));
+  const jets = Array.from({ length: streams }, (_, stream) => {
+    const angle = ((stream + 0.3) / streams) * 2 * Math.PI;
+    const points = [1, 0.66, 0.33, 0].map((up) => {
+      const girth = (side: 0 | 1) => top[side] + (foot[side] - top[side]) * (1 - up) ** 1.3;
+      return new Vector3(Math.cos(angle) * girth(0), up * height, Math.sin(angle) * girth(1));
+    });
+    return new TubeGeometry(new CatmullRomCurve3(points), 16, JET_RADIUS_M * 1.3, 5);
+  });
+  addSpray(group, jets, []);
   return group;
 }

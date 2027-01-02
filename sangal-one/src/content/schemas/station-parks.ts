@@ -23,14 +23,10 @@ const stand = z.strictObject({
   }),
 });
 
-const park = z.strictObject({
-  name: text,
-  /** Tile of the districts on which everything of the park stands */
-  tile: text,
-  /** Outline of the gravel, without it the ground stays as measured */
-  gravel: z.array(pair).min(3).optional(),
-  /** Block of stone with a basin and a spout */
-  fountain: z.strictObject({
+const fountain = z.discriminatedUnion('kind', [
+  /** Block of stone with a basin cut into it and a spout */
+  z.strictObject({
+    kind: z.literal('block'),
     at: pair,
     turn,
     length: metres,
@@ -38,6 +34,37 @@ const park = z.strictObject({
     height: metres,
     stone: color,
   }),
+  /** Round basin with a figure that holds a jug in the middle, and jets around its foot */
+  z.strictObject({
+    kind: z.literal('round'),
+    at: pair,
+    turn,
+    radius: metres,
+    height: metres,
+    stone: color,
+    figure: z.strictObject({ height: metres, plinth: metres, color }),
+    jets: z.int().min(1),
+  }),
+  /** Water for a sculpture that another place draws: it runs down and stands around the foot */
+  z.strictObject({
+    kind: z.literal('sculpture'),
+    at: pair,
+    turn,
+    height: metres,
+    /** Half the width and depth of the sculpture at the foot and at the top */
+    foot: pair,
+    top: pair,
+    streams: z.int().min(1),
+  }),
+]);
+
+const park = z.strictObject({
+  name: text,
+  /** Tile of the districts on which everything of the park stands */
+  tile: text,
+  /** Outline of the gravel, without it the ground stays as measured */
+  gravel: z.array(pair).min(3).optional(),
+  fountain,
   /** Striding figure with raised arms */
   statue: z.strictObject({ at: pair, turn, height: metres, bronze: color }).optional(),
   /** High flower beds: middle line and width */
@@ -48,3 +75,7 @@ const park = z.strictObject({
 export const stationParks = z.strictObject({ source: text, stand, parks: z.array(park).min(1) });
 export type StationParksContent = z.infer<typeof stationParks>;
 export type ParkContent = StationParksContent['parks'][number];
+export type FountainContent<Kind extends ParkContent['fountain']['kind']> = Extract<
+  ParkContent['fountain'],
+  { kind: Kind }
+>;

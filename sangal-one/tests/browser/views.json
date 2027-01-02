@@ -98,5 +98,7 @@
     ]
   },
   { "name": "bahnhofpärkli", "x": -407.3, "z": -3, "angle": -3.1, "pitch": 0.02 },
-  { "name": "bahnhofpärkli glace", "x": -407.6, "z": 14.5, "angle": -1.0, "pitch": 0.02 }
+  { "name": "bahnhofpärkli glace", "x": -407.6, "z": 14.5, "angle": -1.0, "pitch": 0.02 },
+  { "name": "kornhausplatz", "x": -449, "z": 150.5, "angle": -0.83, "pitch": 0.02 },
+  { "name": "leonhardspärkli", "x": -652, "z": 367, "angle": -2.6, "pitch": 0.02 }
 ]

@@ -17,13 +17,13 @@ import { createRandom } from '../../src/shared/random';
 import { layGravel } from '../../src/world/places/station-parks/station-parks';
 
 const { parks } = stationParks.parse(content);
-const gap = (a: readonly number[], b: readonly number[]): number =>
-  Math.hypot((a[0] ?? 0) - (b[0] ?? 0), (a[1] ?? 0) - (b[1] ?? 0));
+const gap = (from: readonly number[], to: readonly number[]): number =>
+  Math.hypot((from[0] ?? 0) - (to[0] ?? 0), (from[1] ?? 0) - (to[1] ?? 0));
 
 const crowdAt = (name: string): BusyPlace & { pc: number; phone: number; benches: Bench[] } => {
   const place = people.places.find((each) => each.name === name);
   if (!place?.benches) throw new Error(`${name} has no benches in people.json`);
-  return place as unknown as BusyPlace & { pc: number; phone: number; benches: Bench[] };
+  return { ...place, benches: place.benches };
 };
 
 describe.each(parks)('$name (FR-129)', (park) => {
@@ -36,11 +36,11 @@ describe.each(parks)('$name (FR-129)', (park) => {
       ['gut', 4],
       ['niedrig', 2],
     ] as const) {
-      const { sitting, benches } = planFor(level);
+      const { sitting } = planFor(level);
       expect(sitting.length).toBeGreaterThanOrEqual(least);
       const isTaken = ({ x, z }: { x: number; z: number }) =>
         sitting.some((seat) => Math.hypot(seat.x - x, seat.z - z) < 0.5);
-      expect(benches.filter((bench) => !isTaken(bench)).length).toBeGreaterThan(0);
+      expect(place.benches.filter((bench) => !isTaken(bench)).length).toBeGreaterThan(0);
     }
   });
 
@@ -49,7 +49,7 @@ describe.each(parks)('$name (FR-129)', (park) => {
       park.fountain.at,
       park.stand.at,
       ...(park.statue ? [park.statue.at] : []),
-      ...place.benches,
+      ...place.benches.map(({ x, z }) => [x, z]),
     ];
     for (const [index, thing] of things.entries())
       for (const other of things.slice(index + 1)) expect(gap(thing, other)).toBeGreaterThan(2);
@@ -72,6 +72,10 @@ describe.each(parks)('$name (FR-129)', (park) => {
     expect(levelAt(2)).toBeGreaterThan(levelAt(10));
     expect(levelAt(10)).toBeGreaterThan(0);
     expect(levelAt(25)).toBe(0);
+  });
+
+  it('draws only the benches that no other place draws', () => {
+    expect(planFor('gut').benches.length).toBe(place.benches.filter(({ isBuilt }) => !isBuilt).length);
   });
 
   it('lays its gravel onto its own tile', () => {

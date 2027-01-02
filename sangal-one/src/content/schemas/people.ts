@@ -38,9 +38,12 @@ export const people = z.object({
       glass: z.boolean().optional(),
       /** Circles that stay empty, such as the way to a door */
       clear: z.array(place.extend({ radius: z.number().positive() })).optional(),
-      /** Benches with a fixed place: x, z and direction of view in degrees (0 south, 90 east) */
+      /**
+       * Benches with a fixed place, `turn` is the direction of view in degrees: 0 south, 90 east.
+       * `isBuilt`: another place draws the bench, here are only its people
+       */
       benches: z
-        .array(z.tuple([z.number(), z.number(), z.number()]))
+        .array(place.extend({ turn: z.number(), isBuilt: z.boolean().optional() }))
         .min(2)
         .optional(),
     }),

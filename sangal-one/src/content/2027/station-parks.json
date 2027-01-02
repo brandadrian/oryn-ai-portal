@@ -1,12 +1,27 @@
 {
-  "source": "Places and things of FR-129. Outline, paths and trees of the Bahnhofpärkli: OpenStreetMap. Gravel, high beds, seats, fountain and figure: brochure of the city on the station square, page 23. Where exactly they stand is chosen by eye and still has to be compared with a photo. The ice cream stand is invented.",
+  "source": "Places and things of FR-129. Outlines, paths and trees: OpenStreetMap and the survey. Bahnhofpärkli: gravel, high beds, seats, fountain and figure after the brochure of the city on the station square, page 23; where exactly they stand is chosen by eye and still has to be compared with a photo. Kornhausplatz: the sculpture, its trees and seats are drawn by the station. Leonhardspärkli: round fountain with the girl and her jug after Wikipedia, in the middle of the round path; its size is chosen by eye. The ice cream stand is invented.",
   "stand": {
     "name": "Glace am Brunne",
     "question": "E Glace hole?",
     "goods": [
-      { "key": "J", "text": "Vanille", "kind": "glace", "color": "#f3e2a8" },
-      { "key": "K", "text": "Erdbeer", "kind": "glace", "color": "#e8737f" },
-      { "key": "L", "text": "Pistache", "kind": "glace", "color": "#a9c47f" }
+      {
+        "key": "J",
+        "text": "Vanille",
+        "kind": "glace",
+        "color": "#f3e2a8"
+      },
+      {
+        "key": "K",
+        "text": "Erdbeer",
+        "kind": "glace",
+        "color": "#e8737f"
+      },
+      {
+        "key": "L",
+        "text": "Pistache",
+        "kind": "glace",
+        "color": "#a9c47f"
+      }
     ],
     "sellerLine": "Do isch dini Glace. Hock doch echli ane!",
     "colors": {
@@ -23,11 +38,12 @@
       "name": "Bahnhofpärkli",
       "tile": "-1,2",
       "gravel": [
-        [-409.7, -10.2],
-        [-424.2, 32.4],
-        [-394.1, 16.5]
+        [-409.9, -13.2],
+        [-426.3, 35.1],
+        [-391.9, 16.9]
       ],
       "fountain": {
+        "kind": "block",
         "at": [-404.8, 10.6],
         "turn": 20,
         "length": 2.3,
@@ -35,13 +51,74 @@
         "height": 0.72,
         "stone": "#a8a59b"
       },
-      "statue": { "at": [-409.2, -3.6], "turn": 20, "height": 1.9, "bronze": "#5b5a45" },
+      "statue": {
+        "at": [-409.2, -3.6],
+        "turn": 20,
+        "height": 1.9,
+        "bronze": "#5b5a45"
+      },
       "beds": [
-        { "from": [-403.5, 2.3], "to": [-400.1, 8.3], "width": 1.3 },
-        { "from": [-407.4, 21.0], "to": [-413.2, 24.1], "width": 1.3 },
-        { "from": [-415.9, 14.2], "to": [-417.2, 18.2], "width": 1.2 }
+        {
+          "from": [-403.5, 2.3],
+          "to": [-400.1, 8.3],
+          "width": 1.3
+        },
+        {
+          "from": [-407.4, 21.0],
+          "to": [-413.2, 24.1],
+          "width": 1.3
+        },
+        {
+          "from": [-415.9, 14.2],
+          "to": [-417.2, 18.2],
+          "width": 1.2
+        }
       ],
-      "stand": { "at": [-414.2, 10.6], "turn": 90 }
+      "stand": {
+        "at": [-414.2, 10.6],
+        "turn": 90
+      }
+    },
+    {
+      "name": "Kornhausplatz",
+      "tile": "-1,2",
+      "fountain": {
+        "kind": "sculpture",
+        "at": [-459.3, 141.0],
+        "turn": 28.6,
+        "height": 6.3,
+        "foot": [1.35, 0.9],
+        "top": [0.5, 0.4],
+        "streams": 9
+      },
+      "beds": [],
+      "stand": {
+        "at": [-452.5, 148.5],
+        "turn": 222
+      }
+    },
+    {
+      "name": "Leonhardspärkli",
+      "tile": "-2,3",
+      "fountain": {
+        "kind": "round",
+        "at": [-658.7, 376.1],
+        "turn": 20,
+        "radius": 2.5,
+        "height": 0.55,
+        "stone": "#b0aca0",
+        "figure": {
+          "height": 1.65,
+          "plinth": 1.0,
+          "color": "#c9c3b4"
+        },
+        "jets": 4
+      },
+      "beds": [],
+      "stand": {
+        "at": [-648.6, 382.3],
+        "turn": 237
+      }
     }
   ]
 }

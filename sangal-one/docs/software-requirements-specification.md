@@ -162,6 +162,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). | Should | S-01 | UC-01 |
 | <a id="fr-103"></a>FR-103 | Choose the season | Later, the player chooses spring, summer (default), autumn or winter in the settings. Checks: [detail](#proposed-fr-103). | Could | S-01 | UC-08 |
 | <a id="fr-102"></a>FR-102 | Hungry guest at the sausage stand | A friendly regular at Wurst-Trudi's stand on Marktplatz asks «Hets no Würst?» when the player comes near, and Trudi answers. Checks: [detail](#proposed-fr-102). | Could | S-01 | UC-01 |
+| <a id="fr-104"></a>FR-104 | Mission «Uf a d Olma» | A phone call invites the player to the OLMA, and accepting it switches the event on. Checks: [detail](#proposed-fr-104). | Should | S-01 | UC-09, UC-10 |
 
 ## Non Functional Requirements
 
@@ -446,6 +447,19 @@ Why: Adrian named the four seasons as a possible wish on 2 January 2027.
 | 2 | Spring: blossoms and light green. Summer: as today. Autumn: coloured and fallen leaves, low sun, light haze. Winter: bare trees, snow on ground and roofs, pale light. | One picture per season at the same place |
 | 3 | While the OLMA is chosen it is autumn. After it ends, the chosen season is back. | Browser test |
 | 4 | The speed and memory goals hold in every season ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | Measurement |
+
+### <a id="proposed-fr-104"></a>FR-104 Mission «Uf a d Olma» (detail)
+
+Status: **Proposed**, waits for Adrian's confirmation of the steps. Not built. Decided by Adrian on 2 January 2027: a mission leads to the OLMA, in addition to the choice in the menus ([FR-060](#fr-060)). It needs the OLMA ([FR-064](#proposed-fr-064)), the phone ([FR-069](#fr-069)) and the missions ([FR-071](#fr-071)).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | While no event is chosen, an invented friend calls and asks the player to come to the OLMA. The player accepts or declines. A declined mission stays under «Aufträge». | Browser test |
+| 2 | Accepting switches the event to OLMA, with its autumn look, without reloading the page. The settings show OLMA. | Browser test |
+| 3 | The signpost leads to the south-west entrance. The friend waits there. | Browser test |
+| 4 | Together they taste at 3 stalls of the Kantonalbank Halle and eat a bratwurst without mustard. The mission is then done. | Browser test on PC and phone |
+| 5 | The OLMA stays on after the mission. The player ends it in the settings. | Browser test |
+| 6 | Afterwards the friend points to the pig race ([FR-077](#proposed-fr-077)). | Browser test |
 
 ### <a id="proposed-fr-084"></a>FR-084 The man with the dog
 

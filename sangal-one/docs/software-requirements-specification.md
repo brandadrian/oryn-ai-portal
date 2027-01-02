@@ -914,6 +914,8 @@ Why: Adrian, 2 January 2027: something is always going on at the Grabenhalle. Ev
 
 Sample first: the entrance front with ten people. The rest after Adrian has confirmed the look.
 
+Order of work and test results: [plan-013](plan/plan-013-grabenhalle.md).
+
 ### <a id="proposed-fr-118"></a>FR-118 Walk into buildings (list for later)
 
 Status: **Later**. Adrian, 2 January 2027: the outside is finished first. Nothing is worked out further until then. Each line becomes its own requirement before it is built. Effort: S small, M medium, L large. Sources for the first three: [interiors.md](assets/sources/interiors.md); the others are not researched. All rooms should share the room solution of [plan-007](plan/plan-007-hsg-audimax.md). The university is planned on its own ([FR-073](#proposed-fr-073)).

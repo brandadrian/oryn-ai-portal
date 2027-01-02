@@ -2,6 +2,7 @@
 import { createRandomFor, type Random } from '../../../shared/random';
 import { BuildingKit } from '../../../world/building-kit/building-kit';
 import { FacadeDetail } from '../../../world/building-kit/facade/facade-detail';
+import { createPosterSheet } from '../../../world/building-kit/poster-pictures';
 import { DistanceSwitch } from '../../../world/rendering/distance-switch';
 import { content, measured } from '../core/loaded-data';
 import { game } from '../core/state';
@@ -35,7 +36,11 @@ export function facadeDetail(): void {
 
 export function setup(): void {
   const { signs, trades } = content.oldTownShops;
-  cityKit = new BuildingKit(parts.renderer.rand, { signs, trades, kinds: measured.names.kinds });
+  cityKit = new BuildingKit(
+    parts.renderer.rand,
+    { signs, trades, kinds: measured.names.kinds },
+    createPosterSheet(content.posters, parts.levels.DETAIL.big),
+  );
   detail = new FacadeDetail(parts.levels.DETAIL);
   byDistance = new DistanceSwitch();
 }

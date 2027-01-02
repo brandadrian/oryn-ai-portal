@@ -5,6 +5,7 @@ import { createFacadeMaterials, PlasterPictures, type FacadeMaterials } from './
 import { MotifMaterials } from './motif-materials';
 import { createMural } from './mural-picture';
 import { createPartCatalog, type PartCatalog } from './part-catalog';
+import type { PosterSheet } from './poster-pictures';
 import { SignMaterials } from './sign-materials';
 
 /** Lettering of a shop that is known by name */
@@ -32,13 +33,15 @@ export class BuildingKit {
   readonly signs = new SignMaterials();
   readonly motifs = new MotifMaterials();
   readonly shops: ShopLists;
+  readonly posters: PosterSheet;
   readonly #random: Random;
   readonly #awnings = new Map<number, MeshStandardMaterial>();
   #mural: MeshStandardMaterial | undefined;
 
-  constructor(random: Random, shops: ShopLists) {
+  constructor(random: Random, shops: ShopLists, posters: PosterSheet) {
     this.#random = random;
     this.shops = shops;
+    this.posters = posters;
     this.plasters = new PlasterPictures(random);
     this.materials = createFacadeMaterials(random, this.plasters);
     this.parts = createPartCatalog(this.materials);

@@ -1243,12 +1243,6 @@
       "turn": 0
     },
     {
-      "type": "posterColumn",
-      "x": -441.2,
-      "z": 287.5,
-      "turn": 0
-    },
-    {
       "type": "letterBox",
       "x": -436.5,
       "z": 280.5,
@@ -1359,7 +1353,6 @@
   ],
   "hiddenHouses": ["107576100", "4087332", "145447437"],
   "labels": {
-    "posterColumn": "KULTUR",
     "letterBox": "DIE POST",
     "parkingGarage": "P  Parkgarage Neumarkt"
   }

@@ -16,7 +16,7 @@ import { lowerTrees, paintNeumarktGround } from './ground-paint';
 import { drawGroundFloors, type HeightOnTile } from './ground-floors';
 import { drawRoofBox, drawRoofDetail, drawRoofs } from './roofs';
 import type { DrawProp, PropSite } from './prop-site';
-import { fountain, parkingPavilion, posterColumn, stele, stopPost, type PropLabels } from './square-props';
+import { fountain, parkingPavilion, stele, stopPost, type PropLabels } from './square-props';
 import { seatsAround } from '../../../domain/people/beer-garden';
 import { bicycle, bin, bowlPlanter, cafeTable, letterBox, lightMast, slatBench } from './street-props';
 import { drawAdvertisingBoard, drawLetters } from './wall-signs';
@@ -39,7 +39,6 @@ const createProps = (labels: PropLabels): Record<NeumarktContent['props'][number
   slatBench,
   cafeTable,
   lightMast,
-  posterColumn: posterColumn(labels),
   letterBox: letterBox(labels),
   bin,
   bicycle,

@@ -39,6 +39,17 @@ One column and the two panels of the stop at Marktplatz Bohl, with three invente
 | FR-105 C1 look | Pictures of the column and the stop, PC size, software rendering | Adrian looks at the sample |
 | FR-105 C4 frame rate and memory | Groups `speed` and `memory` on the Mac and the PC | Not tested yet |
 
+## Part C, rest
+
+Fourteen posters. They hang on two columns (Bohl, Neumarkt), in 25 panels at bus stops from St. Leonhard to St. Fiden, at the Olma, at the university and in St. Georgen, in the shelters at Blumenbergplatz, and in about every third window of ordinary shops. The panels stand at the edge of the pavement, calculated from the measured streets, houses, trees and rails.
+
+| Test | How | Result |
+|---|---|---|
+| FR-105 C1, at least twelve | Unit test `posters` counts them | Passed |
+| FR-105 C1 look | Pictures, software rendering | Adrian looks at them and reads the texts |
+| FR-105 C2 | All pictures are drawn from our own shapes | Fulfilled |
+| FR-105 C4 | Groups `speed` and `memory` on the Mac and the PC. All posters share one texture, smaller on weak devices | Not tested yet |
+
 ## Tests of the sample
 
 | Test | How | Result |

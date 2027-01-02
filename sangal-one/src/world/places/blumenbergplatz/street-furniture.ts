@@ -1,5 +1,6 @@
 import type { BlumenbergplatzContent } from '../../../content/schemas/blumenbergplatz';
 import type { Position } from '../../../shared/geometry';
+import { drawPosterFace } from '../../building-kit/poster-pictures';
 import { colorNumber } from '../../building-kit/wall-frame';
 import type { Outline, Pair } from './levels';
 import { DARK, drawMast, drawTube, type StreetSite } from './street-site';
@@ -69,6 +70,21 @@ function drawShelter(site: StreetSite, y: number, [[x, z], [toX, toZ]]: readonly
   body
     .add('cube', 0xa8332c, [length * 0.3, 1.55, -1.08], { size: [1.3, 1.5, 0.05] })
     .add('cube', 0xf0eee4, [-length * 0.25, 1.55, -1.08], { size: [1.2, 1.4, 0.05] });
+  const { posters } = site.tools.kit;
+  const poster = posters.shopWindows[Math.abs(Math.round(x + z)) % posters.shopWindows.length];
+  const along = length * 0.3;
+  const back = -1.08;
+  if (poster)
+    drawPosterFace(site.batch, posters, poster, {
+      at: [
+        middleX + along * Math.cos(turn) + back * Math.sin(turn),
+        y + 1.55,
+        middleZ - along * Math.sin(turn) + back * Math.cos(turn),
+      ],
+      turn,
+      width: 0.98,
+      out: 0.025,
+    });
   for (let seat = -1; seat < 2; seat++)
     site.tools.addObstacle(
       {

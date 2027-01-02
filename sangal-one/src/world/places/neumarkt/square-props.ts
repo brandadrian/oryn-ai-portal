@@ -13,51 +13,10 @@ import {
 
 /** Texts of the things on the square */
 export interface PropLabels {
-  posterColumn: string;
   letterBox: string;
   parkingGarage: string;
   departures: string;
 }
-
-const POSTER_COLORS = ['#d9d3c4', '#b8433a', '#2f5f86', '#e0b84a', '#4b4e52', '#7fa39a'];
-
-export const posterColumn =
-  (labels: PropLabels): DrawProp =>
-  (body, prop, site) => {
-    body.lathe(
-      [
-        [0.66, 0],
-        [0.66, 0.5],
-        [0.58, 0.55],
-        [0.58, 2.9],
-        [0.7, 2.95],
-        [0.7, 3.15],
-        [0, 3.4],
-      ],
-      20,
-      colorNumber('#8d8f8c'),
-    );
-    for (let poster = 0; poster < 12; poster++) {
-      const angle = ((poster % 6) * Math.PI) / 3;
-      const color = POSTER_COLORS[(poster * 5 + (poster > 5 ? 1 : 0)) % 6] ?? '#000000';
-      addCube(
-        body,
-        colorNumber(color),
-        [Math.sin(angle) * 0.56, poster > 5 ? 2.3 : 1.2, Math.cos(angle) * 0.56],
-        [0.58, 1, 0.06, angle],
-      );
-    }
-    const area = site.sheet.addText({
-      text: labels.posterColumn,
-      color: '#2b2d30',
-      textColor: '#ffffff',
-      font: 'sans',
-      width: 0.9,
-      height: 0.2,
-    });
-    drawStandingText(site, prop, area, [3.05, 0.9, 0.2, 0.71]);
-    return 0.7;
-  };
 
 const POST_STEP_M = 1.4;
 

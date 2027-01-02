@@ -21,6 +21,7 @@ import * as multergasse from './city/old-town/multergasse';
 import * as grabenhalle from './city/places/grabenhalle';
 import * as blumenbergplatz from './city/places/blumenbergplatz';
 import * as graben from './city/old-town/graben';
+import * as posters from './city/posters';
 import * as street from './city/street';
 import * as merge from './core/merge';
 import * as districts from './city/districts';
@@ -107,6 +108,7 @@ const IN_ORDER = {
   grabenhalle,
   blumenbergplatz,
   graben,
+  posters,
   street,
   merge,
   districts,

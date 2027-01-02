@@ -1,11 +1,14 @@
 import type { MeshStandardMaterial } from 'three';
-import type { PosterContent, PostersContent } from '../../../content/schemas/posters';
-import { paintTexture, type Context } from '../../rendering/canvas-texture';
-import { createPlacedSurface } from '../../rendering/materials';
+import type { PosterContent, PostersContent } from '../../content/schemas/posters';
+import type { Position } from '../../shared/geometry';
+import { paintTexture, type Context } from '../rendering/canvas-texture';
+import { createPlacedSurface } from '../rendering/materials';
+import type { CityBatch } from './city-batch';
 
 /** The sheet on which the shapes of a poster are drawn */
 const SHEET = { width: 300, height: 430 } as const;
-const PIXELS_PER_UNIT = 1.28;
+/** Pixels for one unit of the sheet */
+const SHARPNESS = { large: 1.28, small: 0.8 } as const;
 /** Pictures in one row of the common texture */
 const COLUMNS = 4;
 
@@ -41,13 +44,16 @@ function paintPoster(context: Context, { title, lines, background, ink, shapes }
 export interface PosterSheet {
   material: MeshStandardMaterial;
   areaOf: (id: string) => PosterArea;
+  /** Posters that hang in the shop windows */
+  shopWindows: readonly string[];
 }
 
-export function createPosterSheet({ posters }: PostersContent): PosterSheet {
+export function createPosterSheet({ posters, shopWindows }: PostersContent, isLarge: boolean): PosterSheet {
+  const sharpness = isLarge ? SHARPNESS.large : SHARPNESS.small;
   const columns = Math.min(COLUMNS, posters.length);
   const rows = Math.ceil(posters.length / COLUMNS);
-  const width = Math.round(SHEET.width * PIXELS_PER_UNIT);
-  const height = Math.round(SHEET.height * PIXELS_PER_UNIT);
+  const width = Math.round(SHEET.width * sharpness);
+  const height = Math.round(SHEET.height * sharpness);
   const picture = paintTexture(columns * width, rows * height, (context) => {
     posters.forEach((poster, i) => {
       context.save();
@@ -55,12 +61,13 @@ export function createPosterSheet({ posters }: PostersContent): PosterSheet {
       context.beginPath();
       context.rect(0, 0, width, height);
       context.clip();
-      context.scale(PIXELS_PER_UNIT, PIXELS_PER_UNIT);
+      context.scale(sharpness, sharpness);
       paintPoster(context, poster);
       context.restore();
     });
   });
   return {
+    shopWindows,
     material: createPlacedSurface(picture),
     areaOf: (id) =>
       posterArea(
@@ -68,4 +75,27 @@ export function createPosterSheet({ posters }: PostersContent): PosterSheet {
         posters.length,
       ),
   };
+}
+
+/** Height of a poster that is one metre wide */
+export const POSTER_HEIGHT = SHEET.height / SHEET.width;
+
+/** One flat poster. `at` is its middle, `turn` the direction it faces and `out` its distance from there. */
+export function drawPosterFace(
+  batch: CityBatch,
+  { material, areaOf }: PosterSheet,
+  id: string,
+  { at: [x, y, z], turn, width, out }: { at: Position; turn: number; width: number; out: number },
+): void {
+  const distance = out + 0.006;
+  const corner = (along: number, up: number): Position => [
+    x + Math.cos(turn) * along * width + Math.sin(turn) * distance,
+    y + up * width * POSTER_HEIGHT,
+    z - Math.sin(turn) * along * width + Math.cos(turn) * distance,
+  ];
+  batch.picture(
+    material,
+    [corner(-0.5, -0.5), corner(0.5, -0.5), corner(0.5, 0.5), corner(-0.5, 0.5)],
+    areaOf(id),
+  );
 }

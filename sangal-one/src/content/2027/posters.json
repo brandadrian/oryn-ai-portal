@@ -127,12 +127,471 @@
           "color": "#f4efe2"
         }
       ]
+    },
+    {
+      "id": "erker",
+      "title": "111 ERKER",
+      "lines": ["Lueg emol ufe!", "St. Galler Altstadt"],
+      "background": "#d9683c",
+      "ink": "#fff4e0",
+      "shapes": [
+        {
+          "path": "M30 90v250h240v-250Z",
+          "color": "#e9c79a"
+        },
+        {
+          "path": "M48 110v62h40v-62ZM212 110v62h40v-62ZM48 230v62h40v-62ZM212 230v62h40v-62Z",
+          "color": "#5b4636"
+        },
+        {
+          "path": "M96 150L150 92L204 150Z",
+          "color": "#7c2f22"
+        },
+        {
+          "path": "M104 150v124h92v-124Z",
+          "color": "#6b3f22"
+        },
+        {
+          "path": "M104 274L196 274L150 334Z",
+          "color": "#4d2c17"
+        },
+        {
+          "path": "M114 164v48h32v-48ZM154 164v48h32v-48Z",
+          "color": "#ffe3a1"
+        },
+        {
+          "path": "M104 222v8h92v-8ZM104 264v8h92v-8ZM104 150v8h92v-8Z",
+          "color": "#c8933f"
+        },
+        {
+          "path": "M117 247A10 10 0 1 0 137 247A10 10 0 1 0 117 247ZM140 247A10 10 0 1 0 160 247A10 10 0 1 0 140 247ZM163 247A10 10 0 1 0 183 247A10 10 0 1 0 163 247Z",
+          "color": "#c8933f"
+        }
+      ]
+    },
+    {
+      "id": "baer",
+      "title": "DÄ BÄR",
+      "lines": ["Het em Gallus Holz brocht", "Sit 1400 Johr im Dienscht"],
+      "background": "#2f5d46",
+      "ink": "#f6ead0",
+      "shapes": [
+        {
+          "path": "M28 220A122 122 0 1 0 272 220A122 122 0 1 0 28 220Z",
+          "color": "#f0cf7a"
+        },
+        {
+          "path": "M86 272A64 60 0 1 0 214 272A64 60 0 1 0 86 272Z",
+          "color": "#5a3a22"
+        },
+        {
+          "path": "M88 140A20 20 0 1 0 128 140A20 20 0 1 0 88 140ZM172 140A20 20 0 1 0 212 140A20 20 0 1 0 172 140Z",
+          "color": "#5a3a22"
+        },
+        {
+          "path": "M98 140A10 10 0 1 0 118 140A10 10 0 1 0 98 140ZM182 140A10 10 0 1 0 202 140A10 10 0 1 0 182 140Z",
+          "color": "#c78d5a"
+        },
+        {
+          "path": "M94 178A56 50 0 1 0 206 178A56 50 0 1 0 94 178Z",
+          "color": "#6b4629"
+        },
+        {
+          "path": "M124 196A26 20 0 1 0 176 196A26 20 0 1 0 124 196Z",
+          "color": "#d9ab77"
+        },
+        {
+          "path": "M140 186A10 7 0 1 0 160 186A10 7 0 1 0 140 186ZM123 166A5 5 0 1 0 133 166A5 5 0 1 0 123 166ZM167 166A5 5 0 1 0 177 166A5 5 0 1 0 167 166Z",
+          "color": "#20140c"
+        },
+        {
+          "path": "M44 240v34h212v-34ZM27 257A17 17 0 1 0 61 257A17 17 0 1 0 27 257ZM239 257A17 17 0 1 0 273 257A17 17 0 1 0 239 257Z",
+          "color": "#9c6a35"
+        },
+        {
+          "path": "M243 257A13 13 0 1 0 269 257A13 13 0 1 0 243 257Z",
+          "color": "#e6c48d"
+        },
+        {
+          "path": "M250 257A6 6 0 1 0 262 257A6 6 0 1 0 250 257Z",
+          "color": "#9c6a35"
+        },
+        {
+          "path": "M82 258A18 24 0 1 0 118 258A18 24 0 1 0 82 258ZM182 258A18 24 0 1 0 218 258A18 24 0 1 0 182 258Z",
+          "color": "#5a3a22"
+        }
+      ]
+    },
+    {
+      "id": "stiftsbibliothek",
+      "title": "PSSST!",
+      "lines": ["Stiftsbibliothek", "Bitte Filzfinke aalegge"],
+      "background": "#f3e6c8",
+      "ink": "#5b2a1c",
+      "shapes": [
+        {
+          "path": "M34 92v252h232v-252Z",
+          "color": "#5b3a22"
+        },
+        {
+          "path": "M46 104v68h208v-68Z",
+          "color": "#2c1a10"
+        },
+        {
+          "path": "M46 184v68h208v-68Z",
+          "color": "#2c1a10"
+        },
+        {
+          "path": "M46 264v68h208v-68Z",
+          "color": "#2c1a10"
+        },
+        {
+          "path": "M50 130v42h12v-42ZM136 119v53h20v-53ZM226 130v42h19v-42ZM86 199v53h13v-53ZM177 210v42h12v-42ZM125 290v42h14v-42ZM212 279v53h13v-53Z",
+          "color": "#a33b2c"
+        },
+        {
+          "path": "M85 130v42h17v-42ZM178 119v53h16v-53ZM123 199v53h18v-53ZM212 210v42h17v-42ZM65 279v53h20v-53ZM155 290v42h19v-42Z",
+          "color": "#2f5f86"
+        },
+        {
+          "path": "M121 130v42h13v-42ZM212 119v53h12v-53ZM69 210v42h15v-42ZM161 199v53h14v-53ZM107 279v53h16v-53ZM195 290v42h15v-42Z",
+          "color": "#d9a441"
+        },
+        {
+          "path": "M64 119v53h19v-53ZM158 130v42h18v-42ZM101 210v42h20v-42ZM191 199v53h19v-53ZM50 290v42h13v-42ZM141 279v53h12v-53ZM227 290v42h20v-42Z",
+          "color": "#4d7a52"
+        },
+        {
+          "path": "M104 119v53h15v-53ZM196 130v42h14v-42ZM50 199v53h17v-53ZM143 210v42h16v-42ZM231 199v53h15v-53ZM87 290v42h18v-42ZM176 279v53h17v-53Z",
+          "color": "#7a4a6b"
+        }
+      ]
+    },
+    {
+      "id": "saentis",
+      "title": "SÄNTIS",
+      "lines": ["Hüt sichtbar.", "Vilicht."],
+      "background": "#f4b183",
+      "ink": "#3c2a4d",
+      "shapes": [
+        {
+          "path": "M182 142A34 34 0 1 0 250 142A34 34 0 1 0 182 142Z",
+          "color": "#fff0c4"
+        },
+        {
+          "path": "M0 290L60 206L96 232L158 124L214 214L244 188L300 262L300 350L0 350Z",
+          "color": "#6d5f8d"
+        },
+        {
+          "path": "M158 124L186 170L170 164L158 184L146 164L132 170Z",
+          "color": "#ffffff"
+        },
+        {
+          "path": "M155 92v36h6v-36Z",
+          "color": "#3c2a4d"
+        },
+        {
+          "path": "M0 300L80 264L170 300L240 272L300 296L300 350L0 350Z",
+          "color": "#41406b"
+        },
+        {
+          "path": "M0 330L110 306L210 334L300 314L300 350L0 350Z",
+          "color": "#2b2c4f"
+        }
+      ]
+    },
+    {
+      "id": "muehlegg",
+      "title": "MÜHLEGGBAHN",
+      "lines": ["Grad ufe.", "Grad abe."],
+      "background": "#3e7d4c",
+      "ink": "#ffffff",
+      "shapes": [
+        {
+          "path": "M0 350L300 120L300 350Z",
+          "color": "#26533a"
+        },
+        {
+          "path": "M0 336L300 106L300 122L0 352Z",
+          "color": "#c9b28a"
+        },
+        {
+          "path": "M86 188L206 188L206 262L86 262Z",
+          "color": "#c8382f"
+        },
+        {
+          "path": "M98 262L206 262L206 178L194 188Z",
+          "color": "#a82b24"
+        },
+        {
+          "path": "M96 198v34h28v-34ZM132 198v34h28v-34ZM168 198v34h28v-34Z",
+          "color": "#dff1f5"
+        },
+        {
+          "path": "M80 180v10h132v-10Z",
+          "color": "#f4efe2"
+        },
+        {
+          "path": "M101 266A11 11 0 1 0 123 266A11 11 0 1 0 101 266ZM171 256A11 11 0 1 0 193 256A11 11 0 1 0 171 256Z",
+          "color": "#1c1c1c"
+        }
+      ]
+    },
+    {
+      "id": "kinderfest",
+      "title": "KINDERFEST",
+      "lines": ["Findet statt,", "wenns schön isch"],
+      "background": "#8fd0ee",
+      "ink": "#1b3c5a",
+      "shapes": [
+        {
+          "path": "M110 150A40 40 0 1 0 190 150A40 40 0 1 0 110 150Z",
+          "color": "#ffd24a"
+        },
+        {
+          "path": "M20 96L44 96L32 122ZM110 100.3L134 100.3L122 126.3ZM200 88.3L224 88.3L212 114.3Z",
+          "color": "#d8402b"
+        },
+        {
+          "path": "M50 103.8L74 103.8L62 129.8ZM140 91.6L164 91.6L152 117.6ZM230 96.2L254 96.2L242 122.2Z",
+          "color": "#f2b632"
+        },
+        {
+          "path": "M80 105.7L104 105.7L92 131.7ZM170 86.2L194 86.2L182 112.2ZM260 103.9L284 103.9L272 129.9Z",
+          "color": "#2f7fb0"
+        },
+        {
+          "path": "M0 300v50h300v-50Z",
+          "color": "#63a95a"
+        },
+        {
+          "path": "M50 246L28 316L72 316ZM100 246L78 316L122 316ZM150 246L128 316L172 316ZM200 246L178 316L222 316ZM250 246L228 316L272 316Z",
+          "color": "#ffffff"
+        },
+        {
+          "path": "M35 236A15 15 0 1 0 65 236A15 15 0 1 0 35 236ZM85 236A15 15 0 1 0 115 236A15 15 0 1 0 85 236ZM135 236A15 15 0 1 0 165 236A15 15 0 1 0 135 236ZM185 236A15 15 0 1 0 215 236A15 15 0 1 0 185 236ZM235 236A15 15 0 1 0 265 236A15 15 0 1 0 235 236Z",
+          "color": "#f0c39b"
+        },
+        {
+          "path": "M33 226A17 9 0 1 0 67 226A17 9 0 1 0 33 226ZM83 226A17 9 0 1 0 117 226A17 9 0 1 0 83 226ZM133 226A17 9 0 1 0 167 226A17 9 0 1 0 133 226ZM183 226A17 9 0 1 0 217 226A17 9 0 1 0 183 226ZM233 226A17 9 0 1 0 267 226A17 9 0 1 0 233 226Z",
+          "color": "#6b4327"
+        },
+        {
+          "path": "M68 270A7 7 0 1 0 82 270A7 7 0 1 0 68 270ZM118 270A7 7 0 1 0 132 270A7 7 0 1 0 118 270ZM168 270A7 7 0 1 0 182 270A7 7 0 1 0 168 270ZM218 270A7 7 0 1 0 232 270A7 7 0 1 0 218 270Z",
+          "color": "#d8402b"
+        }
+      ]
+    },
+    {
+      "id": "espenmoos",
+      "title": "ESPENMOOS",
+      "lines": ["Mir sind am Samschtig do.", "Und du?"],
+      "background": "#1f7a3d",
+      "ink": "#ffffff",
+      "shapes": [
+        {
+          "path": "M24 96v248h252v-248Z",
+          "color": "#2c9550"
+        },
+        {
+          "path": "M24 96v248h36v-248ZM96 96v248h36v-248ZM168 96v248h36v-248ZM240 96v248h36v-248Z",
+          "color": "#268746"
+        },
+        {
+          "path": "M70 104v6h160v-6ZM70 104v96h6v-96ZM224 104v96h6v-96Z",
+          "color": "#ffffff"
+        },
+        {
+          "path": "M90 110v86h2v-86ZM110 110v86h2v-86ZM130 110v86h2v-86ZM150 110v86h2v-86ZM170 110v86h2v-86ZM190 110v86h2v-86ZM210 110v86h2v-86ZM76 126v2h148v-2ZM76 146v2h148v-2ZM76 166v2h148v-2ZM76 186v2h148v-2Z",
+          "color": "#cfe8d6"
+        },
+        {
+          "path": "M96 266A54 54 0 1 0 204 266A54 54 0 1 0 96 266Z",
+          "color": "#ffffff"
+        },
+        {
+          "path": "M150 244L171 259L163 284L137 284L129 259Z",
+          "color": "#1c1c1c"
+        },
+        {
+          "path": "M138 213L162 213L150 226ZM201 248L203 272L190 262ZM99 248L97 272L110 262ZM170 316L186 306L176 298ZM130 316L114 306L124 298Z",
+          "color": "#1c1c1c"
+        }
+      ]
+    },
+    {
+      "id": "olma",
+      "title": "OLMA",
+      "lines": ["D Säuli laufed.", "Mir au, aber spöter."],
+      "background": "#f7d7d0",
+      "ink": "#8d2130",
+      "shapes": [
+        {
+          "path": "M54 222A92 64 0 1 0 238 222A92 64 0 1 0 54 222Z",
+          "color": "#ef9a94"
+        },
+        {
+          "path": "M192 202A44 40 0 1 0 280 202A44 40 0 1 0 192 202Z",
+          "color": "#f2aba4"
+        },
+        {
+          "path": "M214 176L206 142L236 164ZM246 164L266 140L266 176Z",
+          "color": "#e0807b"
+        },
+        {
+          "path": "M236 212A20 15 0 1 0 276 212A20 15 0 1 0 236 212Z",
+          "color": "#e0807b"
+        },
+        {
+          "path": "M246 212A4 5 0 1 0 254 212A4 5 0 1 0 246 212ZM258 212A4 5 0 1 0 266 212A4 5 0 1 0 258 212ZM228 194A4 4 0 1 0 236 194A4 4 0 1 0 228 194Z",
+          "color": "#5a2026"
+        },
+        {
+          "path": "M84 266L104 272L84 330L66 322ZM116 276L136 276L150 328L132 334ZM170 276L192 270L190 332L172 332ZM204 262L222 254L246 310L230 318Z",
+          "color": "#e58a84"
+        },
+        {
+          "path": "M56 210Q28 200 34 180Q42 164 52 178Q58 192 42 190L42 182Q34 196 60 200Z",
+          "color": "#e0807b"
+        },
+        {
+          "path": "M110 160v104h56v-104Z",
+          "color": "#ffffff"
+        },
+        {
+          "path": "M132 186L142 180L142 240L132 240Z",
+          "color": "#8d2130"
+        }
+      ]
+    },
+    {
+      "id": "wochenmarkt",
+      "title": "WUCHEMÄRT",
+      "lines": ["Rüebli, Chäs und Tratsch", "Uf em Marktplatz"],
+      "background": "#f4efe2",
+      "ink": "#2f5d2f",
+      "shapes": [
+        {
+          "path": "M40 100L60 100L60 146L40 146ZM80 100L100 100L100 146L80 146ZM120 100L140 100L140 146L120 146ZM160 100L180 100L180 146L160 146ZM200 100L220 100L220 146L200 146ZM240 100L260 100L260 146L240 146Z",
+          "color": "#c8382f"
+        },
+        {
+          "path": "M60 100L80 100L80 146L60 146ZM100 100L120 100L120 146L100 146ZM140 100L160 100L160 146L140 146ZM180 100L200 100L200 146L180 146ZM220 100L240 100L240 146L220 146Z",
+          "color": "#ffffff"
+        },
+        {
+          "path": "M44 146v180h8v-180ZM248 146v180h8v-180Z",
+          "color": "#7a5230"
+        },
+        {
+          "path": "M30 262v70h240v-70Z",
+          "color": "#9c6a35"
+        },
+        {
+          "path": "M30 262v8h240v-8ZM30 296v5h240v-5Z",
+          "color": "#7a5230"
+        },
+        {
+          "path": "M58 262L66 204L74 262ZM78 262L88 200L96 262ZM98 262L106 208L114 262Z",
+          "color": "#ef7d22"
+        },
+        {
+          "path": "M66 210L56 186L66 196L70 182L74 198ZM88 206L78 180L88 192L94 178L96 196Z",
+          "color": "#3f8a3f"
+        },
+        {
+          "path": "M126 262A42 42 0 0 1 210 262Z",
+          "color": "#f2c645"
+        },
+        {
+          "path": "M144 246A6 6 0 1 0 156 246A6 6 0 1 0 144 246ZM166 236A8 8 0 1 0 182 236A8 8 0 1 0 166 236ZM183 252A5 5 0 1 0 193 252A5 5 0 1 0 183 252Z",
+          "color": "#d9a52c"
+        },
+        {
+          "path": "M209 248A15 15 0 1 0 239 248A15 15 0 1 0 209 248ZM231 250A13 13 0 1 0 257 250A13 13 0 1 0 231 250Z",
+          "color": "#c8382f"
+        }
+      ]
+    },
+    {
+      "id": "sitter",
+      "title": "SITTER",
+      "lines": ["Chalti Füess,", "warmi Herze"],
+      "background": "#f2c14e",
+      "ink": "#16404a",
+      "shapes": [
+        {
+          "path": "M0 210L70 160L150 200L230 150L300 196L300 350L0 350Z",
+          "color": "#6fa05a"
+        },
+        {
+          "path": "M0 196v154h300v-154Z",
+          "color": "#b8a78a"
+        },
+        {
+          "path": "M20 350V246A20 20 0 0 1 60 246V350ZM74 350V246A20 20 0 0 1 114 246V350ZM128 350V246A20 20 0 0 1 168 246V350ZM182 350V246A20 20 0 0 1 222 246V350ZM236 350V246A20 20 0 0 1 276 246V350Z",
+          "color": "#6fa05a"
+        },
+        {
+          "path": "M0 190v10h300v-10Z",
+          "color": "#8d7c60"
+        },
+        {
+          "path": "M70 164v24h150v-24Z",
+          "color": "#c8382f"
+        },
+        {
+          "path": "M78 169v9h16v-9ZM102 169v9h16v-9ZM126 169v9h16v-9ZM150 169v9h16v-9ZM174 169v9h16v-9ZM198 169v9h16v-9Z",
+          "color": "#e9f4f6"
+        },
+        {
+          "path": "M0 306Q50 292 100 306T200 306T300 306V350H0Z",
+          "color": "#2b8aa6"
+        },
+        {
+          "path": "M0 326Q50 314 100 326T200 326T300 326V332Q250 320 200 332T100 332T0 332Z",
+          "color": "#bfe6ee"
+        }
+      ]
+    },
+    {
+      "id": "nebel",
+      "title": "NEBEL",
+      "lines": ["Obe isch schön.", "Nimm de Bus."],
+      "background": "#f7d774",
+      "ink": "#3a4650",
+      "shapes": [
+        {
+          "path": "M104 152A46 46 0 1 0 196 152A46 46 0 1 0 104 152Z",
+          "color": "#fff6d8"
+        },
+        {
+          "path": "M0 236L70 176L130 222L210 164L300 230L300 350L0 350Z",
+          "color": "#5f8f63"
+        },
+        {
+          "path": "M-30 262A70 26 0 1 0 110 262A70 26 0 1 0 -30 262ZM60 256A80 28 0 1 0 220 256A80 28 0 1 0 60 256ZM170 262A80 28 0 1 0 330 262A80 28 0 1 0 170 262ZM0 262v88h300v-88Z",
+          "color": "#e8edf0"
+        },
+        {
+          "path": "M-10 300A80 20 0 1 0 150 300A80 20 0 1 0 -10 300ZM110 306A100 22 0 1 0 310 306A100 22 0 1 0 110 306ZM0 306v44h300v-44Z",
+          "color": "#cdd6dc"
+        },
+        {
+          "path": "M96 262L96 216L102 196L108 216L108 262ZM124 262L124 216L130 196L136 216L136 262Z",
+          "color": "#3a4650"
+        }
+      ]
     }
   ],
   "columns": [
     {
       "at": [-12, -198.4],
       "posters": ["bratwurst", "drei-weieren", "spitze"]
+    },
+    {
+      "at": [-441.2, 287.5],
+      "posters": ["sitter", "stiftsbibliothek", "wochenmarkt"]
     }
   ],
   "panels": [
@@ -143,6 +602,114 @@
     {
       "at": [-1.1, -206.6, 1.3],
       "posters": ["spitze", "bratwurst"]
+    },
+    {
+      "at": [235.1, -210.2, 1.6],
+      "posters": ["kinderfest", "spitze"]
+    },
+    {
+      "at": [319.1, -199.6, 1.51],
+      "posters": ["kinderfest", "muehlegg"]
+    },
+    {
+      "at": [588.5, -370.5, 2.11],
+      "posters": ["stiftsbibliothek", "sitter"]
+    },
+    {
+      "at": [618.6, -375.1, 2.11],
+      "posters": ["saentis", "erker"]
+    },
+    {
+      "at": [860.2, -542.0, 2.13],
+      "posters": ["muehlegg", "kinderfest"]
+    },
+    {
+      "at": [842.9, -517.8, 2.13],
+      "posters": ["kinderfest", "nebel"]
+    },
+    {
+      "at": [1103.1, -675.6, 1.89],
+      "posters": ["espenmoos", "baer"]
+    },
+    {
+      "at": [-745.5, 403.0, -0.69],
+      "posters": ["olma", "espenmoos"]
+    },
+    {
+      "at": [-668.9, 345.6, -0.98],
+      "posters": ["wochenmarkt", "bratwurst"]
+    },
+    {
+      "at": [-977.5, 345.4, 1.2],
+      "posters": ["sitter", "stiftsbibliothek"]
+    },
+    {
+      "at": [345.6, -794.6, 2.4],
+      "posters": ["olma", "wochenmarkt"]
+    },
+    {
+      "at": [380.7, -817.1, 2.4],
+      "posters": ["olma", "drei-weieren"]
+    },
+    {
+      "at": [186.3, -604.0, 2.5],
+      "posters": ["bratwurst", "saentis"]
+    },
+    {
+      "at": [79.0, -926.5, 2.89],
+      "posters": ["stiftsbibliothek", "wochenmarkt"]
+    },
+    {
+      "at": [91.7, -937.3, 2.89],
+      "posters": ["stiftsbibliothek", "spitze"]
+    },
+    {
+      "at": [13.2, -806.3, -0.49],
+      "posters": ["baer", "muehlegg"]
+    },
+    {
+      "at": [-153.9, -437.6, 2.77],
+      "posters": ["nebel", "sitter"]
+    },
+    {
+      "at": [-378.7, 259.4, 0.25],
+      "posters": ["saentis", "erker"]
+    },
+    {
+      "at": [-540.3, 563.5, -0.63],
+      "posters": ["muehlegg", "kinderfest"]
+    },
+    {
+      "at": [350.0, -54.1, 2.3],
+      "posters": ["kinderfest", "nebel"]
+    },
+    {
+      "at": [200.0, 557.5, -1.57],
+      "posters": ["muehlegg", "baer"]
+    },
+    {
+      "at": [318.4, 684.8, -2.72],
+      "posters": ["olma", "espenmoos"]
+    },
+    {
+      "at": [380.7, 863.1, -2.82],
+      "posters": ["drei-weieren", "bratwurst"]
     }
+  ],
+  "shopWindows": [
+    "bratwurst",
+    "drei-weieren",
+    "spitze",
+    "erker",
+    "baer",
+    "stiftsbibliothek",
+    "saentis",
+    "muehlegg",
+    "kinderfest",
+    "espenmoos",
+    "olma",
+    "wochenmarkt",
+    "sitter",
+    "nebel"
   ]
 }

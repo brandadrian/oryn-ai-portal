@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import content from '../../src/content/2027/posters.json';
 import { schemas } from '../../src/content/schemas';
-import { posterArea } from '../../src/world/city/furniture/poster-pictures';
+import { posterArea } from '../../src/world/building-kit/poster-pictures';
 
 const schema = schemas.posters;
 const sample = schema.parse(content);

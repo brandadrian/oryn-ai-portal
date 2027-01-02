@@ -96,7 +96,6 @@ export const neumarkt = z.strictObject({
         'letterBox',
         'lightMast',
         'parkingPavilion',
-        'posterColumn',
         'slatBench',
         'stele',
         'stopPost',
@@ -113,7 +112,7 @@ export const neumarkt = z.strictObject({
   ),
   hiddenHouses: z.array(text),
   /** Texts on the things of the square */
-  labels: z.strictObject({ posterColumn: text, letterBox: text, parkingGarage: text, departures: text }),
+  labels: z.strictObject({ letterBox: text, parkingGarage: text, departures: text }),
 });
 
 export type NeumarktContent = z.infer<typeof neumarkt>;

@@ -24,6 +24,7 @@ export interface Parts {
   grabenhalle: typeof import('./city/places/grabenhalle');
   blumenbergplatz: typeof import('./city/places/blumenbergplatz');
   graben: typeof import('./city/old-town/graben');
+  posters: typeof import('./city/posters');
   street: typeof import('./city/street');
   merge: typeof import('./core/merge');
   districts: typeof import('./city/districts');

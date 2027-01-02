@@ -1,4 +1,7 @@
 import { Color, type Material } from 'three';
+import { createRandomFor } from '../../../shared/random';
+import { drawPosterFace, POSTER_HEIGHT } from '../poster-pictures';
+import type { Span } from '../wall-frame';
 import { pickOne, STONE_COLORS } from '../house-style';
 import { drawWall, type FacadeSite } from './facade-site';
 import { drawOwnAwning, drawShopAwning } from './shop-awnings';
@@ -9,6 +12,8 @@ const BOARD_COLOR = '#34383a';
 const BRACKET_COLOR = 0x26282a;
 const HANDLE_COLOR = 0xcbb886;
 const FRAME_COLORS = [0x2b2a28, 0x4b3a2b, 0x36423c, 0x5b5348];
+/** Posters in the shop windows: how many windows have one, its width and its distance from the wall */
+const POSTER = { share: 0.3, width: 0.52, out: 0.04 } as const;
 /** Distance of the letters from the wall */
 const LETTERS_OUT_M = 0.256;
 
@@ -77,12 +82,31 @@ function drawBay(shop: ShopSite, bay: number, display: Material): void {
   const low = isDoor ? 0.06 : 0.5;
   const picture = [Math.max(0.5, width / 3.2), 1] as const;
   frame.face(display, [middle - width / 2, middle + width / 2], [low, top], 0.03, picture);
-  if (!isDoor) frame.part('part', [middle, 0.05, 0.07], [width, 0.9, 0.14], pier);
+  if (!isDoor) {
+    frame.part('part', [middle, 0.05, 0.07], [width, 0.9, 0.14], pier);
+    drawWindowPoster(shop, [middle, width], [low, top]);
+  }
   frame.part('part', [middle, top, 0.06], [width, 0.09, 0.1], frameColor);
   frame.part('part', [middle, low + 0.03, 0.06], [width, 0.06, 0.1], frameColor);
   for (const post of isDoor ? [-0.5, -0.17, 0.17, 0.5] : [-0.5, 0, 0.5])
     frame.part('part', [middle + post * width, (low + top) / 2, 0.06], [0.07, top - low, 0.1], frameColor);
   if (isDoor) frame.part('part', [middle + 0.1 * width, 1.1, 0.12], [0.04, 0.5, 0.05], HANDLE_COLOR);
+}
+
+/** Some windows have a poster inside. They do not take numbers from the sequence that all facades share. */
+function drawWindowPoster({ frame, kit }: ShopSite, [middle, width]: Span, [low, top]: Span): void {
+  const { shopWindows } = kit.posters;
+  const [x, y, z] = frame.at(middle, low);
+  const random = createRandomFor(x * 97 + z * 89);
+  const poster = pickOne(shopWindows, random);
+  if (!poster || random() > POSTER.share || width < POSTER.width * 2.6 || top - low < 1.1) return;
+  const [posterX, , posterZ] = frame.at(middle + (random() < 0.5 ? -0.25 : 0.25) * width, low);
+  drawPosterFace(frame.batch, kit.posters, poster, {
+    at: [posterX, y + 0.14 + (POSTER.width * POSTER_HEIGHT) / 2, posterZ],
+    turn: frame.turn,
+    width: POSTER.width,
+    out: POSTER.out,
+  });
 }
 
 function drawBoard(shop: ShopSite): void {

@@ -18,6 +18,7 @@ import {
   drawFurniture,
   type FurnitureLook,
 } from '../../../world/vehicles/street-furniture';
+import { addTileSigns } from '../city/signs';
 import { content } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
@@ -202,6 +203,7 @@ function furnish(tile: FurnishedTile, parent: Group, world: FurnitureWorld, look
   cars.forEach((car, i) => tile.trunks.push(...obstacleOf(car, shapes[i])));
   prepareParkedModels(group, shapes);
   tile.life = { group, lamps, cars };
+  addTileSigns(tile, group);
   parent.add(group);
   // The obstacles are collected again, now with these
   districts().near = '';

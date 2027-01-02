@@ -1,0 +1,158 @@
+{
+  "source": "Places: posts as drawn before, junction after a photo, via from OpenStreetMap (ODbL) by tools/build_signs.py",
+  "destinations": {
+    "Kloster": [-40, 170],
+    "Bahnhof": [-495, 150],
+    "Spisergasse": [90, -25],
+    "Museen": [340, -360],
+    "Drei Weieren": [770, 342],
+    "Universität": [-163, -770],
+    "Stadion": [-5320, 1890],
+    "OpenAir": [-3382, 231]
+  },
+  "posts": [
+    {
+      "at": [-67.4, -176.6],
+      "boards": [
+        {
+          "to": "Bahnhof",
+          "via": [-114.4, -152.0]
+        },
+        {
+          "to": "Kloster",
+          "via": [-53.2, -140.0]
+        },
+        {
+          "to": "Spisergasse",
+          "via": [-53.2, -140.0]
+        },
+        {
+          "to": "Drei Weieren",
+          "via": [-35.2, -192.9]
+        },
+        {
+          "to": "Museen",
+          "via": [-35.2, -192.9]
+        },
+        {
+          "to": "Universität",
+          "via": [-75.3, -208.0]
+        },
+        {
+          "to": "Stadion",
+          "via": [-114.4, -152.0]
+        },
+        {
+          "to": "OpenAir",
+          "via": [-114.4, -152.0]
+        }
+      ]
+    },
+    {
+      "at": [-57.2, -196.4],
+      "boards": [
+        {
+          "to": "Bahnhof",
+          "via": [-87.0, -192.7]
+        },
+        {
+          "to": "Kloster",
+          "via": [-53.2, -140.0]
+        },
+        {
+          "to": "Spisergasse",
+          "via": [-53.2, -140.0]
+        },
+        {
+          "to": "Drei Weieren",
+          "via": [-20.7, -193.5]
+        },
+        {
+          "to": "Museen",
+          "via": [-20.8, -213.2]
+        },
+        {
+          "to": "Universität",
+          "via": [-84.4, -216.3]
+        }
+      ]
+    },
+    {
+      "at": [18.6, -199.8],
+      "boards": [
+        {
+          "to": "Bahnhof",
+          "via": [-20.7, -193.5]
+        },
+        {
+          "to": "Kloster",
+          "via": [21.0, -167.7]
+        },
+        {
+          "to": "Spisergasse",
+          "via": [21.0, -167.7]
+        },
+        {
+          "to": "Drei Weieren",
+          "via": [64.0, -179.5]
+        },
+        {
+          "to": "Museen",
+          "via": [64.0, -179.5]
+        },
+        {
+          "to": "Universität",
+          "via": [-20.7, -193.5]
+        }
+      ]
+    }
+  ],
+  "gantries": [
+    {
+      "at": [-1000, 312],
+      "heading": [-0.96, 0.28],
+      "panels": [
+        {
+          "kind": "main",
+          "lines": ["Altstätten", "Appenzell"],
+          "extra": ["Eidgenössische Gerichte", "Sporthalle Kreuzbleiche"]
+        },
+        {
+          "kind": "main",
+          "lines": ["Gossau", "Herisau"],
+          "route": "7"
+        },
+        {
+          "kind": "motorway",
+          "lines": []
+        }
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "at": [-150, -172],
+      "text": "Marktplatz"
+    },
+    {
+      "at": [25, -228],
+      "text": "Bohl"
+    },
+    {
+      "at": [-82, -128],
+      "text": "Neugasse"
+    },
+    {
+      "at": [-40, -92],
+      "text": "Marktgasse"
+    },
+    {
+      "at": [-26, -300],
+      "text": "Goliathgasse"
+    },
+    {
+      "at": [45, -42],
+      "text": "Spisergasse"
+    }
+  ]
+}

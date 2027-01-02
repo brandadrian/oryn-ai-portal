@@ -10,6 +10,7 @@ import type { MenusContent } from '../content/schemas/menus';
 import type { ModelsContent } from '../content/schemas/models';
 import type { StartContent } from '../content/schemas/start';
 import type { SoundsContent } from '../content/schemas/sounds';
+import type { SignsContent } from '../content/schemas/signs';
 import type { SouthContent } from '../content/schemas/south';
 import type { StadiumContent } from '../content/schemas/stadium';
 import type { RadioContent } from '../content/schemas/radio';
@@ -82,6 +83,7 @@ export interface YearContent {
   models?: ModelsContent;
   mustard?: MustardContent;
   sounds?: SoundsContent;
+  signs?: SignsContent;
   south?: SouthContent;
   dreiweieren?: DreiweierenContent;
   stadium?: StadiumContent;

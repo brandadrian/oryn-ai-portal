@@ -86,11 +86,14 @@ const distanceToSegment = (x: number, z: number, from: Point, to: Point): number
   return Math.hypot(x - from.x - dx * share, z - from.z - dz * share);
 };
 
-const isOnCarriageway = (x: number, z: number, way: Way): boolean =>
+const isCloserThan = (x: number, z: number, way: Way, distance: number): boolean =>
   way.points.some((point, i) => {
     const next = way.points[i + 1];
-    return next !== undefined && distanceToSegment(x, z, point, next) < way.half - 0.05;
+    return next !== undefined && distanceToSegment(x, z, point, next) < distance;
   });
+
+/** On the inside of a sharp bend a strip would fold over itself and end up closer to its street than meant */
+const FOLD_SHARE = 0.97;
 
 /** Offset to the right of the middle and height above the ground, of both edges of a strip */
 type Section = readonly [fromOffset: number, fromLift: number, toOffset: number, toLift: number];
@@ -110,7 +113,13 @@ class StripBuilder {
   }
 
   /** The piece of a strip between the points `i` and `i + 1`, left out where `isHidden` says so. */
-  piece(way: Way, i: number, color: string, section: Section, isHidden?: (x: number, z: number) => boolean) {
+  piece(
+    way: Way,
+    i: number,
+    color: string,
+    section: Section,
+    isHidden?: (x: number, z: number, offset: number) => boolean,
+  ) {
     const [from, to] = [way.points[i], way.points[i + 1]];
     const [fromSide, toSide] = [way.sides[i], way.sides[i + 1]];
     if (!from || !to || !fromSide || !toSide) return;
@@ -120,7 +129,7 @@ class StripBuilder {
       (from.x + to.x + (fromSide.x + toSide.x) * middle) / 2,
       (from.z + to.z + (fromSide.z + toSide.z) * middle) / 2,
     ];
-    if (this.world.isLeftOut(x, z) || isHidden?.(x, z)) return;
+    if (this.world.isLeftOut(x, z) || isHidden?.(x, z, Math.abs(middle))) return;
     const corner = (point: Point, side: Point, offset: number, lift: number) =>
       [point.x + side.x * offset, point.z + side.z * offset, lift] as const;
     this.add(color, [
@@ -144,7 +153,9 @@ function drawCarriageway(builder: StripBuilder, way: Way): void {
 
 /** Kerbs and sidewalks stop where another street begins. */
 function drawEdges(builder: StripBuilder, way: Way, others: readonly Way[]): void {
-  const isHidden = (x: number, z: number) => others.some((other) => isOnCarriageway(x, z, other));
+  const isHidden = (x: number, z: number, offset: number) =>
+    isCloserThan(x, z, way, offset * FOLD_SHARE) ||
+    others.some((other) => isCloserThan(x, z, other, other.half - 0.05));
   const inner = way.half + KERB.width;
   const outer = way.half + SIDEWALK.width;
   for (const side of [-1, 1])

@@ -157,14 +157,13 @@ export class DistrictView {
   detail(tile: TileView, distance: number, moment: Moment): boolean {
     const { range, now } = moment;
     this.#detailGround(tile, distance, moment);
-    const hasNewStreets = this.#detailStreets(tile, distance, now);
     if (tile.leaves) {
       this.#tools.treeReach.value = range.tree;
       tile.leaves.near.visible = tile.leaves.stem.visible = distance < range.tree;
       // The middle of a tile is further than its border, so look ahead before the far crowns are left out
       tile.leaves.far.visible = distance > range.tree - TREE_OVERLAP_M - this.#tools.districts.tile * 1.5;
     }
-    let hasNewHouses = hasNewStreets;
+    let hasNewHouses = false;
     for (const [index, quarter] of tile.quarters.entries()) {
       const away = distanceToQuarter(quarter, moment.player, this.#tools.districts.tile / 4);
       const isWanted = away < range.fine && !quarter.kit && now > this.#busyUntil;
@@ -174,7 +173,9 @@ export class DistrictView {
         hasNewHouses = true;
       } else if (away > range.rough) this.#dropQuarter(quarter);
     }
-    return hasNewHouses;
+    // After the houses, so that their doors and shutters do not have to wait for the streets
+    const hasNewStreets = this.#detailStreets(tile, distance, now);
+    return hasNewHouses || hasNewStreets;
   }
 
   #detailGround(tile: TileView, distance: number, { now, groundPx }: Moment): void {

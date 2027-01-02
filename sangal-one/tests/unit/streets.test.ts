@@ -56,6 +56,19 @@ describe('streets with kerbs', () => {
     expect(kerbs.filter(([x, z]) => Math.abs(x - 20) < 1 && Math.abs(z) < 1)).toEqual([]);
   });
 
+  it('does not fold the kerb over itself in a sharp bend', () => {
+    const hook = [
+      { x: 0, z: -20 },
+      { x: 0, z: 0 },
+      { x: 2.5, z: 0.3 },
+      { x: 40, z: 0.3 },
+    ];
+    const kerbs = cornersOf(buildStreetStrips([street(hook)], flat).get(KERB) ?? []);
+    // No kerb on the carriageway of its own street
+    expect(kerbs.filter(([x, z]) => x > 6 && Math.abs(z - 0.3) < 2)).toEqual([]);
+    expect(kerbs.filter(([x, z]) => z < -6 && Math.abs(x) < 2)).toEqual([]);
+  });
+
   it('gives paths no kerbs and leaves out places with their own ground', () => {
     expect(buildStreetStrips([street(corner, 'footway')], flat).has(KERB)).toBe(false);
     expect(buildStreetStrips([street(corner)], { ...flat, isLeftOut: () => true }).size).toBe(0);

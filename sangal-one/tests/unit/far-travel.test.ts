@@ -33,6 +33,12 @@ describe('FarTravel', () => {
     expect(world.onArrival).toHaveBeenCalledWith({ x: 760, z: -760 });
   });
 
+  it('goes exactly to a place that was walked on, also at the edge', async () => {
+    const world = createWorld();
+    await new FarTravel(world).go({ x: 990, z: -990 }, undefined, true);
+    expect(world.onArrival).toHaveBeenCalledWith({ x: 990, z: -990 });
+  });
+
   it('only arrives at the last one of two targets', async () => {
     const world = createWorld();
     const travel = new FarTravel(world);

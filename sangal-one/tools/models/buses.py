@@ -1,12 +1,14 @@
-"""MAN Lion's City, 12 m (FR-087): shape of the standard bus as a GLB model.
+"""The buses of 2027 as GLB models (FR-087): MAN Lion's City, PostAuto and the parts of the Hess lighTram.
 
 Run from the folder sangal-one, needs the Blender module:  pip install bpy==5.3.1 numpy pillow
-    python3 tools/models/man_bus.py
+    python3 tools/models/buses.py
 
 Blender axes: x to the right, y to the front, z up. The export turns this into
 glTF: y up and the front towards -z, which is how vehicles stand in the game.
-Nodes: near (body, glass, lamp, driver, extras = passengers and handrails, door-1-a..door-3-b, wheel-*) and far.
-No materials: every mesh takes the picture of its look, see tools/models/README.md. The picture is painted by man_bus_picture.py after the layout in bus_layout.py.
+Nodes: near (body, glass, lamp, driver, extras = passengers and handrails, door-N-a/b, wheel-*), far and,
+on the part that carries them, poles.
+No materials: every mesh takes the picture of its look, see tools/models/README.md. The pictures are painted
+by bus_pictures.py after the layout in bus_layout.py.
 """
 import math
 import sys
@@ -17,7 +19,7 @@ import bpy
 sys.path.insert(0, str(Path(__file__).parent))
 import bus_layout as L  # noqa: E402
 
-OUT = Path(__file__).resolve().parents[2] / "public/assets/models/2027/bus/man.glb"
+FOLDER = Path(__file__).resolve().parents[2] / "public/assets/models/2027/bus"
 
 
 CLOTHES = ("blue", "wine", "green", "violet", "ochre", "grey")
@@ -113,12 +115,25 @@ class Mesh:
 
 def nose(z):
     """How far the front reaches at a height: a rounded, slightly leaning windscreen."""
-    return L.curve(((0.30, 5.93), (0.50, 5.99), (1.20, 6.00), (1.90, 5.955), (2.56, 5.885),
-                    (2.88, 5.855), (3.00, 5.74), (3.07, 5.40)), z)
+    if L.FRONT == "joint":
+        return L.HALF_LENGTH
+    insets = {
+        "man": ((0.30, 0.07), (0.50, 0.01), (1.20, 0.0), (1.90, 0.045), (2.56, 0.115),
+                (2.88, 0.145), (3.00, 0.26), (3.07, 0.60)),
+        # Flatter face, rounded at the top
+        "post": ((0.30, 0.06), (0.50, 0.0), (1.20, 0.0), (1.90, 0.06), (2.56, 0.125),
+                 (2.88, 0.17), (3.00, 0.28), (3.07, 0.55)),
+        # One large curved windscreen that leans back
+        "hess": ((0.30, 0.10), (0.50, 0.02), (1.20, 0.0), (1.90, 0.075), (2.42, 0.155),
+                 (2.88, 0.24), (3.00, 0.42), (3.07, 0.80)),
+    }
+    return L.HALF_LENGTH - L.curve(insets[L.STYLE], z)
 
 
 def tail(z):
-    return -L.curve(((0.30, 5.94), (0.50, 6.0), (2.55, 6.0), (2.88, 5.93), (3.00, 5.82), (3.07, 5.6)), z)
+    if L.BACK == "joint":
+        return -L.HALF_LENGTH
+    return -L.HALF_LENGTH + L.curve(((0.30, 0.06), (0.50, 0.0), (2.55, 0.0), (2.88, 0.07), (3.00, 0.18), (3.07, 0.4)), z)
 
 
 def half_width(z):
@@ -154,7 +169,7 @@ def outline(z, columns):
 def columns_of(detail):
     rf, rb = L.FRONT_RADIUS, L.REAR_RADIUS
     turns = 6 if detail else 2
-    sides = {side: {-6 + rb, 6 - rf} for side in (1, -1)}
+    sides = {side: {-L.HALF_LENGTH + rb, L.HALF_LENGTH - rf} for side in (1, -1)}
     for side in sides:
         for a, b in L.side_edges(side):
             sides[side] |= {a, b}
@@ -275,50 +290,94 @@ def both_sides(mesh):
     mesh.faces += [(corners[::-1], uvs[::-1]) for corners, uvs in mesh.faces]
 
 
+ROOF = {
+    "man": ((1.6, 4.6, 0.20), (-3.0, 3.2, 0.24)), "post": ((1.6, 4.6, 0.20), (-3.0, 3.2, 0.24)),
+    "hess-front": ((2.4, 1.8, 0.18), (-0.9, 2.6, 0.22)), "hess-mid": ((0.2, 2.2, 0.20),),
+    "hess-tail": ((0.4, 2.4, 0.20),), "hess-end": ((0.2, 2.4, 0.20),),
+}
+
+
 def outside(mesh, lights, detail):
-    # Roof covers: air conditioning and gas tanks of the drive
-    mesh.soft_box("roof", (0, 1.6, 3.16), (2.0, 4.6, 0.2), 0.09)
-    mesh.soft_box("roof", (0, -3.0, 3.18), (2.05, 3.2, 0.24), 0.1)
+    # Roof covers: air conditioning and the equipment of the drive
+    for y, length, high in ROOF[L.NAME]:
+        mesh.soft_box("roof", (0, y, 3.06 + high / 2), (2.0, length, high), 0.09)
     if not detail:
         return
-    for y in (-3.9, -3.3, -2.7, -2.1):
-        mesh.box("roof_dark", (0, y, 3.305), (1.4, 0.3, 0.012))
-    for x in (-0.5, 0.5):
-        mesh.soft_box("roof_dark", (x, 0.5, 3.275), (0.55, 0.55, 0.04), 0.02)
+    y, length, high = ROOF[L.NAME][-1]
+    for i in range(int(length / 0.6) - 1):
+        mesh.box("roof_dark", (0, y - length / 2 + 0.6 + i * 0.6, 3.065 + high), (1.4, 0.3, 0.012))
+    h = L.HALF_LENGTH
+    if L.FRONT == "cab":
+        cab_front(mesh, lights, h)
+    if L.BACK == "end":
+        back_end(mesh, lights, h)
+    # Small markers along the sides
+    for y in (h * 0.2, -h * 0.27, -h * 0.67):
+        for side in (-1, 1):
+            lights.box("amber", (side * 1.256, y, 0.52), (0.01, 0.09, 0.035))
+
+
+def cab_front(mesh, lights, h):
     # Mirrors on arms that reach forward from the roof corners
     for side in (-1, 1):
-        arm = [(side * 1.16, 5.72, 2.86), (side * 1.36, 6.06, 2.90), (side * 1.42, 6.14, 2.62)]
+        arm = [(side * 1.16, h - 0.28, 2.86), (side * 1.36, h + 0.06, 2.90), (side * 1.42, h + 0.14, 2.62)]
         mesh.tube("black", arm[0], arm[1], 0.045, 8)
         mesh.tube("black", arm[1], arm[2], 0.045, 8)
-        mesh.soft_box("black", (side * 1.43, 6.13, 2.34), (0.2, 0.14, 0.5), 0.06)
-        mesh.box("steel", (side * 1.43, 6.055, 2.37), (0.15, 0.006, 0.38))
+        mesh.soft_box("black", (side * 1.43, h + 0.13, 2.34), (0.2, 0.14, 0.5), 0.06)
+        mesh.box("steel", (side * 1.43, h + 0.055, 2.37), (0.15, 0.006, 0.38))
     # Wipers
-    for x, lean in ((-0.55, 0.35), (0.5, 0.35)):
-        mesh.tube("black", (x, 6.02, 1.22), (x + lean, 5.99, 1.72), 0.012, 5)
-    # Bumpers
-    mesh.soft_box("dark", (0, 5.9, 0.37), (2.06, 0.16, 0.14), 0.05)
-    mesh.soft_box("dark", (0, -5.94, 0.37), (2.2, 0.14, 0.14), 0.05)
+    low = L.SCREEN[0] + 0.05
+    for x in (-0.55, 0.5):
+        mesh.tube("black", (x, nose(low) + 0.02, low), (x + 0.35, nose(low + 0.5) + 0.02, low + 0.5), 0.012, 5)
+    mesh.soft_box("dark", (0, h - 0.1, 0.37), (2.06, 0.16, 0.14), 0.05)
+    for side in (-1, 1):
+        if L.STYLE == "hess":
+            # Slim strips of light that run into the corners
+            mesh.soft_box("black", (side * 0.82, h - 0.02, 0.60), (0.56, 0.06, 0.12), 0.025)
+            lights.box("white", (side * 0.80, h + 0.012, 0.615), (0.42, 0.012, 0.035))
+            lights.box("amber", (side * 1.05, h - 0.005, 0.575), (0.08, 0.04, 0.03))
+        elif L.STYLE == "post":
+            # Two round lamps in a black mask
+            mesh.soft_box("black", (side * 0.86, h - 0.035, 0.68), (0.52, 0.08, 0.26), 0.08)
+            for x in (0.74, 0.94):
+                lights.soft_box("white", (side * x, h + 0.005, 0.69), (0.13, 0.015, 0.13), 0.045)
+            lights.box("amber", (side * 1.09, h - 0.035, 0.69), (0.05, 0.05, 0.11))
+        else:
+            # One dark housing with two lights and the indicator
+            mesh.soft_box("dark", (side * 0.88, h - 0.035, 0.66), (0.48, 0.08, 0.2), 0.035)
+            lights.box("white", (side * 0.79, h + 0.007, 0.665), (0.16, 0.012, 0.11))
+            lights.box("white", (side * 0.97, h - 0.005, 0.665), (0.11, 0.02, 0.09))
+            lights.box("amber", (side * 1.09, h - 0.035, 0.665), (0.05, 0.05, 0.11))
+
+
+def back_end(mesh, lights, h):
+    mesh.soft_box("dark", (0, -h + 0.06, 0.37), (2.2, 0.14, 0.14), 0.05)
     # Engine flap at the back
     for i in range(5):
-        mesh.box("black", (0, -6.002, 0.62 + i * 0.075), (1.3, 0.008, 0.03))
-    lamps(mesh, lights)
-
-
-def lamps(mesh, lights):
+        mesh.box("black", (0, -h - 0.002, 0.62 + i * 0.075), (1.3, 0.008, 0.03))
     for side in (-1, 1):
-        # Front: one dark housing with two lights and the indicator
-        mesh.soft_box("dark", (side * 0.88, 5.965, 0.66), (0.48, 0.08, 0.2), 0.035)
-        lights.box("white", (side * 0.79, 6.007, 0.665), (0.16, 0.012, 0.11))
-        lights.box("white", (side * 0.97, 5.995, 0.665), (0.11, 0.02, 0.09))
-        lights.box("amber", (side * 1.09, 5.965, 0.665), (0.05, 0.05, 0.11))
-        # Back: tail light, indicator, reversing light above each other
-        mesh.soft_box("dark", (side * 1.04, -5.975, 1.08), (0.2, 0.06, 0.66), 0.02)
-        for name, z in (("red", 1.27), ("amber", 1.07), ("white", 0.88)):
-            lights.box(name, (side * 1.04, -6.012, z), (0.13, 0.012, 0.15))
-        lights.box("red", (side * 0.85, -5.95, 2.86), (0.14, 0.04, 0.06))
-        # Small markers along the sides
-        for y in (1.2, -1.6, -4.0):
-            lights.box("amber", (side * 1.256, y, 0.52), (0.01, 0.09, 0.035))
+        if L.STYLE == "hess":
+            mesh.soft_box("black", (side * 1.06, -h + 0.02, 1.15), (0.12, 0.06, 0.82), 0.02)
+            for name, z in (("red", 1.32), ("amber", 1.06), ("red", 0.88)):
+                lights.box(name, (side * 1.06, -h - 0.012, z), (0.05, 0.012, 0.2))
+        else:
+            # Tail light, indicator, reversing light above each other
+            mesh.soft_box("dark", (side * 1.04, -h + 0.025, 1.08), (0.2, 0.06, 0.66), 0.02)
+            for name, z in (("red", 1.27), ("amber", 1.07), ("white", 0.88)):
+                lights.box(name, (side * 1.04, -h - 0.012, z), (0.13, 0.012, 0.15))
+        lights.box("red", (side * 0.85, -h + 0.05, 2.86), (0.14, 0.04, 0.06))
+
+
+def poles(mesh):
+    """The two current collectors, raised to the wire at 5.7 m, striped red and white."""
+    at = -L.POLES if L.NAME == "hess-front" else -0.5
+    for x in (-0.3, 0.3):
+        mesh.soft_box("roof_dark", (x, at, 3.32), (0.22, 0.6, 0.16), 0.05)
+        start, end = (x, at, 3.38), (x, at - 3.6, 5.68)
+        point = lambda t: tuple(a + (b - a) * t for a, b in zip(start, end))
+        for i in range(8):
+            mesh.tube("signal" if i % 2 else "bone", point(i / 8), point((i + 1) / 8), 0.03, 6)
+        mesh.box("black", (x, end[1], 5.69), (0.09, 0.22, 0.06))
 
 
 def seat(mesh, x, y, floor):
@@ -344,47 +403,75 @@ def person(mesh, x, y, floor, clothes, sitting=True):
             mesh.tube("dark", (x + side * 0.1, y, hip), (x + side * 0.11, y, floor), 0.075)
 
 
+MAN_ROWS = (2.2, 1.4, -0.75, -1.55, -2.35, -3.15, -3.8, -4.85)
+
+
+def rows():
+    """Where the seat rows stand."""
+    if L.NAME in ("man", "post"):
+        return MAN_ROWS
+    front = L.HALF_LENGTH - (2.4 if L.FRONT == "cab" else 0.6)
+    back = -L.HALF_LENGTH + (1.1 if L.BACK == "end" else 0.5)
+    return tuple(front - i * 0.82 for i in range(int((front - back) / 0.82) + 1))
+
+
 def interior(room, ceiling, people, driver):
     """`people` is what a phone leaves out: passengers and handrails."""
-    room.face([(-1.2, -5.85, L.FLOOR), (1.2, -5.85, L.FLOOR), (1.2, 5.75, L.FLOOR), (-1.2, 5.75, L.FLOOR)], "floor")
-    room.face([(-1.15, -5.8, 2.74), (-1.15, 5.4, 2.74), (1.15, 5.4, 2.74), (1.15, -5.8, 2.74)], "ceiling")
+    h = L.HALF_LENGTH
+    front, back = h - 0.25, -h + 0.15
+    room.face([(-1.2, back, L.FLOOR), (1.2, back, L.FLOOR), (1.2, front, L.FLOOR), (-1.2, front, L.FLOOR)], "floor")
+    top = h - 0.6 if L.FRONT == "cab" else front
+    room.face([(-1.15, back, 2.74), (-1.15, top, 2.74), (1.15, top, 2.74), (1.15, back, 2.74)], "ceiling")
     for x in (-0.62, 0.62):
-        ceiling.box("light", (x, -0.4, 2.72), (0.14, 9.6, 0.03))
-        people.tube("steel", (x * 0.75, -5.2, 2.5), (x * 0.75, 4.0, 2.5), 0.018)
+        ceiling.box("light", (x, -0.4 if L.FRONT == "cab" else 0, 2.72), (0.14, 2 * h - 2.4, 0.03))
+        people.tube("steel", (x * 0.75, -h + 0.8, 2.5), (x * 0.75, h - 2.0, 2.5), 0.018)
     # Boxes over the wheels inside and the engine tower at the back
     for axle in L.AXLES:
         for x in (-0.99, 0.99):
             room.soft_box("wall", (x, axle, 0.78), (0.42, 1.2, 0.8), 0.08)
-    room.soft_box("wall", (0, -5.5, 0.85), (2.3, 0.7, 0.95), 0.08)
-    rows = (2.2, 1.4, -0.75, -1.55, -2.35, -3.15, -3.8, -4.85)
-    for i, y in enumerate(rows):
-        floor = L.FLOOR + (0.34 if abs(y - L.AXLES[1]) < 0.75 or y < -4.4 else 0)
+    if L.BACK == "end":
+        room.soft_box("wall", (0, -h + 0.5, 0.85), (2.3, 0.7, 0.95), 0.08)
+    seats = []
+    for y in rows():
+        raised = any(abs(y - axle) < 0.75 for axle in L.AXLES[-1:]) or (L.NAME in ("man", "post") and y < -4.4)
+        floor = L.FLOOR + (0.34 if raised else 0)
         for side in (-1, 1):
             if side > 0 and any(abs(y - door) < 0.95 for door in L.DOORS):
                 continue
             seat(room, side * 0.98, y, floor)
             seat(room, side * 0.55, y, floor)
-    for i, (x, y, rise) in enumerate(((-0.98, 2.2, 0), (0.55, 1.4, 0), (-0.55, -0.75, 0), (0.98, -2.35, 0.34), (-0.98, -3.15, 0), (0.55, -4.85, 0.34))):
-        person(people, x, y, L.FLOOR + rise, CLOTHES[i % len(CLOTHES)])
-    person(people, 0.25, -0.1, L.FLOOR, "wine", sitting=False)
-    # Yellow poles at the doors and along the aisle
-    for y in (3.72, 1.02, -0.52, -3.72):
-        for x in (0.8, -0.32):
-            if x < 0 and y > 3:
+            seats += [(side * 0.98, y, floor), (side * 0.55, y, floor)]
+    for i, (x, y, floor) in enumerate(seats[1::5][:6]):
+        person(people, x, y, floor, CLOTHES[i % len(CLOTHES)])
+    if L.DOORS:
+        person(people, 0.25, L.DOORS[-1 if len(L.DOORS) < 2 else 1] - 0.35, L.FLOOR, "wine", sitting=False)
+    # Yellow poles at the doors
+    for door in L.DOORS:
+        for y in (door - 0.75, door + 0.75):
+            if abs(y) > h - 0.3:
                 continue
-            people.tube("pole", (x, y, L.FLOOR), (x, y, 2.74), 0.022, 8)
+            for x in (0.8, -0.32):
+                if x < 0 and y > h - 2.3:
+                    continue
+                people.tube("pole", (x, y, L.FLOOR), (x, y, 2.74), 0.022, 8)
+    if L.FRONT == "cab":
+        cab_inside(room, driver, h)
+
+
+def cab_inside(room, driver, h):
     # Driver's place on the left, dashboard and wheel
-    room.soft_box("dark", (-0.55, 5.35, 1.0), (1.2, 0.55, 0.42), 0.1)
-    room.soft_box("dark", (-0.65, 4.42, 0.72), (0.5, 0.5, 0.14), 0.05)
-    room.soft_box("dark", (-0.65, 4.18, 1.15), (0.5, 0.12, 0.85), 0.05)
-    room.box("dark", (-0.65, 4.4, 0.5), (0.2, 0.2, 0.32))
-    ring = [(-0.65 + 0.23 * math.cos(math.tau * i / 14), 4.92 + 0.11 * math.sin(math.tau * i / 14), 1.28 + 0.12 * math.sin(math.tau * i / 14)) for i in range(15)]
+    room.soft_box("dark", (-0.55, h - 0.65, 1.0), (1.2, 0.55, 0.42), 0.1)
+    room.soft_box("dark", (-0.65, h - 1.58, 0.72), (0.5, 0.5, 0.14), 0.05)
+    room.soft_box("dark", (-0.65, h - 1.82, 1.15), (0.5, 0.12, 0.85), 0.05)
+    room.box("dark", (-0.65, h - 1.6, 0.5), (0.2, 0.2, 0.32))
+    ring = [(-0.65 + 0.23 * math.cos(math.tau * i / 14), h - 1.08 + 0.11 * math.sin(math.tau * i / 14),
+             1.28 + 0.12 * math.sin(math.tau * i / 14)) for i in range(15)]
     for a, b in zip(ring, ring[1:]):
         room.tube("black", a, b, 0.022, 5)
-    person(driver, -0.65, 4.48, 0.62, "shirt")
+    person(driver, -0.65, h - 1.52, 0.62, "shirt")
     # Wall behind the driver and the box of the destination display
-    room.box("wall", (-0.72, 3.95, 1.0), (0.9, 0.06, 1.25))
-    room.box("black", (0, 5.62, 2.72), (2.0, 0.12, 0.38))
+    room.box("wall", (-0.72, h - 2.05, 1.0), (0.9, 0.06, 1.25))
+    room.box("black", (0, h - 0.38, 2.72), (2.0, 0.12, 0.38))
 
 
 def wing_details(mesh, door, wing):
@@ -405,13 +492,15 @@ def empty(name, parent=None, origin=(0, 0, 0)):
     return obj
 
 
-def main():
+def build(name):
+    L.configure(name)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     near, far = empty("near"), empty("far")
-    names = ("body", "glass", "lamp", "driver", "extras")
-    wings = [(number, wing) for number in (1, 2, 3) for wing in ("a", "b")]
+    names = ("body", "glass", "lamp", *(("driver",) if L.FRONT == "cab" else ()), "extras")
+    numbers = range(1, len(L.DOORS) + 1)
+    wings = [(number, wing) for number in numbers for wing in ("a", "b")]
     doors = [f"{part}-{number}-{wing}" for number, wing in wings for part in ("door", "door-glass")]
-    meshes = {name: Mesh() for name in (*names, *doors, "far", "far-lamp")}
+    meshes = {key: Mesh() for key in ("driver", *names, *doors, "far", "far-lamp")}
     shell(meshes, detail=True)
     shell(meshes, detail=False)
     houses = Mesh()
@@ -421,33 +510,42 @@ def main():
     outside(meshes["body"], meshes["lamp"], detail=True)
     outside(meshes["far"], meshes["far-lamp"], detail=False)
     interior(meshes["body"], meshes["lamp"], meshes["extras"], meshes["driver"])
-    for name in names:
-        meshes[name].to_object(name, near)
+    for key in names:
+        meshes[key].to_object(key, near)
     for number, wing in wings:
         wing_details(meshes[f"door-{number}-{wing}"], number, wing)
         origin = (1.25, L.DOORS[number - 1], 0)
         door = empty(f"door-{number}-{wing}", near, origin)
         # A mesh whose name starts with "glass" is see-through in the game
-        for part, name in (("door", "door-frame"), ("door-glass", "glass-door")):
-            obj = meshes[f"{part}-{number}-{wing}"].to_object(f"{name}-{number}-{wing}", door, origin)
+        for part, prefix in (("door", "door-frame"), ("door-glass", "glass-door")):
+            obj = meshes[f"{part}-{number}-{wing}"].to_object(f"{prefix}-{number}-{wing}", door, origin)
             obj.location = (0, 0, 0)
     meshes["far"].to_object("far-body", far)
-    for place, y in zip(("front", "rear"), L.AXLES):
+    places = ("front", "rear") if len(L.AXLES) == 2 else ("rear",)
+    for place, y in zip(places, L.AXLES):
         for hand, side in (("left", -1), ("right", 1)):
             for prefix, parent, detail in (("", near, True), ("far-", far, False)):
                 mesh = Mesh()
                 wheel(mesh, side, y, detail)
                 mesh.to_object(f"{prefix}wheel-{place}-{hand}", parent, (side * 1.08, y, L.WHEEL_Z))
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    bpy.ops.export_scene.gltf(filepath=str(OUT), export_format="GLB", export_yup=True, export_materials="NONE",
+    roots = [near, far]
+    if L.POLES:
+        mesh = Mesh()
+        poles(mesh)
+        # Outside near and far, so they show at any distance
+        roots.append(mesh.to_object("poles", None))
+    out = FOLDER / f"{name}.glb"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.export_scene.gltf(filepath=str(out), export_format="GLB", export_yup=True, export_materials="NONE",
                               export_normals=True)
-    for root in (near, far):
+    for root in roots[:2]:
         total = 0
         for obj in (o for o in root.children_recursive if o.type == "MESH"):
             obj.data.calc_loop_triangles()
             total += len(obj.data.loop_triangles)
-        print(root.name, total, "triangles")
-    print(OUT, OUT.stat().st_size // 1024, "KB")
+        print(name, root.name, total, "triangles")
+    print(out.name, out.stat().st_size // 1024, "KB")
 
 
-main()
+for one in L.PARTS:
+    build(one)

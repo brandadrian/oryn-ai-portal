@@ -5,7 +5,7 @@ export interface Note {
   at: number;
   seconds: number;
   hertz: number;
-  part: 'melody' | 'bass' | 'chord';
+  part: 'melody' | 'bass' | 'chord' | 'tap';
 }
 
 const STEPS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -50,10 +50,25 @@ function accompany(chords: string, at: number, seconds: number): Note[] {
   });
 }
 
+/** One tap of the foot at the start of each group of the bar. */
+function tap(groups: string, at: number, sixteenth: number): Note[] {
+  let start = at;
+  return groups.split(',').map((length) => {
+    const note = { at: start, seconds: 0.09, hertz: 260, part: 'tap' as const };
+    start += Number(length) * sixteenth;
+    return note;
+  });
+}
+
+const groupsOf = (taps: string) => taps.split(',').reduce((sum, length) => sum + Number(length), 0);
+
 /** All sounds of a tune, in the order they start, and how long it lasts. */
-export function playTune({ melody, chords, speed, times }: TuneContent): { notes: Note[]; seconds: number } {
+export function playTune({ melody, chords = '', taps, speed, times }: TuneContent): {
+  notes: Note[];
+  seconds: number;
+} {
   const sixteenth = 60 / speed;
-  const chordList = chords.trim().split(/\s+/);
+  const chordList = chords.split(/\s+/).filter(Boolean);
   const notes: Note[] = [];
   let at = 0;
   for (let round = 0; round < times; round++)
@@ -65,6 +80,9 @@ export function playTune({ melody, chords, speed, times }: TuneContent): { notes
         at += seconds;
       }
       notes.push(...accompany(chordList[index] ?? '-', start, at - start));
+      // A pick-up is not counted
+      if (taps && (index > 0 || at - start >= groupsOf(taps) * sixteenth))
+        notes.push(...tap(taps, start, sixteenth));
     });
   return { notes: notes.sort((first, second) => first.at - second.at), seconds: at };
 }

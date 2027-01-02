@@ -1,6 +1,6 @@
 # Add a poster or a place for posters
 
-Posters hang on round columns and in panels at the stops. Both are content, no program code. So far they stand around the market square.
+Posters hang on round columns, in panels at the stops and in shop windows, anywhere in the city. All of it is content, no program code.
 
 ## Where it belongs
 
@@ -9,6 +9,9 @@ Posters hang on round columns and in panels at the stops. Both are content, no p
 | A poster | `src/content/2027/posters.json` | `["posters"]` | `id`, `title`, `lines`, `background`, `ink`, `shapes` |
 | A round column | `src/content/2027/posters.json` | `["columns"]` | `at` with metres east and south, and three poster ids |
 | A panel at a stop | `src/content/2027/posters.json` | `["panels"]` | `at` with metres east, south and the direction in radians, and two poster ids: front and back |
+| A poster in the shop windows | `src/content/2027/posters.json` | `["shopWindows"]` | the poster id. The game spreads the posters of this list over the windows of ordinary shops |
+
+**Another text:** change `title` or `lines` of the poster. It changes everywhere the poster hangs.
 
 ## Rules
 

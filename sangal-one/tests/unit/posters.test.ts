@@ -12,6 +12,14 @@ const problemsOf = (changed: object): string[] =>
   schema.safeParse({ ...sample, ...changed }).error?.issues.map(({ message }) => message) ?? [];
 
 describe('posters', () => {
+  test('at least twelve different ones hang in the city', () => {
+    const hanging = new Set(
+      [...sample.columns, ...sample.panels].flatMap(({ posters }): string[] => [...posters]),
+    );
+    expect(hanging.size).toBeGreaterThanOrEqual(12);
+    expect(new Set(sample.posters.map(({ title }) => title)).size).toBe(sample.posters.length);
+  });
+
   test('a new poster and a new column need only content', () => {
     const added = { ...first, id: 'new' };
     expect(

@@ -1,5 +1,13 @@
 // Draws the tiles of the districts. Far away only painted ground, houses and simple trees, nearby with all details
-import { DoubleSide, Group, InstancedMesh, MeshStandardMaterial, Texture, type Material, type Object3D } from 'three';
+import {
+  DoubleSide,
+  Group,
+  InstancedMesh,
+  MeshStandardMaterial,
+  Texture,
+  type Material,
+  type Object3D,
+} from 'three';
 import { partsOnGround } from '../../../domain/city/ground-lines';
 import type { DistrictMap } from '../../../domain/city/district-map';
 import { buildStreetStrips } from '../../../domain/city/street-strips';

@@ -92,4 +92,6 @@ export interface TrainKit {
   driverAi: unknown;
   /** Loads the model of a look, null if a file is missing */
   loadModel?: (look: string) => Promise<Object3D | null>;
+  /** Whether models may be fetched now, not before the game has started */
+  mayLoad?: () => boolean;
 }

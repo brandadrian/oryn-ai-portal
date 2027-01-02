@@ -127,6 +127,7 @@ const createBody = (): TrainBody =>
     vehicleType: TRAIN_TYPE,
     driverAi: DRIVER,
     loadModel: (look) => gameModels().create(look),
+    mayLoad: () => !parts.start.starting,
   });
 
 const createSounds = (): RailSounds =>

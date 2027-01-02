@@ -861,7 +861,7 @@ Why: Adrian asked on 2 January 2027 for one more figure: a somewhat fat man at t
 
 ### <a id="proposed-fr-105"></a>FR-105 Displays, signs and posters
 
-Status: **Proposed**. Nothing is built.
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-013](plan/plan-013-displays.md).
 
 Why: Adrian asked on 2 January 2027 for nicer displays, «alles»: public transport, the displays on the screen and advertising. Order agreed with Adrian the same day: part A, then B, then C. Each part starts with a sample, the rest is built after Adrian has confirmed its look. Facts and sources: [signs-2027.md](assets/sources/signs-2027.md).
 

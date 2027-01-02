@@ -42,6 +42,7 @@ import { station } from './station';
 import { streetHouses } from './houses';
 import { streetPeople } from './street-people';
 import { talk } from './talk';
+import { tibits } from './tibits';
 import { underpasses } from './underpasses';
 import { university } from './university';
 import { voices } from './voices';
@@ -93,6 +94,7 @@ export const schemas = {
   start,
   station,
   talk,
+  tibits,
   underpasses,
   university,
   voices,

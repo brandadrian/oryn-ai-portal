@@ -18,6 +18,7 @@ import type { BridgesContent } from '../content/schemas/bridges';
 import type { OldTownFurnitureContent } from '../content/schemas/old-town-furniture';
 import type { MultergasseContent } from '../content/schemas/multergasse';
 import type { TalkContent } from '../content/schemas/talk';
+import type { TibitsContent } from '../content/schemas/tibits';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
@@ -85,6 +86,8 @@ export interface YearContent {
   neumarkt?: NeumarktContent;
   blumenbergplatz?: BlumenbergplatzContent;
   station?: StationContent;
+  /** Former bank at the station square */
+  tibits?: TibitsContent;
   bridges?: BridgesContent;
   oldTownFurniture?: OldTownFurnitureContent;
   oldTownShops?: OldTownShopsContent;

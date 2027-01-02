@@ -1093,7 +1093,7 @@ Status: **Later**. Adrian, 2 January 2027: the outside is finished first. Nothin
 
 ### <a id="proposed-fr-110"></a>FR-110 Drei Weieren as in reality
 
-Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. Points 12 to 14 follow his wish of the same day to make the ponds nicer after pictures from the web; he approved the plan in advance. Work and results: [plan-022](plan/plan-022-drei-weieren.md).
+Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. Points 12 to 14 follow his wish of the same day to make the ponds nicer after pictures from the web; he approved the plan in advance. Work and results: [plan-024](plan/plan-024-drei-weieren.md).
 
 Why: Adrian asked on 2 January 2027 to make the ponds as realistic as possible, with research online for the pictures, and to add the Milchhüsli, where one can get a Glace. This requirement supplements [FR-051](#fr-051) and says how it is checked. Facts and sources: [drei-weieren-2027.md](assets/sources/drei-weieren-2027.md). Only 2027.
 

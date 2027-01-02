@@ -2,7 +2,7 @@
 
 Status: **In progress**, started on 2 January 2027. Stages 1 to 3 are done and live, stage 4 is running.
 
-Follows [plan-001](plan-001-st-gallen-2027.md), which built the whole city. Requirements: [Software Requirements Specification](../requirements/software-requirements-specification.md). Architecture: [Software Architecture Specification](../architecture/software-architecture-specification.md).
+Follows [plan-001](plan-001-st-gallen-2027.md), which built the whole city. Requirements: [Software Requirements Specification](../software-requirements-specification.md). Architecture: [Software Architecture Specification](../software-architecture-specification.md).
 
 ## Goal
 
@@ -42,7 +42,7 @@ Glimmer 1.5 is the local model (`tools/ask_local.py`). It gets small, checkable 
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
-| [NFR-007](../requirements/software-requirements-specification.md#nfr-007) | Move documentation, sources, images and program into the [target structure](../architecture/software-architecture-specification.md#folders) | Opus: everything depends on the paths | – | Done |
+| [NFR-007](../software-requirements-specification.md#nfr-007) | Move documentation, sources, images and program into the [target structure](../software-architecture-specification.md#folders) | Opus: everything depends on the paths | – | Done |
 
 **Done when** the target structure is in place and the game is unchanged.
 
@@ -54,8 +54,8 @@ Glimmer 1.5 is the local model (`tools/ask_local.py`). It gets small, checkable 
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
-| [FR-040](../requirements/software-requirements-specification.md#fr-040), [NFR-001](../requirements/software-requirements-specification.md#nfr-001), [NFR-002](../requirements/software-requirements-specification.md#nfr-002) | `core/quality/levels.js` with all values, `core/quality/quality.js` for the level low, switch in `ui/info.js` | Opus: performance | – | Done |
-| [FR-026](../requirements/software-requirements-specification.md#fr-026) | Background noise in `audio/sound.js` | Opus | – | Done |
+| [FR-040](../software-requirements-specification.md#fr-040), [NFR-001](../software-requirements-specification.md#nfr-001), [NFR-002](../software-requirements-specification.md#nfr-002) | `core/quality/levels.js` with all values, `core/quality/quality.js` for the level low, switch in `ui/info.js` | Opus: performance | – | Done |
+| [FR-026](../software-requirements-specification.md#fr-026) | Background noise in `audio/sound.js` | Opus | – | Done |
 
 **Done when** a PC shows everything at good without automatic reduction, and a phone starts with low and can switch.
 
@@ -70,7 +70,7 @@ Glimmer 1.5 is the local model (`tools/ask_local.py`). It gets small, checkable 
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
-| [FR-032](../requirements/software-requirements-specification.md#fr-032), [NFR-007](../requirements/software-requirements-specification.md#nfr-007) | Compare both cities, take over what is missing, remove the first city and the parameter `stadt=echt`, switch the normal address | Opus | – | Done |
+| [FR-032](../software-requirements-specification.md#fr-032), [NFR-007](../software-requirements-specification.md#nfr-007) | Compare both cities, take over what is missing, remove the first city and the parameter `stadt=echt`, switch the normal address | Opus | – | Done |
 
 | Test | How | Result |
 |---|---|---|
@@ -82,23 +82,23 @@ Files are below `src/js/`. Each package works in its own copy and only changes i
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
-| [FR-054](../requirements/software-requirements-specification.md#fr-054), [FR-055](../requirements/software-requirements-specification.md#fr-055) | **Settings and credits:** `ui/settings.js`, `ui/info.js`, `audio/sound.js` | Opus | – | Done |
-| [FR-048](../requirements/software-requirements-specification.md#fr-048), [FR-049](../requirements/software-requirements-specification.md#fr-049) | **Start screen and characters:** `ui/start.js`, `people/characters.js` | Opus: figures, punch, camera | – | Done |
-| [FR-052](../requirements/software-requirements-specification.md#fr-052), [FR-053](../requirements/software-requirements-specification.md#fr-053) | **Pipo and the man with the «Stutz»:** `people/street-people.js` | Opus | Lines | In progress |
-| [FR-041](../requirements/software-requirements-specification.md#fr-041) | **Scooters:** `traffic/scooters.js` | Opus: riding, model | List of places | In progress |
-| [FR-042](../requirements/software-requirements-specification.md#fr-042) | **Marktplatz and Bohl:** `city/old-town/market.js`, `market-houses.js` | Opus: facades from photos | Describes photos | In progress |
-| [FR-056](../requirements/software-requirements-specification.md#fr-056) | **Oberer Graben:** `city/old-town/graben.js` | Opus | Describes photos | In progress |
-| [FR-050](../requirements/software-requirements-specification.md#fr-050), [FR-043](../requirements/software-requirements-specification.md#fr-043) | **Blumenbergplatz and Grabenhalle:** `city/places/blumenbergplatz.js`, `grabenhalle.js` | Opus | Describes photos | In progress |
-| [FR-046](../requirements/software-requirements-specification.md#fr-046) | **Appenzeller Bahn:** `traffic/railway.js`, `railway-data.js`, `tools/build_railway.py` | Opus: track, traffic, stops | – | In progress |
-| [FR-057](../requirements/software-requirements-specification.md#fr-057), [FR-058](../requirements/software-requirements-specification.md#fr-058), [FR-059](../requirements/software-requirements-specification.md#fr-059) | **University, its figures and spoken lines:** `city/places/university.js`, `people/campus-people.js`, `audio/voices.js` | Opus | Lines of the students | In progress |
-| [FR-068](../requirements/software-requirements-specification.md#fr-068) | **Bratwurst stands and the grandmother:** `people/mustard.js` | Opus | Her lines | Planned |
-| [FR-050](../requirements/software-requirements-specification.md#fr-050) | **Station and surroundings:** `city/places/station.js` | Opus | Assigns shops | Planned |
-| [FR-042](../requirements/software-requirements-specification.md#fr-042) | **Neumarkt and Multergasse:** `city/places/neumarkt.js`, `city/old-town/multergasse.js` | Opus | Assigns shops | Planned |
-| [FR-043](../requirements/software-requirements-specification.md#fr-043), [FR-047](../requirements/software-requirements-specification.md#fr-047) | **Kantonsspital, Rega, Stadtpark:** `city/places/hospital.js`, `city-park.js`, `traffic/helicopter.js` | Opus | Park furniture | Planned |
-| [FR-044](../requirements/software-requirements-specification.md#fr-044), [FR-045](../requirements/software-requirements-specification.md#fr-045) | **Stadium and Olma:** `city/places/stadium.js`, `olma.js` | Opus | Flags, fences | Planned |
-| [FR-051](../requirements/software-requirements-specification.md#fr-051) | **Drei Weieren:** `city/places/south.js` | Opus | Info texts | Planned |
-| [FR-027](../requirements/software-requirements-specification.md#fr-027) | **Two radio stations, Balkan and polka:** `audio/radio.js` | Sonnet: sound and check | Melodies and rhythms | Planned |
-| [FR-038](../requirements/software-requirements-specification.md#fr-038) | **Hotspots and info texts:** `ui/hotspots.js`, `ui/guide.js`, `ui/search.js`, `tools/build_search.py` | Opus | – | Done |
+| [FR-054](../software-requirements-specification.md#fr-054), [FR-055](../software-requirements-specification.md#fr-055) | **Settings and credits:** `ui/settings.js`, `ui/info.js`, `audio/sound.js` | Opus | – | Done |
+| [FR-048](../software-requirements-specification.md#fr-048), [FR-049](../software-requirements-specification.md#fr-049) | **Start screen and characters:** `ui/start.js`, `people/characters.js` | Opus: figures, punch, camera | – | Done |
+| [FR-052](../software-requirements-specification.md#fr-052), [FR-053](../software-requirements-specification.md#fr-053) | **Pipo and the man with the «Stutz»:** `people/street-people.js` | Opus | Lines | In progress |
+| [FR-041](../software-requirements-specification.md#fr-041) | **Scooters:** `traffic/scooters.js` | Opus: riding, model | List of places | In progress |
+| [FR-042](../software-requirements-specification.md#fr-042) | **Marktplatz and Bohl:** `city/old-town/market.js`, `market-houses.js` | Opus: facades from photos | Describes photos | In progress |
+| [FR-056](../software-requirements-specification.md#fr-056) | **Oberer Graben:** `city/old-town/graben.js` | Opus | Describes photos | In progress |
+| [FR-050](../software-requirements-specification.md#fr-050), [FR-043](../software-requirements-specification.md#fr-043) | **Blumenbergplatz and Grabenhalle:** `city/places/blumenbergplatz.js`, `grabenhalle.js` | Opus | Describes photos | In progress |
+| [FR-046](../software-requirements-specification.md#fr-046) | **Appenzeller Bahn:** `traffic/railway.js`, `railway-data.js`, `tools/build_railway.py` | Opus: track, traffic, stops | – | In progress |
+| [FR-057](../software-requirements-specification.md#fr-057), [FR-058](../software-requirements-specification.md#fr-058), [FR-059](../software-requirements-specification.md#fr-059) | **University, its figures and spoken lines:** `city/places/university.js`, `people/campus-people.js`, `audio/voices.js` | Opus | Lines of the students | In progress |
+| [FR-068](../software-requirements-specification.md#fr-068) | **Bratwurst stands and the grandmother:** `people/mustard.js` | Opus | Her lines | Planned |
+| [FR-050](../software-requirements-specification.md#fr-050) | **Station and surroundings:** `city/places/station.js` | Opus | Assigns shops | Planned |
+| [FR-042](../software-requirements-specification.md#fr-042) | **Neumarkt and Multergasse:** `city/places/neumarkt.js`, `city/old-town/multergasse.js` | Opus | Assigns shops | Planned |
+| [FR-043](../software-requirements-specification.md#fr-043), [FR-047](../software-requirements-specification.md#fr-047) | **Kantonsspital, Rega, Stadtpark:** `city/places/hospital.js`, `city-park.js`, `traffic/helicopter.js` | Opus | Park furniture | Planned |
+| [FR-044](../software-requirements-specification.md#fr-044), [FR-045](../software-requirements-specification.md#fr-045) | **Stadium and Olma:** `city/places/stadium.js`, `olma.js` | Opus | Flags, fences | Planned |
+| [FR-051](../software-requirements-specification.md#fr-051) | **Drei Weieren:** `city/places/south.js` | Opus | Info texts | Planned |
+| [FR-027](../software-requirements-specification.md#fr-027) | **Two radio stations, Balkan and polka:** `audio/radio.js` | Sonnet: sound and check | Melodies and rhythms | Planned |
+| [FR-038](../software-requirements-specification.md#fr-038) | **Hotspots and info texts:** `ui/hotspots.js`, `ui/guide.js`, `ui/search.js`, `tools/build_search.py` | Opus | – | Done |
 
 **Done when** each place is recognisable next to a free photo and the frame rates of stage 3 are kept. Shops keep their real names (O-03).
 
@@ -137,7 +137,7 @@ Decisions made on the way:
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
-| [NFR-001](../requirements/software-requirements-specification.md#nfr-001) to [NFR-005](../requirements/software-requirements-specification.md#nfr-005) | Merge, regression, preview, sources | Opus | – | Planned |
+| [NFR-001](../software-requirements-specification.md#nfr-001) to [NFR-005](../software-requirements-specification.md#nfr-005) | Merge, regression, preview, sources | Opus | – | Planned |
 
 **Done when** every test above has a result and the preview shows the merged state.
 

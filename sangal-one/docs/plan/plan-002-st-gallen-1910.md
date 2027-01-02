@@ -2,7 +2,7 @@
 
 Status: **Draft**, starts after [Plan 001](plan-001-st-gallen-2027.md).
 
-Requirements: [Software Requirements Specification](../requirements/software-requirements-specification.md). Architecture: [Software Architecture Specification](../architecture/software-architecture-specification.md).
+Requirements: [Software Requirements Specification](../software-requirements-specification.md). Architecture: [Software Architecture Specification](../software-architecture-specification.md).
 
 ## Goal
 

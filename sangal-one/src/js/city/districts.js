@@ -1,5 +1,5 @@
 // SANGAL ONE · Quartiere rund um die Altstadt: Kacheln laden, Höhe, Hindernisse und Strassennamen
-// Dateiformat und Ablauf: docs/architecture/districts.md. Die Altstadt selbst bleibt in measured.js
+// Dateiformat und Ablauf: docs/districts.md. Die Altstadt selbst bleibt in measured.js
 const districts={...measured.index,far:measured.far,farGrid:measured.index.far,tiles:new Map,known:new Map(measured.index.tiles.map(([i,j,n])=>[i+','+j,n]))}
 const SMALL_SCREEN=document.documentElement.classList.contains('touch')
 // Abstände in Metern: laden, wieder vergessen, feine Fassaden zeigen und wegräumen, Bäume und Hindernisse

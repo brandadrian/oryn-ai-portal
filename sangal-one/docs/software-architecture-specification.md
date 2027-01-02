@@ -1,8 +1,8 @@
 # SANGAL ONE Software Architecture Specification
 
-Status: **Draft**. This document describes the planned structure. The current state is described in the [README of the project folder](../../README.md).
+Status: **Draft**. This document describes the planned structure. The current state is described in the [README of the project folder](../README.md).
 
-Containers and runtime flow of the system as C4 level 2. Overview: [README](../README.md). Requirements: [Software Requirements Specification](../requirements/software-requirements-specification.md).
+Containers and runtime flow of the system as C4 level 2. Overview: [README](README.md). Requirements: [Software Requirements Specification](software-requirements-specification.md).
 
 ## Containers
 
@@ -43,8 +43,10 @@ sangal-one/
 ├── README.md
 ├── docker-compose.yml
 ├── docs/
-│   ├── requirements/    Software Requirements Specification
-│   ├── architecture/    this document, decisions (ADR), districts
+│   ├── software-requirements-specification.md
+│   ├── software-architecture-specification.md
+│   ├── districts.md
+│   ├── adr/             Architecture Decision Records
 │   ├── plan/            implementation plans
 │   ├── ideas/           ideas without a plan
 │   └── assets/
@@ -71,17 +73,17 @@ sangal-one/
         └── ui/          input, touch, camera, map, hotspots, info, settings
 ```
 
-Order of work: [plan-003](../plan/plan-003-city-details.md).
+Order of work: [plan-003](plan/plan-003-city-details.md).
 
 **Quality levels:** `core/quality/` defines all values of the three levels, for example viewing distances, shadows, resolution and number of pedestrians. All other files read them from there and do not ask themselves whether the device is a phone. The switch belongs to `ui/`. A new level takes effect after a short reload at the same place, because textures and shadows are created at the start.
 
 ## Decisions
 
-Reasons and alternatives are recorded as [architecture decisions](decisions/README.md), for example why the game uses [Three.js](decisions/0001-three-js-as-the-3d-library.md) and [TypeScript](decisions/0002-strict-typescript-es-modules-and-vite.md).
+Reasons and alternatives are recorded as [Architecture Decision Records](adr/README.md), for example why the game uses [Three.js](adr/0001-three-js-as-the-3d-library.md) and [TypeScript](adr/0002-strict-typescript-es-modules-and-vite.md).
 
 ## Code rules
 
-Decided by Adrian on 2 January 2027 ([NFR-009](../requirements/software-requirements-specification.md#nfr-009)). They apply to all new code. Existing code follows in [plan-005](../plan/plan-005-code-structure.md), which also defines the folders and the allowed dependencies.
+Decided by Adrian on 2 January 2027 ([NFR-009](software-requirements-specification.md#nfr-009)). They apply to all new code. Existing code follows in [plan-005](plan/plan-005-code-structure.md), which also defines the folders and the allowed dependencies.
 
 **Three layers.** Each layer only knows the ones to its left:
 

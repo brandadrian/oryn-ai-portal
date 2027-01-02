@@ -2,7 +2,7 @@
 
 Status: **Planned**. Nothing is built yet. It starts after [plan-003](plan-003-city-details.md) is finished and Adrian has answered the open questions.
 
-Requirements: FR-060 to FR-067 in the [Software Requirements Specification](../requirements/software-requirements-specification.md).
+Requirements: FR-060 to FR-067 in the [Software Requirements Specification](../software-requirements-specification.md).
 
 ## Goal
 
@@ -32,13 +32,13 @@ Files are below `src/js/events/`.
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
 | all | **1** Research: routes, places, stalls and dress of each event | Sonnet: research with sources | Turns the findings into lists | Planned |
-| [FR-060](../requirements/software-requirements-specification.md#fr-060), [FR-061](../requirements/software-requirements-specification.md#fr-061) | **2** `events.js`: choose, load and remove an event | Opus | Menu texts | Planned |
-| [FR-062](../requirements/software-requirements-specification.md#fr-062) | **3** `crowds.js`: many simple figures on paths and in circles | Opus: speed | Figures per path from an exact description | Planned |
-| [FR-063](../requirements/software-requirements-specification.md#fr-063), [FR-067](../requirements/software-requirements-specification.md#fr-067) | **4A** `match-day.js` | Opus: stadium, chants | Lines, positions of stands | Planned |
-| [FR-064](../requirements/software-requirements-specification.md#fr-064), [FR-067](../requirements/software-requirements-specification.md#fr-067) | **4B** `olma.js` | Opus: animals, rides, piglet race | Names of stalls, positions | Planned |
-| [FR-065](../requirements/software-requirements-specification.md#fr-065), [FR-067](../requirements/software-requirements-specification.md#fr-067) | **4C** `kinderfest.js` | Opus: parade | Order of the parade | Planned |
-| [FR-066](../requirements/software-requirements-specification.md#fr-066), [FR-067](../requirements/software-requirements-specification.md#fr-067) | **4D** `aufgetischt.js` | Opus: performers | Lines, positions of the circles | Planned |
-| [NFR-001](../requirements/software-requirements-specification.md#nfr-001), [NFR-002](../requirements/software-requirements-specification.md#nfr-002) | **5** Merge and test, preview | Opus | – | Planned |
+| [FR-060](../software-requirements-specification.md#fr-060), [FR-061](../software-requirements-specification.md#fr-061) | **2** `events.js`: choose, load and remove an event | Opus | Menu texts | Planned |
+| [FR-062](../software-requirements-specification.md#fr-062) | **3** `crowds.js`: many simple figures on paths and in circles | Opus: speed | Figures per path from an exact description | Planned |
+| [FR-063](../software-requirements-specification.md#fr-063), [FR-067](../software-requirements-specification.md#fr-067) | **4A** `match-day.js` | Opus: stadium, chants | Lines, positions of stands | Planned |
+| [FR-064](../software-requirements-specification.md#fr-064), [FR-067](../software-requirements-specification.md#fr-067) | **4B** `olma.js` | Opus: animals, rides, piglet race | Names of stalls, positions | Planned |
+| [FR-065](../software-requirements-specification.md#fr-065), [FR-067](../software-requirements-specification.md#fr-067) | **4C** `kinderfest.js` | Opus: parade | Order of the parade | Planned |
+| [FR-066](../software-requirements-specification.md#fr-066), [FR-067](../software-requirements-specification.md#fr-067) | **4D** `aufgetischt.js` | Opus: performers | Lines, positions of the circles | Planned |
+| [NFR-001](../software-requirements-specification.md#nfr-001), [NFR-002](../software-requirements-specification.md#nfr-002) | **5** Merge and test, preview | Opus | – | Planned |
 
 **Done when** every event can be visited in the preview, every test has a result and a normal day is as fast as before.
 

@@ -2,7 +2,7 @@
 
 Status: **In progress**. Adrian approved the rebuild with TypeScript on 2 January 2027. It starts when the running packages of [plan-003](plan-003-city-details.md) are merged, replaces stage 6 of that plan and comes before [plan-004](plan-004-events.md).
 
-Requirement: [NFR-009](../requirements/software-requirements-specification.md#nfr-009).
+Requirement: [NFR-009](../software-requirements-specification.md#nfr-009).
 
 ## Why
 

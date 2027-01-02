@@ -47,7 +47,6 @@ export function drawAwning(work: GrabenWork, plane: Plane, { from, to, up, out, 
     [to, -0.02],
   ] as const)
     batch.triangle(material, [plane.at3(end, up - drop, out), plane.at3(end, up - 0.05, 0.15), plane.at3(end, up - drop - 0.02, 0.15)], [0, 0, 1, 0, 1, 1]);
-  void 0;
   plane.part([(from + to) / 2, up - drop - 0.02, out + 0.03], [to - from, 0.16, 0.06], edge ?? color);
   plane.part([(from + to) / 2, up + 0.06, 0.34], [to - from, 0.16, 0.3], edge ?? 0xd9dbd6);
   const spacing = Math.max(2.4, (to - from - 1) / Math.max(1, Math.round((to - from) / 3.4)));

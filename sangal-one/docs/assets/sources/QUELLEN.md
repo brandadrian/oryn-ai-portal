@@ -182,3 +182,4 @@ Shape and picture in `public/assets/models/2027/car/` are made by our own script
 | Stop signs: line numbers and colours | `buses.json` (OpenStreetMap) |
 
 The look of the things is our own, not copied from a photo or a logo.
+Shape and picture in `public/assets/models/2027/car/` are made by our own script `tools/models/car.py`. Five cars, two vans and a small lorry of no particular make, no foreign picture or model.

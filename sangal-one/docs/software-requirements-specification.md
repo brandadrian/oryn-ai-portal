@@ -955,6 +955,7 @@ Why: Adrian wants buses and cars to look more real, with windows. Buses are [FR-
 | 6 | Near the player a car is shown in full, far away and on a phone in a simpler form. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
 | 7 | One sample car comes first. The other shapes follow after Adrian has confirmed the look. | Adrian looks at the sample |
 | 8 | Shapes and pictures are made by our own scripts, no foreign model or picture. | Review of the source list |
+| 9 | Delivery vans, panel vans and small lorries look as real as the cars, without brand signs. Added on Adrian's wish on 2 January 2027; they follow the car sample. The Schützengarten lorry is a later topic of its own. | Picture of each |
 
 ## Assumptions and open issues
 

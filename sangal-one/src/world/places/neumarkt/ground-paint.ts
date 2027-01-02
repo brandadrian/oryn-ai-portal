@@ -14,11 +14,11 @@ export function lowerTrees(
   { height, width, positions }: NeumarktContent['loweredTrees'],
 ): void {
   for (const tree of tile.trees) {
-    const x = tile.cx + (tree[0] ?? 0) / 100;
-    const z = tile.cz + (tree[1] ?? 0) / 100;
+    const x = tile.cx + tree[0] / 100;
+    const z = tile.cz + tree[1] / 100;
     if (!positions.some(([treeX, treeZ]) => Math.hypot(treeX - x, treeZ - z) < TREE_REACH_M)) continue;
     tree[2] = height * 100;
-    tree[3] = Math.min(tree[3] ?? 0, width * 100);
+    tree[3] = Math.min(tree[3], width * 100);
   }
 }
 

@@ -9,11 +9,15 @@ const SHOUT_CHANCE = 0.5;
  * A horn: whoever stands in front of the vehicle or close by jumps away and looks at it.
  * Returns the person who shouts, or null. Random numbers: one per scared person that is not hopping, then one chance.
  */
-export function honk(vehicle: VehicleBody, people: readonly Standing[], random: Random): Standing | null {
+export function honk<Person extends Standing>(
+  vehicle: VehicleBody,
+  people: readonly Person[],
+  random: Random,
+): Person | null {
   const sin = Math.sin(vehicle.a);
   const cos = Math.cos(vehicle.a);
   const { hl, hw } = vehicle.type;
-  let talker: Standing | null = null;
+  let talker: Person | null = null;
   let nearest = 99;
   for (const person of people) {
     if (!person.group.visible || person.ox === undefined) continue;

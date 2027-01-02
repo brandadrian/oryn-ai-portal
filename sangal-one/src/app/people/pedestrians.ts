@@ -1,4 +1,5 @@
 import type { Bystander } from '../../domain/people/bystander';
+import type { Escape } from '../../domain/people/run-away';
 import { pathPosition, turnAround, type PathPosition, type PathWalker } from '../../domain/people/walk-path';
 import { swingLimbs, type PasserLimbs } from '../../world/people/passer-pose';
 
@@ -17,7 +18,8 @@ export interface Passer extends PathWalker, Bystander {
     rotation: { set: (x: number, y: number, z: number) => void };
   };
   limbs: PasserLimbs[];
-  out?: boolean;
+  /** Runs away after a punch */
+  out?: Escape | null;
   stride?: number;
 }
 

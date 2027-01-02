@@ -25,12 +25,8 @@ export function isSolid(scene: RailScene, batch: Batch, x: number, z: number): b
   const { tile } = batch;
   if (!tile) return false;
   return tile.solids.some(
-    (box) =>
-      x > (box[0] ?? 0) &&
-      x < (box[1] ?? 0) &&
-      z > (box[2] ?? 0) &&
-      z < (box[3] ?? 0) &&
-      scene.world.inRing(box[4] ?? 0, x, z),
+    ([west, east, north, south, outline]) =>
+      x > west && x < east && z > north && z < south && scene.world.inRing(outline, x, z),
   );
 }
 

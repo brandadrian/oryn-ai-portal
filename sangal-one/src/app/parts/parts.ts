@@ -28,7 +28,6 @@ export interface Parts {
   merge: typeof import('./core/merge');
   districts: typeof import('./city/districts');
   districtBuild: typeof import('./city/district-build');
-  deckData: typeof import('./city/deck-data');
   decks: typeof import('./city/decks');
   water: typeof import('./city/water');
   south: typeof import('./city/places/south');
@@ -41,22 +40,17 @@ export interface Parts {
   churches: typeof import('./city/places/churches');
   lounge: typeof import('./city/places/lounge');
   espenmoos: typeof import('./city/places/espenmoos');
-  hospital: typeof import('./city/places/hospital');
   university: typeof import('./city/places/university');
-  cityPark: typeof import('./city/places/city-park');
-  olma: typeof import('./city/places/olma');
   people: typeof import('./people/people');
   player: typeof import('./people/player');
   pedestrians: typeof import('./people/pedestrians');
   characters: typeof import('./people/characters');
   vehicles: typeof import('./traffic/vehicles');
   traffic: typeof import('./traffic/traffic');
-  busData: typeof import('./traffic/bus-data');
   busRides: typeof import('./traffic/bus-rides');
   reactions: typeof import('./people/reactions');
   districtLife: typeof import('./traffic/district-life');
   scooters: typeof import('./traffic/scooters');
-  railwayData: typeof import('./traffic/railway-data');
   railway: typeof import('./traffic/railway');
   sound: typeof import('./audio/sound');
   radio: typeof import('./audio/radio');
@@ -64,11 +58,9 @@ export interface Parts {
   choice: typeof import('./ui/choice');
   streetPeople: typeof import('./people/street-people');
   stand: typeof import('./people/mustard/stand');
-  chase: typeof import('./people/mustard/chase');
   wurstTrudi: typeof import('./people/mustard/wurst-trudi');
   mustard: typeof import('./people/mustard/mustard');
   campusPeople: typeof import('./people/campus-people');
-  helicopter: typeof import('./traffic/helicopter');
   camera: typeof import('./ui/camera');
   travel: typeof import('./ui/travel');
   hotspots: typeof import('./ui/hotspots');
@@ -85,10 +77,8 @@ export interface Parts {
   calledPeople: typeof import('./people/called-people');
   footballTraining: typeof import('./people/football-training');
   eastPlaceTools: typeof import('./city/old-town/east-place-tools');
-  werk: typeof import('./city/old-town/werk');
   placeDistricts: typeof import('./city/place-districts');
   placeTools: typeof import('./city/place-tools');
-  districtHouses: typeof import('./city/places/district-houses');
   menuHost: typeof import('./ui/menu-host');
 }
 

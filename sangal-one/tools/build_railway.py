@@ -1,5 +1,6 @@
-# Erzeugt src/app/parts/traffic/railway-data.js: Mittellinien beider Gleise der Appenzeller Bahn mit Höhe, Art und Haltestellen.
-# Quelle: OpenStreetMap (rail-2027.txt, Wege der Relationen S20 bis S22). Aufruf: python build_railway.py
+# Writes the track of the Appenzeller Bahn into src/content/2027/rail.json: both tracks with height and kind, stops, crossings.
+# The timetable and the texts (service) in the same file are kept. Afterwards: tools/node.sh npx prettier --write src/content/2027/rail.json
+# Source: OpenStreetMap (rail-2027.txt, ways of the relations S20 to S22). Call: python build_railway.py
 from common import *
 WAY={}
 for l in open(S+'/rail-2027.txt'):
@@ -98,6 +99,10 @@ def thin(q,y,tol=.03): # Punkte weglassen, solange die Linie stimmt
             b+=1
         keep.append(b)
     return keep
+def write_rail(path,lines,cross):
+    rail=json.load(open(path))
+    rail.update(lines=lines,stops=[{'name':n,'x':c[0],'z':c[1],'outer':o,'kind':t} for n,c,o,t in STOPS],crossings=cross)
+    with open(path,'w') as f:json.dump(rail,f,ensure_ascii=False,indent=2);f.write('\n')
 if __name__=='__main__':
     out=[]
     for nm,ids in (('E',E_),('W',W_)):
@@ -112,7 +117,6 @@ if __name__=='__main__':
         if nm=='E': # Bahnübergänge: Knoten level_crossing auf eigenem Trassee
             cross=sorted({int(np.hypot(*(q-np.array(c)).T).argmin())//4*4 for e in json.load(open(W+'/ref/osm.json'))['elements'] if e['type']=='node' and e.get('tags',{}).get('railway') in('level_crossing','crossing') for c in [game(e['lon'],e['lat'])] if np.hypot(*(q-np.array(c)).T).min()<6})
             cross=[[round(float(v)) for v in q[i]] for i in cross if k[i]==1];print('  Übergänge',cross)
-        out.append('['+','.join(map(str,P[0]))+','+','.join(str(v) for r in D for v in r)+']');out.append(json.dumps(runs).replace(' ',''))
-    js='// SANGAL ONE · Appenzeller Bahn: Gleis und Haltestellen, erzeugt von tools/build_railway.py aus OpenStreetMap (nicht von Hand ändern)\n// Je Richtung [x, z, y des ersten Punktes, danach Schritte] in Zentimetern; Arten ab Punkt: 0 Strasse, 1 eigenes Trassee, 2 Brücke, 3 Tunnel\n'
-    js+='const RAIL_DATA={trogen:'+out[0]+',trogenKind:'+out[1]+',\nappenzell:'+out[2]+',appenzellKind:'+out[3]+',\n// Name, x, z der Zugmitte, Perron zwischen den Gleisen oder aussen, Art\nstops:'+json.dumps([[n,*c,o,t] for n,c,o,t in STOPS],ensure_ascii=False).replace(' ','').replace('St.Gallen','St. Gallen')+',\n// Übergänge von Strassen und Wegen auf dem eigenen Trassee\ncrossings:'+json.dumps(cross).replace(' ','')+'}\n'
-    open(W+'/src/app/parts/traffic/railway-data.js','w').write(js);print(len(js),'Bytes')
+        # First point [x, z, y], then the steps, in centimetres; kinds: [from this point on, kind]
+        out.append({'id':{'E':'trogen','W':'appenzell'}[nm],'points':[int(v) for v in P[0]]+[int(v) for r in D for v in r],'kinds':runs})
+    write_rail(W+'/src/content/2027/rail.json',out,cross)

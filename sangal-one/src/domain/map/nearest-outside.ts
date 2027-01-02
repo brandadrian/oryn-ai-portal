@@ -12,7 +12,7 @@ export interface RoadTile {
     kind: unknown,
     isBridge: unknown,
     width: unknown,
-    points: number[],
+    points: readonly number[],
   ])[];
 }
 

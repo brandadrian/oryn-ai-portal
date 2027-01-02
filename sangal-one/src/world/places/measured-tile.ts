@@ -26,7 +26,7 @@ export interface MeasuredTile {
   /** Corners of all triangles in fiftieths of a metre from the middle of the tile */
   shapes: ArrayLike<number>;
   /** Trees in centimetres from the middle: x, z, height, width */
-  trees: number[][];
+  trees: [x: number, z: number, height: number, width: number][];
   /** Round obstacles of the tile: x, z, radius */
   trunks: [number, number, number][];
 }

@@ -6,4 +6,3 @@ docs
 *.md
 tools/.venv
 src/content/2027/bridges.json
-src/app/parts/traffic/*-data.js

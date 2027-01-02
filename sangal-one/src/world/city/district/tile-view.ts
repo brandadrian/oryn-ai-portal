@@ -16,11 +16,7 @@ export interface Quarter {
 }
 
 /** Trees are drawn twice: simple ones for far away, and crowns with leaves and trunks */
-export interface TileTrees {
-  far: InstancedMesh;
-  near: InstancedMesh;
-  stem: InstancedMesh;
-}
+export type TileTrees = Record<'far' | 'near' | 'stem', InstancedMesh>;
 
 /** What is drawn of a tile */
 export interface TileView extends CityTile {
@@ -31,7 +27,7 @@ export interface TileView extends CityTile {
   /** Picture of the ground for far away and for nearby */
   coarse: Texture;
   fine?: Texture | null;
-  leaves?: TileTrees;
+  leaves?: TileTrees | null;
   quarters: Quarter[];
   water?: WaterArea[];
   /** Landing stages that can be walked on */

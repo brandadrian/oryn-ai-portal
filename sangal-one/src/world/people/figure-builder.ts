@@ -28,11 +28,8 @@ export interface FigureTools {
   addShadow: (group: Group, width: number, depth: number) => void;
 }
 
-/** A figure with the pose it is bending towards, and a stand-in that bubbles and sounds can follow. */
-export interface PosedFigure extends Figure {
-  pose: [number[], number[], number[]];
-  stand: { group: { position: Vector3; readonly visible: boolean } };
-}
+/** Former name of a figure, which always has a pose and a stand-in. */
+export type PosedFigure = Figure;
 
 const UP = new Vector3(0, 1, 0);
 

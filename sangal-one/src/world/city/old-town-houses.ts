@@ -20,9 +20,9 @@ export interface HouseFinish {
   wall?: Material;
   roof?: Material;
   /** Roof of a church tower. The walls of such a church are drawn by hand */
-  helm?: Material;
+  spire?: Material;
   /** The facade is drawn by hand */
-  own?: boolean;
+  isOwn?: boolean;
 }
 
 export interface OldTownRoofs {
@@ -96,11 +96,11 @@ function drawHouse(parts: OldTownParts, house: MeasuredHouse, ranges: { roof: Ra
     batch.triangle(wallMaterial, triangle, uvs);
   });
   if (isChurch) {
-    if (!finish.helm) drawChurch(parts, house);
+    if (!finish.spire) drawChurch(parts, house);
     return;
   }
   const mayHaveShop = !isAbbeyHouse && !isWeighHouse;
-  if (!finish.own) drawFacades(parts, house, style, { hasTiles, isAbbeyHouse, mayHaveShop });
+  if (!finish.isOwn) drawFacades(parts, house, style, { hasTiles, isAbbeyHouse, mayHaveShop });
 }
 
 /** Returns whether most of the roof is sloped, so that it has tiles. */
@@ -112,9 +112,9 @@ function drawRoof(
 ): boolean {
   const choice = Math.floor(createRandomFor(Number(id) + 5)() * roofs.tiles.length);
   const tiles = finish.roof ?? roofs.tiles[choice] ?? roofs.flat;
-  const towerUp = finish.helm ? TOWER_M.withHelm : TOWER_M.usual;
+  const towerUp = finish.spire ? TOWER_M.withHelm : TOWER_M.usual;
   const materialOf = (up: number, normal: Normal): Material => {
-    if (isChurch && up - groundAt(x, z) > towerUp) return finish.helm ?? roofs.copper;
+    if (isChurch && up - groundAt(x, z) > towerUp) return finish.spire ?? roofs.copper;
     return steepnessOf(normal) < LEVEL ? roofs.flat : tiles;
   };
   let sloped = 0;

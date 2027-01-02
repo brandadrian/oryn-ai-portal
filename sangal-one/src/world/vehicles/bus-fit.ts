@@ -13,9 +13,11 @@ import {
   type Material,
   type Object3D,
 } from 'three';
+import type { Ai } from '../../domain/traffic/traffic-world';
+import type { VehicleType } from '../../domain/traffic/vehicle';
 import { JOINT, type TailPart } from '../../domain/transit/bus-riding';
 import { paintBusSigns } from './bus-signs';
-import { createBusCards, type BusCardType } from './bus-cards';
+import { createBusCards } from './bus-cards';
 
 /** Number of folds of the bellows between two parts */
 const FOLDS = 11;
@@ -24,15 +26,11 @@ const FOLD_HEIGHT = 1.72;
 const NUMBER_BASE: Record<string, number> = { doppel: 131, gelenk: 104, bus: 218, post: 0 };
 
 /** The measures of a bus part as the fitting needs them */
-export interface BusType extends BusCardType {
-  kind: string;
-  hl: number;
-  wid: number;
-  name?: string;
+export interface BusType extends VehicleType {
   /** Number of the part behind the joint: 1 for the first tail */
   part?: number;
-  tails?: readonly (readonly [number, number])[];
-  [key: string]: unknown;
+  /** Metres from the joint to the axle */
+  axle?: number;
 }
 
 /** A part behind the first one: it follows the part in front and has its own body and bellows */
@@ -42,18 +40,19 @@ export interface BusTail extends TailPart {
   folds: InstancedMesh;
   front: BusVehicle;
   left: number;
-  readonly ai: unknown;
+  readonly ai: Ai | null;
 }
 
 /** A bus of the traffic */
 export interface BusVehicle {
   type: BusType;
-  group: Group;
+  group: Object3D;
   x: number;
   z: number;
   a: number;
   v: number;
-  ai?: unknown;
+  left: number;
+  ai: Ai | null;
   line?: unknown;
   plate?: number;
   number?: string;

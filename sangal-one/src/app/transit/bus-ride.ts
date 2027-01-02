@@ -222,14 +222,16 @@ export class BusRide {
     if (!bus || this.#box.isHidden) return;
     const line = bus.line;
     const text = describeRide(
-      line && {
-        line: line.L,
-        ref: line.ref,
-        destination: line.dest,
-        wait: line.wait,
-        served: line.served,
-        astray: line.astray,
-      },
+      line
+        ? {
+            line: line.L,
+            ref: line.ref,
+            destination: line.dest,
+            wait: line.wait,
+            served: line.served,
+            astray: line.astray,
+          }
+        : null,
       { name: bus.type.name, asksToGetOff: !!bus.off, nextStop: this.#lines.nextStop(bus) ?? undefined },
       this.#texts,
     );

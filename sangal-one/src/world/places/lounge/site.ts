@@ -2,7 +2,7 @@ import type { BufferGeometry, Material, Object3D } from 'three';
 import type { LoungeContent } from '../../../content/schemas/lounge';
 import type { CityBatch } from '../../building-kit/city-batch';
 import type { PlaceTools } from '../../building-kit/place-tools';
-import type { MeasuredTile } from '../measured-tile';
+import type { TileView } from '../../city/district/tile-view';
 import type { MeasuredCity } from '../measured-walls';
 import type { LoungeSurfaces } from './surfaces';
 import type { SoftMesh } from './soft-mesh';
@@ -25,10 +25,7 @@ export interface LoungeSurroundings {
 }
 
 /** A tile with its trees, which the red floor replaces */
-export interface LoungeTile extends MeasuredTile {
-  leaves?: Record<string, { setMatrixAt: (index: number, matrix: import('three').Matrix4) => void }>;
-  solids: readonly [number, number, number, number, ArrayLike<number>][];
-}
+export type LoungeTile = TileView;
 
 /** Everything that drawing one part of the lounge uses */
 export interface LoungeSite {

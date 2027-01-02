@@ -1,12 +1,13 @@
 // City data and content of the year that is played, available after loadCity(year)
 import type { DistrictIndex } from '../../../domain/city/district-map';
-import type { MeasuredHouse, MeasuredWall } from '../../../domain/city/old-town-walls';
+import type { MeasuredTree } from '../../../world/city/trees';
+import type { MeasuredHouse, MeasuredWall } from '../../../world/places/old-town/measured-city';
 import type { YearContent, CityYear } from '../../../years/city-year';
 
-type Place = readonly [x: number, z: number];
+type Place = [x: number, z: number];
 
 /** Road from OpenStreetMap */
-export type MeasuredRoad = [id: string, points: Place[], bridge: unknown, kind: string, name: string];
+export type MeasuredRoad = [id: string, points: Place[], building: string | null, kind: string, name: string];
 
 /** What stands in city.json */
 interface CityFile {
@@ -19,10 +20,10 @@ interface CityFile {
   houses: MeasuredHouse[];
   /** The triangles of all walls follow after this many of roofs */
   roofs: number;
-  trees: Place[];
+  trees: MeasuredTree[];
   lights: Place[];
   hanging: Place[];
-  fountains: number[][];
+  fountains: Place[];
   /** Walls of Oberer Graben that are drawn by hand, by house */
   graben: Record<string, MeasuredWall[]>;
 }

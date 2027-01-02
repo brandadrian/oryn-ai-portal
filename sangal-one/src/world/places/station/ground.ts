@@ -1,5 +1,6 @@
 import type { Texture } from 'three';
 import type { GroundKind, StationContent } from '../../../content/schemas/station';
+import type { HouseUse } from '../../../domain/city/tile';
 import type { StationTile } from './station-site';
 import type { Spot, TrackGrid } from './track-grid';
 
@@ -8,7 +9,7 @@ export interface GroundOfCity {
   paintGround: (tile: StationTile, size: number) => Texture;
   plantTile: (tile: StationTile) => void;
   /** Style that a house was modelled on */
-  looksLikeOf: (houseId: string) => string | undefined;
+  looksLikeOf: (houseId: string) => HouseUse | undefined;
 }
 
 const PICTURE_PX = 256;
@@ -81,9 +82,7 @@ function isTreeInTheWay(grid: TrackGrid, x: number, z: number): boolean {
 }
 
 function clearTrees(tile: StationTile, grid: TrackGrid, city: GroundOfCity): void {
-  const keep = tile.trees.map(
-    ([x = 0, z = 0]) => !isTreeInTheWay(grid, tile.cx + x / 100, tile.cz + z / 100),
-  );
+  const keep = tile.trees.map(([x, z]) => !isTreeInTheWay(grid, tile.cx + x / 100, tile.cz + z / 100));
   if (!keep.includes(false) || !tile.leaves) return;
   for (const leaves of Object.values(tile.leaves)) {
     leaves.removeFromParent();
@@ -107,7 +106,7 @@ export function prepareGround(tile: StationTile, grid: TrackGrid, fields: Field[
   tile.groundMat.map = tile.coarse = city.paintGround(tile, PICTURE_PX);
   clearTrees(tile, grid, city);
   for (const house of tile.houses) {
-    const style = city.looksLikeOf(String(house.id));
+    const style = city.looksLikeOf(house.id);
     if (style) house.s = style;
   }
 }

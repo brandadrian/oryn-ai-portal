@@ -18,7 +18,7 @@ function collectTrees({ place, tile }: LoungeSite): Tree[] {
   const trees: Tree[] = place.trees.map(({ at: [x, z], height, raised = 0 }) => ({ x, z, height, raised }));
   const red = [place.square, place.yard, place.garden].map((ring) => ring.flat());
   const nothing = new Matrix4().makeScale(0, 0, 0);
-  tile.trees.forEach(([fromX = 0, fromZ = 0, height = 0], i) => {
+  tile.trees.forEach(([fromX, fromZ, height], i) => {
     const [x, z] = [tile.cx + fromX / 100, tile.cz + fromZ / 100];
     if (!red.some((ring) => isInOutline(ring, x, z))) return;
     for (const leaves of Object.values(tile.leaves ?? {})) leaves.setMatrixAt(i, nothing);

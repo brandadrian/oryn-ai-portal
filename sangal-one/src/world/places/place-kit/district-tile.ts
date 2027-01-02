@@ -1,48 +1,25 @@
 import type { BufferGeometry, Group, Material } from 'three';
 import type { CityBatch } from '../../building-kit/city-batch';
-
-/** A measured house of a tile, as the tile file describes it */
-export interface DistrictHouse {
-  id: string | number;
-  /** Kind of house, it decides the colours of the walls */
-  s: string;
-  /** Number of roof triangles in the shapes of the tile */
-  r: number;
-  /** Walls: from x, z, to x, z in centimetres from the middle of the tile, base, eave, ridge in centimetres, marks */
-  p: number[][];
-}
-
-/** Rectangle around an obstacle and its outline: min x, max x, min z, max z, outline x, z, … */
-export type Solid = [number, number, number, number, ArrayLike<number>];
+import type { HouseUse } from '../../../domain/city/tile';
+import type { HouseView, TileView } from '../../city/district/tile-view';
+import type { HouseChanges } from '../../city/invented-style';
 
 /** A tile of the measured districts while it is being built */
-export interface DistrictTile {
-  key: string;
-  /** West edge of the tile */
-  x0: number;
-  cx: number;
-  cz: number;
-  houses: DistrictHouse[];
-  /** Roof triangles, three corners of x, y, z in 2 cm steps from the middle of the tile */
-  shapes: ArrayLike<number>;
-  /** Column and row of the tile */
-  i: number;
-  j: number;
-  /** Brooks: name, line x, z, … in centimetres from the middle of the tile */
-  streams: [unknown, number[]][];
-  solids: Solid[];
-  /** Round obstacles: x, z, radius */
-  trunks: [number, number, number][];
-  /** Streets and ways: name, kind, …, line x, z, … in centimetres from the middle of the tile */
-  roads: [string, string, unknown, unknown, number[]][];
-  group: Group;
-}
+export type DistrictTile = TileView;
+export type DistrictHouse = HouseView;
+export type { Solid } from '../../../domain/city/tile';
 
 /** Look of a measured house that a place changes before its tile is built */
-export interface HouseLook {
+export interface HouseLook extends Omit<HouseChanges, 'wall' | 'base' | 'random'> {
+  /** Is not drawn, because a place draws it by hand */
   hide?: boolean;
-  wall?: number;
-  roof?: number;
+  /** Colours */
+  wall?: number | undefined;
+  roof?: number | undefined;
+  /** Walls with wooden shingles */
+  shingle?: boolean | undefined;
+  /** Kind of house that the invented parts follow */
+  looksLike?: HouseUse | undefined;
 }
 
 /** Draws the hand-built part of a place onto its tile */

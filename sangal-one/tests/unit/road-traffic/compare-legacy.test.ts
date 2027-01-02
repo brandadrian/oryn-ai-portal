@@ -1,4 +1,4 @@
-/* eslint-disable id-length, max-params, max-lines-per-function, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unnecessary-type-assertion, @typescript-eslint/no-unnecessary-type-conversion, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-never, max-lines -- stand-ins written like the former scripts they replace, removed with src/legacy */
+/* eslint-disable id-length, max-params, max-lines-per-function, @typescript-eslint/no-unnecessary-type-assertion, @typescript-eslint/no-unnecessary-type-conversion, @typescript-eslint/no-unsafe-never, max-lines -- stand-ins written like the former scripts they replace, removed with src/legacy */
 // Runs the former scripts of the road traffic in Node with the real city data and compares
 // geometry, street net and driving with the prints taken before the move to TypeScript.
 // WRITE_PRINTS=1 npx vitest run tests/unit/road-traffic takes new prints. Goes away with src/legacy (plan-005, stage 6).
@@ -7,6 +7,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import * as T from 'three';
 import { describe, expect, test, vi } from 'vitest';
 import scootersContent from '../../../src/content/2027/scooters.json';
+import roadVehicles from '../../../src/content/2027/road-vehicles.json';
+import { createCarBody } from '../../../src/world/vehicles/car-body';
+import { createVanBody } from '../../../src/world/vehicles/van-body';
 import * as env from './environment';
 
 const PRINTS = 'tests/unit/road-traffic/prints.json';
@@ -103,6 +106,13 @@ vi.mock('../../../src/app/parts/audio/sound', () => ({
 vi.mock('../../../src/app/parts/core/loaded-data', async () => ({
   data: (await import('./environment')).oldTown.buildings_roads,
   content: {
+    buses: {
+      stops: [
+        { name: 'Marktplatz', x: -120, z: -150 },
+        { name: 'Neudorf', x: 2167, z: -1426 },
+        { name: 'Bahnhof', x: -60, z: 140 },
+      ],
+    },
     scooters: (await import('../../../src/content/2027/scooters.json')).default,
     roadTraffic: (await import('../../../src/content/2027/road-traffic.json')).default,
     roadVehicles: (await import('../../../src/content/2027/road-vehicles.json')).default,
@@ -151,13 +161,6 @@ vi.mock('../../../src/app/parts/city/district-build', () => ({
   },
   SIDEWALK: new Set(['primary', 'secondary', 'tertiary', 'residential', 'unclassified']),
 }));
-vi.mock('../../../src/app/parts/traffic/bus-data', () => ({
-  BUS_STOPS: [
-    ['Marktplatz', -120, -150],
-    ['Neudorf', 2167, -1426],
-    ['Bahnhof', -60, 140],
-  ],
-}));
 vi.mock('../../../src/app/parts/ui/camera', async () => {
   const Three = await import('three');
   return { heroShadow: new Three.Object3D() };
@@ -195,7 +198,6 @@ Object.assign(parts, {
   shapes: await import('../../../src/app/parts/core/shapes'),
   facades: await import('../../../src/app/parts/city/facades'),
   districtBuild: await import('../../../src/app/parts/city/district-build'),
-  busData: await import('../../../src/app/parts/traffic/bus-data'),
   camera: await import('../../../src/app/parts/ui/camera'),
 });
 // Loaded after the stand-ins, in the order of setup-all.js
@@ -251,11 +253,11 @@ describe('road traffic compared with the former scripts', () => {
       never
     >;
     for (const [i, paint] of vehicles.CAR_PAINTS.entries()) {
-      check(`car ${i}`, env.geometryPrint(vehicles.carBody(V.klein, paint, i * 7 + 1) as T.BufferGeometry));
+      check(`car ${i}`, env.geometryPrint(createCarBody(V.klein, paint, i * 7 + 1) as T.BufferGeometry));
     }
-    check('own car', env.geometryPrint(vehicles.carBody(V.eigen, 0x1c5148, 10) as T.BufferGeometry));
-    for (const [i, paint] of vehicles.VAN_PAINTS.entries())
-      check(`van ${i}`, env.geometryPrint(vehicles.vanBody(V.van, paint, i * 7 + 1) as T.BufferGeometry));
+    check('own car', env.geometryPrint(createCarBody(V.eigen, 0x1c5148, 10) as T.BufferGeometry));
+    for (const [i, paint] of roadVehicles.vanPaints.entries())
+      check(`van ${i}`, env.geometryPrint(createVanBody(V.van, paint, i * 7 + 1) as T.BufferGeometry));
     for (const [kind, parts] of [
       ['bus', 1],
       ['post', 1],
@@ -319,7 +321,8 @@ describe('road traffic compared with the former scripts', () => {
       .map((t) => [
         t.key,
         (t.life as { lamps: unknown; cars: unknown }).lamps,
-        (t.life as { cars: unknown }).cars,
+        // Without the paint, as in the prints
+        (t.life as { cars: unknown[][] }).cars.map((car) => car.slice(0, 4)),
       ]);
     check('lamps and parked cars', furnished);
     check(

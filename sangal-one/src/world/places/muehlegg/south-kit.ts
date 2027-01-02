@@ -1,7 +1,12 @@
-/* eslint-disable max-params -- the signatures of the helpers of the former script */
+/* eslint-disable max-params -- the valley station draws with one number after the other */
 import type { Material, MeshStandardMaterial, Texture } from 'three';
 import type { Position } from '../../../shared/geometry';
+import type { CityBatch } from '../../building-kit/city-batch';
 import type { DistrictTile } from '../place-kit/district-tile';
+import { drawBeam, HandPlace } from '../south/hand-place';
+import { drawMeasuredShape } from '../south/measured-shape';
+import type { South } from '../south/south';
+import { addSolid } from '../south/south-tile';
 
 type Uv4 = readonly number[];
 
@@ -46,7 +51,7 @@ export interface SignLook {
   font?: string;
 }
 
-/** Helpers of the places in the south, handed in by the former script until that is converted */
+/** What the valley station uses from the places in the south */
 export interface SouthKit {
   place: (x: number, z: number, turn: number) => SouthPlace;
   beam: (from: Position, to: Position, h: number, d: number, color: number) => void;
@@ -63,4 +68,54 @@ export interface SouthKit {
   /** Pictures shared with the places in the south, painted by then */
   boards: Texture;
   flatTiles: Texture;
+}
+
+function createSouthPlace(hand: HandPlace): SouthPlace {
+  return {
+    r: hand.turn,
+    W: (along, y, deep) => hand.at(along, y, deep),
+    box: (along, y, deep, width, height, depth, color, tilt) => {
+      hand.box([along, y, deep], [width, height, depth], color, tilt);
+    },
+    kit: (kind, along, y, deep, width, height, color) => {
+      hand.part(kind, [along, y, deep], [width, height, 1], color);
+    },
+    beam: (from, to, height, depth, color) => {
+      hand.beam(from, to, [height, depth], color);
+    },
+    quad: (material, first, second, third, fourth, ku, kv) => {
+      hand.quad(material, [first, second, third, fourth], ku, kv);
+    },
+    tri: (material, first, second, third, uvs) => {
+      hand.triangle(material, [first, second, third], uvs);
+    },
+    wall: (material, u0, y0, u1, y1, deep, metres) => {
+      hand.wall(material, [u0, u1], [y0, y1], deep, metres);
+    },
+    side: (material, along, y0, y1, w0, w1, metres) => {
+      hand.side(material, along, [y0, y1], [w0, w1], metres);
+    },
+    solid: (tile, u0, u1, w0, w1) => {
+      hand.solid(tile, [u0, u1], [w0, w1]);
+    },
+  };
+}
+
+/** The helpers draw into the batch that is being filled when they are called. */
+export function createSouthKit(south: South, currentBatch: () => CityBatch): SouthKit {
+  const { labels, boards, flatTiles } = south;
+  return {
+    place: (x, z, turn) => createSouthPlace(new HandPlace(currentBatch(), x, z, turn)),
+    beam: (from, to, height, depth, color) => {
+      drawBeam(currentBatch(), from, to, [height, depth], color);
+    },
+    solid: addSolid,
+    measuredShape: (tile, id, pick, metres) => {
+      drawMeasuredShape(currentBatch(), tile, { id, pick, metres });
+    },
+    label: (text, background, color, look) => labels.get(text, background, color, look),
+    clearLabel: (text, color, look) => labels.getClear(text, color, look),
+    boards,
+    flatTiles,
+  };
 }

@@ -142,8 +142,8 @@ export function nextLineStop(
 
 /** A road that leads away from a crossing, described by its first and last point and a middle direction. */
 export interface Exit {
-  x: number[];
-  z: number[];
+  x: ArrayLike<number>;
+  z: ArrayLike<number>;
   n: number;
 }
 

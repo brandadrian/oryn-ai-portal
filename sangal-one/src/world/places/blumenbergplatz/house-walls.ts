@@ -28,7 +28,7 @@ const NEAR_M = 40;
 const NO_ROOF_M = -99;
 
 export function readWall(batch: CityBatch, wall: MeasuredCityWall): HouseWall {
-  const [x = 0, z = 0, toX = 0, toZ = 0, base = 0, eave = 0] = wall;
+  const [x, z, toX, toZ, base, eave] = wall;
   return {
     frame: new WallFrame(batch, { from: { x, z }, to: { x: toX, z: toZ }, base, eave }),
     base,

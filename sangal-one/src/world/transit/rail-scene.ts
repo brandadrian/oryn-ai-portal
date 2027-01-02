@@ -1,3 +1,4 @@
+import type { Solid } from '../../domain/city/tile';
 import type { StopAt } from '../../domain/transit/timetable';
 import type { Track } from '../../domain/transit/track';
 import type { TrackPiece, TunnelMouth } from '../../domain/transit/track-tiles';
@@ -16,14 +17,14 @@ export type TileRoad = readonly [unknown, string, unknown, unknown, readonly num
 export interface RailTile extends TileContent {
   key: string;
   /** Boxes [x from, x to, z from, z to, ring] of buildings */
-  solids: number[][];
+  solids: Solid[];
   roads: readonly TileRoad[];
 }
 
 /** What the railway needs from the rest of the game */
 export interface RailWorld {
   tileKey: (x: number, z: number) => string;
-  inRing: (ring: number, x: number, z: number) => boolean;
+  inRing: (ring: ArrayLike<number>, x: number, z: number) => boolean;
   /** True where a building stands */
   isInFootprint: (x: number, z: number) => boolean;
   /** True where a place of the city district blocks */

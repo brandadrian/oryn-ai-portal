@@ -10,7 +10,7 @@ const CM = 100;
 
 /** The walls of a measured house. Its own walls become plain, the place puts its details on them. */
 export function measuredWallsOf(tile: DistrictTile, id: string): PlaceWall[] {
-  const house = tile.houses.find((one) => String(one.id) === id);
+  const house = tile.houses.find((one) => one.id === id);
   if (!house) return [];
   house.s = 'small';
   return house.p.map((wall) => {
@@ -18,7 +18,7 @@ export function measuredWallsOf(tile: DistrictTile, id: string): PlaceWall[] {
       const raw = wall[index] ?? 0;
       return index < 4 ? raw / CM + (index % 2 ? tile.cz : tile.cx) : raw / CM;
     };
-    const marks = wall[7] ?? 0;
+    const marks = wall[7];
     return new PlaceWall({
       from: { x: value(0), z: value(1) },
       to: { x: value(2), z: value(3) },
@@ -50,7 +50,7 @@ export function drawMeasuredRoof(
 ): void {
   let start = 0;
   for (const one of tile.houses) {
-    if (String(one.id) !== house && one !== house) {
+    if (one.id !== house && one !== house) {
       start += one.r;
       continue;
     }

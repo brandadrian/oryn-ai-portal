@@ -4,6 +4,7 @@ import type { Random } from '../../../shared/random';
 import { colorNumber } from '../../building-kit/wall-frame';
 import { addGrain, paintTexture } from '../../rendering/canvas-texture';
 import { createSurface } from '../../rendering/materials';
+import type { HouseLook } from '../place-kit/district-tile';
 import { drawBench } from './bathing';
 import { placeAt, type SouthSite } from './site';
 import type { QuarterHouses, RandomFor, SouthTile } from './south-tile';
@@ -50,13 +51,7 @@ export const createAsphalt = (random: Random): Material =>
   );
 
 /** Look of a house in the form of the quarter builder */
-export function toQuarterLook({
-  wall,
-  roof,
-  shutter,
-  beam,
-  ...rest
-}: HouseLookContent): Record<string, unknown> {
+export function toQuarterLook({ wall, roof, shutter, beam, ...rest }: HouseLookContent): HouseLook {
   return {
     ...rest,
     wall: colorNumber(wall),
@@ -74,10 +69,7 @@ export function dressVillage(
   randomFor: RandomFor,
 ): void {
   const [vx, vz] = village.middle;
-  for (const rise of tile.houses as readonly (SouthTile['houses'][number] & {
-    s: string;
-    f: readonly number[][];
-  })[]) {
+  for (const rise of tile.houses) {
     if (!DRESSED.has(rise.s)) continue;
     if (houses[rise.id]) continue;
     const corner = rise.f[0] ?? [0, 0];

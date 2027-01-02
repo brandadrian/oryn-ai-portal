@@ -1,45 +1,16 @@
 import type { Object3D } from 'three';
 import type { Random } from '../../../shared/random';
-import type { MeasuredTile } from '../measured-tile';
+import type { Shore, WaterArea } from '../../../domain/city/water';
+import type { TileView } from '../../city/district/tile-view';
+import type { HouseLook } from '../place-kit/district-tile';
 
 /** Corners of a flat area in metres: x, z */
 export type Outline = readonly (readonly [x: number, z: number])[];
 
-/** A pond or pool of the tile with its level */
-export interface WaterArea {
-  outer: Outline;
-  holes: readonly Outline[];
-  level: number;
-}
-
-/** Nearest place on the shore, with the direction into the water (n) and along the shore (t) */
-export interface Shore {
-  x: number;
-  z: number;
-  nx: number;
-  nz: number;
-  tx: number;
-  tz: number;
-  level: number;
-  w: WaterArea;
-}
-
-/** Outline that the player cannot walk through: smallest x, largest x, smallest z, largest z, corners */
-export type Solid = [number, number, number, number, Float32Array];
-
-/** A way of the tile: …, kind, bridge, …, corners in centimetres from the middle */
-export type TileRoad = readonly [unknown, string, unknown, unknown, readonly number[]];
-
-/** A painted area of the tile: kind and rings in centimetres from the middle */
-export type TileArea = readonly [string, readonly (readonly number[])[]];
+export type { Shore, WaterArea };
 
 /** One tile of the measured city with what the south reads and adds */
-export interface SouthTile extends MeasuredTile {
-  water?: readonly WaterArea[];
-  roads: readonly TileRoad[];
-  areas: readonly TileArea[];
-  solids: Solid[];
-}
+export type SouthTile = TileView;
 
 /** The water of the city, set up by the former script of the water */
 export interface SouthWater {
@@ -56,7 +27,7 @@ export interface SouthWater {
 }
 
 /** Looks of houses of the quarter by their number, as the quarter builder reads them */
-export type QuarterHouses = Record<string, Record<string, unknown>>;
+export type QuarterHouses = Record<string, HouseLook>;
 
 /** Tiles are built again and again, each time from the same numbers */
 export type RandomFor = (id: number) => Random;

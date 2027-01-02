@@ -1,29 +1,15 @@
-import type { Material, Texture } from 'three';
+import type { Material } from 'three';
 import type { Position } from '../../../shared/geometry';
 import type { Random } from '../../../shared/random';
 import type { CityBatch, Turn } from '../../building-kit/city-batch';
 import type { Corners } from '../../building-kit/face-batch';
 import type { Size } from '../../building-kit/shape-builder';
-import type { MeasuredTile } from '../measured-tile';
+import type { TileView } from '../../city/district/tile-view';
 import type { TrackGrid } from './track-grid';
 
-/** Outline of a body that people and vehicles cannot pass: x from, x to, z from, z to, corners */
-export type Solid = [number, number, number, number, Float32Array];
-
-/** What the station needs of a tile beyond the measured houses */
-export interface StationTile extends MeasuredTile {
-  x0: number;
-  z0: number;
-  /** Tracks of the tile: kind and line in centimetres from the middle */
-  rails: [unknown, number[]][];
-  solids: Solid[];
-  /** Painted fields of the ground: kind and outlines in centimetres from the middle */
-  areas: [string, number[][]][];
-  coarse: Texture;
-  groundMat: { map: Texture | null };
-  leaves: Record<string, { removeFromParent: () => void; dispose: () => void }> | null;
-  houses: (MeasuredTile['houses'][number] & { s?: string })[];
-}
+export type { Solid } from '../../../domain/city/tile';
+/** The station stands on tiles of the districts */
+export type StationTile = TileView;
 
 /** A thin bar between two points: from, to, thickness, colour */
 export type Rod = [from: Position, to: Position, thickness: number, color: number];

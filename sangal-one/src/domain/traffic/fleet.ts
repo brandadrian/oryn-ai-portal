@@ -1,8 +1,8 @@
 // All vehicles near the player: who touches whom, where a vehicle fits and which one is next to the player
 import type { Point } from '../../shared/geometry';
-import { beyond, rectDistance, rectsMeet, type VehicleType } from './vehicle';
+import { beyond, rectDistance, rectsMeet, type Placed, type VehicleType } from './vehicle';
 
-/** A vehicle as the former scripts keep it. Fields beyond these belong to buses, trains and scooters. */
+/** A vehicle of the fleet. Fields beyond these belong to buses, trains and scooters. */
 export interface Vehicle {
   type: VehicleType;
   x: number;
@@ -127,4 +127,16 @@ export function findStepOut(
     if (isFree(x, z)) return { x, z };
   }
   return null;
+}
+
+/** Room between the side of a vehicle and a person who stepped aside */
+const ASIDE_M = 0.28;
+
+/** Where somebody in the way of a vehicle steps aside to, on the nearer side. */
+export function besideVehicle({ x, z, a: angle, type }: Placed, person: Point): Point {
+  const sin = Math.sin(angle);
+  const cos = Math.cos(angle);
+  const across = (person.x - x) * cos + (person.z - z) * sin;
+  const move = (across < 0 ? -1 : 1) * (type.hw + ASIDE_M) - across;
+  return { x: person.x + cos * move, z: person.z + sin * move };
 }

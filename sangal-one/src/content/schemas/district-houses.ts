@@ -26,7 +26,7 @@ export const districtHouse = z.strictObject({
   roofColor: color.optional(),
   kind: z.enum(['town', 'city', 'timber', 'plain']).optional(),
   /** Style that the house was modelled on */
-  looksLike: z.enum(['town', 'city']).optional(),
+  looksLike: z.literal('town').optional(),
   /** Distance between two windows */
   axis: metres.optional(),
   windowWidth: metres.optional(),

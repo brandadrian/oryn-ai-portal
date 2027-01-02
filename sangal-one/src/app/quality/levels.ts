@@ -119,7 +119,8 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
   },
 };
 
-const isLevelName = (name: string | null | undefined): name is LevelName => Object.hasOwn(LEVELS, name ?? '');
+export const isLevelName = (name: string | null | undefined): name is LevelName =>
+  Object.hasOwn(LEVELS, name ?? '');
 
 /** The wish in the link counts more than the stored one. Without any, a phone starts with the lowest level. */
 export function pickLevel(wish: string | null | undefined, isPhone: boolean): LevelName {

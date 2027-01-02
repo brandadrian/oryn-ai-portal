@@ -1,4 +1,5 @@
 import type { HouseContent } from '../../content/schemas/houses';
+import type { OldTownHouseContent } from '../../content/schemas/old-town-houses';
 import type { HouseStyle, OrielLook } from './house-style';
 import { colorNumber } from './wall-frame';
 
@@ -11,20 +12,23 @@ export type HouseLook = Partial<Omit<HouseStyle, 'random' | 'wall' | 'base'>> & 
   hasTurret?: boolean | undefined;
 };
 
-const optionalColor = (color: string | undefined) => (color === undefined ? undefined : colorNumber(color));
+/** A colour that may be missing, as a number */
+export const optionalColor = (color: string | undefined) =>
+  color === undefined ? undefined : colorNumber(color);
 
 /** Leaves out everything that is missing, so that it does not hide the invented value. */
-function withoutGaps<Look extends object>(look: Look): Look {
+export function withoutGaps<Look extends object>(look: Look): Look {
   return Object.fromEntries(Object.entries(look).filter(([, value]) => value !== undefined)) as Look;
 }
 
 /** Colours as numbers, the way Three.js needs them. Signs keep theirs as text for the canvas. */
-export function readHouseLook({ oriel, ...house }: HouseContent): HouseLook {
+export function readHouseLook(content: HouseContent | OldTownHouseContent): HouseLook {
+  const { oriel, ...house } = content;
   return withoutGaps({
     ...house,
     color: colorNumber(house.color),
     baseColor: optionalColor(house.baseColor),
-    stone: colorNumber(house.stone),
+    stone: optionalColor(house.stone),
     sash: optionalColor(house.sash),
     shutter: optionalColor(house.shutter),
     beam: optionalColor(house.beam),

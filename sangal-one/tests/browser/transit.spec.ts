@@ -3,12 +3,14 @@ import { test } from './game-page';
 
 const MARKTPLATZ = { x: -21, z: -214 };
 
-/** What the former scripts of the railway and the buses put on window in the test build. */
+/** What the railway and the buses put on window in the test build. */
 interface TransitWindow {
   railway: {
-    PERIOD: number;
-    START: [number, number];
-    PLAN: { halts: { s: number; h: { name: string } }[]; arrive: Float32Array; leave: Float32Array }[];
+    schedule: {
+      period: number;
+      start: [number, number];
+      plans: { halts: { at: number; stop: { name: string } }[]; arrive: Float32Array; leave: Float32Array }[];
+    };
     runs: Map<
       string,
       { halt: { stop: { name: string } } | null; v: number; model: { lead: unknown } | null }
@@ -27,8 +29,8 @@ test('the timetable and the bus lines come from the content of the year', async 
   const facts = await game.page.evaluate(() => {
     const world = window as unknown as TransitWindow;
     return {
-      period: world.railway.PERIOD,
-      halts: world.railway.PLAN.map((plan) => plan.halts.map((halt) => halt.h.name)),
+      period: world.railway.schedule.period,
+      halts: world.railway.schedule.plans.map((plan) => plan.halts.map((halt) => halt.stop.name)),
       lines: world.busLines.length,
       first: world.busLines[0]?.ref,
       stops: world.busLines[0]?.stops.length,
@@ -48,11 +50,11 @@ test('a train stands at Marktplatz and the player rides it and steps out', async
   // Set the clock to the middle of the wait of the first train of the first direction
   await game.page.evaluate(() => {
     const world = window as unknown as TransitWindow;
-    const plan = world.railway.PLAN[0];
-    const halt = plan?.halts.find((item) => item.h.name === 'Marktplatz');
+    const plan = world.railway.schedule.plans[0];
+    const halt = plan?.halts.find((item) => item.stop.name === 'Marktplatz');
     if (!plan || !halt) throw new Error('no halt at Marktplatz');
-    const middle = ((plan.arrive[halt.s] ?? 0) + (plan.leave[halt.s] ?? 0)) / 2;
-    world.railway.clock = world.railway.START[0] + middle;
+    const middle = ((plan.arrive[halt.at] ?? 0) + (plan.leave[halt.at] ?? 0)) / 2;
+    world.railway.clock = world.railway.schedule.start[0] + middle;
   });
   await game.page.waitForFunction(
     () => {

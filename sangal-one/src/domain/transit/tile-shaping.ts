@@ -1,3 +1,4 @@
+import type { CityTile } from '../city/tile';
 import type { Track } from './track';
 import { POINT_CODE, type TrackPiece } from './track-tiles';
 
@@ -16,9 +17,9 @@ export interface TileGrid {
 export interface TileContent {
   cx: number;
   cz: number;
-  trees: number[][];
-  trunks: number[][];
-  rails: [unknown, number[]][];
+  trees: CityTile['trees'];
+  trunks: CityTile['trunks'];
+  rails: CityTile['rails'];
 }
 
 /** Distance from the track up to which the ground is shaped, in metres */
@@ -107,8 +108,8 @@ export function clearTileTrack(tile: TileContent, isOnRails: (x: number, z: numb
       isOnRails(x, z + 1) ||
       isOnRails(x, z - 1)
     );
-  tile.trees = tile.trees.filter(([x = 0, z = 0]) => isFree(tile.cx + x / 100, tile.cz + z / 100));
-  tile.trunks = tile.trunks.filter(([x = 0, z = 0]) => isFree(x, z));
+  tile.trees = tile.trees.filter(([x, z]) => isFree(tile.cx + x / 100, tile.cz + z / 100));
+  tile.trunks = tile.trunks.filter(([x, z]) => isFree(x, z));
 }
 
 /** In the street the track follows the terrain of the tile: two parts terrain at the point, one at the middle to the point before. */

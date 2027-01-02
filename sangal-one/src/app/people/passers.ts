@@ -4,6 +4,13 @@ import type { Random } from '../../shared/random';
 import { addBlobShadow, createPasser } from '../../world/people/passer';
 import type { PasserShapes } from '../../world/people/passer-shapes';
 import type { Passer } from './pedestrians';
+import type { Hero } from './player-wardrobe';
+
+/** Somebody in the list of the city: a passer-by or the stand-in of a figure. */
+export interface CityPasser extends Passer {
+  group: Group;
+  limbs: Hero['limbs'];
+}
 
 export interface SpawnPlace {
   fromX: number;
@@ -17,10 +24,10 @@ export interface SpawnPlace {
 export function spawnPasser(
   shapes: PasserShapes,
   scene: Scene,
-  people: Passer[],
+  people: CityPasser[],
   path: { x: number; z: number; u: number; v: number },
   random: Random,
-): Passer {
+): CityPasser {
   const look = passerLook(people.length, random);
   const { group, limbs } = createPasser(shapes, look);
   scene.add(group);
@@ -28,7 +35,7 @@ export function spawnPasser(
   const walk = passerWalk(random);
   group.scale.setScalar(walk.scale);
   const passer = {
-    group: group as Group & Passer['group'],
+    group,
     limbs,
     X: path.x,
     Z: path.z,
@@ -37,7 +44,7 @@ export function spawnPasser(
     offset: walk.offset,
     speed: walk.speed,
     L: Math.hypot(path.x - path.u, path.z - path.v),
-  } as unknown as Passer;
+  } as unknown as CityPasser;
   people.push(passer);
   return passer;
 }
@@ -49,7 +56,7 @@ export function spawnPasser(
 export function spawnGroups(
   shapes: PasserShapes,
   scene: Scene,
-  people: Passer[],
+  people: CityPasser[],
   groups: readonly SpawnPlace[],
   random: Random,
 ): void {

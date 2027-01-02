@@ -1,3 +1,5 @@
+import type { Burst, Tone } from '../domain/audio/sound';
+
 /** Sounds of the rental scooter: quiet electric motor, bicycle bell and lock. The mixer comes from the game's sound. */
 export interface ScooterMixer {
   context: () => AudioContext;
@@ -12,7 +14,7 @@ export interface ScooterMixer {
 }
 
 export interface Note {
-  wave: OscillatorType;
+  wave: Tone['wave'];
   frequency: number;
   at: number;
   duration: number;
@@ -26,7 +28,7 @@ export interface Noise {
   at: number;
   duration: number;
   volume: number;
-  filter: BiquadFilterType;
+  filter: Burst['filter'];
   frequency: number;
   quality?: number;
 }

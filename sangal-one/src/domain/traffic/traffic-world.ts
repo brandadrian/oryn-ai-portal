@@ -1,4 +1,4 @@
-// What the traffic needs from the running game. The former scripts hand it in, see legacy/traffic/traffic.js
+// What the traffic needs from the running game. app/parts/traffic/traffic.ts hands it in
 import type { Point } from '../../shared/geometry';
 import type { Random } from '../../shared/random';
 import type { Vehicle } from './fleet';
@@ -60,7 +60,7 @@ export interface TrafficWorld {
   honk: (vehicle: TrafficVehicle) => void;
   /** Buses only: takes the line that passes here, false if none does */
   boardLine: (vehicle: TrafficVehicle, x: number, z: number, angle: number, isLate: boolean) => boolean;
-  followLine: (vehicle: TrafficVehicle, options: Segment[]) => Segment;
+  followLine: (vehicle: TrafficVehicle, options: Segment[]) => Segment | null;
   busStops: (vehicle: TrafficVehicle, limit: (dist: number, other?: number) => void, dt: number) => void;
 }
 

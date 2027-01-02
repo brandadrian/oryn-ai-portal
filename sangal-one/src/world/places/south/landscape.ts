@@ -80,11 +80,11 @@ export function changeForest(tile: SouthTile, randomFor: RandomFor): void {
 
 function lowerTrees(tile: SouthTile): void {
   for (const item2 of tile.trees) {
-    const x = tile.cx + (item2[0] ?? 0) / 100;
-    const z = tile.cz + (item2[1] ?? 0) / 100;
+    const x = tile.cx + item2[0] / 100;
+    const z = tile.cz + item2[1] / 100;
     if (x > 43 && x < 82 && z > 274 && z < 312) {
-      item2[2] = (item2[2] ?? 0) * 0.42;
-      item2[3] = (item2[3] ?? 0) * 0.5;
+      item2[2] = item2[2] * 0.42;
+      item2[3] = item2[3] * 0.5;
     }
   }
 }

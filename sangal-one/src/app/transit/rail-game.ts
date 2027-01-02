@@ -54,7 +54,7 @@ export interface PlayerState {
   steerNow: number;
   carLook: number;
   pitch: number;
-  keys: Record<string, boolean>;
+  keys: Record<string, boolean | number>;
   cx: number;
   cz: number;
   ca: number;

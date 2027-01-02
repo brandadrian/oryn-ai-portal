@@ -1,15 +1,8 @@
 // State of the running game that several parts change. Nothing is there until the part that owns it is set up
 import type { BufferGeometry, Material } from 'three';
 import type { CityBatch, Triangles } from '../world/building-kit/city-batch';
+import type { RoadVehicle } from './traffic/road-vehicle';
 import type { Copy } from '../world/rendering/meshes';
-
-/** Vehicles still belong to the former scripts */
-export interface RiddenVehicle {
-  x: number;
-  z: number;
-  a: number;
-  y?: number | null;
-}
 
 type HeightAt<Nothing = never> = (x: number, z: number) => number | Nothing;
 /** Seconds since the last picture */
@@ -27,8 +20,8 @@ export interface GameState {
   steerNow: number;
   /** Is the player driving, and in which vehicle does the player sit */
   drive: boolean;
-  ride: RiddenVehicle | null;
-  passenger: RiddenVehicle | null;
+  ride: RoadVehicle | null;
+  passenger: RoadVehicle | null;
   busInside: boolean;
   /** Place and direction of the camera while driving */
   cx: number;
@@ -61,13 +54,14 @@ export interface GameState {
   districtSolid: (x: number, z: number) => boolean;
   heroStep: Step;
   /** Riding on a bus */
-  boardBus: (bus: RiddenVehicle) => void;
+  boardBus: (bus: RoadVehicle) => void;
   askOff: () => void;
   rideAlong: Step;
   secondRide: () => unknown;
   insideCamera: () => void;
   busHelp: () => string;
-  busButtons: (...buttons: unknown[]) => unknown;
+  /** Labels the buttons for getting in and for the second way to ride */
+  busButtons: (enter: HTMLElement, second: HTMLElement) => void;
 }
 
 /** All names are listed, because the browser tests offer them as global variables. */

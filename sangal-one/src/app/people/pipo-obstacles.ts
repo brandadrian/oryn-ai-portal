@@ -17,7 +17,7 @@ export interface ObstacleLists {
   isInOldTown: (x: number, z: number) => boolean;
   tileKey: (x: number, z: number) => string;
   /** Called for each tile outside the old town, `phase` 1 when its houses are there. */
-  whenTileIsBuilt: ((tile: TileWithObstacles, phase: number) => void)[];
+  whenTileIsBuilt: { push: (hook: (tile: TileWithObstacles, phase: number) => void) => unknown };
 }
 
 const PIPO_RADIUS = 0.36;

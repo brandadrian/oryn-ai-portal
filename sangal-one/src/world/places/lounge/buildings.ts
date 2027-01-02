@@ -2,6 +2,7 @@ import type { Material } from 'three';
 import { drawConcreteGrid, drawMetalGrid } from './bank-fronts';
 import { drawClinkerFront, drawRibbonFront, drawTowerFront } from './house-fronts';
 import type { BankLetters } from './markings';
+import type { MeasuredCityWall } from '../measured-walls';
 import type { LoungeSite } from './site';
 import { EdgeFrame, drawShell, type LoungeWall } from './wall-edge';
 
@@ -65,20 +66,24 @@ function drawTileHouses(site: LoungeSite, letters: BankLetters): void {
   }
 }
 
+const lineOf = ([x, z, toX, toZ, base, eave]: MeasuredCityWall): LoungeWall => [x, z, toX, toZ, base, eave];
+
 /** Measured houses of the old town at the square */
 function drawOldTownHouses(site: LoungeSite, letters: BankLetters): void {
   const { batch, place, surroundings } = site;
   const { bank, seventies, bankGate, bankSign } = place.buildings;
   for (const house of surroundings.city.houses)
-    if (String(house[0]) === bank)
+    if (house[0] === bank)
       house[6].forEach((wall, i) => {
-        drawConcreteGrid(batch, [wall, 96 + i], i === 2 ? bankGate : null, () => letters.get(bankSign, true));
+        drawConcreteGrid(batch, [lineOf(wall), 96 + i], i === 2 ? bankGate : null, () =>
+          letters.get(bankSign, true),
+        );
       });
-    else if (String(house[0]) === seventies)
+    else if (house[0] === seventies)
       for (const wall of house[6])
         if (!wall[8]) {
-          const [x = 0, z = 0, toX = 0, toZ = 0] = wall;
-          drawRibbonFront(batch, wall, !!wall[7] && Math.hypot(x - toX, z - toZ) > 15 && x < -290);
+          const [x, z, toX, toZ] = wall;
+          drawRibbonFront(batch, lineOf(wall), !!wall[7] && Math.hypot(x - toX, z - toZ) > 15 && x < -290);
         }
 }
 

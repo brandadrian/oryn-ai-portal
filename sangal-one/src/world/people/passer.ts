@@ -1,4 +1,12 @@
-import { DoubleSide, Group, Mesh, MeshStandardMaterial, PlaneGeometry, type BufferGeometry } from 'three';
+import {
+  DoubleSide,
+  Group,
+  Mesh,
+  MeshStandardMaterial,
+  PlaneGeometry,
+  type BufferGeometry,
+  type Object3D,
+} from 'three';
 import type { PasserLook } from '../../domain/people/passer-look';
 import type { PasserShapes } from './passer-shapes';
 import type { PasserLimbs } from './passer-pose';
@@ -103,7 +111,7 @@ export function createPasser(shapes: PasserShapes, look: PasserLook): PasserFigu
 }
 
 /** The soft round shadow under a person or a car. */
-export function addBlobShadow(shapes: PasserShapes, parent: Group, width: number, depth: number): void {
+export function addBlobShadow(shapes: PasserShapes, parent: Object3D, width: number, depth: number): void {
   const mesh = new Mesh(new PlaneGeometry(width, depth), shapes.blob);
   mesh.position.set(0, 0.052, 0);
   parent.add(mesh);

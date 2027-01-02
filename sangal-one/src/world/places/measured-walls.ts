@@ -1,18 +1,8 @@
 import type { Position } from '../../shared/geometry';
+import type { MeasuredHouse, MeasuredWall } from './old-town/measured-city';
 
-/** A wall of the measured old town in metres: x, z, u, v, foot, eave, ridge, flags, raised, …, owner */
-export type MeasuredCityWall = readonly number[];
-/** A house of the measured old town: id, …, number of roof triangles, number of wall triangles, walls */
-export type MeasuredCityHouse = readonly [
-  id: number | string,
-  x: number,
-  z: number,
-  height: number,
-  roofs: number,
-  walls: number,
-  lines: readonly MeasuredCityWall[],
-  ...rest: unknown[],
-];
+export type MeasuredCityWall = MeasuredWall;
+export type MeasuredCityHouse = MeasuredHouse;
 
 /** The measured old town, as the game has loaded it. */
 export interface MeasuredCity {
@@ -56,11 +46,11 @@ function trianglesOf(
 export const wallLine = (
   wall: MeasuredCityWall,
 ): [x: number, z: number, toX: number, toZ: number, foot: number] => [
-  wall[0] ?? 0,
-  wall[1] ?? 0,
-  wall[2] ?? 0,
-  wall[3] ?? 0,
-  wall[4] ?? 0,
+  wall[0],
+  wall[1],
+  wall[2],
+  wall[3],
+  wall[4],
 ];
 
 /** A triangle that lies flat just before the wall and covers its middle height */
@@ -101,21 +91,20 @@ export function wallsOfMeasuredHouse(city: MeasuredCity, id: string): MeasuredCi
   let [roofAt, wallAt] = [0, city.roofs];
   const walls: MeasuredCityWall[] = [];
   for (const house of city.houses) {
-    if (String(house[0]) === id) {
+    if (house[0] === id) {
       const triangles = trianglesOf(city, [roofAt, wallAt], house);
       for (const wall of house[6])
-        if (!wall[OWNER] || String(wall[OWNER]) === id) {
+        if (!wall[OWNER] || wall[OWNER] === id) {
           const [x, z, toX, toZ] = wallLine(wall);
           const length = Math.hypot(toX - x, toZ - z) || 1;
           const [alongX, alongZ] = [(toX - x) / length, (toZ - z) / length];
           const depth = depthBefore(wall, triangles);
-          walls.push([
-            x - alongZ * depth,
-            z + alongX * depth,
-            toX - alongZ * depth,
-            toZ + alongX * depth,
-            ...wall.slice(4),
-          ]);
+          const moved: MeasuredCityWall = [...wall];
+          moved[0] = x - alongZ * depth;
+          moved[1] = z + alongX * depth;
+          moved[2] = toX - alongZ * depth;
+          moved[3] = toZ + alongX * depth;
+          walls.push(moved);
         }
     }
     roofAt += house[4];

@@ -1,6 +1,7 @@
 import type { Group } from 'three';
 import type { CityBatch } from '../../building-kit/city-batch';
 import type { PlaceTools } from '../../building-kit/place-tools';
+import type { MeasuredWall } from '../old-town/measured-city';
 import { ColoredFaces } from '../place-kit/colored-faces';
 import { PlaceWall } from '../place-kit/place-wall';
 import { Facade } from './facade';
@@ -13,21 +14,20 @@ import { drawHallWall } from './tonhalle-walls';
 export interface OldTownHall {
   /** True if the old town leaves its standard facade away */
   isHandBuilt: boolean;
-  /** Measured walls: from x, z, to x, z, base, eave, ridge, on a street, raised */
-  walls: readonly (readonly number[])[];
+  walls: readonly MeasuredWall[];
   /** Builds a block of its own that belongs to the core of the city */
   addToCore: (name: string, draw: (group: Group, batch: CityBatch) => void) => void;
 }
 
-const wallOf = (row: readonly number[]): PlaceWall =>
+const wallOf = ([x, z, toX, toZ, base, eave, ridge, isStreet, isRaised]: MeasuredWall): PlaceWall =>
   new PlaceWall({
-    from: { x: row[0] ?? 0, z: row[1] ?? 0 },
-    to: { x: row[2] ?? 0, z: row[3] ?? 0 },
-    base: row[4] ?? 0,
-    eave: row[5] ?? 0,
-    ridge: row[6] ?? 0,
-    isStreet: !!row[7],
-    isRaised: !!row[8],
+    from: { x, z },
+    to: { x: toX, z: toZ },
+    base,
+    eave,
+    ridge,
+    isStreet: Boolean(isStreet),
+    isRaised: Boolean(isRaised),
   });
 
 /** Tonhalle of 1909: bright concert hall with a round entrance bay and large arched windows */

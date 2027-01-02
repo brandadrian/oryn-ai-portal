@@ -27,7 +27,7 @@ export interface GrabenhalleSite {
 function drawFronts(batch: CityBatch, city: MeasuredCity, pictures: HallPictures, houseId: string): void {
   for (const wall of wallsOfMeasuredHouse(city, houseId)) {
     const [x, z, toX, toZ, base] = wallLine(wall);
-    const eave = wall[5] ?? 0;
+    const eave = wall[5];
     const frame = new WallFrame(batch, { from: { x, z }, to: { x: toX, z: toZ }, base, eave });
     const { length, height } = frame;
     if (length < 1.5 || height < 1.5) continue;

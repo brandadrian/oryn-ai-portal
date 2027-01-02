@@ -1,6 +1,8 @@
 // The rental scooters around the player: groups are parked step by step as the ground loads, near ones join the
 // fleet so that people, cars and the player notice them, and the ridden one swaps to the model with a turning fork.
 import * as THREE from 'three';
+import type { Vehicle } from '../../domain/traffic/fleet';
+import type { VehicleType } from '../../domain/traffic/vehicle';
 import {
   parkGroup,
   planQuarter,
@@ -18,7 +20,7 @@ const FLEET_DISTANCE_RIDDEN_M = 170;
 const UPDATE_INTERVAL_MS = 300;
 
 export interface RentalScooter {
-  type: unknown;
+  type: VehicleType;
   group: THREE.Object3D;
   x: number;
   z: number;
@@ -39,13 +41,13 @@ export interface ScooterTile extends QuarterTile {
 }
 
 export interface ScooterSurroundings {
-  type: unknown;
+  type: VehicleType;
   player: { x: number; z: number; ride: unknown };
   tiles: () => ReadonlyMap<string, ScooterTile>;
   tileDistance: (tile: ScooterTile, x: number, z: number) => number;
   tilesAround: (x: number, z: number, radius: number) => Iterable<string>;
   isGroundLoaded: (x: number, z: number) => boolean;
-  fleet: unknown[];
+  fleet: Vehicle[];
   placeVehicle: (scooter: RentalScooter) => void;
   now: () => number;
   drawDistance: number;
@@ -60,7 +62,13 @@ export interface ScooterLooks {
 
 // "front" points to the scooter itself: traffic never takes vehicles with a front part back into traffic.
 // "left" marks it as parked, so that nobody drives or moves it
-function createScooter(type: unknown, x: number, z: number, angle: number, livery: number): RentalScooter {
+function createScooter(
+  type: VehicleType,
+  x: number,
+  z: number,
+  angle: number,
+  livery: number,
+): RentalScooter {
   const scooter: RentalScooter = {
     type,
     group: new THREE.Object3D(),

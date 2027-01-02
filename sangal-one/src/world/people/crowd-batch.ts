@@ -25,17 +25,11 @@ function isBatchable(object: Object3D, own: readonly Material[]): object is Mesh
  * Pieces with `userData.own` and those with the listed materials stay single meshes.
  */
 export class CrowdBatch {
-  #meshes: Map<BufferGeometry, InstancedMesh>;
+  readonly #meshes = new Map<BufferGeometry, InstancedMesh>();
   #scene: Scene;
   #own: readonly Material[];
 
-  /** `meshes` may be handed in so that other scripts can look at the batches. */
-  constructor(
-    scene: Scene,
-    ownMaterials: readonly Material[],
-    meshes = new Map<BufferGeometry, InstancedMesh>(),
-  ) {
-    this.#meshes = meshes;
+  constructor(scene: Scene, ownMaterials: readonly Material[]) {
     this.#scene = scene;
     this.#own = ownMaterials;
   }

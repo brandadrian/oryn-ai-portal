@@ -124,14 +124,13 @@ function drawSlateSlope(site: Site, corners: Content['slateSlope']): void {
 function takeOver(tile: DistrictTile, id: string): DistrictHouse | null {
   const house = tile.houses.find(
     (one) =>
-      String(one.id) === id &&
+      one.id === id &&
       one.p.some(
-        (corner) =>
-          Math.hypot((corner[0] ?? 0) / 100 + tile.cx - 255.7, (corner[1] ?? 0) / 100 + tile.cz + 359.8) < 1,
+        (corner) => Math.hypot(corner[0] / 100 + tile.cx - 255.7, corner[1] / 100 + tile.cz + 359.8) < 1,
       ),
   );
   if (!house) return null;
-  const isFront = (corner: number[]): boolean => {
+  const isFront = (corner: readonly number[]): boolean => {
     const x = ((corner[0] ?? 0) + (corner[2] ?? 0)) / 200 + tile.cx;
     const z = ((corner[1] ?? 0) + (corner[3] ?? 0)) / 200 + tile.cz;
     return z > -366 && x < 289 && !(x > 266.5 && z < -368);

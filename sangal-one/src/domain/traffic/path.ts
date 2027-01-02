@@ -29,7 +29,11 @@ export function extendPath(vehicle: TrafficVehicle, world: PathWorld): void {
   }
 }
 
-function chooseNext(vehicle: TrafficVehicle, options: Segment[], world: PathWorld): Segment | undefined {
+function chooseNext(
+  vehicle: TrafficVehicle,
+  options: Segment[],
+  world: PathWorld,
+): Segment | null | undefined {
   if (!options.length) return undefined;
   const pick = () => options[Math.floor(world.random() * options.length)];
   let next = pick();

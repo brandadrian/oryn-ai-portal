@@ -11,7 +11,7 @@ export type Fill = (
   height: number,
   style: string | CanvasGradient,
 ) => void;
-type Paint = (context: Context, fill: Fill, width: number, height: number) => void;
+export type Paint = (context: Context, fill: Fill, width: number, height: number) => void;
 
 /** Paints a repeating picture. `keepCanvas` is for pictures that are painted again later. */
 export function paintTexture(

@@ -35,7 +35,7 @@ The facades are built from geometry in `src/legacy/city/facades.js` and use no p
 | `public/data/2027/place-texts.json` (facts about known places) | German Wikipedia, read on 1 January 2027, rewritten in our own words | Facts, no text taken over |
 | `node_modules/three` | three.js r160 | MIT |
 | `src/content/2027/scooters.json` (zones and positions of Dott scooters) | [sharedmobility.ch](https://api.sharedmobility.ch), Federal Office of Energy, 2 January 2027 | Open data, source must be named |
-| `src/legacy/traffic/railway-data.js` (track, stops) | © OpenStreetMap contributors | ODbL |
+| `src/content/2027/rail.json` (track, stops) | © OpenStreetMap contributors | ODbL |
 | Bus lines, stops and termini | OpenStreetMap routes, January 2027, compared with the line timetables on vbsg.ch | ODbL |
 
 ## Sound

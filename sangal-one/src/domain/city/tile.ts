@@ -43,7 +43,7 @@ export interface TileContent {
   rails: TileRail[];
   streams: (readonly [width: number, line: FlatLine])[];
   areas: (readonly [kind: string, rings: FlatLine[]])[];
-  trees: (readonly [x: number, z: number, height: number, crownRadius: number])[];
+  trees: [x: number, z: number, height: number, crownRadius: number][];
 }
 
 export interface TilePlace {

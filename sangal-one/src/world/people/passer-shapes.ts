@@ -10,6 +10,7 @@ import {
   type Material,
   type Texture,
 } from 'three';
+import type { Fill } from '../rendering/canvas-texture';
 
 const SHIRT_OUTLINE: [number, number][] = [
   [0, 0.839],
@@ -36,6 +37,14 @@ export interface PasserShapes {
   /** Round soft shadow under a person. */
   blob: MeshBasicMaterial;
   portrait: Material;
+}
+
+/** A round dark spot that fades out, for a picture of 64 by 64. */
+export function paintSoftShadow(context: CanvasRenderingContext2D, fill: Fill): void {
+  const fading = context.createRadialGradient(32, 32, 1, 32, 32, 32);
+  fading.addColorStop(0, '#140e0bc5');
+  fading.addColorStop(1, '#120b0900');
+  fill(0, 0, 64, 64, fading);
 }
 
 /** The faces take their part of the picture: two by two faces on one sheet. */

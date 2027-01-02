@@ -93,7 +93,7 @@ export function drawGable({ frame }: HallFront): void {
 /** Front of the hall with pilasters, tall windows and posters along the street */
 export function drawHallSide({ frame, wall, pictures }: HallFront): void {
   const { length, height } = frame;
-  const isStreet = (wall[4] ?? 0) < STREET_FOOT_M;
+  const isStreet = wall[4] < STREET_FOOT_M;
   const bays = Math.max(1, Math.round(length / 2.9));
   const bay = length / bays;
   frame.part('part', [0, isStreet ? 0.6 : 0.3, 0.06], [length, isStreet ? 1.2 : 0.6, 0.14], 0xaaa598);

@@ -1,23 +1,16 @@
 // Levels the ground in the stadium and swaps the obstacles of the measured house for own ones
-import { Matrix4, type InstancedMesh, type Mesh } from 'three';
+import { Matrix4 } from 'three';
 import type { DistrictTile, Solid } from '../place-kit/district-tile';
 import { GATES, HA, HB, Y0, toPitch, toWorld, type Plan, type Spot } from './plan';
 
 export const HOUSE = '9094091';
 
 /** What a tile of the districts holds beyond its houses */
-export type StadiumTile = DistrictTile & {
-  z0: number;
-  ground: ArrayLike<number> & Record<number, number>;
-  floor?: Mesh;
-  trees: [number, number, ...number[]][];
-  leaves?: Record<string, InstancedMesh>;
-  houses: (DistrictTile['houses'][number] & { f: unknown[] })[];
-};
+export type StadiumTile = DistrictTile;
 
 export interface Grid {
   step: number;
-  n: number;
+  pointsPerSide: number;
 }
 
 const isNear = (along: number, value: number): boolean => Math.abs(along) <= 90 && Math.abs(value) <= 68;
@@ -37,16 +30,16 @@ function weightAt(along3: number, value3: number): number {
 }
 
 /** Levels pitch and players' tunnel so that one can walk there */
-export function flatten(tile: StadiumTile, { step, n }: Grid): void {
+export function flatten(tile: StadiumTile, { step, pointsPerSide }: Grid): void {
   let isChanged = false;
-  const pos = tile.floor?.geometry.attributes.position;
-  for (let j = 0; j < n; j++)
-    for (let i = 0; i < n; i++) {
+  const pos = tile.floor.geometry.attributes.position;
+  for (let j = 0; j < pointsPerSide; j++)
+    for (let i = 0; i < pointsPerSide; i++) {
       const [along4, value4] = toPitch(tile.x0 + i * step, tile.z0 + j * step);
       if (Math.abs(along4) > 150 || Math.abs(value4) > 80) continue;
       const deep2 = weightAt(along4, value4);
       if (!deep2) continue;
-      const step2 = j * n + i;
+      const step2 = j * pointsPerSide + i;
       const rise = (tile.ground[step2] ?? 0) / 100;
       tile.ground[step2] = Math.round((Y0 + (rise - Y0) * (1 - deep2)) * 100);
       isChanged = true;
@@ -56,8 +49,8 @@ export function flatten(tile: StadiumTile, { step, n }: Grid): void {
 }
 
 function refresh(tile: StadiumTile): void {
-  const geometry = tile.floor?.geometry;
-  const pos = geometry?.attributes.position;
+  const geometry = tile.floor.geometry;
+  const pos = geometry.attributes.position;
   if (!pos) return;
   pos.needsUpdate = true;
   geometry.computeVertexNormals();
@@ -81,7 +74,7 @@ function removeOld(tile: StadiumTile): void {
   let index = 0;
   const own: [number, number][] = [];
   for (const house of tile.houses) {
-    if (String(house.id) === HOUSE) own.push([index, index + house.f.length]);
+    if (house.id === HOUSE) own.push([index, index + house.f.length]);
     index += house.f.length;
   }
   const isInBox = (solid: Solid): boolean => {

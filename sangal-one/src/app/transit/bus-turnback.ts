@@ -83,7 +83,7 @@ export class BusTurner {
     else this.#lines.board(bus, { x: bus.x, z: bus.z, heading: bus.a }, true);
   }
 
-  #isWayBack(home: RideLine, road: { x: number[]; z: number[]; n: number }): boolean {
+  #isWayBack(home: RideLine, road: PathPiece): boolean {
     const i = road.n >> 1;
     const heading = Math.atan2(
       (road.x[i + 1] ?? 0) - (road.x[i] ?? 0),

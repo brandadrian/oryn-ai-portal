@@ -1,7 +1,7 @@
 /** A piece of road as the traffic keeps it: points along it and what it allows */
 export interface RoadPiece {
-  x: number[];
-  z: number[];
+  x: ArrayLike<number>;
+  z: ArrayLike<number>;
   n: number;
   len: number;
   /** A lane that can be driven on */
@@ -25,20 +25,20 @@ const isTurnable = (road: RoadPiece, halfLength: number): boolean =>
   road.lane && !!(road.ok & TURN_BIT) && !road.exit && road.len > halfLength * 2 + ROOM;
 
 /** What the choice of a road for turning round needs to know */
-export interface TurnChoice {
-  roads: Iterable<RoadPiece>;
+export interface TurnChoice<Road extends RoadPiece> {
+  roads: Iterable<Road>;
   /** The last point of the road the bus is on */
   end: { x: number; z: number };
   halfLength: number;
   /** Is this piece a road of the line the other way? Only asked if the bus has a way back. */
-  isWayBack: ((road: RoadPiece) => boolean) | null;
+  isWayBack: ((road: Road) => boolean) | null;
   /** Does another vehicle stand near this place? */
   isBusy: (x: number, z: number) => boolean;
 }
 
 /** The nearest road where the bus can turn round and drive back; roads of the way back are preferred. */
-export function pickTurnRoad(choice: TurnChoice): RoadPiece | null {
-  let best: RoadPiece | null = null;
+export function pickTurnRoad<Road extends RoadPiece>(choice: TurnChoice<Road>): Road | null {
+  let best: Road | null = null;
   let least = 1e3;
   for (const road of choice.roads) {
     if (!isTurnable(road, choice.halfLength)) continue;

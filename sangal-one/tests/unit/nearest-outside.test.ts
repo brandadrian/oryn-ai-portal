@@ -45,7 +45,7 @@ describe('streetPieces', () => {
       ['Brücke', 'primary', 1, 8, [0, 0, 100, 100]],
     ] as const;
     const tile = { cx: 200, cz: -100, roads: roads.map(([...road]) => road) };
-    expect([...streetPieces(tile as unknown as Parameters<typeof streetPieces>[0])]).toEqual([
+    expect([...streetPieces(tile)]).toEqual([
       [
         { x: 200, z: -100 },
         { x: 210, z: -100 },

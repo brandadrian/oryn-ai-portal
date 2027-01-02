@@ -171,7 +171,7 @@ export function drawTerraceHouse(site: HouseSite, { houseId, sign }: Houses['ter
 
 /** Unterer Graben 1: dormers with pointed copper green helmets and red brick arches over the ground floor */
 export function drawLowerGraben(site: HouseSite, houseId: string): void {
-  const walls = site.city.houses.filter((house) => String(house[0]) === houseId).flatMap((house) => house[6]);
+  const walls = site.city.houses.filter((house) => house[0] === houseId).flatMap((house) => house[6]);
   for (const measured of walls) {
     const { frame, isRaised } = readWall(site.batch, measured);
     const { length, height } = frame;

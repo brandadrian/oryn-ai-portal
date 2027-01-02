@@ -34,12 +34,12 @@ export function nameOfPlayerPlace(
   at: Point,
   streets: readonly NamedLine[],
   stops: readonly TourStop[],
-  districtName: (x: number, z: number) => string,
+  districtName: (x: number, z: number) => string | undefined,
 ): string {
   if (isIn(ABBEY, at)) return ABBEY.name;
   const stop = stops.findLast((place) => distanceBetween(placeOf(place), at) < STOP_NAME_M);
   if (stop) return stop[2];
-  const name = isOutsideOf(INNER_OLD_TOWN, at) ? districtName(at.x, at.z) : '';
+  const name = isOutsideOf(INNER_OLD_TOWN, at) ? (districtName(at.x, at.z) ?? '') : '';
   return name || nearestName(streets, at);
 }
 

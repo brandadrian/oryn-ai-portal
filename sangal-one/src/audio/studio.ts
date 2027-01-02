@@ -1,4 +1,4 @@
-import type { Burst, Instrument, Random } from '../domain/audio/sound';
+import type { Instrument, Random } from '../domain/audio/sound';
 import { createEchoTail, createNoise } from './noise';
 import { createInstrument } from './play-notes';
 
@@ -55,7 +55,7 @@ export class Studio {
   }
 
   createNoiseLoop(
-    type: Burst['filter'],
+    type: BiquadFilterType,
     frequency: number,
     resonance: number,
     to: AudioNode = this.effectsBus,

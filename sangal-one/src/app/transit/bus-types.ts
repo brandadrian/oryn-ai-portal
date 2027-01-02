@@ -1,5 +1,6 @@
 import type { BusLine, LineStop } from '../../domain/transit/bus-route';
-import type { RoadPiece } from '../../domain/transit/bus-turn';
+import type { Segment } from '../../domain/traffic/segment';
+import type { Ai } from '../../domain/traffic/traffic-world';
 
 /** A bus line as the riding keeps it: the line with the name of its goal and the stops with their place */
 export interface RideLine extends BusLine {
@@ -27,14 +28,6 @@ export interface LineState {
   stop?: LineStop;
 }
 
-/** The road the traffic drives a bus along */
-export interface BusAi {
-  path: PathPiece[];
-  s: number;
-  stuck: number;
-  [key: string]: unknown;
-}
-
 /** A bus with the state that riding and stopping need */
 export interface BusCar {
   x: number;
@@ -42,8 +35,8 @@ export interface BusCar {
   a: number;
   v: number;
   type: { hl: number; hw: number; wb: number; kind: string; name: string; bit?: number };
-  ai?: BusAi;
-  line: LineState | null;
+  ai?: Ai | null;
+  line?: LineState | null;
   /** The passenger asked to get off */
   off?: boolean;
   /** Metres still to drive before the passenger gets off again after there was no room */
@@ -69,13 +62,10 @@ export interface BusPlayer {
   steerNow: number;
   pitch: number;
   carLook: number;
-  keys: Record<string, boolean>;
+  keys: Record<string, boolean | number>;
   camDistance: number;
   camHeading: number;
 }
 
-/** A road piece with a length, as the bus path is made of */
-export interface PathPiece extends RoadPiece {
-  len: number;
-  lane: boolean;
-}
+/** The bus path is made of the lanes and curves of the traffic */
+export type PathPiece = Segment;

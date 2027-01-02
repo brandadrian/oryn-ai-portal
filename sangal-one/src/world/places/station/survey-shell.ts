@@ -68,7 +68,7 @@ export function drawShell(site: StationSite, id: string, look: ShellLook): void 
   let roofIndex = 0;
   let wallIndex = tile.houses.reduce((sum, house) => sum + house.r, 0);
   for (const house of tile.houses) {
-    if (String(house.id) === id)
+    if (house.id === id)
       for (const [first, count, isRoof] of [
         [roofIndex, house.r, true],
         [wallIndex, house.w, false],
@@ -83,7 +83,7 @@ export function drawShell(site: StationSite, id: string, look: ShellLook): void 
 /** Measured walls of a house in metres */
 export const wallsOf = (tile: StationTile, id: string): StationWall[] =>
   tile.houses
-    .filter((house) => String(house.id) === id)
+    .filter((house) => house.id === id)
     .flatMap((house) => house.p)
     .map((wall) => {
       const [x = 0, z = 0, toX = 0, toZ = 0] = wall.map(
@@ -95,9 +95,9 @@ export const wallsOf = (tile: StationTile, id: string): StationWall[] =>
         toX,
         toZ,
         length: Math.hypot(toX - x, toZ - z),
-        base: (wall[4] ?? 0) / 100,
-        eave: (wall[5] ?? 0) / 100,
-        flags: wall[7] ?? 0,
+        base: wall[4] / 100,
+        eave: wall[5] / 100,
+        flags: wall[7],
         turn: Math.atan2(z - toZ, toX - x),
       };
     });

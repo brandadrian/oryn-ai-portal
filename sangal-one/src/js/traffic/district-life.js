@@ -109,7 +109,7 @@ links=next.links;for(let [s,c] of links)s.to.push(c)
 if(net){let twin=s=>next.twins.get(sign(s))
 for(let s of net.segs){let t=twin(s);if(t&&t.lane==s.lane){s.to=t.to;s.exit=t.exit}}
 let core=new Set(coreSegs)
-for(let ve of fleet){let ai=ve.ai;if(!ai||!ai.path.every(s=>core.has(s)||twin(s)))continue
+for(let ve of fleet){let ai=ve.ai;if(!ai||![...ai.path,...ai.hold].every(s=>core.has(s)||twin(s)))continue
 let swap=s=>core.has(s)?s:twin(s);ai.path=ai.path.map(swap);for(let s of ai.hold)if(!core.has(s)){let k=s.spot.busy.indexOf(ve);if(k>=0)s.spot.busy.splice(k,1);twin(s).spot.busy.push(ve)}
 ai.hold=ai.hold.map(swap)}}
 net=next;net.lanes=net.segs.filter(s=>s.lane&&s.ok)}

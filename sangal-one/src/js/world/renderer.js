@@ -12,13 +12,13 @@ let grad=g.createLinearGradient(0,130,0,525);grad.addColorStop(0,'#285891');grad
 for(let i=0;i<80;i++){let x=rand()*2048,y=rand()*360+130;for(let j=0;j<90;j++){let a=x+rand()*160,b=y+rand()*24,r=rand()*45+4,l=g.createRadialGradient(a,b,0,a,b,r);l.addColorStop(0,'#fffdf524');l.addColorStop(1,'#ffffff00');f(a-r,b-r,r*2,r*2,l)}}})}));sky.castShadow=false
 S.fog=new T.FogExp2(0xe7e3dc,.0034);sky.material.fog=false
 S.add(new T.HemisphereLight(0xe3ecff,0xeadcc6,1.65))
-let sun=new T.DirectionalLight(0xfff0de,2.42);S.add(sun,sun.target);sun.castShadow=true;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-100,right:100,top:100,bottom:-100,far:400});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.048;sun.shadow.bias=-.00012
+let sun=new T.DirectionalLight(0xfff0de,2.42);S.add(sun,sun.target);sun.castShadow=true;R.shadowMap.enabled=true;const TOUCH=document.documentElement.classList.contains('touch');R.shadowMap.type=TOUCH?T.PCFShadowMap:T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;sun.shadow.mapSize.setScalar(TOUCH?1024:2048);Object.assign(sun.shadow.camera,{left:-100,right:100,top:100,bottom:-100,far:400});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=TOUCH?.08:.048;sun.shadow.bias=-.00012
 const stone=mat(tex(512,512,(g,f)=>{f(0,0,512,512,'#827a70');for(let y=0;y<32;y++)for(let x=-1;x<24;x++){let v=155+rand()*48;f((x+y%2*.5)*512/24,y*16,20.3,15,'rgb('+v+','+(v-6)+','+(v-15)+')')}grain(g,52)}))
 stone.map.repeat.set(330,330);let floor=mesh(new T.PlaneGeometry(1600,1600),stone,-200,-.025);floor.rotation.x=-PI/2;floor.castShadow=false
 let grass=mat(tex(512,512,(g,f)=>{f(0,0,512,512,'#91a74e');grain(g,98)})),street=mat(tex(256,256,(g,f)=>{f(0,0,256,256,'#686662');grain(g,48)}))
 let roof=mat(tex(256,256,(g,f)=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++){f(16*x,16*y,16,16,pick(['#904b35','#854430','#894c38','#874936']));f(16*x,16*y,16,2,'#432818')}grain(g,30)}))
 let loader=new T.TextureLoader
-function picture(n){let t=loader.load(images[n],()=>R.shadowMap.needsUpdate=true);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t}
+function picture(n){let t=loader.load(images[n],()=>R.shadowMap.needsUpdate=true);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=document.documentElement.classList.contains('touch')?2:8;return t}
 sky.material.map=picture('sky');sky.rotation.y=2.6
 stone.map=picture('patterned_cobblestone');stone.map.repeat.set(548,548);stone.color.setRGB(2,2.03,2.08)
 stone.normalMap=picture('patterned_cobblestone-n');stone.normalMap.colorSpace=T.NoColorSpace;stone.normalMap.repeat.copy(stone.map.repeat);stone.normalScale.set(.48,.48);stone.roughness=.76

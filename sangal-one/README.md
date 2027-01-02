@@ -29,7 +29,7 @@ sangal-one/
     │   ├── touch.js       touch controls (only active on touch devices)
     │   ├── boot.js        loads the city data, then the game scripts in order
     │   ├── world/         renderer, terrain, parts, facades (facade kit), trees, street, people: builds the scene. Current city: city, landmarks. Measured city: measured, houses (Spisergasse), houses-east, houses-west, market-houses (one entry per known house), abbey (cathedral, St. Laurenzen), market (Waaghaus, Karlstor, Marktplatz, Bohl), oldtown-details (fountains, paving, museums, hotels), merge (few meshes and textures). Districts: districts, district-build, decks (bridges, underpasses), water
-    │   └── game/          player, pedestrians, vehicles, traffic, reactions, sound, radio, camera, travel, shops, guide, input, loop: game logic. bus-data and bus-rides (lines, riding along), district-life (traffic and people in the districts), place-info (texts, hotspots)
+    │   └── game/          player, pedestrians, vehicles, traffic, reactions, sound, radio, camera, travel, shops, guide, input, loop: game logic. bus-data and bus-rides (lines, riding along), district-life (traffic and people in the districts), place-info (texts, hotspots), quality (resolution and detail suited to the device)
     │   └── districts/     hand-built places: station, centre, lounge (Roter Platz), espenmoos, south (Drei Weieren, St. Georgen), muehlegg, stadium, places (university, Olma, theatre, hospital), churches
     └── versionen/         older versions as single files (altstadt, blaue-stunde)
 ```

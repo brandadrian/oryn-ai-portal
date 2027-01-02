@@ -25,6 +25,7 @@ const SCRIPTS=[
  "js/game/guide.js",
  "js/game/info.js",
  "js/game/input.js",
+ "js/game/quality.js",
  "js/game/loop.js"
 ]
 // Echte Stadt aus vermessenen Daten: Vorschau mit ?stadt=echt

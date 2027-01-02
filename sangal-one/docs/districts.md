@@ -70,3 +70,9 @@ New files must be listed in `boot.js` after `district-build.js`. Use own names o
 One deck in `DECK_DATA`: `[kind, half width, thickness, flags, style, name, points, railings, piers, extent]`, decimetres, heights of the points in centimetres. Flags: 1 covered, 2 no centre line, 4 beside a main deck. Railings per piece: 1 left, 2 right. Piers `[x, z, ground, deck, angle]`. Extent: left and right edge of all decks the piers carry. Styles: `arch`, `stone`, `viaduct`, `truss`.
 
 Another underpass: `underpass({name, tile, floor, high, rooms, ways, cuts, shops, line})`, see the comments and the two at the station.
+
+## Speed on phones
+
+`game/quality.js` measures the time per picture. If the device cannot keep up, it lowers the resolution and the distance of fine parts step by step (`QUALITY`), and returns to the nicer picture if that does not help. Phones also draw a smaller shadow map, redrawn every 1.2 seconds at most, and show fine parts at shorter distances (`facadeDetail` in `facades.js`, `VIEW` in `districts.js`).
+
+The scene does not recompute positions by itself (`S.matrixAutoUpdate = false`). Parts built with `put` and `box` are fixed: after moving such an instanced mesh, call `updateMatrix()` and set `matrixWorldNeedsUpdate = true`. Figures are only computed while visible (`batchCrowd`).

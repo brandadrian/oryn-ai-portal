@@ -160,6 +160,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-097"></a>FR-097 | Start screen tells who and where | The start screen says who each figure is instead of how it looks, and what there is at each start place. Checks: [detail](#proposed-fr-097). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
 | <a id="fr-098"></a>FR-098 | Running match at the stadium | Whoever goes to the stadium finds a running game of FC St. Gallen in front of full stands. Checks: [detail](#proposed-fr-098). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
 | <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). | Should | S-01 | UC-01 |
+| <a id="fr-103"></a>FR-103 | Choose the season | Later, the player chooses spring, summer (default), autumn or winter in the settings. Checks: [detail](#proposed-fr-103). | Could | S-01 | UC-08 |
 
 ## Non Functional Requirements
 
@@ -429,6 +430,19 @@ Status: **Proposed**, waits for Adrian's confirmation. Not built. The race itsel
 | 5 | Without the mission the player can watch from the stands. | Browser test |
 | 6 | Mission: the player picks one piglet and cheers by tapping in rhythm (key or touch). Good rhythm makes it faster, but does not guarantee the win. The mission is done when the chosen piglet finishes in the first two. Otherwise the player can try again. | Browser test on PC and phone |
 | 7 | No money, no bets, no prizes in francs. | Review |
+
+### <a id="proposed-fr-103"></a>FR-103 Choose the season
+
+Status: **Proposed**, waits for Adrian's decision. Not built, meant for later. Independent of the OLMA, which brings its autumn with it ([FR-064](#proposed-fr-064)).
+
+Why: Adrian named the four seasons as a possible wish on 2 January 2027.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The settings offer spring, summer, autumn and winter. Summer is the default, the choice is kept for the next visit. | Browser test |
+| 2 | Spring: blossoms and light green. Summer: as today. Autumn: coloured and fallen leaves, low sun, light haze. Winter: bare trees, snow on ground and roofs, pale light. | One picture per season at the same place |
+| 3 | While the OLMA is chosen it is autumn. After it ends, the chosen season is back. | Browser test |
+| 4 | The speed and memory goals hold in every season ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | Measurement |
 
 ### <a id="proposed-fr-084"></a>FR-084 The man with the dog
 

@@ -56,6 +56,24 @@ describe('streets with kerbs', () => {
     expect(kerbs.filter(([x, z]) => Math.abs(x - 20) < 1 && Math.abs(z) < 1)).toEqual([]);
   });
 
+  it('ends the kerb exactly at the edge of a crossing street', () => {
+    const across = street([
+      { x: 20, z: -20 },
+      { x: 20, z: 20 },
+    ]);
+    const along = street([
+      { x: 0, z: 0 },
+      { x: 17.9, z: 0 },
+    ]);
+    const all = cornersOf(buildStreetStrips([along, across], flat).get(KERB) ?? []);
+    const width = Math.max(...all.filter(([x, z]) => x < 10 && Math.abs(z) < 5).map(([, z]) => z));
+    // The kerb of `along` reaches the carriageway of `across`, but does not lie on it
+    const ends = all.filter(([x, z]) => z > 0 && z <= width && x < 20).map(([x]) => x);
+    const edge = 20 - (width - 0.16);
+    expect(Math.max(...ends)).toBeGreaterThan(edge - 0.1);
+    expect(Math.max(...ends)).toBeLessThan(edge + 0.1);
+  });
+
   it('does not fold the kerb over itself in a sharp bend', () => {
     const hook = [
       { x: 0, z: -20 },

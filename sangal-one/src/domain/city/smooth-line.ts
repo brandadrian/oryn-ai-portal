@@ -44,3 +44,19 @@ export function splitLine(line: readonly Point[], step: number): Point[] {
     return Array.from({ length: count }, (_, part) => between(point, next, part / count));
   });
 }
+
+/** Sideways from every point. In a bend it is longer, so that the strip keeps its width. */
+export function sidesOf(points: readonly Point[]): Point[] {
+  const normal = (from: Point, to: Point): Point => {
+    const length = Math.hypot(to.x - from.x, to.z - from.z) || 1;
+    return { x: -(to.z - from.z) / length, z: (to.x - from.x) / length };
+  };
+  return points.map((point, i) => {
+    const before = normal(points[i - 1] ?? point, points[i - 1] ? point : (points[i + 1] ?? point));
+    const after = points[i + 1] ? normal(point, points[i + 1] ?? point) : before;
+    const [x, z] = [before.x + after.x, before.z + after.z];
+    const length = Math.hypot(x, z) || 1;
+    const stretch = Math.max(0.6, (x * before.x + z * before.z) / length);
+    return { x: x / length / stretch, z: z / length / stretch };
+  });
+}

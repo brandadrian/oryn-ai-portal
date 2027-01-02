@@ -57,6 +57,30 @@ export function createCrown(random: Random): BufferGeometry {
   return createGeometry(lists);
 }
 
+const CORNERS_OF_LEAF = 6;
+/** One leaf of so many is left for far away */
+const FAR_LEAVES = 3;
+
+/** The same crown with fewer but larger leaves, for trees that are far away. */
+export function thinCrown(crown: BufferGeometry): BufferGeometry {
+  const { position, normal, uv } = crown.attributes;
+  const lists = { position: [] as number[], normal: [] as number[], uv: [] as number[] };
+  if (!position || !normal || !uv) return crown;
+  const [corner, middle] = [new Vector3(), new Vector3()];
+  for (let first = 0; first < position.count; first += CORNERS_OF_LEAF * FAR_LEAVES) {
+    middle.set(0, 0, 0);
+    for (let i = first; i < first + CORNERS_OF_LEAF; i++)
+      middle.addScaledVector(corner.fromBufferAttribute(position, i), 1 / CORNERS_OF_LEAF);
+    for (let i = first; i < first + CORNERS_OF_LEAF; i++) {
+      corner.fromBufferAttribute(position, i).sub(middle).multiplyScalar(Math.sqrt(FAR_LEAVES)).add(middle);
+      lists.position.push(corner.x, corner.y, corner.z);
+      lists.normal.push(normal.getX(i), normal.getY(i), normal.getZ(i));
+      lists.uv.push(uv.getX(i), uv.getY(i));
+    }
+  }
+  return createGeometry(lists);
+}
+
 function addLeaf(
   lists: { position: number[]; normal: number[]; uv: number[] },
   at: Vector3,

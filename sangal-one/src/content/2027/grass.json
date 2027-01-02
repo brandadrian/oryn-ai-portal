@@ -1,0 +1,62 @@
+{
+  "source": "Greens chosen by eye for summer in St. Gallen. Which meadows are high follows FR-106, the meadow at the Mannenweier is the sample of FR-110",
+  "looks": {
+    "lawn": {
+      "height": 0.1,
+      "greens": ["#3c6a1b", "#47751f", "#517f26", "#39631c"],
+      "flowers": ["#f6f3ea"],
+      "flowersPerSquareMetre": 0.12
+    },
+    "meadow": {
+      "height": 0.28,
+      "greens": ["#356a1a", "#437a20", "#4f8526", "#5b8a2b"],
+      "flowers": ["#f4f1e6", "#e7c93c"],
+      "flowersPerSquareMetre": 0.5
+    }
+  },
+  "usual": "lawn",
+  "areas": [
+    {
+      "name": "Liegewiese am Mannenweier, Westende",
+      "at": [575, 503],
+      "radius": 14,
+      "look": "lawn"
+    },
+    {
+      "name": "Liegewiese beim Milchhüsli",
+      "at": [695, 433],
+      "radius": 20,
+      "look": "lawn"
+    },
+    {
+      "name": "Liegewiese am Frauenweier",
+      "at": [990, 215],
+      "radius": 45,
+      "look": "lawn"
+    },
+    {
+      "name": "Steg am Mannenweier",
+      "at": [615, 472],
+      "radius": 75,
+      "look": "meadow"
+    },
+    {
+      "name": "Hang nördlich des Mannenweiers",
+      "at": [585, 385],
+      "radius": 75,
+      "look": "meadow"
+    },
+    {
+      "name": "Damm am Buebenweier",
+      "at": [922, 310],
+      "radius": 30,
+      "look": "meadow"
+    },
+    {
+      "name": "Hang nördlich des Buebenweiers",
+      "at": [780, 255],
+      "radius": 55,
+      "look": "meadow"
+    }
+  ]
+}

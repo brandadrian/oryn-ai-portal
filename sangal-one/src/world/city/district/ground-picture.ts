@@ -24,7 +24,7 @@ export const GROUND_COLORS: Record<string, string> = {
   pitch: '#6f9c45',
   water: '#5f8fa6',
 };
-const MEADOW_COLOR = '#47751f';
+const MEADOW_COLOR = '#426d1e';
 const YARD = { width: 3.2, color: '#a19b8e' };
 const STREAM_COLOR = '#6694a8';
 const SIDEWALK = { extra: 3.6, color: '#a7a196' };

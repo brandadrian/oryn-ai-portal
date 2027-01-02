@@ -11,7 +11,7 @@ export function addOldTownMeshes(
   batch: CityBatch,
   groundAt: GroundHeight,
   flat: readonly Material[],
-  addGrain: (material: Material) => void,
+  onFlat: (material: Material, positions: readonly number[]) => void,
 ): void {
   for (const [body, copies] of batch.boxes) {
     for (const [matrix] of copies) liftOntoGround(matrix, groundAt);
@@ -29,7 +29,7 @@ export function addOldTownMeshes(
     const mesh = addMesh(scene, geometry, material);
     if (isFlat) {
       mesh.castShadow = false;
-      addGrain(material);
+      onFlat(material, position);
     }
   }
 }

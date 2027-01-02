@@ -81,7 +81,7 @@ export function createCitySurfaces(random: Random, loadPicture: LoadPicture): Su
   paving.color.setRGB(2, 2.03, 2.08);
   paving.roughness = 0.76;
   const grass = createSurface(loadPicture('leafy_grass'));
-  grass.color.setRGB(0.15, 0.48, 0.07);
+  grass.color.setRGB(0.17, 0.62, 0.12);
   const abbeyPaving = createPaving(loadPicture, 'cobblestone_square', ABBEY_REPEAT, 0.54);
   abbeyPaving.color.setRGB(1.23, 1.2, 1.16);
   const roof = createSurface(loadPicture('roof_tiles_14'), 0xdf9c7a);

@@ -48,13 +48,6 @@ const area = z.strictObject({
   /** Leaves that float on the water */
   lilies: z.array(z.strictObject({ at: pair, radius: z.number().positive(), count: z.int().positive() })),
   animals: z.array(animal),
-  meadow: z.strictObject({
-    /** Greens of the patches and blades */
-    greens: z.array(color).min(2),
-    flowers: z.array(color),
-    /** Height of the blades in metres */
-    height: z.number().positive(),
-  }),
 });
 
 export const dreiweieren = z.strictObject({

@@ -38,6 +38,7 @@ import * as churches from './city/places/churches';
 import * as lounge from './city/places/lounge';
 import * as espenmoos from './city/places/espenmoos';
 import * as university from './city/places/university';
+import * as grass from './city/grass';
 import * as people from './people/people';
 import * as player from './people/player';
 import * as pedestrians from './people/pedestrians';
@@ -124,6 +125,7 @@ const IN_ORDER = {
   lounge,
   espenmoos,
   university,
+  grass,
   people,
   player,
   pedestrians,

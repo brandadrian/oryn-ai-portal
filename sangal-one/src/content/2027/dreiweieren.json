@@ -128,11 +128,6 @@
           "radius": 12
         }
       ],
-      "meadow": {
-        "greens": ["#3f7320", "#4f8726", "#5c8e2e", "#6a9636"],
-        "flowers": ["#f4f1e6", "#e7c93c"],
-        "height": 0.28
-      },
       "lilies": []
     },
     {
@@ -184,11 +179,6 @@
           "radius": 14
         }
       ],
-      "meadow": {
-        "greens": ["#3f7320", "#4f8726", "#5c8e2e", "#6a9636"],
-        "flowers": ["#f4f1e6", "#e7c93c"],
-        "height": 0.28
-      },
       "lilies": [
         {
           "at": [822, 362],
@@ -247,11 +237,6 @@
           "radius": 14
         }
       ],
-      "meadow": {
-        "greens": ["#3f7320", "#4f8726", "#5c8e2e", "#6a9636"],
-        "flowers": ["#f4f1e6", "#e7c93c"],
-        "height": 0.28
-      },
       "lilies": [
         {
           "at": [941, 331],

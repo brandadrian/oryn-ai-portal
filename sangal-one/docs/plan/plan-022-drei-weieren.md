@@ -22,7 +22,7 @@ Photos: [photo-references.md](../assets/sources/photo-references.md), section «
 |---|---|---|---|---|---|
 | 1 Sample | FR-110 7 to 9 | Milchhüsli with Glace, plants and ducks at the jetty | Opus | None | Done |
 | 2 Rework | FR-110 2, 12 to 14 | Water `world/city/water/`, bent shore `domain/city/water.ts` and `content/2027/waters.json`, plants `world/nature/` and `content/2027/dreiweieren.json`, jetty `world/places/south/west-bath.ts`, all three ponds | Opus: performance, shapes | None | In preview |
-| 3 Meadows | FR-110 12 | Grass of the whole city from [plan-010](plan-010-models-and-pictures.md) replaces the blades of stage 1 | Opus | None | Waits for plan-010 stage 3 |
+| 3 Meadows | FR-110 12 | Grass of the whole city from [plan-010](plan-010-models-and-pictures.md) replaces the blades of stage 1, short lawns and high slopes per place in `content/2027/grass.json` | Opus | None | In preview |
 | 4 Rest | FR-110 1, 3 to 6 | Starting blocks, diving boards, children's pools, fences, view over the city, compared with the aerial photo | Opus | None | Planned. The aerial photo could not be loaded yet |
 
 ## Tests

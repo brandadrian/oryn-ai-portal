@@ -163,6 +163,9 @@ export class DistrictView {
       // The middle of a tile is further than its border, so look ahead before the far crowns are left out
       tile.leaves.far.visible = distance > range.tree - TREE_OVERLAP_M - this.#tools.districts.tile * 1.5;
     }
+    // The street below the player comes first, then the houses with their doors, then the other streets
+    const isHere = distance === 0;
+    let hasNewStreets = isHere && this.#detailStreets(tile, distance, now);
     let hasNewHouses = false;
     for (const [index, quarter] of tile.quarters.entries()) {
       const away = distanceToQuarter(quarter, moment.player, this.#tools.districts.tile / 4);
@@ -173,8 +176,7 @@ export class DistrictView {
         hasNewHouses = true;
       } else if (away > range.rough) this.#dropQuarter(quarter);
     }
-    // After the houses, so that their doors and shutters do not have to wait for the streets
-    const hasNewStreets = this.#detailStreets(tile, distance, now);
+    if (!isHere) hasNewStreets = this.#detailStreets(tile, distance, now);
     return hasNewHouses || hasNewStreets;
   }
 
@@ -216,8 +218,11 @@ export class DistrictView {
       })),
     }));
     const strips = buildStreetStrips(ways, {
-      heightAt: (x, z) => heightInTile(tile, districts, x, z),
+      // Only the last corners reach into the neighbour
+      heightAt: (x, z) => districts.heightAt(x, z) ?? heightInTile(tile, districts, x, z),
       isLeftOut: (x, z) =>
+        // Streets across the border are listed in both tiles, each one draws its own part
+        districts.keyAt(x, z) !== tile.key ||
         isInOldTown(x, z) ||
         ownGround.some(([west, east, north, south]) => x > west && x < east && z > north && z < south),
     });

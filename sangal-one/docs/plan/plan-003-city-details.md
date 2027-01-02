@@ -175,14 +175,14 @@ Confirmed by Adrian on 2 January 2027 ([FR-092](../software-requirements-specifi
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
-| [FR-092](../software-requirements-specification.md#proposed-fr-092) 1, 2, 4, 6, 7 | **7A** Which parts are needed, progress and errors in `src/domain/city/`, connected to start screen and jumps | Opus: loading of the city | – | Planned |
-| [FR-092](../software-requirements-specification.md#proposed-fr-092) 3, 8, 9, 10 | **7B** Screen in `src/ui/`, sayings in `src/content/2027/`, six pictures made from the game by a tool | Sonnet: clear screen and content | Further sayings | Planned |
+| [FR-092](../software-requirements-specification.md#proposed-fr-092) 1, 2, 4, 6, 7 | **7A** Which parts are needed, progress and errors in `src/domain/city/`, connected to start screen and jumps | Opus: loading of the city | – | In progress |
+| [FR-092](../software-requirements-specification.md#proposed-fr-092) 3, 8, 9, 10 | **7B** Screen in `src/ui/`, sayings in `src/content/2027/`, six pictures made from the game by a tool | Sonnet: clear screen and content | Further sayings | In progress |
 
 **Done when** the test below has a result and the preview shows it.
 
 | Test | How | Result |
 |---|---|---|
-| FR-092 | All checks of the requirement on PC and emulated phone, then Adrian on the phone | Not tested yet |
+| FR-092 | All checks of the requirement on PC and emulated phone, then Adrian on the phone | Points 1 to 3, 7, 9 and 10: unit tests and `loading.spec` passed on PC and emulated phone, without a graphics card. Points 4, 6 and 8: unit tests only. Point 5 and Adrian's phone: not tested yet |
 
 Measured before the plan, on 2 January 2027 on the live version with a Mac with M2 Pro: 14 MB up to the start screen, «Los gehts» ready after 5.8 s. Choosing another place: ready after 0.5 to 0.9 s, everything loaded after 2.9 to 3.7 s with 0.7 to 1.6 MB. Phone: not measured.
 
@@ -192,29 +192,13 @@ Confirmed by Adrian on 2 January 2027 ([FR-095](../software-requirements-specifi
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
-| [FR-095](../software-requirements-specification.md#proposed-fr-095) 5 | **9A** Pictures as WebP, `public/assets/images/` and `src/app/parts/core/assets.ts` | Sonnet: clear and checkable | – | Planned |
-| [FR-095](../software-requirements-specification.md#proposed-fr-095) 6, 7 | **9B** Compression and cache rules in `nginx.conf` and `docker-compose.yml`, find out why the live server sends none. Publishing only with Adrian's yes | Sonnet: small, checked on the live address | – | Planned |
-| [FR-095](../software-requirements-specification.md#proposed-fr-095) 1, 2 | **9C** Loading screen in `index.html`, progress of the start in `src/main.js` | Sonnet: small and clear | Sayings | Planned |
-| [FR-095](../software-requirements-specification.md#proposed-fr-095) 8, 9 | **9D** Near surroundings first, walkable places and textures later or in a worker | Opus: order of the start, performance | – | Planned |
+| [FR-095](../software-requirements-specification.md#proposed-fr-095) 5 | **9A** Pictures as WebP, `public/assets/images/` and `src/legacy/core/assets.js` | Sonnet: clear and checkable | – | In progress |
+| [FR-095](../software-requirements-specification.md#proposed-fr-095) 6, 7 | **9B** Compression and cache rules in `nginx.conf` and `docker-compose.yml`, find out why the live server sends none. Publishing only with Adrian's yes | Sonnet: small, checked on the live address | – | In progress |
+| [FR-095](../software-requirements-specification.md#proposed-fr-095) 1, 2 | **9C** Loading screen in `index.html`, progress of the start in `src/main.js` | Sonnet: small and clear | Sayings | In progress |
+| [FR-095](../software-requirements-specification.md#proposed-fr-095) 8, 9 | **9D** Near surroundings first, walkable places and textures later or in a worker | Opus: order of the start, performance | – | In progress |
 
 **Done when** the test below has a result on the preview.
 
 | Test | How | Result |
 |---|---|---|
-| FR-095 | All checks of the requirement, start time before and after each package | Not tested yet |
-
-## Stage 10: Sample Tibits
-
-Confirmed by Adrian on 2 January 2027 (FR-119, written on the branch `docs/fr-119-banks-tibits-neumarkt`). Only row 1, the Tibits. It is built twice, once by Sonnet and once by Opus, and Adrian picks one from the pictures before the other houses are built.
-
-| Spec | Package | Claude | Glimmer 1.5 | Status |
-|---|---|---|---|---|
-| FR-119 1, 5, 6 | **10A** Tibits by Opus: `src/world/places/tibits/`, `src/content/2027/tibits.json` | Opus: comparison with Sonnet | – | Built, waits for Adrian's choice |
-
-**Done when** Adrian has picked one version.
-
-| Test | How | Result |
-|---|---|---|
-| FR-119 1, 5, 6 | `npm run check` with `tests/unit/tibits.test.ts`: windows, lettering, position, triangles | Passed on 2 January 2027, 833 tests. 13,881 triangles, 8,524 more only close by |
-| FR-119 1 | Pictures of both versions from the same three places, next to photos | Not tested yet |
-| FR-119 6 | Speed and memory on PC and phone | Not tested yet |
+| FR-095 | All checks of the requirement, start time before and after each package | Points 1, 2 and 5 built (pictures to be looked at by Adrian). 6 and 7 prepared for `/vorschau/` only, not tried with nginx. 8 built. 9: walkable places are found after the start, painted textures are unchanged because their random numbers also shape the city. Points 3, 4: not measured yet |

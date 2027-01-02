@@ -23,7 +23,7 @@ export class CityAmbience {
     swell.start();
   }
 
-  update(listener: Point): void {
+  update(listener: Point, hasRecordedBirds = false): void {
     const { effects, now, random } = this.#studio;
     const distance = distanceBetween(this.#bells, listener);
     if (distance < BELL_RANGE && now > this.#nextBells) {
@@ -31,7 +31,7 @@ export class CityAmbience {
     }
     if (now > this.#nextBird) {
       this.#nextBird = now + 2 + random() * 9;
-      playBird(effects, now, random);
+      if (!hasRecordedBirds) playBird(effects, now, random);
     }
   }
 }

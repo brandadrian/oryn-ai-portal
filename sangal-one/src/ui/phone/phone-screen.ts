@@ -1,8 +1,9 @@
 import type { PhoneContent } from '../../content/schemas/phone';
 import type { PhoneCall } from '../../domain/phone/phone-call';
 import { button, element } from './elements';
+import { jobsView, type JobBook } from './jobs-view';
 import { PeekingPhone } from './peeking-phone';
-import { callView, contactsView, homeView, jobsView } from './phone-views';
+import { callView, contactsView, homeView } from './phone-views';
 
 type View = 'home' | 'contacts' | 'jobs';
 
@@ -12,6 +13,7 @@ export interface PhoneActions {
   hangUp: () => void;
   /** True while this contact is on the way or already with the player. */
   isVisiting: (index: number) => boolean;
+  jobs: JobBook;
 }
 
 const STATUS_ICONS =
@@ -28,6 +30,7 @@ export class PhoneScreen {
   readonly #pocket: PeekingPhone;
   #view: View = 'home';
   #selected = 0;
+  #askedJob: string | null = null;
   #shownCall: PhoneCall | null = null;
   #shownState = '';
 
@@ -103,12 +106,13 @@ export class PhoneScreen {
 
   /** Brings the list up to date, for example after somebody has left. */
   refresh(): void {
-    if (this.isOpen && this.#view === 'contacts' && !this.#shownCall) this.#draw();
+    if (this.isOpen && this.#view !== 'home' && !this.#shownCall) this.#draw();
   }
 
   #show(view: View): void {
     this.#view = view;
     this.#selected = 0;
+    this.#askedJob = null;
     this.#draw();
   }
 
@@ -122,9 +126,27 @@ export class PhoneScreen {
     const { call, choose, hangUp, isVisiting } = this.#actions;
     if (this.#shownCall) return callView(this.#content, this.#shownCall, choose, hangUp);
     if (this.#view === 'contacts') return contactsView(this.#content, isVisiting, call);
-    if (this.#view === 'jobs') return jobsView(this.#content);
-    return homeView(this.#content, (view) => {
+    if (this.#view === 'jobs') return this.#createJobs();
+    const openJobs = this.#actions.jobs.all().filter(({ state }) => state === 'open').length;
+    return homeView(this.#content, openJobs, (view) => {
       this.#show(view);
+    });
+  }
+
+  #createJobs(): HTMLElement[] {
+    const { jobs: title, noJobs: empty } = this.#content.labels;
+    return jobsView(this.#actions.jobs, {
+      title,
+      empty,
+      asked: this.#askedJob,
+      ask: (id) => {
+        this.#askedJob = id;
+        this.#draw();
+      },
+      onChange: (isStarted) => {
+        this.#show('jobs');
+        if (isStarted) this.toggle(false);
+      },
     });
   }
 

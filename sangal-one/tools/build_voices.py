@@ -18,12 +18,14 @@ HERE = Path(__file__).resolve().parent
 OUT = Path(os.environ.get('VOICES_OUT', HERE.parent / 'public/assets/voices')).resolve()
 CACHE = Path(os.environ.get('VOICES_CACHE', Path.home() / '.cache/sangal-voices'))
 IMAGE = 'sangal-voices'
-MODELS = {'thorsten': 'thorsten/medium', 'emotion': 'thorsten_emotional/medium', 'kerstin': 'kerstin/low', 'lj': 'en_US/ljspeech/medium'}
+MODELS = {'thorsten_low': 'thorsten/low', 'thorsten': 'thorsten/medium', 'emotion': 'thorsten_emotional/medium', 'kerstin': 'kerstin/low', 'lj': 'en_US/ljspeech/medium'}
 MOOD = dict(amused=0, angry=1, disgusted=2, drunk=3, neutral=4, sleepy=5, surprised=6, whisper=7)
 
 # Figur, Kennung, angezeigter Text, gesprochener Text, Stimme[:Stimmung], Tonhöhe, Tempo[, Melodie aus voice_melody.py, der gesprochene Text ist dann mit | in Stücke geteilt]
 # Der gesprochene Text ist so geschrieben, dass die deutsche Stimme schweizerisch klingt; [[...]] sind Lautzeichen
 TABLE = [
+ ('koebi', 'koebi_1', 'Hock ane, füf Minute Musig tued jedem guet.', 'Hock aane, füüf Minute Musig tued jedem guet.', 'thorsten_low', 0.86, 0.88),
+ ('koebi', 'koebi_2', 'Merci fürs Zuelose!', 'Merssi fürs Zueloose!', 'thorsten_low', 0.86, 0.88),
  ('sales', 'sales_1', 'Ich bin mega busy, lass mal connecten!', 'Ich bin meega bisi! Lass mal konnekten!', 'emotion:amused', 1.06, 1.0),
  ('sales', 'sales_2', 'Das sind easy multiple Hundert!', '[[das zɪnt ˈiːzi maltˈɪpəl hˈʊndərt!]]', 'emotion:amused', 1.06, 0.9),
  ('sales', 'sales_3', 'Sorry, i han grad en Call i de Pipeline.', '[[sˈɔri! iː han ɡrat ən kˈɔːl, ɪ də pˈaɪplaɪn.]]', 'emotion:amused', 1.06, 0.9),
@@ -82,6 +84,12 @@ TABLE = [
  ('trudi', 'trudi_38', 'D Trudi muess zrugg an Grill. Und wenn sie nöd gässe isch …', 'D Trudi muess zrugg an Grill. Und wenn sie nöd gässe isch.', 'kerstin', 0.95, .88),
  ('trudi', 'trudi_39', 'Und? Schmöckt si, wie im Märli?', 'Und? Schmöckt si, wie im Märli?', 'kerstin', 0.95, .88),
  ('trudi', 'trudi_40', 'Merksch? Die bruucht kei Senf.', 'Merksch? Die bruucht kei Sämf.', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_41', 'Für di immer, Walti. Aber ohni Senf!', 'Für di immer, Walti. Aber ooni Sämf!', 'kerstin', 0.95, .88),
+ ('walti', 'walti_1', 'Hets no Würst?', 'Hets no Würscht?', 'thorsten', 0.84, 0.85),
+ ('walti', 'walti_2', 'Sowieso ohni!', 'Sowieso ooni!', 'thorsten', 0.84, 0.85),
+ ('walti', 'walti_3', 'Mmh, das schmöckt bis an Bahnhof!', 'Mmh, das schmöckt bis an Baanhof!', 'thorsten', 0.84, 0.85),
+ ('walti', 'walti_4', 'Nume no eini. Oder zwei.', 'Nume noo eini. Oder zwei.', 'thorsten', 0.84, 0.85),
+ ('walti', 'walti_5', 'Uf e gueti Wurst wart i au füf Minute.', 'Uf e gueti Wurscht wart ii au füüf Minute.', 'thorsten', 0.84, 0.85),
  ('pipo', 'pipo_tel_1', 'Hoi, do isch de Pipo!', 'Hoi! Doo isch de Piipo!', 'emotion:amused', 1.2, .8),
  ('pipo', 'pipo_tel_2', 'I chume! De Feldstecher nimm i mit!', 'Ii chumme! De Feldstecher nimm i mit!', 'emotion:amused', 1.2, .8),
  ('pipo', 'pipo_tel_3', 'No nöd. Aber i los ganz guet!', 'Noo nöd. Aber ii loos ganz guet!', 'emotion:amused', 1.2, .8),
@@ -149,6 +157,7 @@ def container(args):
 
 
 def model(name):
+    # thorsten_low came from the piper release v0.0.2 as de-thorsten-low.onnx; huggingface has the same voice
     from urllib.request import urlretrieve
     *lang, voice, quality = MODELS[name].split('/'); lang = (lang or ['de_DE'])[0]; stem = f'{lang}-{voice}-{quality}'; path = CACHE / 'piper' / f'{stem}.onnx'; path.parent.mkdir(exist_ok=True)
     for p in (path, Path(f'{path}.json')):

@@ -55,6 +55,12 @@
   "D Trudi muess zrugg an Grill. Und wenn sie nöd gässe isch …": "trudi_38",
   "Und? Schmöckt si, wie im Märli?": "trudi_39",
   "Merksch? Die bruucht kei Senf.": "trudi_40",
+  "Für di immer, Walti. Aber ohni Senf!": "trudi_41",
+  "Hets no Würst?": "walti_1",
+  "Sowieso ohni!": "walti_2",
+  "Mmh, das schmöckt bis an Bahnhof!": "walti_3",
+  "Nume no eini. Oder zwei.": "walti_4",
+  "Uf e gueti Wurst wart i au füf Minute.": "walti_5",
   "Hoi, do isch de Pipo!": "pipo_tel_1",
   "I chume! De Feldstecher nimm i mit!": "pipo_tel_2",
   "No nöd. Aber i los ganz guet!": "pipo_tel_3",
@@ -102,5 +108,7 @@
   "De nöchscht Schuss sitzt!": "barnetta_11",
   "I bi parat, schüss emol!": "zellweger_8",
   "Als Verteidiger han i meh müese springe.": "zellweger_9",
-  "Bim letschte Heimspiel han i gege YB no troffe!": "barnetta_12"
+  "Bim letschte Heimspiel han i gege YB no troffe!": "barnetta_12",
+  "Hock ane, füf Minute Musig tued jedem guet.": "koebi_1",
+  "Merci fürs Zuelose!": "koebi_2"
 }

@@ -1,0 +1,24 @@
+# plan-019 Banks, Tibits and Neumarkt closer to reality
+
+Requirement: [FR-119](../software-requirements-specification.md#proposed-fr-119), confirmed by Adrian on 2 January 2027. He compared the Tibits of two models in pictures and chose the version of Opus, which builds the other houses in the same quality. Every building is a pull request of its own.
+
+| # | Stage | Point | Status |
+|---:|---|---:|---|
+| 1 | Sample: the Tibits house at Bahnhofplatz 1a | 1 | Built and chosen |
+| 2 | Kantonalbank headquarters and the name at the branch in Multergasse | 2 | Next |
+| 3 | Raiffeisen houses at the Red Square | 3 | Planned |
+| 4 | Neumarkt 1 to 5 | 4 | Planned |
+
+Photos are only looked at, see the [list](../assets/sources/photo-references.md).
+
+## Stage 1: Tibits
+
+Hand-built fronts on the surveyed outline, `src/world/places/tibits/` with the content `src/content/2027/tibits.json`. Left out: the company's logo, terrace and trees. No photo shows the west front, it follows the other two.
+
+## Test results
+
+| Stage | Check | Result |
+|---:|---|---|
+| 1 | `npm run check`: types, lint, format, layers, unit tests, build | Passed on 2 January 2027. 13,881 triangles, 8,524 more only close by |
+| 1 | Pictures of both versions from the same three places | Done on the Linux PC, Adrian chose this version |
+| 1 | `tools/test.sh speed` and `memory` before and after | Not run yet, needs the Linux PC |

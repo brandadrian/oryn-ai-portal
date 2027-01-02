@@ -72,5 +72,8 @@ export function drawFaces(faces: readonly Face[]): Mesh {
   geometry.setAttribute('uv', new Float32BufferAttribute(uvs, 2));
   const material = new MeshStandardMaterial({ map, alphaTest: 0.5, roughness: 0.6 });
   material.userData.placed = true;
-  return new Mesh(geometry, material);
+  const mesh = new Mesh(geometry, material);
+  // Its picture belongs to it alone and goes when the tile goes
+  mesh.userData.ownPicture = map;
+  return mesh;
 }

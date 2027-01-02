@@ -1,5 +1,5 @@
 // Draws the tiles of the districts. Far away only painted ground, houses and simple trees, nearby with all details
-import { DoubleSide, Group, InstancedMesh, MeshStandardMaterial, type Material, type Object3D } from 'three';
+import { DoubleSide, Group, InstancedMesh, MeshStandardMaterial, Texture, type Material, type Object3D } from 'three';
 import { partsOnGround } from '../../../domain/city/ground-lines';
 import type { DistrictMap } from '../../../domain/city/district-map';
 import { buildStreetStrips } from '../../../domain/city/street-strips';
@@ -279,5 +279,13 @@ function disposeBodies(group: Object3D): void {
     // The bodies of copies belong to the building kit
     if (object instanceof InstancedMesh) object.dispose();
     else if (isMesh(object) && !object.userData.shared) object.geometry.dispose();
+    const picture: unknown = object.userData.ownPicture;
+    if (picture instanceof Texture) {
+      picture.dispose();
+      if (isMesh(object))
+        [object.material].flat().forEach((material) => {
+          material.dispose();
+        });
+    }
   });
 }

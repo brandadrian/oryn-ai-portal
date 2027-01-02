@@ -31,6 +31,8 @@ export const signs = z
       z.strictObject({
         at: pair,
         text,
+        /** Written by tools/build_street_names.py and replaced by it */
+        auto: z.boolean().optional(),
         /** Plate below the name that tells who is meant */
         note: z.strictObject({ title: text, dates: text, lines: z.array(text).min(1) }).optional(),
       }),

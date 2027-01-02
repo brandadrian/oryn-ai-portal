@@ -1,0 +1,99 @@
+#guide {
+  background: #102022f5;
+  border: 1px solid #ffffff29;
+  border-radius: 15px;
+  color: white;
+  padding: 26px 30px;
+  max-height: 80vh;
+  width: min(700px, 88vw);
+  box-shadow: 0 16px 80px #0006;
+}
+#guide::backdrop {
+  background: #0b171b80;
+  backdrop-filter: blur(5px);
+}
+#guide h2 {
+  font: normal 34px Georgia;
+  letter-spacing: -1px;
+  margin: 10px 0;
+}
+#guide p {
+  color: #c2d0cf;
+  margin: 8px 0 14px;
+}
+#guide nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 8px;
+}
+#guide button {
+  background: #ffffff0b;
+  border: 1px solid #fff2;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+  font: 600 15px Arial;
+  padding: 12px;
+}
+#guide button:hover {
+  background: #344d40;
+  border-color: #cafa76;
+}
+#guide button small {
+  letter-spacing: 0;
+  font-weight: 400;
+  color: #cafa76;
+  margin: 5px 0 0;
+  font-size: 11px;
+}
+#guide #exitGuide {
+  float: right;
+}
+#help {
+  font-size: clamp(10px, 1vw, 14px);
+}
+#guideTrigger {
+  position: absolute;
+  top: calc(5vh + 64px);
+  right: 3vw;
+  color: #fff;
+  background: #142221da;
+  border: 1px solid #fff5;
+  padding: 9px 14px;
+  font: 600 12px Arial;
+  border-radius: 24px;
+  cursor: pointer;
+}
+#guideTrigger:hover {
+  background: #253e34;
+}
+#big {
+  z-index: 8;
+}
+#guide h3 {
+  font: 600 14px Arial;
+  color: #cafa76;
+  margin: 20px 0 9px;
+}
+#spotSearch {
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff14;
+  border: 1px solid #ffffff4d;
+  border-radius: 8px;
+  color: #fff;
+  font: 16px Arial;
+  padding: 12px 14px;
+  margin: 0 0 12px;
+}
+#spotSearch::placeholder {
+  color: #b3c2c0;
+}
+#spotSearch:focus {
+  outline: 2px solid #cafa76;
+  outline-offset: 1px;
+}
+#guide nav[hidden] {
+  display: none;
+}

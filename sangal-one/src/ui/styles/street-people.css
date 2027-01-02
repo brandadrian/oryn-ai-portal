@@ -1,0 +1,64 @@
+/* Frage des Mannes mit dem Stutz: zwei Knöpfe unten in der Mitte, die Steuerung bleibt frei */
+.choice {
+  position: absolute;
+  left: 50%;
+  bottom: calc(13vh + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 6;
+  pointer-events: none;
+}
+.choice[hidden] {
+  display: none;
+}
+.choice button {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #102022e6;
+  color: #fff;
+  border: 1px solid #ffffff40;
+  border-radius: 24px;
+  padding: 11px 18px;
+  font: 600 14px Arial;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: none;
+}
+.choice button:hover {
+  background: #253e34;
+  border-color: #cafa76;
+}
+.choice kbd {
+  font: 700 12px Arial;
+  color: #102022;
+  background: #cafa76;
+  border-radius: 5px;
+  padding: 3px 7px;
+}
+html.touch .choice {
+  bottom: calc(20px + env(safe-area-inset-bottom));
+}
+html.touch .choice kbd {
+  display: none;
+}
+@media (orientation: landscape) {
+  html.touch .choice {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+@media (orientation: portrait) {
+  html.touch .choice {
+    bottom: calc(250px + env(safe-area-inset-bottom));
+  }
+  .choice {
+    gap: 6px;
+  }
+  .choice button {
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+}

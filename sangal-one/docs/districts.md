@@ -7,10 +7,10 @@ How the city from St. Fiden to Winkeln is stored, loaded and drawn, and how to a
 | File | Content |
 |---|---|
 | `tools/fetch_city.sh`, `tools/build_city.py` | Download the raw data and write the tiles. The tiles are in Git (42 MB). Run both scripts only to rebuild them (a few minutes, limit the memory to 5 GB with `systemd-run --user --scope -p MemoryMax=5G`) |
-| `src/js/city/districts.js` | Loading and forgetting tiles, height, obstacles, street names |
-| `src/js/city/district-build.js` | Drawing a tile: ground, houses, trees, horizon |
-| `src/js/ui/citymap.js` | Large map with zoom, jumping into a district |
-| `src/js/city/places/*.js` | One file per hand-built place |
+| `src/legacy/city/districts.js` | Loading and forgetting tiles, height, obstacles, street names |
+| `src/legacy/city/district-build.js` | Drawing a tile: ground, houses, trees, horizon |
+| `src/legacy/ui/citymap.js` | Large map with zoom, jumping into a district |
+| `src/legacy/city/places/*.js` | One file per hand-built place |
 
 ## Coordinates
 
@@ -18,7 +18,7 @@ Game coordinates in metres: x to the east, z to the **south**, y up. Height 0 is
 
 ## Format of a tile
 
-`src/data/2027/tiles/t{i}_{j}.tile`, little endian: length of the JSON part (uint32), JSON padded with spaces to a multiple of 4, 41 x 41 terrain heights (int16, centimetres, 5 m grid), then the triangles of all houses (int16, 2 cm steps, x and z relative to the centre of the tile, y absolute).
+`public/data/2027/tiles/t{i}_{j}.tile`, little endian: length of the JSON part (uint32), JSON padded with spaces to a multiple of 4, 41 x 41 terrain heights (int16, centimetres, 5 m grid), then the triangles of all houses (int16, 2 cm steps, x and z relative to the centre of the tile, y absolute).
 
 All numbers in the JSON are **whole centimetres relative to the centre of the tile**, heights are absolute centimetres.
 
@@ -37,7 +37,7 @@ Kinds of houses: `town` (tall, sloped roof), `villa`, `block` (flat, tall), `mod
 
 ## Adding things
 
-**One house:** add an entry to `QUARTER_HOUSES` in a file below `src/js/city/places/`: `QUARTER_HOUSES['12345'] = {wall: 0xe8dcc0, roof: 0x8a5a48, shutter: 0x3f5b49, floors: 3, shops: ['Name']}`. `hide: true` leaves the house out, so that a hand-built one can replace it. Its footprint stays an obstacle.
+**One house:** add an entry to `QUARTER_HOUSES` in a file below `src/legacy/city/places/`: `QUARTER_HOUSES['12345'] = {wall: 0xe8dcc0, roof: 0x8a5a48, shutter: 0x3f5b49, floors: 3, shops: ['Name']}`. `hide: true` leaves the house out, so that a hand-built one can replace it. Its footprint stays an obstacle.
 
 **A hand-built place:** `landmark('i,j', (t, group) => { ... })`. It runs every time the tile is loaded. Everything drawn inside with the shared helpers ends up in the tile and is removed with it:
 
@@ -63,7 +63,7 @@ New files must be listed in `boot.js` after `district-build.js`. Use own names o
 
 ## Bridges and underpasses
 
-`tools/build_decks.py` joins the ways flagged as bridge, gives them heights and writes `src/js/city/deck-data.js` (run it after `build_city.py`). `src/js/city/decks.js` draws them and decides which height applies.
+`tools/build_decks.py` joins the ways flagged as bridge, gives them heights and writes `src/legacy/city/deck-data.js` (run it after `build_city.py`). `src/legacy/city/decks.js` draws them and decides which height applies.
 
 `ground(x, z)` stays the height of the terrain. `levelY` is the height of the feet or wheels, `levelOn` the bridge or underpass under them (null on the ground). `feet()` gives the height of the player. `levelPick(x, z, from)` gives the height of the surface reached from the height `from`, `deckTop(x, z)` the topmost one. Vehicles carry their height in `ve.y`; set it to `deckTop(x, z)` when placing one on a bridge, otherwise the ground applies.
 

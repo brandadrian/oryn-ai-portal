@@ -1,0 +1,1196 @@
+{
+  "source": "Photos on Wikimedia Commons (2022 to 2026), shops from OpenStreetMap, January 2027. The exact place of a shop along the front is partly estimated",
+  "buildings": [
+    {
+      "houseId": "107576100",
+      "podiumTop": 8.79
+    },
+    {
+      "houseId": "4087332",
+      "podiumTop": 11.52
+    }
+  ],
+  "facade": {
+    "panelColor": "#35525b",
+    "lineColor": "#dfe5e5",
+    "windowColor": "#5f7f92",
+    "groundFloorColor": "#26343a",
+    "frameColor": "#14191c",
+    "roofColor": "#8b8d8a",
+    "roofBoxColor": "#565c5f",
+    "shopHeight": 3.6,
+    "segmentLength": 9,
+    "bayWidth": 2.7,
+    "canopyReach": 1.3
+  },
+  "shops": [
+    {
+      "name": "Migros",
+      "x": -487,
+      "z": 244.5,
+      "sign": "MIGROS",
+      "signColor": "#ffffff",
+      "textColor": "#e8641b",
+      "font": "sans",
+      "goods": "groceries"
+    },
+    {
+      "name": "Tom Tailor",
+      "x": -478,
+      "z": 239,
+      "sign": "TOM TAILOR",
+      "signColor": "#26343a",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "clothes"
+    },
+    {
+      "name": "Street One",
+      "x": -496,
+      "z": 250,
+      "sign": "STREET ONE",
+      "signColor": "#26343a",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "clothes"
+    },
+    {
+      "name": "Fust",
+      "x": -504,
+      "z": 254.5,
+      "sign": "Fust",
+      "signColor": "#c8102e",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "electronics"
+    },
+    {
+      "name": "Migros Take-Away",
+      "x": -466,
+      "z": 248,
+      "sign": "MIGROS TAKE AWAY",
+      "signColor": "#14181a",
+      "textColor": "#e8641b",
+      "font": "sans",
+      "goods": "pastry"
+    },
+    {
+      "name": "k kiosk",
+      "x": -460,
+      "z": 258,
+      "sign": "k kiosk",
+      "signColor": "#ffffff",
+      "textColor": "#c1272d",
+      "font": "sans",
+      "goods": "books"
+    },
+    {
+      "name": "Tchibo",
+      "x": -459,
+      "z": 274.5,
+      "sign": "Tchibo",
+      "signColor": "#1d2a4a",
+      "textColor": "#f0c05a",
+      "font": "serif",
+      "goods": "coffee"
+    },
+    {
+      "name": "Mobilezone",
+      "x": -482,
+      "z": 289,
+      "sign": "mobilezone",
+      "signColor": "#ffffff",
+      "textColor": "#d5202c",
+      "font": "sans",
+      "goods": "phones"
+    },
+    {
+      "name": "Neumarkt 1",
+      "x": -471,
+      "z": 282.5,
+      "sign": "NEUMARKT 1",
+      "signColor": "#26343a",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "gifts"
+    },
+    {
+      "name": "Nahrin",
+      "x": -494,
+      "z": 296,
+      "sign": "Nahrin",
+      "signColor": "#ffffff",
+      "textColor": "#3b7a3a",
+      "font": "sans",
+      "goods": "cosmetics"
+    },
+    {
+      "name": "MediaMarkt",
+      "x": -514,
+      "z": 260,
+      "sign": "MediaMarkt",
+      "signColor": "#d4141c",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "electronics"
+    },
+    {
+      "name": "Mr. Box Tea",
+      "x": -523,
+      "z": 265.5,
+      "sign": "Mr. Box Tea",
+      "signColor": "#26343a",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "coffee"
+    },
+    {
+      "name": "Zolli Bolli",
+      "x": -532,
+      "z": 270.5,
+      "sign": "ZOLLI BOLLI",
+      "signColor": "#f2c230",
+      "textColor": "#b3202a",
+      "font": "sans",
+      "goods": "toys"
+    },
+    {
+      "name": "Aldi",
+      "x": -542,
+      "z": 276.5,
+      "sign": "ALDI",
+      "signColor": "#12305e",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "groceries"
+    },
+    {
+      "name": "Neumarkt 2",
+      "x": -538,
+      "z": 298,
+      "sign": "NEUMARKT 2",
+      "signColor": "#26343a",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "clothes"
+    },
+    {
+      "name": "Angela Bruderer",
+      "x": -523,
+      "z": 312.5,
+      "sign": "Angela Bruderer",
+      "signColor": "#ffffff",
+      "textColor": "#7a2f4a",
+      "font": "script",
+      "goods": "clothes"
+    },
+    {
+      "name": "Flippy Shop",
+      "x": -513,
+      "z": 307,
+      "sign": "Flippy Shop",
+      "signColor": "#26343a",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "gifts"
+    },
+    {
+      "name": "Luxury Nails",
+      "x": -504,
+      "z": 301.5,
+      "sign": "Luxury Nails",
+      "signColor": "#ffffff",
+      "textColor": "#a8467a",
+      "font": "script",
+      "goods": "cosmetics"
+    },
+    {
+      "name": "Bäckerei Kuhn",
+      "x": -435,
+      "z": 312.5,
+      "sign": "Kuhn",
+      "signColor": "#8f1f2c",
+      "textColor": "#ffffff",
+      "font": "script",
+      "goods": "pastry"
+    },
+    {
+      "name": "Müller",
+      "x": -446,
+      "z": 319,
+      "sign": "Müller",
+      "signColor": "#ffffff",
+      "textColor": "#e8641b",
+      "font": "serif",
+      "goods": "cosmetics"
+    },
+    {
+      "name": "Import Parfumerie",
+      "x": -460,
+      "z": 327.5,
+      "sign": "PARFUMERIE",
+      "signColor": "#26343a",
+      "textColor": "#e8dcc0",
+      "font": "sans",
+      "goods": "cosmetics"
+    },
+    {
+      "name": "Import Parfumerie West",
+      "x": -460,
+      "z": 339,
+      "sign": "PARFUMERIE",
+      "signColor": "#26343a",
+      "textColor": "#e8dcc0",
+      "font": "sans",
+      "goods": "cosmetics"
+    },
+    {
+      "name": "Neumarkt 3",
+      "x": -413.5,
+      "z": 338,
+      "sign": "NEUMARKT 3",
+      "signColor": "#26343a",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "books"
+    },
+    {
+      "name": "k kiosk N3",
+      "x": -414,
+      "z": 327,
+      "sign": "k kiosk",
+      "signColor": "#ffffff",
+      "textColor": "#c1272d",
+      "font": "sans",
+      "goods": "books"
+    },
+    {
+      "name": "Coop Vitality",
+      "x": -430.5,
+      "z": 290,
+      "sign": "coop vitality",
+      "signColor": "#ffffff",
+      "textColor": "#2f8a3c",
+      "font": "sans",
+      "goods": "cosmetics"
+    },
+    {
+      "name": "Lichtensteiger",
+      "x": -418,
+      "z": 272,
+      "sign": "Lichtensteiger",
+      "signColor": "#5a3a24",
+      "textColor": "#f0e2c0",
+      "font": "serif",
+      "goods": "pastry"
+    },
+    {
+      "name": "Flying Tiger",
+      "x": -402,
+      "z": 262.5,
+      "sign": "flying tiger",
+      "signColor": "#ffffff",
+      "textColor": "#1a1a1a",
+      "font": "sans",
+      "goods": "gifts"
+    },
+    {
+      "name": "Flying Tiger Ost",
+      "x": -392,
+      "z": 265,
+      "sign": "",
+      "signColor": "#26343a",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "gifts"
+    },
+    {
+      "name": "Texpress",
+      "x": -390,
+      "z": 275,
+      "sign": "Texpress",
+      "signColor": "#ffffff",
+      "textColor": "#2a5f9a",
+      "font": "sans",
+      "goods": "clothes"
+    },
+    {
+      "name": "k kiosk N4",
+      "x": -386,
+      "z": 287,
+      "sign": "k kiosk",
+      "signColor": "#ffffff",
+      "textColor": "#c1272d",
+      "font": "sans",
+      "goods": "books"
+    },
+    {
+      "name": "Neumarkt 4",
+      "x": -424,
+      "z": 301,
+      "sign": "NEUMARKT 4",
+      "signColor": "#26343a",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "gifts"
+    },
+    {
+      "name": "Chicorée",
+      "x": -384.5,
+      "z": 295,
+      "sign": "CHICORÉE",
+      "signColor": "#14181a",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "clothes"
+    },
+    {
+      "name": "Neumarkt 5",
+      "x": -382.5,
+      "z": 304,
+      "sign": "NEUMARKT 5",
+      "signColor": "#26343a",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "shoes"
+    },
+    {
+      "name": "Denner",
+      "x": -380,
+      "z": 314,
+      "sign": "DENNER",
+      "signColor": "#c8102e",
+      "textColor": "#ffffff",
+      "font": "sans",
+      "goods": "groceries"
+    },
+    {
+      "name": "Botty",
+      "x": -382,
+      "z": 322,
+      "sign": "Botty",
+      "signColor": "#f4b81c",
+      "textColor": "#1a1a1a",
+      "font": "sans",
+      "goods": "shoes"
+    },
+    {
+      "name": "Swisscom",
+      "x": -393,
+      "z": 337.5,
+      "sign": "swisscom",
+      "signColor": "#ffffff",
+      "textColor": "#1f4fa0",
+      "font": "sans",
+      "goods": "phones"
+    },
+    {
+      "name": "Migros Restaurant",
+      "x": -405,
+      "z": 333,
+      "sign": "MIGROS RESTAURANT",
+      "signColor": "#14181a",
+      "textColor": "#e8641b",
+      "font": "sans",
+      "goods": "coffee"
+    }
+  ],
+  "advertisingBoards": [
+    {
+      "x": -455,
+      "z": 324.3,
+      "height": 8.9,
+      "width": 5.6,
+      "boardHeight": 4.6,
+      "cells": [
+        {
+          "text": "Müller",
+          "x": 0,
+          "y": 0,
+          "width": 0.55,
+          "height": 0.2,
+          "color": "#ffffff",
+          "textColor": "#e8641b",
+          "size": 0.8,
+          "font": "serif"
+        },
+        {
+          "text": "Kuhn",
+          "x": 0.55,
+          "y": 0,
+          "width": 0.45,
+          "height": 0.2,
+          "color": "#a3213a",
+          "textColor": "#ffffff",
+          "size": 0.6,
+          "font": "script"
+        },
+        {
+          "text": "k kiosk",
+          "x": 0,
+          "y": 0.2,
+          "width": 0.55,
+          "height": 0.15,
+          "color": "#7cc3cc",
+          "textColor": "#ffffff",
+          "size": 0.8,
+          "font": "sans"
+        },
+        {
+          "text": "",
+          "x": 0.55,
+          "y": 0.2,
+          "width": 0.45,
+          "height": 0.15,
+          "color": "#a3213a",
+          "textColor": "#ffffff",
+          "size": 0.62,
+          "font": "sans"
+        },
+        {
+          "text": "MIGROS",
+          "x": 0,
+          "y": 0.35,
+          "width": 1,
+          "height": 0.28,
+          "color": "#ffffff",
+          "textColor": "#e8641b",
+          "size": 0.95,
+          "font": "sans"
+        },
+        {
+          "text": "",
+          "x": 0,
+          "y": 0.63,
+          "width": 0.3,
+          "height": 0.1,
+          "color": "#ffffff",
+          "textColor": "#ffffff",
+          "size": 0.62,
+          "font": "sans"
+        },
+        {
+          "text": "",
+          "x": 0.3,
+          "y": 0.63,
+          "width": 0.35,
+          "height": 0.1,
+          "color": "#1b87b5",
+          "textColor": "#ffffff",
+          "size": 0.62,
+          "font": "sans"
+        },
+        {
+          "text": "",
+          "x": 0.65,
+          "y": 0.63,
+          "width": 0.35,
+          "height": 0.1,
+          "color": "#d9962b",
+          "textColor": "#ffffff",
+          "size": 0.62,
+          "font": "sans"
+        },
+        {
+          "text": "LAVEBA",
+          "x": 0,
+          "y": 0.73,
+          "width": 1,
+          "height": 0.27,
+          "color": "#ffffff",
+          "textColor": "#2b2f33",
+          "size": 0.62,
+          "font": "sans"
+        }
+      ]
+    },
+    {
+      "x": -382.6,
+      "z": 304.9,
+      "height": 9.25,
+      "width": 6.4,
+      "boardHeight": 4.3,
+      "cells": [
+        {
+          "text": "KOJ",
+          "x": 0,
+          "y": 0,
+          "width": 0.25,
+          "height": 0.15,
+          "color": "#c8203a",
+          "textColor": "#ffffff",
+          "size": 0.6,
+          "font": "sans"
+        },
+        {
+          "text": "LAVEBA",
+          "x": 0.25,
+          "y": 0,
+          "width": 0.75,
+          "height": 0.15,
+          "color": "#ffffff",
+          "textColor": "#2b2f33",
+          "size": 0.7,
+          "font": "sans"
+        },
+        {
+          "text": "LIIP",
+          "x": 0.5,
+          "y": 0.15,
+          "width": 0.5,
+          "height": 0.18,
+          "color": "#ffffff",
+          "textColor": "#4f9a3c",
+          "size": 0.8,
+          "font": "sans"
+        },
+        {
+          "text": "DQ Solutions",
+          "x": 0,
+          "y": 0.15,
+          "width": 0.5,
+          "height": 0.18,
+          "color": "#ffffff",
+          "textColor": "#3a3d40",
+          "size": 0.5,
+          "font": "sans"
+        },
+        {
+          "text": "MIGROS",
+          "x": 0,
+          "y": 0.33,
+          "width": 1,
+          "height": 0.31,
+          "color": "#ffffff",
+          "textColor": "#e8641b",
+          "size": 0.95,
+          "font": "sans"
+        },
+        {
+          "text": "Botty",
+          "x": 0,
+          "y": 0.64,
+          "width": 0.33,
+          "height": 0.2,
+          "color": "#f4b81c",
+          "textColor": "#1a1a1a",
+          "size": 0.6,
+          "font": "sans"
+        },
+        {
+          "text": "DENNER",
+          "x": 0.33,
+          "y": 0.64,
+          "width": 0.33,
+          "height": 0.2,
+          "color": "#c8102e",
+          "textColor": "#ffffff",
+          "size": 0.6,
+          "font": "sans"
+        },
+        {
+          "text": "MIGROS\nRESTAURANT",
+          "x": 0.66,
+          "y": 0.64,
+          "width": 0.34,
+          "height": 0.2,
+          "color": "#1d2022",
+          "textColor": "#e9e3da",
+          "size": 0.7,
+          "font": "sans"
+        },
+        {
+          "text": "swisscom",
+          "x": 0,
+          "y": 0.84,
+          "width": 0.25,
+          "height": 0.16,
+          "color": "#ffffff",
+          "textColor": "#1f4fa0",
+          "size": 0.5,
+          "font": "sans"
+        },
+        {
+          "text": "",
+          "x": 0.25,
+          "y": 0.84,
+          "width": 0.2,
+          "height": 0.16,
+          "color": "#1fa3c9",
+          "textColor": "#ffffff",
+          "size": 0.62,
+          "font": "sans"
+        },
+        {
+          "text": "Chicorée",
+          "x": 0.45,
+          "y": 0.84,
+          "width": 0.25,
+          "height": 0.16,
+          "color": "#14181a",
+          "textColor": "#d5d83a",
+          "size": 0.6,
+          "font": "script"
+        },
+        {
+          "text": "PRONTOPHOT",
+          "x": 0.7,
+          "y": 0.84,
+          "width": 0.3,
+          "height": 0.16,
+          "color": "#ffffff",
+          "textColor": "#c8203a",
+          "size": 0.5,
+          "font": "sans"
+        }
+      ]
+    },
+    {
+      "x": -432.5,
+      "z": 286,
+      "height": 9.3,
+      "width": 5.2,
+      "boardHeight": 2.8,
+      "cells": [
+        {
+          "text": "baloise",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 0.45,
+          "color": "#1a2550",
+          "textColor": "#ffffff",
+          "size": 0.7,
+          "font": "sans"
+        },
+        {
+          "text": "BERNINA",
+          "x": 0,
+          "y": 0.45,
+          "width": 0.5,
+          "height": 0.55,
+          "color": "#ffffff",
+          "textColor": "#c8203a",
+          "size": 0.35,
+          "font": "sans"
+        },
+        {
+          "text": "coop vitality",
+          "x": 0.5,
+          "y": 0.45,
+          "width": 0.5,
+          "height": 0.3,
+          "color": "#58a8cf",
+          "textColor": "#ffffff",
+          "size": 0.55,
+          "font": "sans"
+        },
+        {
+          "text": "IMPORT",
+          "x": 0.5,
+          "y": 0.75,
+          "width": 0.5,
+          "height": 0.25,
+          "color": "#e2a23a",
+          "textColor": "#ffffff",
+          "size": 0.6,
+          "font": "sans"
+        }
+      ]
+    },
+    {
+      "x": -386,
+      "z": 287.4,
+      "height": 9,
+      "width": 3,
+      "boardHeight": 4.4,
+      "cells": [
+        {
+          "text": "baloise",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 0.2,
+          "color": "#1d2022",
+          "textColor": "#ffffff",
+          "size": 0.6,
+          "font": "sans"
+        },
+        {
+          "text": "MIGROS",
+          "x": 0,
+          "y": 0.2,
+          "width": 1,
+          "height": 0.35,
+          "color": "#ffffff",
+          "textColor": "#e8641b",
+          "size": 0.95,
+          "font": "sans"
+        },
+        {
+          "text": "",
+          "x": 0,
+          "y": 0.55,
+          "width": 0.35,
+          "height": 0.22,
+          "color": "#58a8cf",
+          "textColor": "#ffffff",
+          "size": 0.62,
+          "font": "sans"
+        },
+        {
+          "text": "",
+          "x": 0.35,
+          "y": 0.55,
+          "width": 0.35,
+          "height": 0.22,
+          "color": "#7a2436",
+          "textColor": "#ffffff",
+          "size": 0.62,
+          "font": "sans"
+        },
+        {
+          "text": "BERNINA",
+          "x": 0.7,
+          "y": 0.55,
+          "width": 0.3,
+          "height": 0.22,
+          "color": "#ffffff",
+          "textColor": "#c8203a",
+          "size": 0.4,
+          "font": "sans"
+        },
+        {
+          "text": "",
+          "x": 0,
+          "y": 0.77,
+          "width": 0.35,
+          "height": 0.23,
+          "color": "#8ab83a",
+          "textColor": "#ffffff",
+          "size": 0.62,
+          "font": "sans"
+        },
+        {
+          "text": "",
+          "x": 0.35,
+          "y": 0.77,
+          "width": 0.35,
+          "height": 0.23,
+          "color": "#e2a23a",
+          "textColor": "#ffffff",
+          "size": 0.62,
+          "font": "sans"
+        },
+        {
+          "text": "",
+          "x": 0.7,
+          "y": 0.77,
+          "width": 0.3,
+          "height": 0.23,
+          "color": "#1b87b5",
+          "textColor": "#ffffff",
+          "size": 0.62,
+          "font": "sans"
+        }
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "text": "NEUMARKT",
+      "x": -392.6,
+      "z": 265.2,
+      "height": 10.25,
+      "width": 6.6,
+      "letterHeight": 1.35,
+      "color": "#ffffff",
+      "font": "sans"
+    },
+    {
+      "text": "NEUMARKT",
+      "x": -460,
+      "z": 339,
+      "height": 10.25,
+      "width": 6.6,
+      "letterHeight": 1.35,
+      "color": "#ffffff",
+      "font": "sans"
+    },
+    {
+      "text": "NEUMARKT",
+      "x": -466,
+      "z": 247.8,
+      "height": 7.9,
+      "width": 6,
+      "letterHeight": 1.35,
+      "color": "#ffffff",
+      "font": "sans"
+    },
+    {
+      "text": "Müller",
+      "x": -440.5,
+      "z": 316,
+      "height": 10.25,
+      "width": 4.4,
+      "letterHeight": 1.6,
+      "color": "#f0701f",
+      "font": "serif"
+    },
+    {
+      "text": "MIGROS\nRESTAURANT",
+      "x": -425,
+      "z": 298.8,
+      "height": 10.25,
+      "width": 3.8,
+      "letterHeight": 1.9,
+      "color": "#f0e6dc",
+      "font": "sans"
+    },
+    {
+      "text": "MIGROS",
+      "x": -420.5,
+      "z": 311.9,
+      "height": 10.25,
+      "width": 4,
+      "letterHeight": 1.5,
+      "color": "#f0701f",
+      "font": "sans"
+    },
+    {
+      "text": "MIGROS",
+      "x": -487,
+      "z": 244.4,
+      "height": 7.9,
+      "width": 5,
+      "letterHeight": 1.5,
+      "color": "#f0701f",
+      "font": "sans"
+    },
+    {
+      "text": "MediaMarkt",
+      "x": -514,
+      "z": 260,
+      "height": 7.9,
+      "width": 5.4,
+      "letterHeight": 1.25,
+      "color": "#f0403a",
+      "font": "sans"
+    }
+  ],
+  "paving": {
+    "color": "#a5a19a",
+    "jointColor": "#857f78",
+    "slabSize": 5,
+    "slabAngle": 0.53,
+    "outline": [
+      [-487.2, 292.2],
+      [-456, 273.8],
+      [-454.6, 267.4],
+      [-448, 268],
+      [-434.4, 282.8],
+      [-419, 309],
+      [-426.4, 315.6],
+      [-429.8, 309.7],
+      [-465.1, 330.2],
+      [-470, 333],
+      [-481, 317],
+      [-489, 311]
+    ],
+    "surroundings": {
+      "color": "#8f8b84",
+      "outline": [
+        [-549, 282],
+        [-470, 229],
+        [-440, 212],
+        [-390, 240],
+        [-381, 262],
+        [-371, 308],
+        [-374, 326],
+        [-400, 343],
+        [-434, 362],
+        [-445, 369],
+        [-470, 331],
+        [-487, 316],
+        [-528, 318]
+      ]
+    }
+  },
+  "loweredTrees": {
+    "height": 4.3,
+    "width": 3.4,
+    "positions": [
+      [-457.9, 308.6],
+      [-456.1, 307.4],
+      [-453.5, 306.0],
+      [-450.6, 304.0],
+      [-447.2, 302.1],
+      [-444.8, 300.3],
+      [-442.5, 298.8],
+      [-438.2, 294.9],
+      [-434.7, 296.9],
+      [-430.9, 302.9]
+    ]
+  },
+  "busStopMarks": [
+    {
+      "from": [-378.2, 290.5],
+      "to": [-373.9, 306],
+      "width": 2.6
+    },
+    {
+      "from": [-380.3, 262],
+      "to": [-376.2, 277],
+      "width": 2.6
+    }
+  ],
+  "props": [
+    {
+      "type": "bowlPlanter",
+      "x": -457.9,
+      "z": 308.6,
+      "turn": 0
+    },
+    {
+      "type": "bowlPlanter",
+      "x": -453.5,
+      "z": 306.0,
+      "turn": 0
+    },
+    {
+      "type": "bowlPlanter",
+      "x": -450.6,
+      "z": 304.0,
+      "turn": 0
+    },
+    {
+      "type": "bowlPlanter",
+      "x": -447.2,
+      "z": 302.1,
+      "turn": 0
+    },
+    {
+      "type": "bowlPlanter",
+      "x": -442.5,
+      "z": 298.8,
+      "turn": 0
+    },
+    {
+      "type": "bowlPlanter",
+      "x": -438.2,
+      "z": 294.9,
+      "turn": 0
+    },
+    {
+      "type": "bowlPlanter",
+      "x": -434.7,
+      "z": 296.9,
+      "turn": 0
+    },
+    {
+      "type": "bowlPlanter",
+      "x": -430.9,
+      "z": 302.9,
+      "turn": 0
+    },
+    {
+      "type": "slatBench",
+      "x": -456.0,
+      "z": 309.7,
+      "turn": 0.57
+    },
+    {
+      "type": "slatBench",
+      "x": -451.1,
+      "z": 306.7,
+      "turn": 0.57
+    },
+    {
+      "type": "slatBench",
+      "x": -445.0,
+      "z": 302.9,
+      "turn": 0.57
+    },
+    {
+      "type": "slatBench",
+      "x": -439.4,
+      "z": 298.6,
+      "turn": 0.57
+    },
+    {
+      "type": "slatBench",
+      "x": -440,
+      "z": 299.6,
+      "turn": 0.57
+    },
+    {
+      "type": "slatBench",
+      "x": -433,
+      "z": 300.4,
+      "turn": -1.05
+    },
+    {
+      "type": "cafeTable",
+      "x": -434.5,
+      "z": 309.6,
+      "turn": 0.52,
+      "umbrella": true
+    },
+    {
+      "type": "cafeTable",
+      "x": -437.0,
+      "z": 311.1,
+      "turn": 0.52,
+      "umbrella": false
+    },
+    {
+      "type": "cafeTable",
+      "x": -439.5,
+      "z": 312.5,
+      "turn": 0.52,
+      "umbrella": true
+    },
+    {
+      "type": "cafeTable",
+      "x": -442.0,
+      "z": 314.0,
+      "turn": 0.52,
+      "umbrella": false
+    },
+    {
+      "type": "cafeTable",
+      "x": -444.5,
+      "z": 315.4,
+      "turn": 0.52,
+      "umbrella": true
+    },
+    {
+      "type": "cafeTable",
+      "x": -447.0,
+      "z": 316.9,
+      "turn": 0.52,
+      "umbrella": false
+    },
+    {
+      "type": "lightMast",
+      "x": -451.5,
+      "z": 298.3,
+      "turn": 0
+    },
+    {
+      "type": "posterColumn",
+      "x": -441.2,
+      "z": 287.5,
+      "turn": 0
+    },
+    {
+      "type": "letterBox",
+      "x": -436.5,
+      "z": 280.5,
+      "turn": 1.0
+    },
+    {
+      "type": "bin",
+      "x": -437.5,
+      "z": 302.5,
+      "turn": 0
+    },
+    {
+      "type": "bin",
+      "x": -378.9,
+      "z": 305.2,
+      "turn": 0
+    },
+    {
+      "type": "fountain",
+      "x": -463.5,
+      "z": 315.5,
+      "turn": 0.3
+    },
+    {
+      "type": "stele",
+      "x": -381.3,
+      "z": 311.3,
+      "turn": -1.05,
+      "text": "NEUMARKT\n5"
+    },
+    {
+      "type": "stopPost",
+      "x": -377.7,
+      "z": 300.8,
+      "turn": -1.3,
+      "text": "Bleicheli"
+    },
+    {
+      "type": "stopPost",
+      "x": -375.5,
+      "z": 262.6,
+      "turn": 1.8,
+      "text": "Bleicheli"
+    },
+    {
+      "type": "letterBox",
+      "x": -466.5,
+      "z": 228.3,
+      "turn": 2.6
+    },
+    {
+      "type": "bicycle",
+      "x": -466.3,
+      "z": 289.8,
+      "turn": 0.535,
+      "color": "#2b2d30"
+    },
+    {
+      "type": "bicycle",
+      "x": -465.8,
+      "z": 290.7,
+      "turn": 0.535,
+      "color": "#b23a32"
+    },
+    {
+      "type": "bicycle",
+      "x": -465.3,
+      "z": 291.5,
+      "turn": 0.535,
+      "color": "#3b6f9a"
+    },
+    {
+      "type": "bicycle",
+      "x": -464.8,
+      "z": 292.4,
+      "turn": 0.535,
+      "color": "#d9b53a"
+    },
+    {
+      "type": "bicycle",
+      "x": -464.3,
+      "z": 293.2,
+      "turn": 0.535,
+      "color": "#58755a"
+    },
+    {
+      "type": "bicycle",
+      "x": -463.8,
+      "z": 294.1,
+      "turn": 0.535,
+      "color": "#e5e3dc"
+    },
+    {
+      "type": "bicycle",
+      "x": -463.3,
+      "z": 295.0,
+      "turn": 0.535,
+      "color": "#2b2d30"
+    },
+    {
+      "type": "parkingPavilion",
+      "x": -470.6,
+      "z": 297.75,
+      "turn": 0.535,
+      "width": 12.7,
+      "depth": 9.9
+    }
+  ],
+  "hiddenHouses": ["107576100", "4087332", "145447437"]
+}

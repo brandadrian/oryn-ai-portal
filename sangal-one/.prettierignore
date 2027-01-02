@@ -1,0 +1,9 @@
+dist
+dist-test
+public
+material
+docs
+*.md
+tools/.venv
+src/legacy/city/deck-data.js
+src/legacy/traffic/*-data.js

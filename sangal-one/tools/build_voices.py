@@ -6,7 +6,7 @@
   tools/build_voices.py --check         Dateien mit whisper (base, CPU) wieder in Text verwandeln, Dauer und Lautheit zeigen
 
 Startet sich selbst in einem Container (höchstens 2 GB). Modelle und Zwischenablage: ~/.cache/sangal-voices
-Ziel: Umgebungsvariable VOICES_OUT, sonst src/assets/voices.
+Ziel: Umgebungsvariable VOICES_OUT, sonst public/assets/voices.
 
 Lizenzen: Stimmen thorsten, thorsten_emotional und kerstin trainiert mit CC0-Aufnahmen (Thorsten-Voice, dataset-voice-kerstin),
 ljspeech mit gemeinfreien Aufnahmen (LJ Speech Dataset); Modelle aus rhasspy/piper-voices (MIT). Programm piper-tts: GPL-3.0-or-later, läuft nur hier, nichts davon kommt ins Spiel.
@@ -15,7 +15,7 @@ import json, os, subprocess, sys, wave
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = Path(os.environ.get('VOICES_OUT', HERE.parent / 'src/assets/voices')).resolve()
+OUT = Path(os.environ.get('VOICES_OUT', HERE.parent / 'public/assets/voices')).resolve()
 CACHE = Path(os.environ.get('VOICES_CACHE', Path.home() / '.cache/sangal-voices'))
 IMAGE = 'sangal-voices'
 MODELS = {'thorsten': 'thorsten/medium', 'emotion': 'thorsten_emotional/medium', 'kerstin': 'kerstin/low', 'lj': 'en_US/ljspeech/medium'}
@@ -92,7 +92,7 @@ TABLE = [
 def write_index():
     """data/content/voices.json: displayed line -> file, so that figures find their voice by the line itself."""
     index = {shown: key for figure, key, shown, *_ in TABLE if figure != 'saba'}
-    (HERE.parent / 'src/data/content/voices.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
+    (HERE.parent / 'src/content/voices.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
 
 
 def container(args):

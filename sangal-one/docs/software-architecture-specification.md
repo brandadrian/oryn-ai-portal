@@ -90,7 +90,7 @@ Decided by Adrian on 2 January 2027 ([NFR-009](software-requirements-specificati
 | | Data | Logic | User interface |
 |---|---|---|---|
 | Holds | Shops, signs, colours, lines, sizes, positions, timetables, sources | Rules, movement, loading, sound, drawing of the 3D world | Menus, buttons, bubbles, map, keys and touch |
-| Place | `src/data/`, JSON with named fields | `src/js/` by domain | `src/js/ui/`, `src/css/` |
+| Place | `public/data/`, JSON with named fields | `src/js/` by domain | `src/legacy/ui/`, `src/css/` |
 | Does not contain | Functions | Texts, colours of a single shop, HTML | Rules of the game |
 
 ```json

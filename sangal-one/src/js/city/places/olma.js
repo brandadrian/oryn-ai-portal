@@ -1,1 +1,0 @@
-// SANGAL ONE · Olma-Gelände

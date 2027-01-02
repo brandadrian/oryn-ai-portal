@@ -1,4 +1,4 @@
-"""Addresses and shop names per OSM house for the old town (src/data/2027/houses.json). Source: OpenStreetMap via Overpass."""
+"""Addresses and shop names per OSM house for the old town (public/data/2027/houses.json). Source: OpenStreetMap via Overpass."""
 import json, math, os, urllib.request, urllib.parse
 RAW = 'material/2027/osm_shops.json'
 T = json.load(open('tools/lv95_to_game.json')); C, M = T['centre'], T['matrix']
@@ -15,7 +15,7 @@ def game(lon, lat):
     n = 1200147.07 + 308807.95 * a + 3745.25 * b * b + 76.63 * a * a - 194.56 * b * b * a + 119.79 * a ** 3
     e, n = e - C[0], n - C[1]
     return e * M[0][0] + n * M[0][1] + M[0][2], e * M[1][0] + n * M[1][1] + M[1][2]
-polys = {str(b[0]): b[1] for b in json.load(open('src/data/city.json'))['buildings_roads'] if b[2]}
+polys = {str(b[0]): b[1] for b in json.load(open('public/data/city.json'))['buildings_roads'] if b[2]}
 def distance(x, z, p):
     inside, best = False, 99
     for (a, b), (u, v) in zip(p, p[1:] + p[:1]):
@@ -48,5 +48,5 @@ for e in items:
 out = {i: [h['n'], *h['s'][:4]] for i, h in houses.items() if h['n'] or h['s']}
 used = {n for h in out.values() for n in h[1:]}
 out['kinds'] = {n: k for n, k in kinds.items() if n in used}
-json.dump(out, open('src/data/2027/houses.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(out, open('public/data/2027/houses.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(out) - 1, 'houses', len(used), 'shops')

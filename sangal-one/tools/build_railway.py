@@ -1,4 +1,4 @@
-# Erzeugt src/js/traffic/railway-data.js: Mittellinien beider Gleise der Appenzeller Bahn mit Höhe, Art und Haltestellen.
+# Erzeugt src/legacy/traffic/railway-data.js: Mittellinien beider Gleise der Appenzeller Bahn mit Höhe, Art und Haltestellen.
 # Quelle: OpenStreetMap (rail-2027.txt, Wege der Relationen S20 bis S22). Aufruf: python build_railway.py
 from common import *
 WAY={}
@@ -19,7 +19,7 @@ def chain(ids):
 E_=[(-120058180,1),(-120055540,1),(-120058194,1),(-576074517,1),(-414498723,1),(-414498725,3),(-576074509,1),(-576074508,2),(-414498724,1),(-576074518,1),(-993724247,1),(-1028488559,1),(587474570,1),(1028488558,1),(-99953799,1),(490946568,1),(490946567,1),(100053220,0),(996351915,0),(743659262,0),(767904740,0),(99953835,1),(788614839,1),(-94786559,1),(100067027,1)]
 W_=[(-100067027,1),(-100067025,1),(-788614839,1),(-99953835,1),(-767904740,0),(996351916,0),(225000504,0),(767876521,1),(100053215,1),(99953799,1),(-1028488558,1),(587474566,1),(1028488559,1),(993724247,1),(576074518,1),(414498724,1),(576074508,2),(576074509,1),(414498725,3),(414498723,1),(576074517,1),(120058186,1),(120055540,1),(-587477040,1)]
 
-DATA=W+'/src/data/2027/'
+DATA=W+'/public/data/2027/'
 core=json.load(open(DATA+'city.json'));cx0,_,cz0=core['area'][:3];CT=np.fromfile(DATA+'terrain.bin','<f4').reshape(core['nz'],core['nx'])
 TILES={}
 def tile(i,j):
@@ -64,7 +64,7 @@ def build(ids):
     i=np.arange(len(y));y[bad]=np.interp(i[bad],i[~bad],y[~bad])
     y=gauss(y,np.where(kind==0,2.,12.));return q,y,raw,kind
 # Brücke Ruckhalde: Höhe der Fahrbahn aus deck-data.js
-DK=json.JSONDecoder().raw_decode((lambda t:t[t.index('DECK_DATA=')+10:])(open(W+'/src/js/city/deck-data.js').read()))[0]
+DK=json.JSONDecoder().raw_decode((lambda t:t[t.index('DECK_DATA=')+10:])(open(W+'/src/legacy/city/deck-data.js').read()))[0]
 def bridge(q,y,kind):
     d=next(k[6] for k in DK if k[0]==14 and abs(k[6][0]+13136)<9 and abs(k[6][1]-10449)<9);z=[v/10 for v in d[1::3]];h=[v/100 for v in d[2::3]]
     y=y.copy();w=np.interp(q[:,1],[z[0]-30,z[0],z[-1],z[-1]+30],[0,1,1,0])*((np.abs(q[:,0]+1315)<16)&(q[:,1]>980)&(q[:,1]<1130)&(kind!=3));return y*(1-w)+np.interp(q[:,1],z,h)*w
@@ -115,4 +115,4 @@ if __name__=='__main__':
         out.append('['+','.join(map(str,P[0]))+','+','.join(str(v) for r in D for v in r)+']');out.append(json.dumps(runs).replace(' ',''))
     js='// SANGAL ONE · Appenzeller Bahn: Gleis und Haltestellen, erzeugt von tools/build_railway.py aus OpenStreetMap (nicht von Hand ändern)\n// Je Richtung [x, z, y des ersten Punktes, danach Schritte] in Zentimetern; Arten ab Punkt: 0 Strasse, 1 eigenes Trassee, 2 Brücke, 3 Tunnel\n'
     js+='const RAIL_DATA={trogen:'+out[0]+',trogenKind:'+out[1]+',\nappenzell:'+out[2]+',appenzellKind:'+out[3]+',\n// Name, x, z der Zugmitte, Perron zwischen den Gleisen oder aussen, Art\nstops:'+json.dumps([[n,*c,o,t] for n,c,o,t in STOPS],ensure_ascii=False).replace(' ','').replace('St.Gallen','St. Gallen')+',\n// Übergänge von Strassen und Wegen auf dem eigenen Trassee\ncrossings:'+json.dumps(cross).replace(' ','')+'}\n'
-    open(W+'/src/js/traffic/railway-data.js','w').write(js);print(len(js),'Bytes')
+    open(W+'/src/legacy/traffic/railway-data.js','w').write(js);print(len(js),'Bytes')

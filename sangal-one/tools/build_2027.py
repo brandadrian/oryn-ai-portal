@@ -1,17 +1,17 @@
-"""Turns the raw geodata of 2027 into game data (src/data/2027). Run tools/fetch_2027.sh first."""
+"""Turns the raw geodata of 2027 into game data (public/data/2027). Run tools/fetch_2027.sh first."""
 import json, math, re, zipfile, os
 import numpy as np, laspy
 from scipy import ndimage
 from buildings_2027 import load
 from walls import Surroundings, curved
 
-RAW, OUT = 'material/2027/', 'src/data/2027/'
+RAW, OUT = 'material/2027/', 'public/data/2027/'
 X0, X1, Z0, Z1 = -345, 225, -415, 255        # area in game coordinates (metres)
 T = json.load(open('tools/lv95_to_game.json')); C = np.array(T['centre']); M = np.array(T['matrix'])
 def game(p): p = np.asarray(p, float); return (p[..., :2] - C) @ M[:, :2].T + M[:, 2]
 def lv95(q): return (np.asarray(q, float) - M[:, 2]) @ np.linalg.inv(M[:, :2]).T + C
 os.makedirs(OUT, exist_ok=True)
-city = json.load(open('src/data/city.json'))['buildings_roads']
+city = json.load(open('public/data/city.json'))['buildings_roads']
 
 # ---------- terrain: 2 m grid of swissALTI3D, sampled on a 3 m grid in game coordinates
 E0, N0 = 2745000, 1253000; dem = np.full((1000, 1000), np.nan)
@@ -58,7 +58,7 @@ around = Surroundings(houses, [(i, p) for i, p, _ in osm], ground, X0, X1, Z0, Z
 around.foot.save(OUT + 'footprints.png', optimize=True); solid = around.solid; at = around.at
 
 signs = {}
-for key in re.findall(r"'(\d+:\d+)':\[", open('src/js/city/facades.js').read()):
+for key in re.findall(r"'(\d+:\d+)':\[", open('src/legacy/city/facades.js').read()):
     i, j = key.split(':'); p = next((q for o, q, _ in osm if o == i), None)
     if p: a, b = p[int(j) - 1], p[int(j)]; signs[key] = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, a, b)
 walls, roof_tri, wall_tri = [], [], []

@@ -18,7 +18,7 @@ sangal-one/
 │   ├── plan/              implementation plans
 │   ├── ideas/             ideas without a plan
 │   └── assets/            sources/ (licence of every image, reference photos), images/ (screenshots, not served)
-├── tools/                 turns the raw geodata into src/data/2027, preview
+├── tools/                 turns the raw geodata into public/data/2027, preview
 ├── material/              downloaded raw geodata, around 400 MB (not in Git)
 └── src/                   served
     ├── index.html         markup only, loads CSS and scripts
@@ -47,7 +47,7 @@ The game scripts are classic scripts and share the global scope. The order in `j
 
 ## The city
 
-The old town comes from measured data (`measured.js` with real slopes, building heights and roofs). The districts from St. Fiden to Winkeln are loaded in tiles around the player, see [docs/districts.md](docs/districts.md). Hand-built places are in `src/js/city/places/`. `ground(x,z)` in `terrain.js` gives the height of the ground.
+The old town comes from measured data (`measured.js` with real slopes, building heights and roofs). The districts from St. Fiden to Winkeln are loaded in tiles around the player, see [docs/districts.md](docs/districts.md). Hand-built places are in `src/legacy/city/places/`. `ground(x,z)` in `terrain.js` gives the height of the ground.
 
 New states are shown at `/vorschau/` with `tools/preview.sh FOLDER` before they go live. The simplified first city was removed on 2 January 2027, the tag `sangal-one-first-city` holds the last live version with it.
 

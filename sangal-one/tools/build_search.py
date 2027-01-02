@@ -1,4 +1,4 @@
-"""Builds src/data/2027/search.json: named places, shops and streets for the search in the hotspot list.
+"""Builds public/data/2027/search.json: named places, shops and streets for the search in the hotspot list.
 
 Source: OpenStreetMap (Overpass API), ODbL. Format: [[name, kind, x, z], ...] in game coordinates. Usage: tools/build_search.py
 """
@@ -61,7 +61,7 @@ def main():
             if not any(r[0] == name and r[1] == kind and abs(r[2] - p[0]) + abs(r[3] - p[1]) < 60 for r in rows):
                 rows.append([name, kind, *p])
     rows.sort(key=lambda r: (r[0].lower(), r[1]))
-    with open(HERE + '/../src/data/2027/search.json', 'w') as f:
+    with open(HERE + '/../public/data/2027/search.json', 'w') as f:
         json.dump(rows, f, ensure_ascii=False, separators=(',', ':'))
     print(len(rows), 'places')
 

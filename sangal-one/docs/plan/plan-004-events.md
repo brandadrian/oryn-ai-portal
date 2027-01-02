@@ -58,10 +58,18 @@ One stall and a few figures of the first event, before the event and the others 
 | FR-64 | Walk over the grounds, watch a piglet race | Not tested yet |
 | FR-65 | Watch the whole parade pass | Not tested yet |
 | FR-66 | Visit each circle | Not tested yet |
-| FR-83 | Walk from the entrance to the stage and through the tents, check all names and signs for real bands and logos | Not tested yet |
+| FR-83 | The 14 checks of [FR-083 in detail](../software-requirements-specification.md#proposed-fr-083) | Not tested yet |
 | FR-67 | Listen to a recording of each event | Not tested yet |
 
-**OpenAir:** it began in 1977 on the Ätschberg in Abtwil and moved to the Sittertobel in 1981 ([University of St. Gallen](https://www.unisg.ch/de/universitaet/ueber-uns/geschichte/chronologie/sitter-in/)). The measured city has streets named after the valley (Sittertobelweg, Sittertalstrasse). Stage 1 checks if the meadow of the festival lies inside the measured area and is walkable.
+**OpenAir:** what is built is in [FR-083 in detail](../software-requirements-specification.md#proposed-fr-083), facts and links are in [openair.md](../assets/sources/openair.md). According to the map data the meadow of the festival lies inside the measured area. Stage **4E** in order:
+
+| Step | Content | Points of FR-083 |
+|---|---|---|
+| 4E.0 | Sample: corner before the Sitterbühne, then Adrian confirms the look | 3, 4, 6, 8, 9 in small |
+| 4E.1 | Positions of all places as content data | 2, 13 |
+| 4E.2 | Stages, tents, stands, mud | 3 to 8, 11, 12 |
+| 4E.3 | Crowd and music | 9, 10 |
+| 4E.4 | Speed on PC and phone | 14 |
 
 ## Open questions for Adrian
 

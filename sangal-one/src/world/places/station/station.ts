@@ -114,6 +114,7 @@ export class Station {
     const [x, z] = spec.centre;
     const lod = new LOD();
     near.position.set(-x, 0, -z);
+    near.updateMatrix();
     lod.position.set(x, 0, z);
     lod.addLevel(near, 0);
     lod.addLevel(new Object3D(), city.detailDistance);

@@ -519,21 +519,6 @@
       "windowHeight": 2,
       "floors": 4
     },
-    "117850188": {
-      "kind": "city",
-      "shutter": null,
-      "hasHoods": false,
-      "looksLike": "town",
-      "color": "#cfc3a2",
-      "stone": "#ddd2b5",
-      "roofColor": "#5f5a55",
-      "axis": 3.1,
-      "group": 2,
-      "windowWidth": 0.95,
-      "windowHeight": 1.9,
-      "floors": 4,
-      "shops": ["Tibits"]
-    },
     "145466346": {
       "kind": "city",
       "shutter": null,

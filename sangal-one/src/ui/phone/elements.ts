@@ -18,3 +18,12 @@ export function button(label: string, onPress: () => void): HTMLButtonElement {
   });
   return result;
 }
+
+/** Marks an element that the arrow keys can reach. */
+export function asItem(entry: HTMLButtonElement): HTMLButtonElement {
+  entry.dataset.item = '';
+  return entry;
+}
+
+export const titleBar = (title: string): HTMLElement =>
+  element('div', { className: 'title', textContent: title });

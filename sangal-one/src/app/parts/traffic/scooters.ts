@@ -55,7 +55,7 @@ const districts = (): DistrictMap => parts.districts.districts;
 const inCore = (x: number, z: number): boolean => parts.districts.inCore(x, z);
 const keysAround = (x: number, z: number, reach: number): string[] =>
   parts.districts.tilesAround(x, z, reach);
-const isPushing = (): boolean => Boolean(parts.input.key('KeyW', 'ArrowUp'));
+const isPushing = (): boolean => Boolean(parts.input.key('KeyW'));
 
 function tileOf(key: string): CityTile | undefined {
   const tile = districts().tiles.get(key);
@@ -63,7 +63,7 @@ function tileOf(key: string): CityTile | undefined {
 }
 const tileAt = (x: number, z: number): CityTile | undefined => tileOf(parts.districts.tileKey(x, z));
 
-function surfaceAt(x: number, z: number): string {
+export function surfaceAt(x: number, z: number): string {
   const tile = inCore(x, z) ? undefined : tileAt(x, z);
   return tile ? surfaceIn(tile, x, z) : '';
 }

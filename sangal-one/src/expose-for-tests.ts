@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import * as loaded from './app/parts/core/loaded-data';
 import { parts } from './app/parts/parts';
 import { game } from './app/parts/core/state';
+import { liveBoards } from './world/transit/live-board';
 
 const offer = (source: object, change?: (name: string, value: unknown) => void): void => {
   for (const name of Object.keys(source)) {
@@ -20,7 +21,7 @@ const offer = (source: object, change?: (name: string, value: unknown) => void):
 };
 
 export function exposeForTests(): void {
-  Object.assign(window, { THREE, T: THREE });
+  Object.assign(window, { THREE, T: THREE, liveBoards });
   offer(game, (name, value) => {
     Reflect.set(game, name, value);
   });

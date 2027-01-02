@@ -7,11 +7,16 @@ import { game } from '../state';
 export { LEVELS };
 export let LEVEL: LevelName;
 export let DETAIL: QualityLevel;
-/** Place of a game that was interrupted, null after an ordinary start */
+/** Place where the game goes on after the page was loaded again, null after an ordinary start */
 export let savedSpot: Spot | null;
 
 export function chooseLevel(name: LevelName): void {
   if (name !== LEVEL) changeLevel(name, { x: game.x, z: game.z, angle: game.a });
+}
+
+/** The start screen is shown if the saved place cannot be used. */
+export function discardSavedSpot(): void {
+  savedSpot = null;
 }
 
 export function setup(): void {

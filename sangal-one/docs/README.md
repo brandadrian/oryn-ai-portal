@@ -2,7 +2,7 @@
 
 Open-world browser game: explore St. Gallen freely on foot and by car, today (2027) and in 1910, in the heyday of the embroidery industry.
 
-Status: **Draft** (plan-001 is in progress, stages 1 to 3 are done, stages 4 and 5 are in review)
+Status: **In progress**. The whole city (plan-001) is in review, details of the city ([plan-003](plan/plan-003-city-details.md)) are being built.
 
 ## Overview
 
@@ -27,6 +27,10 @@ flowchart LR
 
 ## Further documentation
 
-- [Plans](plan/README.md): plan-001 for St. Gallen 2027, plan-002 for St. Gallen 1910.
-- [Software Requirements Specification](software-requirements-specification.md): what the game must do.
-- [Software Architecture Specification](software-architecture-specification.md): how the game is built.
+The project is spec-driven: a requirement comes first, then the plan, the implementation and a test for each requirement. See [how we work](plan/README.md#how-we-work).
+
+- [Requirements](requirements/software-requirements-specification.md): what the game must do.
+- [Architecture](architecture/software-architecture-specification.md): how the game is built, with [districts](architecture/districts.md).
+- [Plans](plan/README.md): order of work, packages and test results.
+- [Ideas](ideas/README.md): wishes without a plan.
+- [Sources and licences](assets/sources/QUELLEN.md), [reference photos](assets/sources/photo-references.md).

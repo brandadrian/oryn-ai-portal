@@ -1,4 +1,4 @@
-// SANGAL ONE · Flächen über und unter dem Boden: Brücken (deck-data.js) und Unterführungen. Aufbau: docs/districts.md
+// SANGAL ONE · Flächen über und unter dem Boden: Brücken (deck-data.js) und Unterführungen. Aufbau: docs/architecture/districts.md
 // Welche Höhe gilt, hängt davon ab, wo man schon steht: levelY ist die Höhe der Füsse oder Räder, levelOn die Brücke oder Unterführung darunter (sonst null)
 let levelY=null,levelOn=null
 const STEP_UP=.7,LEVEL_CELL=25,levelCells=new Map,DECKS=[],HOLES=[]

@@ -1,7 +1,7 @@
 # Ideas for later
 
 Status: **Collected**, not planned. Adrian's ideas from 1 and 2 January 2027. None of them is part of a stage yet.
-An idea is built only after it has a requirement in the [Software Requirements Specification](../software-requirements-specification.md) and a stage in a plan.
+An idea is built only after it has a requirement in the [Software Requirements Specification](../requirements/software-requirements-specification.md) and a stage in a plan.
 
 ## Events
 

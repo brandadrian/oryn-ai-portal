@@ -7,10 +7,10 @@ How the city from St. Fiden to Winkeln is stored, loaded and drawn, and how to a
 | File | Content |
 |---|---|
 | `tools/fetch_city.sh`, `tools/build_city.py` | Download the raw data and write the tiles. The tiles are in Git (42 MB). Run both scripts only to rebuild them (a few minutes, limit the memory to 5 GB with `systemd-run --user --scope -p MemoryMax=5G`) |
-| `src/js/world/districts.js` | Loading and forgetting tiles, height, obstacles, street names |
-| `src/js/world/district-build.js` | Drawing a tile: ground, houses, trees, horizon |
-| `src/js/game/citymap.js` | Large map with zoom, jumping into a district |
-| `src/js/districts/*.js` | One file per hand-built place |
+| `src/js/city/districts.js` | Loading and forgetting tiles, height, obstacles, street names |
+| `src/js/city/district-build.js` | Drawing a tile: ground, houses, trees, horizon |
+| `src/js/ui/citymap.js` | Large map with zoom, jumping into a district |
+| `src/js/city/places/*.js` | One file per hand-built place |
 
 ## Coordinates
 
@@ -37,7 +37,7 @@ Kinds of houses: `town` (tall, sloped roof), `villa`, `block` (flat, tall), `mod
 
 ## Adding things
 
-**One house:** add an entry to `QUARTER_HOUSES` in a file below `src/js/districts/`: `QUARTER_HOUSES['12345'] = {wall: 0xe8dcc0, roof: 0x8a5a48, shutter: 0x3f5b49, floors: 3, shops: ['Name']}`. `hide: true` leaves the house out, so that a hand-built one can replace it. Its footprint stays an obstacle.
+**One house:** add an entry to `QUARTER_HOUSES` in a file below `src/js/city/places/`: `QUARTER_HOUSES['12345'] = {wall: 0xe8dcc0, roof: 0x8a5a48, shutter: 0x3f5b49, floors: 3, shops: ['Name']}`. `hide: true` leaves the house out, so that a hand-built one can replace it. Its footprint stays an obstacle.
 
 **A hand-built place:** `landmark('i,j', (t, group) => { ... })`. It runs every time the tile is loaded. Everything drawn inside with the shared helpers ends up in the tile and is removed with it:
 
@@ -51,19 +51,19 @@ New files must be listed in `boot.js` after `district-build.js`. Use own names o
 
 **Several tiles at once:** `tileHooks.push((t, phase) => ...)` runs for every tile, phase 0 before the houses are drawn and phase 1 after the hand-built places. `paintHooks.push((t, g, phase) => ...)` paints on the ground picture of a tile (canvas `g`, metres, origin in the centre), phase 0 below the streets, phase 1 on top. `QUARTER_HOUSES` also knows `shingle: true` for walls with wooden shingles.
 
-**Hotspots and texts:** `game/place-info.js` holds the list of hotspots `[name, area, x, z, look x, look z]`. `data/2027/place-texts.json` holds the texts `[name, x, z, text]` that appear within 38 m.
+**Hotspots and texts:** `ui/place-info.js` holds the list of hotspots `[name, area, x, z, look x, look z]`. `data/2027/place-texts.json` holds the texts `[name, x, z, text]` that appear within 38 m.
 
 **Test address:** `?stadt=echt#x,z,angle` starts at a place.
 
 ## Traffic and buses
 
-`game/district-life.js` builds the lanes around the player from the streets of the loaded tiles, in small steps. Streets with a bus line are open to buses even if they are narrow. Living streets such as Bahnhofplatz are open to buses only. Lanes on bridges carry `deck: true`, vehicles placed there start at `deckTop`.
+`traffic/district-life.js` builds the lanes around the player from the streets of the loaded tiles, in small steps. Streets with a bus line are open to buses even if they are narrow. Living streets such as Bahnhofplatz are open to buses only. Lanes on bridges carry `deck: true`, vehicles placed there start at `deckTop`.
 
-`game/bus-data.js` holds lines, termini and stops. `game/bus-rides.js` writes line, destination and plates on the buses, moves the joints, lets buses stop, and handles riding along. `passenger` is the bus the player rides in, or null. A bus that cannot follow its line shows `Umleitung`. Liveries are in `BUS_LOOKS` in `vehicles.js`, paint of cars in `CAR_PAINTS`, trains in `STOCK` in `districts/station.js`.
+`traffic/bus-data.js` holds lines, termini and stops. `traffic/bus-rides.js` writes line, destination and plates on the buses, moves the joints, lets buses stop, and handles riding along. `passenger` is the bus the player rides in, or null. A bus that cannot follow its line shows `Umleitung`. Liveries are in `BUS_LOOKS` in `vehicles.js`, paint of cars in `CAR_PAINTS`, trains in `STOCK` in `city/places/station.js`.
 
 ## Bridges and underpasses
 
-`tools/build_decks.py` joins the ways flagged as bridge, gives them heights and writes `src/js/world/deck-data.js` (run it after `build_city.py`). `src/js/world/decks.js` draws them and decides which height applies.
+`tools/build_decks.py` joins the ways flagged as bridge, gives them heights and writes `src/js/city/deck-data.js` (run it after `build_city.py`). `src/js/city/decks.js` draws them and decides which height applies.
 
 `ground(x, z)` stays the height of the terrain. `levelY` is the height of the feet or wheels, `levelOn` the bridge or underpass under them (null on the ground). `feet()` gives the height of the player. `levelPick(x, z, from)` gives the height of the surface reached from the height `from`, `deckTop(x, z)` the topmost one. Vehicles carry their height in `ve.y`; set it to `deckTop(x, z)` when placing one on a bridge, otherwise the ground applies.
 
@@ -73,6 +73,6 @@ Another underpass: `underpass({name, tile, floor, high, rooms, ways, cuts, shops
 
 ## Speed on phones
 
-`game/quality.js` measures the time per picture. If the device cannot keep up, it lowers the resolution and the distance of fine parts step by step (`QUALITY`), and returns to the nicer picture if that does not help. Phones also draw a smaller shadow map, redrawn every 1.2 seconds at most, and show fine parts at shorter distances (`facadeDetail` in `facades.js`, `VIEW` in `districts.js`).
+`core/quality/quality.js` measures the time per picture. If the device cannot keep up, it lowers the resolution and the distance of fine parts step by step (`QUALITY`), and returns to the nicer picture if that does not help. Phones also draw a smaller shadow map, redrawn every 1.2 seconds at most, and show fine parts at shorter distances (`facadeDetail` in `facades.js`, `VIEW` in `districts.js`).
 
 The scene does not recompute positions by itself (`S.matrixAutoUpdate = false`). Parts built with `put` and `box` are fixed: after moving such an instanced mesh, call `updateMatrix()` and set `matrixWorldNeedsUpdate = true`. Figures are only computed while visible (`batchCrowd`).

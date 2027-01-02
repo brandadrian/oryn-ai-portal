@@ -1,21 +1,44 @@
 # SANGAL ONE Plans
 
-A plan describes the order of work for one larger step. What the game must do is defined in the [Software Requirements Specification](../software-requirements-specification.md), and every stage of a plan names the requirements it fulfils.
+A plan describes the order of work for one larger step. What the game must do is defined in the [Software Requirements Specification](../requirements/software-requirements-specification.md), and every stage of a plan names the requirements it fulfils.
 
 | Plan | Goal | Status |
 |---|---|---|
-| [plan-001](plan-001-st-gallen-2027.md) | St. Gallen as it is today, in 2027 | In progress, stages 1 to 9 implemented, stages 10 to 14 planned |
+| [plan-001](plan-001-st-gallen-2027.md) | St. Gallen as it is today, in 2027 | In progress, stages 1 to 9 implemented, in review |
 | [plan-002](plan-002-st-gallen-1910.md) | St. Gallen in 1910, at the peak of the embroidery industry | Draft, starts after plan-001 |
+| [plan-003](plan-003-city-details.md) | More detail in the city, scooters, quality levels, folder structure | In progress |
 
-Ideas that are not planned yet are collected in [Ideas for later](ideas.md).
+This folder only holds plans for the implementation. Ideas that are not planned yet are in [Ideas for later](../ideas/README.md).
 
 ## How we work
 
-1. New ideas are first added to the requirements.
-2. Adrian approves the requirements and the plan.
-3. One stage is implemented at a time, only with the requirements it names.
-4. Each requirement is checked in the running game before the stage is reported as done.
-5. When all stages are done, the plan is set to **Done**. Requirements and architecture stay up to date.
+```mermaid
+flowchart LR
+	Idea["Idea<br/>docs/ideas"] --> Spec["Requirement with ID<br/>docs/requirements"]
+	Spec --> Plan["Plan with stages and packages<br/>docs/plan"]
+	Plan --> Build["Implementation<br/>src"]
+	Build --> Test["Test per requirement<br/>result in the plan"]
+	Test -->|"not fulfilled"| Build
+```
+
+1. New ideas are first added to the requirements. Ideas without a date are collected in [docs/ideas](../ideas/README.md), not here.
+2. Every larger step gets its own plan file. It links to the requirements and does not repeat them.
+3. Adrian approves the plan.
+4. A stage only implements the requirements it names. Packages with separate files run in parallel.
+5. Every requirement is tested in the running game, and the result is written into the plan.
+6. When all stages are done, the plan is set to **Done**. Requirements and architecture stay up to date.
+
+## Format of a plan
+
+Each stage has a table with its packages and a table with its tests. [plan-003](plan-003-city-details.md) is the model for new plans.
+
+| Spec | Package | Claude | Glimmer 1.5 | Status |
+|---|---|---|---|---|
+| Linked IDs, for example FR-041 | What is built and in which files | Model and reason | Part for the local model | Planned, In progress, Done |
+
+| Test | How | Result |
+|---|---|---|
+| FR-041 | Rent a scooter, ride it, leave it | Not tested yet, Fulfilled or Not fulfilled with the reason |
 
 ## Which Claude model for which work
 

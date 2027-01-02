@@ -1,8 +1,8 @@
 # SANGAL ONE Software Architecture Specification
 
-Status: **Draft**. This document describes the planned structure. The current state is described in the [README of the project folder](../README.md).
+Status: **Draft**. This document describes the planned structure. The current state is described in the [README of the project folder](../../README.md).
 
-Containers and runtime flow of the system as C4 level 2. Overview: [README](README.md). Requirements: [Software Requirements Specification](software-requirements-specification.md).
+Containers and runtime flow of the system as C4 level 2. Overview: [README](../README.md). Requirements: [Software Requirements Specification](../requirements/software-requirements-specification.md).
 
 ## Containers
 
@@ -45,9 +45,11 @@ sangal-one/
 ├── docs/
 │   ├── requirements/    Software Requirements Specification
 │   ├── architecture/    this document, districts
-│   ├── plan/            plans and ideas
-│   ├── sources/         sources and licences (QUELLEN.md), reference photos
-│   └── images/          screenshots
+│   ├── plan/            implementation plans
+│   ├── ideas/           ideas without a plan
+│   └── assets/
+│       ├── sources/     sources and licences (QUELLEN.md), reference photos
+│       └── images/      screenshots
 ├── tools/               data preparation and preview
 ├── material/            raw material, not in Git
 └── src/                 served
@@ -69,7 +71,7 @@ sangal-one/
         └── ui/          input, touch, camera, map, hotspots, info, settings
 ```
 
-This structure is built in stage 11 of [plan-001](plan/plan-001-st-gallen-2027.md). Until then the [README](../README.md) describes the folders.
+Order of work: [plan-003](../plan/plan-003-city-details.md).
 
 **Quality levels:** `core/quality/` defines all values of the three levels, for example viewing distances, shadows, resolution and number of pedestrians. All other files read them from there and do not ask themselves whether the device is a phone. The switch belongs to `ui/`. A new level takes effect after a short reload at the same place, because textures and shadows are created at the start.
 

@@ -11,16 +11,16 @@ The flow is: spec, execution plan, implementation, test. Write all documents in 
 
 Put it in the project folder:
 
-- `docs/software-requirements-specification.md`: what the system must do. Each requirement has a fixed ID (`FR-001`, `NFR-001`), can be checked on its own, and is rated Shall, Should or Could. Also state what is out of scope.
-- `docs/software-architecture-specification.md`: how it is built.
+- `docs/requirements/software-requirements-specification.md`: what the system must do. Each requirement has a fixed ID (`FR-001`, `NFR-001`), can be checked on its own, and is rated Shall, Should or Could. Also state what is out of scope.
+- `docs/architecture/software-architecture-specification.md`: how it is built.
 - Write test case documents and ADRs only if the user asks for them.
-- Code lives in `src`.
+- Sources and images of the documents go into `docs/assets/`. Code lives in `src`, divided by domain.
 
-New ideas go into the requirements first and into the code second. Ideas without a date go into `docs/plan/ideas.md` and are not built. Check the license of third-party data, images and names, and record the source.
+New ideas go into the requirements first and into the code second. Ideas without a date go into `docs/ideas/` and are not built. Check the license of third-party data, images and names, and record the source.
 
 ## 2. Write the execution plan
 
-Put it in `docs/plan/plan-001-<name>.md`. The next plan is `plan-002-<name>.md`.
+Put it in `docs/plan/plan-001-<name>.md`. Every larger step gets its own file, the next one is `plan-002-<name>.md`. The folder only holds implementation plans. A plan links to the requirements and does not repeat them.
 
 Each stage states:
 
@@ -30,6 +30,16 @@ Each stage states:
 - dependencies: what has to be finished first
 - a suitable model, with a short reason
 - a rough time estimate, marked as an estimate
+
+Show this in two tables per stage, so that the way from the spec to the test is visible:
+
+| Spec | Package | Claude | Local model | Status |
+|---|---|---|---|---|
+| Linked IDs, for example FR-041 | What is built and in which files | Model and reason | Its part | Planned, In progress, Done |
+
+| Test | How | Result |
+|---|---|---|
+| FR-041 | The steps to check it | Not tested yet, Fulfilled or Not fulfilled with the reason |
 
 Start with a small, visible part as a test, and build the whole only after that.
 
@@ -58,7 +68,7 @@ A package for a simple model must make sense on its own: goal, files, interface,
 - Test the real flow. For web projects, use a browser at desktop and phone size.
 - Check that existing features still work.
 - Say openly what was not tested or only simulated, and what the user has to check.
-- Then update the status in the plan.
+- Then write the result of every requirement and the status into the plan.
 
 ## Report
 

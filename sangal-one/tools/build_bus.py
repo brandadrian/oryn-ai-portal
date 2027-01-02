@@ -1,4 +1,4 @@
-"""Builds js/game/bus-data.js from material/routes.json (OpenStreetMap, ODbL). Usage: build_bus.py OUT.js
+"""Builds js/traffic/bus-data.js from material/routes.json (OpenStreetMap, ODbL). Usage: build_bus.py OUT.js
 Overpass query for routes.json:
 [out:json][timeout:120];(relation[type=route][route~"^(bus|trolleybus)$"](47.395,9.29,47.445,9.43););out body geom;node[highway=bus_stop](47.395,9.29,47.445,9.43);out body;
 """

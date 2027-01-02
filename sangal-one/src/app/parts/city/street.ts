@@ -1,5 +1,5 @@
 // Furniture of the streets, and then everything that was collected is put onto the ground. See world/city/furniture/
-import { MeshStandardMaterial, type BufferGeometry } from 'three';
+import { InstancedMesh, MeshStandardMaterial, type BufferGeometry } from 'three';
 import { drawBicycle } from '../../../world/city/furniture/bicycle';
 import {
   drawBanner,
@@ -16,6 +16,7 @@ import {
   drawFountain,
   drawPlanter,
 } from '../../../world/city/furniture/street-furniture';
+import { drawStreetThings } from '../../../world/city/furniture/street-things';
 import { addOldTownMeshes } from '../../../world/city/old-town-meshes';
 import { plantOldTownTrees } from '../../../world/city/trees';
 import { content, measured } from '../core/loaded-data';
@@ -24,6 +25,9 @@ import { parts } from '../parts';
 
 /** Body of all umbrellas */
 export let umbrella: BufferGeometry;
+
+/** Benches, bins and signs are less than two points high from here on */
+const SMALL_THINGS_M = 200;
 
 /** The order has to stay, because all things share one sequence of random numbers. */
 export function setup(): void {
@@ -36,7 +40,7 @@ export function setup(): void {
   drawBanner(batch, furniture.banner);
   for (const { at, scale } of furniture.fountains) drawFountain(batch, basin, at, scale);
   for (const place of furniture.benches) drawBench(batch, place);
-  plantOldTownTrees(scene, measured.trees, parts.trees.leafMat, tools);
+  plantOldTownTrees(scene, measured.trees, parts.trees.leafMat, tools, parts.facades.byDistance);
   for (const table of furniture.cafeTables) drawCafeTable(batch, tools, umbrella, readCafeTable(table));
   for (const place of furniture.planters) drawPlanter(batch, tools, place);
   const [glass] = tools.kit.materials.shopWindows;
@@ -48,6 +52,13 @@ export function setup(): void {
     large: furniture.fountains,
   });
   parts.market.marketFurniture();
+  const lines = content.buses.lines;
+  const colorOf = (line: string) => lines.find(({ ref }) => ref === line)?.colour ?? '#c9ced4';
+  const things = drawStreetThings(content.streetThings, tools, colorOf);
+  for (const mesh of things.children)
+    if (mesh instanceof InstancedMesh)
+      parts.facades.byDistance.add(mesh, mesh.boundingSphere, { to: SMALL_THINGS_M });
+  scene.add(things);
   parts.facades.buildFacades();
   addOldTownMeshes(scene, batch, game.ground, [street, grass, abbeyPaving], (material, positions) => {
     // The paving of the abbey lies below its lawns

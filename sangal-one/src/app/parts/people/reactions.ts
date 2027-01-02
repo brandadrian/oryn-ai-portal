@@ -54,7 +54,8 @@ export function placeBubbles(): void {
 }
 
 export function honk(vehicle: TrafficVehicle): void {
-  parts.sound.sfxHorn(vehicle);
+  if (vehicle.type.pedals) parts.cyclists.ring(vehicle);
+  else parts.sound.sfxHorn(vehicle);
   const talker = scareNearby(vehicle, parts.people.people, Math.random);
   if (talker) speak(talker);
 }

@@ -1,5 +1,15 @@
 import type { SoundsContent } from '../content/schemas/sounds';
-import { engineBands, murmurLevel, placeLevel, type Ground, type Place } from '../domain/audio/ambience';
+import {
+  crowdStepPause,
+  easedCrowd,
+  peopleShare,
+  engineBands,
+  murmurLevel,
+  placeLevel,
+  type Ground,
+  type Place,
+} from '../domain/audio/ambience';
+import { playClink } from '../domain/audio/effects';
 import { nearness } from '../domain/audio/loudness';
 import { distanceBetween, type Point } from '../shared/geometry';
 import { Loop } from './loop';
@@ -18,8 +28,15 @@ export interface AmbienceWorld {
   sausageStands: () => readonly Place[];
   /** Figures that stand or walk in the city */
   people: () => Iterable<Point>;
+  /** Those of them that walk */
+  walkers: () => Iterable<Point>;
 }
 
+const CLINK_VOLUME = 0.07;
+const CROWD_STEP_SHARE = 0.6;
+/** Sounds with a place that come from people and follow how many are to be seen */
+const OF_PEOPLE = new Set(['cityCrowd', 'terrace']);
+const PLAN_AHEAD = 0.3;
 const SILENT = { idle: 0, slow: 0, fast: 0, rate: 1 };
 const CAR_RANGE = 55;
 const PASS_RANGE = 12;
@@ -45,6 +62,10 @@ export class RecordedSounds {
   #next = new Map<string, number>();
   #heard = new Set<string>();
   #lastStep = 0;
+  #nextCrowdStep = 0;
+  #nextClink = 0;
+  /** How busy it is around the player, 0 to 1 */
+  #crowd = 0;
 
   constructor(content: SoundsContent, world: AmbienceWorld) {
     this.#content = content;
@@ -67,17 +88,46 @@ export class RecordedSounds {
       fountain: this.#world.fountains(),
       sausages: this.#world.sausageStands(),
     };
+    this.#crowd = easedCrowd(this.#crowd, murmurLevel(listener, this.#world.people()));
+    const share = peopleShare(this.#crowd);
     for (const [name, recording] of Object.entries(this.#content.recordings)) {
       const places = live[name] ?? recording.places;
       if (!places || !recording.range) continue;
-      const level = placeLevel(listener, places, recording.range);
+      const near = placeLevel(listener, places, recording.range);
+      const level = OF_PEOPLE.has(name) ? near * share : near;
+      if (name === 'terrace') this.#clink(studio, level);
       const pause = NOW_AND_THEN[name];
       if (pause) {
         const [shortest, longest] = pause;
         if (level > 0) this.#once(studio, name, level, shortest + studio.random() * (longest - shortest));
       } else this.#loop(studio, name, level);
     }
-    this.#loop(studio, 'murmur', murmurLevel(listener, this.#world.people()));
+    this.#loop(studio, 'murmur', this.#crowd);
+    this.#crowdSteps(studio, listener);
+  }
+
+  /** Glasses in front of a bar, now and then */
+  #clink(studio: Studio, level: number): void {
+    if (level <= 0 || studio.now < this.#nextClink) return;
+    this.#nextClink = studio.now + 1.5 + studio.random() * 5;
+    playClink(studio.effects, CLINK_VOLUME * level, studio.now, studio.random);
+  }
+
+  /** The steps of many people who walk close by */
+  #crowdSteps(studio: Studio, listener: Point): void {
+    const pause = crowdStepPause(listener, this.#world.walkers());
+    if (pause === null) return;
+    const buffers = this.#recordings.get('stepPaving', studio.context, studio.now);
+    if (!buffers) return;
+    this.#nextCrowdStep = Math.max(this.#nextCrowdStep, studio.now);
+    // Planned a little ahead, so the steps do not fall into the rhythm of the updates
+    while (this.#nextCrowdStep < studio.now + PLAN_AHEAD) {
+      const buffer = buffers[Math.floor(studio.random() * buffers.length)];
+      const volume = this.#gain('stepPaving') * CROWD_STEP_SHARE;
+      const rate = 0.85 + studio.random() * 0.3;
+      if (buffer) this.#play(studio, buffer, volume, rate, this.#nextCrowdStep);
+      this.#nextCrowdStep += pause * (0.6 + studio.random() * 0.8);
+    }
   }
 
   /** Own car: idle, slow and fast cross-fade. False until the wanted ones are there. */
@@ -178,13 +228,13 @@ export class RecordedSounds {
     return true;
   }
 
-  #play(studio: Studio, buffer: AudioBuffer, volume: number, rate = 1): void {
+  #play(studio: Studio, buffer: AudioBuffer, volume: number, rate = 1, at = 0): void {
     const source = new AudioBufferSourceNode(studio.context, { buffer, playbackRate: rate });
     const gain = studio.createGain(volume, studio.effectsBus);
     source.connect(gain);
     source.onended = () => {
       gain.disconnect();
     };
-    source.start();
+    source.start(at);
   }
 }

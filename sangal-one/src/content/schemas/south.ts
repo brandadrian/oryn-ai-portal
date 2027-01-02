@@ -42,6 +42,7 @@ export const south = z.strictObject({
   }),
   signs: z.strictObject({
     changingRooms: text,
+    firstAid: text,
     womenBath: text,
     street: text,
     station: text,

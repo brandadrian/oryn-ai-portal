@@ -2,12 +2,15 @@
 import { createRandomFor, type Random } from '../../../shared/random';
 import { BuildingKit } from '../../../world/building-kit/building-kit';
 import { FacadeDetail } from '../../../world/building-kit/facade/facade-detail';
+import { DistanceSwitch } from '../../../world/rendering/distance-switch';
 import { content, measured } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
 
 export let cityKit: BuildingKit;
 let detail: FacadeDetail;
+/** Trees and small things of the old town */
+export let byDistance: DistanceSwitch;
 
 export const dice: (id: number | string) => Random = createRandomFor;
 
@@ -17,7 +20,7 @@ export const detailScale = {
     return detail.scale;
   },
   set value(scale: number) {
-    detail.scale = scale;
+    detail.scale = byDistance.scale = scale;
   },
 };
 
@@ -27,10 +30,12 @@ export function buildFacades(): void {
 
 export function facadeDetail(): void {
   detail.update(parts.renderer.C.position);
+  byDistance.update(parts.renderer.C.position);
 }
 
 export function setup(): void {
   const { signs, trades } = content.oldTownShops;
   cityKit = new BuildingKit(parts.renderer.rand, { signs, trades, kinds: measured.names.kinds });
   detail = new FacadeDetail(parts.levels.DETAIL);
+  byDistance = new DistanceSwitch();
 }

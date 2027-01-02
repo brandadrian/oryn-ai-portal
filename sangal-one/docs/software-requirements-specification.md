@@ -1559,7 +1559,7 @@ Sample first: Wirtschaft zur alten Post, because its side to the street is known
 
 ### <a id="proposed-fr-139"></a>FR-139 Oberstrasse in detail
 
-Status: **Confirmed** by Adrian on 2 January 2027. Order of work will be in plan-037. Only 2027 ([NFR-013](#nfr-013)).
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work: [plan-037](plan/plan-037-oberstrasse.md). Only 2027 ([NFR-013](#nfr-013)).
 
 Section: from the junction with Teufener Strasse to the railway bridge over the Oberstrasse at Güterbahnhofstrasse and Grünhaldenstrasse. In the map data of the game it is the only bridge that crosses the Oberstrasse. About 900 m, with 72 buildings within 30 m of the street, 33 of them within 12 m.
 

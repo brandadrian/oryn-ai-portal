@@ -1,6 +1,6 @@
 # Plan 007: HSG Audimax and the management seminar
 
-Status: **Confirmed** by Adrian on 2 January 2027, together with [FR-073](../software-requirements-specification.md#proposed-fr-073) and [FR-074](../software-requirements-specification.md#proposed-fr-074). Building starts after the mission «Probetraining im Espenmoos» is done.
+Status: **Confirmed** by Adrian on 2 January 2027, together with [FR-073](../software-requirements-specification.md#proposed-fr-073) and [FR-074](../software-requirements-specification.md#proposed-fr-074). Building starts after the new light, people, buses and trains of [plan-010](plan-010-models-and-pictures.md) and [plan-009](plan-009-vehicles.md), as Adrian decided on 2 January 2027.
 
 Adrian asked on 2 January 2027 for the university to be built as real as possible, with the mission in the auditorium, after the conversion of [plan-005](plan-005-code-structure.md) and after the mission «Probetraining im Espenmoos» of [plan-006](plan-006-missions.md). This plan replaces packages **2A** and **2B** of plan-006. The mission system (stage 1 of plan-006) is used, not built again.
 
@@ -11,6 +11,10 @@ Research, sizes, colours, photos and licences: [hsg-interior.md](../assets/sourc
 Whoever knows the HSG recognises the hall with the concrete stair, the foyer of the library building and the Audimax at first sight. The mission leads there and plays in the real rooms.
 
 Not part of this plan: the upper floors of the main building, the Aula, the library itself, copies of art works.
+
+## Sample first
+
+One part of the entrance hall with a column, the stair and one sign, before the rest of the hall, the foyer and the Audimax. Adrian confirms the look in the preview ([rule](README.md#sample-first)).
 
 ## Order
 

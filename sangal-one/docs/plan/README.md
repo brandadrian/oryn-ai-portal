@@ -10,10 +10,13 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-004](plan-004-events.md) | Events: match day, OLMA, Kinderfest, Aufgetischt, OpenAir | Planned |
 | [plan-005](plan-005-code-structure.md) | Modules, TypeScript, clear folders and dependency rules | In progress, stages 1 to 3 done |
 | [plan-006](plan-006-missions.md) | Missions on the phone, first the management seminar at the university | Draft, waits for Adrian's approval |
-| [plan-007](plan-007-hsg-audimax.md) | HSG as real as possible: hall, foyer and Audimax, mission «Management-Seminar» there | Confirmed, starts after the training at Espenmoos |
+| [plan-007](plan-007-hsg-audimax.md) | HSG as real as possible: hall, foyer and Audimax, mission «Management-Seminar» there | Confirmed, starts after plan-010 and plan-009 |
 | [plan-008](plan-008-passages.md) | Walk through the passages of the old town and the abbey district | Confirmed, starts after plan-007 |
-| [plan-009](plan-009-vehicles.md) | Buses and trains as in reality | Confirmed, starts after the conversion of rail and bus |
-| [plan-010](plan-010-models-and-pictures.md) | Nicer buses, people and details with pictures and models | Confirmed, starts after the conversion, the training and the HSG |
+| [plan-009](plan-009-vehicles.md) | Buses and trains as in reality | Confirmed, starts with the MAN bus after the sample square of plan-010 |
+| [plan-010](plan-010-models-and-pictures.md) | Nicer buses, people and details with pictures and models | Confirmed, starts after the conversion, the training, the phone and the faster load |
+| [plan-011](plan-011-ambient-sounds.md) | Natural ambient sounds from recordings | Confirmed, starts after the conversion and once the recordings are there |
+
+**Order of work** (Adrian, 2 January 2027): plan-005, then the training at Espenmoos ([FR-070](../software-requirements-specification.md#proposed-fr-070), [FR-082](../software-requirements-specification.md#proposed-fr-082)), the phone at the bottom right and the faster first load ([FR-095](../software-requirements-specification.md#proposed-fr-095)), then light and people with the Marktplatz as the sample, buses and trains, and after that the HSG.
 
 This folder only holds plans for the implementation. Ideas that are not planned yet are in [Ideas for later](../ideas/README.md).
 
@@ -36,9 +39,20 @@ flowchart LR
 5. Every requirement is tested in the running game, and the result is written into the plan. New parts bring [repeatable tests](../adr/0019-browser-tests-as-scripts.md) with them.
 6. When all stages are done, the plan is set to **Done**. Requirements and architecture stay up to date.
 
+## Sample first
+
+Every new part with a visible look starts in its plan with a **sample** step. This is a fixed rule.
+
+1. One single example is built, for example one square, one vehicle or one screen.
+2. It is shown in the preview (`tools/preview.sh`).
+3. Adrian confirms the look.
+4. Only then is the rest built.
+
+An example is [plan-010](plan-010-models-and-pictures.md), with a square and a bus as samples. Changes without a visible look need no sample.
+
 ## Format of a plan
 
-Each stage has a table with its packages and a table with its tests. [plan-003](plan-003-city-details.md) is the model for new plans.
+A plan that brings a new look names its sample first ([Sample first](#sample-first)). Each stage has a table with its packages and a table with its tests. [plan-003](plan-003-city-details.md) is the model for new plans.
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|

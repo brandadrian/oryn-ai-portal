@@ -35,9 +35,35 @@ sangal-one/
 
 The structure is explained in the [architecture](docs/software-architecture-specification.md#folders), the move to TypeScript in [plan-005](docs/plan/plan-005-code-structure.md).
 
+## Run it locally
+
+Everything is in the repository, including the city data (about 100 MB). Either [Node.js](https://nodejs.org) 22.12 or newer is installed, or Docker.
+
+**With Node.js**, the same on Linux, Mac and Windows:
+
+```
+git clone https://github.com/brandadrian/oryn-ai-portal.git
+cd oryn-ai-portal/sangal-one
+npm install
+npm run dev
+```
+
+The game is then at **http://localhost:5173** and reloads after every change of a file. Ctrl+C stops it.
+
+`npm run build` writes the finished game into the folder `dist/`, `npx vite preview` shows it at http://localhost:4173. `dist/` can be served by any web server. Opening `index.html` directly does not work, the browser only loads the city over http.
+
+**With Docker only**, in the folder `sangal-one`:
+
+| System | Command |
+|---|---|
+| Linux, Mac | `docker run --rm -it -p 5173:5173 -v "$PWD:/app" -w /app node:22-alpine sh -c "npm install && npm run dev -- --host"` |
+| Windows (PowerShell) | `docker run --rm -it -p 5173:5173 -v "${PWD}:/app" -w /app node:22-alpine sh -c "npm install && npm run dev -- --host"` |
+
+For the build, end the command with `npm install && npm run build`. The scripts in `tools/` below need a shell, on Windows in WSL.
+
 ## Work on the game
 
-Everything runs in containers, only Docker is needed.
+The checks run in containers, only Docker is needed.
 
 | Command | What it does |
 |---|---|

@@ -8,6 +8,10 @@ Places and values: [passages.md](../assets/sources/passages.md).
 
 After the conversion of [plan-005](plan-005-code-structure.md), the training at Espenmoos and the HSG of [plan-007](plan-007-hsg-audimax.md). First one passage as a test that Adrian walks through, then the rest. Times are estimates of Claude's working time.
 
+## Sample first
+
+Passage A (stage 1). Stage 2 starts after Adrian has confirmed its look. Adrian confirms the look in the preview ([rule](README.md#sample-first)).
+
 ## Stage 1: one passage as a test
 
 Goal: passage A (Marktplatz → Neugasse) can be walked. Done when Adrian has walked through it in the preview. Estimate: 2 to 3 hours.

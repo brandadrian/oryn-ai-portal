@@ -241,6 +241,10 @@ Progress and found things are kept when the era changes. If the player switches 
 
 For the building of 1910: the middle part got another floor only in 1956, and the sign shows the old name (same source).
 
+## Sample first
+
+The app «Aufträge» with one mission and its signpost. Each follow-up mission with new places or figures starts with one of them. Adrian confirms the look in the preview ([rule](README.md#sample-first)).
+
 ## Order and packages
 
 ```mermaid

@@ -469,7 +469,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Names:** Maximilian-Konstantin, Friederike and Cornelius.
 
-**Looks:** not defined yet. **Open:** to be specified before they are built.
+**Looks:** boat shoes, polo shirt, a pullover over the shoulders and sunglasses. **Planned:** they are not in the game yet.
 
 **Nature and behaviour:** their luxury is the joke, not their origin.
 

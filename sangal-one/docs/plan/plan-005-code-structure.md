@@ -160,6 +160,10 @@ Rough guess: one working day of Claude, including tests. Writing the roughly 860
 | FR-070 | `tools/test.sh football`: both greet, pass to the player, shot with result, both marked as a parody. Unit tests for ball, keeper, passer and aim | Passed on PC and emulated phone. Nobody has played it by hand yet |
 | NFR-009 | Old and new sound rendered and compared sample by sample: walking, driving, all six stations | Largest difference 1.5e-5, in one helper 4.7e-4 for 2 ms |
 
+## Sample first
+
+Only the added wish has a new look: the phone at the bottom right on one screen size, before the other sizes are adjusted. The conversion itself changes no look. Adrian confirms the look in the preview ([rule](README.md#sample-first)).
+
 ## Added wish: phone at the bottom right
 
 Confirmed by Adrian on 2 January 2027: [change of FR-069](../software-requirements-specification.md#proposed-fr-069-bottom-right). Starts after the conversion. Model: Sonnet, simple controls.

@@ -62,6 +62,10 @@ Gaps: interiors of embroidery workshops, clothing and the tram. Possible sources
 - The change of era is drawn across the screen like a thread.
 - Reconstructions are approximations and are labelled as such in the game.
 
+## Sample first
+
+Marktplatz and Bohl in 1910 (stage 2). Stages 3 and 4 start after Adrian has confirmed the look. Adrian confirms the look in the preview ([rule](README.md#sample-first)).
+
 ## Stages
 
 The last column is a recommendation, explained in the [plan overview](README.md#which-claude-model-for-which-work).

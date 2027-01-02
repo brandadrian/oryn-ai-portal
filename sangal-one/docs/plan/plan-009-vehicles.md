@@ -6,6 +6,10 @@ Adrian decided on 2 January 2027 ([FR-089, ADR 0021](https://github.com/brandadr
 
 Requirements: [FR-087](../software-requirements-specification.md#proposed-fr-087) and [FR-088](../software-requirements-specification.md#proposed-fr-088). Starts after the conversion of rail, bus and station in [plan-005](plan-005-code-structure.md). Types and photos: [vehicles-2027.md](../assets/sources/vehicles-2027.md).
 
+## Sample first
+
+The MAN standard bus, built as stage 2 of [plan-010](plan-010-models-and-pictures.md). The seat view is shown in this bus first. Adrian confirms the look in the preview ([rule](README.md#sample-first)).
+
 ## Shapes, built in plan-010
 
 | Spec | Stage of plan-010 |

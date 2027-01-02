@@ -1,10 +1,21 @@
-import { BoxGeometry, Group, Mesh, MeshStandardMaterial, Texture } from 'three';
+import {
+  BoxGeometry,
+  CanvasTexture,
+  Group,
+  Mesh,
+  MeshStandardMaterial,
+  Scene,
+  Texture,
+  Vector3,
+} from 'three';
 import { readFileSync } from 'node:fs';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import models from '../../src/content/2027/models.json';
 import { TANGO_LOOKS, TANGO_NOSE, TangoCar } from '../../src/world/vehicles/tango-model';
 import { loadTango } from '../../src/world/vehicles/tango-loading';
 import type { TrainCarMesh } from '../../src/world/vehicles/train-types';
+import { TrainBody } from '../../src/world/vehicles/train-body';
+import { createTrainBuilder } from '../../src/world/vehicles/train-builder';
 import { PARTS, setBack, widthAt } from '../../src/world/vehicles/train-model';
 import { createTrainSigns } from '../../src/world/vehicles/train-signs';
 
@@ -62,6 +73,41 @@ test('the models replace all plain pieces together, and a missing file keeps the
   expect(await load((look) => Promise.resolve(isShort(look) ? null : shape()))).toEqual(
     Array(2).fill([true, true, false]),
   );
+});
+
+test('the files are asked for once, when a train is near and the game has started', () => {
+  const loadModel = vi.fn(() => Promise.resolve(null));
+  const camera = new Vector3(0, 0, 1000);
+  let isStarted = false;
+  const straight = Float32Array.from({ length: 200 }, (_, metre) => metre);
+  const level = new Float32Array(200);
+  const body = new TrainBody({
+    scene: new Scene(),
+    tracks: [{ count: 200, x: straight, y: level, z: level, kind: new Uint8Array(200) }],
+    bodywork: createTrainBuilder,
+    paintwork: new MeshStandardMaterial(),
+    signTexture: () => new CanvasTexture({} as HTMLCanvasElement),
+    shadow: () => undefined,
+    detailed: false,
+    lamp: 0,
+    cameraPosition: camera,
+    unitNames: [],
+    rideText: () => '',
+    vehicleType: {},
+    driverAi: null,
+    loadModel,
+    mayLoad: () => isStarted,
+  });
+  const model = body.create();
+  const pose = () => {
+    body.pose(model, { dir: 0, s: 100, v: 0, ref: '', dest: '', colour: '', stops: [], unit: 0, model });
+    return loadModel.mock.calls.length;
+  };
+  expect(pose()).toBe(0);
+  camera.z = 50;
+  expect(pose()).toBe(0);
+  isStarted = true;
+  expect([pose(), pose()]).toEqual([6, 6]);
 });
 
 test('the destination lies on the front of the model', () => {

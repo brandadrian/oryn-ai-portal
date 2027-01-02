@@ -26,6 +26,8 @@ export interface GrassGround {
   /** Height of the ground, null where no grass grows */
   heightAt: (x: number, z: number) => number | null;
   lookAt: (x: number, z: number) => GrassLook;
+  /** Seconds, grow all the time */
+  wind: { value: number };
 }
 
 const BLADES_IN_TUFT = 7;
@@ -145,7 +147,6 @@ export class GrassField {
   /** One body for each square, so that only the squares in view are drawn */
   readonly #tufts: readonly InstancedMesh[];
   readonly #flowers: InstancedMesh;
-  readonly #wind = { value: 0 };
   /** The square that grows in each place */
   readonly #planted = new Map<number, GrassCell>();
 
@@ -153,7 +154,7 @@ export class GrassField {
     this.#ground = ground;
     this.#cells = new GrassCells(reach);
     this.#tuftsPerCell = Math.round(density * GRASS_CELL_M ** 2);
-    const material = createBladeMaterial(this.#wind, reach);
+    const material = createBladeMaterial(ground.wind, reach);
     const { slots } = this.#cells;
     const tuft = createTuft(createRandomFor(106));
     this.#tufts = Array.from({ length: slots }, () => new InstancedMesh(tuft, material, this.#tuftsPerCell));
@@ -169,8 +170,7 @@ export class GrassField {
   }
 
   /** Plants the squares that came near. */
-  update(x: number, z: number, seconds: number): void {
-    this.#wind.value += seconds;
+  update(x: number, z: number): void {
     const cells = this.#cells.next(x, z, CELLS_AT_ONCE);
     for (const cell of cells) this.#plant(cell);
     let isGreen = false;

@@ -105,10 +105,13 @@ function addLeaf(
   }
 }
 
-const LEAVES_PX = 512;
+const LEAVES_PX = 1024;
 /** Width of the part of the picture with one kind of leaf */
 const KIND_PX = LEAVES_PX / 2;
-const LEAVES_PER_CARD = 85;
+/** With so many leaves one is about 15 cm long */
+const LEAVES_PER_CARD = 340;
+/** Leaves lie within this distance from the middle of a card */
+const CARD_RADIUS_PX = 200;
 
 type Outline = (context: CanvasRenderingContext2D) => void;
 
@@ -179,7 +182,7 @@ function paintLeaves(context: CanvasRenderingContext2D, random: Random): void {
     const [middleX, middleY] = [((kind % 2) + 0.5) * KIND_PX, (Math.floor(kind / 2) + 0.5) * KIND_PX];
     for (let i = 0; i < LEAVES_PER_CARD; i++) {
       const angle = random() * 7;
-      const distance = Math.sqrt(random()) * 100;
+      const distance = Math.sqrt(random()) * CARD_RADIUS_PX;
       const tone = 120 + random() * 110;
       context.save();
       context.translate(middleX + distance * Math.cos(angle), middleY + distance * Math.sin(angle));
@@ -192,6 +195,13 @@ function paintLeaves(context: CanvasRenderingContext2D, random: Random): void {
     }
   });
 }
+
+/** `share` below 1 makes the picture smaller, the leaves stay as long. */
+export const createLeafPicture = (random: Random, share = 1): Texture =>
+  paintTexture(LEAVES_PX * share, LEAVES_PX * share, (context) => {
+    context.scale(share, share);
+    paintLeaves(context, random);
+  });
 
 /** Which tree this is, from its place: the same for all its leaves */
 const TREE_KIND = `
@@ -216,21 +226,13 @@ transformed.y*=1.1-.18*shapeHash;
  * Leaves closer to the camera than `clearance` are left out, one whole leaf after the other, so that they do not
  * hide the player and no pattern of dots shows.
  */
-export function createLeafMaterial(
-  random: Random,
-  clearance: IUniform<number>,
-  picture: Texture | null = null,
-): MeshLambertMaterial {
+export function createStillLeaves(clearance: IUniform<number>, picture: Texture): MeshLambertMaterial {
   const material = new MeshLambertMaterial({
     alphaTest: 0.45,
     // Soft edges of the leaves where the picture is smoothed
     alphaToCoverage: true,
     side: DoubleSide,
-    map:
-      picture ??
-      paintTexture(LEAVES_PX, LEAVES_PX, (context) => {
-        paintLeaves(context, random);
-      }),
+    map: picture,
   });
   material.onBeforeCompile = (shader) => {
     shader.uniforms.leafClear = clearance;

@@ -69,6 +69,7 @@ function lookAt(x: number, z: number): GrassLook {
 }
 
 export function grassStep(seconds: number): void {
+  parts.trees.wind.value += seconds;
   if (!field) return;
   const { near } = parts.districts.districts;
   if (isWaiting && near !== nearTiles) {
@@ -76,7 +77,7 @@ export function grassStep(seconds: number): void {
     field.replant();
   }
   nearTiles = near;
-  field.update(game.x, game.z, seconds);
+  field.update(game.x, game.z);
 }
 
 export function setup(): void {
@@ -89,6 +90,7 @@ export function setup(): void {
   field = new GrassField(grass, {
     heightAt: (x, z) => (!isOwnGround(x, z) && isMeadow(x, z) ? game.ground(x, z) : null),
     lookAt,
+    wind: parts.trees.wind,
   });
   parts.renderer.S.add(field.group);
 }

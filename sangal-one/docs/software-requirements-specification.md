@@ -1808,7 +1808,7 @@ Order of work and test results: [plan-032](plan/plan-032-facades.md).
 
 Status: **Proposed**. Waits for Adrian's confirmation and for the speaker's consent. Nothing is built and no recording is in the repository.
 
-Why: Adrian sent 47 short recordings in St. Gallen dialect on 2 January 2027, and the raw version they were cut from, and asked what can be made of them. Real voices make the city more alive than generated ones.
+Why: Adrian sent 47 short recordings in St. Gallen dialect on 2 January 2027, and the raw version they were cut from, and asked what can be made of them. He added that the sentences are to be spread at random and in different pitches. Real voices make the city more alive than generated ones.
 
 **What is known:** the assignment below follows **only the file names**. Claude cannot listen to recordings, so the exact wording, the tone and the voice (man, woman, age) are open.
 
@@ -1822,15 +1822,16 @@ Why: Adrian sent 47 short recordings in St. Gallen dialect on 2 January 2027, an
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 1 | No recording is pushed before the speaker agrees that the voice is public: in the game and in this public repository, where a file stays in the history even after it is deleted. The consent is noted in [QUELLEN.md](assets/sources/QUELLEN.md) without the speaker's name, unless the speaker wants to be named. The raw version never goes into the repository. | Review before the first push |
+| 1 | No recording is pushed before the speaker agrees that the voice is public, also in a changed pitch: in the game and in this public repository, where a file stays in the history even after it is deleted. The consent is noted in [QUELLEN.md](assets/sources/QUELLEN.md) without the speaker's name, unless the speaker wants to be named. The raw version never goes into the repository. | Review before the first push |
 | 2 | The recordings are used as in the table below. A speech bubble shows the sentence exactly as it is spoken. | Unit test that every line has its file, Adrian listens |
 | 3 | [Walti](characters.md#walti) speaks with the real voice only, never mixed with his generated one. Sentences without a recording are dropped for him, except «Sowieso ohni!», which stays as a speech bubble without sound until it is recorded. | Unit test, Adrian listens |
 | 4 | Pipo and Wurst-Trudi keep their voices. The parodies never get this voice. | Unit test of the voices per figure |
-| 5 | All recordings are one voice. Two figures with it never speak within earshot of each other, so passers-by stay silent within 30 m of Walti and of the spectator. Only figures that fit the voice use it. | Unit test |
-| 6 | Passers-by speak only close to the player (8 m), at most once every 40 seconds, and no sentence comes again before the others of its group were used. | Unit test |
-| 7 | An invented spectator stands at the edge of the pitch at Espenmoos ([FR-070](#fr-070)) and comments the shots. He never talks over Barnetta or Zellweger and blocks no way. | Unit test, picture |
-| 8 | The files have the format and the loudness of the other voices, follow the volume settings ([FR-054](#fr-054)) and are loaded only when they are needed. | Unit test, measurement |
-| 9 | Only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)). | Unit test |
+| 5 | All recordings are one voice, so it is played in different pitches and sounds like several people. Every figure keeps its own pitch: Walti the original, the spectator and every passer-by a fixed one between about two semitones lower and two higher. The pitch is changed while playing, without more files. Only figures that fit the voice use it. | Unit test, Adrian listens whether it still sounds natural |
+| 6 | The sentences of passers-by are spread at random over the people in the street. They speak only close to the player (8 m), at most once every 40 seconds, and no sentence comes again before the others of its group were used. Sentences that only fit one place, such as the sausage stand or «Goal», stay there. | Unit test with fixed random numbers |
+| 7 | Two figures with this voice never talk at the same time, and two that stand within 30 m of each other differ by at least one semitone. | Unit test |
+| 8 | An invented spectator stands at the edge of the pitch at Espenmoos ([FR-070](#fr-070)) and comments the shots. He never talks over Barnetta or Zellweger and blocks no way. | Unit test, picture |
+| 9 | The files have the format and the loudness of the other voices, follow the volume settings ([FR-054](#fr-054)) and are loaded only when they are needed. | Unit test, measurement |
+| 10 | Only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)). | Unit test |
 
 | Who | When | Recordings |
 |---|---|---|

@@ -22,7 +22,11 @@ const tileMaps = new WeakMap<TileView, GreenMap>();
 let isWaiting = false;
 let nearTiles: string | null = null;
 
+/** A phone shows only the picture of the ground */
+const hasBlades = (): boolean => Boolean(parts.levels.DETAIL.grass) && !parts.districts.SMALL_SCREEN;
+
 export function rememberFlatPart(part: FlatPart): void {
+  if (!hasBlades()) return;
   flatParts.push(part);
 }
 

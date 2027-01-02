@@ -7,7 +7,6 @@ import {
   Vector3,
   Group,
   type BufferGeometry,
-  type CanvasTexture,
   type Material,
   type Object3D,
 } from 'three';
@@ -17,6 +16,7 @@ import { JOINT, type TailPart } from '../../domain/transit/bus-riding';
 import { createFold, createFoldMaterial, FOLD_HEIGHT, FOLDS, sizeFold } from './bus-bellows';
 import { paintBusSigns } from './bus-signs';
 import { createBusCards } from './bus-cards';
+import { SignTexture } from './sign-texture';
 
 /** Fleet numbers start here for each kind of bus */
 const NUMBER_BASE: Record<string, number> = { doppel: 131, gelenk: 104, bus: 218, post: 0 };
@@ -64,11 +64,10 @@ export interface BusKit {
   buildBody: (type: BusType, part: number) => BufferGeometry;
   paintwork: () => Material;
   /** The strip with the number plates that is part of the paintwork picture */
-  plates: () => CanvasImageSource;
+  plates: () => HTMLCanvasElement;
   plateCount: number;
   isHess: (type: BusType) => boolean;
-  /** A texture of 1024 by 512 whose canvas is kept */
-  signTexture: () => CanvasTexture;
+  signTexture: () => SignTexture;
   shadow: (parent: Object3D, width: number, depth: number) => void;
   addToFleet: (tail: BusTail) => void;
 }
@@ -105,19 +104,20 @@ export class BusFitter {
   /** Paints the signs of a bus again, for example after its line changed */
   paint(bus: BusVehicle, line: { ref: string; dest: string } | null): void {
     const { sign } = bus;
-    if (!sign?.map) return;
-    const canvas = sign.map.image as HTMLCanvasElement;
-    const pen = canvas.getContext('2d');
-    if (!pen) return;
-    paintBusSigns(pen, {
+    if (!(sign?.map instanceof SignTexture)) return;
+    const plates = this.#kit.plates();
+    const lettering = {
       kind: bus.type.kind,
       line: line && { ref: line.ref, destination: line.dest },
       number: bus.number ?? '',
       plate: bus.plate ?? 0,
       plateCount: this.#kit.plateCount,
-      plates: this.#kit.plates(),
+      plates,
+      platesWidth: plates.width,
+    };
+    sign.map.repaint((pen) => {
+      paintBusSigns(pen, lettering);
     });
-    sign.map.needsUpdate = true;
   }
 
   /** Gives a bus its number, plate, signs and the parts behind the joints */

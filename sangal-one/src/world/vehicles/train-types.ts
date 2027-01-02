@@ -1,15 +1,7 @@
-import type {
-  CanvasTexture,
-  Group,
-  InstancedMesh,
-  Material,
-  Mesh,
-  MeshBasicMaterial,
-  Object3D,
-  Vector3,
-} from 'three';
+import type { Group, InstancedMesh, Material, Mesh, MeshBasicMaterial, Object3D, Vector3 } from 'three';
 import type { Track } from '../../domain/transit/track';
 import type { BodyBuilder } from './train-model';
+import type { SignTexture } from './sign-texture';
 import type { TangoCar } from './tango-model';
 
 /** A vehicle record of the road traffic: one piece of the train counts as a vehicle */
@@ -79,8 +71,7 @@ export interface TrainKit {
   tracks: readonly Track[];
   bodywork: () => BodyBuilder;
   paintwork: Material;
-  /** A canvas texture of 1024 by 512 whose canvas is kept */
-  signTexture: () => CanvasTexture;
+  signTexture: () => SignTexture;
   shadow: (parent: Object3D, width: number, depth: number) => void;
   detailed: boolean;
   lamp: number;
@@ -94,4 +85,6 @@ export interface TrainKit {
   loadModel?: (look: string) => Promise<Object3D | null>;
   /** Puts people on the seats of a model that stands in its group */
   seatPeople?: (model: Object3D) => void;
+  /** Whether models may be fetched now, not before the game has started */
+  mayLoad?: () => boolean;
 }

@@ -10,6 +10,7 @@ import {
   type Object3D,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { ModelsContent } from '../../content/schemas/models';
 import { releaseCanvasAfterUpload } from '../rendering/canvas-memory';
@@ -21,8 +22,8 @@ const GLASS = { color: 0x1c2a33, opacity: 0.35, roughness: 0.05, metalness: 0.4 
 const ROUGHNESS = 0.82;
 
 export interface PictureSettings {
-  /** Wider pictures are scaled down before they go to the graphics card */
-  maxWidth: number;
+  /** Wider pictures of a look are scaled down before they go to the graphics card */
+  maxWidthOf: (lookId: string) => number;
   sharp: number;
 }
 
@@ -31,8 +32,11 @@ export interface ModelFiles {
   picture: (url: string) => Promise<HTMLImageElement>;
 }
 
+/** Files of vehicles are packed by tools/models/pack.py and unpacked here */
+export const createLoader = (): GLTFLoader => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+
 const browserFiles: ModelFiles = {
-  shape: async (url) => (await new GLTFLoader().loadAsync(url)).scene,
+  shape: async (url) => (await createLoader().loadAsync(url)).scene,
   picture: (url) => new ImageLoader().loadAsync(url),
 };
 
@@ -73,7 +77,10 @@ export class ModelLibrary {
     const look = this.#content.looks.find(({ id }) => id === lookId);
     const model = this.#content.models.find(({ id }) => id === look?.model);
     if (!look || !model) throw new Error(`There is no entry for ${lookId}`);
-    const [shape, map] = await Promise.all([this.#shape(model.file), this.#picture(look.picture)]);
+    const [shape, map] = await Promise.all([
+      this.#shape(model.file),
+      this.#picture(look.picture, this.#settings.maxWidthOf(lookId)),
+    ]);
     const painted = new MeshStandardMaterial({ map, roughness: ROUGHNESS });
     const original = clone(shape);
     original.traverse((object) => {
@@ -92,17 +99,17 @@ export class ModelLibrary {
     return shape;
   }
 
-  #picture(url: string): Promise<Texture> {
+  #picture(url: string, maxWidth: number): Promise<Texture> {
     let texture = this.#textures.get(url);
     if (!texture) {
-      texture = this.#files.picture(url).then((image) => this.#texture(image));
+      texture = this.#files.picture(url).then((image) => this.#texture(image, maxWidth));
       this.#textures.set(url, texture);
     }
     return texture;
   }
 
-  #texture(image: HTMLImageElement): Texture {
-    const { maxWidth, sharp } = this.#settings;
+  #texture(image: HTMLImageElement, maxWidth: number): Texture {
+    const { sharp } = this.#settings;
     const texture = new Texture(image);
     if (image.width > maxWidth) {
       const canvas = document.createElement('canvas');

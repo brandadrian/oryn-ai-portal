@@ -10,16 +10,16 @@ import {
   Quaternion,
   Vector3,
   type BufferGeometry,
-  type CanvasTexture,
   type Material,
 } from 'three';
 import { TRACK_KIND, trackSpot, type Track } from '../../domain/transit/track';
 import { drawCar } from './train-car';
 import { GREY, PARTS } from './train-model';
 import type { ModelRun, TrainCarMesh, TrainKit, TrainModel, TrainVehicle } from './train-types';
-import { loadTango } from './tango-loading';
+import { TangoLoader } from './tango-loading';
 import { TANGO_NOSE } from './tango-model';
 import { createTrainSigns, drawOpenDoor } from './train-signs';
+import type { SignTexture } from './sign-texture';
 import { paintSignTexture } from './train-paint';
 
 /** The order of the pieces of a train, front to back; the back half is the front half turned round */
@@ -65,6 +65,7 @@ export class TrainBody {
   readonly #fold = new BoxGeometry(2.12, 2.85, 1);
   readonly #foldMaterial = new MeshStandardMaterial({ color: 0x2d3134, roughness: 0.9 });
   readonly #farRange: number;
+  readonly #tango: TangoLoader;
   readonly #at = new Vector3();
   readonly #to = new Vector3();
   readonly #dir = new Vector3();
@@ -78,6 +79,7 @@ export class TrainBody {
   constructor(kit: TrainKit) {
     this.#kit = kit;
     this.#farRange = kit.detailed ? GLASS_CLEAR_RANGE : 0;
+    this.#tango = new TangoLoader(kit, FIRST_OF_BACK, this.#dressModel.bind(this));
   }
 
   #shape(part: number, tail: boolean, yellow: boolean): { body: BufferGeometry; glass: BufferGeometry } {
@@ -135,9 +137,6 @@ export class TrainBody {
     root.add(folds);
     const model: TrainModel = { sign, root, run: null, inFleet: false, cars, lead, folds };
     for (const car of cars) car.ve.rail = model;
-    void loadTango(cars, this.#kit, FIRST_OF_BACK, (car) => {
-      this.#dressModel(car);
-    });
     return model;
   }
 
@@ -190,7 +189,7 @@ export class TrainBody {
   dress(model: TrainModel, run: ModelRun): void {
     model.run = run;
     run.model = model;
-    paintSignTexture(model.sign.map as CanvasTexture, {
+    paintSignTexture(model.sign.map as SignTexture, {
       ref: run.ref,
       destination: run.dest,
       unitName: this.#kit.unitNames[run.unit] ?? '',
@@ -265,7 +264,7 @@ export class TrainBody {
   }
 
   /** How much of a piece is shown from the distance of the camera */
-  #showDetail(car: TrainCarMesh): void {
+  #showDetail(model: TrainModel, car: TrainCarMesh): void {
     const away = Math.hypot(
       car.g.position.x - this.#kit.cameraPosition.x,
       car.g.position.z - this.#kit.cameraPosition.z,
@@ -273,6 +272,7 @@ export class TrainBody {
     car.glass.material = away < this.#farRange ? this.#clear : this.#dark;
     car.text.visible = away < SIGN_RANGE;
     car.model?.update(away);
+    this.#tango.loadWhenNear(model, away);
   }
 
   /** In a tunnel and beyond the map a piece stays invisible */
@@ -293,7 +293,7 @@ export class TrainBody {
         car.ve.x = 9e4;
       } else car.ve.hidden = false;
       if (!on) return;
-      this.#showDetail(car);
+      this.#showDetail(model, car);
     });
   }
 

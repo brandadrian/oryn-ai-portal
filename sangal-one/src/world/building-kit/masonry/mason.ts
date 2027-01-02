@@ -1,8 +1,8 @@
 import type { Material } from 'three';
 import type { Position } from '../../../shared/geometry';
-import type { CityBatch } from '../../building-kit/city-batch';
-import { WHOLE_PICTURE, type UvCorners } from '../../building-kit/face-batch';
-import type { Size } from '../../building-kit/shape-builder';
+import type { CityBatch } from '../city-batch';
+import { WHOLE_PICTURE, type UvCorners } from '../face-batch';
+import type { Size } from '../shape-builder';
 import type { Span, WallSurface } from './wall-surface';
 
 /** Place on a front: metres to the right, above the foot and towards the street */
@@ -171,7 +171,7 @@ export class Mason {
     for (const height of up) this.ledge(along, height, [-depth, 0]);
   }
 
-  /** Raised pointed stone, the ornament of this house */
+  /** Raised pointed stone */
   lozenge([along, up, out]: WallSpot, [width, height]: readonly [number, number], rise: number): void {
     const tip: WallSpot = [along, up, out + rise];
     const corners: WallSpot[] = [

@@ -1,4 +1,4 @@
-import type { Span } from './wall-surface';
+import type { Span } from '../../building-kit/masonry/wall-surface';
 
 // Heights of the house in metres above the pavement at the entrance, measured in the photos against the surveyed eave
 

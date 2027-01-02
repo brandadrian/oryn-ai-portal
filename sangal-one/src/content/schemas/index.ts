@@ -48,6 +48,7 @@ import { streetPeople } from './street-people';
 import { streetThings } from './street-things';
 import { talk } from './talk';
 import { tibits } from './tibits';
+import { kantonalbank } from './kantonalbank';
 import { underpasses } from './underpasses';
 import { university } from './university';
 import { voices } from './voices';
@@ -105,6 +106,7 @@ export const schemas = {
   station,
   talk,
   tibits,
+  kantonalbank,
   underpasses,
   university,
   voices,

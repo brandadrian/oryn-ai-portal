@@ -1,6 +1,6 @@
 import type { HouseDrawing } from './house-drawing';
-import { Mason, type WallSpot } from './mason';
-import { RoundSurface, type Circle, type Span } from './wall-surface';
+import { Mason, type WallSpot } from '../../building-kit/masonry/mason';
+import { RoundSurface, type Circle, type Span } from '../../building-kit/masonry/wall-surface';
 
 /** Here the tower leaves the line of the fronts and becomes a free drum */
 export const TOWER_RING = 14.75;

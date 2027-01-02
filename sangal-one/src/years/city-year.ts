@@ -2,6 +2,7 @@ import type { SoundsContent } from '../content/schemas/sounds';
 import type { RadioContent } from '../content/schemas/radio';
 import type { CentreContent } from '../content/schemas/centre';
 import type { FootballContent } from '../content/schemas/football';
+import type { GrabenhalleContent } from '../content/schemas/grabenhalle';
 import type { MultergasseContent } from '../content/schemas/multergasse';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
@@ -30,6 +31,7 @@ export interface YearContent {
   sounds?: SoundsContent;
   radio?: RadioContent;
   football?: FootballContent;
+  grabenhalle?: GrabenhalleContent;
   underpasses?: UnderpassesContent;
   scooters?: ScootersContent;
   multergasse?: MultergasseContent;

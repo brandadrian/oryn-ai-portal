@@ -2,6 +2,7 @@ import sounds from '../../content/2027/sounds.json';
 import radio from '../../content/2027/radio.json';
 import centre from '../../content/2027/centre.json';
 import football from '../../content/2027/football.json';
+import grabenhalle from '../../content/2027/grabenhalle.json';
 import multergasse from '../../content/2027/multergasse.json';
 import mustard from '../../content/2027/mustard.json';
 import neumarkt from '../../content/2027/neumarkt.json';
@@ -20,6 +21,7 @@ export const year: CityYear = {
   content: {
     centre,
     football,
+    grabenhalle,
     multergasse,
     mustard,
     neumarkt,

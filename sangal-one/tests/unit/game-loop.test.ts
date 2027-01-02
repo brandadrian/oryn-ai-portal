@@ -14,8 +14,9 @@ import { ShadowTimer } from '../../src/app/quality/shadow-timer';
 
 describe('game loop', () => {
   function createLoop() {
-    const state = { isPaused: false, isMapOpen: false };
+    const state = { isPaused: false, isMapOpen: false, isDue: true };
     const parts = {
+      isDue: () => state.isDue,
       isPaused: () => state.isPaused,
       isMapOpen: () => state.isMapOpen,
       measure: vi.fn(),
@@ -32,6 +33,16 @@ describe('game loop', () => {
     loop.step(5000);
     expect(parts.measure).toHaveBeenLastCalledWith(3980);
     expect(parts.advance).toHaveBeenLastCalledWith(0.08, 5000);
+  });
+
+  it('lets a refresh pass and moves by the whole time with the next picture', () => {
+    const { state, parts, loop } = createLoop();
+    state.isDue = false;
+    loop.tick(1016);
+    expect(parts.advance).not.toHaveBeenCalled();
+    state.isDue = true;
+    loop.tick(1032);
+    expect(parts.advance).toHaveBeenLastCalledWith(0.032, 1032);
   });
 
   it('stands still while a window or the map is open', () => {

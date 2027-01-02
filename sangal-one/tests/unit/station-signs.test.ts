@@ -33,7 +33,9 @@ function draw(): Record<Sign, Face[]> {
   drawTrackSigns(site, look);
   drawHangingSigns(site, look);
   const facesOf = (name: Sign): Face[] => {
-    const [positions = [], uvs = []] = batch.faces.get(materials[name]!) ?? [];
+    const material = materials[name];
+    if (!material) throw new Error(`No material for ${name}`);
+    const [positions = [], uvs = []] = batch.faces.get(material) ?? [];
     return Array.from({ length: positions.length / 18 }, (_, face) => {
       // The first two corners of a face are the lower ones, left and right on the picture
       const at = face * 18;

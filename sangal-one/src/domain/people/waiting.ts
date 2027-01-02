@@ -7,6 +7,8 @@ export interface WaitingStrip {
   to: number;
   near: number;
   far: number;
+  /** They wait for the track on the other side */
+  turned?: boolean | undefined;
 }
 
 export interface Waiting {

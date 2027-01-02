@@ -1,9 +1,9 @@
 import type { Position } from '../../../shared/geometry';
+import { holdSign } from './sign-support';
 import type { StationLook } from './station-look';
 import type { StationSite } from './station-site';
 
 const TRACKS_ON_PICTURE = 8;
-const DARK_METAL = 0x4a5054;
 
 /** Platforms with the numbers of their tracks, and where along them the signs hang */
 const SIGN_ROWS: [across: number, first: number, second: number][] = [
@@ -53,7 +53,7 @@ function drawDepartures(site: StationSite, look: StationLook, [along, across]: [
     site.quad(look.materials.departures, [at(-1.3, -0.35), at(1.3, -0.35), at(1.3, 0.35), at(-1.3, 0.35)]);
   }
   site.box([along - 6, across, 3.5], [0.22, 0.8, 2.75], 0x23282c);
-  site.rod([x, top + 0.4, z], [x, top + 1.2, z], 0.08, DARK_METAL);
+  holdSign(site, look, [along - 6, across], { top: top + 0.4 });
 }
 
 /** Numbers of the tracks above the platforms and the boards of the next trains */
@@ -71,7 +71,7 @@ export function drawTrackSigns(site: StationSite, look: StationLook): void {
         }
       }
       site.box([along, across, 3.7], [0.14, 0.94, first === second ? 0.94 : 1.94], 0x1d3f7c);
-      site.rod([x, place.top + 0.4, z], [x, place.top + 1.1, z], 0.06, DARK_METAL);
+      holdSign(site, look, [along, across], { top: place.top + 0.4, toRoof: 0.7 });
       if (first > 1 || along === -34) drawDepartures(site, look, [along, across]);
     }
 }

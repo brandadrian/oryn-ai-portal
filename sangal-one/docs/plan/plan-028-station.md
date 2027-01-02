@@ -1,6 +1,6 @@
 # Plan 028: station as in reality
 
-Requirement: [FR-130](../software-requirements-specification.md#proposed-fr-130), confirmed by Adrian on 2 January 2027. Platform 1 is the sample. Stages 2 to 4 start after Adrian has confirmed its look.
+Requirement: [FR-130](../software-requirements-specification.md#proposed-fr-130), confirmed by Adrian on 2 January 2027. Platform 1 is the sample. Adrian confirmed its look on 2 January 2027, so the next stages follow in the same style.
 
 Model for all stages: Opus, because the platforms change the ground that people walk on. Glimmer 1.5 has no part in stage 1.
 
@@ -9,7 +9,7 @@ Model for all stages: Opus, because the platforms change the ground that people 
 | Spec | Package | Status |
 |---|---|---|
 | FR-130 1 | Raised platform with slope, edge, wall, ribs for the blind and asphalt (`platform-slab.ts`, `platform-slab-view.ts`, `platform-pictures.ts`) | Built |
-| FR-130 2 | Steel columns of the hall and of platform 1, roof of boards on beams with joists, gutter and lamps (`steel-column.ts`, `first-platform-roof.ts`) | Built |
+| FR-130 2 | Steel columns of the hall and of platform 1, roof of boards on beams with joists, gutter and lamps (`steel-column.ts`, `platform-roof.ts`) | Built |
 | FR-130 5 | Benches, bins, ticket machines, posters, sector letters and loudspeakers as content `platformThings` (`platform-things.ts`) | Built, railings come with stage 3 |
 | FR-130 6 | 12 waiting people on a PC, 5 on a phone, content `waiting` (`waiting.ts`, `waiting-groups.ts`, `suitcase.ts`) | Built |
 
@@ -29,13 +29,41 @@ Decided on the way, open to change:
 | FR-130 5, 13 | `station-platform.test.ts`: signs are not mirrored; content check | Passed |
 | FR-130 6 | `station-platform.test.ts`: numbers, distance, behind the white ribs | Passed |
 | FR-130 1, 2, 5 | Separate picture of the platform without the rest of the city, before and after | Looked at |
-| FR-130 1 to 6 | Picture in the game, Adrian compares | Not tested yet |
+| FR-130 1 to 6 | Adrian looks at the separate picture | "Ui das ist schön" |
+| FR-130 1 to 6 | Picture in the game | Not tested yet |
 | FR-130 12 | `tools/test.sh speed` and `memory` at the station. In the separate picture the drawn objects grew from 28 to 39 over all tiles | Not tested yet |
+
+## Stage 2: all platforms, hall and tracks
+
+| Spec | Package | Status |
+|---|---|---|
+| FR-130 1 | Platforms 2/3, 4/5 and 6/7 raised, with two edges, white ribs and guide lines. The middle stays open at the seven stairs and ramps. Content `islands` (`platform-island.ts`, `platform-slab-view.ts`) | Built |
+| FR-130 2 | Roofs of 4/5 and 6/7 like the roof of platform 1, one drawing for all (`platform-roof.ts`, `platform-roofs.ts`) | Built |
+| FR-130 3 | Hall: glass lantern on the ridge, ceiling of boards, lattice in the arches (`train-hall.ts`) | Built |
+| FR-130 4 | Ballast, sleepers and rails that follow the ground (`track-bed.ts`), lattice masts (`lattice-mast.ts`), insulators (`overhead.ts`), seven signals as content `signals` (`signals.ts`) | Built |
+| FR-130 5 | Benches back to back, bins, posters, letters of the sectors and loudspeakers on all platforms; the simple furniture is gone. Signs outside the roofs stand on posts instead of hanging in the air (`sign-support.ts`) | Built |
+| FR-130 6 | 24 more people on a PC, 12 on a phone, for both tracks of a platform | Built |
+
+Decided on the way, open to change:
+
+- East of along -60 the ground below platforms 6/7 rises by about one metre. The platform follows it there, so its edge is low at that end.
+- The signals always show red. Their places are assumed, the kind comes from photos.
+- The track of platform 7 ends at along -61, as in the map data.
+- The ballast is part of the picture of the platforms, so that it costs no draw call of its own where both are drawn.
+
+| Test | How | Result |
+|---|---|---|
+| FR-130 1, 11 | `station-platform.test.ts`: above the real ground everywhere, at least 28 cm above the track except at the east end of 6/7, walked on from edge to edge, stairs open with a way past them | Passed |
+| FR-130 4 | `station-track-bed.test.ts`: ballast above the ground and below the rails, sleepers without a jump, gauge. `station-platform.test.ts`: signals stand clear of platforms and tracks | Passed |
+| FR-130 5 | `station-platform.test.ts`: nothing stands in the stairs or on the white lines, signs are not mirrored | Passed |
+| FR-130 6 | `station-platform.test.ts`: numbers, distance, behind the white ribs, they look to their track | Passed |
+| FR-130 1 to 5 | Separate picture of the station without the rest of the city, before and after | Looked at |
+| FR-130 1 to 6 | Picture in the game | Not tested yet |
+| FR-130 12 | `tools/test.sh speed` and `memory` at the station. In the separate picture the drawn objects grew from 41 to 44 over all tiles | Not tested yet |
 
 ## Next stages
 
 | Stage | Parts of FR-130 | Status |
 |---|---|---|
-| 2 | The other platforms in the same way, train hall (3), tracks and signals (4) | Planned, after the look of stage 1 |
 | 3 | Underpass and stairs with railings (7), Bahnhofplatz (8) | Planned |
 | 4 | Station building and Hauptpost (9), Rathaus and glass cube (10) | Planned |

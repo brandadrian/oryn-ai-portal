@@ -1,11 +1,11 @@
 # Plan 033: Museum quarter
 
-Status: requirement [FR-136](../software-requirements-specification.md#proposed-fr-136) **Proposed**. Adrian allowed the sample on 2 January 2027, the other stages wait for his yes to its look.
+Status: requirement [FR-136](../software-requirements-specification.md#proposed-fr-136) **Confirmed** by Adrian on 2 January 2027 with all stages.
 
 | Stage | Spec | Content | Status |
 |---|---|---|---|
 | 1 Sample | FR-136 #1 | West front of the Kulturmuseum with steps and terrace | Built, not yet seen by Adrian |
-| 2 | FR-136 #1, #2 | Other fronts of the Kulturmuseum, Voliere and pond | After Adrian's yes |
+| 2 | FR-136 #1, #2 | Other fronts of the Kulturmuseum, Voliere and pond | Planned |
 | 3 | FR-136 #3, #4 | Stadtpark and Kunstmuseum | After stage 2 |
 | 4 | FR-136 #5, #6 | Theatre with forecourt, Tonhalle | After stage 3 |
 | 5 | FR-136 #7, #8 | Kantonsschule, Museumstrasse and the way to the Olma | After stage 4 |
@@ -19,3 +19,5 @@ Status: requirement [FR-136](../software-requirements-specification.md#proposed-
 | Speed and memory | `tools/test.sh speed` and `memory` on the Mac or PC | Not tested yet |
 
 The front follows one photo of October 2022 and the aerial photo, both listed in [museum-quarter.md](../assets/sources/museum-quarter.md). Two more photos are to be compared before stage 2 (FR-136 #9). Heights of terrace and floor are estimated from the photo. The exhibition banners are left out. The other walls are plain until stage 2.
+
+Memory: the phone limit of [NFR-011](../software-requirements-specification.md#nfr-011) is nearly used up. All stages use existing surfaces. The names of the landmarks share one picture that is as large as the four former ones together.

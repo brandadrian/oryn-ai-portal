@@ -14,7 +14,7 @@ function drawSign(facade: Facade, site: Site, baseY: number, isFirst: boolean): 
   const width = Math.min(20, length * 0.45);
   const height = width / 8;
   const y = Math.min(eave - 0.3 - height, baseY + 1);
-  site.faces.quad(site.materials.olma, 0xffffff, [
+  site.materials.names.draw(site.faces, 'olma', [
     facade.at(-width / 2, y - base, 0.42),
     facade.at(width / 2, y - base, 0.42),
     facade.at(width / 2, y - base + height, 0.42),

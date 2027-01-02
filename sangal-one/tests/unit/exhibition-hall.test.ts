@@ -27,7 +27,10 @@ function draw() {
   const batch = new CityBatch(new BoxGeometry(), 'test');
   const faces = new ColoredFaces();
   const surface = new MeshStandardMaterial();
-  const materials = new Proxy({}, { get: () => surface });
+  const materials = new Proxy(
+    {},
+    { get: (_, name) => (name === 'names' ? { draw: () => undefined } : surface) },
+  );
   drawExhibitionHall({ tile: readTile(), batch, faces, materials } as unknown as Site, hall);
   const group = new Group();
   const [mesh] = faces.addTo(group, false);

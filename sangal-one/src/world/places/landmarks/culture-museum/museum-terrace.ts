@@ -149,7 +149,7 @@ function drawRailing(
 function drawName(facade: Facade, site: Site, { halfLengthM, depthM }: Terrace, top: number): void {
   const [left, right, out] = [-halfLengthM + 0.8, -halfLengthM + 6.3, depthM + 0.03];
   const up = top - facade.base;
-  site.faces.quad(site.materials.cultureMuseum, 0xffffff, [
+  site.materials.names.draw(site.faces, 'cultureMuseum', [
     facade.at(left, up - 0.85, out),
     facade.at(right, up - 0.85, out),
     facade.at(right, up - 0.15, out),

@@ -102,7 +102,7 @@ function drawEntrance(site: Site, house: string): void {
   const facade = facadesOf(site, house).find((one) => one.length > 28 && one.base < -11);
   if (!facade) return;
   const up = -10.2 - facade.base;
-  site.faces.quad(site.materials.hospital, 0xffffff, [
+  site.materials.names.draw(site.faces, 'hospital', [
     facade.at(-9, up + 2.2, 0.5),
     facade.at(9, up + 2.2, 0.5),
     facade.at(9, up + 4.4, 0.5),

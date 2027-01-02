@@ -24,7 +24,10 @@ function draw() {
   const tile = { ...TILE, houses, solids: [] as Solid[], trunks: [] as Trunk[], decks: [] as Stage[] };
   const batch = new CityBatch(new BoxGeometry(), 'test');
   const surface = new MeshStandardMaterial();
-  const materials = new Proxy({}, { get: () => surface });
+  const materials = new Proxy(
+    {},
+    { get: (_, name) => (name === 'names' ? { draw: () => undefined } : surface) },
+  );
   const tools = { kit: { parts: {}, materials: { plain: surface } } };
   const site = { tile, batch, faces: new ColoredFaces(), materials, tools };
   drawCultureMuseum(site as unknown as Site, museum);

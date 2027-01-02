@@ -100,7 +100,7 @@ function drawCrown(site: CitySite): void {
     for (const y of [9, 9.8]) facade.put('kugel', [side * 2.5, y, 0.25], [1, 0.8, 0.5], LIGHT);
   facade.put('kugel', [0, 12.2, 0.5], [1.2, 1, 0.6], LIGHT);
   const { base } = facade;
-  site.faces.quad(site.materials.tonhalle, 0xffffff, [
+  site.materials.names.draw(site.faces, 'tonhalle', [
     facade.at(-2, 8.25 - base, 0.5),
     facade.at(2, 8.25 - base, 0.5),
     facade.at(2, 8.95 - base, 0.5),

@@ -12,7 +12,8 @@ const RING_OUT_M = 0.45;
 const PIER_OUT_M = 0.7;
 const JOINT = 0x8b8982;
 const FRAME = 0x22262a;
-const SOLAR_PICTURE_M = 7;
+const SOLAR = 0x56617a;
+const SOLAR_PICTURE_M = 6.6;
 const ROOF_LIFT_M = 0.12;
 
 const readColors = ({ pier, panel, ring, roof, strip, edge }: ExhibitionHallContent['colors']): Colors => ({
@@ -75,7 +76,7 @@ function drawRing(facade: Facade, site: Site, { bayM, baseM }: ExhibitionHallCon
 function drawName(facade: Facade, site: Site, baseM: number): void {
   const [half, low, high] = [12, baseM + 2.6, baseM + 5.6];
   const out = RING_OUT_M + 0.05;
-  site.faces.quad(site.materials.exhibitionHall, 0xffffff, [
+  site.materials.names.draw(site.faces, 'exhibitionHall', [
     facade.at(-half, low, out),
     facade.at(half, low, out),
     facade.at(half, high, out),
@@ -85,7 +86,7 @@ function drawName(facade: Facade, site: Site, baseM: number): void {
 
 /** Flat fields on the roof, `behind` the wall of the foyer */
 function drawRoof(foyer: Facade, site: Site, { roof }: ExhibitionHallContent, colors: Colors): void {
-  const { plaster, glass, solar } = site.materials;
+  const { plaster, glass, slabs } = site.materials;
   const top = foyer.eave - foyer.base + ROOF_LIFT_M;
   const half = foyer.length / 2 - 1;
   const field = (material: Material, color: number, along: Span, behind: Span, pictureM = 0): void => {
@@ -117,7 +118,7 @@ function drawRoof(foyer: Facade, site: Site, { roof }: ExhibitionHallContent, co
   const step = (end - start) / roof.solarFields;
   for (let i = 0; i < roof.solarFields; i++) {
     const left = start + i * step - foyer.length / 2;
-    for (const row of roof.solarRows) field(solar, 0xffffff, [left, left + step - 1.2], row, SOLAR_PICTURE_M);
+    for (const row of roof.solarRows) field(slabs, SOLAR, [left, left + step - 1.2], row, SOLAR_PICTURE_M);
   }
 }
 

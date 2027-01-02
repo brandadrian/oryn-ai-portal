@@ -57,7 +57,7 @@ function drawEntranceWindows(facade: Facade): void {
 function drawPediment(facade: Facade, site: Site): void {
   const { length, base } = facade;
   const rise = 2.3;
-  site.faces.quad(site.materials.museum, 0xffffff, [
+  site.materials.names.draw(site.faces, 'museum', [
     facade.at(-2.6, 4.55 - base, 0.4),
     facade.at(2.6, 4.55 - base, 0.4),
     facade.at(2.6, 5.2 - base, 0.4),

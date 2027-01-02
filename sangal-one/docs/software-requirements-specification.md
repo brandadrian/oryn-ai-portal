@@ -1526,7 +1526,7 @@ Sample first: Wirtschaft zur alten Post, because its side to the street is known
 | 2 | On which side of the house is the garden of Schwanen? No plan or free photo was found that shows it. A newspaper places the house [at Gallusplatz](https://www.businessclassost.ch/article/228156-wqlbmhch). | On the side of Gallusplatz. Built like this, still an assumption |
 ### <a id="proposed-fr-136"></a>FR-136 Museum quarter as in reality
 
-Status: **Proposed**. Adrian allowed on 2 January 2027 that the sample is built before he confirms. The rest waits for his yes to the look.
+Status: **Confirmed** by Adrian on 2 January 2027 for the whole of it, before he has seen the sample. He gets the pictures of each stage and can still change the look.
 
 Why: Adrian asked on 2 January 2027 to make the museum quarter more realistic, from the Waaghaus past the Kantonsschule and the Stadtpark to the Olma. Outside only, 2027 only ([NFR-013](#nfr-013)). Extends [FR-043](#fr-043). Facts and sources: [museum-quarter.md](assets/sources/museum-quarter.md).
 
@@ -1547,14 +1547,14 @@ For all parts:
 |---:|---|---|
 | 9 | Each building is compared with at least three photos or plans before it is built. What could not be verified is named in the plan and not invented as a fact. | List in the plan |
 | 10 | Every path of today stays walkable, and nobody walks on a carriageway ([FR-111](#fr-111)). | Browser test |
-| 11 | At most 1,200 draw calls and 1.8 million triangles on a phone, 1,800 and 3.5 million on a PC. [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011) hold. | `tools/test.sh speed` and `memory` |
+| 11 | No new textures, because phones are close to the memory limit: existing surfaces are used again. At most 1,200 draw calls and 1.8 million triangles on a phone, 1,800 and 3.5 million on a PC. [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011) hold. | `tools/test.sh speed` and `memory` |
 | 12 | Existing texts of the places stay. Names appear as plain text, no logo is copied. Pictures in the repository are CC0, CC BY with credit, or made in the game ([NFR-005](#nfr-005)). | Review |
 
-Sample first: the west front of the Kulturmuseum with steps and terrace. The rest after Adrian has confirmed its look.
+Sample first: the west front of the Kulturmuseum with steps and terrace.
 
 Not part of this: Waaghaus and stop roof (FR-131), ordinary house fronts (FR-134), leaves, grass and grounds ([FR-104](#proposed-fr-104), [FR-106](#proposed-fr-106)), insides ([FR-118](#proposed-fr-118)). The Stadtpark moves here from FR-131. The Naturmuseum is not in this area.
 
-| # | Open question | Proposal, used until Adrian decides |
+| # | Assumption, open to change by Adrian | Chosen |
 |---:|---|---|
 | 1 | The Voliere closed at the end of 2025 and becomes a hen house. What does the game show? | The listed building with hens, without the shop |
 | 2 | Order after the sample? | As in the table |
@@ -1563,7 +1563,7 @@ Plan: [plan-033](plan/plan-033-museum-quarter.md).
 
 ### <a id="proposed-fr-138"></a>FR-138 Olma grounds on a normal day
 
-Status: **Proposed**. Adrian allowed on 2 January 2027 that the sample is built before he confirms. The rest waits for his yes to the look.
+Status: **Confirmed** by Adrian on 2 January 2027 for the whole of it, before he has seen the sample. He gets the pictures of each stage and can still change the look.
 
 Why: Adrian asked on 2 January 2027 for the basics of the Olma, still without people, so that the surroundings look good. 2027 only ([NFR-013](#nfr-013)). Extends [FR-045](#fr-045). The fair itself stays in [FR-064](#proposed-fr-064) and [FR-107](#proposed-fr-107) and is built on top of this. Facts and sources: [olma.md](assets/sources/olma.md#normal-day).
 
@@ -1586,7 +1586,7 @@ For all parts:
 
 Sample first: the St.Galler Kantonalbank Halle with the forecourt in front of it.
 
-| # | Open question | Proposal, used until Adrian decides |
+| # | Assumption, open to change by Adrian | Chosen |
 |---:|---|---|
 | 1 | The canopy, roof lantern and surroundings of the new hall were to follow within about four years of its opening in 2024. Their state in 2027 is not verified. Show them? | No, as in the latest aerial photo |
 

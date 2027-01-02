@@ -1,4 +1,4 @@
-import { expect } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { test } from './game-page';
 
 const MARKTPLATZ = { x: -21, z: -214 };
@@ -84,6 +84,36 @@ test('a train stands at Marktplatz and the player rides it and steps out', async
 interface FunicularWindow {
   x: number;
   z: number;
+  a: number;
+}
+
+type Place = readonly [x: number, z: number];
+/** From the square through the hall and up the stairs, see tests/unit/walkways.test.ts */
+const INTO_VALLEY: Place[] = [
+  [45.2, 258.5],
+  [46.6, 260.5],
+  [52.1, 268.15],
+  [63.56, 280.87],
+];
+const INTO_TOP: Place[] = [
+  [188.5, 556],
+  [189.19, 554.4],
+];
+
+/** Walks with the keyboard, the player is turned to the next place all the time */
+async function walk(page: Page, way: readonly Place[]): Promise<void> {
+  await page.keyboard.down('KeyW');
+  for (const place of way)
+    await page.waitForFunction(
+      ([x, z]) => {
+        const world = window as unknown as FunicularWindow;
+        world.a = Math.atan2(x - world.x, world.z - z);
+        return Math.hypot(x - world.x, z - world.z) < 0.5;
+      },
+      place,
+      { timeout: 60_000 },
+    );
+  await page.keyboard.up('KeyW');
 }
 
 test('the funicular takes the player from the old town to St. Georgen (FR-109)', async ({ game }) => {
@@ -91,35 +121,41 @@ test('the funicular takes the player from the old town to St. Georgen (FR-109)',
   test.setTimeout(240_000);
   await game.begin();
   await game.jumpTo({ x: 38, z: 254 });
+  await walk(game.page, INTO_VALLEY);
   await expect(game.page.locator('#help')).toContainText('Mühleggbahn nach St. Georgen');
   await game.page.keyboard.press('KeyE');
   await expect(game.page.locator('#help')).toContainText('Bahn von aussen');
   await game.page.keyboard.press('KeyF');
   await expect(game.page.locator('#help')).toContainText('Blick aus der Kabine');
-  await game.page.waitForFunction(() => (window as unknown as FunicularWindow).z > 557, null, {
+  await game.page.waitForFunction(() => (window as unknown as FunicularWindow).z > 554, null, {
     timeout: 180_000,
   });
   const top = await game.page.evaluate(() => {
     const { x, z } = window as unknown as FunicularWindow;
     return { x, z };
   });
-  expect(top.x).toBeCloseTo(188.9, 0);
+  expect(Math.abs(top.x - 189.19)).toBeLessThan(0.5);
+  await walk(game.page, [
+    [188.5, 556],
+    [189.2, 559],
+  ]);
 });
 
 test('the funicular comes when it is called and takes the player back down (FR-109)', async ({ game }) => {
   test.setTimeout(240_000);
   await game.begin();
-  await game.jumpTo({ x: 188.9, z: 557.6 });
+  await game.jumpTo({ x: 189.2, z: 559 });
+  await walk(game.page, INTO_TOP);
   const help = game.page.locator('#help');
   await expect(help).toContainText('Mühleggbahn rufen');
   await game.page.keyboard.press('KeyE');
   await expect(help).toContainText('Die Bahn kommt in');
   await expect(help).toContainText('Mühleggbahn nach Altstadt', { timeout: 60_000 });
   await game.page.keyboard.press('KeyE');
-  await game.page.waitForFunction(() => (window as unknown as FunicularWindow).z < 257, null, {
+  await game.page.waitForFunction(() => (window as unknown as FunicularWindow).z < 281, null, {
     timeout: 180_000,
   });
-  expect(await game.page.evaluate(() => (window as unknown as FunicularWindow).x)).toBeCloseTo(40, 0);
+  await walk(game.page, [...INTO_VALLEY.slice(0, -1).reverse(), [38, 254]]);
 });
 
 test('the board at Bohl lists three departures and a listed bus really comes', async ({

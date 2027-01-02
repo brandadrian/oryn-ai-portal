@@ -60,6 +60,14 @@ export const muehlegg = z.strictObject({
       displayLeaving: text,
     }),
   }),
+  /** What can be walked on inside the two stations */
+  walkways: z.strictObject({
+    name: text,
+    /** From and to are x, height, z */
+    floors: z.array(z.strictObject({ from: triple, to: triple, halfWidth: z.number().positive() })).min(1),
+    /** Where the ground is cut open: x, z */
+    openings: z.array(z.strictObject({ from: pair, to: pair, halfWidth: z.number().positive() })),
+  }),
   /** Kiosk Georg at the upper station */
   kiosk: z.strictObject({
     question: text,

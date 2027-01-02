@@ -77,7 +77,7 @@ function drawSlats({ site }: Hall): void {
   ]);
 }
 
-/** Grey setts along the hall, red-brown clinker elsewhere, the slats and the walls of the hall as obstacles */
+/** Grey setts along the hall, red-brown clinker elsewhere, the slats and the hall as obstacles. Its floor is a level of its own */
 export function drawSquare(hall: Hall): void {
   const { site, long } = hall;
   const { setts, clinker } = site.materials;

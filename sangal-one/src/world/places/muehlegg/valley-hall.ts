@@ -2,9 +2,11 @@ import type { MuehleggContent } from '../../../content/schemas/muehlegg';
 import { drawChimney, drawEngineHouse, drawGableWall } from './gable-wall';
 import { drawFront } from './hall-front';
 import { drawRoof } from './hall-roof';
+import { drawInside } from './hall-inside';
 import { drawCanopy, drawLongSide } from './hall-side';
 import { drawNeighbour } from './neighbour';
 import type { Site } from './site';
+import { drawStairs } from './stairs';
 import { drawFittings, drawSquare } from './square';
 
 const CORNER: [number, number] = [44.8, 260.5];
@@ -26,5 +28,7 @@ export function drawValleyHall(site: Site, content: MuehleggContent): void {
   drawChimney(hall);
   drawEngineHouse(hall, content.machineHouse, CORNER);
   drawNeighbour(hall);
+  drawInside(hall);
+  drawStairs(site, content.walkways);
   drawSquare(hall);
 }

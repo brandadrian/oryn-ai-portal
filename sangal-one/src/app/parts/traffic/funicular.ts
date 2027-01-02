@@ -24,6 +24,8 @@ const DISPLAY_M = 1.1;
 const STATIONS = ['valley', 'top'] as const;
 /** A player who is somewhere else has jumped by the map */
 const JUMPED_M = 4;
+/** The floor of a station may be this much higher than the middle of the inclined car */
+const FLOOR_RISE_M = 0.6;
 /** Behind the middle of the car, seen in the direction of the ride */
 const EYE = { height: 1.65, back: 0.9 };
 const TURN_SPEED = 1.78;
@@ -145,7 +147,7 @@ function arrive({ to }: Trip): void {
   const [x, z, angle] = ride().stations[to].exit;
   riding = false;
   leaveCamera();
-  parts.decks.levelReset();
+  parts.decks.arriveAt(x, z, car.group.position.y + FLOOR_RISE_M);
   Object.assign(game, { x, z, a: angle, v: 0, pitch: 0.06, camDistance: 0, keys: {} });
   parts.vehicles.say(nameOf(to));
 }

@@ -2,7 +2,7 @@ Status: **In preview**, approved in advance by Adrian on 2 January 2027. It buil
 
 ## Sample first
 
-Stage 1 was the sample at the Mannenweier. Adrian found it not good enough («so lala») and asked for nicer ponds and grass after pictures from the web. Stage 2 is the rework. Adrian confirms the look in the preview, all three ponds together.
+Stage 1 was the sample at the Mannenweier. Adrian found it not good enough («so lala») and asked for nicer ponds and grass after pictures from the web. Stage 2 is the rework. Adrian confirmed the look on 2 January 2027 from the pictures before and after.
 
 ## What the photos showed
 
@@ -21,15 +21,15 @@ Photos: [photo-references.md](../assets/sources/photo-references.md), section «
 | Stage | Spec | Package and files | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|---|
 | 1 Sample | FR-110 7 to 9 | Milchhüsli with Glace, plants and ducks at the jetty | Opus | None | Done |
-| 2 Rework | FR-110 2, 12 to 14 | Water `world/city/water/`, bent shore `domain/city/water.ts` and `content/2027/waters.json`, plants `world/nature/` and `content/2027/dreiweieren.json`, jetty `world/places/south/west-bath.ts`, all three ponds | Opus: performance, shapes | None | In preview |
+| 2 Rework | FR-110 2, 12 to 14 | Water `world/city/water/`, bent shore `domain/city/water.ts` and `content/2027/waters.json`, plants `world/nature/` and `content/2027/dreiweieren.json`, jetty `world/places/south/west-bath.ts`, all three ponds | Opus: performance, shapes | None | Built, look confirmed |
 | 3 Meadows | FR-110 12 | Grass of the whole city from [plan-010](plan-010-models-and-pictures.md) replaces the blades of stage 1, short lawns and high slopes per place in `content/2027/grass.json` | Opus | None | In preview |
-| 4 Rest | FR-110 1, 3 to 6 | Starting blocks, diving boards, children's pools, fences, view over the city, compared with the aerial photo | Opus | None | Planned. The aerial photo could not be loaded yet |
+| 4 Rest | FR-110 1, 3 to 6 | Diving boards of 1 m and 3 m, children's pools, playground, fences, view over the city. The two jetties with starting blocks already stand. Places are taken from the aerial photo | Opus | None | Planned. The aerial photo could not be loaded yet |
 
 ## Tests
 
 | Test | How | Result |
 |---|---|---|
-| FR-110 2, 12, 13 | Pictures before and after from four places next to the photos | Made on 2 January 2027 with software graphics. Adrian compares |
+| FR-110 2, 12, 13 | Pictures before and after from four places next to the photos | Made on 2 January 2027 with software graphics. Fulfilled, confirmed by Adrian |
 | FR-110 14 | Walk from the land onto the jetty and back, unit test `shore.test` | Fulfilled |
 | FR-110 8, 9 | `tools/test.sh glace` | Not repeated after stage 2 |
 | FR-110 10 | Draw calls and triangles at four places, phone layout, level low | At most 166 draw calls (before 155, limit 1200) and 575 000 triangles (before 309 000, limit 1 800 000). Frame rate and memory not measured yet |

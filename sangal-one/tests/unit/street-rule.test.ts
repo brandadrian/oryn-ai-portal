@@ -1,26 +1,31 @@
-import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import buses from '../../src/content/2027/buses.json';
+import gardens from '../../src/content/2027/beer-gardens.json';
+import grabenhalle from '../../src/content/2027/grabenhalle.json';
+import mustard from '../../src/content/2027/mustard.json';
 import people from '../../src/content/2027/people.json';
 import traffic from '../../src/content/2027/road-traffic.json';
+import musicians from '../../src/content/2027/street-musicians.json';
+import streetPeople from '../../src/content/2027/street-people.json';
+import { gardenTables, seatsOf } from '../../src/domain/people/beer-garden';
 import { crowdOf, numberAt, passingBy, planCrowd } from '../../src/domain/people/place-crowd';
-import { carriageways, isOnStreet, keepsOffStreets, type Line } from '../../src/domain/people/street-rule';
-import type { Way } from '../../src/domain/traffic/old-town-net';
+import { standingSpots } from '../../src/domain/people/standing-groups';
+import { createStreetFinder, keepsOffStreets, type Line } from '../../src/domain/people/street-rule';
+import { WalkNet } from '../../src/domain/people/walk-net';
+import { findWalk, type CrowdWorld } from '../../src/domain/traffic/passers-by';
+import { WalkField } from '../../src/domain/visits/walk-field';
 import { createRandom } from '../../src/shared/random';
+import { hasSidewalk, innerStreets, outerStreets, readTiles, roadLines } from './city-streets';
 
-const { buildings_roads: ways } = JSON.parse(readFileSync('public/data/2027/old-town.json', 'utf8')) as {
-  buildings_roads: Way[];
-};
-const allStreets = carriageways(ways, traffic.oldTown as Parameters<typeof carriageways>[1], buses.lines);
-/** The old town and what is around it, where the fixed walks and places of the test lie */
-const streets = allStreets.filter(
-  ({ from }) => from[0] > -900 && from[0] < 700 && from[1] > -1000 && from[1] < 600,
-);
+const tiles = readTiles();
+/** Every street with cars, every bus line and every track of the city */
+const streets = [...innerStreets(), ...outerStreets(tiles)];
+const isStreet = createStreetFinder(streets);
 /** Everybody of a group walks a little beside the line (see passers.ts) */
 const BESIDE = [-1.9, 0, 1.9];
 
 /** Every line is looked at in small steps against every street, which takes a while */
 const SLOW_MS = 120_000;
+const TRIES_PER_TILE = 12;
 
 const spread = (line: Line): Line[] =>
   BESIDE.flatMap((dx) =>
@@ -32,11 +37,20 @@ const spread = (line: Line): Line[] =>
     })),
   );
 
+test('the whole city is known', () => {
+  expect(tiles.length).toBeGreaterThan(1000);
+  expect(streets.length).toBeGreaterThan(10_000);
+  // The middle of the street beside the market, where people once walked between the rails
+  expect(isStreet(-190, -165)).toBe(true);
+});
+
 test('a way along a street breaks the rule, a short way across does not', () => {
   const street = [{ from: [0, 0] as const, to: [50, 0] as const, half: 4 }];
   expect(keepsOffStreets({ fromX: 5, fromZ: 1, toX: 40, toZ: 1 }, street)).toBe(false);
   expect(keepsOffStreets({ fromX: 20, fromZ: -10, toX: 20, toZ: 10 }, street)).toBe(true);
   expect(keepsOffStreets({ fromX: 20, fromZ: -10, toX: 20, toZ: 0 }, street)).toBe(false);
+  // Along the edge for some metres is not crossing either
+  expect(keepsOffStreets({ fromX: 5, fromZ: 7, toX: 45, toZ: -7 }, street)).toBe(false);
 });
 
 test(
@@ -53,7 +67,7 @@ test(
   'the people of the busy places stay off the streets and reach their number (FR-111)',
   () => {
     const ground = {
-      isFree: (x: number, z: number) => !isOnStreet([x, z], streets),
+      isFree: (x: number, z: number) => !isStreet(x, z),
       // The houses are not known here
       isBuilt: () => true,
     };
@@ -65,11 +79,88 @@ test(
       expect(plan.sitting.length, place.name).toBe(count.sitting);
       expect(plan.looking.length, place.name).toBe(count.looking);
       const spots = [...plan.standing, ...plan.looking, ...plan.benches];
-      expect(spots.filter(({ x, z }) => isOnStreet([x, z], streets))).toEqual([]);
+      expect(spots.filter(({ x, z }) => isStreet(x, z))).toEqual([]);
     }
   },
   SLOW_MS,
 );
+
+test('nobody who stands or sits at a fixed place is on a street (FR-111)', () => {
+  const spots = [
+    ...streetPeople.pipo.places,
+    ...musicians,
+    ...mustard.stands,
+    ...standingSpots(grabenhalle.visitors as unknown as Parameters<typeof standingSpots>[0]),
+    ...(gardens.gardens as unknown as Parameters<typeof gardenTables>[0][])
+      .flatMap(gardenTables)
+      .flatMap(seatsOf),
+  ];
+  expect(spots.length).toBeGreaterThan(50);
+  expect(spots.filter(({ x, z }) => isStreet(x, z))).toEqual([]);
+});
+
+test(
+  'who follows the player out of the old town never walks along a street, wherever that is (FR-111)',
+  () => {
+    const random = createRandom(7);
+    const paths = new Set(traffic.districts.paths);
+    const [west, east, north, south] = traffic.oldTown.edge as [number, number, number, number];
+    const byPlace = new Map(tiles.map((tile) => [tile.key, tile]));
+    let found = 0;
+    for (const tile of tiles.filter(({ roads }) => roads.length)) {
+      const around = [-1, 0, 1].flatMap((i) =>
+        [-1, 0, 1].flatMap((j) => byPlace.get(`${tile.i + i},${tile.j + j}`) ?? []),
+      );
+      const world: CrowdWorld = {
+        player: { x: tile.cx, z: tile.cz },
+        random,
+        time: () => 0,
+        isSeen: () => false,
+        isInOldTown: (x, z) => x > west && x < east && z > north && z < south,
+        gapAt: () => 3,
+        tilesNear: () => around,
+        linesOf: roadLines,
+        hasSidewalk,
+        isPath: (kind) => paths.has(kind),
+        isStreet,
+        crowd: 1,
+      };
+      for (let i = 0; i < TRIES_PER_TILE; i++) {
+        const walk = findWalk(world);
+        if (!walk) continue;
+        found++;
+        const line = { fromX: walk.X, fromZ: walk.Z, toX: walk.U, toZ: walk.V };
+        expect(keepsOffStreets(line, around.length ? outerStreets(around) : []), JSON.stringify(line)).toBe(
+          true,
+        );
+      }
+    }
+    expect(found).toBeGreaterThan(1000);
+  },
+  SLOW_MS,
+);
+
+test('who comes to the player crosses a street by the shortest way and does not walk on it', () => {
+  // A street of 8 m from west to east, the player to the south and somebody to the north far to the west
+  const isHere = (_x: number, z: number) => Math.abs(z) < 4;
+  const [player, other] = [
+    { x: 0, z: 8 },
+    { x: -20, z: -8 },
+  ];
+  const field = new WalkField(player, () => true, isHere);
+  const net = new WalkNet(player, {
+    clearanceAt: () => 3,
+    vehicles: () => [],
+    distanceToVehicle: () => 99,
+    isStreet: isHere,
+  });
+  for (const way of [field.pathFrom(other), net.trailFrom(net.cellAt(other))]) {
+    const onStreet = way.filter(({ x, z }) => isHere(x, z));
+    expect(way.length).toBeGreaterThan(40);
+    // Half a metre from one to the next, so this is straight across
+    expect(onStreet.length).toBeLessThanOrEqual(16);
+  }
+});
 
 test('a phone shows fewer people, the middle level lies between', () => {
   const place = { pc: 26, phone: 12 };

@@ -36,7 +36,10 @@ export function readTiles(): District[] {
     const [, i, j] = /^t(-?\d+)_(-?\d+)\.tile$/.exec(name) ?? [];
     if (i === undefined || j === undefined) return [];
     const file = readFileSync(TILES + name);
-    const { roads } = JSON.parse(file.toString('utf8', 4, 4 + file.readUInt32LE(0))) as Pick<District, 'roads'>;
+    const { roads } = JSON.parse(file.toString('utf8', 4, 4 + file.readUInt32LE(0))) as Pick<
+      District,
+      'roads'
+    >;
     const middle = (number: number, start: number) => start + (number + 0.5) * index.tile;
     const [cx, cz] = [middle(+i, index.origin[0]), middle(+j, index.origin[1])];
     return [{ key: `${i},${j}`, i: +i, j: +j, cx, cz, roads, solids: [], trunks: [] }];
@@ -49,6 +52,8 @@ export const roadLines: (tile: District) => RoadLine[] = createRoadLines(
 
 /** The roads with cars around the old town */
 export const outerStreets = (tiles: readonly District[]): Carriageway[] =>
-  tiles.flatMap(roadLines).flatMap(([x1, z1, x2, z2, half, kind]) =>
-    isCarRoad(kind) ? [{ from: [x1, z1] as const, to: [x2, z2] as const, half }] : [],
-  );
+  tiles
+    .flatMap(roadLines)
+    .flatMap(([x1, z1, x2, z2, half, kind]) =>
+      isCarRoad(kind) ? [{ from: [x1, z1] as const, to: [x2, z2] as const, half }] : [],
+    );

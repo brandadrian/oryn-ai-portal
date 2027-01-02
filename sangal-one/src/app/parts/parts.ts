@@ -33,6 +33,7 @@ export interface Parts {
   south: typeof import('./city/places/south');
   muehlegg: typeof import('./city/places/muehlegg');
   station: typeof import('./city/places/station');
+  tibits: typeof import('./city/places/tibits');
   centre: typeof import('./city/places/centre');
   neumarkt: typeof import('./city/places/neumarkt');
   stadium: typeof import('./city/places/stadium');
@@ -51,6 +52,7 @@ export interface Parts {
   reactions: typeof import('./people/reactions');
   districtLife: typeof import('./traffic/district-life');
   scooters: typeof import('./traffic/scooters');
+  funicular: typeof import('./traffic/funicular');
   cyclists: typeof import('./traffic/cyclists');
   railway: typeof import('./traffic/railway');
   sound: typeof import('./audio/sound');
@@ -61,9 +63,13 @@ export interface Parts {
   stand: typeof import('./people/mustard/stand');
   wurstTrudi: typeof import('./people/mustard/wurst-trudi');
   mustard: typeof import('./people/mustard/mustard');
+  glace: typeof import('./people/glace');
+  nature: typeof import('./city/nature');
   campusPeople: typeof import('./people/campus-people');
+  musicians: typeof import('./people/musicians');
   camera: typeof import('./ui/camera');
   travel: typeof import('./ui/travel');
+  loading: typeof import('./ui/loading');
   hotspots: typeof import('./ui/hotspots');
   citymap: typeof import('./ui/citymap');
   guide: typeof import('./ui/guide');
@@ -75,6 +81,7 @@ export interface Parts {
   input: typeof import('./ui/input');
   quality: typeof import('./core/quality/quality');
   loop: typeof import('./core/loop');
+  missions: typeof import('./people/missions');
   calledPeople: typeof import('./people/called-people');
   footballTraining: typeof import('./people/football-training');
   eastPlaceTools: typeof import('./city/old-town/east-place-tools');

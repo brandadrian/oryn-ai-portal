@@ -184,5 +184,16 @@
       "model": "car-lorry",
       "picture": "assets/models/2027/car/car.webp"
     }
-  ]
+  ],
+  "people": {
+    "square": {
+      "x": -125,
+      "z": -165,
+      "radius": 60
+    },
+    "looks": {
+      "man": ["man-navy", "man-olive", "man-older-grey", "man-older-brown"],
+      "woman": ["woman-red", "woman-cream", "woman-bob-green", "woman-bob-blue"]
+    }
+  }
 }

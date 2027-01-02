@@ -34,6 +34,10 @@ b {
 i {
   color: #cafa76;
 }
+header img {
+  display: block;
+  height: 48px;
+}
 small {
   display: block;
   font: bold 10px Arial;

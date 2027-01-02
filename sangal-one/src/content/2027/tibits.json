@@ -1,0 +1,62 @@
+{
+  "source": "Tibits, Bahnhofplatz 1a, former Eidgenössische Bank. Position, outline, eave and roof: measured house 117850188. Divisions of the fronts: estimated from the photos in docs/assets/sources/photo-references.md. The west front could not be seen on any photo and follows the other two.",
+  "houseId": "117850188",
+  "tile": "-1,2",
+  "foot": 0.5,
+  "centre": [-443, 178],
+  "colors": {
+    "stone": "#d3c6ab",
+    "relief": "#5f4c40",
+    "tiles": "#7d6254",
+    "metal": "#5b5a50",
+    "awning": "#6d6963",
+    "fascia": "#ddd7c9",
+    "upperFrames": "#ece9e0",
+    "hallFrames": "#bcb8ad",
+    "doorFrames": "#2b2927",
+    "dormers": "#74675d"
+  },
+  "lettering": {
+    "front": {
+      "text": "TIBITS   RESTAURANT   BAR   TAKE AWAY",
+      "color": "#55616c",
+      "font": "bold 104px 'Times New Roman', Tinos, serif"
+    },
+    "tower": {
+      "text": "SCHWEIZERISCHE  SÜDOSTBAHN",
+      "color": "#75563a",
+      "font": "bold 104px 'Times New Roman', Tinos, serif"
+    },
+    "entrance": { "text": "tibits", "color": "#f4f1ea", "font": "112px Georgia, 'Times New Roman', serif" }
+  },
+  "fronts": [
+    {
+      "name": "North",
+      "from": [-431.64, 172.69],
+      "to": [-454.54, 164.88],
+      "bays": [3.3, 7.5, 11.7, 15.9],
+      "stairs": 20.9,
+      "towerAt": "start",
+      "hasLettering": true,
+      "hasAwnings": false
+    },
+    {
+      "name": "South",
+      "from": [-448.59, 191.68],
+      "to": [-431.31, 181.62],
+      "bays": [3.8, 8, 12.2, 16.4],
+      "towerAt": "end",
+      "hasLettering": true,
+      "hasAwnings": true
+    },
+    {
+      "name": "West",
+      "from": [-456.19, 178.66],
+      "to": [-448.67, 191.63],
+      "bays": [3.3, 7.5, 11.7],
+      "hasLettering": false,
+      "hasAwnings": false
+    }
+  ],
+  "tower": { "centre": [-433.4, 177.24], "radius": 5.04, "facing": 92, "sweep": 146 }
+}

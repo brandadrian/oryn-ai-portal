@@ -13,6 +13,7 @@ import { parts } from '../parts';
 /** Is the start screen open? */
 export let starting: boolean;
 let screen: StartScreen;
+let chosenPlace: string | undefined;
 
 export function showStart(): void {
   screen.show();
@@ -30,8 +31,9 @@ const host: StartScreenHost = {
   chooseCharacter(id) {
     parts.characters.chooseCharacter(toCharacterId(id));
   },
-  travelTo({ x, z }, onArrival) {
-    parts.travel.jumpTo(x, z, onArrival);
+  travelTo({ name, x, z }, onArrival) {
+    chosenPlace = name;
+    parts.travel.jumpToPlace(x, z, onArrival);
   },
   lookAt({ lookX, lookZ }) {
     game.a = viewTowards(game, { x: lookX, z: lookZ });
@@ -46,7 +48,9 @@ const host: StartScreenHost = {
   onToggle(isOpen) {
     starting = isOpen;
     game.keys = {};
-    if (!isOpen) game.lastUI = -999;
+    if (isOpen) return;
+    game.lastUI = -999;
+    parts.loading.coverStart(chosenPlace);
   },
 };
 
@@ -81,10 +85,13 @@ export function setup(): void {
     },
     host,
   );
-  // With a place in the address or after a change of the quality the game goes on at once
+  // With a place in the address or a saved one the game goes on at once
   if (!parts.levels.savedSpot && !/^#-?\d/.test(location.hash)) showStart();
   keepSession(
-    () => (starting ? null : { x: game.x, z: game.z, ...parts.citymap.travelTarget, angle: game.a }),
+    () =>
+      starting || game.passenger || parts.funicular.riding
+        ? null
+        : { x: game.x, z: game.z, ...parts.citymap.travelTarget, angle: game.a },
     parts.renderer.R.domElement,
   );
 }

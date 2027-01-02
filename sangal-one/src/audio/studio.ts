@@ -22,6 +22,7 @@ export class Studio {
   readonly radioBus: GainNode;
   readonly noise: AudioBuffer;
   readonly echoTail: AudioBuffer;
+  #echo: { send: GainNode; room: ConvolverNode } | null = null;
   /** Plays single sounds of the city and the vehicles. */
   readonly effects: Instrument;
   readonly random: Random;
@@ -41,6 +42,19 @@ export class Studio {
 
   get now(): number {
     return this.context.currentTime;
+  }
+
+  /** How much the sounds of the city echo, 0 in the open. */
+  setEcho(amount: number): void {
+    if (!this.#echo && amount <= 0) return;
+    if (!this.#echo) {
+      const room = new ConvolverNode(this.context, { buffer: this.echoTail });
+      const send = this.createGain(0, room);
+      this.effectsBus.connect(send);
+      room.connect(this.master);
+      this.#echo = { send, room };
+    }
+    this.glide(this.#echo.send.gain, amount, 0.3);
   }
 
   createGain(gain: number, to?: AudioNode | AudioParam): GainNode {

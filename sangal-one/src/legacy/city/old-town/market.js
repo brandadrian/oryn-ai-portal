@@ -60,6 +60,11 @@ import { drawBohl11, drawSchwertgasse1 } from '../../../world/places/old-town/ma
 import { drawBohl2 } from '../../../world/places/old-town/market-square/bohl2';
 import { drawBohl4 } from '../../../world/places/old-town/market-square/bohl4';
 import { drawBohl6 } from '../../../world/places/old-town/market-square/bohl6';
+import { drawHelvetia } from '../../../world/places/old-town/market-square/graben3';
+import { drawRietmann } from '../../../world/places/old-town/market-square/marktgasse3';
+import { drawMarktplatz25 } from '../../../world/places/old-town/market-square/marktplatz25';
+import { drawNeugasse2 } from '../../../world/places/old-town/market-square/neugasse2';
+import { wallsBehindFronts } from '../../../world/places/old-town/market-square/rest-walls';
 import { drawKarlstor } from '../../../world/places/old-town/market-square/karlstor';
 import { drawWaaghaus } from '../../../world/places/old-town/market-square/waaghaus';
 import {
@@ -392,209 +397,28 @@ export function setup() {
     drawBohl4(photo);
     drawBohl2(photo);
 
-    // ---- Marktgasse 3: Rietmann ----
-    {
-      let f = foto([-51.9, -168.15, -50, -158.45], -2.6, 12.45, [508, 880, 588, 62]),
-        c = 0xbdb9ad,
-        xs = [551, 622, 692, 762, 830];
-      for (let r of [
-        [145, 192],
-        [254, 301],
-        [357, 410],
-      ])
-        f.win(xs, 31, ...r, c, { dach: 1 });
-      f.band(60, 76, 0.75, c);
-      for (let i = 0; i < 22; i++) f.part((i / 21 - 0.5) * f.l * 0.97, f.Y(84), 0.25, 0.18, 0.45, 0.5, c);
-      f.box(508, 880, 448, 588, 0.07, 0xd9d6cc);
-      f.box(515, 866, 452, 466, 0.16, 0x4e8a68);
-      f.schild('RIETMANN', '#ffffff', 690, 459, 0.55, 0.19);
-      f.shop(535, 580, 508, 584, 2, 1);
-      f.shop(596, 790, 508, 586, 2, 4);
-      f.shop(806, 838, 508, 586, 5, 1, 0x7a5a34);
-      f.store(520, 868, 468, 498, 1.7, '#3f7d5c', '#eef0e6');
-      f.gaube([588, 690, 790], 46, 30, 52, 0x3f4143);
-    }
-    // ---- Neugasse 2: Restaurant Marktplatz mit rundem Glaserker ----
-    {
-      let f = foto([-109.85, -146, -126, -133.05], -1.5, 17.7, [1480, 1950, 1015, 620]),
-        c = 0xb3b2a8,
-        rund = 'bold 58px Arial';
-      for (let r of [
-        [655, 684],
-        [713, 744],
-        [773, 802],
-      ]) {
-        f.box(1498, 1932, r[0] - 3, r[1] + 3, 0.05, 0xb9b6a9);
-        f.win(gleich(1511, 1919, 12), 21, ...r, c, { n: 1, d: 0.07 });
-        f.band(r[1] + 3, r[1] + 6, 0.2, c);
-      }
-      f.box(1496, 1606, 842, 883, 0.05, 0xb9b6a9);
-      f.win([1511, 1551, 1590], 21, 845, 880, c, { n: 1, d: 0.07 });
-      f.schild('RESTAURANT MARKTPLATZ', '#63665f', 1770, 757, 1.1, 0.1, rund);
-      f.part(0, f.H + 0.1, 0.5, f.l + 0.6, 0.3, 1.4, 0xdedcd2);
-      // Erker
-      f.box(1642, 1932, 822, 880, 1.3, 0x2c3438);
-      f.quad(archGlass, f.X(1648), f.X(1926), f.Y(878), f.Y(824), 1.33, 5, 1);
-      for (let i = 0; i <= 5; i++) f.part(f.X(1646 + i * 56), f.Y(851), 1.32, 0.16, 2.9, 0.14, 0x7a4e38);
-      for (let p of [1642, 1932]) f.lump(cyl, f.X(p), f.Y(851), 0.65, 1.3, 2.9, 1.3, 0x35424a);
-      f.box(1636, 1938, 808, 823, 1.4, 0xa9c0b8);
-      f.box(1636, 1938, 879, 906, 1.4, 0xb7b19f);
-      for (let p of [1636, 1938])
-        for (let [a, b, k] of [
-          [808, 823, 0xa9c0b8],
-          [879, 906, 0xb7b19f],
-        ])
-          f.lump(cyl, f.X(p), f.Y((a + b) / 2), 0.7, 1.4, f.Y(a) - f.Y(b), 1.4, k);
-      f.schild('Schützengarten-Bier', '#f6f3ea', 1795, 892, 1.35, 1.45, 'italic bold 56px Georgia');
-      f.box(1480, 1950, 906, 1015, 0.06, 0xa8a69b);
-      f.box(1490, 1588, 914, 1015, 0.08, 0x25282a);
-      f.shop(1592, 1664, 930, 1012, 3, 2);
-      f.shop(1676, 1910, 914, 985, 3, 6);
-      f.part(f.X(1626), f.Y(922), 0.5, 2.6, 0.45, 0.9, 0x3a2f28);
-      schild(f, 'MARKTPLATZ', '#e8d49a', f.X(1626), f.Y(922), 0.42, 0.97);
-      let s = foto([-115.3, -120.45, -101.65, -131.35], -2.1, 16.7, [992, 1462, 440, 18]);
-      for (let r of [
-        [50, 83],
-        [115, 149],
-        [180, 214],
-        [262, 299],
-      ]) {
-        s.box(1020, 1436, r[0] - 3, r[1] + 3, 0.05, 0xb9b6a9);
-        s.win(gleich(1038, 1415, 10), 25, ...r, c, { n: 1, d: 0.07 });
-        s.band(r[1] + 3, r[1] + 6, 0.16, c);
-      }
-      s.box(992, 1462, 304, 440, 0.06, 0xb7b5ab);
-      s.schild('RESTAURANT MARKTPLATZ', '#63665f', 1228, 241, 1.5, 0.1, rund);
-      s.schild('SCHÜTZENGARTENBIER', '#63665f', 1146, 318, 1.1, 0.12, rund);
-      s.shop(1062, 1142, 340, 396, 3, 4);
-      s.shop(1155, 1232, 340, 396, 3, 4);
-      s.shop(1246, 1322, 340, 396, 3, 4);
-      s.box(1350, 1452, 338, 440, 0.08, 0x25282a);
-      s.shop(1008, 1048, 345, 436, 3, 1);
-    }
-    // ---- Marktplatz 25: Steinraster mit roten Feldern, Durchgang auf Pfeilern ----
-    for (let [w, y, px, n] of [
-      [[-165.3, -157.4, -191.6, -155.6], 0.25, [520, 970, 802, 640], 14],
-      [[-163, -145.8, -165, -157.42], 0.25, [65, 432, 975, 655], 6],
-    ]) {
-      let f = foto(w, y, 10.75, px),
-        c = 0xd9d5c8,
-        [a, b] = px,
-        s = (b - a) / n,
-        o = n > 6,
-        R = o
-          ? [
-              [648, 678],
-              [698, 730],
-            ]
-          : [
-              [675, 728],
-              [766, 824],
-            ],
-        B = o
-          ? [
-              [683, 691],
-              [735, 742],
-            ]
-          : [
-              [736, 751],
-              [833, 849],
-            ];
-      for (let i = 0; i < 2; i++) {
-        f.win(gleich(a + s / 2, b - s / 2, n), s * 0.8, ...R[i], 0x3c4043, {
-          n: 0,
-          s: 0x2f3437,
-          d: 0.02,
-          glas: 0xc4d0d6,
-        });
-        for (let j = 0; j < n; j++)
-          f.box(a + j * s + s * 0.09, a + j * s + s * 0.91, ...B[i], 0.04, 0x7c2a28);
-      }
-      for (let j = 0; j <= n; j++)
-        f.box(a + j * s - s * 0.07, a + j * s + s * 0.07, px[3] + 2, o ? 750 : 860, 0.14, c);
-      for (let p of o ? [641, 694, 750] : [659, 757, 858]) f.band(p - 2, p + 2, 0.17, c);
-      f.part(0, f.H + 0.12, 0.7, f.l + 2.6, 0.26, 3.6, 0xdfdcd2);
-      f.part(0, f.H + 0.28, 0.7, f.l + 2.7, 0.08, 3.7, 0x6d7274);
-      let g = o ? [752, 801] : [866, 974],
-        k = o ? 7 : 2;
-      for (let j = 0; j < k; j++) {
-        let l = a + (j * (b - a)) / k,
-          r = l + (b - a) / k;
-        f.shop(l + 4, r - 4, ...g, o ? [5, 3, 3, 3, 0, 5, 5][j] : 3, o ? 2 : 3);
-        f.box(l - 4, l + 4, ...g, 0.3, c);
-      }
-      f.box(b - 4, b, ...g, 0.3, c);
-    }
-    // Unterer Graben 3: Verwaltungsbau der Helvetia mit Steinraster und zurückgesetztem Dachgeschoss
-    {
-      let f = foto([-161.9, -103.8, -181.3, -140.3], 0.8, 20.4, [990, 1470, 237, 38]),
-        c = 0xdcd9ce,
-        n = 21,
-        s = 480 / n;
-      for (let r of [
-        [65, 86],
-        [97, 118],
-        [128, 149],
-        [160, 181],
-      ]) {
-        f.win(gleich(990 + s / 2, 1470 - s / 2, n), s * 0.72, ...r, 0x8d8f8c, {
-          n: 0,
-          s: 0x565d62,
-          d: 0.02,
-          glas: 0xb4cad6,
-        });
-        f.box(990, 1470, r[1] + 2, r[1] + 5, 0.06, 0x6a7278);
-        f.band(r[1] + 6, r[1] + 10, 0.16, c);
-      }
-      for (let i = 0; i <= n; i++) f.box(990 + i * s - 2, 990 + i * s + 2, 60, 187, 0.2, c);
-      f.band(54, 61, 0.3, c);
-      f.box(990, 1470, 41, 54, 0.04, 0x3d4448);
-      for (let i = 0; i <= 10; i++) f.box(990 + i * 48 - 1, 990 + i * 48 + 1, 41, 54, 0.2, c);
-      f.part(0, f.H + 0.15, 0.9, f.l + 2, 0.3, 3, 0xdfdcd2);
-      f.box(990, 1470, 187, 237, 0.06, 0xc9c6bb);
-      f.win(gleich(1014, 1446, 10), 38, 197, 235, 0x3c4043, { n: 2, s: 0x2f3437, d: 0.07, glas: 0xb4cad6 });
-      f.schild('helvetia', '#2b3a66', 1230, 192.5, 0.6, 0.2);
-    }
+    drawRietmann(photo);
+    drawNeugasse2(photo);
+    drawMarktplatz25(photo);
+    drawHelvetia(photo);
+
     // Übrige Wände dieser Häuser aus dem Baukasten
-    for (let h of measured.houses)
-      for (let w of h[6]) {
-        let hand = HAND[h[0] + ':' + Math.round(h[2])] || HAND[h[0]];
-        if (!hand?.platz) continue;
-        let [x, z, u, v, base, eave, ridge, street, raised] = w,
-          X = (x + u) / 2,
-          Z = (z + v) / 2,
-          l = hypot(u - x, v - z);
-        if (hypot(X + 56.45, Z + 226.75) < 2.7) continue;
-        if (
-          fronten.some(([a, b, c, d]) => {
-            let L = hypot(c - a, d - b),
-              ux = (c - a) / L,
-              uz = (d - b) / L,
-              t = (X - a) * ux + (Z - b) * uz,
-              q = Math.abs((X - a) * uz - (Z - b) * ux);
-            return (
-              q < 3.3 &&
-              t > -0.7 &&
-              t < L + 0.7 &&
-              (Math.abs((u - x) * uz - (v - z) * ux) / (l || 1) < 0.5 || l < 2.8)
-            );
-          })
-        )
-          continue;
-        let st = styleOf(w[10] || h[0]);
-        facade(
-          x,
-          z,
-          u,
-          v,
-          eave,
-          1,
-          { ...st, dormers: 0 },
-          { base, ridge, street, raised, bare: true, corner: corner.get(w) },
-          '',
-          false,
-        );
-      }
+    const isAtSquare = (h) => (HAND[h[0] + ':' + Math.round(h[2])] || HAND[h[0]])?.platz;
+    for (const [w, h] of wallsBehindFronts(measured.houses, photo.fronts, isAtSquare)) {
+      const [x, z, u, v, base, eave, ridge, street, raised] = w;
+      facade(
+        x,
+        z,
+        u,
+        v,
+        eave,
+        1,
+        { ...styleOf(w[10] || h[0]), dormers: 0 },
+        { base, ridge, street, raised, bare: true, corner: corner.get(w) },
+        '',
+        false,
+      );
+    }
 
     // ---- Rondelle: Marktpavillon von Paul Biegger, 1951. Neuneck mit schwebendem Blechdach über einem Band offener Felder ----
     {

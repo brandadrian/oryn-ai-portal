@@ -7,6 +7,7 @@ import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
 import type { StreetHousesContent } from '../content/schemas/houses';
 import type { OldTownShopsContent } from '../content/schemas/old-town-shops';
+import type { OldTownHousesContent } from '../content/schemas/old-town-houses';
 import type { PhoneContent } from '../content/schemas/phone';
 import type { ScootersContent } from '../content/schemas/scooters';
 
@@ -35,5 +36,9 @@ export interface YearContent {
   oldTownShops?: OldTownShopsContent;
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
+  /** Houses described by hand in the lanes west and east of the Marktgasse and around the market square */
+  westLanes?: OldTownHousesContent;
+  eastLanes?: OldTownHousesContent;
+  marketSquare?: OldTownHousesContent;
   phone?: PhoneContent;
 }

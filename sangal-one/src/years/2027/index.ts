@@ -8,6 +8,9 @@ import oldTownShops from '../../content/2027/old-town-shops.json';
 import phone from '../../content/2027/phone.json';
 import scooters from '../../content/2027/scooters.json';
 import spisergasse from '../../content/2027/spisergasse.json';
+import westLanes from '../../content/2027/west-lanes.json';
+import eastLanes from '../../content/2027/east-lanes.json';
+import marketSquare from '../../content/2027/market-square.json';
 import underpasses from '../../content/2027/underpasses.json';
 import voices from '../../content/2027/voices.json';
 import { setupAll } from '../../legacy/setup-all.js';
@@ -27,6 +30,9 @@ export const year: CityYear = {
     sounds,
     oldTownShops,
     spisergasse,
+    westLanes,
+    eastLanes,
+    marketSquare,
     underpasses,
     voices,
   } as unknown as YearContent,

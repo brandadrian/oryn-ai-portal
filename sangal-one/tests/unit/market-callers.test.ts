@@ -113,9 +113,17 @@ describe('greeting at the start', () => {
     greeting.update(false, STEP);
     expect([count(), greeting.holdsHello]).toEqual([0, true]);
     greeting.update(true, STEP);
-    greeting.start();
     greeting.update(true, STEP);
     expect(count()).toBe(1);
+  });
+
+  test('comes again when the game is started again from the start screen', () => {
+    const { greeting, count } = createGreeting();
+    for (const starts of [1, 2]) {
+      greeting.start();
+      greeting.update(true, STEP);
+      expect(count()).toBe(starts);
+    }
   });
 
   test('keeps the usual call back for a while', () => {

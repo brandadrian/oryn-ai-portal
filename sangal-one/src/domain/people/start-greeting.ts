@@ -16,9 +16,9 @@ export class StartGreeting {
     return this.#state === 'pending' || this.#quietLeft > 0;
   }
 
-  /** The game starts. Only the first time counts. */
+  /** The game starts, also again from the start screen later on. */
   start(): void {
-    if (this.#state === 'idle') this.#state = 'pending';
+    this.#state = 'pending';
   }
 
   update(canBeHeard: boolean, seconds: number): void {

@@ -1,0 +1,30 @@
+{
+  "pipo": {
+    "places": [
+      { "x": -136.2, "z": -152.6, "facing": -1.7 },
+      { "x": -494.5, "z": 128.5, "facing": 2.3 }
+    ]
+  },
+  "askingMan": {
+    "area": { "minX": -283, "maxX": 158, "minZ": -354, "maxZ": 191 },
+    "question": {
+      "label": "Heschmer no en Stutz?",
+      "yes": { "key": "J", "text": "Do hesch en Franke" },
+      "no": { "key": "N", "text": "Sorry, hüt nöd" }
+    },
+    "lines": {
+      "ask": {
+        "text": "Heschmer no en Stutz?",
+        "sound": "h E2 S m xx1 r _ n o2 _ x n0 _ S t uu4 t s"
+      },
+      "thanks": {
+        "text": "Merci vilmol, schöne Tag no!",
+        "sound": "m e4 r s iii7 _ f i3 l m oo5 l _ S OO4 n e2 _ t aaa5 k n oo1"
+      },
+      "refused": {
+        "text": "Kei Problem, schöne Tag!",
+        "sound": "k E e3 i _ p r o3 b l ee5 m _ S OO4 n e2 _ t aaa3 k"
+      }
+    }
+  }
+}

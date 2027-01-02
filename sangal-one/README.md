@@ -55,7 +55,7 @@ The old town comes from measured data (`src/world/city/` with real slopes, build
 
 New states are shown at `/vorschau/` before they go live. The simplified first city was removed on 2 January 2027, the tag `sangal-one-first-city` holds the last live version with it.
 
-Individual houses are described in `city/old-town/houses.js`, `houses-east.js`, `houses-west.js` and `market-houses.js`: colour, windows, oriel, shop names, `face` for the main side. The key is the OSM building id. All other houses get a random but stable style with their real shop names from `data/2027/houses.json`.
+Individual houses are described in `city/old-town/houses.js` and in `content/2027/` (`west-lanes.json`, `east-lanes.json`, `market-square.json`): colour, windows, oriel, shop names, `face` for the main side. The key is the OSM building id. All other houses get a random but stable style with their real shop names from `data/2027/houses.json`.
 
 All sounds and the six radio stations are generated in the browser (`src/audio/`, rules and songs in `src/domain/audio/` and `src/content/2027/radio.json`), only the voices of the figures are prepared files. Traffic finds its lanes from the OSM streets and the free space at start (`traffic/traffic.js`).
 

@@ -18,6 +18,10 @@ import neumarkt from '../../content/2027/neumarkt.json';
 import blumenbergplatz from '../../content/2027/blumenbergplatz.json';
 import station from '../../content/2027/station.json';
 import oldTownShops from '../../content/2027/old-town-shops.json';
+import oldTownLandmarks from '../../content/2027/old-town-landmarks.json';
+import oldTownPaving from '../../content/2027/old-town-paving.json';
+import abbey from '../../content/2027/abbey.json';
+import graben from '../../content/2027/graben.json';
 import people from '../../content/2027/people.json';
 import phone from '../../content/2027/phone.json';
 import buses from '../../content/2027/buses.json';
@@ -26,7 +30,11 @@ import roadTraffic from '../../content/2027/road-traffic.json';
 import roadVehicles from '../../content/2027/road-vehicles.json';
 import scooters from '../../content/2027/scooters.json';
 import spisergasse from '../../content/2027/spisergasse.json';
+import streetPeople from '../../content/2027/street-people.json';
 import talk from '../../content/2027/talk.json';
+import westLanes from '../../content/2027/west-lanes.json';
+import eastLanes from '../../content/2027/east-lanes.json';
+import marketSquare from '../../content/2027/market-square.json';
 import underpasses from '../../content/2027/underpasses.json';
 import voices from '../../content/2027/voices.json';
 import waters from '../../content/2027/waters.json';
@@ -60,12 +68,20 @@ export const year: CityYear = {
     scooters,
     sounds,
     oldTownShops,
+    oldTownLandmarks,
+    oldTownPaving,
+    abbey,
+    graben,
     spisergasse,
+    streetPeople,
     people,
     rail,
     roadTraffic,
     roadVehicles,
     talk,
+    westLanes,
+    eastLanes,
+    marketSquare,
     underpasses,
     voices,
     waters,

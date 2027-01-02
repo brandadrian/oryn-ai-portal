@@ -1,0 +1,8 @@
+{
+  "source": "Moved without changes from the former script src/legacy/city/old-town/abbey.js",
+  "cathedral": { "houseId": "131605938", "x": 26, "z": 134.5, "turn": 1.861 },
+  "stLaurenzen": { "houseId": "131609342", "x": 17.15, "z": -1.8, "turn": 1.91 },
+  "newPalace": { "x": 96.8, "z": 87.45, "turn": -1.252 },
+  "armoryWing": { "x": 52.8, "z": 62.6, "turn": 0.3055 },
+  "stairTower": { "x": 46.5, "z": 142.1, "turn": 0.307 }
+}

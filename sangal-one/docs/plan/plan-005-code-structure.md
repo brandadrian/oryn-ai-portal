@@ -101,7 +101,7 @@ Every part owns its former scripts and works in its own copy. Fixed between the 
 | Sound | `audio/*` | `domain/audio`, `audio`, `app/audio` | | Done |
 | Menus and controls | `ui/*` | `ui`, `app` | | Done |
 | Rail and bus | `traffic/railway*.js`, `bus-*.js` | `domain/transit`, `world/vehicles`, `content/2027` | | First half done, rest in progress |
-| Road traffic | `traffic/vehicles.js`, `traffic.js`, `district-life.js`, `scooters.js` | `domain/traffic`, `world/vehicles` | | In the cloud, to compare |
+| Road traffic | `traffic/vehicles.js`, `traffic.js`, `district-life.js`, `scooters.js` | `domain/traffic`, `world/vehicles` | | Done, built in the cloud |
 | People | `people/*` | `domain/people`, `domain/chase`, `world/people` | | First half done, rest in progress |
 | City kit | `core/*`, `city/*.js`, `old-town/houses.js` | `world/rendering`, `world/building-kit`, `world/city`, `domain/city` | | First half done, rest in progress |
 | Old town, west and market | `old-town/market*.js`, `multergasse.js`, `houses-*.js` | `world/places/old-town` | City kit | In the cloud |

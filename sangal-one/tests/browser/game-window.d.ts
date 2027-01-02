@@ -25,7 +25,13 @@ declare global {
         contact: { id: string };
         state: string;
         place: { x: number; z: number };
+        sendAway: () => void;
+        update: (seconds: number, mayTalk: boolean) => void;
       }[];
+    };
+    readonly mustard: {
+      readonly chaser: { x: number; z: number; state: string } | null;
+      readonly stands: readonly { name: string; butcher: string; counter: { x: number; z: number } }[];
     };
     readonly lastUI: number;
     readonly starting: boolean;

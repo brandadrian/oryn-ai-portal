@@ -1,18 +1,18 @@
 {
   "stands": [
     {
-      "name": "Metzgerei Rietmann",
+      "name": "Wurst-Trudi",
+      "butcher": "Metzgerei Rietmann",
       "x": -63,
       "z": -160,
-      "facing": -1.9,
-      "sellerFace": 0
+      "facing": -1.9
     },
     {
-      "name": "Metzgerei Schmid",
+      "name": "Wurst-Trudi",
+      "butcher": "Metzgerei Schmid",
       "x": -521,
       "z": 107,
-      "facing": 0,
-      "sellerFace": 2
+      "facing": 0
     }
   ],
   "menuBoard": ["St. Galler", "Bratwurst", "mit Bürli", "", "Senf?", "auf eigene", "Verantwortung"],
@@ -28,40 +28,44 @@
     }
   },
   "lines": {
-    "sold": ["Bitte schö, e Bratwurscht!", "Zum Mitneh, gern gscheh.", "En Guete!"],
-    "praise": ["So isch recht: ohni Senf!", "Kenner! En Guete!"],
-    "warning": ["Uiuiui … meinsch das ernscht?", "Uf dini Verantwortig, gäll!"],
+    "calling": [
+      "Chum nöcher … i verzell der öppis vo de Wurscht!",
+      "Es isch emol e Bratwurscht gsi … so goldigbruun wie d Obigsunne!",
+      "Los guet zue … ghörsch si brutzle?",
+      "Und im grosse, grosse Rauch … do stoht d Wurst-Trudi!"
+    ],
+    "sold": [
+      "Und die do … die ghört jetz dir. En Guete!",
+      "Und s Bürli het gseit: Nimm mi mit!",
+      "Und wenn sie nöd gässe isch … denn isch si no warm!"
+    ],
+    "praise": ["Ohni Senf! Und so het die Gschicht es guets End.", "Ohni Senf … wie im Märli. En Guete!"],
     "noticed": [
+      "Und do isch es ganz … ganz still worde. SENF?!",
+      "Es isch emol öpper gsi … de het Senf welle. CHUM ZRUGG!",
       "Halt! Isch das öppe Senf?!",
-      "Sapperlott, du hesch Senf gno!",
-      "So öppis han i no nie gseh!",
-      "Chum sofort zrugg, gäll!",
-      "Bratwurscht mit Senf? Spinnsch?!"
+      "Sapperlott, du hesch Senf gno!"
     ],
     "chasing": [
-      "Schäm di!",
+      "Und d Trudi isch grennt … und grennt … und GRENNT!",
+      "Hinter de siebte Gass … do verwütsch i di!",
+      "Drü Würscht, sibe Bürli … und kei Tröpfli Senf!",
       "Halt, du Senfbueb!",
-      "Chum zrugg!",
-      "I verwütsch di scho no!",
+      "Schäm di!",
       "D Bratwurscht isch heilig!",
-      "Senf ghört do nöd druf!",
-      "Renn nu, i chum noch!",
       "Mini Grossmuetter draiht sich im Grab um!",
-      "Das säg i em Metzger!",
       "I bi no guet z Fuess, gäll!",
-      "Gib de Senf here!",
-      "Nüt isch mit Senf!"
+      "Gib de Senf here!"
     ],
     "caught": [
+      "Und d Moral vo de Gschicht: Uf d Wurscht ghört Senf nicht!",
       "So, jetzt häsch e Predigt verdient!",
-      "Senf! Uf e St. Galler Bratwurscht!",
       "Versprich mer: nie meh Senf!"
     ],
     "exhausted": [
-      "Puh … i mag nüme.",
+      "Und wenn d Trudi nöd umgheit isch … denn schnuuft si no.",
       "Mir isch d Luft usgange.",
-      "Wart nu, mir gsehnd üs wieder!",
-      "Nögscht Mol ohni Senf, versproche?"
+      "Fortsetzig folgt … wart nu!"
     ]
   }
 }

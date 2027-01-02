@@ -60,7 +60,7 @@ import * as m58 from './ui/choice.js';
 import * as m59 from './people/street-people.js';
 import * as m60 from './people/mustard/stand.js';
 import * as m61 from './people/mustard/chase.js';
-import * as m62 from './people/mustard/grandmother.js';
+import * as m62 from './people/mustard/wurst-trudi.js';
 import * as m63 from './people/mustard/mustard.js';
 import * as m64 from './people/campus-people.js';
 import * as m65 from './traffic/helicopter.js';

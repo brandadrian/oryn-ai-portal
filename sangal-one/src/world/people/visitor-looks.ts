@@ -1,9 +1,7 @@
 import type { Figure, FigureKit } from './figure-kit';
 
-const WHITE = 0xf6f4ee;
 const NAVY = 0x1d2b45;
 const SHIRT_BLUE = 0xbcd3e6;
-const BUTCHER_RED = 0xb3202a;
 const DARK = 0x15181b;
 
 /** Quilted vest, slick hair, sunglasses and the phone always at hand. */
@@ -42,37 +40,6 @@ export function createSalesGuy(kit: FigureKit): Figure {
   const phoneHand = figure.arms[1];
   if (phoneHand) {
     kit.parts().add(cube, DARK, 0, -0.34, 0.06, 0.075, 0.15, 0.014, 0.5).mesh(phoneHand.elbow);
-  }
-  return figure;
-}
-
-/** White coat, red apron and cap, with the bratwurst on a paper plate. */
-export function createButcher(kit: FigureKit): Figure {
-  const { ball, rod, cube } = kit.shapes;
-  const figure = kit.body({
-    coat: 0xf4f2ec,
-    pants: 0x2e3440,
-    skin: 0xd9a184,
-    shoe: 0x26231f,
-    wide: 1.24,
-    face: kit.face,
-    torso(torso) {
-      torso.add(cube, BUTCHER_RED, 0, 1.02, 0.178, 0.32, 0.62, 0.016);
-      torso.add(rod, BUTCHER_RED, 0, 0.98, 0, 0.5, 0.035, 0.37);
-    },
-    head(head) {
-      head.add(ball, 0x4a3528, 0, 0.2, -0.02, 0.222, 0.13, 0.235);
-      head.add(rod, BUTCHER_RED, 0, 0.262, 0, 0.215, 0.07, 0.24);
-      head.add(ball, 0x4a3528, 0, 0.075, 0.13, 0.085, 0.022, 0.03);
-    },
-  });
-  const plateHand = figure.arms[1];
-  if (plateHand) {
-    kit
-      .parts()
-      .add(rod, WHITE, 0, -0.37, 0.07, 0.2, 0.012, 0.2, 1.5)
-      .add(ball, 0xb5733c, 0, -0.37, 0.095, 0.17, 0.042, 0.042, 0, 0, 0.3)
-      .mesh(plateHand.elbow);
   }
   return figure;
 }

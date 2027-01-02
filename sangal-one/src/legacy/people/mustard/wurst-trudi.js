@@ -1,4 +1,4 @@
-// SANGAL ONE · The outraged grandmother: figure, movements and scolding
+// SANGAL ONE · Wurst-Trudi: figure and movements, at the grill and while chasing
 import * as T from 'three';
 import { game } from '../../core/state.js';
 import { streetPeople } from '../street-people.js';
@@ -6,9 +6,9 @@ import { cos, cube, hypot, mat, sin, tex } from '../../core/renderer.js';
 import { faces } from '../people.js';
 import { standBall, standRod } from './stand.js';
 
-export let createGrandmother;
+export let createTrudi;
 export function setup() {
-  createGrandmother = (() => {
+  createTrudi = (() => {
     const { parts, body, bend, turnTo } = streetPeople.kit;
     const COLOURS = {
       dress: 0x6b4f8a,
@@ -25,6 +25,12 @@ export function setup() {
     const RUN_SPEED = 3;
     const VISIBLE_DISTANCE = 90;
     const POSES = {
+      // One hand turns the sausages, the other one tells the story
+      selling: (swing) => [
+        [-0.95 + 0.1 * sin(swing * 0.25), 0.1, -0.45 + 0.18 * sin(swing * 0.32), 0],
+        [-1.15 + 0.3 * sin(swing * 0.11), 0.35 + 0.25 * sin(swing * 0.17), -0.9 + 0.3 * sin(swing * 0.14), 0],
+        [0.16, 0.2 * sin(swing * 0.06)],
+      ],
       waiting: (swing) => [
         [-0.25, 0.12, -1.1, 0],
         [-0.3, 0.08, -0.9, 0],
@@ -43,7 +49,13 @@ export function setup() {
         [0.35 + 0.08 * sin(swing * 0.67), 0],
       ],
     };
-    const MOOD_OF_STATE = { notice: 'angry', chase: 'angry', exhausted: 'exhausted', walkHome: 'waiting' };
+    const MOOD_OF_STATE = {
+      selling: 'selling',
+      notice: 'angry',
+      chase: 'angry',
+      exhausted: 'exhausted',
+      walkHome: 'waiting',
+    };
 
     function paintFace(g, fill) {
       const line = (width, colour, x0, y0, x1, y1, x2, y2) => {

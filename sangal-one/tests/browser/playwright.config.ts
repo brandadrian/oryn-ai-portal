@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4175;
+// A second copy of the game can be tested at the same time on another port
+const PORT = Number(process.env.GAME_PORT ?? 4175);
 const url = process.env.GAME_URL ?? `http://127.0.0.1:${PORT}/`;
 
 const launchOptions = {

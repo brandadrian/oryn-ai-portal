@@ -84,7 +84,7 @@ export function createUnderpassShops(): Group {
 | `ui` | `domain`, `content`, `shared` |
 | `app` | everything |
 
-`world`, `audio` and `ui` do not know each other. `app` connects them: the logic reports an event such as "grandmother starts chase", and the figure, the voice and the bubble react to it. The linter checks these rules, circular imports and the code rules. A violation stops the build.
+`world`, `audio` and `ui` do not know each other. `app` connects them: the logic reports an event such as "Wurst-Trudi starts chase", and the figure, the voice and the bubble react to it. The linter checks these rules, circular imports and the code rules. A violation stops the build.
 
 Shared state such as the position of the player lives in one typed `GameState` object that is passed on. There are no global variables.
 
@@ -102,6 +102,8 @@ The game keeps running after every stage and looks the same. Every stage is its 
 | **6 Finish** | Architecture document, README and preview script updated, old files removed | All checks run with one command |
 
 **Tests belong to every part:** whoever converts or builds a part adds its unit tests and, where it can be seen or played, a browser test. Glimmer 1.5 writes similar cases after a pattern, Claude writes the frame and checks that a planted mistake makes the tests fail ([findings](../glimmer-findings.md)).
+
+**When to test:** while a part is being converted, compiler, linter, folder rules and build are enough. When it is finished, its requirements are checked once with the tests that belong to it. All browser tests and the check of the public address run before the live version changes. Two copies can be tested at the same time with `GAME_PORT=4176 tools/test.sh …`.
 
 **Comparison:** content that moves to JSON is compared with the original by a script, value by value. Pictures are compared with fixed time, weather and random numbers. Small differences are looked at, not ignored.
 
@@ -127,6 +129,6 @@ Rough guess: one working day of Claude, including tests. Writing the roughly 860
 | NFR-010 | Planted mistakes must be noticed | Noticed: missing file, place not kept, painted pictures not freed, walking through walls, jump 40 m off, script error. A changed default paint was not noticed, the comparison of pictures is stricter since then, to be tried again |
 | FR-069 | `tools/test.sh phone`: call all five contacts, accept and refuse, keys, empty list of jobs. Unit tests for call, visit and ways | Passed on PC and emulated phone. First run found visitors who walked around a whole block, corrected |
 | FR-052 | `tools/test.sh pipo`: come near twice | Passed |
-| NFR-013 | One browser test per year lists the scene and compares it with the other year | Not written yet, comes with stage 5 |
+| NFR-013 | `tools/test.sh years`: only the files of 2027 are loaded and nothing of another year. `npm run layers` and the linter stop imports between years and questions about the year. The comparison with the scene of 1910 comes with that year | Passed, PC and phone view |
 | NFR-011 | `tools/test.sh memory`: two tours with eight jumps | Phone 576 MB at the start, at most 728 MB (before the correction 1,098 and 1,337 MB). Adrian tested on an iPhone 15 Pro: better |
 | NFR-011 | `tools/test.sh session`: interruption while playing, during a jump and after losing the graphics card | Passed |

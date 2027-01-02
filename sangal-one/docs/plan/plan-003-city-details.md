@@ -91,7 +91,7 @@ Files are below `src/js/`. Each package works in its own copy and only changes i
 | [FR-050](../software-requirements-specification.md#fr-050), [FR-043](../software-requirements-specification.md#fr-043) | **Blumenbergplatz and Grabenhalle:** `city/places/blumenbergplatz.js`, `grabenhalle.js` | Opus | Describes photos | In progress |
 | [FR-046](../software-requirements-specification.md#fr-046) | **Appenzeller Bahn:** `traffic/railway.js`, `railway-data.js`, `tools/build_railway.py` | Opus: track, traffic, stops | – | In progress |
 | [FR-057](../software-requirements-specification.md#fr-057), [FR-058](../software-requirements-specification.md#fr-058), [FR-059](../software-requirements-specification.md#fr-059) | **University, its figures and spoken lines:** `city/places/university.js`, `people/campus-people.js`, `audio/voices.js` | Opus | Lines of the students | In progress |
-| [FR-068](../software-requirements-specification.md#fr-068) | **Bratwurst stands and the grandmother:** `people/mustard.js` | Opus | Her lines | Planned |
+| [FR-068](../software-requirements-specification.md#fr-068) | **Bratwurst stands and Wurst-Trudi:** `people/mustard.js` | Opus | Her lines | Done |
 | [FR-050](../software-requirements-specification.md#fr-050) | **Station and surroundings:** `city/places/station.js` | Opus | Assigns shops | Planned |
 | [FR-042](../software-requirements-specification.md#fr-042) | **Neumarkt and Multergasse:** `city/places/neumarkt.js`, `city/old-town/multergasse.js` | Opus | Assigns shops | Planned |
 | [FR-043](../software-requirements-specification.md#fr-043), [FR-047](../software-requirements-specification.md#fr-047) | **Kantonsspital, Rega, Stadtpark:** `city/places/hospital.js`, `city-park.js`, `traffic/helicopter.js` | Opus | Park furniture | Planned |
@@ -131,7 +131,7 @@ Decisions made on the way:
 | FR-057 | The same, arrive through the hotspot | Not tested yet |
 | FR-058 | Arrive through the hotspot, listen to all lines, check the sources of the quotes | Not tested yet |
 | FR-059 | Recognise the recordings again with speech recognition | Not tested yet |
-| FR-068 | Buy with and without mustard at both stands, run away, give up, with keys and touch | Not tested yet |
+| FR-068 | `tools/test.sh trudi`: she tells her story at both stands, sells without mustard, runs after whoever wants mustard, gives up and goes back. Order by click and touch | Passed, PC and phone view |
 
 ## Stage 5: Merge and test
 

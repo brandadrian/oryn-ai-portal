@@ -14,7 +14,7 @@ import { info } from '../ui/info.js';
 import { settings } from '../ui/settings.js';
 import { starting } from '../ui/start.js';
 import { campusCast } from './campus-people.js';
-import { createGrandmother } from './mustard/grandmother.js';
+import { createTrudi } from './mustard/wurst-trudi.js';
 import { mustard } from './mustard/mustard.js';
 import { people } from './people.js';
 import { hit } from './player.js';
@@ -52,16 +52,16 @@ function createStandIn({ x, z }) {
   };
 }
 
-function createCalledGrandmother() {
-  const grandmother = createGrandmother();
+function createCalledTrudi() {
+  const trudi = createTrudi();
   return {
-    figure: grandmother.figure,
-    update({ x, z, direction, speed, isTalking }, seconds) {
-      const mood = speed > 0.5 || isTalking ? 'chase' : 'waiting';
-      grandmother.update({ x, z }, direction, mood, speed, seconds);
+    figure: trudi.figure,
+    update({ x, z, direction, speed, isTalking, isAngry }, seconds) {
+      const mood = isAngry ? 'chase' : isTalking ? 'selling' : 'waiting';
+      trudi.update({ x, z }, direction, mood, speed, seconds);
     },
     setVisible(isVisible) {
-      grandmother.figure.group.visible = isVisible;
+      trudi.figure.group.visible = isVisible;
     },
   };
 }
@@ -75,9 +75,9 @@ const homes = {
     places: () => [{ x: campusCast().salesPlace[0], z: campusCast().salesPlace[1] }],
     setAway: (isAway) => campusCast().sendSales(isAway),
   },
-  grandmother: {
-    places: () => mustard.stands.map((stand) => stand.grandmotherPlace),
-    setAway: (isAway) => mustard.setGrandmotherAway(isAway),
+  trudi: {
+    places: () => mustard.stands.map((stand) => stand.trudiPlace),
+    setAway: (isAway) => mustard.setTrudiAway(isAway),
   },
 };
 
@@ -114,10 +114,10 @@ export function setup() {
     },
     audioOutput: () => (playing() ? { context: audio, destination: sfxBus } : null),
     createPipo: streetPeople.createPipo,
-    createGrandmother: createCalledGrandmother,
+    createTrudi: createCalledTrudi,
     createStandIn,
     homes,
-    obstacleFor: (id) => (id === 'grandmother' && mustard.chaser ? 'busy' : 'free'),
+    obstacleFor: (id) => (id === 'trudi' && mustard.chaser ? 'busy' : 'free'),
     giveBratwurst: () => mustard.giveBratwurst(),
     cameraDistance: (x, z) => hypot(x - C.position.x, z - C.position.z),
   };

@@ -1,5 +1,5 @@
 /* Frage des Mannes mit dem Stutz: zwei Knöpfe unten in der Mitte, die Steuerung bleibt frei */
-.choice {
+.questionButtons {
   position: absolute;
   left: 50%;
   bottom: calc(13vh + env(safe-area-inset-bottom));
@@ -9,10 +9,10 @@
   z-index: 6;
   pointer-events: none;
 }
-.choice[hidden] {
+.questionButtons[hidden] {
   display: none;
 }
-.choice button {
+.questionButtons button {
   pointer-events: auto;
   display: flex;
   align-items: center;
@@ -27,37 +27,37 @@
   cursor: pointer;
   touch-action: none;
 }
-.choice button:hover {
+.questionButtons button:hover {
   background: #253e34;
   border-color: #cafa76;
 }
-.choice kbd {
+.questionButtons kbd {
   font: 700 12px Arial;
   color: #102022;
   background: #cafa76;
   border-radius: 5px;
   padding: 3px 7px;
 }
-html.touch .choice {
+html.touch .questionButtons {
   bottom: calc(20px + env(safe-area-inset-bottom));
 }
-html.touch .choice kbd {
+html.touch .questionButtons kbd {
   display: none;
 }
 @media (orientation: landscape) {
-  html.touch .choice {
+  html.touch .questionButtons {
     flex-direction: column;
     gap: 8px;
   }
 }
 @media (orientation: portrait) {
-  html.touch .choice {
+  html.touch .questionButtons {
     bottom: calc(250px + env(safe-area-inset-bottom));
   }
-  .choice {
+  .questionButtons {
     gap: 6px;
   }
-  .choice button {
+  .questionButtons button {
     padding: 11px 14px;
     font-size: 13px;
   }

@@ -70,6 +70,7 @@ export interface FigurePose {
   direction: number;
   speed: number;
   isTalking: boolean;
+  isAngry: boolean;
 }
 
 /** A figure that can be sent through the city. */

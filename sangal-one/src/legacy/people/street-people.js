@@ -768,7 +768,7 @@ export function setup() {
     // ---- Der Mann mit dem Stutz ----
     const ask = document.createElement('div');
     ask.id = 'stutz';
-    ask.className = 'choice';
+    ask.className = 'questionButtons';
     ask.hidden = true;
     ask.setAttribute('role', 'group');
     ask.setAttribute('aria-label', 'Heschmer no en Stutz?');

@@ -137,7 +137,7 @@ A unit test also checks what the schema cannot express: every place and figure e
               "question": "Was bruuchts, dass mir hüt no closed?",
               "answers": [
                 { "say": "En Kafi. Für di. Dusse.", "reply": "Triple Shot? I bi scho weg!", "goesOn": true },
-                { "say": "I frog mini Grossmuetter.", "reply": "Die mit em Senf?! Sorry, nögschte Call!", "goesOn": true },
+                { "say": "I frog d Wurst-Trudi.", "reply": "Die mit em Senf?! Sorry, nögschte Call!", "goesOn": true },
                 { "say": "E besseri Offerte.", "reply": "Mega! I ha no 48 Slides!", "goesOn": false }
               ]
             }

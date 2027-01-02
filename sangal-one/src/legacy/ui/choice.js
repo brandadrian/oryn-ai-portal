@@ -2,7 +2,7 @@
 
 export function createChoice({ label, options, onPick }) {
   const box = document.createElement('div');
-  box.className = 'choice';
+  box.className = 'questionButtons';
   box.hidden = true;
   box.setAttribute('role', 'group');
   box.setAttribute('aria-label', label);

@@ -1,18 +1,19 @@
-// SANGAL ONE · Bratwurst with or without mustard. Whoever takes mustard is chased by the grandmother
+// SANGAL ONE · Bratwurst with or without mustard. Wurst-Trudi sells them like a teller of fairy tales and runs after whoever wants mustard
 import * as T from 'three';
 import { game } from '../../core/state.js';
 import { content } from '../../core/loaded-data.js';
 import { streetPeople } from '../street-people.js';
 import { gapAt } from '../../traffic/traffic.js';
 import { hit } from '../player.js';
-import { distanceBetween, enterState, startChase, updateChase } from './chase.js';
-import { PI, S, atan2, cos, cube, mat, mesh, sin, tex } from '../../core/renderer.js';
-import { faces, hero, portraitMat } from '../people.js';
+import { readingSeconds } from '../../../domain/phone/phone-call';
+import { CHASE, distanceBetween, enterState, startChase, updateChase } from './chase.js';
+import { PI, S, atan2, cos, mat, mesh, sin, tex } from '../../core/renderer.js';
+import { hero } from '../people.js';
 import { buildBratwurstStand, standBall, standRod } from './stand.js';
 import { inCore, tileKey } from '../../city/districts.js';
 import { collisions } from '../../city/trees.js';
 import { tileHooks } from '../../city/district-build.js';
-import { createGrandmother } from './grandmother.js';
+import { createTrudi } from './wurst-trudi.js';
 import { createChoice } from '../../ui/choice.js';
 import { audio, burst, playing, sfxBus } from '../../audio/sound.js';
 import { sayLine } from '../../audio/voices.js';
@@ -25,7 +26,7 @@ export let mustard;
 export function setup() {
   mustard = (() => {
     const { stands: standData, lines, question, menuBoard } = content.mustard;
-    const { parts, body, bend, talk } = streetPeople.kit;
+    const { parts, talk } = streetPeople.kit;
     const COUNTER_REACH = 1.7;
     const EATING_SECONDS = 26;
     const NEXT_ORDER_AFTER = 8;
@@ -33,7 +34,9 @@ export function setup() {
     const CAUGHT_DISTANCE = 1.9;
     const ACTIVE_DISTANCE = 400;
     const STAND_VISIBLE = 220;
-    const SELLER_VISIBLE = 70;
+    const STORY_DISTANCE = 7;
+    const SECONDS_BETWEEN_STORIES = 24;
+    const WALK_TO_COUNTER_SPEED = 1.5;
     const BLOCK_RADIUS = 0.62;
 
     const pickLine = (list) => list[Math.floor(Math.random() * list.length)];
@@ -56,14 +59,16 @@ export function setup() {
       return panel;
     }
 
-    function createNameSign(name) {
+    function createNameSign({ name, butcher }) {
       return textPanel(2.1, 0.26, [512, 64], (g, fill) => {
         fill(0, 0, 512, 64, '#fbf7ec');
         g.fillStyle = '#8e1a22';
         g.font = 'bold 40px Georgia';
         g.textAlign = 'center';
         g.textBaseline = 'middle';
-        g.fillText(name, 256, 34);
+        g.fillText(name, 150, 34);
+        g.font = '20px Georgia';
+        g.fillText(butcher, 388, 35);
       });
     }
 
@@ -76,23 +81,6 @@ export function setup() {
           g.font = row < 2 ? 'bold 30px Georgia' : '22px Georgia';
           g.fillText(text, 110, 52 + row * 37);
         });
-      });
-    }
-
-    function createSeller(face) {
-      return body({
-        coat: 0xf4f2ec,
-        pants: 0x2e3440,
-        skin: 0xd9a184,
-        shoe: 0x26231f,
-        face: [faces[face], portraitMat],
-        torso(torso) {
-          torso.add(cube, 0xb3202a, 0, 1.07, 0.168, 0.3, 0.52, 0.014);
-        },
-        head(head) {
-          head.add(standBall, 0x4a3528, 0, 0.2, -0.02, 0.222, 0.13, 0.235);
-          head.add(standRod, 0xb3202a, 0, 0.262, 0, 0.215, 0.07, 0.24);
-        },
       });
     }
 
@@ -114,7 +102,7 @@ export function setup() {
       const model = parts();
       buildBratwurstStand(model);
       model.mesh(group);
-      const sign = createNameSign(entry.name);
+      const sign = createNameSign(entry);
       sign.position.set(0, 1.86, 0.56);
       const menu = createMenuBoard();
       menu.position.set(0.85, 0.452, 0.62);
@@ -132,11 +120,10 @@ export function setup() {
         turn,
         pointAt,
         counter: pointAt(0, 1.5),
-        grandmotherPlace: pointAt(2.6, 0.9),
-        seller: createSeller(entry.sellerFace),
-        sellerPlace: pointAt(-0.2, -0.95),
+        trudiPlace: pointAt(2.6, 0.9),
+        /** From her place at the grill around the counter into the street. */
+        wayOut: [pointAt(-0.2, -0.95), pointAt(1.9, -0.95), pointAt(2.6, 0.9)],
       };
-      stand.seller.group.rotation.y = turn;
       blockCounter(stand);
       return stand;
     }
@@ -156,7 +143,10 @@ export function setup() {
     }
 
     const stands = standData.map(createStand);
-    const grandmother = createGrandmother();
+    const WAY_OUT_METRES =
+      distanceBetween(stands[0].wayOut[0], stands[0].wayOut[1]) +
+      distanceBetween(stands[0].wayOut[1], stands[0].wayOut[2]);
+    const trudi = createTrudi();
     const { wurst, mustardStripe } = createBratwurst();
     const choice = createChoice({
       label: question.label,
@@ -172,7 +162,19 @@ export function setup() {
     let nextLineAt = 0;
     let scoldedSeconds = 0;
     let clock = 0;
-    let isGrandmotherAway = false;
+    let nextStoryAt = 0;
+    /** Metres she has walked from the grill around the counter. */
+    let metresOut = 0;
+    let isTrudiAway = false;
+
+    function placeOnWayOut() {
+      const [grill, corner, street] = nearest.wayOut;
+      const toCorner = distanceBetween(grill, corner);
+      const [from, to, metres] =
+        metresOut < toCorner ? [grill, corner, metresOut] : [corner, street, metresOut - toCorner];
+      const share = Math.min(1, metres / distanceBetween(from, to));
+      return { x: from.x + (to.x - from.x) * share, z: from.z + (to.z - from.z) * share };
+    }
 
     function playSizzle(withMustard) {
       if (!playing()) return;
@@ -186,23 +188,23 @@ export function setup() {
       eatingLeft = EATING_SECONDS;
       mustardStripe.visible = withMustard;
       wurst.visible = true;
-      talk(
-        nearest.seller,
-        pickLine(withMustard ? lines.warning : Math.random() < 0.5 ? lines.praise : lines.sold),
-        2600,
-      );
       playSizzle(withMustard);
-      if (!withMustard || chaser) return;
-      chaser = startChase(nearest.grandmotherPlace, PI - grandmother.figure.yaw);
+      if (!withMustard || chaser) {
+        say(Math.random() < 0.5 ? lines.praise : lines.sold);
+        nextStoryAt = clock + SECONDS_BETWEEN_STORIES;
+        return;
+      }
+      chaser = startChase(nearest.trudiPlace, PI - trudi.figure.yaw);
       scoldedSeconds = 0;
       say(lines.noticed);
     }
 
     function say(list) {
       const line = pickLine(list);
-      talk(grandmother.figure, line, 2600);
-      nextLineAt = clock + 3.1 + Math.random() * 1.6;
-      const { position } = grandmother.figure.group;
+      const seconds = readingSeconds(line);
+      talk(trudi.figure, line, seconds * 1000);
+      nextLineAt = clock + seconds + 0.5 + Math.random() * 1.6;
+      const { position } = trudi.figure.group;
       sayLine(line, position.x, position.z, 45, () => [position.x, position.z]);
     }
 
@@ -220,52 +222,55 @@ export function setup() {
       if (chaser.state === 'chase') scoldWhileChasing(dt);
       if (chaser.state === 'exhausted' && before.state !== 'exhausted') say(lines.exhausted);
       const speed = dt ? distanceBetween(before, chaser) / dt : 0;
-      grandmother.update(chaser, PI - chaser.angle, chaser.state, speed, dt);
+      if (chaser.state === 'notice') {
+        metresOut += (WAY_OUT_METRES / CHASE.noticeSeconds) * dt;
+        trudi.update(placeOnWayOut(), PI - chaser.angle, 'chase', WAY_OUT_METRES / CHASE.noticeSeconds, dt);
+      } else {
+        metresOut = WAY_OUT_METRES;
+        trudi.update(chaser, PI - chaser.angle, chaser.state, speed, dt);
+      }
       if (chaser.state === 'done') chaser = null;
     }
 
-    function updateGrandmother(dt) {
+    function updateTrudi(dt) {
       if (distanceBetween(nearest, player()) > ACTIVE_DISTANCE) {
         chaser = null;
-        grandmother.figure.group.visible = false;
+        trudi.figure.group.visible = false;
         return;
       }
       if (chaser) {
         updateChaser(dt);
         return;
       }
-      if (isGrandmotherAway) {
-        grandmother.figure.group.visible = false;
+      if (isTrudiAway) {
+        trudi.figure.group.visible = false;
         return;
       }
-      const place = nearest.grandmotherPlace;
-      const facing =
-        distanceBetween(place, player()) < 9 ? atan2(game.x - place.x, game.z - place.z) : nearest.turn - 0.5;
-      grandmother.update(place, facing, 'waiting', 0, dt);
+      if (metresOut > 0) walkBehindCounter(dt);
+      else sellAtCounter(dt);
     }
 
-    function updateSeller(stand, dt) {
-      const distance = distanceBetween(stand, player());
-      stand.group.visible = distance < STAND_VISIBLE;
-      stand.seller.group.visible = distance < SELLER_VISIBLE;
+    function walkBehindCounter(dt) {
+      const before = placeOnWayOut();
+      metresOut = Math.max(0, metresOut - WALK_TO_COUNTER_SPEED * dt);
+      const place = placeOnWayOut();
+      const facing = dt ? atan2(place.x - before.x, place.z - before.z) : trudi.figure.yaw;
+      trudi.update(place, facing, 'waiting', WALK_TO_COUNTER_SPEED, dt);
+    }
+
+    function sellAtCounter(dt) {
+      const place = placeOnWayOut();
+      const distance = distanceBetween(nearest.counter, player());
+      const look = 0.5 * sin(atan2(game.x - place.x, game.z - place.z) - nearest.turn);
+      trudi.update(place, nearest.turn + (distance < STORY_DISTANCE ? look : 0), 'selling', 0, dt);
+      if (distance > STORY_DISTANCE || clock < nextStoryAt || game.drive) return;
+      say(lines.calling);
+      nextStoryAt = clock + SECONDS_BETWEEN_STORIES;
+    }
+
+    function updateStand(stand) {
+      stand.group.visible = distanceBetween(stand, player()) < STAND_VISIBLE;
       stand.group.position.set(stand.x, game.ground(stand.x, stand.z), stand.z);
-      if (!stand.seller.group.visible) return;
-      const { x: sellerX, z: sellerZ } = stand.sellerPlace;
-      stand.seller.group.position.set(sellerX, game.ground(sellerX, sellerZ), sellerZ);
-      const turning = clock * 2.2;
-      const look =
-        distance < 7
-          ? 0.25 * sin(atan2(game.x - stand.x, game.z - stand.z) - stand.turn)
-          : 0.1 * sin(clock * 0.4);
-      bend(
-        stand.seller,
-        [
-          [-0.95 + 0.1 * sin(turning), 0.1, -0.45 + 0.18 * sin(turning * 1.3), 0],
-          [-0.7, 0.15, -0.8, 0],
-          [0.28, look],
-        ],
-        dt,
-      );
     }
 
     function updateEating(dt) {
@@ -296,6 +301,8 @@ export function setup() {
         !busy &&
         !stillEating &&
         !chaser &&
+        !isTrudiAway &&
+        metresOut === 0 &&
         !streetPeople.asking &&
         distanceBetween(nearest.counter, player()) < COUNTER_REACH
       );
@@ -307,8 +314,8 @@ export function setup() {
         nearest = stands.reduce((best, stand) =>
           distanceBetween(stand, player()) < distanceBetween(best, player()) ? stand : best,
         );
-      for (const stand of stands) updateSeller(stand, dt);
-      updateGrandmother(dt);
+      for (const stand of stands) updateStand(stand);
+      updateTrudi(dt);
       updateEating(dt);
       choice.open = canOrder();
     }
@@ -317,16 +324,16 @@ export function setup() {
       update,
       order,
       stands,
-      /** A bratwurst without mustard, brought by the butcher. */
+      /** A bratwurst without mustard, brought by Wurst-Trudi. */
       giveBratwurst() {
         eatingLeft = EATING_SECONDS;
         mustardStripe.visible = false;
         wurst.visible = true;
         playSizzle(false);
       },
-      /** The grandmother was called and is not at her place. */
-      setGrandmotherAway(isAway) {
-        isGrandmotherAway = isAway;
+      /** She was called and is not at her stand. */
+      setTrudiAway(isAway) {
+        isTrudiAway = isAway;
       },
       get chaser() {
         return chaser;

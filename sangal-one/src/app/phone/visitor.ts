@@ -1,4 +1,4 @@
-import type { Contact } from '../../content/schemas/phone';
+import type { Contact, VisitSettings } from '../../content/schemas/phone';
 import { readingSeconds } from '../../domain/phone/phone-call';
 import { Visit, type VisitEvent } from '../../domain/visits/visit';
 import { directionTo, distanceBetween, type Point } from '../../shared/geometry';
@@ -11,9 +11,17 @@ const WALK_OVER_DISTANCE = 30;
 const VISIBLE_DISTANCE = 90;
 const CLOSEST_CAMERA = 0.8;
 
+interface VisitorSettings {
+  contact: Contact;
+  visit: VisitSettings;
+  shape: VisitorFigure;
+  start: Point;
+}
+
 /** One called person in the city: the rules of the visit together with figure, voice and traffic. */
 export class Visitor {
   readonly contact: Contact;
+  readonly settings: VisitSettings;
   #world: GameWorld;
   #around: Surroundings;
   #shape: VisitorFigure;
@@ -23,12 +31,13 @@ export class Visitor {
   #talkingSeconds = 0;
   #nextLine = 0;
 
-  constructor(contact: Contact, shape: VisitorFigure, start: Point, world: GameWorld, around: Surroundings) {
+  constructor({ contact, visit, shape, start }: VisitorSettings, world: GameWorld, around: Surroundings) {
     this.contact = contact;
+    this.settings = visit;
     this.#world = world;
     this.#around = around;
     this.#shape = shape;
-    this.#visit = new Visit(start, directionTo(start, world.player()), contact.visit);
+    this.#visit = new Visit(start, directionTo(start, world.player()), visit);
     this.#standIn = world.createStandIn(start);
     world.homes[contact.id]?.setAway(true);
   }
@@ -66,18 +75,21 @@ export class Visitor {
     this.#show(seconds);
   }
 
-  remove(): void {
+  sendAway(): void {
     this.#visit.sendAway();
+  }
+
+  remove(): void {
     this.#standIn.remove();
     this.#shape.setVisible(false);
     this.#world.homes[this.contact.id]?.setAway(false);
   }
 
   #react(event: VisitEvent): void {
-    const { arrival, farewell } = this.contact.visit;
+    const { arrival, farewell, brings } = this.settings;
     if (event === 'arrived') {
       this.#say(arrival);
-      if (this.contact.id === 'rietmann') this.#world.giveBratwurst();
+      if (brings === 'bratwurst') this.#world.giveBratwurst();
     }
     if (event === 'farewell') this.#say(farewell);
   }
@@ -85,7 +97,7 @@ export class Visitor {
   #chat(seconds: number, mayTalk: boolean): void {
     this.#secondsToLine -= seconds;
     if (this.#secondsToLine > 0 || !mayTalk) return;
-    const { chat } = this.contact.visit;
+    const { chat } = this.settings;
     const line = chat[this.#nextLine++ % chat.length];
     if (line) this.#say(line);
   }
@@ -104,7 +116,10 @@ export class Visitor {
     const push = this.#standIn.follow(place, y, speed > 0.3 ? ahead : place);
     place.x += push.x;
     place.z += push.z;
-    this.#shape.update({ ...place, y, direction, speed, isTalking: this.isTalking }, seconds);
+    this.#shape.update(
+      { ...place, y, direction, speed, isTalking: this.isTalking, isAngry: this.settings.isAngry ?? false },
+      seconds,
+    );
     const isNear = distanceBetween(place, this.#world.player()) < VISIBLE_DISTANCE;
     this.#shape.setVisible(isNear && this.#world.cameraDistance(place.x, place.z) > CLOSEST_CAMERA);
   }

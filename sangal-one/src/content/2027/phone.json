@@ -140,46 +140,9 @@
       }
     },
     {
-      "id": "rietmann",
-      "name": "Metzgerei Rietmann",
-      "role": "Bratwurst bis zu dir",
-      "portrait": {
-        "background": "#d8d2c4",
-        "skin": "#d9a184",
-        "hair": "#4a3528",
-        "top": "#b3202a",
-        "hat": "butcher",
-        "hatColor": "#b3202a",
-        "glasses": false
-      },
-      "greeting": "Metzgerei Rietmann, grüezi! Mit oder ohni Senf?",
-      "replies": [
-        {
-          "say": "E Bratwurscht, ohni Senf.",
-          "answer": "So isch recht! I bring der eini.",
-          "comes": true
-        },
-        {
-          "say": "Mit Senf, bitte.",
-          "answer": "Mit Senf?! Uf Wiederlose!",
-          "comes": false
-        }
-      ],
-      "alreadyHere": "I stand vor dir, mit de Bratwurscht!",
-      "busy": "Mir händ grad vill z tue!",
-      "visit": {
-        "arrival": "Do isch dini Bratwurscht. En Guete!",
-        "chat": ["Und? Schmöckt s?", "Merksch? Die bruucht kei Senf."],
-        "farewell": "I muess zrugg an Grill. Uf Wiederluege!",
-        "staySeconds": 20,
-        "speed": 3.4,
-        "stopDistance": 1.6
-      }
-    },
-    {
-      "id": "grandmother",
-      "name": "Senf-Grossmuetter",
-      "role": "findet jede Tube",
+      "id": "trudi",
+      "name": "Wurst-Trudi",
+      "role": "Metzgerei Rietmann",
       "portrait": {
         "background": "#c5b3dd",
         "skin": "#e8b99b",
@@ -189,28 +152,48 @@
         "hatColor": "#d9d6d1",
         "glasses": true
       },
-      "greeting": "Jo, wer isch do? I ha grad d Bratwurscht im Ofe!",
+      "greeting": "Metzgerei Rietmann, do isch d Wurst-Trudi! Mit oder ohni Senf?",
       "replies": [
         {
-          "say": "I iss sie mit Senf.",
-          "answer": "Senf?! Blib stoh, i chum sofort!",
+          "say": "E Bratwurscht, ohni Senf.",
+          "answer": "So söll s sii! Und d Trudi … macht sich uf de Weg.",
           "comes": true
         },
         {
-          "say": "Ohni Senf, natürlich.",
-          "answer": "Brav! So het mer di erzoge.",
+          "say": "Mit Senf, bitte.",
+          "answer": "Und do isch es ganz still worde … SENF?! Blib stoh!",
+          "comes": true,
+          "visit": {
+            "arrival": "So! Wo isch de Senf?!",
+            "chat": [
+              "Schäm di!",
+              "D Bratwurscht isch heilig!",
+              "Gib de Senf here!",
+              "Und d Moral vo de Gschicht: Uf d Wurscht ghört Senf nicht!"
+            ],
+            "farewell": "Nögscht Mol ohni Senf, versproche?",
+            "staySeconds": 28,
+            "speed": 4.4,
+            "stopDistance": 1.4,
+            "isAngry": true
+          }
+        },
+        {
+          "say": "Verzellsch mer e Gschicht?",
+          "answer": "Es isch emol e Bratwurscht gsi … Fortsetzig am Stand!",
           "comes": false
         }
       ],
       "alreadyHere": "I stand scho hinder dir, gäll!",
-      "busy": "Kei Ziit! I renn grad öpperem mit Senf noch!",
+      "busy": "Jetz nöd! I renn grad öpperem mit Senf noch!",
       "visit": {
-        "arrival": "So! Wo isch de Senf?!",
-        "chat": ["Schäm di!", "D Bratwurscht isch heilig!", "Gib de Senf here!", "Das säg i em Metzger!"],
-        "farewell": "Nögscht Mol ohni Senf, versproche?",
-        "staySeconds": 26,
-        "speed": 4.4,
-        "stopDistance": 1.4
+        "arrival": "Dur sibe Gasse isch si cho … dini Bratwurscht!",
+        "chat": ["Und? Schmöckt si, wie im Märli?", "Merksch? Die bruucht kei Senf."],
+        "farewell": "D Trudi muess zrugg an Grill. Und wenn sie nöd gässe isch …",
+        "staySeconds": 24,
+        "speed": 3.4,
+        "stopDistance": 1.6,
+        "brings": "bratwurst"
       }
     }
   ],

@@ -35,7 +35,7 @@ export interface GameWorld {
   sayOnPhone: (text: string, earpiece: AudioNode) => void;
   audioOutput: () => AudioOutput | null;
   createPipo: () => Figure;
-  createGrandmother: () => VisitorFigure;
+  createTrudi: () => VisitorFigure;
   createStandIn: (place: Point) => StandIn;
   homes: Partial<Record<ContactId, HomeFigure>>;
   obstacleFor: (id: ContactId) => Obstacle;

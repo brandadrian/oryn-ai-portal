@@ -2,7 +2,7 @@
 # Runs the browser tests in a container and prints only failures. Details: test-results/
 #
 # tools/test.sh                        all browser tests, PC and phone
-# tools/test.sh hotspots               one group: start, hotspots, play, pipo, phone, years, session, pictures, memory, speed
+# tools/test.sh hotspots               one group: start, hotspots, play, pipo, trudi, menus, phone, years, session, pictures, memory, speed
 # tools/test.sh hotspots Olma          one place or one test, part of the name is enough
 # tools/test.sh pictures Olma --accept takes the new picture as the reference
 #
@@ -33,6 +33,6 @@ device=${RENDER_DEVICE:-$(ls /dev/dri/renderD* | tail -1)}
 # shellcheck disable=SC2086
 exec docker run --rm --init --network host --memory 5g \
   --user "$(id -u):$(id -g)" --group-add "$(stat -c %g "$device")" --device "$device" \
-  -e HOME=/tmp -e GAME_URL -v "$PWD:/app" -w /app \
+  -e HOME=/tmp -e GAME_URL -e GAME_PORT -v "$PWD:/app" -w /app \
   -e NODE_NO_WARNINGS=1 sangal-browser \
   npm run --silent "test:$group" -- ${name:+--grep "$name"} $options

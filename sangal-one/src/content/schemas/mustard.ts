@@ -3,7 +3,7 @@ import { text, keyLetter } from './basics';
 
 export const mustard = z.strictObject({
   stands: z.array(
-    z.strictObject({ name: text, x: z.number(), z: z.number(), facing: z.number(), sellerFace: z.number() }),
+    z.strictObject({ name: text, butcher: text, x: z.number(), z: z.number(), facing: z.number() }),
   ),
   menuBoard: z.array(text),
   question: z.strictObject({
@@ -12,9 +12,9 @@ export const mustard = z.strictObject({
     mustard: z.strictObject({ key: keyLetter, text: text }),
   }),
   lines: z.strictObject({
+    calling: z.array(text),
     sold: z.array(text),
     praise: z.array(text),
-    warning: z.array(text),
     noticed: z.array(text),
     chasing: z.array(text),
     caught: z.array(text),

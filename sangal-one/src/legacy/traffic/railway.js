@@ -4,7 +4,22 @@ import * as T from 'three';
 import { game } from '../core/state.js';
 import { VIEW, coreParts, districts, inCore, inRing, tileHeight, tileKey } from '../city/districts.js';
 import { C, PI, S, atan2, cos, hypot, sin, sky, tex } from '../core/renderer.js';
-import { RAIL_DATA } from './railway-data.js';
+import { content } from '../core/loaded-data.js';
+import { drawCar } from '../../world/vehicles/train-car';
+import { FRONT, createTrainSigns, drawOpenDoor } from '../../world/vehicles/train-signs';
+import { PARTS, GREY } from '../../world/vehicles/train-model';
+import { createCards } from '../../world/vehicles/picture-cards';
+import { createRailNetwork } from '../../domain/transit/rail-network';
+import { cellKey } from '../../domain/transit/track-pairs';
+import {
+  boardingRefusal,
+  isLastStop,
+  isTrainComing,
+  platformSide,
+  tripIdentity,
+} from '../../domain/transit/rail-rules';
+import { tripState } from '../../domain/transit/timetable';
+import { nearestIndex, trackAlong, trackBeside, trackSpot } from '../../domain/transit/track';
 import { DETAIL } from '../core/quality/levels.js';
 import {
   LAMP,
@@ -32,345 +47,64 @@ import { lineGap } from './district-life.js';
 export let onRails, railwayStep, railAhead, railway;
 export function setup() {
   {
-    const LEN = 52.6,
+    const service = content.rail.service,
+      said = (r) => service.texts.ride.replace('{ref}', r.ref).replace('{destination}', r.dest),
+      LEN = service.train.length,
       HALF = 1.2,
-      DWELL = 18,
+      DWELL = service.train.dwell,
       WIRE = 5.5,
       NEAR = Math.min(420, VIEW.load * 0.95);
-    // ---------- Gleise: Punkte im Abstand von einem Meter in Fahrtrichtung, 0 nach Trogen, 1 nach Appenzell
-    function unpack(d, kinds) {
-      let P = [[d[0], d[1], d[2]]],
-        L = [0];
-      for (let i = 3; i < d.length; i += 3) {
-        let q = P.at(-1),
-          p = [q[0] + d[i], q[1] + d[i + 1], q[2] + d[i + 2]];
-        L.push(L.at(-1) + hypot(d[i], d[i + 1]) / 100);
-        P.push(p);
-      }
-      let n = Math.floor(L.at(-1)) + 1,
-        A = [0, 1, 2].map(() => new Float32Array(n)),
-        kind = new Uint8Array(n);
-      for (let s = 0, j = 0, r = 0; s < n; s++) {
-        while (j < P.length - 2 && L[j + 1] < s) j++;
-        while (r < kinds.length - 1 && kinds[r + 1][0] <= j) r++;
-        let f = (s - L[j]) / (L[j + 1] - L[j] || 1);
-        for (let c = 0; c < 3; c++) A[c][s] = (P[j][c] + (P[j + 1][c] - P[j][c]) * f) / 100;
-        kind[s] = kinds[r][1];
-      }
-      for (let c of [0, 0, 1, 1, 2]) {
-        let a = A[c],
-          b = a.slice();
-        for (let i = 2; i < n - 2; i++) a[i] = (b[i - 2] + b[i - 1] + b[i] + b[i + 1] + b[i + 2]) / 5;
-      }
-      return { n, x: A[0], z: A[1], y: A[2], kind };
-    }
-    const LINES = [
-      unpack(RAIL_DATA.trogen, RAIL_DATA.trogenKind),
-      unpack(RAIL_DATA.appenzell, RAIL_DATA.appenzellKind),
-    ];
-    // Mitte, Fahrtrichtung und Querrichtung an einer Stelle
-    function spot(L, s) {
-      s = Math.max(0, Math.min(L.n - 1.001, s));
-      let i = Math.floor(s),
-        f = s - i;
-      return [
-        L.x[i] + (L.x[i + 1] - L.x[i]) * f,
-        L.y[i] + (L.y[i + 1] - L.y[i]) * f,
-        L.z[i] + (L.z[i + 1] - L.z[i]) * f,
-      ];
-    }
-    const along = (L, i) => {
-      let a = Math.max(0, i - 1),
-        b = Math.min(L.n - 1, i + 1),
-        u = L.x[b] - L.x[a],
-        w = L.z[b] - L.z[a],
-        l = hypot(u, w) || 1;
-      return [u / l, w / l];
-    };
-    const beside = (L, i, o, h = 0) => {
-      let [u, w] = along(L, i);
-      return [L.x[i] - w * o, L.y[i] + h, L.z[i] + u * o];
-    };
-    function nearest(L, X, Z, a = 0, b = L.n - 1) {
-      let best = a,
-        m = 1e9;
-      for (let i = a; i <= b; i++) {
-        let d = (L.x[i] - X) ** 2 + (L.z[i] - Z) ** 2;
-        if (d < m) {
-          m = d;
-          best = i;
-        }
-      }
-      return best;
-    }
-    // Am Ende der schon gezeichneten Gleise (old-town/market.js) ohne Versatz anschliessen
-    for (let [L, X, Z] of [
-      [LINES[0], 202.7, 9.9],
-      [LINES[0], -337.6, -109],
-      [LINES[1], 209, -6.7],
-      [LINES[1], -339.3, -111.3],
-    ]) {
-      let i = nearest(L, X, Z),
-        [u, w] = along(L, i),
-        o = (Z - L.z[i]) * u - (X - L.x[i]) * w;
-      if (Math.abs(o) < 0.6)
-        for (let k = -25; k < 26; k++) {
-          let j = i + k,
-            f = o * (1 - Math.abs(k) / 26) ** 2 * (1 + (2 * Math.abs(k)) / 26);
-          L.x[j] -= w * f;
-          L.z[j] += u * f;
-        }
-    }
-    // In der Altstadt gilt deren Gelände
-    for (let L of LINES)
-      for (let i = 0; i < L.n; i++) if (inCore(L.x[i], L.z[i])) L.y[i] = game.ground(L.x[i], L.z[i]);
-    // Gleiche Stelle auf dem anderen Gleis; wo beide zusammenfallen, ist die Strecke einspurig
-    const [EAST, WEST] = LINES,
-      twin = new Int32Array(EAST.n),
-      single = [new Uint8Array(EAST.n), new Uint8Array(WEST.n)];
-    for (let i = 0, j = WEST.n - 1; i < EAST.n; i++) {
-      let d = (k) => (WEST.x[k] - EAST.x[i]) ** 2 + (WEST.z[k] - EAST.z[i]) ** 2,
-        b = j;
-      for (let k = Math.max(0, j - 8); k <= Math.min(WEST.n - 1, j + 3); k++) if (d(k) < d(b)) b = k;
-      twin[i] = j = b;
-      if (d(b) < 0.8) single[0][i] = single[1][b] = 1;
-    }
-    for (let i = 1; i < WEST.n - 1; i++) if (single[1][i - 1] && single[1][i + 1]) single[1][i] = 1;
-    // Einspurige Abschnitte: [von,bis] je Richtung
-    const SINGLES = [];
-    for (let i = 0, a = -1; i <= EAST.n; i++) {
-      let on = i < EAST.n && single[0][i];
-      if (on && a < 0) a = i;
-      if (!on && a >= 0) {
-        if (i - a > 25)
-          SINGLES.push([
-            [a, i - 1],
-            [twin[i - 1], twin[a]],
-          ]);
-        a = -1;
-      }
-    }
-    // Raster: welche Stelle welches Gleises liegt hier? Zellen von 2 m, seitlich bis 2.4 m
-    const CELLS = [new Map(), new Map()],
-      cell = (X, Z) => Math.floor((X + 7000) / 2) * 8192 + Math.floor((Z + 3000) / 2);
-    LINES.forEach((L, d) => {
-      let m = CELLS[d],
-        far = new Map();
-      for (let i = 0; i < L.n; i++) {
-        if (L.kind[i] == 3) continue;
-        for (let a = -2; a < 3; a++)
-          for (let b = -2; b < 3; b++) {
-            let X = (Math.floor((L.x[i] + 7000) / 2) + a) * 2 - 6999,
-              Z = (Math.floor((L.z[i] + 3000) / 2) + b) * 2 - 2999,
-              l = hypot(X - L.x[i], Z - L.z[i]),
-              k = cell(X, Z);
-            if (l < 2.6 && !(far.get(k) <= l)) {
-              far.set(k, l);
-              m.set(k, i);
-            }
-          }
-      }
-    });
-    // Für Laternen, parkierte Autos und Bäume: steht hier das Gleis?
-    onRails = (X, Z) => CELLS[0].has(cell(X, Z)) || CELLS[1].has(cell(X, Z));
+    const net = createRailNetwork(content.rail, { isInTown: inCore, groundAt: (x, z) => game.ground(x, z) });
+    // The drawing code below still reads the tracks with the old field names
+    const LINES = net.tracks.map((track) => ({ ...track, n: track.count })),
+      [EAST, WEST] = LINES,
+      { twin, single } = net.pair,
+      SINGLES = net.sections,
+      CELLS = net.cells,
+      cell = cellKey,
+      spot = trackSpot,
+      along = trackAlong,
+      beside = trackBeside,
+      nearest = (L, X, Z, a, b) => nearestIndex(L, { x: X, z: Z }, a, b);
+    onRails = net.isOnRails;
 
     // ---------- Fahrplan ----------
-    const STOPS = RAIL_DATA.stops.map(([name, X, Z, outer, kind]) => ({
-      name,
-      outer,
-      kind,
-      at: LINES.map((L) => nearest(L, X, Z)),
-    }));
-    let PERIOD = 360;
-    const PUSH = 0.95; // Anfahren und Bremsen in m/s²
-    const PLAN = LINES.map((L, d) => {
-      let n = L.n,
-        top = new Float32Array(n),
-        v = new Float32Array(n);
-      for (let i = 0; i < n; i++) {
-        let X = L.x[i],
-          Z = L.z[i],
-          k = L.kind[i],
-          m = k == 3 ? 20 : k ? 16.5 : hypot(X + 21, Z + 214) < 95 ? 6.5 : X < -530 ? 6 : 11.5,
-          [a, b] = along(L, Math.max(1, i - 4)),
-          [c, e] = along(L, Math.min(n - 2, i + 4)),
-          turn = Math.abs(atan2(a * e - b * c, a * c + b * e)) / 8;
-        top[i] = Math.min(m, Math.sqrt(1.15 / Math.max(turn, 1e-4)));
-      }
-      // Das Tempo gilt, bis der ganze Zug vorbei ist
-      for (let i = 0; i < n; i++) {
-        let m = 99;
-        for (let j = Math.max(0, i - 52); j <= i; j += 2) m = Math.min(m, top[j]);
-        v[i] = m;
-      }
-      let halts = STOPS.map((h) => ({ h, s: Math.round(h.at[d] + LEN / 2) })).sort((a, b) => a.s - b.s);
-      for (let h of halts) v[h.s] = 0;
-      for (let i = 1; i < n; i++) v[i] = Math.min(v[i], Math.sqrt(v[i - 1] ** 2 + 2 * PUSH));
-      for (let i = n - 2; i >= 0; i--) v[i] = Math.min(v[i], Math.sqrt(v[i + 1] ** 2 + 2 * PUSH));
-      return { v, halts, arrive: new Float32Array(n), leave: new Float32Array(n) };
-    });
-    function timetable(extra) {
-      PLAN.forEach((p, d) => {
-        let t = 0,
-          n = LINES[d].n;
-        for (let i = 0; i < n; i++) {
-          if (i) t += 2 / (p.v[i - 1] + p.v[i]);
-          p.arrive[i] = t;
-          let h = p.halts.find((h) => h.s == i);
-          if (h) t += DWELL + (extra[h.h.name] || 0);
-          p.leave[i] = t;
-        }
-        p.total = t;
-      });
-    }
-    // Kreuzen nur, wo zwei Gleise liegen: bei Liebegg, im Güterbahnhof, in der Stadt und in Notkersegg. Der Takt folgt aus der Fahrzeit durch den Ruckhaldetunnel (Liebegg bis Güterbahnhof), der Aufenthalt in St. Gallen gleicht den Rest aus
-    const meetAt = (d, i) => {
-        let p = PLAN[d],
-          s = Math.min(LINES[d].n - 1, Math.round(i + LEN / 2)),
-          h = p.halts.find((h) => Math.abs(h.s - s) < 8);
-        if (h) s = h.s;
-        return (p.arrive[s] + p.leave[s]) / 2;
+    const STOPS = net.stops.map((stop, i) => ({
+        name: stop.name,
+        outer: content.rail.stops[i].outer,
+        kind: content.rail.stops[i].kind,
+        at: stop.at,
+      })),
+      PERIOD = net.schedule.period,
+      START = net.schedule.start,
+      pause = net.schedule.pauses,
+      halted = new Map(),
+      // Stops in the old shape: h is the stop, s the point where the tail stands
+      oldHalt = (halt) => {
+        if (!halt) return null;
+        if (!halted.has(halt))
+          halted.set(halt, { h: STOPS.find((h) => h.name == halt.stop.name), s: halt.at });
+        return halted.get(halt);
       },
-      apart = (i) => meetAt(0, i) - meetAt(1, twin[i]);
-    const passing = [nearest(EAST, -610, 1822), STOPS[2].at[0], STOPS.at(-1).at[0]],
-      rest = (a, b) => {
-        let d = (apart(b) - apart(a)) % PERIOD;
-        return ((PERIOD - d) % PERIOD) / 2;
-      };
-    timetable({});
-    PERIOD = apart(passing[1]) - apart(passing[0]);
-    const pause = {};
-    pause['St. Gallen'] = rest(passing[1], passing[2]);
-    timetable(pause);
-    const START = [0, ((apart(passing[0]) % PERIOD) + PERIOD) % PERIOD];
+      PLAN = net.schedule.plans.map((plan) => ({
+        v: plan.speed,
+        halts: plan.halts.map(oldHalt),
+        arrive: plan.arrive,
+        leave: plan.leave,
+        total: plan.total,
+      })),
+      scratch = { at: 0, speed: 0, halt: null, rest: 0 };
     // Stelle und Tempo zu einer Fahrzeit
     function atTime(d, tau, o) {
-      let p = PLAN[d],
-        lo = 0,
-        hi = LINES[d].n - 1;
-      while (lo < hi) {
-        let m = (lo + hi + 1) >> 1;
-        if (p.arrive[m] <= tau) lo = m;
-        else hi = m - 1;
-      }
-      if (tau < p.leave[lo] || lo >= LINES[d].n - 1) {
-        o.s = lo;
-        o.v = 0;
-        o.halt = p.halts.find((h) => h.s == lo) || null;
-        o.rest = p.leave[lo] - tau;
-        return;
-      }
-      let t = tau - p.leave[lo],
-        a = p.v[lo],
-        b = p.v[lo + 1],
-        k = (b * b - a * a) / 2;
-      o.s = Math.min(lo + 1, lo + a * t + (k * t * t) / 2);
-      o.v = a + k * t;
-      o.halt = null;
-      o.rest = 0;
+      tripState(net.schedule.plans[d], tau, scratch);
+      o.s = scratch.at;
+      o.v = scratch.speed;
+      o.halt = oldHalt(scratch.halt);
+      o.rest = scratch.rest;
     }
 
     // ---------- Züge ----------
-    const NAMES = [
-      'Waldegg',
-      'Solitüde',
-      'Ebenalp',
-      'Hoher Kasten',
-      'Dreilinden',
-      'Kronberg',
-      'Säntis',
-      'Hohe Buche',
-      'Vögelinsegg',
-      'Gäbris',
-      'Fähnern',
-    ];
-    const RED = 0xdb1f26,
-      DEEP = 0xb5161d,
-      BLACK = 0x14191d,
-      GREY = 0xd9dddd,
-      YELLOW = 0xf4c316,
-      SEC = [
-        [0.34, 1.12],
-        [0.5, 1.19],
-        [1.3, HALF],
-        [2.62, HALF],
-        [2.78, 1.19],
-        [3.2, 1.09],
-        [3.42, 0.86],
-        [3.5, 0.3],
-      ];
-    const wide = (y) => {
-      let i = 1;
-      while (i < SEC.length - 1 && SEC[i][0] < y) i++;
-      let [a, u] = SEC[i - 1],
-        [b, w] = SEC[i];
-      return u + (w - u) * Math.max(0, Math.min(1, (y - a) / (b - a)));
-    };
-    // Wagenteile: Länge, Achsen ab Teilmitte, Türen und Fenster von vorne [von,bis]; 0 Kopf, 1 kurzer Mittelteil, 2 Teil vor der Zugmitte
-    const PARTS = [
-      {
-        len: 11.28,
-        axles: [-2.75, -0.85],
-        door: 7.43,
-        wins: [
-          [2.5, 3.5],
-          [3.65, 5.05],
-          [5.15, 6.5],
-          [8.4, 9.75],
-          [9.85, 11.1],
-        ],
-      },
-      {
-        len: 3.77,
-        axles: [-0.95, 0.95],
-        wins: [
-          [0.12, 1.85],
-          [1.95, 3.65],
-        ],
-      },
-      {
-        len: 9.36,
-        axles: [1.49, 3.39],
-        door: 3.05,
-        wins: [
-          [0.15, 2.1],
-          [4, 5.6],
-          [5.7, 7.3],
-          [7.4, 9.2],
-        ],
-      },
-    ];
-    // Front: Rücklage der Scheibe nach Höhe, Rundung im Grundriss
-    const NOSE = [
-        [0.34, 0.3],
-        [0.55, 0.08],
-        [0.98, 0],
-        [1.16, 0.22],
-        [1.6, 0.42],
-        [2.2, 0.68],
-        [2.78, 0.95],
-        [3.2, 1.16],
-        [3.42, 1.4],
-      ],
-      PLAN_X = [
-        [1, 1.15],
-        [0.985, 0.62],
-        [0.9, 0.24],
-        [0.6, 0.05],
-        [0.25, 0],
-        [-0.25, 0],
-        [-0.6, 0.05],
-        [-0.9, 0.24],
-        [-0.985, 0.62],
-        [-1, 1.15],
-      ];
-    const setBack = (y) => {
-      let i = 1;
-      while (i < NOSE.length - 1 && NOSE[i][0] < y) i++;
-      let [a, u] = NOSE[i - 1],
-        [b, w] = NOSE[i];
-      return u + ((w - u) * (y - a)) / (b - a);
-    };
+    const NAMES = service.unitNames;
     const shapes = {},
       clear = new T.MeshStandardMaterial({
         color: 0x26343c,
@@ -384,267 +118,23 @@ export function setup() {
       FAR = DETAIL.big ? 90 : 0;
     function carShape(part, tail, yellow) {
       return (shapes[part + '|' + tail + yellow] ||= (() => {
-        let P = PARTS[part],
-          b = bodywork(),
-          g = bodywork(),
-          hl = P.len / 2,
-          at = (d) => d - hl,
-          zs = part ? -hl : at(2.35);
-        let strip = (c, y, Y, z, Z, o = 0, only = 0, q = b) =>
-          q.side(
-            c,
-            [
-              [z, y, wide(y) + o],
-              [z, Y, wide(Y) + o],
-              [Z, Y, wide(Y) + o],
-              [Z, y, wide(y) + o],
-            ],
-            only,
-          );
-        strip(DEEP, 0.34, 0.5, zs, hl);
-        strip(RED, 0.5, 1.3, zs, hl);
-        strip(0xf2f2ee, 2.62, 2.78, zs, hl);
-        if (yellow) strip(YELLOW, 2.63, 2.77, zs, hl, 0.006);
-        strip(RED, 2.78, 3.2, zs, hl);
-        strip(RED, 3.2, 3.42, zs, hl);
-        strip(DEEP, 3.42, 3.5, zs, hl);
-        b.flat(0xa81a20, [-0.3, 3.5, zs], [0.3, 3.5, zs], [0.3, 3.5, hl], [-0.3, 3.5, hl]);
-        // Fensterband: schwarze Pfosten, dazwischen Glas
-        let holes = [...P.wins];
-        if (P.door) holes.push([P.door - 0.8, P.door + 0.8]);
-        holes.sort((a, c) => a[0] - c[0]);
-        let from = part ? 0 : 2.35;
-        for (let [a, c] of [...holes, [P.len, P.len]]) {
-          if (a > from) strip(BLACK, 1.3, 2.62, at(from), at(a));
-          from = c;
-        }
-        for (let [a, c] of P.wins) {
-          strip(0xffffff, 1.3, 2.62, at(a), at(c), -0.01, 0, g);
-          strip(BLACK, 1.3, 1.38, at(a), at(c), 0.004);
-          strip(BLACK, 2.5, 2.62, at(a), at(c), 0.004);
-        }
-        // Türen: zwei hellgraue Flügel mit hohem Glas
-        if (P.door)
-          for (let e of [-0.4, 0.4]) {
-            let z = at(P.door) + e;
-            strip(GREY, 0.42, 0.62, z - 0.385, z + 0.385, 0.012);
-            strip(GREY, 2.5, 2.6, z - 0.385, z + 0.385, 0.012);
-            for (let k of [-0.33, 0.33]) strip(GREY, 0.42, 2.6, z + k - 0.06, z + k + 0.06, 0.012);
-            strip(0xffffff, 0.62, 2.5, z - 0.3, z + 0.3, 0.004, 0, g);
-          }
-        // Innenraum: Boden, Decke mit Licht, Sitze
-        b.block(0x5a5d60, 0, 0.4, (zs + hl) / 2, 2.2, 0.06, hl - zs);
-        b.block(0xe9e6da, 0, 2.66, (zs + hl) / 2, 2, 0.05, hl - zs);
-        if (DETAIL.big)
-          for (let d = part ? 0.7 : 3.6; d < P.len - 0.4; d += 0.92)
-            if (!P.door || Math.abs(d - P.door) > 1.25)
-              for (let s of [-1, 1]) {
-                b.block(0x3f4a58, s * 0.72, 0.98, at(d), 0.78, 0.12, 0.46);
-                b.block(0x3f4a58, s * 0.72, 1.36, at(d) + 0.24, 0.78, 0.78, 0.1);
-                b.block(0xb5232a, s * 0.72, 1.72, at(d) + 0.24, 0.7, 0.12, 0.12);
-              }
-        // Dach: Geräte unter hellen Hauben
-        if (part == 1) b.block(0xc9cccc, 0, 3.58, 0, 1.5, 0.2, 2.4);
-        else {
-          b.block(0xc9cccc, 0, 3.6, part ? -0.6 : 1.6, 1.6, 0.24, part ? 4.6 : 3.4);
-          b.block(0x6e7476, 0, 3.66, part ? 3 : -1.2, 1.3, 0.3, 1.3);
-          for (let i = 0; i < 4; i++)
-            b.block(0x2c3033, 0, 3.73, (part ? -0.6 : 1.6) + (i - 1.5) * 0.7, 1.2, 0.02, 0.4);
-        }
-        // Drehgestell und Räder
-        let mid = (P.axles[0] + P.axles[1]) / 2;
-        b.pair(0x23272a, 1.09, 0.42, mid, 0.24, 0.26, 2.5);
-        b.block(0x23272a, 0, 0.36, mid, 1.7, 0.3, 2.3);
-        b.wheels(0.66, 0.33, P.axles, 0.14);
-        b.pair(DEEP, 1.19, 0.6, mid, 0.03, 0.1, 2.9);
-        // Übergang: dunkler Rahmen an den Enden
-        for (let z of part ? [-hl, hl] : [hl])
-          b.flat(BLACK, [-1.15, 0.4, z], [1.15, 0.4, z], [1.05, 3.3, z], [-1.05, 3.3, z]);
-        if (!part) {
-          let pt = (i, k) => {
-            let y = NOSE[i][0],
-              [f, d] = PLAN_X[k];
-            return [f * (wide(y) - (i < 1 ? 0.05 : 0)), y, -hl + NOSE[i][1] + d * (1 + i * 0.02)];
-          };
-          for (let i = 0; i < NOSE.length - 1; i++) {
-            let y = NOSE[i][0];
-            for (let k = 0; k < PLAN_X.length - 1; k++) {
-              let edge = k < 1 || k > 7,
-                c =
-                  y < 0.98
-                    ? y < 0.5
-                      ? DEEP
-                      : RED
-                    : y >= 3.2
-                      ? edge
-                        ? RED
-                        : BLACK
-                      : y < 1.16 || edge || k < 2 || k > 6
-                        ? BLACK
-                        : 0x2b3a43;
-              b.flat(c, pt(i, k), pt(i, k + 1), pt(i + 1, k + 1), pt(i + 1, k));
-            }
-            // Seite zwischen Front und erstem Fenster
-            for (let [k, s] of [
-              [0, 1],
-              [9, -1],
-            ]) {
-              let A = pt(i, k),
-                B = pt(i + 1, k),
-                c = y < 1.16 ? (y < 0.5 ? DEEP : RED) : y < 2.78 ? BLACK : RED;
-              b.flat(c, A, B, [s * wide(B[1]), B[1], zs], [s * wide(A[1]), A[1], zs]);
-            }
-          }
-          b.flat(RED, pt(8, 0), pt(8, 9), [-wide(3.42), 3.42, zs], [wide(3.42), 3.42, zs]);
-          b.block(0x2c3033, 0, 0.3, -hl + 0.55, 1.9, 0.16, 0.5);
-          // Lüftungsschlitze, Scheibenwischer, Lichter
-          for (let i = 0; i < 4; i++)
-            strip(0x5a0d12, 2.9 + i * 0.08, 2.93 + i * 0.08, at(1.75), at(2.6), 0.006);
-          b.block(0x0a0c0d, 0.2, 1.5, -hl + 0.33, 0.9, 0.03, 0.03, 0);
-          for (let s of [-1, 1]) {
-            let z = (y) => -hl + setBack(y) + 0.05;
-            if (tail) {
-              b.block(0xe01b12, s * 0.86, 1.08, z(1.08) + 0.08, 0.26, 0.1, 0.1);
-              b.block(0xe01b12, s * 0.3, 3.06, z(3.06) - 0.06, 0.1, 0.06, 0.06);
-            } else {
-              b.block(LAMP, s * 0.86, 1.08, z(1.08) + 0.08, 0.2, 0.1, 0.1);
-              b.block(LAMP, s * 0.6, 1.07, z(1.07), 0.14, 0.08, 0.08);
-            }
-          }
-          if (!tail) b.block(LAMP, 0, 3.3, -hl + 1.2, 0.14, 0.08, 0.08);
-          // Stromabnehmer: vorne oben, hinten abgelegt
-          let z0 = at(3.3),
-            arm = (y, z, Y, Z) => {
-              for (let s of [-1, 1]) {
-                let w = 0.035;
-                b.flat(
-                  0x26292b,
-                  [s * 0.28 - w, y, z],
-                  [s * 0.28 + w, y, z],
-                  [s * 0.1 + w, Y, Z],
-                  [s * 0.1 - w, Y, Z],
-                );
-                b.flat(
-                  0x26292b,
-                  [s * 0.28, y - w, z],
-                  [s * 0.28, y + w, z],
-                  [s * 0.1, Y + w, Z],
-                  [s * 0.1, Y - w, Z],
-                );
-              }
-            };
-          b.block(0x3a3f42, 0, 3.62, z0, 1.2, 0.12, 1.1);
-          if (tail)
-            (arm(3.72, z0 + 0.5, 3.86, z0 - 1),
-              arm(3.86, z0 - 1, 3.92, z0 + 0.3),
-              b.block(0x26292b, 0, 3.95, z0 + 0.35, 1.5, 0.05, 0.3));
-          else
-            (arm(3.7, z0 - 0.4, 4.6, z0 + 1),
-              arm(4.6, z0 + 1, WIRE - 0.06, z0 - 0.1),
-              b.block(0x26292b, 0, WIRE - 0.05, z0 - 0.1, 1.5, 0.05, 0.07),
-              b.block(0x26292b, 0, WIRE - 0.05, z0 + 0.2, 1.5, 0.05, 0.07));
-        }
+        let b = bodywork(),
+          g = bodywork();
+        drawCar({ part, tail, yellow, detailed: DETAIL.big, lamp: LAMP }, b, g);
         return { body: b.done(), glass: g.done() };
       })());
     }
     // Offene Türen: dunkler Eingang, Flügel zur Seite geschoben
     function doorShape(part, s) {
       return (shapes['door' + part + s] ||= (() => {
-        let b = bodywork(),
-          z = PARTS[part].door - PARTS[part].len / 2,
-          q = (c, y, Y, a, e, o) =>
-            b.side(
-              c,
-              [
-                [a, y, wide(y) + o],
-                [a, Y, wide(Y) + o],
-                [e, Y, wide(Y) + o],
-                [e, y, wide(y) + o],
-              ],
-              s,
-            );
-        q(0x2a2f33, 0.42, 2.6, z - 0.78, z + 0.78, 0.02);
-        q(0xfff0cf, 2.42, 2.56, z - 0.7, z + 0.7, 0.024);
-        q(0x6b6e70, 0.42, 0.52, z - 0.78, z + 0.78, 0.03);
-        for (let e of [-1.14, 1.14]) {
-          q(GREY, 0.44, 2.58, z + e - 0.38, z + e + 0.38, 0.05);
-          q(0x2a363e, 0.64, 2.48, z + e - 0.28, z + e + 0.28, 0.056);
-        }
+        let b = bodywork();
+        drawOpenDoor(part, s, b, GREY);
         return b.done();
       })());
     }
-    // Schriften: [Ecken, Ausschnitt] auf einer Bildtafel je Zug
-    const FRONT = [0, 0, 700, 128],
-      MARK = [768, 0, 1024, 128],
-      LOGO = [0, 130, 768, 254],
-      SIDE = [0, 258, 512, 382],
-      NAME = [512, 258, 1024, 382],
-      NUMS = [
-        [0, 390, 200, 510],
-        [256, 390, 456, 510],
-      ];
-    function textShape(list) {
-      let p = [],
-        u = [];
-      for (let [a, b, c, d, [l, t, r, o]] of list)
-        for (let [q, s, e] of [
-          [a, l, o],
-          [b, r, o],
-          [c, r, t],
-          [a, l, o],
-          [c, r, t],
-          [d, l, t],
-        ]) {
-          p.push(...q);
-          u.push(s / 1024, 1 - e / 512);
-        }
-      let g = new T.BufferGeometry();
-      g.setAttribute('position', new T.Float32BufferAttribute(p, 3));
-      g.setAttribute('uv', new T.Float32BufferAttribute(u, 2));
-      g.computeVertexNormals();
-      return g;
-    }
+    const textShape = (list) => createCards(list);
     function signShape(part, yellow) {
-      return (shapes['sign' + part + yellow] ||= (() => {
-        let hl = PARTS[part].len / 2,
-          out = [],
-          side = (s, d, y, l, h, uv, e = 0.016) => {
-            let z = d - hl,
-              a = z + (s * l) / 2,
-              b = z - (s * l) / 2,
-              lo = y - h / 2,
-              hi = y + h / 2;
-            out.push([
-              [s * (wide(lo) + e), lo, a],
-              [s * (wide(lo) + e), lo, b],
-              [s * (wide(hi) + e), hi, b],
-              [s * (wide(hi) + e), hi, a],
-              uv,
-            ]);
-          };
-        let front = (w, lo, hi, uv, X = 0) => {
-          let z = (y) => -hl + setBack(y) - 0.03;
-          out.push([
-            [X + w / 2, lo, z(lo)],
-            [X - w / 2, lo, z(lo)],
-            [X - w / 2, hi, z(hi)],
-            [X + w / 2, hi, z(hi)],
-            uv,
-          ]);
-        };
-        if (part == 1) for (let s of [-1, 1]) side(s, 2.8, 2.34, 1.15, 0.28, SIDE);
-        else
-          for (let s of [-1, 1]) {
-            side(s, part ? 7 : 5.1, 1, 2.5, 0.4, LOGO);
-            if (!part) side(s, 2.35, 0.98, 0.95, 0.23, NAME);
-          }
-        if (!part) {
-          front(1.35, 2.84, 3.1, FRONT);
-          front(0.58, 0.62, 0.9, MARK);
-          front(0.34, 0.74, 0.94, NUMS[+yellow], 0.74);
-        }
-        return textShape(out);
-      })());
+      return (shapes['sign' + part + yellow] ||= createTrainSigns(part, yellow));
     }
     function paint(m, r) {
       let g = m.sign.map.image.getContext('2d'),
@@ -790,9 +280,9 @@ export function setup() {
         c.glass.geometry = s.glass;
         c.text.geometry = signShape(c.part, y);
       });
-      m.lead.type.name = r.ref + ' nach ' + r.dest;
+      m.lead.type.name = said(r);
       m.lead.line = {
-        L: { colour: r.ref == 'S21' ? '#089690' : '#b41d8e', stops: r.stops },
+        L: { colour: r.colour, stops: r.stops },
         ref: r.ref,
         dest: r.dest,
         s: 0,
@@ -906,8 +396,7 @@ export function setup() {
     let clock = (Date.now() / 1000) % 86400,
       spawnNext = 0;
     function addRun(d, k, tau) {
-      let n = ((k % 22) + 22) % 22,
-        long = n % 2 == 0,
+      let identity = tripIdentity(service, d, k),
         r = {
           key: d + '|' + k,
           dir: d,
@@ -924,9 +413,10 @@ export function setup() {
           block: 0,
           foe: null,
           late: 0,
-          ref: long ? 'S21' : 'S22',
-          dest: d ? (long ? 'Appenzell' : 'Teufen AR') : 'Trogen',
-          unit: (n * 3 + d * 5) % 11,
+          ref: identity.ref,
+          dest: identity.destination,
+          colour: identity.colour,
+          unit: identity.unit,
         };
       r.stops = PLAN[d].halts.map((h) => ({ name: h.h.name, s: h.s }));
       atTime(d, tau, r);
@@ -1181,28 +671,17 @@ export function setup() {
       railSound();
     };
     // Perronseite in Fahrtrichtung: 1 rechts, -1 links; bei Mittel- und Einzelperron nach Plan
-    const SIDES = { Riethüsli: [-1, 1], Birnbäumen: [-1, 1], Notkersegg: [-1, 1] };
-    const sideOf = (r) => {
-      let h = r.halt?.h;
-      return h ? (SIDES[h.name] || [1, 1])[r.dir] : 1;
-    };
+    const sideOf = (r) => (r.halt ? platformSide(service, r.halt.h.name, r.dir) : 1);
     // Für den Strassenverkehr (freeAhead in traffic.js): kommt auf dem Gleis bei (X,Z) gleich ein Zug? Wer schon darauf steht, fährt weg
-    railAhead = (ve, X, Z) => {
-      for (let r of near) {
-        let i = CELLS[r.dir].get(cell(X, Z));
-        if (i === undefined || LINES[r.dir].kind[i] == 2) continue;
-        let reach = r.halt ? (r.rest > 6 ? 3 : 14) : r.v * 3.5 + 10;
-        if (i < r.s - 1 || i > r.s + reach) continue;
-        let j = CELLS[r.dir].get(cell(ve.x, ve.z)),
-          s = sin(ve.a) * ve.type.hl,
-          c = cos(ve.a) * ve.type.hl,
-          k = CELLS[r.dir].get(cell(ve.x + s, ve.z - c)),
-          l = CELLS[r.dir].get(cell(ve.x - s, ve.z + c));
-        if (j > r.s - 1 || k > r.s - 1 || l > r.s - 1) continue;
-        return true;
-      }
-      return false;
-    };
+    railAhead = (ve, X, Z) =>
+      near.length > 0 &&
+      isTrainComing(
+        near.map((r) => ({ direction: r.dir, at: r.s, speed: r.v, isHalting: !!r.halt, rest: r.rest })),
+        net.tracks,
+        (d, x, z) => CELLS[d].get(cell(x, z)),
+        { x: X, z: Z },
+        { x: ve.x, z: ve.z, heading: ve.a, halfLength: ve.type.hl },
+      );
 
     // ---------- Mitfahren ----------
     let inside = false;
@@ -1220,16 +699,12 @@ export function setup() {
         let ve = nearVehicle();
         return ve?.rail ? ve : null;
       };
-    const LAST = ['Notkersegg', 'Lustmühle']; // danach endet die Karte
     game.boardBus = (ve) => {
       if (!ve.rail) return bus.board(ve);
       let r = ve.rail.run;
-      if (r.v > 0.4) {
-        say('Der Zug fährt gerade. An der Haltestelle einsteigen.');
-        return;
-      }
-      if (r.halt?.h.name == LAST[r.dir]) {
-        say('Hier endet die Fahrt, bitte den Gegenzug nehmen.');
+      let no = boardingRefusal(service, { speed: r.v, direction: r.dir, stopName: r.halt?.h.name });
+      if (no) {
+        say(service.texts[no == 'moving' ? 'moving' : 'lastStop']);
         return;
       }
       game.passenger = game.ride = ve;
@@ -1242,7 +717,7 @@ export function setup() {
       game.carLook = 0;
       game.pitch = -0.3;
       carry();
-      say(r.ref + ' nach ' + r.dest);
+      say(said(r));
       if (typeof sfxDoor == 'function') sfxDoor();
     };
     game.askOff = () => {
@@ -1252,7 +727,7 @@ export function setup() {
       if (r.v < 0.2 && (r.halt || r.block > 3)) stepOff();
       else {
         ve.off = !ve.off;
-        say(ve.off ? 'Der Zug hält an der nächsten Haltestelle' : 'Weiterfahren');
+        say(ve.off ? service.texts.offNext : service.texts.carryOn);
       }
     };
     game.rideAlong = (dt) => {
@@ -1271,7 +746,7 @@ export function setup() {
       game.z = q.z;
       game.a = ve.a;
       game.v = r.v;
-      if (r.halt && (ve.off || r.halt.h.name == LAST[r.dir])) stepOff();
+      if (r.halt && (ve.off || isLastStop(service, r.dir, r.halt.h.name))) stepOff();
     }
     function stepOff() {
       let ve = game.passenger,
@@ -1279,7 +754,7 @@ export function setup() {
         r = m.run,
         e = sideOf(r),
         out = null,
-        last = r.halt?.h.name == LAST[r.dir];
+        last = isLastStop(service, r.dir, r.halt?.h.name);
       // Der Reihe nach vor die Türen treten, zuerst auf der Perronseite
       for (let s of [e, -e])
         for (let o of [1.95, 2.6])
@@ -1299,7 +774,7 @@ export function setup() {
         out = [p[0], p[2], e];
       }
       if (!out) {
-        say('Hier ist kein Platz zum Aussteigen');
+        say(service.texts.noRoom);
         ve.off = true;
         return;
       }
@@ -1313,7 +788,7 @@ export function setup() {
       game.pitch = 0;
       game.busInside = false;
       game.keys = {};
-      say(last ? 'Endstation dieser Karte, bitte aussteigen' : 'Ausgestiegen');
+      say(last ? service.texts.mapEnd : service.texts.left);
       if (typeof sfxDoor == 'function') sfxDoor();
     }
     game.secondRide = () => {
@@ -1554,7 +1029,7 @@ export function setup() {
     });
     const cross = LINES.map((L) => {
       let o = new Uint8Array(L.n);
-      for (let [X, Z] of RAIL_DATA.crossings) {
+      for (let [X, Z] of content.rail.crossings) {
         let i = nearest(L, X, Z);
         if (hypot(L.x[i] - X, L.z[i] - Z) < 7)
           for (let k = -3; k < 4; k++) if (L.kind[i + k] == 1) o[i + k] = 1;
@@ -1849,7 +1324,7 @@ export function setup() {
       }
       for (let h of platforms) if (h.key == (t ? t.key : 'core')) drawPlatform(h, P, H, group, mast);
       if (t) for (let m of MOUTHS) if (tileKey(EAST.x[m[0]], EAST.z[m[0]]) == t.key) drawMouth(m, P, group);
-      if (t) for (let [X, Z] of RAIL_DATA.crossings) if (tileKey(X, Z) == t.key) drawCross(X, Z, P, mast);
+      if (t) for (let [X, Z] of content.rail.crossings) if (tileKey(X, Z) == t.key) drawCross(X, Z, P, mast);
       P.mesh(iron, group);
       F.mesh(inlay, group);
       return group;
@@ -1881,7 +1356,7 @@ export function setup() {
     for (let h of STOPS)
       if (h.kind)
         for (let d of [0, 1]) {
-          let s = (SIDES[h.name] || [1, 1])[d],
+          let s = platformSide(service, h.name, d),
             L = LINES[d],
             c = h.at[d];
           if (d && single[1][c]) continue;

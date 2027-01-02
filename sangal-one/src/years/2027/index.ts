@@ -10,7 +10,10 @@ import multergasse from '../../content/2027/multergasse.json';
 import mustard from '../../content/2027/mustard.json';
 import neumarkt from '../../content/2027/neumarkt.json';
 import oldTownShops from '../../content/2027/old-town-shops.json';
+import people from '../../content/2027/people.json';
 import phone from '../../content/2027/phone.json';
+import buses from '../../content/2027/buses.json';
+import rail from '../../content/2027/rail.json';
 import scooters from '../../content/2027/scooters.json';
 import spisergasse from '../../content/2027/spisergasse.json';
 import underpasses from '../../content/2027/underpasses.json';
@@ -28,6 +31,7 @@ export const year: CityYear = {
     menus,
     start,
     football,
+    buses,
     multergasse,
     mustard,
     neumarkt,
@@ -37,6 +41,8 @@ export const year: CityYear = {
     sounds,
     oldTownShops,
     spisergasse,
+    people,
+    rail,
     underpasses,
     voices,
   } as unknown as YearContent,

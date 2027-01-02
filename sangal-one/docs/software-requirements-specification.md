@@ -166,11 +166,13 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="nfr-013"></a>NFR-013 | Years kept apart | In 2027 nothing of 1910 exists and in 1910 nothing of 2027: no phone, scooter, car, radio, shop, person, hotspot or start place of the other year. Every year is its own module with its own content, the program never asks for the year. An automatic test per year reports anything that belongs to the other one. | Shall | S-01, S-03 |
 | <a id="nfr-014"></a>NFR-014 | New things easy to add | A shop, sentence, phone contact, stand, vehicle or place can be added by following one short guide per kind: exact files, one complete example, the allowed values. Adrian and Claude write the finished specification with all texts and values, a small local model such as Glimmer 1.5 only builds it. One command checks the result and says in plain words what is wrong and in which file. Requirements, decisions and plans have templates. | Shall | S-03 |
 
-## Proposed changes
+## Changes in detail
 
-Status: **Proposed**. Nothing here is built before Adrian has confirmed it. After that the text moves into the table above.
+Nothing here is built before Adrian has confirmed it. Each one has its own status.
 
 ### <a id="proposed-fr-069"></a>FR-069 Phone always in sight
+
+Status: **Confirmed** by Adrian on 2 January 2027.
 
 Why: everybody should see at once that there is a phone and that it can be used.
 
@@ -184,6 +186,8 @@ Why: everybody should see at once that there is a phone and that it can be used.
 | 6 | It is hidden while the large map or a menu is open. In 1910 it does not exist. | Browser test, test of the years |
 
 ### <a id="proposed-fr-070"></a>FR-070 Play along at Espenmoos
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of [plan-005](plan/plan-005-code-structure.md).
 
 Why: whoever arrives at the pitch should know at once what can be done there, and should need only one button.
 
@@ -201,6 +205,8 @@ Why: whoever arrives at the pitch should know at once what can be done there, an
 
 ### <a id="proposed-fr-082"></a>FR-082 Mission «Probetraining im Espenmoos»
 
+Status: **Confirmed** by Adrian on 2 January 2027. Only point 3, the way to the pitch, is still open. Built after FR-070.
+
 Why: the first mission in the phone, and the pattern for all others. It replaces aiming and holding for power with the one button of FR-070.
 
 | # | Requirement | Checked by |
@@ -217,14 +223,9 @@ Why: the first mission in the phone, and the pattern for all others. It replaces
 
 The other missions of [plan-006](plan/plan-006-missions.md) are not part of this.
 
-### Open questions
+### Decisions
 
-| # | Question | Proposal |
-|---:|---|---|
-| 1 | Is the phone also at the edge while driving? | Yes |
-| 2 | Is shooting really only one button, without aiming by hand and without holding for power? | Yes, the direction of view is enough |
-| 3 | Is the mission there from the start, or only after the mission with Pipo as planned before? | From the start, as the first mission |
-| 4 | Is there a reward for three goals? | Only praise from Barnetta and the tick |
+Adrian confirmed on 2 January 2027: the phone is also at the edge while driving, one button is enough for the shot, the mission is there from the start, and its reward is praise and a tick.
 
 ## Assumptions and open issues
 

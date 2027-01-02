@@ -12,7 +12,10 @@ import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
 import type { StreetHousesContent } from '../content/schemas/houses';
 import type { OldTownShopsContent } from '../content/schemas/old-town-shops';
+import type { PeopleContent } from '../content/schemas/people';
 import type { PhoneContent } from '../content/schemas/phone';
+import type { RailContent } from '../content/schemas/rail';
+import type { BusesContent } from '../content/schemas/buses';
 import type { ScootersContent } from '../content/schemas/scooters';
 
 /**
@@ -46,5 +49,8 @@ export interface YearContent {
   oldTownShops?: OldTownShopsContent;
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
+  people?: PeopleContent;
   phone?: PhoneContent;
+  rail?: RailContent;
+  buses?: BusesContent;
 }

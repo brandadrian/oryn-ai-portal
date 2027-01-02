@@ -32,6 +32,7 @@
     "test:session": "playwright test --config tests/browser/playwright.config.ts session.spec",
     "test:pictures": "playwright test --config tests/browser/playwright.config.ts pictures.spec",
     "test:memory": "playwright test --config tests/browser/playwright.config.ts memory.spec",
+    "test:transit": "playwright test --config tests/browser/playwright.config.ts transit.spec",
     "test:speed": "playwright test --config tests/browser/playwright.config.ts speed.spec"
   },
   "dependencies": {

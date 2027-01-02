@@ -1,4 +1,5 @@
 // Shape of the content files. The build checks every file against its schema, the types are derived from it
+import { buses } from './buses';
 import { controls } from './controls';
 import { credits } from './credits';
 import { football } from './football';
@@ -8,8 +9,10 @@ import { multergasse } from './multergasse';
 import { mustard } from './mustard';
 import { neumarkt } from './neumarkt';
 import { oldTownShops } from './old-town-shops';
+import { people } from './people';
 import { phone } from './phone';
 import { radio } from './radio';
+import { rail } from './rail';
 import { scooters } from './scooters';
 import { sounds } from './sounds';
 import { start } from './start';
@@ -19,6 +22,7 @@ import { voices } from './voices';
 
 export const schemas = {
   'old-town-shops': oldTownShops,
+  buses,
   controls,
   credits,
   football,
@@ -27,8 +31,10 @@ export const schemas = {
   multergasse,
   mustard,
   neumarkt,
+  people,
   phone,
   radio,
+  rail,
   scooters,
   sounds,
   spisergasse: streetHouses,

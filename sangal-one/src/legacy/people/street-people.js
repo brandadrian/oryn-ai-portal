@@ -1,6 +1,14 @@
 // SANGAL ONE · Strassenfiguren: Pipo, der fröhliche Rega-Fan, und der Mann, der nach einem Stutz fragt
 // Beide sind eigene Figuren aus wenigen Netzen, darum laufen sie nicht durch batchCrowd. Ein Netz je Glied, Farben in den Ecken
 import * as T from 'three';
+import {
+  angleBetween,
+  bend,
+  createBodyBuilder,
+  createPartShapes,
+  createPartsBuilder,
+  turnTo,
+} from '../../world/people/figure-builder';
 import { game } from '../core/state.js';
 import { C, PI, S, atan2, cos, cube, hypot, mat, mesh, sin, tex } from '../core/renderer.js';
 import { faces, people, portraitMat, shadow, shirtGeo, sleeves, trousers } from './people.js';
@@ -20,157 +28,14 @@ import { cityTime } from '../core/loop.js';
 export let streetPeople;
 export function setup() {
   {
-    const cloth = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide }),
-      rod = new T.CylinderGeometry(0.5, 0.5, 1, 10),
-      round = new T.SphereGeometry(0.5, 14, 10);
-    // Sammelt Teile [Form, Farbe, Ort, Grösse, Drehung] und verschmilzt sie
-    function parts() {
-      let pos = [],
-        nor = [],
-        col = [],
-        c = new T.Color(),
-        m = new T.Matrix4(),
-        q = new T.Quaternion(),
-        up = new T.Vector3(0, 1, 0);
-      let put = (geo, color, p, s, rot) => {
-        let g = geo.index ? geo.toNonIndexed() : geo.clone();
-        m.compose(new T.Vector3(...p), rot, new T.Vector3(...s));
-        g.applyMatrix4(m);
-        pos.push(...g.attributes.position.array);
-        nor.push(...g.attributes.normal.array);
-        c.set(color);
-        for (let i = g.attributes.position.count; i--;) col.push(c.r, c.g, c.b);
-      };
-      let o = {
-        add(geo, color, x, y, z, w, h, d, rx = 0, ry = 0, rz = 0) {
-          put(geo, color, [x, y, z], [w, h, d], new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)));
-          return o;
-        },
-        // Stab von a nach b
-        bar(color, a, b, w, d = w, geo = rod) {
-          let u = new T.Vector3(...a),
-            v = new T.Vector3(...b).sub(u),
-            l = v.length();
-          put(
-            geo,
-            color,
-            u.addScaledVector(v, 0.5).toArray(),
-            [w, l, d],
-            q.setFromUnitVectors(up, v.normalize()),
-          );
-          return o;
-        },
-        mesh(parent, x = 0, y = 0, z = 0) {
-          let g = new T.BufferGeometry();
-          for (let [k, a] of [
-            ['position', pos],
-            ['normal', nor],
-            ['color', col],
-          ])
-            g.setAttribute(k, new T.Float32BufferAttribute(a, 3));
-          let e = mesh(g, cloth, x, y, z, parent);
-          e.castShadow = false;
-          return e;
-        },
-      };
-      return o;
-    }
-
-    // Menschliche Figur mit Kopf, Ellbogen und Knien. Masse wie bei person() in people.js
-    function body(k) {
-      let group = new T.Group(),
-        torso = parts(),
-        head = new T.Group(),
-        arms = [],
-        legs = [];
-      group.visible = false;
-      S.add(group);
-      torso
-        .add(shirtGeo, k.coat, 0, 0, 0, k.wide || 1.1, 1, 0.88)
-        .add(round, k.pants, 0, 0.887, 0, 0.33, 0.226, 0.245)
-        .add(rod, k.skin, 0, 1.45, 0, 0.118, 0.13, 0.13);
-      k.torso?.(torso);
-      torso.mesh(group);
-      head.position.set(0, 1.47, 0);
-      group.add(head);
-      let h = parts().add(round, k.skin, 0, 0.12, 0.017, 0.202, 0.286, 0.221);
-      for (let s of [-1, 1]) h.add(round, k.skin, s * 0.1, 0.102, 0.012, 0.035, 0.067, 0.04);
-      k.head(h);
-      h.mesh(head);
-      let face = mesh(k.face[0], k.face[1], 0, 0.119, 0.022, head);
-      face.scale.set(0.207, 0.288, 0.229);
-      face.castShadow = false;
-      for (let s of [-1, 1]) {
-        let arm = new T.Group(),
-          elbow = new T.Group(),
-          hip = new T.Group(),
-          knee = new T.Group();
-        group.add(arm, hip);
-        arm.add(elbow);
-        hip.add(knee);
-        arm.position.set(s * 0.218, 1.376, 0);
-        elbow.position.y = -0.27;
-        hip.position.set(s * 0.103, 0.9, 0);
-        knee.position.y = -0.42;
-        let a = parts()
-          .add(round, k.coat, 0, -0.02, 0, 0.127, 0.135, 0.16)
-          .add(sleeves, k.coat, 0, -0.14, 0, 0.122, 0.27, 0.155);
-        k.arm?.(a);
-        a.mesh(arm);
-        a = parts()
-          .add(round, k.coat, 0, 0, 0, 0.118, 0.12, 0.135)
-          .add(sleeves, k.coat, 0, -0.13, 0, 0.106, 0.25, 0.12);
-        k.fore?.(a);
-        a.add(round, k.skin, 0, -0.315, 0.01, 0.078, 0.135, 0.1)
-          .add(round, k.skin, -s * 0.035, -0.295, 0.035, 0.032, 0.085, 0.036)
-          .mesh(elbow);
-        parts().add(trousers, k.pants, 0, -0.195, 0, 0.2, 0.46, 0.222).mesh(hip);
-        parts()
-          .add(round, k.pants, 0, 0, 0, 0.156, 0.156, 0.158)
-          .add(trousers, k.pants, 0, -0.19, 0, 0.158, 0.438, 0.165)
-          .add(round, k.shoe, 0, -0.39, 0.055, 0.142, 0.134, 0.28)
-          .add(round, k.sole || 0xb6b5b2, 0, -0.44, 0.055, 0.145, 0.043, 0.295)
-          .mesh(knee);
-        arms.push({ arm, elbow, s });
-        legs.push({ hip, knee, s });
-      }
-      shadow(group, 1.27, 1.12);
-      // pose: je Arm [Schulter x,z, Ellbogen x,z], Kopf [nicken,drehen]
-      return {
-        group,
-        head,
-        arms,
-        legs,
-        pose: [
-          [0, 0.1, -0.2, 0],
-          [0, 0.1, -0.2, 0],
-          [0, 0],
-        ],
-        stand: {
-          group: {
-            position: group.position,
-            get visible() {
-              return group.visible;
-            },
-          },
-        },
-      };
-    }
-    function bend(f, goal, dt, rate = 9) {
-      let e = Math.min(1, dt * rate);
-      goal.forEach((g, i) => g.forEach((w, j) => (f.pose[i][j] += (w - f.pose[i][j]) * e)));
-      f.arms.forEach(({ arm, elbow, s }, i) => {
-        let [a, b, c, d] = f.pose[i];
-        arm.rotation.set(a, 0, s * b);
-        elbow.rotation.set(c, 0, s * d);
-      });
-      f.head.rotation.set(f.pose[2][0], f.pose[2][1], 0, 'YXZ');
-    }
-    const near = (d, e) => atan2(sin(e - d), cos(e - d));
-    function turnTo(f, yaw, dt, rate = 5) {
-      f.yaw += near(f.yaw, yaw) * Math.min(1, dt * rate);
-      f.group.rotation.y = f.yaw;
-    }
+    const { rod, round } = createPartShapes();
+    const parts = createPartsBuilder(rod);
+    const body = createBodyBuilder(
+      { shirt: shirtGeo, sleeves, trousers, addToScene: (object) => S.add(object), addShadow: shadow },
+      parts,
+      { rod, round },
+    );
+    const near = angleBetween;
     // Blase über dem Kopf: notfalls weicht ein Spruch der Passanten
     function talk(f, text, ms) {
       let b =

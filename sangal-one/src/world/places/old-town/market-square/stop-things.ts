@@ -14,16 +14,6 @@ const MACHINES = [
   [-40.6, -205.4],
   [-2.6, -206.6],
 ] as const;
-const BINS = [
-  [6.6, -208.6],
-  [-46, -206.5],
-  [-48.5, -221.4],
-  [12.8, -224.6],
-  [-62.7, -225.4],
-  [-83.5, -219],
-  [-71, -124.1],
-  [-61, -142.5],
-] as const;
 
 function drawSignPost(
   site: MarketSite,
@@ -111,32 +101,9 @@ function drawMachines(site: MarketSite): void {
   }
 }
 
-/** Displays, ticket machines and litter bins at the stop */
+/** Displays and ticket machines at the stop. The litter bins are in street-things.json */
 export function drawStopThings(site: MarketSite): void {
   const board = createLiveBoard('Marktplatz Bohl', { bus: 'Marktplatz Bohl', train: 'Marktplatz' }).material;
   for (const sign of SIGNS) drawSignPost(site, board, sign);
   drawMachines(site);
-  const { cylinder } = site.bodies;
-  for (const [x, z] of BINS) {
-    const y = site.tools.groundAt(x, z);
-    site.lumps.add(
-      'bohl',
-      cylinder,
-      [
-        [x, y + 0.5, z],
-        [0.44, 1, 0.44],
-      ],
-      0xa9aeb0,
-    );
-    site.lumps.add(
-      'bohl',
-      cylinder,
-      [
-        [x, y + 1.02, z],
-        [0.48, 0.06, 0.48],
-      ],
-      0x6d7375,
-    );
-    site.tools.addObstacle({ x, z }, 0.26);
-  }
 }

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import type { RoadVehicle } from '../../traffic/road-vehicle';
 import { updateBusModels } from './bus-models';
+import { updateCarModel } from './car-models';
 import { drive, type DrivingWorld } from '../../../domain/traffic/driving';
 import {
   besideVehicle,
@@ -69,11 +70,11 @@ export function addVehicle(
   ownGroup?: THREE.Group,
 ): RoadVehicle {
   const type = vehicleType(key);
-  const body = new THREE.Mesh(bodyOf(type), paintwork);
   const group = ownGroup ?? new THREE.Group();
   parts.renderer.S.add(group);
   group.clear();
-  group.add(body);
+  // A cyclist is a figure on a bike, not a body (FR-124)
+  if (!type.pedals) group.add(new THREE.Mesh(bodyOf(type), paintwork));
   parts.people.shadow(group, type.wid * 1.7, type.hl * 2.56);
   const vehicle: RoadVehicle = { type, group, ...place, v: 0, ai: null, left: 0 };
   fleet.push(vehicle);
@@ -133,7 +134,8 @@ export function driveVehicle(dt: number, move: number, turn: number): void {
 /** The vehicle the player drives or could get into */
 export function nearVehicle(): RoadVehicle | null {
   if (game.drive) return game.ride;
-  const canReach = ({ x, y, z }: Vehicle) => parts.decks.sameHeight(y) && !parts.player.hit(x, z);
+  const canReach = ({ x, y, z, type }: Vehicle) =>
+    !type.pedals && parts.decks.sameHeight(y) && !parts.player.hit(x, z);
   return nearestVehicle(fleet, game, canReach) as RoadVehicle | null;
 }
 
@@ -262,6 +264,17 @@ export function lifeStep(dt: number): void {
     isDetailed: parts.levels.DETAIL.big,
     ride: game.ride,
   });
+  // The sample car of FR-122
+  updateCarModel(ownCar, {
+    camera: (parts.renderer.C as THREE.Camera).position,
+    seconds: dt,
+    isDetailed: parts.levels.DETAIL.big,
+    ride: game.ride,
+    colour: content.roadVehicles.ownCar.paint,
+    plate: content.roadVehicles.ownCar.plate,
+    paintwork,
+  });
+  parts.cyclists.moveCyclists(fleet, dt);
 }
 
 export function placeVehicle(vehicle: RoadVehicle): void {

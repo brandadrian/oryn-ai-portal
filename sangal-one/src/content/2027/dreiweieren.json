@@ -13,9 +13,9 @@
     "turn": -1.05
   },
   "treeKinds": {
-    "willow": { "leaf": "#9fb35c", "trunk": "#6f624c", "width": 1.25, "height": 1.05 },
-    "alder": { "leaf": "#3f6b2c", "trunk": "#4e4438", "width": 0.75, "height": 1.1 },
-    "lime": { "leaf": "#6a9a35", "trunk": "#6b5a48", "width": 1.0, "height": 1.0 }
+    "willow": { "leaf": "#d2e39a", "trunk": "#6f624c", "width": 1.25, "height": 1.05 },
+    "alder": { "leaf": "#90bd66", "trunk": "#4e4438", "width": 0.75, "height": 1.1 },
+    "lime": { "leaf": "#b4da70", "trunk": "#6b5a48", "width": 1.0, "height": 1.0 }
   },
   "areas": [
     {

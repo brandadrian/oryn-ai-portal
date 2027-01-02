@@ -1,0 +1,48 @@
+{
+  "source": "Drei Weieren, St. Georgen and the Mühleggbahn after photographs and the survey of the city",
+  "hiddenHouses": ["125066692", "125066740", "100300387", "125682255", "100300377", "125682190", "308124544", "309832509"],
+  "houseLooks": {
+    "125066723": { "wall": "#c3d8b4", "roof": "#8a6350" },
+    "125682194": { "wall": "#f0ece0", "roof": "#c97a55", "shutter": "#3f5b49", "floors": 2 },
+    "309832508": { "wall": "#f1f0ea", "roof": "#77706a", "shutter": "#e9e9e4", "floors": 2, "kind": "town" }
+  },
+  "bathing": {
+    "spots": {
+      "4,4": [{ "at": [575, 501] }],
+      "5,3": [{ "at": [790, 381] }],
+      "5,4": [{ "at": [690, 430] }],
+      "6,3": [{ "at": [935, 345] }, { "at": [1000, 222], "hasJetty": true }, { "at": [1040, 290] }],
+      "7,3": [{ "at": [1110, 232] }]
+    },
+    "towelColors": ["#c8443a", "#3a6fb5", "#e0b43c", "#3f9a6e", "#d9d2c0", "#8a4a9c", "#e37a3a"],
+    "meadows": [
+      [640, 430, 190],
+      [820, 310, 150],
+      [1040, 265, 130]
+    ]
+  },
+  "village": {
+    "middle": [404, 930],
+    "radius": 95,
+    "tiles": ["3,6", "4,6", "3,5", "3,7", "4,5"],
+    "styles": [
+      { "shingle": true, "wall": "#a88660", "roof": "#b8705a", "shutter": "#3f5b49" },
+      { "shingle": true, "wall": "#8e8f88", "roof": "#9a8a80", "shutter": "#9a3b30" },
+      { "kind": "timber", "beam": "#5b3a2a", "wall": "#f1ece0", "roof": "#d08a66", "shutter": "#4c6a50" },
+      { "kind": "timber", "beam": "#8d3a30", "wall": "#eee6d2", "roof": "#c97c5c", "shutter": "#3f5b49" },
+      { "wall": "#eadfc2", "roof": "#d49570", "shutter": "#3f5b49" },
+      { "wall": "#e0c79a", "roof": "#c08a70", "shutter": "#6d2f2a" },
+      { "shingle": true, "wall": "#b59a72", "roof": "#b8705a", "shutter": "#4c6070" }
+    ]
+  },
+  "signs": {
+    "changingRooms": "Garderoben",
+    "womenBath": "Frauenbad",
+    "street": "St. Georgen-Strasse",
+    "station": "MÜHLEGGBAHN",
+    "departures": "↓ 3'   ↓ 3'",
+    "communityBath": ["Städtisches", "Gemeinschaftsbad"],
+    "built": ["Erbaut", "1899"],
+    "kiosk": ["GEORG", "KIOSK"]
+  }
+}

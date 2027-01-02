@@ -939,6 +939,27 @@ Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked o
 
 Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
 
+### <a id="proposed-fr-119"></a>FR-119 Banks, Tibits and Neumarkt closer to reality
+
+Status: **Proposed** on 2 January 2027. Not built. Adrian asked for nicer Kantonalbank, Raiffeisen and Tibits buildings and a more realistic Neumarkt.
+
+Why: these places are well known. Today the Tibits house is a standard town house, the headquarters of the Kantonalbank has no look of its own, and the Neumarkt and the houses at the Red Square are flat.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Tibits, Bahnhofplatz 1a (former Eidgenössische Bank): light sandstone front with its division into base, floors and roof, framed windows, the small round entrance hall with the three-part relief above it (drawn neutrally, not copied), tall ground-floor windows and the lettering «tibits». | Pictures next to photos, Adrian compares |
+| 2 | St.Galler Kantonalbank, headquarters in St.-Leonhard-Strasse: its real outline, number of floors, materials and window grid, a ground floor all of glass so that the building seems to float, the entrances and the name. The branch in Multergasse also shows its name. | Pictures next to photos, Adrian compares |
+| 3 | Raiffeisen houses at Raiffeisenplatz: windows and piers with depth, visible entrances and lettering. Number 8 has dark, long, flat clinker bricks, five floors, a set-back top floor and box windows on the stairs to the west. | Pictures next to photos, Adrian compares |
+| 4 | Neumarkt 1 to 5: window frames, joints and panels with depth instead of a flat picture, glass that reflects the sky, deep shop windows with canopies, clear entrances and structures on the roofs. Shops and signs stay where they are. | Pictures before and after, Adrian compares |
+| 5 | Names are written as plain text, without copied logos or advertising. Art is a neutral placeholder. No photos of others are stored in the repository ([NFR-005](#nfr-005)). | Review |
+| 6 | 2027 only ([NFR-013](#nfr-013)). The look is content where possible ([NFR-014](#nfr-014)). The speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | Test of the years, `tools/test.sh speed` and `memory` before and after |
+
+Sample first: the Tibits house. The others are built after Adrian has seen it in the preview.
+
+Not part of this: interiors ([FR-118](https://github.com/brandadrian/oryn-ai-portal/pull/84)), ground, kerbs, trees and street furniture, and the existing place descriptions, which stay unchanged.
+
+Sources: [tibits, event rooms](https://www.tibits.ch/tl_files/content/file/catering/Angebot/tibits_Eventlocation_StGallen.pdf), [Saiten on the Tibits house](https://www.saiten.ch/essen-in-der-bankschalterhalle/), [RLC on the Kantonalbank](https://www.rlc.ch/de/referenzen/hauptsitz-st-galler-kantonalbank-st-gallen-263), [Raiffeisenplatz 8](https://www.swiss-arc.ch/de/projekt/neubau-geschaeftshaus-raiffeisen-schweiz/13187405), [Aepli on Neumarkt 3 to 5](https://www.aepli.ch/referenze/sanierung-neumarkt-3-4-5-st-gallen/), [Mint on Neumarkt 1 and 2](https://world-architects.com/de/mint-architecture/project/neumarkt-1-and-2). Photos are compared before building.
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |

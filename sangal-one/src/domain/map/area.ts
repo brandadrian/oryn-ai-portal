@@ -5,3 +5,7 @@ export interface Area {
   north: number;
   south: number;
 }
+
+export function isInArea({ west, east, north, south }: Area, { x, z }: { x: number; z: number }): boolean {
+  return x >= west && x <= east && z >= north && z <= south;
+}

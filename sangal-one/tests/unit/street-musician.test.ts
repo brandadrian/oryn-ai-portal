@@ -85,6 +85,7 @@ describe('tunes', () => {
 
   test('every bar has a chord and the bars have the same length', () => {
     for (const { melody, chords, title } of musicians.flatMap((musician) => musician.tunes)) {
+      if (!chords) continue;
       const lengths = melody.split('|').map((bar) =>
         bar
           .trim()
@@ -96,6 +97,28 @@ describe('tunes', () => {
       const whole = lengths.length > 1 && lengths[0] === 2 ? lengths.slice(1) : lengths;
       expect(new Set(whole).size, title).toBe(1);
     }
+  });
+
+  test('the foot taps the groups of each bar, and one musician plays in sevens', () => {
+    const tapped = musicians.flatMap((musician) => musician.tunes).filter((tune) => tune.taps);
+    for (const { melody, taps = '', title } of tapped) {
+      const bar = taps.split(',').reduce((sum, length) => sum + Number(length), 0);
+      for (const notes of melody.split('|'))
+        expect(
+          notes
+            .trim()
+            .split(/\s+/)
+            .reduce((sum, note) => sum + Number(note.split('/')[1]), 0),
+          title,
+        ).toBe(bar);
+    }
+    expect(tapped.some((tune) => tune.taps === '4,4,6')).toBe(true);
+  });
+
+  test('two musicians are never heard at the same time', () => {
+    for (const [index, first] of musicians.entries())
+      for (const second of musicians.slice(index + 1))
+        expect(Math.hypot(first.x - second.x, first.z - second.z)).toBeGreaterThan(70);
   });
 
   test('a tune starts its sounds in order and lasts a while', () => {

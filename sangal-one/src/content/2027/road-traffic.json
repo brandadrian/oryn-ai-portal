@@ -25,7 +25,7 @@
     "paths": ["footway", "path", "pedestrian", "living_street"]
   },
   "mix": {
-    "small": ["klein", "gelenk", "van", "klein", "klein", "bus", "klein"],
+    "small": ["klein", "gelenk", "van", "klein", "klein", "bus", "klein", "velo", "velo"],
     "big": [
       "klein",
       "gelenk",
@@ -39,7 +39,10 @@
       "van",
       "klein",
       "post",
-      "klein"
+      "klein",
+      "velo",
+      "velo",
+      "velo"
     ]
   },
   "parkedCar": "klein"

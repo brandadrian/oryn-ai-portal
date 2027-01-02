@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import content from '../../src/content/2027/sounds.json';
 import { playBells, playBird } from '../../src/domain/audio/city-sounds';
-import { playBump, playFootstep, playHorn } from '../../src/domain/audio/effects';
+import { HORN_BLASTS, playBump, playFootstep, playHorn } from '../../src/domain/audio/effects';
 import { engineSound, forVehicle, rollingVolume, squealVolume } from '../../src/domain/audio/engine-sound';
 import { createRandom, createRecorder } from './audio-recorder';
 
@@ -46,11 +46,19 @@ test('the own horn is longer and louder, one far away is left out', () => {
   const [own, near, far] = [createRecorder(), createRecorder(), createRecorder()];
   playHorn(own, [392, 494], 1, 'own');
   playHorn(near, [392, 494], 1, 0.5);
-  playHorn(far, [392, 494], 1, 0.02);
+  playHorn(far, [392, 494], 1, 0.01);
   expect(own.tones).toHaveLength(4);
   expect(own.tones[0]).toMatchObject({ hertz: 392, seconds: 0.42, volume: 0.08 });
-  expect(near.tones[0]).toMatchObject({ seconds: 0.3, volume: 0.0325 });
+  expect(near.tones[0]).toMatchObject({ seconds: 0.18, volume: 0.075 });
   expect(far.tones).toHaveLength(0);
+});
+
+test('a car honks twice and short, the bus once and long (FR-121)', () => {
+  const [car, bus] = [createRecorder(), createRecorder()];
+  playHorn(car, [392], 1, 1, HORN_BLASTS.usual);
+  playHorn(bus, [185], 1, 1, HORN_BLASTS.bus);
+  expect(car.tones.map(({ at }) => at)).toEqual([1, 1, 1.28, 1.28]);
+  expect(bus.tones.map(({ seconds }) => seconds)).toEqual([1, 1]);
 });
 
 test('a hard bump is louder than a soft one, up to a limit', () => {

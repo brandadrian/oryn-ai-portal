@@ -45,7 +45,9 @@ import { station } from './station';
 import { streetHouses } from './houses';
 import { streetMusicians } from './street-musicians';
 import { streetPeople } from './street-people';
+import { streetThings } from './street-things';
 import { talk } from './talk';
+import { tibits } from './tibits';
 import { underpasses } from './underpasses';
 import { university } from './university';
 import { voices } from './voices';
@@ -63,6 +65,7 @@ export const schemas = {
   'road-vehicles': roadVehicles,
   'street-musicians': streetMusicians,
   'street-people': streetPeople,
+  'street-things': streetThings,
   'west-lanes': oldTownHouses,
   abbey,
   blumenbergplatz,
@@ -101,6 +104,7 @@ export const schemas = {
   start,
   station,
   talk,
+  tibits,
   underpasses,
   university,
   voices,

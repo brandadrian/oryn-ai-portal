@@ -36,8 +36,12 @@ function place(
 }
 
 /** Trees of one kind at their measured places, with their measured height and width times the look */
-export function createTrees(trees: readonly Tree[], kind: TreeKind, leaves: Material, random: Random): Group {
-  const group = new Group();
+export function createTrees(
+  trees: readonly Tree[],
+  kind: TreeKind,
+  leaves: Material,
+  random: Random,
+): InstancedMesh[] {
   const crowns = new InstancedMesh(createCrown(random), leaves, trees.length);
   const stems = new InstancedMesh(
     new CylinderGeometry(0.5, 0.8, 1, 7),
@@ -53,9 +57,9 @@ export function createTrees(trees: readonly Tree[], kind: TreeKind, leaves: Mate
   for (const mesh of [crowns, stems]) {
     mesh.castShadow = true;
     mesh.computeBoundingSphere();
-    group.add(mesh);
   }
-  return group;
+  // Loose meshes, so that the water mirrors them like everything built by hand
+  return [crowns, stems];
 }
 
 export interface Ground {

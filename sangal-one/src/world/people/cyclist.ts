@@ -1,29 +1,41 @@
 import { reachWithLimb } from '../../shared/two-bone';
 import type { Figure, FigureKit, FigurePose, VisitorFigure } from './figure-kit';
-import { BIKE, createRacingBike, type RacingBike } from './racing-bike';
+import { BIKE, createBike, RACING_BIKE, type Bike, type BikeLook } from './racing-bike';
 
 const LEG = [0.42, 0.43] as const;
 const ARM = [0.27, 0.3] as const;
 const HIP_HEIGHT = 0.9;
 const SHOULDER_HEIGHT = 1.376;
-const RIDING_LEAN = 0.72;
 const STANDING_LEAN = 0.06;
 const STANDING_HIP = { y: 0.89, z: 0.12 };
 const ANKLE_HEIGHT = 0.06;
 const JERSEY_RED = 0xc8102e;
 const WHITE = 0xf6f4ee;
 const BLACK = 0x1b1d20;
-const SKIN = 0xd9a27e;
 
 const mix = (from: number, to: number, share: number) => from + (to - from) * share;
 
-/** Red jersey, white cap and bare calves. The face is the same plain one as for all passers-by. */
-function createRider(kit: FigureKit): Figure {
+export interface RiderLook {
+  jersey: number;
+  pants: number;
+  skin: number;
+  hair: number;
+  /** Cap or helmet */
+  hat: number;
+  isHelmet?: boolean;
+}
+
+/** Red jersey, white cap: Beat Breu */
+const BREU: RiderLook = { jersey: JERSEY_RED, pants: BLACK, skin: 0xd9a27e, hair: 0x4a3323, hat: WHITE };
+
+/** Bare calves. The face is the same plain one as for all passers-by. */
+function createRider(kit: FigureKit, look: RiderLook): Figure {
   const { ball, rod, cube } = kit.shapes;
+  const { jersey, pants, skin, hair, hat, isHelmet } = look;
   const figure = kit.body({
-    coat: JERSEY_RED,
-    pants: BLACK,
-    skin: SKIN,
+    coat: jersey,
+    pants,
+    skin,
     shoe: WHITE,
     sole: BLACK,
     wide: 0.98,
@@ -33,19 +45,24 @@ function createRider(kit: FigureKit): Figure {
       torso.add(cube, WHITE, 0, 1.0, -0.158, 0.3, 0.12, 0.03);
     },
     fore(forearm) {
-      forearm.add(rod, SKIN, 0, -0.14, 0, 0.104, 0.24, 0.116);
+      forearm.add(rod, skin, 0, -0.14, 0, 0.104, 0.24, 0.116);
     },
     head(head) {
-      head.add(ball, 0x4a3323, 0, 0.16, -0.035, 0.218, 0.2, 0.2);
-      head.add(ball, WHITE, 0, 0.222, -0.004, 0.234, 0.15, 0.258);
-      head.add(cube, JERSEY_RED, 0, 0.262, 0, 0.05, 0.07, 0.25);
-      head.add(ball, WHITE, 0, 0.212, 0.14, 0.17, 0.02, 0.14, -0.35);
+      head.add(ball, hair, 0, 0.16, -0.035, 0.218, 0.2, 0.2);
+      if (isHelmet) {
+        head.add(ball, hat, 0, 0.245, -0.01, 0.26, 0.17, 0.3);
+        head.add(cube, BLACK, 0, 0.3, -0.01, 0.03, 0.04, 0.22);
+        return;
+      }
+      head.add(ball, hat, 0, 0.222, -0.004, 0.234, 0.15, 0.258);
+      head.add(cube, jersey, 0, 0.262, 0, 0.05, 0.07, 0.25);
+      head.add(ball, hat, 0, 0.212, 0.14, 0.17, 0.02, 0.14, -0.35);
     },
   });
   for (const { knee } of figure.legs) {
     kit
       .parts()
-      .add(rod, SKIN, 0, -0.22, 0, 0.118, 0.3, 0.126)
+      .add(rod, skin, 0, -0.22, 0, 0.118, 0.3, 0.126)
       .add(rod, WHITE, 0, -0.34, 0, 0.11, 0.07, 0.12)
       .mesh(knee);
   }
@@ -55,13 +72,13 @@ function createRider(kit: FigureKit): Figure {
 /** Rides leaning forwards and stands astride the bike as soon as it stops. */
 export class Cyclist implements VisitorFigure {
   readonly figure: Figure;
-  #bike: RacingBike;
+  #bike: Bike;
   #upright = 0;
   #clock = 0;
 
-  constructor(kit: FigureKit) {
-    this.figure = createRider(kit);
-    this.#bike = createRacingBike(kit);
+  constructor(kit: FigureKit, rider: RiderLook = BREU, bike: BikeLook = RACING_BIKE) {
+    this.figure = createRider(kit, rider);
+    this.#bike = createBike(kit, bike);
     this.setVisible(false);
   }
 
@@ -77,7 +94,7 @@ export class Cyclist implements VisitorFigure {
     this.#upright += (wantedUpright - this.#upright) * Math.min(1, seconds * 5);
     this.#bike.group.position.set(pose.x, pose.y, pose.z);
     this.#bike.group.rotation.y = pose.direction;
-    const lean = mix(RIDING_LEAN, STANDING_LEAN, this.#upright);
+    const lean = mix(this.#bike.shape.lean, STANDING_LEAN, this.#upright);
     const hip = {
       y: mix(BIKE.saddle.y + 0.04, STANDING_HIP.y, this.#upright),
       z: mix(BIKE.saddle.z, STANDING_HIP.z, this.#upright),
@@ -118,6 +135,7 @@ export class Cyclist implements VisitorFigure {
   }
 
   #moveArms(lean: number, hip: { y: number; z: number }, isTalking: boolean): void {
+    const { grips } = this.#bike.shape;
     const torso = SHOULDER_HEIGHT - HIP_HEIGHT;
     const shoulder = { y: hip.y + torso * Math.cos(lean), z: hip.z + torso * Math.sin(lean) };
     for (const { arm, elbow, s: side } of this.figure.arms) {
@@ -126,7 +144,7 @@ export class Cyclist implements VisitorFigure {
         elbow.rotation.set(-1 + 0.3 * Math.sin(this.#clock * 6), 0, 0);
         continue;
       }
-      const { upper, lower } = reachWithLimb(BIKE.grips.z - shoulder.z, BIKE.grips.y - shoulder.y, ARM, -1);
+      const { upper, lower } = reachWithLimb(grips.z - shoulder.z, grips.y - shoulder.y, ARM, -1);
       arm.rotation.set(upper - lean, 0, 0);
       elbow.rotation.set(lower, 0, 0);
     }

@@ -33,6 +33,7 @@ export interface Parts {
   south: typeof import('./city/places/south');
   muehlegg: typeof import('./city/places/muehlegg');
   station: typeof import('./city/places/station');
+  tibits: typeof import('./city/places/tibits');
   centre: typeof import('./city/places/centre');
   neumarkt: typeof import('./city/places/neumarkt');
   stadium: typeof import('./city/places/stadium');
@@ -52,6 +53,7 @@ export interface Parts {
   districtLife: typeof import('./traffic/district-life');
   scooters: typeof import('./traffic/scooters');
   funicular: typeof import('./traffic/funicular');
+  cyclists: typeof import('./traffic/cyclists');
   railway: typeof import('./traffic/railway');
   sound: typeof import('./audio/sound');
   radio: typeof import('./audio/radio');

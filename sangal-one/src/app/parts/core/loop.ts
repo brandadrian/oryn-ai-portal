@@ -141,6 +141,7 @@ function helpText(): string {
 function draw(dt: number, now: number): void {
   cityTime += dt * 1000;
   parts.pedestrians.walk(cityTime);
+  parts.people.dressNearPeople(cityTime, dt);
   parts.people.batchCrowd();
   parts.reactions.placeBubbles();
   parts.quality.shadowTurn(now);

@@ -1,18 +1,23 @@
 import type { Material } from 'three';
+import type { MarketFace } from './market-face';
 import type { PhotoFront, Pixels } from './photo-front';
-import { drawArea } from './photo-kit';
+import { drawArea, type PhotoKit } from './photo-kit';
 
-/** Striped awning over a shop: a slope and a straight edge, in pieces of about three metres */
-export function drawAwning(
-  front: PhotoFront,
-  columns: Pixels,
-  rows: Pixels,
-  out: number,
+export interface Awning {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+  out: number;
+}
+
+/** Striped awning on a wall, in metres: from left to right, top and bottom edge and how far it leans out */
+export function drawFaceAwning(
+  kit: PhotoKit,
+  face: MarketFace,
+  { left, right, top, bottom, out }: Awning,
   [color, second = color]: [string, string?],
 ): void {
-  const { kit, face } = front;
-  const [left, right] = [front.across(columns[0]), front.across(columns[1])];
-  const [top, bottom] = [front.up(rows[0]), front.up(rows[1])];
   const { area } = kit.sheet.add('stoff' + color + second, 192, (context, width, height) => {
     for (let i = 0; i < 12; i++) {
       context.fillStyle = i % 2 ? color : second;
@@ -37,7 +42,25 @@ export function drawAwning(
       face.at(start, bottom, out),
     ]);
   }
-  front.part([(left + right) / 2, top + 0.03, 0.12], [right - left + 0.1, 0.14, 0.24], 0x8b8d8c);
+  face.part([(left + right) / 2, top + 0.03, 0.12], [right - left + 0.1, 0.14, 0.24], 0x8b8d8c);
+}
+
+/** Striped awning over a shop of a front drawn after a photo */
+export function drawAwning(
+  front: PhotoFront,
+  columns: Pixels,
+  rows: Pixels,
+  out: number,
+  colors: [string, string?],
+): void {
+  const awning = {
+    left: front.across(columns[0]),
+    right: front.across(columns[1]),
+    top: front.up(rows[0]),
+    bottom: front.up(rows[1]),
+    out,
+  };
+  drawFaceAwning(front.kit, front.face, awning, colors);
 }
 
 /** Triangular gable with its roof over the front */

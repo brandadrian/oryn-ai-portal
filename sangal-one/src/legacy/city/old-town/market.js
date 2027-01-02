@@ -65,6 +65,12 @@ import { drawRietmann } from '../../../world/places/old-town/market-square/markt
 import { drawMarktplatz25 } from '../../../world/places/old-town/market-square/marktplatz25';
 import { drawNeugasse2 } from '../../../world/places/old-town/market-square/neugasse2';
 import { wallsBehindFronts } from '../../../world/places/old-town/market-square/rest-walls';
+import { drawRondelle } from '../../../world/places/old-town/market-square/rondelle';
+import {
+  drawBellLanterns,
+  drawBollards,
+  drawSignposts,
+} from '../../../world/places/old-town/market-square/street-things';
 import { drawKarlstor } from '../../../world/places/old-town/market-square/karlstor';
 import { drawWaaghaus } from '../../../world/places/old-town/market-square/waaghaus';
 import {
@@ -141,57 +147,6 @@ export function setup() {
     // ---- Häuser am Platz, nach den Fassadenfotos der Stadt (Massangaben in Bildpunkten der Fotos) ----
     // Gemeinsame Bildtafel für Schriften, Storen und Plakate: ein einziger Zeichenaufruf
     const photo = createPhotoKit(site, slateRoof);
-    const areaOf = ({ left, right, top, bottom }) => [left, bottom, right - left, top - bottom];
-    const tafel = {
-      m: photo.sheet.material,
-      add: (key, w, draw) => areaOf(photo.sheet.add(key, w, draw).area),
-      text(text, color, font, board) {
-        const { area, ratio } = photo.sheet.addText({ text, color, font, board });
-        return [areaOf(area), ratio];
-      },
-    };
-    const ARIAL = 'bold 56px Arial';
-    function bild([a, b, w, h], A, B, C2, D) {
-      let U = (i, j) => [a + w * i, b + h * j];
-      tri(tafel.m, A, B, C2, [...U(0, 0), ...U(1, 0), ...U(1, 1)]);
-      tri(tafel.m, A, C2, D, [...U(0, 0), ...U(1, 1), ...U(0, 1)]);
-    }
-    // Schrift: h ist die Höhe der Zeile, die Breite ergibt sich daraus
-    function schild(f, t, c, m, y, h, d = 0.1, font = ARIAL, bg = '', max = 99) {
-      let [s, k] = tafel.text(t, c, font, bg),
-        w = Math.min(max, h * k);
-      h = w / k;
-      bild(
-        s,
-        f.pt(m - w / 2, y - h / 2, d),
-        f.pt(m + w / 2, y - h / 2, d),
-        f.pt(m + w / 2, y + h / 2, d),
-        f.pt(m - w / 2, y + h / 2, d),
-      );
-    }
-    function store(f, L, R, top, bot, out, a, b = a) {
-      let s = tafel.add('stoff' + a + b, 192, (g, w, h) => {
-          for (let i = 0; i < 12; i++) {
-            g.fillStyle = i % 2 ? a : b;
-            g.fillRect((i * w) / 12, 0, w / 12 + 1, h);
-          }
-        }),
-        n = Math.max(1, Math.round((R - L) / 3)),
-        q = (R - L) / n;
-      for (let i = 0; i < n; i++) {
-        let l = L + i * q,
-          r = l + q;
-        bild(s, f.pt(l, bot, out), f.pt(r, bot, out), f.pt(r, top, 0.16), f.pt(l, top, 0.16));
-        bild(
-          s,
-          f.pt(l, bot - 0.24, out + 0.02),
-          f.pt(r, bot - 0.24, out + 0.02),
-          f.pt(r, bot, out),
-          f.pt(l, bot, out),
-        );
-      }
-      f.part((L + R) / 2, top + 0.03, 0.12, R - L + 0.1, 0.14, 0.24, 0x8b8d8c);
-    }
     drawNorthSide(photo);
 
     drawBohl1Front(photo);
@@ -228,220 +183,10 @@ export function setup() {
       );
     }
 
-    // ---- Rondelle: Marktpavillon von Paul Biegger, 1951. Neuneck mit schwebendem Blechdach über einem Band offener Felder ----
-    {
-      const X = -81,
-        Z = -181.95,
-        y = -2.38,
-        a0 = 0.13,
-        N = 9,
-        blech = placed(plasterTex(14), 0x8b9193),
-        unten = placed(plasterTex(10), 0xb9b8b0),
-        dk = 0x3b4145,
-        am = (r, k, h) => [X + r * sin(a0 + (k * 2 * PI) / N), y + h, Z + r * cos(a0 + (k * 2 * PI) / N)];
-      // Vereinfachte Formen aus Vermessung und street.js entfernen
-      const weg = (p) => p.every((q) => hypot(q[0] - X, q[2] - Z) < 10);
-      for (let m of game.groups.keys()) if (m.userData.placed) carve(m, weg);
-      marketClean = () => {
-        for (let l of game.batches.values())
-          for (let i = l.length - 1; i >= 0; i--) {
-            let e = l[i][0].elements;
-            if (hypot(e[12] - X, e[14] - Z) < 8.6 && !l[i][2]) l.splice(i, 1);
-          }
-        carve(shopGlass, (p) => p.every((q) => hypot(q[0] - X, q[2] - Z) < 10));
-      };
-      const dach = (m, r, h, s, g) => {
-        for (let k = 0; k < N; k++)
-          quad(
-            m,
-            am(r, k, h),
-            am(r, k + 1, h),
-            am(s, k + 1, g),
-            am(s, k, g),
-            (r + s) / 3,
-            Math.abs(r - s) / 3,
-          );
-      };
-      // Flugdach als Ring, innen das tiefere Zeltdach mit Oblicht
-      dach(blech, 7.3, 3.46, 4.7, 3.3);
-      dach(unten, 7.3, 3.34, 4.7, 3.18);
-      dach(placed(null, 0x454c50), 7.3, 3.34, 7.3, 3.5);
-      dach(placed(null, 0x454c50), 4.7, 3.18, 4.7, 3.34);
-      dach(blech, 5.95, 2.52, 0.95, 2.98);
-      dach(placed(null, 0xcfe2e6), 0.95, 3.05, 0.04, 3.42);
-      dach(unten, 5.95, 2.3, 0.5, 2.3);
-      for (let k = 0; k < N; k++)
-        for (let j = 0; j < 7; j++) {
-          let mix = (r, h) => {
-            let A = am(r, k, h),
-              B = am(r, k + 1, h);
-            return A.map((v, i) => v + ((B[i] - v) * j) / 7);
-          };
-          rod('rondelle', mix(7.3, 3.49), mix(4.7, 3.33), 0.018, 0x5f676a);
-          if (j % 2 == 0) rod('rondelle', mix(5.9, 2.55), mix(0.95, 3.01), 0.016, 0x5f676a);
-        }
-      // Neun Abteile: Schaufenster über dem Korpus, Schrift, Storen
-      const ABTEILE = [
-        ['NIL IMBISS', 3, '#7a5a22', '#f6e7bd', '#e9dcc0'],
-        ['FIN JANG', 3, '#8c1d22', '#f7e3b0', '#b8322c'],
-        ['FIN JANG', 3, '#8c1d22', '#f7e3b0', '#b8322c'],
-        ['k kiosk', 0, '#1e4fa0', '#ffffff', '#f2c230'],
-        ['SCHWYTER', 2, '', '', '#f1ece0'],
-        ['FLATTIES', 3, '#1b1b1d', '#ea4b3c'],
-        ['FLATTIES', 3, '#1b1b1d', '#ea4b3c'],
-        [],
-        ['NIL IMBISS', 3, '#7a5a22', '#f6e7bd', '#e9dcc0'],
-      ];
-      ABTEILE.forEach(([name, v, bg, fg, stoff], k) => {
-        let [x, , z] = am(6, k, 0),
-          [u, , w] = am(6, k + 1, 0),
-          f = face(x, z, u, w, y, 'rondelle'),
-          l = f.l,
-          i = l - 0.55;
-        f.lump(cyl, -l / 2, 1.2, 0, 0.13, 2.9, 0.13, dk);
-        f.lump(cube, 0, 2.4, 0, l, 0.13, 0.16, dk);
-        f.lump(cube, 0, 3.13, 0.02, l, 0.12, 0.18, dk);
-        f.lump(cube, 0, -0.25, -0.06, l, 0.9, 0.16, 0x8b8a84);
-        for (let e of [-1 / 6, 1 / 6]) f.lump(cube, e * l, 2.76, 0, 0.12, 0.66, 0.1, dk);
-        for (let e of [-1, 0, 1])
-          for (let s of [-1, 1])
-            for (let t of [2.47, 3.06])
-              f.lump(
-                cube,
-                (e * l) / 3 + s * (l / 6 - 0.14),
-                t,
-                0,
-                0.2,
-                0.12,
-                0.08,
-                dk,
-                s * (t > 2.7 ? -0.7 : 0.7),
-              );
-        if (!name) {
-          // Geschlossenes Scherengitter
-          f.lump(cube, 0, 1.1, -0.5, i, 2.4, 0.06, 0x34393c);
-          for (let j = -9; j < 10; j++)
-            for (let s of [-1, 1])
-              f.lump(cube, j * 0.19, 1.15, 0.02 + s * 0.015, 0.025, 2.3, 0.02, 0x8f9698, s * 0.085);
-          for (let t of [0.1, 1.2, 2.25]) f.lump(cube, 0, t, 0.03, l - 0.2, 0.05, 0.05, 0x8f9698);
-          return;
-        }
-        f.lump(
-          cube,
-          0,
-          0.5,
-          -0.05,
-          l - 0.14,
-          1,
-          0.12,
-          v == 2 ? 0xdfe2e0 : bg == '#1b1b1d' ? 0x232426 : 0xd3d6d4,
-        );
-        for (let j = 0; j < 19; j++)
-          f.lump(
-            cube,
-            (j / 18 - 0.5) * (l - 0.3),
-            0.5,
-            0.02,
-            0.05,
-            0.94,
-            0.04,
-            bg == '#1b1b1d' ? 0x2f3134 : 0xb4b9b9,
-          );
-        f.lump(cube, 0, 1.04, -0.02, l - 0.1, 0.07, 0.62, v == 2 ? 0xb58a4e : 0xa9adab);
-        f.quad(shopGlasses[v], -i / 2, i / 2, 1.05, 2.36, -0.42, l / 3.2, 0.8);
-        for (let e of [-1, 1]) f.lump(cube, e * (l / 2 - 0.16), 1.7, -0.22, 0.12, 1.35, 0.42, 0xdcdedb);
-        if (v == 2) {
-          f.quad(glasT, -i / 2, i / 2, 1.08, 1.5, 0.2, 1, 1);
-          for (let j = 0; j < 16; j++)
-            f.lump(
-              ball,
-              (j / 15 - 0.5) * i * 0.94,
-              1.2 + 0.12 * (j % 2),
-              0.02 + 0.1 * ((j % 3) - 1),
-              0.24,
-              0.16,
-              0.18,
-              [0xc98a44, 0xb8742f, 0xdaa560][j % 3],
-            );
-          schild(f, 'SCHWYTER', '#ffffff', 0, 2.14, 0.46, 0.06, 'bold 60px Arial', '#b9652a');
-        }
-        if (bg) {
-          f.lump(cube, 0, 2.77, 0.09, l - 0.1, 0.72, 0.06, new T.Color(bg).getHex());
-          if (fg == '#ea4b3c') {
-            schild(f, name, fg, 0.35, 2.78, 0.78, 0.13, 'bold italic 62px Arial');
-            f.lump(ball, -1.35, 2.78, 0.13, 0.44, 0.48, 0.06, 0xf0c9a4);
-            f.lump(ball, -1.35, 2.96, 0.15, 0.5, 0.2, 0.1, 0xea4b3c);
-          } else schild(f, name, fg, 0, 2.78, 0.8, 0.13);
-        }
-        if (stoff) store(f, -l / 2 + 0.2, l / 2 - 0.2, 2.34, 2.02, 1.05, stoff, bg ? stoff : '#ffffff');
-        else schild(f, 'FLATTIES  SMASH BURGER', fg, 0, 2.2, 0.3, -0.1, ARIAL, '#1b1b1d');
-      });
-      // Stehtische vor dem Burgerladen
-      for (let [q, r] of [
-        [5.3, 8.6],
-        [6.1, 8.9],
-        [6.8, 8.5],
-      ]) {
-        let [x, , z] = am(r, q, 0),
-          h = G(x, z);
-        lump('rondelle', cyl, x, h + 1.08, z, 0.72, 0.05, 0.72, 0x232527);
-        for (let e of [-1, 1]) lump('rondelle', cube, x, h + 0.53, z, 0.05, 1.15, 0.05, 0x3a3f43, q, e * 0.3);
-        lump('rondelle', cyl, x, h + 1.16, z, 0.08, 0.12, 0.08, 0xea4b3c);
-        collisions.push([x, z, 0.4]);
-      }
-    }
-
-    const halb = new T.TorusGeometry(0.84, 0.045, 6, 18, PI);
-    // ---- Laternen mit zwei Glocken, Wegweiser, Poller ----
-    for (let [x, z, a] of [
-      [-71.8, -227.2, 0.5],
-      [-60.6, -231.5, 0.1],
-    ]) {
-      let h = G(x, z),
-        L = (g, m, t, w, e, d, c, tl) =>
-          lump('bohl', g, x + m * cos(a), h + t, z - m * sin(a), w, e, d, c, a, tl),
-        c = 0x4d5a5c;
-      L(cyl, 0, 0.35, 0.3, 0.7, 0.3, c);
-      L(cyl, 0, 2.3, 0.13, 4.2, 0.13, c);
-      L(halb, 0, 3.95, 1, 1, 1, c);
-      L(ball, 0, 4.95, 0.16, 0.3, 0.16, c);
-      for (let e of [-1, 1]) {
-        L(cube, e * 0.42, 3.95, 0.84, 0.06, 0.06, c);
-        L(cyl, e * 0.84, 3.85, 0.05, 0.3, 0.05, c);
-        L(cone, e * 0.84, 3.62, 0.5, 0.26, 0.5, c);
-        L(cyl, e * 0.84, 3.42, 0.4, 0.2, 0.4, 0xfff1cf);
-      }
-      collisions.push([x, z, 0.2]);
-    }
-    for (let [x, z, a] of [
-      [-67.4, -176.6, 0.9],
-      [-57.2, -196.4, 0.2],
-      [18.6, -199.8, 1.8],
-    ]) {
-      let h = G(x, z),
-        f = face(x - 0.3 * cos(a), z + 0.3 * sin(a), x + 0.3 * cos(a), z - 0.3 * sin(a), h, 'bohl');
-      f.lump(cube, 0, 1.25, 0, 0.56, 2.5, 0.16, 0x2a2022);
-      for (let e of [-1, 1]) f.lump(cube, e * 0.31, 1.3, 0, 0.07, 2.75, 0.2, 0xc8262c);
-      f.lump(cube, 0, 2.64, 0, 0.62, 0.07, 0.2, 0xc8262c);
-      ['Marktplatz', 'Kloster', 'Bahnhof', 'Museen', 'Spisergasse'].forEach((t, i) => {
-        for (let g of [
-          f,
-          face(x + 0.3 * cos(a), z - 0.3 * sin(a), x - 0.3 * cos(a), z + 0.3 * sin(a), h, 'bohl'),
-        ])
-          schild(g, t, '#ffffff', 0, 2.25 - i * 0.26, 0.19, 0.1, '56px Arial', '', 0.5);
-      });
-      collisions.push([x, z, 0.35]);
-    }
-    for (let [x, z] of [
-      [-74.6, -225.2],
-      [-77.4, -221.8],
-      [-69.6, -229.4],
-      [-58.9, -228.9],
-    ]) {
-      lump('bohl', cyl, x, G(x, z) + 0.4, z, 0.36, 0.84, 0.36, 0xb3b0a6);
-      lump('bohl', ball, x, G(x, z) + 0.82, z, 0.36, 0.22, 0.36, 0xb3b0a6);
-      collisions.push([x, z, 0.2]);
-    }
+    marketClean = drawRondelle(photo);
+    drawBellLanterns(site);
+    drawSignposts(photo);
+    drawBollards(site);
 
     // ---- Gleise, Perrons, Randsteine ----
     const clip = (p, a, b) => p.filter((q) => q[0] >= a && q[0] <= b),

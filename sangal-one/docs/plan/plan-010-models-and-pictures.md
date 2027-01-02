@@ -28,11 +28,16 @@ Stage 1 (new light and people on the Marktplatz) and stage 2 (MAN standard bus).
 | 1 Sample square | FR-089 1, 5, 7, 8 | **1A** Loader and catalogue: `world/models/`, `content/2027/models.json`, its schema | Opus: structure | None | 1-2 h | Planned |
 | 1 Sample square | FR-089 3, 6, 9 | **1B** Light and colours: `src/app/parts/core/renderer.ts`, `src/app/quality/levels.ts` | Opus: changes every surface | None | 1-2 h | Planned |
 | 1 Sample square | FR-089 4, 10 | **1C** A few new people on one square (Marktplatz): `tools/models/`, `public/assets/models/2027/`, `world/people/` | Opus: skeleton and performance | None | 4-6 h | Planned |
+| 2 Bus sample | FR-089 1, FR-087 | MAN standard bus, connected in `src/app/parts/traffic/vehicles.ts` | Opus: shape | None | 2-4 h | In review: model, glass, interior, wheels and doors built. Speed and memory not measured on a real device |
+
+| 1 Sample square | FR-089 1, 5, 7, 8 | **1A** Loader and catalogue: `world/models/`, `content/2027/models.json`, its schema | Opus: structure | None | 1-2 h | Done, waits for Adrian's look |
+| 1 Sample square | FR-089 3, 6, 9 | **1B** Light and colours: `content/2027/daylight.json`, `world/rendering/daylight.ts` | Opus: changes every surface | None | 1-2 h | Done, waits for Adrian's look |
+| 1 Sample square | FR-089 4, 10 | **1C** A few new people on one square (Marktplatz): `tools/models/`, `public/assets/models/2027/`, `world/people/` | Opus: skeleton and performance | None | 4-6 h | Done, waits for Adrian's look |
 | 2 Bus sample | FR-089 1, FR-087 | MAN standard bus, connected in `src/app/parts/traffic/vehicles.ts` | Opus: shape | None | 2-4 h | Planned |
 | 3 Surfaces | FR-089 11 | Grain of asphalt and slabs, leaf crowns, glass and paint: `world/rendering/`, trees | Opus: performance | None | 2-4 h | Planned |
-| 4 Small things | FR-089 12 | Wires, masts, stop signs, kerbs, rails, positions from content files, first on the sample square | Sonnet: described parts | Entries for signs | 3-5 h | Planned |
+| 4 Small things | FR-089 12 | Wires, masts, stop signs, kerbs, rails, positions from content files, first on the sample square | Sonnet: described parts | Entries for signs | 3-5 h | Sample on Marktplatz and Bohl, waits for Adrian |
 | 5 People everywhere | FR-089 4, 10 | All near figures, far figures stay in `crowd-batch.ts` | Opus: performance | Looks as entries | 2-4 h | Planned |
-| 6 Buses | FR-087 | Trolleybuses and PostAuto, replaces `world/vehicles/bus-*.ts` | Opus: joints | Entries for further looks | 3-5 h | Planned |
+| 6 Buses | FR-087 | Trolleybuses and PostAuto, replaces `world/vehicles/bus-*.ts` | Opus: joints | Entries for further looks | 3-5 h | In review: four kinds built as models and connected, with the MAN sample. Station scenery buses not converted. Speed and memory not measured on a real device |
 | 7 Trains | FR-088 | `world/vehicles/train-*.ts`, `world/places/station/rolling-stock.ts` | Opus: four shapes | None | 4-6 h | Planned |
 | 8 Guide | FR-089 2 | `docs/guides/adding-a-model.md` with template and example, checks in `tools/content-check.ts` | Sonnet: described part | Tried with one new look | 1 h | Planned |
 
@@ -48,10 +53,17 @@ Per bus type: left side, right side, front and back, straight on, from far with 
 |---|---|---|
 | FR-089 1, 2 | Add a second bus look with the guide, break an entry | Not tested yet |
 | FR-089 3 | Pictures of six places before and after, Adrian compares | Not tested yet |
-| FR-089 4 | Watch passers-by near and far | Not tested yet |
-| FR-089 5 | Remove a model file, measure the folder and the start | Not tested yet |
+| FR-089 4 | Watch passers-by near and far | Pictures with software rendering, `models.spec` passes; Adrian's look is open |
+| FR-089 5 | Remove a model file, measure the folder and the start | Removed files: simple figures stay (`models.spec`). Folder 1.9 MB. Start time not measured |
 | FR-089 6 | `tools/test.sh speed` and `memory` on PC and phone | Not tested yet |
 | FR-089 7, 8 | Review of the source list, `tools/test.sh years` | Not tested yet |
 | FR-089 9, 10 | Pictures of the sample square and of the six places, Adrian compares | Not tested yet |
-| FR-089 11, 12 | Pictures from close and far next to own photos | Not tested yet |
+| FR-089 11 | Pictures from close and far next to own photos | Not tested yet |
+| FR-089 12 | Pictures of the sample square before and after, places from the map data | Sample: `npm run check` without errors, pictures made. Adrian has not compared yet. Wires, masts, rails and kerbs at the stops were already in the game |
 | FR-089 13 | `tools/test.sh speed` and `memory` after each stage | Not tested yet |
+
+## Stage 4: how to add small things
+
+One entry in `src/content/<year>/street-things.json`: `kind` (`bench`, `litter-bin`, `bollard`, `post-box`, `stop-sign`), `at` (metres east and south), `turn` (radians) and `from`. No program code is needed ([NFR-014](../software-requirements-specification.md#nfr-014)). All things that look the same are one instanced mesh.
+
+Open before the whole city: a tool that writes the entries from the map data, and one mesh per district tile instead of one for the whole city.

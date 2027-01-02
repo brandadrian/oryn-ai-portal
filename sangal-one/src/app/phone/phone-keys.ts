@@ -2,7 +2,7 @@ import type { PhoneScreen } from '../../ui/phone/phone-screen';
 
 export const PHONE_KEY = { code: 'KeyC', label: 'C' } as const;
 
-/** C takes the phone out and puts it away. While it is open, arrow keys, Enter and Backspace belong to it. */
+/** C or arrow up takes the phone out, C puts it away. While it is open, arrow keys, Enter and Backspace belong to it. */
 export function handlePhoneKeys(screen: PhoneScreen, isPaused: () => boolean): void {
   const actions: Partial<Record<string, () => void>> = {
     ArrowUp: () => {
@@ -31,8 +31,8 @@ export function handlePhoneKeys(screen: PhoneScreen, isPaused: () => boolean): v
     'keydown',
     (event) => {
       if (isPaused() || event.ctrlKey || event.metaKey) return;
-      const isPhoneKey = event.code === PHONE_KEY.code;
-      const action = isPhoneKey
+      const isToggle = event.code === PHONE_KEY.code || (event.code === 'ArrowUp' && !screen.isOpen);
+      const action = isToggle
         ? () => {
             screen.toggle();
           }
@@ -40,7 +40,7 @@ export function handlePhoneKeys(screen: PhoneScreen, isPaused: () => boolean): v
       if (!action) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      if (!event.repeat || !isPhoneKey) action();
+      if (!event.repeat || !isToggle) action();
     },
     true,
   );

@@ -1,12 +1,13 @@
 {
   "goal": { "x": 1481.62, "z": -1476.05, "facing": -2.1039 },
-  "passer": { "x": -2, "z": 13.5 },
+  "passer": { "x": -3.4, "z": 8.6 },
+  "shotFrom": { "x": 0, "z": 11 },
   "spareBalls": [
-    { "x": -3.6, "z": 14.3 },
-    { "x": -4.1, "z": 14.1 },
-    { "x": -3.9, "z": 14.7 },
-    { "x": -4.5, "z": 14.6 },
-    { "x": -4.2, "z": 15.2 }
+    { "x": -4.3, "z": 8.3 },
+    { "x": -4.7, "z": 8.6 },
+    { "x": -4.3, "z": 8.9 },
+    { "x": -4.8, "z": 9.1 },
+    { "x": -4.5, "z": 9.4 }
   ],
   "cones": [
     { "x": -6, "z": 4 },
@@ -18,6 +19,17 @@
     { "x": 6.5, "z": 11 }
   ],
   "names": { "keeper": "Marc Zellweger", "passer": "Tranquillo Barnetta" },
+  "question": {
+    "label": "Mitspielen?",
+    "yes": { "key": "J", "text": "Ja" },
+    "no": { "key": "N", "text": "Nein" }
+  },
+  "shooting": {
+    "help": "Ins Goal ziele und drücke",
+    "stop": "Aufhören",
+    "done": "Gschafft!",
+    "results": { "goal": "Goal!", "save": "Gehalten!", "post": "Pfosten!", "miss": "Daneben!" }
+  },
   "note": "Parodie",
   "lines": {
     "greeting": [

@@ -10,8 +10,10 @@ const TYPES = {
   '.css': 'text/css',
   '.json': 'application/json',
   '.webp': 'image/webp',
+  '.glb': 'model/gltf-binary',
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
+  '.svg': 'image/svg+xml',
   '.m4a': 'audio/mp4',
 };
 

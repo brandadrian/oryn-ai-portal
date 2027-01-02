@@ -111,7 +111,7 @@
       "entries": [
         {
           "key": "W A S D",
-          "effect": "gehen und drehen, auch Pfeiltasten"
+          "effect": "gehen und drehen"
         },
         {
           "key": "Maus ziehen",
@@ -205,8 +205,8 @@
           "effect": "Ton ein und aus"
         },
         {
-          "key": "C",
-          "effect": "Telefon: Pfeiltasten, Enter, Rücktaste"
+          "key": "↑ oder C",
+          "effect": "Telefon: Pfeile wählen, Enter, Rücktaste"
         },
         {
           "key": "O",

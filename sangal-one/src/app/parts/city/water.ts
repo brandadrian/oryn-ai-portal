@@ -32,6 +32,9 @@ export function waterDeck(tile: { decks?: Stage[] }, stage: Stage): void {
 const stageAt = (x: number, z: number): Stage | undefined =>
   parts.districts.districts.tileAt(x, z)?.decks?.find((stage) => isOnStage(stage, x, z));
 
+/** True on a jetty or landing stage */
+export const isOnDeck = (x: number, z: number): boolean => stageAt(x, z) !== undefined;
+
 export function setup(): void {
   const water = new WaterView({
     scene: parts.renderer.S,

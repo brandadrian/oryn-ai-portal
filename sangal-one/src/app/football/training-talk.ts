@@ -2,7 +2,7 @@ import type { FootballContent, TrainingLine, TrainingOccasion } from '../../cont
 
 const SECONDS_BETWEEN = 0.6;
 /** What these lines comment on is over quickly, so they interrupt. */
-const URGENT: readonly string[] = ['goal', 'save', 'post', 'miss'];
+const URGENT: readonly string[] = ['greeting', 'goal', 'save', 'post', 'miss'];
 
 /** Chooses who says what. One of the two speaks at a time and no line comes twice in a row. */
 export class TrainingTalk {
@@ -34,8 +34,13 @@ export class TrainingTalk {
     const line = choices[Math.floor(this.#random() * choices.length)];
     if (!line) return null;
     this.#last.set(occasion, line);
-    this.#speaker = line.by;
-    this.#secondsLeft = secondsFor(line.text) + SECONDS_BETWEEN;
+    this.begin(line, secondsFor(line.text));
     return line;
+  }
+
+  /** This one speaks now, whatever the other one was saying. */
+  begin({ by }: TrainingLine, seconds: number): void {
+    this.#speaker = by;
+    this.#secondsLeft = seconds + SECONDS_BETWEEN;
   }
 }

@@ -1,8 +1,11 @@
+import type { StreetMusiciansContent } from '../content/schemas/street-musicians';
 import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
 import type { DaylightContent } from '../content/schemas/daylight';
+import type { DreiweierenContent } from '../content/schemas/dreiweieren';
 import type { HotspotsContent } from '../content/schemas/hotspots';
+import type { LoadingContent } from '../content/schemas/loading';
 import type { MenusContent } from '../content/schemas/menus';
 import type { ModelsContent } from '../content/schemas/models';
 import type { StartContent } from '../content/schemas/start';
@@ -16,8 +19,10 @@ import type { GrabenhalleContent } from '../content/schemas/grabenhalle';
 import type { LoungeContent } from '../content/schemas/lounge';
 import type { BridgesContent } from '../content/schemas/bridges';
 import type { OldTownFurnitureContent } from '../content/schemas/old-town-furniture';
+import type { StreetThingsContent } from '../content/schemas/street-things';
 import type { MultergasseContent } from '../content/schemas/multergasse';
 import type { TalkContent } from '../content/schemas/talk';
+import type { TibitsContent } from '../content/schemas/tibits';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
@@ -32,6 +37,7 @@ import type { GrabenContent } from '../content/schemas/graben';
 import type { StreetPeopleContent } from '../content/schemas/street-people';
 import type { PeopleContent } from '../content/schemas/people';
 import type { OldTownHousesContent } from '../content/schemas/old-town-houses';
+import type { MissionsContent } from '../content/schemas/missions';
 import type { PhoneContent } from '../content/schemas/phone';
 import type { RailContent } from '../content/schemas/rail';
 import type { BusesContent } from '../content/schemas/buses';
@@ -68,12 +74,14 @@ export interface YearContent {
   daylight: DaylightContent;
   hotspots: HotspotsContent;
   start: StartContent;
+  loading: LoadingContent;
   campusPeople?: CampusPeopleContent;
   /** Shapes and pictures of vehicles and figures */
   models?: ModelsContent;
   mustard?: MustardContent;
   sounds?: SoundsContent;
   south?: SouthContent;
+  dreiweieren?: DreiweierenContent;
   stadium?: StadiumContent;
   radio?: RadioContent;
   football?: FootballContent;
@@ -85,8 +93,11 @@ export interface YearContent {
   neumarkt?: NeumarktContent;
   blumenbergplatz?: BlumenbergplatzContent;
   station?: StationContent;
+  /** Former bank at the station square */
+  tibits?: TibitsContent;
   bridges?: BridgesContent;
   oldTownFurniture?: OldTownFurnitureContent;
+  streetThings?: StreetThingsContent;
   oldTownShops?: OldTownShopsContent;
   oldTownLandmarks?: OldTownLandmarksContent;
   oldTownPaving?: OldTownPavingContent;
@@ -96,12 +107,15 @@ export interface YearContent {
   spisergasse?: StreetHousesContent;
   people?: PeopleContent;
   streetPeople?: StreetPeopleContent;
+  /** Musicians who play in the street, with their tunes */
+  streetMusicians?: StreetMusiciansContent;
   talk?: TalkContent;
   /** Houses described by hand in the lanes west and east of the Marktgasse and around the market square */
   westLanes?: OldTownHousesContent;
   eastLanes?: OldTownHousesContent;
   marketSquare?: OldTownHousesContent;
   phone?: PhoneContent;
+  missions?: MissionsContent;
   rail?: RailContent;
   buses?: BusesContent;
   roadTraffic?: RoadTrafficContent;

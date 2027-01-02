@@ -23,6 +23,8 @@ export interface StripWorld {
   heightAt: (x: number, z: number) => number;
   /** Places that draw their own ground */
   isLeftOut: (x: number, z: number) => boolean;
+  /** Ground of a square that is painted over the streets */
+  isCovered: (x: number, z: number) => boolean;
 }
 
 /** Ways without cars: one flat strip without kerbs */
@@ -161,7 +163,9 @@ class StripBuilder {
       corner(to, toSide, right, rightLift),
       corner(from, fromSide, right, rightLift),
     ];
-    this.add(color, isHidden ? cutOff(corners, isHidden) : corners);
+    const isGone: IsHidden = (cornerX, cornerZ, offset) =>
+      this.world.isCovered(cornerX, cornerZ) || Boolean(isHidden?.(cornerX, cornerZ, offset));
+    this.add(color, cutOff(corners, isGone));
   }
 }
 
@@ -231,12 +235,15 @@ export interface PavedStreet {
   half: number;
 }
 
-/** The old town has streets without sidewalks: asphalt with a flush row of stones along its edges */
-const FLUSH = { width: 0.22, lift: 0.03, step: 2.5, widest: 2 };
+/**
+ * The old town has streets without sidewalks: asphalt with a flush row of stones along its edges. The pieces are
+ * just short enough that they are not divided again on the ground, see drape.ts.
+ */
+const FLUSH = { width: 0.22, lift: 0.03, step: 2.2, widest: 2 };
 
 /** Corners of the triangles of all streets of the old town, heights are above the ground */
 export function buildFlushStreets(streets: readonly PavedStreet[]): { asphalt: number[]; kerb: number[] } {
-  const builder = new StripBuilder({ heightAt: () => 0, isLeftOut: () => false });
+  const builder = new StripBuilder({ heightAt: () => 0, isLeftOut: () => false, isCovered: () => false });
   const ways = streets
     .filter(({ line }) => line.length > 1)
     .map(({ line, half }): Way => {

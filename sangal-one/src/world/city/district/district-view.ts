@@ -10,7 +10,7 @@ import type { Point } from '../../../shared/geometry';
 import { addMesh, isMesh } from '../../rendering/meshes';
 import type { DistrictMaterials, TreeBodies } from './district-materials';
 import { cutOpenings } from './ground-material';
-import { paintGroundPicture, type GroundWays, type PaintHook } from './ground-picture';
+import { paintGroundPicture, readCover, type GroundWays, type PaintHook } from './ground-picture';
 import { drawQuarter, type HouseDetailTools } from './house-details';
 import { addHouseShells } from './house-shells';
 import { createStreetMesh } from './street-mesh';
@@ -83,11 +83,14 @@ const STREETS_M = { build: 110, drop: 170 };
 const GROUND_M = { fine: 30, coarse: 90 };
 /** One tile at a time, so that no picture takes long */
 const PAUSE_MS = 60;
+const HOUSES_FIRST_MS = 400;
 
 export class DistrictView {
   readonly #tools: DistrictTools;
   readonly #ways: GroundWays;
   #busyUntil = 0;
+  /** Last time when a house near the player had no details yet. Streets further away wait for it */
+  #housesWantedAt = 0;
 
   constructor(tools: DistrictTools) {
     this.#tools = tools;
@@ -157,27 +160,32 @@ export class DistrictView {
   detail(tile: TileView, distance: number, moment: Moment): boolean {
     const { range, now } = moment;
     this.#detailGround(tile, distance, moment);
-    if (tile.leaves) {
-      this.#tools.treeReach.value = range.tree;
-      tile.leaves.near.visible = tile.leaves.stem.visible = distance < range.tree;
-      // The middle of a tile is further than its border, so look ahead before the far crowns are left out
-      tile.leaves.far.visible = distance > range.tree - TREE_OVERLAP_M - this.#tools.districts.tile * 1.5;
-    }
+    this.#detailTrees(tile, distance, range);
     // The street below the player comes first, then the houses with their doors, then the other streets
     const isHere = distance === 0;
     let hasNewStreets = isHere && this.#detailStreets(tile, distance, now);
     let hasNewHouses = false;
     for (const [index, quarter] of tile.quarters.entries()) {
       const away = distanceToQuarter(quarter, moment.player, this.#tools.districts.tile / 4);
-      const isWanted = away < range.fine && !quarter.kit && now > this.#busyUntil;
-      if (isWanted && tile.houses.some(({ q }) => q === index)) {
+      const isWanted = away < range.fine && !quarter.kit && tile.houses.some(({ q }) => q === index);
+      if (isWanted) this.#housesWantedAt = now;
+      if (isWanted && now > this.#busyUntil) {
         this.buildQuarter(tile, index);
         this.#busyUntil = now + PAUSE_MS;
         hasNewHouses = true;
       } else if (away > range.rough) this.#dropQuarter(quarter);
     }
-    if (!isHere) hasNewStreets = this.#detailStreets(tile, distance, now);
+    if (!isHere && now > this.#housesWantedAt + HOUSES_FIRST_MS)
+      hasNewStreets = this.#detailStreets(tile, distance, now);
     return hasNewHouses || hasNewStreets;
+  }
+
+  #detailTrees(tile: TileView, distance: number, range: DetailRange): void {
+    if (!tile.leaves) return;
+    this.#tools.treeReach.value = range.tree;
+    tile.leaves.near.visible = tile.leaves.stem.visible = distance < range.tree;
+    // The middle of a tile is further than its border, so look ahead before the far crowns are left out
+    tile.leaves.far.visible = distance > range.tree - TREE_OVERLAP_M - this.#tools.districts.tile * 1.5;
   }
 
   #detailGround(tile: TileView, distance: number, { now, groundPx }: Moment): void {
@@ -208,7 +216,7 @@ export class DistrictView {
   }
 
   #buildStreets(tile: TileView) {
-    const { districts, levels, addGrit, ownGround } = this.#tools;
+    const { districts, levels, addGrit, ownGround, additions } = this.#tools;
     const ways = this.#ways.roadsOf(tile).map(([, kind, , isOneWay, line]) => ({
       kind,
       isOneWay: Boolean(isOneWay),
@@ -218,6 +226,7 @@ export class DistrictView {
       })),
     }));
     const strips = buildStreetStrips(ways, {
+      isCovered: readCover(tile, districts.tile, additions.paint),
       // Only the last corners reach into the neighbour
       heightAt: (x, z) => districts.heightAt(x, z) ?? heightInTile(tile, districts, x, z),
       isLeftOut: (x, z) =>

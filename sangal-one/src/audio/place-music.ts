@@ -10,6 +10,8 @@ type Source = SoundsContent['music'][number];
 const KINDS = {
   // Muffled from far, clear only right at the door
   door: { range: 35, volume: 0.12, cutoff: (level: number) => 220 + 5000 * level ** 4 },
+  // A concert: heard quietly from far away, muffled, and clear near the entrance
+  hall: { range: 70, volume: 0.15, cutoff: (level: number) => 200 + 5000 * level ** 4 },
   loudspeaker: { range: 60, volume: 0.09, cutoff: (level: number) => 900 + 3000 * level },
 } as const;
 const PLAN_AHEAD_SECONDS = 0.3;
@@ -44,7 +46,7 @@ export class PlaceMusic {
     const [x, z] = place;
     const { range, volume, cutoff } = KINDS[from];
     const level = listener ? nearness(distanceBetween({ x, z }, listener), range) : 0;
-    const music = this.#stations[station - 1];
+    const music = typeof station === 'number' ? this.#stations[station - 1] : station;
     let playing = this.#playing.get(name);
     if (level <= 0 || !listener || !music) {
       if (playing) this.#end(studio, name, playing);

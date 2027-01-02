@@ -167,8 +167,23 @@
     {
       "name": "Grabenhalle",
       "place": [-206.9, -312.6],
-      "station": 4,
-      "from": "door"
+      "station": {
+        "name": "Grabenhalle live",
+        "mood": "Rockband",
+        "style": "rock",
+        "bpm": 132,
+        "stepsPerBar": 16,
+        "stepsPerBeat": 4,
+        "melody": { "density": 0.45, "root": 64, "scale": [0, 3, 5, 7, 10] },
+        "chords": [
+          [40, 47, 52],
+          [43, 50, 55],
+          [45, 52, 57],
+          [48, 55, 60]
+        ],
+        "form": [0, 0, 1, 2, 0, 0, 3, 2]
+      },
+      "from": "hall"
     },
     {
       "name": "südbar",

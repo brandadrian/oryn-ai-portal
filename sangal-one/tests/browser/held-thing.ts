@@ -1,10 +1,9 @@
 import type { Page } from '@playwright/test';
-import type { Object3D } from 'three';
 
 /** Whether something to eat is really drawn in the hand: it and everything that it hangs on must be visible */
 export const isHolding = (page: Page): Promise<boolean> =>
   page.evaluate(() => {
-    const hero = (window.hero).group;
+    const hero = window.hero.group;
     let part = hero.getObjectByName('held-thing') ?? null;
     if (!part) return false;
     for (; part; part = part.parent) if (!part.visible) return false;

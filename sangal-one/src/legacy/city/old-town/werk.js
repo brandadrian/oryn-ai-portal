@@ -1,7 +1,6 @@
 // SANGAL ONE · Former names for world/building-kit/body-collector.ts and wall-frame.ts
+import { parts } from '../../parts.js';
 import { game } from '../../core/state.js';
-import { S } from '../../core/renderer.js';
-import { painted } from '../facades.js';
 import { BodyCollector, createBodyShapes } from '../../../world/building-kit/body-collector';
 import { addStoneFigure } from '../../../world/building-kit/stone-figure';
 import { WallFrame } from '../../../world/building-kit/wall-frame';
@@ -45,7 +44,7 @@ export class Werk extends BodyCollector {
     addStoneFigure(this, [x, y, z], { height, color, hasRobe: kleid, hands: arme, turn: dreh });
     return this;
   }
-  fertig(parent = S, material = painted) {
+  fertig(parent = parts.renderer.S, material = parts.facades.painted) {
     return this.addTo(parent, material);
   }
 }

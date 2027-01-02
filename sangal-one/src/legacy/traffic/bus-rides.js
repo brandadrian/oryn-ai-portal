@@ -1,5 +1,9 @@
 // SANGAL ONE · Linienbusse: Anbindung der Linien, Haltestellen, Gelenke und des Mitfahrens ans Spiel
 // Die Regeln stehen in domain/transit und app/transit, die Anzeigen in world/vehicles und ui/transit; hier wird nur verdrahtet
+import { rectDistance } from '../../domain/traffic/vehicle';
+import { AHEAD } from '../../domain/traffic/traffic-world';
+import { releaseTraffic } from '../../domain/traffic/path';
+import { parts } from '../parts.js';
 import { game } from '../core/state.js';
 import { content } from '../core/loaded-data.js';
 import { createBusLines } from '../../domain/transit/bus-route';
@@ -10,26 +14,6 @@ import { BusStops } from '../../app/transit/bus-stops';
 import { BusTurner } from '../../app/transit/bus-turnback';
 import { BusRide } from '../../app/transit/bus-ride';
 import { BusLineBox } from '../../ui/transit/bus-line-box';
-import { C, S, sky, tex } from '../core/renderer.js';
-import {
-  BUS_LOOKS,
-  PLATES,
-  bodies,
-  busBody,
-  fleet,
-  lookOf,
-  nearVehicle,
-  paintwork,
-  rectDistance,
-  say,
-  stepOut,
-  toggleRide,
-} from './vehicles.js';
-import { hero, shadow } from '../people/people.js';
-import { AHEAD, driveTraffic, extendPath, onPath, px_, pz_, releaseTraffic, segs } from './traffic.js';
-import { sfxDoor } from '../audio/sound.js';
-import { lastLook } from '../ui/input.js';
-import { leafClear } from '../city/trees.js';
 
 export let fitBus, pullTails, foldBellows, boardLine, followLine, busStops, busLines, forceLine;
 export let BUS_KINDS;
@@ -46,16 +30,16 @@ export function setup() {
     stops: L.stops.map((h) => ({ ...h, s: h.at })),
   }));
   const fitter = new BusFitter({
-      scene: S,
-      bodyCache: bodies,
-      buildBody: (type, part) => busBody(type, part),
-      paintwork: () => paintwork,
-      plates: () => paintwork.map.image,
-      plateCount: PLATES,
-      isHess: (type) => lookOf(type) === BUS_LOOKS.hess,
-      signTexture: () => tex(1024, 512, () => {}, true),
-      shadow: (parent, width, depth) => shadow(parent, width, depth),
-      addToFleet: (tail) => fleet.push(tail),
+      scene: parts.renderer.S,
+      bodyCache: parts.vehicles.bodies,
+      buildBody: (type, part) => parts.vehicles.busBody(type, part),
+      paintwork: () => parts.vehicles.paintwork,
+      plates: () => parts.vehicles.paintwork.map.image,
+      plateCount: parts.vehicles.PLATES,
+      isHess: (type) => parts.vehicles.lookOf(type) === parts.vehicles.BUS_LOOKS.hess,
+      signTexture: () => parts.renderer.tex(1024, 512, () => {}, true),
+      shadow: (parent, width, depth) => parts.people.shadow(parent, width, depth),
+      addToFleet: (tail) => parts.vehicles.fleet.push(tail),
     }),
     route = new BusLines(
       lines,
@@ -64,11 +48,11 @@ export function setup() {
       (ve, line) => fitter.paint(ve, line),
     ),
     chime = () => {
-      if (typeof sfxDoor === 'function') sfxDoor();
+      if (typeof parts.sound.sfxDoor === 'function') parts.sound.sfxDoor();
     },
     pointOnPath = (path, at) => {
-      onPath(path, at);
-      return { x: px_, z: pz_ };
+      parts.traffic.onPath(path, at);
+      return { x: parts.traffic.px_, z: parts.traffic.pz_ };
     },
     box = new BusLineBox(document.body, document),
     stops = new BusStops(
@@ -79,7 +63,7 @@ export function setup() {
         },
         pointOnPath,
         rectDistance: (ve, x, z) => rectDistance(ve, x, z),
-        say: (text) => say(text),
+        say: (text) => parts.vehicles.say(text),
         chime,
         random: () => Math.random(),
       },
@@ -90,15 +74,15 @@ export function setup() {
     turner = new BusTurner(
       {
         get roads() {
-          return segs;
+          return parts.traffic.segs;
         },
         get fleet() {
-          return fleet;
+          return parts.vehicles.fleet;
         },
         releaseTraffic: (ve) => releaseTraffic(ve),
         pointOnPath,
-        extendPath: (ve) => extendPath(ve),
-        say: (text) => say(text),
+        extendPath: (ve) => parts.traffic.extendPath(ve),
+        say: (text) => parts.vehicles.say(text),
         flashTurn: () => box.flashTurn(),
       },
       route,
@@ -109,25 +93,25 @@ export function setup() {
     ride = new BusRide(
       {
         player: game,
-        say: (text) => say(text),
+        say: (text) => parts.vehicles.say(text),
         chime,
-        driveTraffic: (ve, dt) => driveTraffic(ve, dt),
-        stepOut: (spots) => stepOut(spots),
-        takeWheel: () => toggleRide(true),
-        nearVehicle: () => nearVehicle(),
+        driveTraffic: (ve, dt) => parts.traffic.driveTraffic(ve, dt),
+        stepOut: (spots) => parts.vehicles.stepOut(spots),
+        takeWheel: () => parts.vehicles.toggleRide(true),
+        nearVehicle: () => parts.vehicles.nearVehicle(),
         isMapOpen: () => !document.getElementById('big').hidden,
-        lastLook: () => lastLook,
+        lastLook: () => parts.input.lastLook,
         now: () => performance.now(),
         placeCamera: (ve, [x, y, z], pitch, yaw) => {
-          C.position.set(x, y, z);
+          parts.renderer.C.position.set(x, y, z);
           ve.group.updateMatrixWorld();
-          ve.group.localToWorld(C.position);
-          C.rotation.set(pitch + ve.group.rotation.x, yaw, 0, 'YXZ');
+          ve.group.localToWorld(parts.renderer.C.position);
+          parts.renderer.C.rotation.set(pitch + ve.group.rotation.x, yaw, 0, 'YXZ');
         },
         setInsideView: () => {
-          sky.position.copy(C.position);
-          leafClear.value = 1;
-          hero.group.visible = false;
+          parts.renderer.sky.position.copy(parts.renderer.C.position);
+          parts.trees.leafClear.value = 1;
+          parts.people.hero.group.visible = false;
         },
         markRiding: (isRiding) => root.toggle('riding', isRiding),
         turnBack: (ve) => turner.turnBack(ve),
@@ -145,7 +129,7 @@ export function setup() {
   };
   // Jeder Wagenteil wird an seinem Gelenk gezogen, die Achse läuft nach
   pullTails = (ve) => pullTailParts({ x: ve.x, z: ve.z, a: ve.a, v: ve.v, halfLength: ve.type.hl }, ve.tails);
-  foldBellows = () => fitter.foldBellows(fleet);
+  foldBellows = () => fitter.foldBellows(parts.vehicles.fleet);
   boardLine = (ve, X, Z, A, any) => route.board(ve, { x: X, z: Z, heading: A }, any);
   followLine = (ve, exits) => route.follow(ve, exits);
   forceLine = (ve, L, s) => route.setLine(ve, L, s);

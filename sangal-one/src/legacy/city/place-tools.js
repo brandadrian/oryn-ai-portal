@@ -1,20 +1,21 @@
 // SANGAL ONE · Hands the building kit to the places in world/places/. Call it inside setup() or later
-import { shapes } from '../core/parts.js';
-import { DETAIL } from '../core/quality/levels.js';
-import { abbeyPaving, grass, picture, rand, roof, stone, street } from '../core/renderer.js';
+import { parts } from '../parts.js';
 import { game } from '../core/state.js';
-import { cityKit } from './facades.js';
-import { shopFrontBuilder } from './shop-fronts.js';
-import { collisions } from './trees.js';
 
 export const placeTools = () => ({
-  kit: cityKit,
-  shopFronts: shopFrontBuilder,
-  shapes,
-  surfaces: { paving: stone, abbeyPaving, grass, street, roof },
-  random: rand,
-  hasLargePictures: DETAIL.big,
+  kit: parts.facades.cityKit,
+  shopFronts: parts.shopFronts.shopFrontBuilder,
+  shapes: parts.shapes.shapes,
+  surfaces: {
+    paving: parts.renderer.stone,
+    abbeyPaving: parts.renderer.abbeyPaving,
+    grass: parts.renderer.grass,
+    street: parts.renderer.street,
+    roof: parts.renderer.roof,
+  },
+  random: parts.renderer.rand,
+  hasLargePictures: parts.levels.DETAIL.big,
   groundAt: game.ground,
-  loadPicture: picture,
-  addObstacle: ({ x, z }, radius) => collisions.push([x, z, radius]),
+  loadPicture: parts.renderer.picture,
+  addObstacle: ({ x, z }, radius) => parts.trees.collisions.push([x, z, radius]),
 });

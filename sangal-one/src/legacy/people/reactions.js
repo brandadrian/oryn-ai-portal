@@ -1,19 +1,15 @@
 // SANGAL ONE · Passanten reagieren: Platz machen, stehen bleiben, auf die Hupe hüpfen, Sprüche auf St. Galler Art
 // Thin adapter: the rules are in src/domain/people, the bubbles in src/app/people
+import { rectDistance } from '../../domain/traffic/vehicle';
+import { parts } from '../parts.js';
 import * as T from 'three';
 import { SpeechBubbles } from '../../app/people/speech-bubbles';
 import { clearPeople as clearStanding } from '../../domain/people/clear-people';
 import { pickDialectLine } from '../../domain/people/dialect';
 import { evade as evadeVehicles } from '../../domain/people/evade';
 import { honk as scareNearby } from '../../domain/people/honk';
-import { sfxHorn } from '../audio/sound.js';
 import { content } from '../core/loaded-data.js';
-import { C } from '../core/renderer.js';
 import { game } from '../core/state.js';
-import { gapAt } from '../traffic/traffic.js';
-import { fleet, rectDistance } from '../traffic/vehicles.js';
-import { archive } from '../ui/guide.js';
-import { people } from './people.js';
 
 export let bubbles, bubbleAt;
 export const DIALECT = [];
@@ -23,9 +19,9 @@ export const hornOn = 0;
 const surroundings = {
   // fleet is assigned in setup of the traffic scripts, so it is read when needed
   get vehicles() {
-    return fleet;
+    return parts.vehicles.fleet;
   },
-  clearanceAt: gapAt,
+  clearanceAt: (...place) => parts.traffic.gapAt(...place),
   distanceToVehicle: rectDistance,
   random: Math.random,
   speak: (person) => speak(person),
@@ -34,7 +30,7 @@ export function evade(p, px, pz, wx, wz, dt) {
   evadeVehicles(p, { x: px, z: pz }, { x: wx, z: wz }, dt, surroundings);
 }
 export function clearPeople(ve, X, Z, A) {
-  return clearStanding(ve, { x: X, z: Z, angle: A }, people, surroundings);
+  return clearStanding(ve, { x: X, z: Z, angle: A }, parts.people.people, surroundings);
 }
 export function dialectLine() {
   return pickDialectLine(game, { general: DIALECT, local: LOCAL_LINES }, Math.random);
@@ -46,8 +42,8 @@ export function placeBubbles() {
   board.place();
 }
 export function honk(ve) {
-  if (typeof sfxHorn === 'function') sfxHorn(ve);
-  const talker = scareNearby(ve, people, Math.random);
+  if (typeof parts.sound.sfxHorn === 'function') parts.sound.sfxHorn(ve);
+  const talker = scareNearby(ve, parts.people.people, Math.random);
   if (talker) speak(talker);
 }
 let board;
@@ -61,7 +57,7 @@ export function setup() {
     {
       now: () => performance.now(),
       isCovered: () => !document.getElementById('big').hidden,
-      project: (x, y, z) => point.set(x, y, z).project(C),
+      project: (x, y, z) => point.set(x, y, z).project(parts.renderer.C),
       screen: () => ({ width: innerWidth, height: innerHeight }),
     },
     document.body,
@@ -74,7 +70,7 @@ export function setup() {
       !e.repeat &&
       game.drive &&
       game.ride &&
-      !archive.open &&
+      !parts.guide.archive.open &&
       document.getElementById('big').hidden
     )
       honk(game.ride);

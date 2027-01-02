@@ -1,52 +1,46 @@
 // SANGAL ONE · The people on the terrace of the university: the sales guy, Jakob and three students are invented,
 // the lady at the lectern is a friendly parody. Where her sentences come from: docs/assets/sources/QUELLEN.md
 // Thin adapter: the rules are in src/domain/people, the figures in src/world/people/seminar, the scene in src/app/people/seminar.ts
+import { parts } from '../parts.js';
 import { Seminar } from '../../app/people/seminar';
 import { stageObstacles } from '../../domain/people/seminar-stage';
 import { createSeminarFigures } from '../../world/people/seminar/seminar-figure';
 import { createNoSignalScreen, drawSeminarStage } from '../../world/places/university/seminar-stage';
-import { loadVoice, sayVoice } from '../audio/voices.js';
-import { landmark } from '../city/district-build.js';
-import { districts } from '../city/districts.js';
 import { content } from '../core/loaded-data.js';
-import { LEVEL } from '../core/quality/levels.js';
-import { C, S } from '../core/renderer.js';
 import { game } from '../core/state.js';
-import { archive } from '../ui/guide.js';
-import { info } from '../ui/info.js';
-import { settings } from '../ui/settings.js';
-import { starting } from '../ui/start.js';
-import { shadow } from './people.js';
-import { bubbles, speak } from './reactions.js';
 
 export let campusCast;
 
 export function setup() {
   const { people, stage } = content.campusPeople;
-  const hasDetail = LEVEL !== 'niedrig';
+  const hasDetail = parts.levels.LEVEL !== 'niedrig';
   const seminar = new Seminar(people, stage, {
     hasDetail,
     now: () => performance.now(),
     player: () => game,
-    camera: () => C.position,
+    camera: () => parts.renderer.C.position,
     groundAt: (x, z) => game.ground(x, z),
-    isStageLoaded: () => Boolean(districts.tiles.get(stage.tile)?.group),
+    isStageLoaded: () => Boolean(parts.districts.districts.tiles.get(stage.tile)?.group),
     isCovered: () =>
-      starting || !document.getElementById('big').hidden || archive.open || settings.open || info.open,
+      parts.start.starting ||
+      !document.getElementById('big').hidden ||
+      parts.guide.archive.open ||
+      parts.settings.settings.open ||
+      parts.info.info.open,
     createFigure: createSeminarFigures({
       hasDetail,
-      addToScene: (object) => S.add(object),
-      addShadow: (...args) => shadow(...args),
+      addToScene: (object) => parts.renderer.S.add(object),
+      addShadow: (...args) => parts.people.shadow(...args),
     }),
-    bubbles: () => bubbles,
-    showBubble: (owner, text) => speak(owner, text),
-    loadVoice: (voice) => loadVoice(voice),
-    sayVoice: (voice, { x, z }, range) => sayVoice(voice, x, z, range),
+    bubbles: () => parts.reactions.bubbles,
+    showBubble: (owner, text) => parts.reactions.speak(owner, text),
+    loadVoice: (voice) => parts.voices.loadVoice(voice),
+    sayVoice: (voice, { x, z }, range) => parts.voices.sayVoice(voice, x, z, range),
     random: Math.random,
   });
 
   let screen = null;
-  landmark(stage.tile, (tile, group, batch) => {
+  parts.districtBuild.landmark(stage.tile, (tile, group, batch) => {
     screen ??= createNoSignalScreen(stage.screenText);
     drawSeminarStage(batch, stage, screen);
     for (const { place, radius } of stageObstacles(stage, people))

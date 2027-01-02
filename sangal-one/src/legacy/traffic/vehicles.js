@@ -1,20 +1,10 @@
 // SANGAL ONE · Fahrzeuge: Adapter zu domain/traffic und world/vehicles. Typen, Modelle, Ein- und Aussteigen, Fahren
 // Typen, Lacke und Busse stehen in content/2027/road-vehicles.json
+import { releaseTraffic } from '../../domain/traffic/path';
+import { parts } from '../parts.js';
 import * as T from 'three';
 import { game } from '../core/state.js';
-import { C, S, hypot, tex } from '../core/renderer.js';
 import { content } from '../core/loaded-data.js';
-import { car, shadow } from '../people/people.js';
-import { fitBus, foldBellows, pullTails } from './bus-rides.js';
-import { sameHeight, sameLevel, trackVehicle, wheelHeight } from '../city/decks.js';
-import { districts } from '../city/districts.js';
-import { gapAt, releaseTraffic, trafficStep } from './traffic.js';
-import { hit, solid } from '../people/player.js';
-import { collisions } from '../city/trees.js';
-import { key } from '../ui/input.js';
-import { clearPeople } from '../people/reactions.js';
-import { sfxBump, sfxDoor } from '../audio/sound.js';
-import { rentalScooters } from './scooters.js';
 import {
   createVehicleTypes,
   rectDistance,
@@ -73,20 +63,20 @@ export function addVehicle(key, i, X, Z, A, group) {
   let t = VEHICLES[key],
     o = new T.Mesh(bodyOf(t, i), paintwork);
   group ||= new T.Group();
-  S.add(group);
+  parts.renderer.S.add(group);
   group.clear();
   group.add(o);
-  shadow(group, t.wid * 1.7, t.hl * 2.56);
+  parts.people.shadow(group, t.wid * 1.7, t.hl * 2.56);
   let ve = { type: t, group, x: X, z: Z, a: A, v: 0, ai: null, left: 0 };
   fleet.push(ve);
-  if (t.bit == 4) fitBus(ve);
+  if (t.bit == 4) parts.busRides.fitBus(ve);
   return ve;
 }
 export function vehicleHit(X, Z, r) {
   for (let ve of fleet)
     if (
       ve !== game.ride &&
-      sameHeight(ve.y) &&
+      parts.decks.sameHeight(ve.y) &&
       Math.abs(ve.x - X) < 8 &&
       Math.abs(ve.z - Z) < 8 &&
       rectDistance(ve, X, Z) < r &&
@@ -102,16 +92,18 @@ export function meetsVehicle(me, X, Z, A, pad = 0) {
   return meets(fleet, me, { x: X, z: Z, a: A }, pad);
 }
 export function beyond(t, X, Z, A) {
-  return reach(t, { x: X, z: Z, a: A }, districts.area);
+  return reach(t, { x: X, z: Z, a: A }, parts.districts.districts.area);
 }
 const surroundings = {
   get area() {
-    return districts.area;
+    return parts.districts.districts.area;
   },
-  gapAt,
-  isSolid: solid,
-  posts: collisions,
-  isPostReachable: (me, u, w) => me !== game.ride || sameLevel(u, w),
+  gapAt: (...place) => parts.traffic.gapAt(...place),
+  isSolid: (...place) => parts.player.solid(...place),
+  get posts() {
+    return parts.trees.collisions;
+  },
+  isPostReachable: (me, u, w) => me !== game.ride || parts.decks.sameLevel(u, w),
   fleet,
 };
 export function poseFree(me, X, Z, A) {
@@ -119,14 +111,14 @@ export function poseFree(me, X, Z, A) {
 }
 const drivingWorld = {
   isFree: (X, Z, A) => poseFree(game.ride, X, Z, A),
-  clearPeople: (X, Z, A) => clearPeople(game.ride, X, Z, A),
+  clearPeople: (X, Z, A) => parts.reactions.clearPeople(game.ride, X, Z, A),
   bump,
 };
 // Ein Zeitschritt am Steuer
 export function driveVehicle(dt, move, turn) {
   if (!game.ride) game.ride = ownCar;
   if (game.passenger) return game.rideAlong(dt);
-  drive(game, game.ride.type, dt, { move, turn, isBraking: key('Space') }, drivingWorld);
+  drive(game, game.ride.type, dt, { move, turn, isBraking: parts.input.key('Space') }, drivingWorld);
   if (!dt) return;
   game.ride.x = game.x;
   game.ride.z = game.z;
@@ -134,12 +126,12 @@ export function driveVehicle(dt, move, turn) {
   game.ride.v = game.v;
 }
 export function bump(s) {
-  if (typeof sfxBump === 'function') sfxBump(s);
+  if (typeof parts.sound.sfxBump === 'function') parts.sound.sfxBump(s);
 }
 // Ein- und Aussteigen
 export function nearVehicle() {
   if (game.drive) return game.ride;
-  return nearestVehicle(fleet, game, (ve) => sameHeight(ve.y) && !hit(ve.x, ve.z));
+  return nearestVehicle(fleet, game, (ve) => parts.decks.sameHeight(ve.y) && !parts.player.hit(ve.x, ve.z));
 }
 // Steht das Fahrzeug direkt neben einem, geht Einsteigen vor Ladentür
 export function vehicleFirst() {
@@ -168,8 +160,8 @@ export function stepOut(spots) {
     game,
     spots,
     (X, Z) =>
-      ![-0.3, 0.3].some((r) => hit(X + r, Z - 0.3) || hit(X + r, Z + 0.3)) &&
-      !collisions.some(([u, w, k]) => hypot(u - X, w - Z) < k + 0.3) &&
+      ![-0.3, 0.3].some((r) => parts.player.hit(X + r, Z - 0.3) || parts.player.hit(X + r, Z + 0.3)) &&
+      !parts.trees.collisions.some(([u, w, k]) => Math.hypot(u - X, w - Z) < k + 0.3) &&
       !fleet.some((o) => rectDistance(o, X, Z) < 0.3),
   );
   if (!spot) return false;
@@ -196,8 +188,8 @@ export function toggleRide(wheel) {
     game.pitch = 0;
     game.v = 0;
     say(ve.type.name + ' parkiert');
-    if (ve.type.standing) rentalScooters.lockSound(false);
-    else if (typeof sfxDoor === 'function') sfxDoor();
+    if (ve.type.standing) parts.scooters.rentalScooters.lockSound(false);
+    else if (typeof parts.sound.sfxDoor === 'function') parts.sound.sfxDoor();
     return;
   }
   let ve = nearVehicle();
@@ -212,8 +204,8 @@ export function toggleRide(wheel) {
   game.v = game.slide = game.steerNow = 0;
   game.pitch = ve.type.standing ? -0.2 : -0.24;
   say(ve === ownCar ? 'Dein Wagen' : ve.type.name + ' ausgeliehen');
-  if (ve.type.standing) rentalScooters.lockSound(true);
-  else if (typeof sfxDoor === 'function') sfxDoor();
+  if (ve.type.standing) parts.scooters.rentalScooters.lockSound(true);
+  else if (typeof parts.sound.sfxDoor === 'function') parts.sound.sfxDoor();
 }
 export function say(text) {
   sayBox.textContent = text;
@@ -247,14 +239,14 @@ function keepRidesInPlace() {
 // Wer zu Fuss in ein Fahrzeug gerät, wird zur Seite geschoben
 function pushPlayerAside() {
   for (let ve of fleet)
-    if (ve.ai && sameHeight(ve.y) && rectDistance(ve, game.x, game.z) < 0.25) {
+    if (ve.ai && parts.decks.sameHeight(ve.y) && rectDistance(ve, game.x, game.z) < 0.25) {
       let s = Math.sin(ve.a),
         c = Math.cos(ve.a),
         q = (game.x - ve.x) * c + (game.z - ve.z) * s,
         m = (q < 0 ? -1 : 1) * (ve.type.hw + 0.28) - q,
         X = game.x + c * m,
         Z = game.z + s * m;
-      if (!hit(X, Z)) {
+      if (!parts.player.hit(X, Z)) {
         game.x = X;
         game.z = Z;
       }
@@ -263,18 +255,20 @@ function pushPlayerAside() {
 export function lifeStep(dt) {
   keepRidesInPlace();
   document.documentElement.classList.toggle('driving', !!game.ride);
-  trafficStep(dt);
+  parts.traffic.trafficStep(dt);
   if (!game.drive) pushPlayerAside();
-  rentalScooters.update();
-  for (let ve of fleet) if (ve.tails) pullTails(ve);
+  parts.scooters.rentalScooters.update();
+  for (let ve of fleet) if (ve.tails) parts.busRides.pullTails(ve);
   for (let ve of fleet) placeVehicle(ve);
-  foldBellows();
+  parts.busRides.foldBellows();
 }
 export function placeVehicle(ve) {
-  trackVehicle(ve);
+  parts.decks.trackVehicle(ve);
   let isRide = ve === game.ride;
-  placeOnGround(ve.group, ve, (X, Z) => wheelHeight(ve, X, Z), {
-    isShown: isRide || hypot(ve.x - C.position.x, ve.z - C.position.z) < VEHICLE_SIGHT_M,
+  placeOnGround(ve.group, ve, (X, Z) => parts.decks.wheelHeight(ve, X, Z), {
+    isShown:
+      isRide ||
+      Math.hypot(ve.x - parts.renderer.C.position.x, ve.z - parts.renderer.C.position.z) < VEHICLE_SIGHT_M,
     lean: isRide ? Math.max(-0.06, Math.min(0.06, game.slide * 0.014)) : 0,
   });
 }
@@ -296,7 +290,7 @@ export function setup() {
     roughness: 0.38,
     metalness: 0.08,
   });
-  paintwork.map = tex(1024, 1024, paintNumberPlates(looked.plates), true);
+  paintwork.map = parts.renderer.tex(1024, 1024, paintNumberPlates(looked.plates), true);
   WHEEL = new T.CylinderGeometry(0.5, 0.5, 1, 22);
   BUS_LOOKS = looked.busLooks;
   carCount = 0;
@@ -304,7 +298,7 @@ export function setup() {
   game.slide = 0;
   game.steerNow = 0;
   rideMsgEnd = 0;
-  ownCar = addVehicle(looked.ownCar.type, 0, game.cx, game.cz, game.ca, car);
+  ownCar = addVehicle(looked.ownCar.type, 0, game.cx, game.cz, game.ca, parts.people.car);
   sayBox = document.createElement('div');
   sayBox.id = 'say';
   document.body.append(sayBox);

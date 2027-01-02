@@ -1,8 +1,11 @@
 // SANGAL ONE · Appenzeller Bahn: Gleis, Fahrleitung, Haltestellen und die Züge der Linien S21 und S22 nach Fahrplan, Mitfahren mit E
 // Gleise und Haltestellen stehen in railway-data.js. Jeder Zug fährt nach der Uhr; gezeichnet und gebremst wird nur, was in der Nähe ist
+import { isInOutline as inRing } from '../../shared/geometry';
+import { LAMP } from '../../world/vehicles/car-body';
+import { rectDistance } from '../../domain/traffic/vehicle';
+import { releaseTraffic } from '../../domain/traffic/path';
+import { parts } from '../parts.js';
 import { game } from '../core/state.js';
-import { VIEW, coreParts, districts, inCore, inRing, tileHeight, tileKey } from '../city/districts.js';
-import { C, S, hypot, sky, tex } from '../core/renderer.js';
 import { content } from '../core/loaded-data.js';
 import { TrainBody } from '../../world/vehicles/train-body';
 import { RailSounds } from '../../audio/rail-sounds';
@@ -21,29 +24,6 @@ import { cellKey } from '../../domain/transit/track-pairs';
 import { isTrainComing } from '../../domain/transit/rail-rules';
 import { tripState } from '../../domain/transit/timetable';
 import { trackBeside, trackSpot } from '../../domain/transit/track';
-import { DETAIL } from '../core/quality/levels.js';
-import {
-  LAMP,
-  bodywork,
-  fleet,
-  nearVehicle,
-  ownCar,
-  paintwork,
-  poseFree,
-  rectDistance,
-  say,
-} from './vehicles.js';
-import { hero, people, shadow } from '../people/people.js';
-import { addStrip, feet, levelReset } from '../city/decks.js';
-import { enterTraffic, releaseTraffic, seenCar } from './traffic.js';
-import { clearPeople } from '../people/reactions.js';
-import { audio, nearness, noiseLoop, playing, sfxBus, sfxDoor, tone } from '../audio/sound.js';
-import { hit } from '../people/player.js';
-import { collisions, leafClear } from '../city/trees.js';
-import { lastLook } from '../ui/input.js';
-import { ROAD_STYLE, paintHooks, tileHooks, withGrit } from '../city/district-build.js';
-import { footprint } from '../city/terrain.js';
-import { lineGap } from './district-life.js';
 
 export let onRails, railwayStep, railAhead, railway;
 export function setup() {
@@ -52,8 +32,11 @@ export function setup() {
       said = (r) => service.texts.ride.replace('{ref}', r.ref).replace('{destination}', r.dest),
       LEN = service.train.length,
       HALF = 1.2,
-      NEAR = Math.min(420, VIEW.load * 0.95);
-    const net = createRailNetwork(content.rail, { isInTown: inCore, groundAt: (x, z) => game.ground(x, z) });
+      NEAR = Math.min(420, parts.districts.VIEW.load * 0.95);
+    const net = createRailNetwork(content.rail, {
+      isInTown: parts.districts.inCore,
+      groundAt: (x, z) => game.ground(x, z),
+    });
     // The drawing code below still reads the tracks with the old field names
     const LINES = net.tracks.map((track) => ({ ...track, n: track.count })),
       [EAST] = LINES,
@@ -123,19 +106,19 @@ export function setup() {
     };
     const BUSY = { path: [], hold: [], stuck: 0, wait: 0, from: 0, to: 0, at: 0, back: 0, rub: 0 },
       body = new TrainBody({
-        scene: S,
+        scene: parts.renderer.S,
         tracks: net.tracks,
-        bodywork: () => bodywork(),
+        bodywork: () => parts.vehicles.bodywork(),
         get paintwork() {
-          return paintwork;
+          return parts.vehicles.paintwork;
         },
-        signTexture: () => tex(1024, 512, () => {}, true),
-        shadow: (parent, width, depth) => shadow(parent, width, depth),
-        detailed: DETAIL.big,
+        signTexture: () => parts.renderer.tex(1024, 512, () => {}, true),
+        shadow: (parent, width, depth) => parts.people.shadow(parent, width, depth),
+        detailed: parts.levels.DETAIL.big,
         get lamp() {
           return LAMP;
         },
-        cameraPosition: C.position,
+        cameraPosition: parts.renderer.C.position,
         unitNames: service.unitNames,
         rideText: said,
         vehicleType: TRAIN,
@@ -143,36 +126,36 @@ export function setup() {
       });
     // ---------- Fahrbetrieb ----------
     const sounds = new RailSounds({
-        isPlaying: () => playing(),
-        currentTime: () => audio.currentTime,
-        nearness: (x, z, range) => nearness(x, z, range),
+        isPlaying: () => parts.sound.playing(),
+        currentTime: () => parts.sound.audio.currentTime,
+        nearness: (x, z, range) => parts.sound.nearness(x, z, range),
         bellTone: (f, start, vol, release) =>
-          tone(sfxBus, 'sine', f, start, 0.02, vol, { r: release, a: 0.002 }),
+          parts.sound.tone(parts.sound.sfxBus, 'sine', f, start, 0.02, vol, { r: release, a: 0.002 }),
         noiseLoop: (type, f, q) => {
-          const loop = noiseLoop(type, f, q);
+          const loop = parts.sound.noiseLoop(type, f, q);
           return { gain: loop.g.gain, frequency: loop.b.frequency };
         },
       }),
       doorSound = () => {
-        if (typeof sfxDoor == 'function') sfxDoor();
+        if (typeof parts.sound.sfxDoor == 'function') parts.sound.sfxDoor();
       },
       railGame = {
         player: game,
-        fleet,
+        fleet: parts.vehicles.fleet,
         get ownCar() {
-          return ownCar;
+          return parts.vehicles.ownCar;
         },
         groundAt: (x, z) => game.ground(x, z),
-        feetHeight: () => feet(),
+        feetHeight: () => parts.decks.feet(),
         rectDistance: (car, x, z) => rectDistance(car, x, z),
-        isSeen: (car) => seenCar(car.x, car.z, car.a, car.type.hl),
-        enterTraffic: (car, flag) => enterTraffic(car, flag),
+        isSeen: (car) => parts.traffic.seenCar(car.x, car.z, car.a, car.type.hl),
+        enterTraffic: (car, flag) => parts.traffic.enterTraffic(car, flag),
         releaseTraffic: (car) => releaseTraffic(car),
-        isPoseFree: (car, x, z, heading) => poseFree(car, x, z, heading),
-        clearPeople: (car, x, z, heading) => clearPeople(car, x, z, heading),
+        isPoseFree: (car, x, z, heading) => parts.vehicles.poseFree(car, x, z, heading),
+        clearPeople: (car, x, z, heading) => parts.reactions.clearPeople(car, x, z, heading),
         isPersonNear: (x, z, radius) =>
-          people.some(
-            (p) => p.group.visible && hypot(p.group.position.x - x, p.group.position.z - z) < radius,
+          parts.people.people.some(
+            (p) => p.group.visible && Math.hypot(p.group.position.x - x, p.group.position.z - z) < radius,
           ),
         now: () => performance.now(),
         ring: (run, count) => {
@@ -224,22 +207,23 @@ export function setup() {
 
     // ---------- Mitfahren ----------
     const ride = new TrainRide(service, net.tracks, railGame, {
-        say: (text) => say(text),
-        isBlocked: (x, z) => !!hit(x, z),
-        isObstacleNear: (x, z, margin) => collisions.some(([u, w, k]) => hypot(u - x, w - z) < k + margin),
-        resetLevel: () => levelReset(),
+        say: (text) => parts.vehicles.say(text),
+        isBlocked: (x, z) => !!parts.player.hit(x, z),
+        isObstacleNear: (x, z, margin) =>
+          parts.trees.collisions.some(([u, w, k]) => Math.hypot(u - x, w - z) < k + margin),
+        resetLevel: () => parts.decks.levelReset(),
         doorSound,
         placeCamera: ([x, y, z], pitch, yaw) => {
-          C.position.set(x, y, z);
-          C.rotation.set(pitch, yaw, 0, 'YXZ');
+          parts.renderer.C.position.set(x, y, z);
+          parts.renderer.C.rotation.set(pitch, yaw, 0, 'YXZ');
         },
         setView: ({ isDeep, isInside }) => {
           tube.visible = isDeep;
-          sky.position.copy(C.position);
-          leafClear.value = isInside || isDeep ? 1 : 16;
-          hero.group.visible = false;
+          parts.renderer.sky.position.copy(parts.renderer.C.position);
+          parts.trees.leafClear.value = isInside || isDeep ? 1 : 16;
+          parts.people.hero.group.visible = false;
         },
-        lastLook: () => lastLook,
+        lastLook: () => parts.input.lastLook,
         now: () => performance.now(),
         groundAt: (x, z) => game.ground(x, z),
       }),
@@ -254,7 +238,7 @@ export function setup() {
       },
       nearTrain = () => {
         if (game.drive || !document.getElementById('big').hidden) return null;
-        let ve = nearVehicle();
+        let ve = parts.vehicles.nearVehicle();
         return ve?.rail ? ve : null;
       };
     game.boardBus = (ve) => (ve.rail ? ride.board(ve, said) : bus.board(ve));
@@ -280,23 +264,23 @@ export function setup() {
 
     // ---------- Gleis, Fahrleitung und Haltestellen je Kachel ----------
     const world = {
-        tileKey,
+        tileKey: parts.districts.tileKey,
         inRing,
-        isInFootprint: footprint,
+        isInFootprint: parts.terrain.footprint,
         isDistrictSolid: (x, z) => game.districtSolid(x, z),
-        addObstacle: (x, z, r) => collisions.push([x, z, r]),
-        roadWidth: (kind) => (ROAD_STYLE[kind.replace('_link', '')] || [3])[0],
-        lineGap: ([ax, az, bx, bz], x, z) => lineGap(ax, az, bx, bz, x, z),
+        addObstacle: (x, z, r) => parts.trees.collisions.push([x, z, r]),
+        roadWidth: (kind) => (parts.districtBuild.ROAD_STYLE[kind.replace('_link', '')] || [3])[0],
+        lineGap: ([ax, az, bx, bz], x, z) => parts.districtLife.lineGap(ax, az, bx, bz, x, z),
         addStrip: ({ from, to, heights, halfWidth }) =>
-          addStrip(from[0], from[1], to[0], to[1], heights[0], heights[1], halfWidth, {
+          parts.decks.addStrip(from[0], from[1], to[0], to[1], heights[0], heights[1], halfWidth, {
             thick: 0.3,
             name: null,
           }),
       },
-      tileAt = (x, z) => (inCore(x, z) ? 'core' : tileKey(x, z)),
+      tileAt = (x, z) => (parts.districts.inCore(x, z) ? 'core' : parts.districts.tileKey(x, z)),
       scene = createRailScene(net, content.rail, world, tileAt),
       { pieces, mouths: MOUTHS } = scene,
-      materials = createRailMaterials({ grit: withGrit, random: Math.random }),
+      materials = createRailMaterials({ grit: parts.districtBuild.withGrit, random: Math.random }),
       { bed, iron, inlay, pane, night } = materials,
       drawer = new PlatformDrawer(net.tracks, materials),
       tiles = new RailTiles(
@@ -308,30 +292,36 @@ export function setup() {
         },
         new TrackBuilder(scene, materials, drawer),
       ),
-      heightIn = (t) => (X, Z) => tileHeight(t, X, Z);
-    tileHooks.push((t, phase) => {
+      heightIn = (t) => (X, Z) => parts.districts.tileHeight(t, X, Z);
+    parts.districtBuild.tileHooks.push((t, phase) => {
       if (phase == 0)
         return tiles.prepare(
           t,
-          { x0: t.x0, z0: t.z0, size: districts.n, step: districts.step, ground: t.ground },
+          {
+            x0: t.x0,
+            z0: t.z0,
+            size: parts.districts.districts.n,
+            step: parts.districts.districts.step,
+            ground: t.ground,
+          },
           heightIn(t),
         );
       let g = tiles.build(t, heightIn(t));
       if (g) t.group.add(g);
     });
     // Gemaltes Gleis in der Strasse, aus der Ferne sichtbar
-    paintHooks.push((t, g, phase) => {
+    parts.districtBuild.paintHooks.push((t, g, phase) => {
       if (phase == 1) tiles.paint(t, g);
     });
     // Röhre für die Fahrt durch den Ruckhaldetunnel, nur dann sichtbar
     const tube = createTunnelTube(scene);
-    S.add(tube);
+    parts.renderer.S.add(tube);
     // Die beiden Anschlussstücke am Rand der Altstadt
     {
       let g = tiles.buildCore(game.ground);
       if (g) {
-        S.add(g);
-        coreParts.push(g);
+        parts.renderer.S.add(g);
+        parts.districts.coreParts.push(g);
       }
     }
     const platforms = scene.platforms;

@@ -114,7 +114,7 @@ vi.mock('../../../src/legacy/core/quality/levels.js', () => ({
 }));
 vi.mock('../../../src/legacy/traffic/railway.js', () => ({ railAhead: () => false, onRails: () => false }));
 vi.mock('../../../src/legacy/core/loop.js', () => ({ cityTime: 0 }));
-vi.mock('../../../src/legacy/core/parts.js', async () => {
+vi.mock('../../../src/legacy/core/shapes.js', async () => {
   const Three = await import('three');
   return {
     blocks: [],
@@ -171,12 +171,35 @@ const check = (name: string, value: unknown) => {
   if (!process.env.WRITE_PRINTS) expect.soft(prints[name], name).toBe(saved[name]);
 };
 
+const { parts } = (await import('../../../src/legacy/parts.js')) as { parts: Record<string, unknown> };
+Object.assign(parts, {
+  renderer: await import('../../../src/legacy/core/renderer.js'),
+  people: await import('../../../src/legacy/people/people.js'),
+  busRides: await import('../../../src/legacy/traffic/bus-rides.js'),
+  decks: await import('../../../src/legacy/city/decks.js'),
+  districts: await import('../../../src/legacy/city/districts.js'),
+  player: await import('../../../src/legacy/people/player.js'),
+  trees: await import('../../../src/legacy/city/trees.js'),
+  terrain: await import('../../../src/legacy/city/terrain.js'),
+  input: await import('../../../src/legacy/ui/input.js'),
+  reactions: await import('../../../src/legacy/people/reactions.js'),
+  sound: await import('../../../src/legacy/audio/sound.js'),
+  levels: await import('../../../src/legacy/core/quality/levels.js'),
+  railway: await import('../../../src/legacy/traffic/railway.js'),
+  loop: await import('../../../src/legacy/core/loop.js'),
+  shapes: await import('../../../src/legacy/core/shapes.js'),
+  facades: await import('../../../src/legacy/city/facades.js'),
+  districtBuild: await import('../../../src/legacy/city/district-build.js'),
+  busData: await import('../../../src/legacy/traffic/bus-data.js'),
+  camera: await import('../../../src/legacy/ui/camera.js'),
+});
 // Loaded after the stand-ins, in the order of setup-all.js
 const vehicles = await import('../../../src/legacy/traffic/vehicles.js');
 const traffic = await import('../../../src/legacy/traffic/traffic.js');
 const districtLife = await import('../../../src/legacy/traffic/district-life.js');
 const scooters = await import('../../../src/legacy/traffic/scooters.js');
 const { people } = await import('../../../src/legacy/people/people.js');
+Object.assign(parts, { vehicles, traffic, districtLife, scooters });
 
 interface Vehicle {
   x: number;

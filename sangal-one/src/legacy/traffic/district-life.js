@@ -1,20 +1,9 @@
 // SANGAL ONE · Leben in den Quartieren: Adapter zu domain/traffic. Verkehr und Passanten folgen der Spielfigur
 // aus der Altstadt hinaus, dazu Laternen und parkierte Autos. Regeln in domain/traffic, Zeichnen in world/vehicles
+import { createCarBody as carBody } from '../../world/vehicles/car-body';
+import { parts } from '../parts.js';
 import * as T from 'three';
 import { game } from '../core/state.js';
-import { districts, inCore, tileDistance, tileHeight, tileKey, tilesAround } from '../city/districts.js';
-import { R } from '../core/renderer.js';
-import { DETAIL } from '../core/quality/levels.js';
-import { ROAD_STYLE, SIDEWALK } from '../city/district-build.js';
-import { NET_EDGE, RING, gapAt, segs, world as trafficWorld } from './traffic.js';
-import { busLines } from './bus-rides.js';
-import { CAR_PAINTS, VEHICLES, carBody, paintwork } from './vehicles.js';
-import { deckTop } from '../city/decks.js';
-import { cityTime } from '../core/loop.js';
-import { people } from '../people/people.js';
-import { slat } from '../core/parts.js';
-import { dice } from '../city/facades.js';
-import { onRails } from './railway.js';
 import { districtGap as gapOutside, lineGap as distanceToLine } from '../../domain/traffic/district-ground';
 import { DistrictTraffic } from '../../domain/traffic/district-traffic';
 import { Crowd } from '../../domain/traffic/passers-by';
@@ -23,7 +12,10 @@ import { createLampGeometry, drawFurniture } from '../../world/vehicles/street-f
 import { content } from '../core/loaded-data.js';
 
 export let districtLife, lifeNet;
-const districtMap = { tileAt: (key) => districts.tiles.get(key), keyAt: tileKey };
+const districtMap = {
+  tileAt: (key) => parts.districts.districts.tiles.get(key),
+  keyAt: (...place) => parts.districts.tileKey(...place),
+};
 export function districtGap(X, Z) {
   return gapOutside(districtMap, X, Z);
 }
@@ -35,7 +27,7 @@ function busLineCells() {
   return (X, Z) => {
     if (!busCells) {
       busCells = new Set();
-      for (let L of busLines)
+      for (let L of parts.busRides.busLines)
         for (let i = 1; i < L.x.length; i++) {
           let m = Math.ceil((L.at[i] - L.at[i - 1]) / 3) || 1;
           for (let k = 0; k <= m; k++)
@@ -72,41 +64,49 @@ function linesOf(t) {
     return out;
   }));
 }
-const width = (kind) => (ROAD_STYLE[kind.replace('_link', '')] || [3])[0];
+const width = (kind) => (parts.districtBuild.ROAD_STYLE[kind.replace('_link', '')] || [3])[0];
 
 export function setup() {
   const rules = content.roadTraffic.districts;
   const NET = 250;
-  const coreSegs = [...segs],
-    coreRing = [...RING];
-  const inNet = (p) => p[0] > NET_EDGE[0] && p[0] < NET_EDGE[1] && p[1] > NET_EDGE[2] && p[1] < NET_EDGE[3];
+  const coreSegs = [...parts.traffic.segs],
+    coreRing = [...parts.traffic.RING];
+  const inNet = (p) =>
+    p[0] > parts.traffic.NET_EDGE[0] &&
+    p[0] < parts.traffic.NET_EDGE[1] &&
+    p[1] > parts.traffic.NET_EDGE[2] &&
+    p[1] < parts.traffic.NET_EDGE[3];
   // Ab hier gilt die Spielfigur als draussen; am Rand der Altstadt sind beide Netze in Betrieb
   const leaving = () => game.x < -285 || game.x > 165 || game.z < -355 || game.z > 194;
-  const types = [VEHICLES.klein, VEHICLES.van, VEHICLES.bus];
+  const types = [parts.vehicles.VEHICLES.klein, parts.vehicles.VEHICLES.van, parts.vehicles.VEHICLES.bus];
   const traffic = new DistrictTraffic({
     net: {
       rules,
       radius: NET,
       types,
-      gapAt,
+      gapAt: parts.traffic.gapAt,
       lineGap: distanceToLine,
-      tilesAround,
-      tileAt: (key) => districts.tiles.get(key),
+      tilesAround: parts.districts.tilesAround,
+      tileAt: (key) => parts.districts.districts.tiles.get(key),
       isInOldTownNet: inNet,
       isAtOldTownRim: (X, Z) =>
-        X < NET_EDGE[0] + 14 || X > NET_EDGE[1] - 14 || Z < NET_EDGE[2] + 14 || Z > NET_EDGE[3] - 14,
+        X < parts.traffic.NET_EDGE[0] + 14 ||
+        X > parts.traffic.NET_EDGE[1] - 14 ||
+        Z < parts.traffic.NET_EDGE[2] + 14 ||
+        Z > parts.traffic.NET_EDGE[3] - 14,
       coreSegs,
       onBusLine: busLineCells(),
-      deckHeight: (X, Z) => (deckTop(X, Z) ?? -1e9) - game.ground(X, Z),
+      deckHeight: (X, Z) => (parts.decks.deckTop(X, Z) ?? -1e9) - game.ground(X, Z),
       roadWidth: width,
     },
-    traffic: trafficWorld,
+    traffic: parts.traffic.world,
     coreSegs,
     coreRing,
     isLeaving: leaving,
     isFar: () => game.x < -345 - 170 || game.x > 225 + 170 || game.z < -415 - 170 || game.z > 254 + 170,
-    areTilesLoaded: (X, Z, d) => tilesAround(X, Z, d).every((k) => districts.tiles.get(k)?.ground),
-    budget: DETAIL.build,
+    areTilesLoaded: (X, Z, d) =>
+      parts.districts.tilesAround(X, Z, d).every((k) => parts.districts.districts.tiles.get(k)?.ground),
+    budget: parts.levels.DETAIL.build,
     now: () => performance.now(),
   });
 
@@ -116,54 +116,55 @@ export function setup() {
   const crowd = new Crowd({
     player: game,
     random: () => Math.random(),
-    time: () => cityTime,
-    isSeen: trafficWorld.isSeen,
-    isInOldTown: inCore,
+    time: () => parts.loop.cityTime,
+    isSeen: parts.traffic.world.isSeen,
+    isInOldTown: parts.districts.inCore,
     gapAt: districtGap,
     tilesNear: (d) =>
-      tilesAround(game.x, game.z, d)
-        .filter((k) => districts.tiles.get(k)?.ground)
-        .map((k) => districts.tiles.get(k)),
+      parts.districts
+        .tilesAround(game.x, game.z, d)
+        .filter((k) => parts.districts.districts.tiles.get(k)?.ground)
+        .map((k) => parts.districts.districts.tiles.get(k)),
     linesOf,
-    hasSidewalk: (kind) => SIDEWALK.has(kind),
+    hasSidewalk: (kind) => parts.districtBuild.SIDEWALK.has(kind),
     isPath: (kind) => paths.has(kind),
     isCarRoad: (kind) => cars.has(kind),
-    crowd: DETAIL.crowd,
+    crowd: parts.levels.DETAIL.crowd,
   });
 
   // ---- Laternen und parkierte Autos ----
-  const parkedType = VEHICLES[content.roadTraffic.parkedCar];
+  const parkedType = parts.vehicles.VEHICLES[content.roadTraffic.parkedCar];
   let parkedGeo = null;
   const look = {
-    lamp: createLampGeometry(slat),
+    lamp: createLampGeometry(parts.shapes.slat),
     lampMaterial: new T.MeshStandardMaterial({ vertexColors: true }),
     car: () => (parkedGeo ||= carBody(parkedType, 0xf2f2f2)),
-    carMaterial: paintwork,
+    carMaterial: parts.vehicles.paintwork,
     carType: parkedType,
-    paints: CAR_PAINTS,
+    paints: parts.vehicles.CAR_PAINTS,
   };
   const furnishing = {
-    half: districts.tile / 2,
+    half: parts.districts.districts.tile / 2,
     roadWidth: width,
-    hasSidewalk: (kind) => SIDEWALK.has(kind),
+    hasSidewalk: (kind) => parts.districtBuild.SIDEWALK.has(kind),
     isCarRoad: (kind) => cars.has(kind),
     isDrivable: (kind) => kind in rules.limits,
-    isInOldTown: inCore,
-    isOnRails: (...args) => onRails(...args),
+    isInOldTown: parts.districts.inCore,
+    isOnRails: (...args) => parts.railway.onRails(...args),
     gapAt: districtGap,
     linesOf,
-    cars: DETAIL.cars,
-    paints: CAR_PAINTS.length,
+    cars: parts.levels.DETAIL.cars,
+    paints: parts.vehicles.CAR_PAINTS.length,
   };
   function furnish(t) {
-    let life = furnishTile(t, furnishing, dice(t.i * 613 + t.j * 71 + 9000)),
-      group = drawFurniture(life, look, (X, Z) => tileHeight(t, X, Z));
+    let life = furnishTile(t, furnishing, parts.facades.dice(t.i * 613 + t.j * 71 + 9000)),
+      group = drawFurniture(life, look, (X, Z) => parts.districts.tileHeight(t, X, Z));
     for (let [X, Z] of life.lamps) t.trunks.push([X, Z, 0.14]);
     for (let [, , , three] of life.cars) t.trunks.push(...three);
     t.life = { group, lamps: life.lamps, cars: life.cars.map(([X, Z, A, three]) => [X, Z, A, three]) };
     t.group.add(group);
-    districts.near = '';
-    R.shadowMap.needsUpdate = true;
+    parts.districts.districts.near = '';
+    parts.renderer.R.shadowMap.needsUpdate = true;
   }
   let lightNext = 0;
   function streetLights() {
@@ -171,11 +172,11 @@ export function setup() {
     if (now < lightNext) return;
     lightNext = now + 70;
     let best = null,
-      min = DETAIL.lights[0];
-    for (let t of districts.tiles.values()) {
+      min = parts.levels.DETAIL.lights[0];
+    for (let t of parts.districts.districts.tiles.values()) {
       if (!t.ground || !t.group) continue;
-      let d = tileDistance(t, game.x, game.z);
-      if (t.life) t.life.group.visible = d < DETAIL.lights[1];
+      let d = parts.districts.tileDistance(t, game.x, game.z);
+      if (t.life) t.life.group.visible = d < parts.levels.DETAIL.lights[1];
       else if (d < min) {
         min = d;
         best = t;
@@ -195,7 +196,7 @@ export function setup() {
     if (!dt) return;
     streetLights();
     if (traffic.step(arrived)) arrived = 0;
-    crowd.step(people, leaving(), arrived);
+    crowd.step(parts.people.people, leaving(), arrived);
     arrived = Math.max(0, arrived - dt);
   };
   // Für Prüfskripte: das aktuelle Strassennetz

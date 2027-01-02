@@ -1,34 +1,29 @@
 // SANGAL ONE · Red square (Stadtlounge) in the Bleicheli. Drawn by world/places/lounge/, content in content/2027/lounge.json
+import { parts } from '../../parts.js';
 import { content, measured } from '../../core/loaded-data.js';
-import { QUARTER_HOUSES, landmark, nearCrown, stemGeo, stemMat } from '../district-build.js';
-import { inCore } from '../districts.js';
-import { placeTools } from '../place-tools.js';
-import { umbrella } from '../street.js';
-import { drape, footprint } from '../terrain.js';
-import { leafMat } from '../trees.js';
 import { Lounge } from '../../../world/places/lounge/lounge';
-import { formerDistrictHouse } from './district-houses.js';
 
 // Read when the tile is drawn: other scripts fill these in their own setup()
 const surroundings = () => ({
   city: measured,
-  drape: (...args) => drape(...args),
-  isInCore: (...args) => inCore(...args),
-  isInOldTownHouse: (...args) => footprint(...args),
-  crown: nearCrown,
-  leaves: leafMat,
-  stem: stemGeo,
-  bark: stemMat,
-  umbrella,
+  drape: (...args) => parts.terrain.drape(...args),
+  isInCore: (...args) => parts.districts.inCore(...args),
+  isInOldTownHouse: (...args) => parts.terrain.footprint(...args),
+  crown: parts.districtBuild.nearCrown,
+  leaves: parts.trees.leafMat,
+  stem: parts.districtBuild.stemGeo,
+  bark: parts.districtBuild.stemMat,
+  umbrella: parts.street.umbrella,
 });
 
 export function setup() {
   const place = content.lounge;
-  for (const houseId of place.hiddenHouses) QUARTER_HOUSES[houseId] = { hide: true };
-  for (const [id, house] of Object.entries(place.houses)) QUARTER_HOUSES[id] = formerDistrictHouse(house);
-  const lounge = new Lounge(place, placeTools());
-  landmark(place.tile, (tile, group, batch) =>
-    lounge.draw(placeTools(), surroundings(), [tile, group, batch]),
+  for (const houseId of place.hiddenHouses) parts.districtBuild.QUARTER_HOUSES[houseId] = { hide: true };
+  for (const [id, house] of Object.entries(place.houses))
+    parts.districtBuild.QUARTER_HOUSES[id] = parts.districtHouses.formerDistrictHouse(house);
+  const lounge = new Lounge(place, parts.placeTools.placeTools());
+  parts.districtBuild.landmark(place.tile, (tile, group, batch) =>
+    lounge.draw(parts.placeTools.placeTools(), surroundings(), [tile, group, batch]),
   );
   lounge.paintBoards();
 }

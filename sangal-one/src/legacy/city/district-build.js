@@ -1,4 +1,5 @@
 // SANGAL ONE · Draws the districts. Former names for world/city/district/
+import { parts } from '../parts.js';
 import { Group } from 'three';
 import { KINDS_WITH_SIDEWALK, ROAD_LOOKS } from '../../domain/city/road-kinds';
 import { addBatchTo } from '../../world/building-kit/batch-meshes';
@@ -9,14 +10,7 @@ import { addGrit, createGrit } from '../../world/city/district/ground-material';
 import { addHorizon } from '../../world/city/district/horizon';
 import { loadPicture } from '../../world/rendering/picture-loader';
 import { dataFolder } from '../core/loaded-data.js';
-import { clock } from '../core/parts.js';
-import { DETAIL } from '../core/quality/levels.js';
-import { S, cube, rand, roof } from '../core/renderer.js';
 import { game } from '../core/state.js';
-import { deckTop, levels } from './decks.js';
-import { VIEW, districts } from './districts.js';
-import { KIT, cityKit, readFormerLook } from './facades.js';
-import { leafMat } from './trees.js';
 
 export { GROUND_COLORS } from '../../world/city/district/ground-picture';
 export { ROAD_LOOKS as ROAD_STYLE, KINDS_WITH_SIDEWALK as SIDEWALK };
@@ -41,20 +35,20 @@ function lookOf(id) {
     wallColor: wall,
     roofColor,
     hasShingles: !!shingle,
-    style: readFormerLook(style),
+    style: parts.facades.readFormerLook(style),
   };
 }
 
 // Collects what is drawn by put, quad, tri and box in a group of its own instead of the old town
 export function collect(name, draw) {
   const former = game.batch;
-  const batch = new CityBatch(cube, name);
+  const batch = new CityBatch(parts.renderer.cube, name);
   const group = new Group();
   group.matrixAutoUpdate = false;
   game.batch = batch;
   try {
     draw(group, batch);
-    addBatchTo(group, batch, { parts: KIT, boxMaterial: boxMat, groundAt: game.ground });
+    addBatchTo(group, batch, { parts: parts.facades.KIT, boxMaterial: boxMat, groundAt: game.ground });
   } finally {
     game.batch = former;
   }
@@ -70,34 +64,40 @@ export const detailTile = (tile, distance) =>
   view.detail(tile, distance, {
     player: game,
     now: performance.now(),
-    range: VIEW,
-    groundPx: DETAIL.ground,
+    range: parts.districts.VIEW,
+    groundPx: parts.levels.DETAIL.ground,
   });
 
 // The horizon begins a little before the tiles end
 const OVERLAP_M = 60;
 
 export function setup() {
-  grit = createGrit(rand);
-  const materials = createDistrictMaterials(rand, cityKit.plasters, roof.map);
+  grit = createGrit(parts.renderer.rand);
+  const materials = createDistrictMaterials(
+    parts.renderer.rand,
+    parts.facades.cityKit.plasters,
+    parts.renderer.roof.map,
+  );
   const trees = createTreeBodies();
   boxMat = materials.boxes;
   ({ nearCrown, trunk: stemGeo, bark: stemMat } = trees);
   view = new DistrictView({
-    scene: S,
-    districts,
-    levels,
+    scene: parts.renderer.S,
+    districts: parts.districts.districts,
+    levels: parts.decks.levels,
     additions,
     materials,
     trees,
-    leaves: leafMat,
-    kit: cityKit,
-    clock: { parent: S, face: clock },
+    leaves: parts.trees.leafMat,
+    kit: parts.facades.cityKit,
+    clock: { parent: parts.renderer.S, face: parts.shapes.clock },
     lookOf,
     addGrit: withGrit,
-    heightAboveGround: (x, z) => deckTop(x, z) - game.ground(x, z),
+    heightAboveGround: (x, z) => parts.decks.deckTop(x, z) - game.ground(x, z),
     collect,
   });
-  const map = loadPicture(`${dataFolder}tiles/map_all.webp`, { maxWidth: DETAIL.picture });
-  addHorizon(S, districts, map, { value: VIEW.load - OVERLAP_M });
+  const map = loadPicture(`${dataFolder}tiles/map_all.webp`, { maxWidth: parts.levels.DETAIL.picture });
+  addHorizon(parts.renderer.S, parts.districts.districts, map, {
+    value: parts.districts.VIEW.load - OVERLAP_M,
+  });
 }

@@ -1,4 +1,5 @@
 // SANGAL ONE · Former names for the facade kit in world/building-kit/. New places use placeTools() instead
+import { parts } from '../parts.js';
 import { createRandomFor } from '../../shared/random';
 import { BuildingKit } from '../../world/building-kit/building-kit';
 import { drawChurchWindow } from '../../world/building-kit/church-window';
@@ -7,8 +8,6 @@ import { FacadeDetail } from '../../world/building-kit/facade/facade-detail';
 import { createArch, createArchHole, createBoxes } from '../../world/building-kit/part-shapes';
 import { createPlacedSurface } from '../../world/rendering/materials';
 import { content, measured } from '../core/loaded-data.js';
-import { DETAIL } from '../core/quality/levels.js';
-import { C, S, rand } from '../core/renderer.js';
 import { game } from '../core/state.js';
 
 export let cityKit, plaster, stoneWall, churchWall, whiteWall, paneMat, shopGlasses, shopGlass;
@@ -41,8 +40,8 @@ export const detailScale = {
     detail.scale = scale;
   },
 };
-export const buildFacades = () => detail.addTo(S, game.batch, KIT);
-export const facadeDetail = () => detail.update(C.position);
+export const buildFacades = () => detail.addTo(parts.renderer.S, game.batch, KIT);
+export const facadeDetail = () => detail.update(parts.renderer.C.position);
 
 // Houses in the former scripts use short names. Only names that are there are translated
 const NAMES = {
@@ -92,8 +91,8 @@ export function facade(x, z, u, v, eave, _direction, st, side, shopKey, mayHaveS
 
 export function setup() {
   const { signs = {}, trades } = content.oldTownShops;
-  cityKit = new BuildingKit(rand, { signs, trades, kinds: measured.names.kinds });
-  detail = new FacadeDetail(DETAIL);
+  cityKit = new BuildingKit(parts.renderer.rand, { signs, trades, kinds: measured.names.kinds });
+  detail = new FacadeDetail(parts.levels.DETAIL);
   KIT = cityKit.parts;
   ({ plaster, stoneWall, churchWall, whiteWall, painted } = cityKit.materials);
   ({ pane: paneMat, plain: flatColor, shopWindows: shopGlasses } = cityKit.materials);

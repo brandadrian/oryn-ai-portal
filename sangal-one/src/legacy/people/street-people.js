@@ -1,43 +1,38 @@
 // SANGAL ONE · Pipo, the cheerful rescue-flight fan, and the man who asks for a franc
 // Thin adapter: the rules are in src/domain/people, the figures in src/world/people, the connection in src/app/people
+import { rectDistance } from '../../domain/traffic/vehicle';
+import { parts } from '../parts.js';
 import { showBubble } from '../../app/people/speech-bubbles';
 import { createStreetKit } from '../../app/people/street-kit';
 import { StreetPeople } from '../../app/people/street-people';
 import { resetStandIn } from '../../domain/people/stand-in';
-import { audio, burst, gainNode, nearness, playing, sfxBus, soundOn, tone } from '../audio/sound.js';
-import { sayLine } from '../audio/voices.js';
-import { levelOn } from '../city/decks.js';
-import { tileHooks } from '../city/district-build.js';
-import { inCore, tileKey } from '../city/districts.js';
 import { content } from '../core/loaded-data.js';
-import { cityTime } from '../core/loop.js';
-import { C, S, cube, hypot } from '../core/renderer.js';
 import { game } from '../core/state.js';
-import { GAP, gapAt, seen } from '../traffic/traffic.js';
-import { fleet, rectDistance } from '../traffic/vehicles.js';
-import { archive } from '../ui/guide.js';
-import { info } from '../ui/info.js';
-import { faces, people, portraitMat, shadow, shirtGeo, sleeves, trousers } from './people.js';
-import { MONUMENTS, standY } from './player.js';
-import { bubbles } from './reactions.js';
 
 export let streetPeople;
 
 export function setup() {
-  const addToScene = (object) => S.add(object);
-  const tools = { shirt: shirtGeo, sleeves, trousers, addToScene, addShadow: shadow };
-  const kit = createStreetKit(tools, cube);
-  const plainFace = [faces[0], portraitMat];
-  const talk = (figure, text, milliseconds) => showBubble(bubbles, figure.stand, text, milliseconds);
+  const addToScene = (object) => parts.renderer.S.add(object);
+  const tools = {
+    shirt: parts.people.shirtGeo,
+    sleeves: parts.people.sleeves,
+    trousers: parts.people.trousers,
+    addToScene,
+    addShadow: parts.people.shadow,
+  };
+  const kit = createStreetKit(tools, parts.renderer.cube);
+  const plainFace = [parts.people.faces[0], parts.people.portraitMat];
+  const talk = (figure, text, milliseconds) =>
+    showBubble(parts.reactions.bubbles, figure.stand, text, milliseconds);
   const mixer = {
-    context: () => audio,
-    effects: () => sfxBus,
-    isPlaying: () => playing(),
-    gainNode: (volume, target) => gainNode(volume, target),
+    context: () => parts.sound.audio,
+    effects: () => parts.sound.sfxBus,
+    isPlaying: () => parts.sound.playing(),
+    gainNode: (volume, target) => parts.sound.gainNode(volume, target),
     tone: (to, { wave, frequency, at, duration, volume, envelope }) =>
-      tone(to, wave, frequency, at, duration, volume, envelope),
+      parts.sound.tone(to, wave, frequency, at, duration, volume, envelope),
     burst: (to, { at, duration, volume, filter, frequency, quality }) =>
-      burst(to, at, duration, volume, filter, frequency, quality),
+      parts.sound.burst(to, at, duration, volume, filter, frequency, quality),
   };
   const street = new StreetPeople({
     content: content.streetPeople,
@@ -47,39 +42,40 @@ export function setup() {
     addToScene,
     player() {
       const { x, z, a: heading, v: speed } = game;
-      return { x, y: standY(), z, heading, speed, isDriving: Boolean(game.drive) };
+      return { x, y: parts.player.standY(), z, heading, speed, isDriving: Boolean(game.drive) };
     },
     groundAt: (x, z) => game.ground(x, z),
-    clearanceAt: (x, z) => gapAt(x, z),
-    isSeen: (x, z, radius) => seen(x, z, radius),
-    vehicles: () => fleet,
+    clearanceAt: (x, z) => parts.traffic.gapAt(x, z),
+    isSeen: (x, z, radius) => parts.traffic.seen(x, z, radius),
+    vehicles: () => parts.vehicles.fleet,
     distanceToVehicle: (vehicle, x, z) => rectDistance(vehicle, x, z),
-    passers: () => people,
+    passers: () => parts.people.people,
     random: Math.random,
-    cameraDistance: (x, z) => hypot(x - C.position.x, z - C.position.z),
-    isCovered: () => archive.open || info.open || !document.getElementById('big').hidden,
-    isPlayerOnGround: () => !levelOn,
-    isSoundReady: () => !soundOn || playing(),
+    cameraDistance: (x, z) => Math.hypot(x - parts.renderer.C.position.x, z - parts.renderer.C.position.z),
+    isCovered: () =>
+      parts.guide.archive.open || parts.info.info.open || !document.getElementById('big').hidden,
+    isPlayerOnGround: () => !parts.decks.levelOn,
+    isSoundReady: () => !parts.sound.soundOn || parts.sound.playing(),
     helicopter: () => (window.rega?.flying ? window.rega : null),
-    bubbles: () => bubbles,
-    sayLine: (...args) => sayLine(...args),
+    bubbles: () => parts.reactions.bubbles,
+    sayLine: (...args) => parts.voices.sayLine(...args),
     mixer,
-    loudnessAt: ({ x, z }, range) => nearness(x, z, range),
+    loudnessAt: ({ x, z }, range) => parts.sound.nearness(x, z, range),
     obstacles: {
-      forPlayer: MONUMENTS,
-      grid: GAP,
-      whenTileIsBuilt: tileHooks,
-      isInOldTown: (x, z) => inCore(x, z),
-      tileKey: (x, z) => tileKey(x, z),
+      forPlayer: parts.player.MONUMENTS,
+      grid: parts.traffic.GAP,
+      whenTileIsBuilt: parts.districtBuild.tileHooks,
+      isInOldTown: (x, z) => parts.districts.inCore(x, z),
+      tileKey: (x, z) => parts.districts.tileKey(x, z),
     },
   });
-  street.run(() => cityTime);
+  street.run(() => parts.loop.cityTime);
   streetPeople = {
     get asking() {
       return street.isAsking;
     },
     kit: { ...kit, talk },
-    shapes: { rod: kit.shapes.rod, ball: kit.shapes.round, cube },
+    shapes: { rod: kit.shapes.rod, ball: kit.shapes.round, cube: parts.renderer.cube },
     plainFace,
     createPipo: () => street.createPipo(),
     resetStandIn,

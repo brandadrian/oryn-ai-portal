@@ -1,12 +1,8 @@
 // SANGAL ONE · Connects the spoken lines (src/audio/voices.ts) with the former scripts
+import { parts } from '../parts.js';
 import { Voices } from '../../audio/voices';
 import { content } from '../core/loaded-data.js';
 import { game } from '../core/state.js';
-import { archive } from '../ui/guide.js';
-import { info } from '../ui/info.js';
-import { settings } from '../ui/settings.js';
-import { starting } from '../ui/start.js';
-import { mixer } from './sound.js';
 
 const UPDATE_MS = 90;
 const FOLDER = 'assets/voices/';
@@ -32,15 +28,15 @@ export function sayLine(text, x, z, range, at) {
 const toPoint = ([x, z]) => ({ x, z });
 
 const isPaused = () =>
-  starting ||
-  archive.open ||
-  settings.open ||
-  info.open ||
+  parts.start.starting ||
+  parts.guide.archive.open ||
+  parts.settings.settings.open ||
+  parts.info.info.open ||
   !document.getElementById('big').hidden ||
   document.hidden;
 
 export function setup() {
   const listener = () => ({ x: game.x, z: game.z, heading: game.a });
-  voices = new Voices(mixer, { listener, isPaused }, FOLDER);
+  voices = new Voices(parts.sound.mixer, { listener, isPaused }, FOLDER);
   setInterval(() => voices.update(), UPDATE_MS);
 }

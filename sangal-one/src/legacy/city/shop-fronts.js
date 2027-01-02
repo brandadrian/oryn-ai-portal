@@ -1,11 +1,11 @@
 // SANGAL ONE · Former names for world/building-kit/shop-front/
+import { parts } from '../parts.js';
 import { drawPicture, drawWallPicture } from '../../world/building-kit/picture-area';
 import { goodsArea } from '../../world/building-kit/shop-front/goods-display';
 import { ShopFrontBuilder } from '../../world/building-kit/shop-front/shop-front-builder';
 import { SignSheet } from '../../world/building-kit/sign-sheet';
 import { colorNumber } from '../../world/building-kit/wall-frame';
 import { game } from '../core/state.js';
-import { cityKit } from './facades.js';
 
 export let shopFronts, shopFrontBuilder;
 
@@ -20,7 +20,7 @@ function createSignSheet(widthPx, heightPx) {
 }
 
 export function setup() {
-  shopFrontBuilder = new ShopFrontBuilder(cityKit);
+  shopFrontBuilder = new ShopFrontBuilder(parts.facades.cityKit);
   shopFronts = {
     build: (frame, front, { sheet }, isMain) =>
       shopFrontBuilder.draw(frame.wallFrame(), front, sheet, isMain),

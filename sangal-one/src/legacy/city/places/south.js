@@ -1,10 +1,7 @@
 // SANGAL ONE · Der Süden. Drawn by world/places/south/, content in content/2027/south.json
+import { parts } from '../../parts.js';
 import { content } from '../../core/loaded-data.js';
 import { game } from '../../core/state.js';
-import { dice } from '../facades.js';
-import { waterDeck, waterInside, waterShore } from '../water.js';
-import { QUARTER_HOUSES, landmark, paintHooks, tileHooks } from '../district-build.js';
-import { placeTools } from '../place-tools.js';
 import { South } from '../../../world/places/south/south';
 import { HandPlace, drawBeam } from '../../../world/places/south/hand-place';
 import { addSolid } from '../../../world/places/south/south-tile';
@@ -15,10 +12,10 @@ import { drawBoardwalk } from '../../../world/places/south/boardwalk';
 export const SOUTH = {};
 
 const water = {
-  shoreNear: (...args) => waterShore(...args),
-  isInside: (...args) => waterInside(...args),
+  shoreNear: (...args) => parts.water.waterShore(...args),
+  isInside: (...args) => parts.water.waterInside(...args),
   addDeck: (tile, [x, z], [halfLength, halfWidth], turn, y) =>
-    waterDeck(tile, x, z, halfLength, halfWidth, turn, y),
+    parts.water.waterDeck(tile, x, z, halfLength, halfWidth, turn, y),
 };
 
 function formerPlace(x, z, turn) {
@@ -55,7 +52,7 @@ function shareHelpers(south) {
     clearLabel: (text, ink, look) => labels.getClear(text, ink, look),
     boardwalk: (tile, a, b, y, width, options = {}) =>
       drawBoardwalk(
-        { tools: placeTools(), batch: game.batch, tile, water, materials, labels },
+        { tools: parts.placeTools.placeTools(), batch: game.batch, tile, water, materials, labels },
         [a, b],
         y,
         width,
@@ -68,31 +65,33 @@ function shareHelpers(south) {
 }
 
 export function setup() {
-  const tools = placeTools();
+  const tools = parts.placeTools.placeTools();
   const south = new South(
     tools,
-    { water, quarterHouses: QUARTER_HOUSES, randomFor: (id) => dice(id) },
+    { water, quarterHouses: parts.districtBuild.QUARTER_HOUSES, randomFor: (id) => parts.facades.dice(id) },
     content.south,
   );
   south.changeHouses();
   shareHelpers(south);
-  tileHooks.unshift((tile, phase) => {
+  parts.districtBuild.tileHooks.unshift((tile, phase) => {
     if (!phase) south.changeTile(tile);
   });
-  paintHooks.push((tile, context, phase) => {
+  parts.districtBuild.paintHooks.push((tile, context, phase) => {
     if (!phase) south.paintGround(tile, context);
   });
   for (const key of south.bathingTiles)
-    landmark(key, (tile, group, batch) => south.drawPonds(placeTools(), batch, tile));
-  tileHooks.push((tile, phase) => {
+    parts.districtBuild.landmark(key, (tile, group, batch) =>
+      south.drawPonds(parts.placeTools.placeTools(), batch, tile),
+    );
+  parts.districtBuild.tileHooks.push((tile, phase) => {
     if (phase == 0) south.dressTile(tile);
   });
-  landmark(South.CHURCH_TILE, (tile, group, batch) => {
+  parts.districtBuild.landmark(South.CHURCH_TILE, (tile, group, batch) => {
     tile.handGroup = group;
-    south.drawChurchHill(placeTools(), batch, tile, group);
+    south.drawChurchHill(parts.placeTools.placeTools(), batch, tile, group);
   });
-  landmark(South.STATION_TILE, (tile, group, batch) => {
+  parts.districtBuild.landmark(South.STATION_TILE, (tile, group, batch) => {
     tile.handGroup = group;
-    south.drawUpperStation(placeTools(), batch, tile);
+    south.drawUpperStation(parts.placeTools.placeTools(), batch, tile);
   });
 }

@@ -1,4 +1,5 @@
 // SANGAL ONE · Connects the sounds of city, vehicles and player (src/audio) with the former scripts
+import { parts } from '../parts.js';
 import { SoundControls } from '../../app/audio/sound-controls';
 import { SoundMemory } from '../../app/audio/sound-memory';
 import { GameSounds } from '../../audio/game-sounds';
@@ -6,16 +7,7 @@ import { Mixer } from '../../audio/mixer';
 import { playBurst, playTone } from '../../audio/play-notes';
 import { nearness as nearnessAt } from '../../domain/audio/loudness';
 import { content } from '../core/loaded-data.js';
-import { hypot } from '../core/renderer.js';
 import { game } from '../core/state.js';
-import { rentalScooters } from '../traffic/scooters.js';
-import { fleet, say } from '../traffic/vehicles.js';
-import { hop, stride, swingLeg } from '../ui/camera.js';
-import { archive } from '../ui/guide.js';
-import { key } from '../ui/input.js';
-import { settings } from '../ui/settings.js';
-import { starting } from '../ui/start.js';
-import { radioTick } from './radio.js';
 
 const UPDATE_MS = 70;
 
@@ -24,7 +16,7 @@ export let volume = { all: 70, sfx: 70, radio: 70 };
 let sounds, controls;
 
 export const playing = () => Boolean(mixer.playing);
-export const nearness = (x, z, range) => nearnessAt(hypot(x - game.x, z - game.z), range);
+export const nearness = (x, z, range) => nearnessAt(Math.hypot(x - game.x, z - game.z), range);
 export const gainNode = (value, to) => mixer.studio.createGain(value, to);
 
 export function noiseLoop(type, hertz, resonance, to) {
@@ -64,10 +56,14 @@ const soundOf = ({ key: kind, top, tone: pitch, standing }) => ({
   hasOwnSounds: Boolean(standing),
 });
 
-const isPaused = () => archive.open || starting || settings.open || !document.getElementById('big').hidden;
+const isPaused = () =>
+  parts.guide.archive.open ||
+  parts.start.starting ||
+  parts.settings.settings.open ||
+  !document.getElementById('big').hidden;
 
 function* traffic() {
-  for (const { x, z, v, ai, rail, type } of fleet) {
+  for (const { x, z, v, ai, rail, type } of parts.vehicles.fleet) {
     if (ai && !rail) yield { x, z, speed: v, vehicle: soundOf(type) };
   }
 }
@@ -81,19 +77,23 @@ const world = {
           vehicle: soundOf(game.ride.type),
           speed: game.v,
           slide: game.slide,
-          isPedalPressed: Boolean(key('KeyW', 'ArrowUp', 'KeyS', 'ArrowDown')),
+          isPedalPressed: Boolean(parts.input.key('KeyW', 'ArrowUp', 'KeyS', 'ArrowDown')),
         }
       : null,
   traffic,
-  walk: () => ({ stride, swing: swingLeg, isInAir: Boolean(hop) }),
-  humOwnSounds: (isOn) => rentalScooters.hum(isOn),
-  ringOwnBell: () => rentalScooters.ring(),
+  walk: () => ({
+    stride: parts.camera.stride,
+    swing: parts.camera.swingLeg,
+    isInAir: Boolean(parts.camera.hop),
+  }),
+  humOwnSounds: (isOn) => parts.scooters.rentalScooters.hum(isOn),
+  ringOwnBell: () => parts.scooters.rentalScooters.ring(),
 };
 
 function soundTick() {
   if (audio?.state !== 'running') return;
   sounds.update();
-  radioTick(isPaused() || Boolean(game.ride?.type.standing));
+  parts.radio.radioTick(isPaused() || Boolean(game.ride?.type.standing));
 }
 
 export function setup() {
@@ -108,6 +108,9 @@ export function setup() {
   });
   mixer.whenSwitched((isOn) => (soundOn = isOn));
   sounds = new GameSounds(mixer, content.sounds, world);
-  controls = new SoundControls(mixer, memory, content.sounds.texts, { announce: say, hasKeyboard: !phone });
+  controls = new SoundControls(mixer, memory, content.sounds.texts, {
+    announce: parts.vehicles.say,
+    hasKeyboard: !phone,
+  });
   setInterval(soundTick, UPDATE_MS);
 }

@@ -2,22 +2,11 @@
 // A scooter is a vehicle type like the others, so steering, obstacles, bridges and pedestrians come from vehicles.js.
 // All sizes, colours, positions and texts are in content/<year>/scooters.json. The work is done in
 // domain/traffic/scooter-*.ts, world/vehicles/*scooter*.ts, audio/scooter-sounds.ts and ui/scooter-help.ts.
+import { isInOutline as inRing } from '../../shared/geometry';
+import { parts } from '../parts.js';
 import * as T from 'three';
 import { game } from '../core/state.js';
 import { content, data } from '../core/loaded-data.js';
-import { VEHICLES, fleet, nearVehicle, placeVehicle } from './vehicles.js';
-import { DETAIL, LEVEL } from '../core/quality/levels.js';
-import { S, cube, tex } from '../core/renderer.js';
-import { ball } from '../core/parts.js';
-import { blob, hero, shadow } from '../people/people.js';
-import { districts, inCore, inRing, outside, tileDistance, tileKey, tilesAround } from '../city/districts.js';
-import { inHole, inRect, levelAt, stripHeight } from '../city/decks.js';
-import { gapAt, segs } from './traffic.js';
-import { dice } from '../city/facades.js';
-import { BUS_STOPS } from './bus-data.js';
-import { key } from '../ui/input.js';
-import { heroShadow } from '../ui/camera.js';
-import { audio, burst, gainNode, phone, playing, sfxBus, tone } from '../audio/sound.js';
 import { createShapes, LETTERING_SIZE, paintLettering } from '../../world/vehicles/scooter-model';
 import { createGeometries } from '../../world/vehicles/scooter-parts';
 import { createParkedScooters, createRiddenScooter } from '../../world/vehicles/scooter-drawing';
@@ -52,13 +41,15 @@ function visitWays(tramTracks, halfWidths) {
       if (isBridge || !halfWidths[kind]) continue;
       for (let i = 1; i < points.length; i++) visit(...points[i - 1], ...points[i], kind);
     }
-    for (const tileName of tilesAround(centreX, centreZ, radius))
-      visitTile(districts.tiles.get(tileName), visit);
+    for (const tileName of parts.districts.tilesAround(centreX, centreZ, radius))
+      visitTile(parts.districts.districts.tiles.get(tileName), visit);
   };
 }
 
 function surfaceAt(x, z) {
-  const tile = inCore(x, z) ? null : districts.tiles.get(tileKey(x, z));
+  const tile = parts.districts.inCore(x, z)
+    ? null
+    : parts.districts.districts.tiles.get(parts.districts.tileKey(x, z));
   if (!tile?.ground) return '';
   const tileX = (x - tile.cx) * 100;
   const tileZ = (z - tile.cz) * 100;
@@ -70,12 +61,12 @@ function surfaceAt(x, z) {
 }
 
 function isOnBridgeOrUnderpass(x, z) {
-  const level = levelAt(x, z);
+  const level = parts.decks.levelAt(x, z);
   if (!level) return false;
   return (
-    inHole(level, x, z) ||
-    level.strips.some((strip) => stripHeight(strip, x, z) !== null) ||
-    level.walls.some((wall) => inRect(wall, x, z))
+    parts.decks.inHole(level, x, z) ||
+    level.strips.some((strip) => parts.decks.stripHeight(strip, x, z) !== null) ||
+    level.walls.some((wall) => parts.decks.inRect(wall, x, z))
   );
 }
 
@@ -86,26 +77,26 @@ function parkingGround(SCOOTER) {
     halfLength: SCOOTER.hl,
     width: SCOOTER.wid,
     firstLivery: liveries[0].share,
-    gapAt,
+    gapAt: parts.traffic.gapAt,
     groundAt: (x, z) => game.ground(x, z),
-    isOutside: outside,
-    isInOldTown: inCore,
+    isOutside: parts.districts.outside,
+    isInOldTown: parts.districts.inCore,
     isOnBridgeOrUnderpass,
     surfaceAt,
-    oldTownLanes: segs
-      .filter((lane) => lane.lane && inCore(lane.x[0], lane.z[0]))
+    oldTownLanes: parts.traffic.segs
+      .filter((lane) => lane.lane && parts.districts.inCore(lane.x[0], lane.z[0]))
       .flatMap((lane) => Array.from(lane.x, (laneX, i) => [laneX, lane.z[i]])),
     visitWays: visitWays(tramTracks, parking.halfWidths),
-    dice,
-    busStops: BUS_STOPS,
+    dice: parts.facades.dice,
+    busStops: parts.busData.BUS_STOPS,
   };
 }
 
 function createLooks(isDetailed) {
   const { liveries, model } = content.scooters;
-  const shapes = createShapes({ box: cube, ball }, isDetailed);
+  const shapes = createShapes({ box: parts.renderer.cube, ball: parts.shapes.ball }, isDetailed);
   const material = new T.MeshStandardMaterial({
-    map: tex(LETTERING_SIZE.width, LETTERING_SIZE.height, paintLettering(content.scooters)),
+    map: parts.renderer.tex(LETTERING_SIZE.width, LETTERING_SIZE.height, paintLettering(content.scooters)),
     vertexColors: true,
     side: T.DoubleSide,
     roughness: 0.5,
@@ -116,12 +107,12 @@ function createLooks(isDetailed) {
   );
   const parked = createParkedScooters(
     geometries,
-    { scooter: material, shadow: blob },
-    S,
+    { scooter: material, shadow: parts.people.blob },
+    parts.renderer.S,
     isDetailed ? 140 : 60,
   );
-  const ridden = createRiddenScooter(geometries[0], material, model, shadow);
-  S.add(ridden.group);
+  const ridden = createRiddenScooter(geometries[0], material, model, parts.people.shadow);
+  parts.renderer.S.add(ridden.group);
   return { geometries, parked, ridden };
 }
 
@@ -134,7 +125,9 @@ function addControls(scooters, sounds, SCOOTER) {
   const nearby = () => {
     if (scooters.isScooter(game.ride)) return 'riding';
     const isBeside =
-      !game.drive && document.getElementById('big').hidden && scooters.isScooter(nearVehicle());
+      !game.drive &&
+      document.getElementById('big').hidden &&
+      scooters.isScooter(parts.vehicles.nearVehicle());
     return isBeside ? 'beside' : 'none';
   };
   const helpForOthers = game.busHelp;
@@ -148,7 +141,11 @@ function addControls(scooters, sounds, SCOOTER) {
       radio: document.querySelector('#tc .bT'),
     });
   };
-  const riding = () => ({ speed: game.v, topSpeed: SCOOTER.top, isPushing: key('KeyW', 'ArrowUp') });
+  const riding = () => ({
+    speed: game.v,
+    topSpeed: SCOOTER.top,
+    isPushing: parts.input.key('KeyW', 'ArrowUp'),
+  });
   rentalScooters.hum = (isOn) => sounds.hum(isOn, riding());
   rentalScooters.ring = () => sounds.ring();
   rentalScooters.lockSound = (isRented) => sounds.lock(isRented);
@@ -169,24 +166,26 @@ export function setup() {
     hw: vehicle.wid / 2,
     rear: vehicle.len / 2,
   };
-  VEHICLES.scooter = SCOOTER;
-  const isDetailed = DETAIL.big;
+  parts.vehicles.VEHICLES.scooter = SCOOTER;
+  const isDetailed = parts.levels.DETAIL.big;
   const looks = createLooks(isDetailed);
   const world = {
     type: SCOOTER,
     player: game,
-    tiles: () => districts.tiles,
-    tileDistance,
-    tilesAround,
-    isGroundLoaded: (x, z) => inCore(x, z) || !!districts.tiles.get(tileKey(x, z))?.ground,
-    fleet,
-    placeVehicle,
+    tiles: () => parts.districts.districts.tiles,
+    tileDistance: parts.districts.tileDistance,
+    tilesAround: parts.districts.tilesAround,
+    isGroundLoaded: (x, z) =>
+      parts.districts.inCore(x, z) ||
+      !!parts.districts.districts.tiles.get(parts.districts.tileKey(x, z))?.ground,
+    fleet: parts.vehicles.fleet,
+    placeVehicle: parts.vehicles.placeVehicle,
     now: () => performance.now(),
-    drawDistance: DRAW_DISTANCE_M[LEVEL],
+    drawDistance: DRAW_DISTANCE_M[parts.levels.LEVEL],
     searchBudget: isDetailed ? 3 : 2,
   };
   const scooters = new RentalScooters(world, looks, parkingGround(SCOOTER));
-  const rider = createRiderPose(looks.ridden, hero, model);
+  const rider = createRiderPose(looks.ridden, parts.people.hero, model);
   rentalScooters.update = () => scooters.update();
   // Called after the vehicles got their position. Returns false when the player is not on a scooter
   rentalScooters.poseRider = (dt) => {
@@ -194,26 +193,34 @@ export function setup() {
       rider.reset();
       return false;
     }
-    const isBraking = key('Space');
+    const isBraking = parts.input.key('Space');
     rider.pose(dt, {
       steer: game.steerNow,
       speed: game.v,
       isBraking,
-      isPushing: !isBraking && key('KeyW', 'ArrowUp'),
+      isPushing: !isBraking && parts.input.key('KeyW', 'ArrowUp'),
     });
-    heroShadow.position.y = -9;
+    parts.camera.heroShadow.position.y = -9;
     return true;
   };
   const sounds = new ScooterSounds({
-    context: () => audio,
-    effects: () => sfxBus,
-    isPlaying: playing,
-    isPhone: () => !!phone,
-    gainNode,
+    context: () => parts.sound.audio,
+    effects: () => parts.sound.sfxBus,
+    isPlaying: parts.sound.playing,
+    isPhone: () => !!parts.sound.phone,
+    gainNode: parts.sound.gainNode,
     tone: (target, note) =>
-      tone(target, note.wave, note.frequency, note.at, note.duration, note.volume, note.envelope),
+      parts.sound.tone(target, note.wave, note.frequency, note.at, note.duration, note.volume, note.envelope),
     burst: (target, noise) =>
-      burst(target, noise.at, noise.duration, noise.volume, noise.filter, noise.frequency, noise.quality),
+      parts.sound.burst(
+        target,
+        noise.at,
+        noise.duration,
+        noise.volume,
+        noise.filter,
+        noise.frequency,
+        noise.quality,
+      ),
   });
   addControls(scooters, sounds, SCOOTER);
   // Read by the test scripts

@@ -1,17 +1,12 @@
 // SANGAL ONE · Loads the districts around the player. Former names for domain/city/. File format: docs/districts.md
+import { parts } from '../parts.js';
 import { DistrictMap } from '../../domain/city/district-map';
 import { distanceToOldTown, isInOldTown } from '../../domain/city/old-town-area';
 import { nameOfPlace } from '../../domain/city/street-name';
 import { heightInTile, readTileFile } from '../../domain/city/tile';
 import { TileLoader } from '../../domain/city/tile-loader';
 import { dataFolder, measured } from '../core/loaded-data.js';
-import { DETAIL } from '../core/quality/levels.js';
-import { R, S, cos, sin, sky } from '../core/renderer.js';
 import { game } from '../core/state.js';
-import { travelTarget } from '../ui/citymap.js';
-import { levelOn } from './decks.js';
-import { buildTile, detailTile, dropTile } from './district-build.js';
-import { collisions } from './trees.js';
 
 export { isInOutline as inRing } from '../../shared/geometry';
 export { isInOldTown as inCore };
@@ -33,7 +28,7 @@ export const loadAround = (x, z, reach = 90) => loader.loadAround(x, z, reach);
 export const readTile = (place, file) => readTileFile(place, file, districts, (x, z) => game.ground(x, z));
 
 export function districtStreet(x, z) {
-  if (levelOn?.name && x === game.x && z === game.z) return levelOn.name;
+  if (parts.decks.levelOn?.name && x === game.x && z === game.z) return parts.decks.levelOn.name;
   return nameOfPlace(districts, x, z);
 }
 
@@ -55,36 +50,38 @@ export function districtStep(now) {
   game.districtNext = now + UPDATE_EVERY_MS;
   // While driving the tiles ahead are loaded first
   const ahead = game.drive ? Math.min(120, Math.abs(game.v) * 6) * Math.sign(game.v) : 0;
-  loader.loadMore({ x: game.x + sin(game.a) * ahead, z: game.z - cos(game.a) * ahead });
+  loader.loadMore({ x: game.x + Math.sin(game.a) * ahead, z: game.z - Math.cos(game.a) * ahead });
   showOldTown();
-  const near = loader.update(game, travelTarget);
+  const near = loader.update(game, parts.citymap.travelTarget);
   if (near === districts.near) return;
   districts.near = near;
-  collisions.length = coreSolids;
-  for (const key of near.split(' ')) if (key) collisions.push(...districts.tiles.get(key).trunks);
+  parts.trees.collisions.length = coreSolids;
+  for (const key of near.split(' ')) if (key) parts.trees.collisions.push(...districts.tiles.get(key).trunks);
 }
 
 export function setup() {
-  VIEW = DETAIL.view;
+  VIEW = parts.levels.DETAIL.view;
   SMALL_SCREEN = document.documentElement.classList.contains('touch');
   districts = new DistrictMap(measured.index, measured.far);
   // Former name, railway.js uses it
   districts.n = districts.pointsPerSide;
   loader = new TileLoader(districts, VIEW, {
     fetchTile,
-    build: (place, file) => buildTile(readTile(place, file)),
+    build: (place, file) => parts.districtBuild.buildTile(readTile(place, file)),
     detail: (tile, distance) => {
-      if (detailTile(tile, distance)) R.shadowMap.needsUpdate = true;
+      if (parts.districtBuild.detailTile(tile, distance)) parts.renderer.R.shadowMap.needsUpdate = true;
     },
-    drop: dropTile,
+    drop: parts.districtBuild.dropTile,
     now: () => performance.now(),
     warn: (message) => console.warn(message),
   });
   game.districtSolid = (x, z) => districts.isSolid(x, z);
   game.districtGround = (x, z) => districts.heightAt(x, z);
   measured.districtsReady = true;
-  coreParts = S.children.filter((part) => (part.isMesh || part.isGroup) && part !== sky);
+  coreParts = parts.renderer.S.children.filter(
+    (part) => (part.isMesh || part.isGroup) && part !== parts.renderer.sky,
+  );
   coreShown = true;
-  coreSolids = collisions.length;
+  coreSolids = parts.trees.collisions.length;
   game.districtNext = 0;
 }

@@ -1,4 +1,5 @@
 // SANGAL ONE · Scene, camera, light and the surfaces of the city. Former names for world/rendering/ and world/city/
+import { parts } from '../parts.js';
 import { BoxGeometry, RepeatWrapping, Scene } from 'three';
 import { CITY_SEED, createRandom } from '../../shared/random';
 import { CityBatch } from '../../world/building-kit/city-batch';
@@ -14,8 +15,6 @@ import {
   fitCamera,
   resizeRenderer,
 } from '../../world/rendering/view';
-import { images } from './assets.js';
-import { DETAIL } from './quality/levels.js';
 import { game } from './state.js';
 
 export let S, C, R, sky, sun, cube;
@@ -31,12 +30,12 @@ export const mat = (map, color) => createSurface(map, color);
 export const mesh = (body, material, x = 0, y = 0, z = 0, parent = S) =>
   addMesh(parent, body, material, [x, y, z]);
 export function picture(name) {
-  const texture = loadPicture(images[name], {
-    maxWidth: DETAIL.picture,
+  const texture = loadPicture(parts.assets.images[name], {
+    maxWidth: parts.levels.DETAIL.picture,
     onLoad: () => (R.shadowMap.needsUpdate = true),
   });
   texture.wrapS = texture.wrapT = RepeatWrapping;
-  texture.anisotropy = DETAIL.sharp;
+  texture.anisotropy = parts.levels.DETAIL.sharp;
   return texture;
 }
 // Former names for world/building-kit/city-batch.ts
@@ -49,16 +48,16 @@ export const box = (x, y, z, w, h, d, color, a = 0, geo = cube) =>
 export function setup() {
   S = new Scene();
   C = createCamera();
-  R = createRenderer(DETAIL);
+  R = createRenderer(parts.levels.DETAIL);
   R.domElement.id = 'game';
   document.body.append(R.domElement);
   window.onresize = () => {
     fitCamera(C);
-    resizeRenderer(R, DETAIL.pixels);
+    resizeRenderer(R, parts.levels.DETAIL.pixels);
   };
   window.onresize();
   sky = addSky(S, picture);
-  sun = addLights(S, DETAIL);
+  sun = addLights(S, parts.levels.DETAIL);
   ({ paving: stone, grass, street, roof, abbeyPaving } = createCitySurfaces(rand, picture));
   cube = new BoxGeometry();
   game.batch = new CityBatch(cube);

@@ -1,11 +1,11 @@
 // SANGAL ONE · Ground of the old town. Former names for domain/city/ and world/city/old-town-ground.ts
+import { parts } from '../parts.js';
 import { drapeTriangles } from '../../domain/city/drape';
 import { isInHouse } from '../../domain/city/footprints';
 import { heightInGrid } from '../../domain/city/height-grid';
 import { isInOldTown } from '../../domain/city/old-town-area';
 import { addOldTownGround } from '../../world/city/old-town-ground';
 import { measured } from '../core/loaded-data.js';
-import { S, stone } from '../core/renderer.js';
 import { game } from '../core/state.js';
 
 let footprints;
@@ -22,5 +22,5 @@ export function setup() {
     const height = measured.districtsReady && !isInOldTown(x, z) ? game.districtGround(x, z) : null;
     return height ?? heightInGrid(grid, x, z);
   };
-  addOldTownGround(S, grid, stone);
+  addOldTownGround(parts.renderer.S, grid, parts.renderer.stone);
 }

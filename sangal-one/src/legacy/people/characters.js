@@ -1,27 +1,14 @@
 // SANGAL ONE · The player as Saba or Ueli: figures, punching, grumbling and greeting
 // Thin adapter: the figures are in src/world/people/player, the rules in src/domain/people and src/app/people
+import { parts } from '../parts.js';
 import { PlayerTemper } from '../../app/people/player-temper';
 import { PlayerWardrobe, rememberedCharacter } from '../../app/people/player-wardrobe';
 import { PlayerSounds } from '../../audio/player-sounds';
 import { isBoxer } from '../../domain/people/player-character';
 import { DizzyStars } from '../../world/people/player/dizzy-stars';
 import { createPlayerFigureKit } from '../../world/people/player/player-figure';
-import { mixer } from '../audio/sound.js';
-import { sayLine } from '../audio/voices.js';
 import { content } from '../core/loaded-data.js';
-import { cityTime } from '../core/loop.js';
-import { LEVEL } from '../core/quality/levels.js';
-import { S } from '../core/renderer.js';
 import { game } from '../core/state.js';
-import { gapAt } from '../traffic/traffic.js';
-import { hop } from '../ui/camera.js';
-import { archive } from '../ui/guide.js';
-import { info } from '../ui/info.js';
-import { settings } from '../ui/settings.js';
-import { starting } from '../ui/start.js';
-import { blob, hero, people } from './people.js';
-import { hit } from './player.js';
-import { evade, speak } from './reactions.js';
 
 const VOICE_RANGE = 30;
 
@@ -44,10 +31,10 @@ export const stagger = (person) => temper.stagger(person);
 // The other scripts set their names later in their own setup(), so everything is looked up when needed
 const createWorld = () => ({
   lines: content.talk.hero,
-  sounds: new PlayerSounds(() => mixer.playing),
-  stars: new DizzyStars((stars) => S.add(stars)),
-  hero,
-  people,
+  sounds: new PlayerSounds(() => parts.sound.mixer.playing),
+  stars: new DizzyStars((stars) => parts.renderer.S.add(stars)),
+  hero: parts.people.hero,
+  people: parts.people.people,
   figure: () => ({ id: character, head: heroHead }),
   player: () => ({
     x: game.x,
@@ -55,17 +42,19 @@ const createWorld = () => ({
     a: game.a,
     pitch: game.pitch,
     isDriving: Boolean(game.drive),
-    isInAir: Boolean(hop),
+    isInAir: Boolean(parts.camera.hop),
   }),
-  cityTime: () => cityTime,
-  isWindowOpen: () => !document.getElementById('big').hidden || archive.open || info.open,
-  isInMenu: () => starting || settings.open,
-  clearanceAt: (x, z) => gapAt(x, z),
-  isBlocked: (x, z) => hit(x, z),
-  prepare: (person) => evade(person, person.group.position.x, person.group.position.z, 0, 0, 0),
-  showBubble: (owner, text) => speak(owner, text),
+  cityTime: () => parts.loop.cityTime,
+  isWindowOpen: () =>
+    !document.getElementById('big').hidden || parts.guide.archive.open || parts.info.info.open,
+  isInMenu: () => parts.start.starting || parts.settings.settings.open,
+  clearanceAt: (x, z) => parts.traffic.gapAt(x, z),
+  isBlocked: (x, z) => parts.player.hit(x, z),
+  prepare: (person) =>
+    parts.reactions.evade(person, person.group.position.x, person.group.position.z, 0, 0, 0),
+  showBubble: (owner, text) => parts.reactions.speak(owner, text),
   sayLine(text, at, follow) {
-    sayLine(text, at.x, at.z, VOICE_RANGE, follow && (() => [follow().x, follow().z]));
+    parts.voices.sayLine(text, at.x, at.z, VOICE_RANGE, follow && (() => [follow().x, follow().z]));
   },
   random: () => Math.random(),
   now: () => performance.now(),
@@ -73,8 +62,8 @@ const createWorld = () => ({
 
 export function setup() {
   Object.assign(CHARACTERS, content.start.characters);
-  figureKit = createPlayerFigureKit(LEVEL != 'niedrig');
-  wardrobe = new PlayerWardrobe(hero, figureKit, blob);
+  figureKit = createPlayerFigureKit(parts.levels.LEVEL != 'niedrig');
+  wardrobe = new PlayerWardrobe(parts.people.hero, figureKit, parts.people.blob);
   chooseCharacter(rememberedCharacter());
   temper = new PlayerTemper(createWorld());
   punching = 0;

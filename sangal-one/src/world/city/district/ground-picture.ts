@@ -9,7 +9,7 @@ import {
 } from '../../../domain/city/road-kinds';
 import { roundCorners } from '../../../domain/city/smooth-line';
 import type { CityTile, FlatLine, TileRoad } from '../../../domain/city/tile';
-import { releaseCanvasAfterUpload } from '../../rendering/canvas-memory';
+import { releaseCanvas, releaseCanvasAfterUpload } from '../../rendering/canvas-memory';
 import type { Context } from '../../rendering/canvas-texture';
 
 /** Kinds of areas. Places may add their own ones. */
@@ -128,6 +128,34 @@ function paintRails(context: Context, rails: readonly FlatLine[]): void {
 }
 
 /** Paints the ground of a tile. `size` is the width of the picture in pixels. */
+/** Width of the picture in which the squares are searched that lie over the streets */
+const COVER_PX = 512;
+const HALF_OPAQUE = 128;
+
+/** Where a place paints its own ground over the streets, for example a square. The coordinates are metres. */
+export function readCover<Tile extends CityTile>(
+  tile: Tile,
+  tileWidth: number,
+  hooks: readonly PaintHook<Tile>[],
+): (x: number, z: number) => boolean {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = COVER_PX;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (!context) throw new Error('The browser does not offer a canvas to paint on');
+  const scale = COVER_PX / tileWidth;
+  context.setTransform(scale, 0, 0, scale, COVER_PX / 2, COVER_PX / 2);
+  context.lineJoin = context.lineCap = 'round';
+  for (const paint of hooks) paint(tile, context, 1);
+  const { data } = context.getImageData(0, 0, COVER_PX, COVER_PX);
+  releaseCanvas(canvas);
+  return (x, z) => {
+    const column = Math.floor((x - tile.cx) * scale + COVER_PX / 2);
+    const row = Math.floor((z - tile.cz) * scale + COVER_PX / 2);
+    const isInside = column >= 0 && row >= 0 && column < COVER_PX && row < COVER_PX;
+    return isInside && (data[(row * COVER_PX + column) * 4 + 3] ?? 0) > HALF_OPAQUE;
+  };
+}
+
 export function paintGroundPicture<Tile extends CityTile>(
   tile: Tile,
   size: number,

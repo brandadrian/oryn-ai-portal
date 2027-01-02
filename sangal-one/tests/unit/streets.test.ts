@@ -7,7 +7,7 @@ const corner = [
   { x: 20, z: 0 },
   { x: 20, z: 20 },
 ];
-const flat = { heightAt: () => 0, isLeftOut: () => false };
+const flat = { heightAt: () => 0, isLeftOut: () => false, isCovered: () => false };
 const street = (line: StreetWay['line'], kind = 'residential'): StreetWay => ({
   kind,
   isOneWay: false,
@@ -85,6 +85,17 @@ describe('streets with kerbs', () => {
     // No kerb on the carriageway of its own street
     expect(kerbs.filter(([x, z]) => x > 6 && Math.abs(z - 0.3) < 2)).toEqual([]);
     expect(kerbs.filter(([x, z]) => z < -6 && Math.abs(x) < 2)).toEqual([]);
+  });
+
+  it('ends at a square that is painted over it', () => {
+    const along = street([
+      { x: 0, z: 0 },
+      { x: 40, z: 0 },
+    ]);
+    const strips = buildStreetStrips([along], { ...flat, isCovered: (x) => x > 20.3 });
+    const ends = [...strips.values()].flatMap(cornersOf).map(([x]) => x);
+    expect(Math.max(...ends)).toBeGreaterThan(20.2);
+    expect(Math.max(...ends)).toBeLessThan(20.31);
   });
 
   it('gives paths no kerbs and leaves out places with their own ground', () => {

@@ -163,6 +163,8 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-103"></a>FR-103 | Choose the season | Later, the player chooses spring, summer (default), autumn or winter in the settings. Checks: [detail](#proposed-fr-103). | Could | S-01 | UC-08 |
 | <a id="fr-102"></a>FR-102 | Hungry guest at the sausage stand | A friendly regular at Wurst-Trudi's stand on Marktplatz asks «Hets no Würst?» when the player comes near, and Trudi answers. Checks: [detail](#proposed-fr-102). | Could | S-01 | UC-01 |
 | <a id="fr-113"></a>FR-113 | Street musician at Bärenplatz | An invented street musician plays Swiss folk tunes at Bärenplatz, passers-by listen, and he greets whoever stays. Checks: [detail](#proposed-fr-113). | Could | S-01 | UC-01 |
+| <a id="fr-121"></a>FR-121 | Buses and cars honk | A bus or car that has to wait because the player stands in front of it honks clearly. Checks: [detail](#proposed-fr-121). | Should | S-01 | UC-01 |
+| <a id="fr-123"></a>FR-123 | Balkan musician at the Vadian monument | A second invented street musician plays Balkan music on a clarinet in front of the Vadian monument. Checks: [detail](#proposed-fr-123). | Could | S-01 | UC-01 |
 | <a id="fr-107"></a>FR-107 | Mission «Uf a d Olma» | A phone call invites the player to the OLMA, and accepting it switches the event on. Checks: [detail](#proposed-fr-107). | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
 | <a id="fr-106"></a>FR-106 | Natural grass | Lawns and meadows look natural, with blades, flowers and patches near the player. Checks: [detail](#proposed-fr-106). | Could | S-01 | UC-01 |
@@ -172,6 +174,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-115"></a>FR-115 | Grabenhalle alive outside | The Grabenhalle looks like the real one, there are always many people in front of it and muffled music is heard. Checks in [detail](#proposed-fr-115). | Should | S-01 | UC-01, UC-05 |
 | <a id="fr-118"></a>FR-118 | Walk into buildings | Later: a list of buildings the player can walk into, see [list](#proposed-fr-118). | Could | S-01 | UC-05 |
 | <a id="fr-105"></a>FR-105 | Displays, signs and posters | In 2027 the departure boards show the buses and trains that really come in the game, map, tasks, hints and buttons look alike and are easy to read, and the city has invented posters. Three parts, each built on its own. Checks: [detail](#proposed-fr-105). | Should | S-01 | UC-01, UC-02 |
+| <a id="fr-120"></a>FR-120 | Continue after a reload | After the page is reloaded, the player stands where they were, without the start screen. Checks: [detail](#proposed-fr-120). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -975,6 +978,25 @@ What exists: [FR-094](#proposed-fr-094) plays a crowd at fixed places of the old
 
 The game is always a summer day, so no switch for season or time of day is needed.
 
+#### <a id="proposed-fr-108-lively"></a>FR-108 addition: lively places
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built, checked by unit tests, not heard yet.
+
+Why: Adrian asked on 2 January 2027: «generell etwas lebendiger auch mit sound von sprechenden oder laufenden menschen wenn es viele hat», «und vor bars sind leute am reden und gläser klirren», «z.B am marktplatz oder süd bar seeger etc».
+
+What exists: the murmur follows the visible walkers, is quiet and already loudest with 4 people close by. Steps are heard only from the player. One recorded terrace plays at südbar.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 8 | The murmur grows with the number of people up to about 15 within 20 m and is clearly heard over the city. This counts walking, standing and seated people, also those of [FR-111](#fr-062). | Unit test of the level, Adrian listens |
+| 9 | Where 5 or more people walk within 15 m, their steps are heard, more steps with more people. A single passer-by stays silent. | Unit test, Adrian listens |
+| 10 | In front of bars and restaurants with outdoor tables, among them at Marktplatz, südbar and Café Seeger, people talk and glasses clink now and then. | Walk to each place |
+| 11 | All of it follows the volume «city» and stays within 40 MB of decoded memory. No new download: recordings already there, the clinking is generated. | Measurement, check of the source list |
+
+The game knows no time of day (always a summer day), so there is no «more in the evening».
+
+Adrian's wish on 2 January 2027 («es soll einfach leiser werde je weniger menschen zu sehen sind»): murmur, old town crowd, terraces and glasses follow the people nearby, softly. Without people about 5 % of the full level is left. The full levels stay.
+
 #### Recordings
 
 Licences read on 2 January 2027 from the Freesound pages. Nobody has listened to them.
@@ -1146,6 +1168,58 @@ Sample: map, task box, one hint and the buttons, on PC and phone.
 Sample: one poster column and one bus stop on Marktplatz with three posters.
 
 All three parts: only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)).
+
+### <a id="proposed-fr-121"></a>FR-121 Buses and cars honk
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built, checked by unit tests, not heard yet.
+
+Why: Adrian asked on 2 January 2027: «achja busse und autos hupen wenn man davor steht».
+
+Today (read in the code, not tried): a bus or car in traffic stops before the player. Standing for 3 s with less than 4 m free, it honks once, and again every 5 to 11 s. The tone is generated, short (0.3 s), lower for the bus than for cars, and heard up to 70 m. It also honks at passers-by and at the player's parked vehicle.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | A bus or car that stands because the player or their vehicle is less than 4 m in front of it honks after 2 s. | Unit test |
+| 2 | While the player stays there, it honks again every 4 to 6 s. Where there is room, it drives around after 3.5 s instead. | Unit test |
+| 3 | A car honks twice, short. A bus honks once, long (1 s) and low. The van sounds between them. | Unit test, Adrian listens |
+| 4 | The horn is clearly heard over the city, comes from the place of the vehicle and follows the volume «city». | Adrian listens |
+| 5 | No honking at a normal halt at a bus stop when nobody stands in front. | Unit test |
+| 6 | The horns are generated in the game (own, no recording). | Check of the source list |
+| 7 | 2027 only. 1910 is not built yet; it gets no electric horn, its sounds are a separate requirement. | Review |
+
+### <a id="proposed-fr-123"></a>FR-123 Balkan musician at the Vadian monument
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built in [plan-013](plan/plan-013-street-musician.md), Adrian has not seen or heard it yet.
+
+Why: Adrian asked on 2 January 2027 for a Balkan musician in front of the Vadian monument. Figure: [Mirko](characters.md#mirko). Builds on [FR-113](#proposed-fr-113). Only 2027.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Mirko, an invented clarinet player, stands a few metres south of the Vadian monument on Marktplatz, facing away from it, with his open case in front of him. He does not block the way. Only in 2027, never in 1910 ([NFR-013](#nfr-013)). | Browser test of both years, picture |
+| 2 | He is drawn with respect and without clichés: everyday clothes of his profile, no caricature of face, accent or origin. His fingers, arms and upper body move with the music. | Picture, Adrian compares |
+| 3 | He plays three different tunes in turn with pauses, at least one of them in 7/8 time. | Unit test, Adrian listens |
+| 4 | The tunes are composed for the game and the clarinet sound is made in the game. A traditional tune or a recording is only used if the tune is checked to be public domain and a recording is CC0 or CC BY, listed with its source ([NFR-005](#nfr-005)). | Review against the source list |
+| 5 | Distance, side and volume work as for Köbi ([FR-113](#proposed-fr-113), points 5 to 7). | Unit test |
+| 6 | Mirko and Köbi are never heard at the same time: they are about 90 m apart and each is silent beyond 35 m. Near Wurst-Trudi's stand the music stays quiet while somebody speaks. | Unit test with both places, Adrian walks from one to the other |
+| 7 | Two or three passers-by listen and clap, as for Köbi. | Picture |
+| 8 | Who stays hears once per visit «Zell mit: das goht uf sibe, nöd uf vier!», and after a whole tune «Hvala, merci vilmol!». Generated voice of his own. No money. | Unit test, Adrian listens |
+| 9 | He is one entry in the content of 2027; the instrument shape and sound are added once ([NFR-014](#nfr-014)). | Content check |
+
+### <a id="proposed-fr-120"></a>FR-120 Continue after a reload
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built, see [plan-018](plan/plan-018-continue-after-reload.md).
+
+Why: Adrian asked on 2 January 2027 that the last position is kept in the browser. Today the place is only kept if the browser takes the page away, a reload by the player starts at the start screen.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | A reload of the same browser tab shows no start screen. The player stands at the same place (at most 3 m away) and looks in the same direction. The saved place is at most 2 seconds old. | Browser test on PC and phone |
+| 2 | Figure and settings are as before (already kept today). The place is kept per year, so 2027 and 1910 never use each other's place ([NFR-013](#nfr-013)). | Unit test |
+| 3 | A new tab, or a visit after the tab was closed, starts with the start screen as today. | Unit test, browser test |
+| 4 | On a scooter or bike the player continues on foot at the same place. In a bus or train the player stands where they last were on foot. A mission in progress is not kept and can be started again. | Unit test, browser test |
+| 5 | If the saved place cannot be read or lies outside the city, the start screen is shown. If it is inside a house, for example after an update, the player stands at the nearest free place. | Unit test |
+| 6 | A place in the address has priority over the saved place. The start screen stays reachable from the game. | Browser test |
+| 7 | If the page is interrupted several times in a row, the start screen is shown, as today. | Unit test |
 
 ## Assumptions and open issues
 

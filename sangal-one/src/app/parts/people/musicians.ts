@@ -3,7 +3,7 @@
 import { parts } from '../parts';
 import { blockPlace } from '../../people/pipo-obstacles';
 import { showBubble } from '../../people/speech-bubbles';
-import { Accordion } from '../../../audio/accordion';
+import { StreetInstrument } from '../../../audio/street-instrument';
 import type { MusicianContent } from '../../../content/schemas/street-musicians';
 import { placeVoice } from '../../../domain/audio/loudness';
 import { playTune } from '../../../domain/music/tune';
@@ -51,10 +51,10 @@ function block(musician: Place, instrumentCase: Place): void {
 
 /** The music of one musician, heard from where he sits. */
 function createMusic(data: MusicianContent, tunes: readonly ReturnType<typeof playTune>[]) {
-  const accordion = new Accordion();
+  const instrument = new StreetInstrument(data.instrument);
   const silence = () => {
     const { studio } = parts.sound.mixer;
-    if (studio) accordion.silence(studio);
+    if (studio) instrument.silence(studio);
   };
   const hear = (rules: MusicianRules, distance: number) => {
     const { mixer } = parts.sound;
@@ -64,16 +64,17 @@ function createMusic(data: MusicianContent, tunes: readonly ReturnType<typeof pl
       silence();
       return;
     }
-    const gain = musicLoudness(distance, parts.radio.radio.isPlaying);
+    const isCovered = parts.radio.radio.isPlaying || parts.voices.isSomebodySpeaking();
+    const gain = musicLoudness(distance, isCovered);
     const { pan } = placeVoice(data, { x: game.x, z: game.z, heading: game.a }, SHOW_DISTANCE);
-    accordion.play(studio, notes, rules.elapsed, gain, pan);
+    instrument.play(studio, notes, rules.elapsed, gain, pan);
   };
   return { hear, silence };
 }
 
 function createStand(data: MusicianContent) {
   const { kit, plainFace } = parts.streetPeople.streetPeople;
-  const musician = createMusician(kit, plainFace, kit.bend, data.look);
+  const musician = createMusician(kit, plainFace, kit.bend, data);
   parts.renderer.S.add(musician.things);
   const sin = Math.sin(data.facing);
   const cos = Math.cos(data.facing);

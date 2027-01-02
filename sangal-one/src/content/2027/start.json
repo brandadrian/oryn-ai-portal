@@ -1,14 +1,21 @@
 {
   "lead": "St. Gallen im Sommer, zu Fuss und auf Rädern.",
-  "places": ["Marktplatz", "Bahnhof", "Universität", "Olma", "Drei Weieren", "Stadion"],
+  "places": [
+    { "name": "Marktplatz", "text": "Rondelle und Vadian. Wurst-Trudi grilliert, Pipo wartet auf die Rega." },
+    { "name": "Bahnhof", "text": "Züge und Appenzeller Bahn. Dazu eine Bratwurst bei Wurst-Trudi." },
+    { "name": "Universität", "text": "Die HSG auf dem Rosenberg, mit Studis, Sales Guy und Jakob." },
+    { "name": "Olma", "text": "Die grossen Messehallen. Scooter stehen bereit." },
+    { "name": "Drei Weieren", "text": "Drei Weiher mit Badehäusern, hoch über der Stadt." },
+    { "name": "Stadion", "text": "FC St. Gallen im Kybunpark: Spieler auf dem Rasen, 2:1 in der 78. Minute." }
+  ],
   "characters": {
     "saba": {
       "name": "Saba",
-      "text": "Kräftig, graue Locken, Zahnstocher im Mund. Brummelt ab und zu und kann boxen."
+      "text": "Die Ruhe selbst. Sagt wenig, brummt lieber. Wirkt grummlig, meint es aber nie böse. Und kann boxen."
     },
     "ueli": {
       "name": "Ueli",
-      "text": "Schnauz, goldene Brille, Edelweisshemd. Freundlich und immer pünktlich."
+      "text": "Grüsst alle und jeden, ist immer pünktlich und würde sich nie vordrängeln."
     }
   }
 }

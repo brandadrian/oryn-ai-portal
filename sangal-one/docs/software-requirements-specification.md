@@ -163,6 +163,8 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-103"></a>FR-103 | Choose the season | Later, the player chooses spring, summer (default), autumn or winter in the settings. Checks: [detail](#proposed-fr-103). | Could | S-01 | UC-08 |
 | <a id="fr-102"></a>FR-102 | Hungry guest at the sausage stand | A friendly regular at Wurst-Trudi's stand on Marktplatz asks «Hets no Würst?» when the player comes near, and Trudi answers. Checks: [detail](#proposed-fr-102). | Could | S-01 | UC-01 |
 | <a id="fr-108"></a>FR-108 | Murmur, Drei Weieren and organ | Where people stand, a quiet murmur is heard. At Drei Weieren there are music from loudspeakers, splashing and far laughter. Near St. Laurenzen an organ is heard. Checks: [detail](#proposed-fr-108). | Could | S-01 | UC-01 |
+| <a id="fr-115"></a>FR-115 | Grabenhalle alive outside | The Grabenhalle looks like the real one, there are always many people in front of it and muffled music is heard. Checks in [detail](#proposed-fr-115). | Should | S-01 | UC-01, UC-05 |
+| <a id="fr-118"></a>FR-118 | Walk into buildings | Later: a list of buildings the player can walk into, see [list](#proposed-fr-118). | Could | S-01 | UC-05 |
 
 ## Non Functional Requirements
 
@@ -894,6 +896,45 @@ Licences read on 2 January 2027 from the Freesound pages. Nobody has listened to
 | Music | none | own | | Made in the game |
 | Organ | none needed, Bach is made in the game | own | | Made in the game |
 | Organ, only if the made one does not convince | [Organ chords, no known piece](https://freesound.org/people/Beetlemuse/sounds/527206/), Beetlemuse | CC0 | 0:43 | Optional |
+
+### <a id="proposed-fr-115"></a>FR-115 Grabenhalle alive outside
+
+Status: **Confirmed** by Adrian on 2 January 2027. Sample built, not yet seen by Adrian. 2027 only ([NFR-013](#nfr-013)). It adds to [FR-043](#fr-043). Sources: [interiors.md](assets/sources/interiors.md#grabenhalle-unterer-graben-17).
+
+Why: Adrian, 2 January 2027: something is always going on at the Grabenhalle. Everything outside is finished first; going inside comes later ([FR-118](#proposed-fr-118)).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The outside matches real photos: red building, annexes, poster walls, entrance, forecourt. Differences to today's model are listed with their photo and fixed. Photos are a model only, except CC0 or CC BY. Posters and logo stay invented. | Pictures next to the photos, Adrian compares |
+| 2 | At any time at least 60 people are in front of the hall on a PC at high quality and 25 on a phone (quality low): standing in groups, sitting, a few walking. The numbers are content. | Count, Adrian looks |
+| 3 | They follow [FR-111](#fr-111): not on a carriageway. A murmur follows the visible people ([FR-108](#fr-108)). The way to the door stays free. | Look, walk to the door |
+| 4 | Muffled music, made in the game, is heard near the hall and gets clearer at the door (FR-096 point 6, [pull request 65](https://github.com/brandadrian/oryn-ai-portal/pull/65)). It follows the volume settings. No real song or band. | Walk to the door |
+| 5 | A PC keeps 60 frames per second, the phone goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` |
+| 6 | The existing texts of the place stay. | Review |
+
+Sample first: the entrance front with ten people. The rest after Adrian has confirmed the look.
+
+### <a id="proposed-fr-118"></a>FR-118 Walk into buildings (list for later)
+
+Status: **Later**. Adrian, 2 January 2027: the outside is finished first. Nothing is worked out further until then. Each line becomes its own requirement before it is built. Effort: S small, M medium, L large. Sources for the first three: [interiors.md](assets/sources/interiors.md); the others are not researched. All rooms should share the room solution of [plan-007](plan/plan-007-hsg-audimax.md). The university is planned on its own ([FR-073](#proposed-fr-073)).
+
+| Priority | Building | Inside: see and do | In the game today | Effort | Rights and notes |
+|---:|---|---|---|:---:|---|
+| 1 | Grabenhalle | Foyer, hall 18 x 12 m with stage, bar, gallery, invented band with own music, audience | Outside | M | No real bands, posters or logos |
+| 2 | McDonald's, Markt am Bohl 9 | Counter, order kiosks, tables, order something small and eat it, no money | Outside | M | Name as text; no copied advertising, packaging or figures |
+| 3 | Cathedral | Nave, rotunda, choir grille, ceiling paintings, confessionals, organs, quiet visitors | Outside | L | Building is old; newer altar and lamps neutral, respectful |
+| 4 | Stiftsbibliothek | Baroque hall with gallery and book cases, felt slippers, globe, mummy case | Place in the abbey, outside | L | Building is old; exhibits neutral, mummy respectful |
+| 5 | St. Laurenzen tower | Climb the stairs, view over the old town | Church outside, city already there | S | Check public access |
+| 6 | Textilmuseum | Embroidery, old machines, sample books | Place | M | Invented patterns, no protected designs |
+| 7 | Kulturmuseum (former Historisches und Völkerkundemuseum) | Halls, town model, objects from the world | Place | M | Neutral exhibits, no copies of sacred objects |
+| 8 | Lokremise | Round hall, cinema, bar, art | Place | M | No real works of art or films |
+| 9 | Tonhalle | Concert hall, orchestra plays public domain music | Outside | M | Own recording made in the game |
+| 10 | Theater | Foyer, auditorium, rehearsal on stage | Outside | L | Modern building: keep simple, no real productions |
+| 11 | Kunstmuseum | Rooms with invented pictures | Outside | M | No real works |
+| 12 | Naturmuseum | Animals, relief of the region, dinosaur | Not checked | M | Own models |
+| 13 | Bibliothek Hauptpost | Shelves, reading seats | Not checked | S | No real book covers |
+| 14 | Botanischer Garten | Tropical house, beds (mostly outdoors) | Not checked | M | Goes with FR-104 |
+| 15 | Wildpark Peter und Paul | Ibex, deer, view (outdoors) | Not checked | M | Goes with FR-104 |
 
 ## Assumptions and open issues
 

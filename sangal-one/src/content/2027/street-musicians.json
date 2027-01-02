@@ -1,6 +1,7 @@
 [
   {
     "name": "Köbi",
+    "instrument": "oergeli",
     "x": -43.2,
     "z": -43.4,
     "facing": 2.6,
@@ -65,6 +66,75 @@
     "lines": {
       "near": "Hock ane, füf Minute Musig tued jedem guet.",
       "tuneEnd": "Merci fürs Zuelose!"
+    }
+  },
+  {
+    "name": "Mirko",
+    "instrument": "clarinet",
+    "x": -63.1,
+    "z": -134.0,
+    "facing": 0.446,
+    "look": {
+      "shirt": "#3d6a96",
+      "trousers": "#2b3442",
+      "hat": "#6f7276",
+      "hair": "#2a201a",
+      "beard": "#3a2c22",
+      "instrument": "#17181a"
+    },
+    "tunes": [
+      {
+        "title": "Sibeschritt",
+        "speed": 560,
+        "times": 3,
+        "melody": "D5/2 E5/2 F5/2 E5/2 D5/2 C#5/2 D5/2 | A4/4 A4/4 F4/2 G4/2 A4/2 | A#4/2 A4/2 G4/2 A#4/2 A4/2 G4/2 F4/2 | E4/4 A4/4 A4/6 | D5/2 E5/2 F5/2 G5/2 A5/2 G5/2 F5/2 | E5/4 E5/4 D5/2 C#5/2 E5/2 | F5/2 E5/2 D5/2 C#5/2 D5/2 E5/2 C#5/2 | D5/4 D5/4 D5/6",
+        "taps": "4,4,6",
+        "source": "Für SANGAL ONE komponiert"
+      },
+      {
+        "title": "Uf em Bohl",
+        "speed": 520,
+        "times": 4,
+        "melody": "A4/2 A#4/1 C#5/1 D5/2 C#5/1 A#4/1 | C#5/2 A#4/1 C#5/1 A4/4 | A4/1 A#4/1 C#5/1 D5/1 E5/2 E5/2 | F5/1 E5/1 D5/1 C#5/1 D5/4 | E5/2 F5/1 G5/1 F5/2 E5/2 | D5/1 E5/1 D5/1 C#5/1 D5/2 A#4/2 | C#5/1 D5/1 C#5/1 A#4/1 A4/1 G4/1 A#4/1 C#5/1 | A#4/2 A4/6",
+        "taps": "4,4",
+        "source": "Für SANGAL ONE komponiert"
+      },
+      {
+        "title": "Spoote Summer",
+        "speed": 360,
+        "times": 2,
+        "melody": "G4/6 A#4/4 D5/4 | C5/2 A#4/2 A4/2 A#4/4 G4/4 | A4/6 C5/4 D#5/4 | D5/14 | G5/6 F5/4 D#5/4 | D5/2 C5/2 A#4/2 D5/4 C5/4 | A#4/6 A4/4 F#4/4 | G4/14",
+        "taps": "6,4,4",
+        "source": "Für SANGAL ONE komponiert"
+      }
+    ],
+    "pauseSeconds": 10,
+    "listeners": [
+      {
+        "x": -2.4,
+        "z": 2.5,
+        "shirt": "#a8433a",
+        "trousers": "#33363c",
+        "hair": "#3a2a20"
+      },
+      {
+        "x": -1.6,
+        "z": 3.7,
+        "shirt": "#d8d2c4",
+        "trousers": "#3f5a7a",
+        "hair": "#b8894a"
+      },
+      {
+        "x": 2.4,
+        "z": 2.9,
+        "shirt": "#7a5a8a",
+        "trousers": "#2c3a4e",
+        "hair": "#1f1a18"
+      }
+    ],
+    "lines": {
+      "near": "Zell mit: das goht uf sibe, nöd uf vier!",
+      "tuneEnd": "Hvala, merci vilmol!"
     }
   }
 ]

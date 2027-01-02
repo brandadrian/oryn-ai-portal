@@ -1,34 +1,91 @@
-"""Measures of the MAN bus and the layout of its picture, shared by the shape and the picture.
+"""Measures of the buses and the layout of their pictures, shared by the shapes and the pictures.
 
-Metres, Blender axes: x to the right (door side), y to the front, z up.
+Metres, Blender axes: x to the right (door side), y to the front, z up. `configure(name)` sets the measures
+of one part; axles and doors are those of busPlan in world/vehicles/bus-body.ts and the lengths of
+content/2027/road-vehicles.json.
 """
 
-LENGTH, HALF = 12.0, 1.25
 FRONT_RADIUS, REAR_RADIUS = 0.34, 0.16
 FLOOR = 0.40
 WHEEL_R, WHEEL_Z, ARCH, ARCH_TOP = 0.48, 0.48, 0.58, 1.02
-# As busPlan in world/vehicles/bus-body.ts: 2.75 and 8.65, doors 1.55, 5.75, 10.45 behind the front
-AXLES = (3.25, -2.65)
-DOORS = (4.45, 0.25, -4.45)
 DOOR_HALF = 0.66
 DOOR_TOP = 2.52
-
 HEIGHTS = (0.30, 0.40, 0.48, 0.62, 0.72, 0.84, 0.94, 1.02, 1.10, 1.17, 1.36, 1.48, 1.90, 2.22, 2.40, 2.52, 2.62, 2.74,
            2.88, 3.00, 3.07)
-BELT = 1.36  # lower edge of the side windows
 WINDOW_TOP = 2.62
-SCREEN_LOW, SCREEN_TOP = 1.17, 2.52
 
-# Side windows from front to back, as stretches of y. The right side has the doors.
-WINDOWS = {
+# The standard bus has its panes where the MAN has them. The right side has the doors.
+MAN_WINDOWS = {
     1: ((1.02, 2.36), (2.44, 3.70), (-1.90, -0.50), (-3.70, -1.98), (-5.66, -5.20)),
     -1: ((3.86, 5.20), (2.44, 3.78), (1.02, 2.36), (-0.40, 0.94), (-1.90, -0.48), (-3.36, -1.98), (-4.86, -3.44),
          (-5.66, -4.94)),
 }
 
+# length, axles and doors from the front of the part, what is at its two ends, look
+STANDARD = {"length": 12.0, "axles": (2.75, 8.65), "doors": (1.55, 5.75, 10.45), "front": "cab", "back": "end"}
+PARTS = {
+    "man": {**STANDARD, "style": "man"},
+    "post": {**STANDARD, "style": "post"},
+    "hess-front": {"length": 9.9, "axles": (2.75, 8.75), "doors": (1.55, 5.6), "front": "cab", "back": "joint",
+                   "style": "hess", "poles": 2.6},
+    "hess-mid": {"length": 5.4, "axles": (4.4,), "doors": (2.15,), "front": "joint", "back": "joint",
+                 "style": "hess", "poles": 0.5},
+    "hess-tail": {"length": 7.5, "axles": (4.8,), "doors": (2.5,), "front": "joint", "back": "end", "style": "hess"},
+    "hess-end": {"length": 6.8, "axles": (4.4,), "doors": (2.15,), "front": "joint", "back": "end", "style": "hess"},
+}
+# belt = lower edge of the side windows, screen = lower and upper edge of the windscreen
+STYLES = {
+    "man": {"belt": 1.36, "screen": (1.17, 2.52), "stripe": (1.00, 1.34)},
+    "post": {"belt": 1.36, "screen": (1.17, 2.52), "stripe": (1.17, 1.34)},
+    "hess": {"belt": 1.17, "screen": (0.72, 2.40), "stripe": (0.84, 1.17)},
+}
+
+
+def panes(low, high, doors):
+    """Panes of about 1.4 m between the ends, leaving out the doors."""
+    stretches, at = [], low
+    for door in sorted(doors):
+        stretches.append((at, door - DOOR_HALF - 0.08))
+        at = door + DOOR_HALF + 0.08
+    stretches.append((at, high))
+    result = []
+    for a, b in stretches:
+        if b - a < 0.25:
+            continue
+        count = max(1, round((b - a) / 1.4))
+        step = (b - a + 0.08) / count
+        result += [(round(a + i * step, 3), round(a + (i + 1) * step - 0.08, 3)) for i in range(count)]
+    return tuple(result)
+
+
+def configure(name):
+    """Sets the measures of one part."""
+    part = PARTS[name]
+    style = STYLES[part["style"]]
+    half = part["length"] / 2
+    front, back = part["front"], part["back"]
+    values = {
+        "NAME": name, "STYLE": part["style"], "HALF_LENGTH": half, "FRONT": front, "BACK": back,
+        "AXLES": tuple(round(half - a, 3) for a in part["axles"]),
+        "DOORS": tuple(round(half - d, 3) for d in part["doors"]),
+        "FRONT_RADIUS": 0.34 if front == "cab" else 0.03,
+        "REAR_RADIUS": 0.16 if back == "end" else 0.03,
+        "BELT": style["belt"], "SCREEN": style["screen"], "STRIPE": style["stripe"],
+        "POLES": part.get("poles"),
+        # First and last place of the side windows
+        "SIDE_FROM": -half + (0.26 if back == "end" else 0.14),
+        "SIDE_TO": half - (0.70 if front == "cab" else 0.14),
+    }
+    globals().update(values)
+    if name in ("man", "post"):
+        globals()["WINDOWS"] = MAN_WINDOWS
+    else:
+        globals()["WINDOWS"] = {1: panes(SIDE_FROM, SIDE_TO, DOORS), -1: panes(SIDE_FROM, SIDE_TO, ())}
+
 
 def side_edges(side):
-    edges = list(WINDOWS[side]) + [(-5.74, 5.30)]
+    """The places along a side where the shell needs a line."""
+    edges = list(WINDOWS[side]) + [(SIDE_FROM, SIDE_TO)]
     if side > 0:
         for door in DOORS:
             a, b = door - DOOR_HALF, door + DOOR_HALF
@@ -61,14 +118,21 @@ def face_of(first, second):
 
 def cell(where, x, y, z):
     """What a cell of the shell is: (kind, number of the door or 0)."""
-    front = where in ("front", "front_right", "front_left", "front_corner") and y > 5.3
+    front = where in ("front", "front_right", "front_left", "front_corner") and y > HALF_LENGTH - 0.7
+    back = where.startswith("back") and y < -HALF_LENGTH + 0.3
+    # Where two parts meet, a dark gangway
+    if (front and FRONT == "joint") or (back and BACK == "joint"):
+        if z > 2.88:
+            return "roof", 0
+        return ("dark", 0) if abs(x) < 1.1 and 0.48 < z < 2.74 else ("paint", 0)
     if front:
-        if SCREEN_LOW < z < SCREEN_TOP:
+        low, top = SCREEN
+        if low < z < top:
             return ("glass", 0) if abs(x) < 1.17 else ("black", 0)
-        if SCREEN_TOP < z < 2.88 or 1.02 < z < SCREEN_LOW:
+        if top < z < 2.88 or low - 0.15 < z < low:
             return "black", 0
-        return ("paint", 0) if z < 1.02 else ("roof", 0)
-    if where.startswith("back") and y < -5.7:
+        return ("paint", 0) if z < low else ("roof", 0)
+    if back:
         if 1.48 < z < 2.52 and abs(x) < 0.92:
             return "glass", 0
         return ("roof", 0) if z > 2.88 else ("paint", 0)
@@ -83,10 +147,7 @@ def cell(where, x, y, z):
                 wing = 0.06 < abs(y - door) < DOOR_HALF - 0.09
                 return ("glass" if wing and 0.48 < z < 2.40 else "black"), number
     if BELT < z < WINDOW_TOP:
-        # The pane beside the driver starts lower at the front corner
-        if -5.74 < y < 5.30 and not any(a < y < b for a, b in WINDOWS[side]):
-            return "black", 0
-        if -5.74 < y < 5.30:
+        if SIDE_FROM < y < SIDE_TO and any(a < y < b for a, b in WINDOWS[side]):
             return "glass", 0
         return "black", 0
     if WINDOW_TOP <= z < 2.88:
@@ -107,7 +168,7 @@ COLOURS = {
     "roof": 0xe4e6e5, "roof_dark": 0x8e9396, "floor": 0x55585b, "ceiling": 0xe9e7df, "wall": 0xc9cac6,
     "seat": 0x34465c, "head": 0xb5232a, "pole": 0xf2c200, "steel": 0x9ca1a5, "skin": 0xd9a27e, "hair": 0x3a2a1e,
     "shirt": 0xdfe4ea, "blue": 0x2f5d8a, "wine": 0x8a3b3b, "green": 0x3f6b46, "violet": 0x6b5a8a, "ochre": 0x8a6a32,
-    "grey": 0x44484d, "white": 0xfaf8e8, "light": 0xfff4d6, "red": 0xd61616, "amber": 0xff9614,
+    "grey": 0x44484d, "signal": 0xc62a2a, "bone": 0xe8e8e4, "white": 0xfaf8e8, "light": 0xfff4d6, "red": 0xd61616, "amber": 0xff9614,
 }
 FIELD, FIELDS_PER_ROW, FIELDS_AT = 64, 7, (8, 1600)
 GLASS = (512, 1648, 1536, 400)  # left, top, width, height
@@ -131,7 +192,7 @@ def place(face, point):
     x, y, z = point
     left, top = ORIGIN[face]
     # Seen from outside, so that lettering painted here reads the right way round
-    along = {"right": 6.1 - y, "left": y + 6.1, "front": 1.3 - x, "back": x + 1.3}[face]
+    along = {"right": HALF_LENGTH + 0.1 - y, "left": y + HALF_LENGTH + 0.1, "front": 1.3 - x, "back": x + 1.3}[face]
     return left + along * PX_PER_M, top + (BAND - z) * PX_PER_M
 
 
@@ -140,9 +201,9 @@ def uv(where, point):
     x, y, _ = point
     if where in ("right", "left"):
         face = where
-    elif where.startswith("back") and y < -5.7 and abs(x) < 1.12:
+    elif where.startswith("back") and y < -HALF_LENGTH + 0.3 and abs(x) < 1.12:
         face = "back"
-    elif where.startswith("front") and y > 5.6 and abs(x) < 1.12:
+    elif where.startswith("front") and y > HALF_LENGTH - 0.4 and abs(x) < 1.12:
         face = "front"
     else:
         face = "right" if x > 0 else "left"
@@ -154,5 +215,8 @@ def glass_uv(point):
     """Reflections run slantwise over the whole bus, so neighbouring panes belong together."""
     x, y, z = point
     left, top, width, height = GLASS
-    along = (y + 6.1) / 12.2 if abs(x) > 1.1 else (x + 1.3) / 2.6
+    along = (y + HALF_LENGTH + 0.1) / (2 * HALF_LENGTH + 0.2) if abs(x) > 1.1 else (x + 1.3) / 2.6
     return (left + clamp(along, 0, 1) * width) / SIZE, (top + clamp((2.75 - z) / 1.75, 0, 1) * height) / SIZE
+
+
+configure("man")

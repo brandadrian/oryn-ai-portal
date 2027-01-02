@@ -146,8 +146,57 @@ function drawHead(
     );
 }
 
+/** White clock on the western head building, facing the gallery */
+function drawClock(site: SouthSite, turn: number): void {
+  const head = placeAt(site, 601.2, 483.7, turn);
+  const y = EAVE - 0.75;
+  const [x, , z] = head.at(HEAD_LENGTH / 2 + 0.1, y, 0);
+  site.batch.box(
+    [x, y - site.tools.groundAt(x, z), z],
+    [0.1, 0.8, 0.8],
+    0xf4f2ea,
+    turn,
+    site.tools.shapes.ball,
+  );
+  head.box([HEAD_LENGTH / 2 + 0.17, y + 0.13, 0], [0.02, 0.28, 0.04], 0x22211f);
+  head.box([HEAD_LENGTH / 2 + 0.17, y, 0.09], [0.02, 0.04, 0.2], 0x22211f);
+}
+
+/** Enamel sign and framed notices on the wall of the cabins, as on the photo from the gallery */
+function drawNotices(site: SouthSite, place: HandPlace, firstAid: string): void {
+  const wall = -0.08;
+  place.wall(
+    site.labels.get(firstAid, '#1f4f8f', '#ffffff'),
+    [8.2, 7],
+    [FLOOR + 2.24, FLOOR + 2.54],
+    wall,
+    99,
+  );
+  for (const along of [4.3, 0, -0.5]) {
+    place.box([along, FLOOR + 1.55, wall], [0.4, 0.55, 0.04], RED);
+    place.box([along, FLOOR + 1.55, wall - 0.03], [0.32, 0.47, 0.02], 0xf2efe6);
+  }
+}
+
+/** White rowing boat of the lifeguards beside the jetty */
+function drawBoat(place: HandPlace): void {
+  const [along, deep, y] = [4, DECK_FAR - 1, WATER + 0.18];
+  place.box([along, y - 0.12, deep], [2.6, 0.16, 0.9], 0xe9ece8);
+  for (const side of [-1, 1]) {
+    place.box([along, y + 0.06, deep + side * 0.5], [2.6, 0.32, 0.08], 0xf4f4f0);
+    place.beam(
+      [along + 1.3, y + 0.06, deep + side * 0.5],
+      [along + 1.9, y + 0.1, deep],
+      [0.3, 0.08],
+      0xf4f4f0,
+    );
+  }
+  place.box([along - 1.3, y + 0.06, deep], [0.08, 0.32, 1.06], 0xf4f4f0);
+  for (const seat of [-0.6, 0.5]) place.box([along + seat, y + 0.1, deep], [0.22, 0.05, 0.95], 0x8a6d49);
+}
+
 /** South-western changing house of 1899, the community bath: gallery over the jetty, two head buildings */
-export function drawWestBath(site: SouthSite, pictures: BathPictures): void {
+export function drawWestBath(site: SouthSite, pictures: BathPictures, firstAid: string): void {
   drawMeasuredShape(site.batch, site.tile, { id: HOUSE, pick: onlyRoof(site.materials.tile), metres: 2.6 });
   const place = drawBathHouse(site, {
     f: FLOOR,
@@ -167,6 +216,9 @@ export function drawWestBath(site: SouthSite, pictures: BathPictures): void {
     ends: [0, 0],
   });
   drawJetty(site, place);
+  drawNotices(site, place, firstAid);
+  drawBoat(place);
+  drawClock(site, place.turn);
   for (const head of [
     [601.2, 483.7, -1],
     [629.3, 468.2, 1],

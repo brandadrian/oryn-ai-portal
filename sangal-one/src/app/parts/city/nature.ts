@@ -95,7 +95,7 @@ function plantTrees(tile: TileView, group: Object3D, area: NatureArea): void {
     const kind = content.dreiweieren.treeKinds[area.trees[i] ?? ''];
     if (!kind || !trees.length) return;
     const standing = trees.map((tree) => ({ ...tree, ground: game.ground(tree.x, tree.z) }));
-    group.add(createTrees(standing, kind, parts.trees.leafMat, random));
+    group.add(...createTrees(standing, kind, parts.trees.leafMat, random));
   });
 }
 

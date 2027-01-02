@@ -19,6 +19,7 @@ import type { GrabenhalleContent } from '../content/schemas/grabenhalle';
 import type { LoungeContent } from '../content/schemas/lounge';
 import type { BridgesContent } from '../content/schemas/bridges';
 import type { OldTownFurnitureContent } from '../content/schemas/old-town-furniture';
+import type { StreetThingsContent } from '../content/schemas/street-things';
 import type { MultergasseContent } from '../content/schemas/multergasse';
 import type { TalkContent } from '../content/schemas/talk';
 import type { TibitsContent } from '../content/schemas/tibits';
@@ -96,6 +97,7 @@ export interface YearContent {
   tibits?: TibitsContent;
   bridges?: BridgesContent;
   oldTownFurniture?: OldTownFurnitureContent;
+  streetThings?: StreetThingsContent;
   oldTownShops?: OldTownShopsContent;
   oldTownLandmarks?: OldTownLandmarksContent;
   oldTownPaving?: OldTownPavingContent;

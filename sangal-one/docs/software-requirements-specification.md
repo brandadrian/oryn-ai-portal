@@ -131,7 +131,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-066"></a>FR-066 | Aufgetischt | Jugglers, acrobats and musicians perform at several places in the old town. The audience stands around them in circles, and a hat collects coins. | Should | S-01 | UC-09 |
 | <a id="fr-067"></a>FR-067 | Event sounds | All sounds of the events are generated in the game. Real chants, songs or recordings are not used. | Shall | S-01 | UC-09 |
 | <a id="fr-068"></a>FR-068 | Bratwurst and mustard | Wurst-Trudi sells bratwursts of Metzgerei Schmid at the station and of Metzgerei Rietmann at Marktplatz, with or without mustard. She stands behind the counter of the stand the player is closer to. Whoever comes near is simply asked «Wötsch e Wurst?», once per visit. After the order she talks like a teller of fairy tales: melodious, with long pauses and sudden changes of tone. Whoever takes mustard hears «Kulturbanaus, du! Sicher nöd mit Senf!» and is chased by her on foot through the street, until the player is far enough away or she gives up. Her sentences are invented. Nobody is hurt. | Shall | S-01 | UC-01, UC-05 |
-| <a id="fr-069"></a>FR-069 | Phone | The phone in the pocket always looks out a little at the right edge of the picture, with the key C on it, so that everybody sees there is one. It covers no button and no other display, also on phones. A press or the key C takes it out, closing it puts it back, the game goes on meanwhile. It shows the time and the apps «Kontakte» and «Aufträge», and works with arrow keys and Enter or by touch. Pipo, the sales guy, Beat Breu and Wurst-Trudi of Metzgerei Rietmann answer calls. Wurst-Trudi brings a bratwurst, or comes to scold if the player asks for mustard. Depending on the answer of the player they walk, run or cycle to the player, talk, follow for a while and leave. Beat Breu is a friendly parody: marked as such, with a plain face, a neutral voice and invented lines only about cycling. | Shall | S-01 | UC-01 |
+| <a id="fr-069"></a>FR-069 | Phone | The phone in the pocket always looks out a little at the right edge of the picture, with the key C on it, so that everybody sees there is one. It covers no button and no other display, also on phones. A press or the key C takes it out, closing it puts it back, the game goes on meanwhile. It shows the time and the apps «Kontakte» and «Aufträge», and works with arrow keys and Enter or by touch. Pipo, the sales guy, Beat Breu and Wurst-Trudi of Metzgerei Rietmann answer calls. Wurst-Trudi brings a bratwurst, or comes to scold if the player asks for mustard. Depending on the answer of the player they walk, run or cycle to the player, talk, follow for a while and leave. Beat Breu is a friendly parody: marked as such, with a plain face, a neutral voice and invented lines only about cycling. Proposed change: [bottom right, operated with the arrow keys](#proposed-fr-069-bottom-right). | Shall | S-01 | UC-01 |
 | <a id="fr-070"></a>FR-070 | Training at Espenmoos | Marc Zellweger stands in goal and Tranquillo Barnetta passes the ball, also to the player. Both are friendly parodies with the same rules as Beat Breu in FR-069, their lines are only about football. | Shall | S-01 | UC-01 |
 | <a id="fr-071"></a>FR-071 | Missions | Missions arrive in the app «Aufträge» of the phone. The player accepts them there and can stop them at any time. A mission has a goal, steps and an end. A finished mission unlocks others. A mission cannot be lost: after a mistake the player tries the step again. | Shall | S-01 | UC-10 |
 | <a id="fr-072"></a>FR-072 | Way and progress | During a mission the next step stands on the screen and a signpost points to the next place, also on both maps. The progress is saved after every step and survives a reload and a change of the era. | Shall | S-01 | UC-10 |
@@ -184,6 +184,22 @@ Why: everybody should see at once that there is a phone and that it can be used.
 | 4 | It covers no button, not the joystick, no map and no text. | The test compares the areas of all controls |
 | 5 | It replaces the round green phone button. | Picture |
 | 6 | It is hidden while the large map or a menu is open. In 1910 it does not exist. | Browser test, test of the years |
+
+### <a id="proposed-fr-069-bottom-right"></a>FR-069 Phone at the bottom right, operated with the arrow keys (change)
+
+Status: **Proposed**, waits for Adrian's confirmation. Until then the confirmed version above applies.
+
+Why: Adrian wants the phone at the bottom right and taken out and operated with the arrow keys. Look, icons and sounds stay our own ([NFR-006](#nfr-006)).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | On a PC the pocket phone looks out of the bottom edge at the bottom right, at least 44 pixels high, with the key C and an arrow up on it. | Picture and measurement |
+| 2 | On a phone it looks out at the right edge just above the joystick, because the joystick is in the corner. A tap takes it out. | Picture and measurement, upright and sideways |
+| 3 | Arrow up or C takes the phone out. It slides up from below at the bottom right. | Browser test |
+| 4 | While it is out, the arrow keys choose, Enter confirms, Backspace or Escape goes one step back and on the first screen puts it away. C puts it away at once. | Browser test |
+| 5 | The player walks and drives with W A S D only. The arrow keys move neither figure nor vehicle, and the walking goes on while the phone is out. The overview of the keys says so. | Browser test, unit test of the content |
+| 6 | Pocket phone and open phone cover no button, not the joystick, no map and no text, also not the help line at the bottom right of a narrow PC window. | The test compares the areas of all controls |
+| 7 | All other controls stay as they are. | Existing browser tests |
 
 ### <a id="proposed-fr-070"></a>FR-070 Play along at Espenmoos
 

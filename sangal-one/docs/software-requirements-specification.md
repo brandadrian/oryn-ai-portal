@@ -221,7 +221,7 @@ Why: buses, people and other details should look better and be easy to add. Toda
 | 4 | People near the player have joints and walk smoothly, with differences in clothes, hair and height. Far away the simple figure stays. | Picture, Adrian plays |
 | 5 | Until a model is loaded, or if it is missing, the present shape is shown. The start is not slower ([NFR-003](#nfr-003)) and all model and picture files together are at most 8 MB. | Browser test with a removed file, size of the folder |
 | 6 | Each quality level has its own values: picture size, number of detailed figures and vehicles, reflections. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
-| 7 | Every picture and model is an own photo, self-made or CC0, and listed with its source. No recognisable face or real number plate. Logos only as drawn by the game. | Review of the change against the list ([NFR-005](#nfr-005)) |
+| 7 | Every picture and model is an own photo, self-made or CC0, and listed with its source. Models of animals and plants ([FR-104](#proposed-fr-104)) may also be CC BY, with the author named in the info menu. No recognisable face or real number plate. Logos only as drawn by the game. | Review of the change against the list ([NFR-005](#nfr-005)) |
 | 8 | Models and pictures belong to one year. 2027 never uses a file of 1910 and the other way round ([NFR-013](#nfr-013)). | Test of the years |
 
 #### Additions: light first, then people
@@ -827,7 +827,7 @@ Found in the code: movement and traffic are computed from the elapsed time. One 
 
 ### <a id="proposed-fr-104"></a>FR-104 Plants and animals of St. Gallen
 
-Status: **Proposed**. Nothing is built. Adrian asked on 2 January 2027 to define the flora and fauna of St. Gallen. Facts, models and licences: [flora-and-fauna.md](assets/sources/flora-and-fauna.md).
+Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. Not built yet. Adrian asked on 2 January 2027 to define the flora and fauna of St. Gallen. Facts, models and licences: [flora-and-fauna.md](assets/sources/flora-and-fauna.md).
 
 Today the districts have about 112,000 trees at measured places, all with the same two kinds of crown. There are flower beds and tubs, birds can be heard, and no animal is visible.
 
@@ -859,7 +859,9 @@ Not part of this: swans (not documented for these places), the Wildpark Peter un
 
 ### Open questions for FR-104
 
-| # | Question | Proposal |
+Decided by Adrian on 2 January 2027 as proposed.
+
+| # | Question | Decision |
 |---:|---|---|
 | 1 | Duck, sparrow, crow and squirrel were only found with the licence CC BY, but [FR-089](#proposed-fr-089), point 7, allows only CC0 or self-made. Allow CC BY with the author named in the info menu? | Yes, for models of animals and plants |
 | 2 | Is the jetty at Drei Weieren the right sample? | Yes |

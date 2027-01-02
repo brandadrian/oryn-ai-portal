@@ -11,15 +11,20 @@ export interface HouseCity {
 }
 
 /** Shows the group only from nearby. Its parts are too small for shadows. */
-export function showNearby(details: Group, { x, z }: Point, distance: number): LOD {
+export function showNearby(details: Group, middle: Point, distance: number): LOD {
   details.traverse((object) => {
     object.castShadow = false;
   });
-  details.position.set(-x, 0, -z);
-  details.updateMatrix();
+  return hideFarAway(details, middle, distance);
+}
+
+/** Hides the group when the camera is farther away from its middle than the distance */
+export function hideFarAway(group: Group, { x, z }: Point, distance: number): LOD {
+  group.position.set(-x, 0, -z);
+  group.updateMatrix();
   const lod = new LOD();
   lod.position.set(x, 0, z);
-  lod.addLevel(details, 0);
+  lod.addLevel(group, 0);
   lod.addLevel(new Object3D(), distance);
   return lod;
 }

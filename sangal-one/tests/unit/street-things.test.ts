@@ -1,4 +1,4 @@
-import { InstancedMesh } from 'three';
+import { Box3, InstancedMesh, PerspectiveCamera, Vector3, type LOD } from 'three';
 import { describe, expect, it } from 'vitest';
 import content from '../../src/content/2027/street-things.json';
 import { streetThings, type StreetThing } from '../../src/content/schemas/street-things';
@@ -15,8 +15,10 @@ const ignore = (): undefined => undefined;
 describe('small things on the streets', () => {
   it('draws all things that look the same and stand close together as one mesh', () => {
     const group = drawStreetThings(withoutSigns, { groundAt: () => 2, addObstacle: ignore }, () => '#000000');
-    const meshes = group.children.filter((child) => child instanceof InstancedMesh);
-    expect(meshes).toHaveLength(group.children.length);
+    const meshes: InstancedMesh[] = [];
+    group.traverse((child) => {
+      if (child instanceof InstancedMesh) meshes.push(child as InstancedMesh);
+    });
     expect(meshes.length).toBeLessThan(withoutSigns.length / 2);
     expect(meshes.reduce((sum, mesh) => sum + mesh.count, 0)).toBe(withoutSigns.length);
   });
@@ -57,5 +59,26 @@ describe('small things on the streets', () => {
 
   it('groups by look in the order of the first appearance', () => {
     expect(groupByLook(['b', 'a', 'b'], (letter) => letter)).toEqual([['b', 'b'], ['a']]);
+  });
+});
+
+describe('small things far away', () => {
+  it('hides the things of a square when the camera is far away', () => {
+    const bench: StreetThing = { kind: 'bench', at: [30, 40], from: 'osm', material: 'wood', backrest: true };
+    const group = drawStreetThings([bench], { groundAt: () => 2, addObstacle: ignore }, () => '#000000');
+    const square = group.children[0] as LOD;
+    const camera = new PerspectiveCamera();
+    const isShownFrom = (x: number): boolean => {
+      camera.position.set(x, 2, 40);
+      camera.updateMatrixWorld();
+      group.updateMatrixWorld();
+      square.update(camera);
+      return Boolean(square.levels[0]?.object.visible);
+    };
+    expect(isShownFrom(40)).toBe(true);
+    expect(isShownFrom(500)).toBe(false);
+    const bodies = new Box3().setFromObject(square).getCenter(new Vector3());
+    expect(bodies.x).toBeCloseTo(30, 0);
+    expect(bodies.z).toBeCloseTo(40, 0);
   });
 });

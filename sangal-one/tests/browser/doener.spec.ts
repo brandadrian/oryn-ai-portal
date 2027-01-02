@@ -91,7 +91,8 @@ test('order a Döner at the counter, eat it and hear the goodbye', async ({ game
   await expect(offer).toBeVisible();
   expect(await isHolding(page)).toBe(false);
 
-  await goAlong(page, way.reverse());
-  await expect(page.getByText(host.goodbyes[0] ?? '')).toBeVisible({ timeout: LOAD_MS });
+  // He says it while the player walks out, and it is gone a few seconds later
+  const goodbye = expect(page.getByText(host.goodbyes[0] ?? '')).toBeVisible({ timeout: LOAD_MS });
+  await Promise.all([goodbye, goAlong(page, way.reverse())]);
   await expect(offer).toBeHidden();
 });

@@ -33,7 +33,7 @@ function paintPlanks(random: Random, isTurned: boolean): CanvasTexture {
       const color = `rgb(${value},${value - 7},${value - 18})`;
       if (isTurned) fill(start, 0, 13.5, 256, color);
       else fill(0, start, 256, 13.5, color);
-      for (let k = 0; k < 5; k++) {
+      for (let step = 0; step < 5; step++) {
         const along = random() * 240;
         const across = random() * 11;
         const knot = '#2b271f33';
@@ -54,7 +54,8 @@ export const paintBoards = (random: Random): CanvasTexture =>
       fill(i * BOARD_PX, 0, 16, 256, `rgb(${value},${value},${value})`);
       fill(i * BOARD_PX, 0, 1.6, 256, '#00000066');
       fill(i * BOARD_PX + 1.6, 0, 1.4, 256, '#ffffff66');
-      if (random() < 0.6) fill(i * BOARD_PX + 4 + random() * 8, random() * 200, 1, 20 + random() * 50, '#0000001c');
+      if (random() < 0.6)
+        fill(i * BOARD_PX + 4 + random() * 8, random() * 200, 1, 20 + random() * 50, '#0000001c');
     }
     for (let i = 0; i < 12; i++) {
       const stain = context.createLinearGradient(0, 256, 0, 180);

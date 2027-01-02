@@ -32,27 +32,36 @@ function drawJetty(site: SouthSite, { from: [x, z], turn, length, width, deck }:
   const place = placeAt(site, x, z, turn);
   const half = length / 2;
   place.box([half, deck, 0], [length, 0.14, width], BOARD);
-  for (let u = 0.5; u < length; u += 0.7) place.box([u, deck + 0.08, 0], [0.05, 0.03, width + 0.02], 0x7d776b);
-  for (let u = 0; u <= length; u += 2.4)
+  for (let along2 = 0.5; along2 < length; along2 += 0.7)
+    place.box([along2, deck + 0.08, 0], [0.05, 0.03, width + 0.02], 0x7d776b);
+  for (let along3 = 0; along3 <= length; along3 += 2.4)
     for (const side of [-1, 1]) {
-      place.box([u, deck - 0.9, side * (width / 2 - 0.12)], [0.16, 2.2, 0.16], POST);
-      if (u > 0) place.box([u, deck + 0.5, side * (width / 2 - 0.05)], [0.1, 0.9, 0.1], RAIL);
+      place.box([along3, deck - 0.9, side * (width / 2 - 0.12)], [0.16, 2.2, 0.16], POST);
+      if (along3 > 0) place.box([along3, deck + 0.5, side * (width / 2 - 0.05)], [0.1, 0.9, 0.1], RAIL);
     }
-  for (const side of [-1, 1]) place.box([half, deck + 0.95, side * (width / 2 - 0.05)], [length, 0.07, 0.07], RAIL);
+  for (const side of [-1, 1])
+    place.box([half, deck + 0.95, side * (width / 2 - 0.05)], [length, 0.07, 0.07], RAIL);
   place.box([length, deck, 0], [width + 3.5, 0.14, 2.6], BOARD, 0, Math.PI / 2);
   place.box([length + 0.3, deck, 0], [0.16, 0.1, 4], 0x8a6d49);
   const middle = place.at(half, 0, 0);
   site.water.addDeck(site.tile, [middle[0], middle[2]], [half, width / 2], turn, deck + DECK_LIFT_M);
   const end = place.at(length, 0, 0);
-  site.water.addDeck(site.tile, [end[0], end[2]], [width / 2 + 1.75, 1.3], turn + Math.PI / 2, deck + DECK_LIFT_M);
+  site.water.addDeck(
+    site.tile,
+    [end[0], end[2]],
+    [width / 2 + 1.75, 1.3],
+    turn + Math.PI / 2,
+    deck + DECK_LIFT_M,
+  );
 }
 
 /** Floating raft with a diving board */
 function drawRaft(site: SouthSite, [x, z]: Pair, level: number, turn: number): void {
   const place = placeAt(site, x, z, turn);
   place.box([0, level + 0.22, 0], [3.6, 0.12, 3.6], BOARD);
-  for (const a of [-1, 1]) for (const b of [-1, 1]) place.box([a * 1.3, level, b * 1.3], [0.9, 0.45, 0.9], FLOAT_BLUE);
-  for (const a of [-1, 1]) place.box([a * 1.75, level + 0.6, 1.75], [0.07, 0.9, 0.07], 0xe9dfc4);
+  for (const first of [-1, 1])
+    for (const second of [-1, 1]) place.box([first * 1.3, level, second * 1.3], [0.9, 0.45, 0.9], FLOAT_BLUE);
+  for (const first2 of [-1, 1]) place.box([first2 * 1.75, level + 0.6, 1.75], [0.07, 0.9, 0.07], 0xe9dfc4);
   place.box([0, level + 0.85, -1.4], [0.5, 0.5, 2], 0x8d3a30);
   place.box([0, level + 0.4, -0.2], [0.3, 0.5, 0.3], RAIL);
 }
@@ -85,15 +94,16 @@ export function drawReeds(site: SouthSite, water: WaterArea, spacing: number, sp
     total += length;
   }
   const count = Math.round(total / spacing);
-  for (let c = 0; c < count; c++) {
-    const distance = ((c + random()) * total) / count;
+  for (let third = 0; third < count; third++) {
+    const distance = ((third + random()) * total) / count;
     let start = 0;
     for (const [from, to, length] of edges) {
       if (distance <= start + length) {
         const share = (distance - start) / length;
         const x = from[0] + (to[0] - from[0]) * share;
         const z = from[1] + (to[1] - from[1]) * share;
-        if (!spots.some(([a, b]) => Math.hypot(a - x, b - z) < SPOT_CLEARANCE_M)) drawReedTuft(site, [x, z], water.level);
+        if (!spots.some(([first3, second2]) => Math.hypot(first3 - x, second2 - z) < SPOT_CLEARANCE_M))
+          drawReedTuft(site, [x, z], water.level);
         break;
       }
       start += length;
@@ -103,7 +113,7 @@ export function drawReeds(site: SouthSite, water: WaterArea, spacing: number, sp
 
 function drawReedTuft(site: SouthSite, [x0, z0]: Pair, level: number): void {
   const { random } = site.tools;
-  for (let q = 0; q < 5; q++) {
+  for (let item = 0; item < 5; item++) {
     const x = x0 + (random() - 0.5) * 1.8;
     const z = z0 + (random() - 0.5) * 1.8;
     const height = 1.1 + random() * 1.1;
@@ -113,7 +123,7 @@ function drawReedTuft(site: SouthSite, [x0, z0]: Pair, level: number): void {
       [x, level + height / 2 - 0.2, z],
       [0.05, height, 0.05],
       [random() * 3, lean],
-      REED_COLORS[q % 4],
+      REED_COLORS[item % 4],
     );
   }
 }
@@ -129,7 +139,14 @@ export function drawBathingSpot(
   const { random } = site.tools;
   const turn = Math.atan2(-shore.nz, shore.nx);
   const { nx, nz, tx, tz } = shore;
-  if (hasJetty) drawJetty(site, { from: [shore.x - nx * 1.2, shore.z - nz * 1.2], turn, length: 9 + 1.2, width: 1.9, deck: shore.level + 0.42 });
+  if (hasJetty)
+    drawJetty(site, {
+      from: [shore.x - nx * 1.2, shore.z - nz * 1.2],
+      turn,
+      length: 9 + 1.2,
+      width: 1.9,
+      deck: shore.level + 0.42,
+    });
   for (const distance of RAFT_DISTANCES_M) {
     const raft: Pair = [shore.x + nx * distance, shore.z + nz * distance];
     if (site.water.isInside(shore.w, raft[0], raft[1], 6)) {

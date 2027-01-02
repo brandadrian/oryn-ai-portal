@@ -14,7 +14,13 @@ const WHITE = 0xffffff;
 const WALL_PICTURE_M = 2;
 
 /** Beam from one point to another, lying in the direction between them */
-export function drawBeam(batch: CityBatch, from: Position, to: Position, [height, depth]: BeamSize, color: number): void {
+export function drawBeam(
+  batch: CityBatch,
+  from: Position,
+  to: Position,
+  [height, depth]: BeamSize,
+  color: number,
+): void {
   const x = to[0] - from[0];
   const y = to[1] - from[1];
   const z = to[2] - from[2];
@@ -43,12 +49,12 @@ export class HandPlace {
     this.#sin = Math.sin(turn);
   }
 
-  at(u: number, y: number, w: number): Position {
-    return [this.x + u * this.#cos + w * this.#sin, y, this.z - u * this.#sin + w * this.#cos];
+  at(along: number, y: number, deep: number): Position {
+    return [this.x + along * this.#cos + deep * this.#sin, y, this.z - along * this.#sin + deep * this.#cos];
   }
 
-  #world([u, y, w]: Local): Position {
-    return this.at(u, y, w);
+  #world([along2, y, deep2]: Local): Position {
+    return this.at(along2, y, deep2);
   }
 
   /** Box of the facade kit, `turn` is added to the direction of the place */
@@ -65,7 +71,12 @@ export class HandPlace {
     drawBeam(this.batch, this.#world(from), this.#world(to), size, color);
   }
 
-  quad(material: Material, [first, second, third, fourth]: readonly [Local, Local, Local, Local], across = 1, up = 1): void {
+  quad(
+    material: Material,
+    [first, second, third, fourth]: readonly [Local, Local, Local, Local],
+    across = 1,
+    up = 1,
+  ): void {
     this.batch.quad(
       material,
       [this.#world(first), this.#world(second), this.#world(third), this.#world(fourth)],
@@ -74,25 +85,29 @@ export class HandPlace {
     );
   }
 
-  triangle(material: Material, [first, second, third]: readonly [Local, Local, Local], uvs?: readonly number[]): void {
+  triangle(
+    material: Material,
+    [first, second, third]: readonly [Local, Local, Local],
+    uvs?: readonly number[],
+  ): void {
     this.batch.triangle(material, [this.#world(first), this.#world(second), this.#world(third)], uvs);
   }
 
   /** Face across u at the depth w, `metres` is the width of one picture */
-  wall(material: Material, [u0, u1]: Range, [y0, y1]: Range, w: number, metres = WALL_PICTURE_M): void {
+  wall(material: Material, [u0, u1]: Range, [y0, y1]: Range, deep3: number, metres = WALL_PICTURE_M): void {
     this.batch.quad(
       material,
-      [this.at(u0, y0, w), this.at(u1, y0, w), this.at(u1, y1, w), this.at(u0, y1, w)],
+      [this.at(u0, y0, deep3), this.at(u1, y0, deep3), this.at(u1, y1, deep3), this.at(u0, y1, deep3)],
       Math.abs(u1 - u0) / metres,
       Math.abs(y1 - y0) / metres,
     );
   }
 
   /** Face across w at u */
-  side(material: Material, u: number, [y0, y1]: Range, [w0, w1]: Range, metres = WALL_PICTURE_M): void {
+  side(material: Material, along3: number, [y0, y1]: Range, [w0, w1]: Range, metres = WALL_PICTURE_M): void {
     this.batch.quad(
       material,
-      [this.at(u, y0, w0), this.at(u, y0, w1), this.at(u, y1, w1), this.at(u, y1, w0)],
+      [this.at(along3, y0, w0), this.at(along3, y0, w1), this.at(along3, y1, w1), this.at(along3, y1, w0)],
       Math.abs(w1 - w0) / metres,
       Math.abs(y1 - y0) / metres,
     );
@@ -107,8 +122,8 @@ export class HandPlace {
         [u1, w0],
         [u1, w1],
         [u0, w1],
-      ].map(([u = 0, w = 0]) => {
-        const point = this.at(u, 0, w);
+      ].map(([along4 = 0, deep4 = 0]) => {
+        const point = this.at(along4, 0, deep4);
         return [point[0], point[2]] as const;
       }),
     );

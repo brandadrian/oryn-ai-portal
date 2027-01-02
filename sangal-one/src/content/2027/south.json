@@ -1,6 +1,15 @@
 {
   "source": "Drei Weieren, St. Georgen and the Mühleggbahn after photographs and the survey of the city",
-  "hiddenHouses": ["125066692", "125066740", "100300387", "125682255", "100300377", "125682190", "308124544", "309832509"],
+  "hiddenHouses": [
+    "125066692",
+    "125066740",
+    "100300387",
+    "125682255",
+    "100300377",
+    "125682190",
+    "308124544",
+    "309832509"
+  ],
   "houseLooks": {
     "125066723": { "wall": "#c3d8b4", "roof": "#8a6350" },
     "125682194": { "wall": "#f0ece0", "roof": "#c97a55", "shutter": "#3f5b49", "floors": 2 },

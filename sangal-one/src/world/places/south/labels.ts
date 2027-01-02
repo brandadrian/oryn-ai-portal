@@ -54,7 +54,12 @@ function paintLabel(text: string, [ground, ink]: readonly [string | 0, string], 
     if (look.border) {
       context.strokeStyle = look.border;
       context.lineWidth = height * BORDER;
-      context.strokeRect(height * MARGIN, height * MARGIN, width - height * MARGINS, height - height * MARGINS);
+      context.strokeRect(
+        height * MARGIN,
+        height * MARGIN,
+        width - height * MARGINS,
+        height - height * MARGINS,
+      );
     }
     context.fillStyle = ink;
     context.textAlign = 'center';

@@ -30,13 +30,16 @@ function cornersOf(tile: MeasuredTile, index: number): Position[] {
   });
 }
 
-function normalOf([a, b, c]: Position[]): [Position, number] {
-  const [ax = 0, ay = 0, az = 0] = a ?? [];
-  const e = [(b?.[0] ?? 0) - ax, (b?.[1] ?? 0) - ay, (b?.[2] ?? 0) - az];
-  const f = [(c?.[0] ?? 0) - ax, (c?.[1] ?? 0) - ay, (c?.[2] ?? 0) - az];
-  const [e0 = 0, e1 = 0, e2 = 0] = e;
-  const [f0 = 0, f1 = 0, f2 = 0] = f;
-  const normal: Position = [e1 * f2 - e2 * f1, e2 * f0 - e0 * f2, e0 * f1 - e1 * f0];
+function normalOf([first, second, third]: Position[]): [Position, number] {
+  const edge = (corner: Position | undefined, axis: 0 | 1 | 2): number =>
+    (corner?.[axis] ?? 0) - (first?.[axis] ?? 0);
+  const one: Position = [edge(second, 0), edge(second, 1), edge(second, 2)];
+  const two: Position = [edge(third, 0), edge(third, 1), edge(third, 2)];
+  const normal: Position = [
+    one[1] * two[2] - one[2] * two[1],
+    one[2] * two[0] - one[0] * two[2],
+    one[0] * two[1] - one[1] * two[0],
+  ];
   return [normal, Math.hypot(...normal)];
 }
 
@@ -60,7 +63,11 @@ interface MeasuredShape {
 }
 
 /** Draws the measured roof and wall faces of a house with own materials */
-export function drawMeasuredShape(batch: CityBatch, tile: MeasuredTile, { id, pick, metres = PICTURE_M, fix }: MeasuredShape): void {
+export function drawMeasuredShape(
+  batch: CityBatch,
+  tile: MeasuredTile,
+  { id, pick, metres = PICTURE_M, fix }: MeasuredShape,
+): void {
   let roofAt = 0;
   let wallAt = 0;
   for (const house of tile.houses) wallAt += house.r;
@@ -70,13 +77,19 @@ export function drawMeasuredShape(batch: CityBatch, tile: MeasuredTile, { id, pi
         [roofAt, house.r, true],
         [wallAt, house.w, false],
       ] as const)
-        for (let i = from; i < from + count; i++) drawFace(batch, tile, [i, isRoof], { id, pick, metres, fix });
+        for (let i = from; i < from + count; i++)
+          drawFace(batch, tile, [i, isRoof], { id, pick, metres, fix });
     roofAt += house.r;
     wallAt += house.w;
   }
 }
 
-function drawFace(batch: CityBatch, tile: MeasuredTile, [index, isRoof]: readonly [number, boolean], shape: MeasuredShape): void {
+function drawFace(
+  batch: CityBatch,
+  tile: MeasuredTile,
+  [index, isRoof]: readonly [number, boolean],
+  shape: MeasuredShape,
+): void {
   const corners = cornersOf(tile, index);
   const [normal, length] = normalOf(corners);
   if (length < SMALLEST) return;
@@ -84,6 +97,11 @@ function drawFace(batch: CityBatch, tile: MeasuredTile, [index, isRoof]: readonl
   const material = shape.pick(corners, unit, isRoof);
   if (!material) return;
   shape.fix?.(corners);
-  const [a, b, c] = corners;
-  if (a && b && c) batch.triangle(material, [a, b, c], picturesOf(corners, unit, isRoof, shape.metres ?? PICTURE_M));
+  const [first2, second2, third2] = corners;
+  if (first2 && second2 && third2)
+    batch.triangle(
+      material,
+      [first2, second2, third2],
+      picturesOf(corners, unit, isRoof, shape.metres ?? PICTURE_M),
+    );
 }

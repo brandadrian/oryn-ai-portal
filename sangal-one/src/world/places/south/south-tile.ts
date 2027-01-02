@@ -46,7 +46,13 @@ export interface SouthWater {
   shoreNear: (tile: SouthTile, x: number, z: number, distance: number) => Shore | null;
   isInside: (water: WaterArea, x: number, z: number, margin: number) => boolean;
   /** Walkable rectangle over the water: middle, half length, half width, direction, height */
-  addDeck: (tile: SouthTile, middle: readonly [x: number, z: number], half: readonly [number, number], turn: number, y: number) => void;
+  addDeck: (
+    tile: SouthTile,
+    middle: readonly [x: number, z: number],
+    half: readonly [number, number],
+    turn: number,
+    y: number,
+  ) => void;
 }
 
 /** Looks of houses of the quarter by their number, as the quarter builder reads them */

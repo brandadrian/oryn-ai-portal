@@ -935,7 +935,7 @@ Not part of this: swans (not documented for these places), the Wildpark Peter un
 
 ### <a id="proposed-fr-104-leaves"></a>FR-104 addition: leaves and wind
 
-Status: **Confirmed** by Adrian on 2 January 2027. Sample on the Marktplatz built: `world/city/fine-leaves.ts`, waits for Adrian's look. Frame rate not tested yet. Asked for by Adrian on 2 January 2027, after he was shown that leaves look too large and too bright and that nothing moves in the wind.
+Status: **Confirmed** by Adrian on 2 January 2027. Adrian accepted the sample on the Marktplatz on the same day, built for all trees: `world/city/leaves.ts`. Frame rate not tested yet. Asked for by Adrian on 2 January 2027, after he was shown that leaves look too large and too bright and that nothing moves in the wind.
 
 Today one leaf of a tree is about 30 cm wide, several times its real size. The green is light and nearly the same on every tree, and the crowns stand still. Only the grass moves ([FR-106](#proposed-fr-106)).
 

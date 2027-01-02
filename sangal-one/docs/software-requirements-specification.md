@@ -132,7 +132,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-067"></a>FR-067 | Event sounds | All sounds of the events are generated in the game. Real chants, songs or recordings are not used. | Shall | S-01 | UC-09 |
 | <a id="fr-068"></a>FR-068 | Bratwurst and mustard | Wurst-Trudi sells bratwursts of Metzgerei Schmid at the station and of Metzgerei Rietmann at Marktplatz, with or without mustard. She stands behind the counter of the stand the player is closer to. Whoever comes near is simply asked «Wötsch e Wurst?», once per visit. After the order she talks like a teller of fairy tales: melodious, with long pauses and sudden changes of tone. Whoever takes mustard hears «Kulturbanaus, du! Sicher nöd mit Senf!» and is chased by her on foot through the street, until the player is far enough away or she gives up. Her sentences are invented. Nobody is hurt. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-069"></a>FR-069 | Phone | The phone in the pocket always looks out a little at the right edge of the picture, with the key C on it, so that everybody sees there is one. It covers no button and no other display, also on phones. A press or the key C takes it out, closing it puts it back, the game goes on meanwhile. It shows the time and the apps «Kontakte» and «Aufträge», and works with arrow keys and Enter or by touch. Pipo, the sales guy, Beat Breu and Wurst-Trudi of Metzgerei Rietmann answer calls. Wurst-Trudi brings a bratwurst, or comes to scold if the player asks for mustard. Depending on the answer of the player they walk, run or cycle to the player, talk, follow for a while and leave. Beat Breu is a friendly parody: marked as such, with a plain face, a neutral voice and invented lines only about cycling. Confirmed change: [bottom right, operated with the arrow keys](#proposed-fr-069-bottom-right). | Shall | S-01 | UC-01 |
-| <a id="fr-070"></a>FR-070 | Training at Espenmoos | Marc Zellweger stands in goal and Tranquillo Barnetta passes the ball, also to the player. Both are friendly parodies with the same rules as Beat Breu in FR-069, their lines are only about football. | Shall | S-01 | UC-01 |
+| <a id="fr-070"></a>FR-070 | Training at Espenmoos | Marc Zellweger stands in goal and Tranquillo Barnetta passes the ball. The player aims and shoots from a fixed view. Checks: [detail](#proposed-fr-070). Both are friendly parodies with the same rules as Beat Breu in FR-069, their lines are only about football. | Shall | S-01 | UC-01 |
 | <a id="fr-071"></a>FR-071 | Missions | Missions arrive in the app «Aufträge» of the phone. The player accepts them there and can stop them at any time. A mission has a goal, steps and an end. A finished mission unlocks others. A mission cannot be lost: after a mistake the player tries the step again. | Shall | S-01 | UC-10 |
 | <a id="fr-072"></a>FR-072 | Way and progress | During a mission the next step stands on the screen and a signpost points to the next place, also on both maps. The progress is saved after every step and survives a reload and a change of the era. | Shall | S-01 | UC-10 |
 | <a id="fr-073"></a>FR-073 | Audimax of the HSG | The player walks through the hall of the main building 01 and a passage into the foyer of the library building 09 and into the Audimax 09-010, built after photos and the values of [hsg-interior.md](assets/sources/hsg-interior.md). Art works are plain placeholders, upper floors are closed. Checks: [details](#proposed-fr-073). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-05, UC-10 |
@@ -144,7 +144,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-079"></a>FR-079 | Camera | The phone has a camera. The player takes photos with it and looks at the last ones. They stay on the device. | Should | S-01 | UC-01, UC-10 |
 | <a id="fr-080"></a>FR-080 | Mission «D Rega landet» | With Pipo on the roof of Kantonsspital the player photographs the Rega (FR-047) while it lands. The photo counts if the helicopter is well in the picture. | Should | S-01 | UC-10 |
 | <a id="fr-081"></a>FR-081 | Mission «Ziitreis 1910» | The Textilmuseum misses a valuable embroidery. The player goes to 1910, follows clues at the same places in both eras and returns it in 2027. The story is marked as invented, facts about the embroidery age have a source. | Should | S-01 | UC-04, UC-10 |
-| <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player has to play five passes and score three goals. Direction and power are chosen with mouse or touch by aiming and holding. | Should | S-01 | UC-10 |
+| <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player scores three goals. Checks: [detail](#proposed-fr-082). | Should | S-01 | UC-10 |
 | <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. Checks: [detail](#proposed-fr-083). | Should | S-01 | UC-09 |
 | <a id="fr-084"></a>FR-084 | The man with the dog | A friendly homeless man with a dog appears mainly at the station and at Marktplatz and asks once per visit «Hoi, hettsch mer vilicht füf Stutz?». Whatever the answer, he stays kind and is never the butt of a joke. Checks [below](#proposed-fr-084). | Should | S-01 | UC-01 |
 | <a id="fr-086"></a>FR-086 | Schützengarten truck | In 2027 a delivery truck of the Brauerei Schützengarten passes the player now and then in the normal traffic. | Should | S-01 | UC-01 |
@@ -282,45 +282,46 @@ Why: Adrian wants the phone at the bottom right and taken out and operated with 
 
 ### <a id="proposed-fr-070"></a>FR-070 Play along at Espenmoos
 
-Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of [plan-005](plan/plan-005-code-structure.md).
+Status: **Proposed** on 2 January 2027 as a simpler version, waits for Adrian's confirmation. He played the first version in the preview: walking, looking and waiting for the ball at the same time was too complicated. That version does not go live.
 
-Why: whoever arrives at the pitch should know at once what can be done there, and should need only one button.
+Why: one fixed view, aim, shoot. Nothing else to understand.
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 1 | Whoever comes on foot within 15 metres of the goal or of Barnetta is asked «Mitspielen?» with the answers «Ja» and «Nein», in the same way as at the sausage stand. The question comes once per visit. | Browser test |
-| 2 | After «Ja» the player stands about 14 metres in front of the goal and looks at it. Barnetta passes the ball within 5 seconds. | Browser test |
-| 3 | When the ball is near the player, one large button «Schiessen» appears. On a PC the space bar stands on it, on a phone it is tapped. It disappears after the shot. No other key is needed. | Browser test on PC and phone |
-| 4 | The ball waits for the player. It is never shot without pressing the button. | Unit test |
-| 5 | The shot goes where the player looks. Whoever looks at the goal always hits the frame, the post or the goalkeeper, never far beside it. | Unit test with many shots |
-| 6 | Whoever only presses the button scores with about every second shot. | Unit test with 1000 shots, 45 to 65 % |
-| 7 | Whoever walks more than 25 metres away stops playing. The normal keys and buttons are back at once. | Browser test |
-| 8 | On a phone the buttons for hopping, sprinting, boxing, «Prcc» and «E» are hidden while playing, so that Barnetta can be seen. The joystick stays. | Picture |
-| 9 | After «Nein» the two practise alone. Nobody passes the ball to the player. | Browser test |
+| 1 | Whoever comes on foot within 15 metres of the goal or of Barnetta is asked «Mitspielen?» by Barnetta or Zellweger, whoever is nearer. The figure speaks the question, with its name and the answers «Ja» and «Nein» on the screen. It comes once per visit. | Browser test |
+| 2 | After «Ja» the game changes to a fixed view from behind the ball towards the goal. The camera does not move and the player does not walk. Goal, goalkeeper and ball are completely visible on a PC and on a phone, upright and sideways. | Browser test, picture |
+| 3 | A target circle in the goal shows where the shot goes. On a PC the mouse moves it and a click shoots, or the arrow keys move it and the space bar shoots. On a phone a tap shoots to the place tapped. | Browser test on PC and phone |
+| 4 | There is no power and no time limit. The ball flies to the target. A tap beside the goal counts as the nearest place inside the frame. | Unit test |
+| 5 | Zellweger dives and saves some shots, more often in the middle and seldom in the corners. Over the whole goal 50 to 75 % of the shots score. | Unit test with 1000 shots |
+| 6 | After the shot the next ball is ready within 4 seconds, passed by Barnetta. The player does nothing for it. | Unit test, browser test |
+| 7 | The number of goals stands large on the screen, for example «2 von 3 Goal». After every shot «Goal!», «Gehalten!» or «Pfosten!» appears. | Browser test, picture |
+| 8 | The button «Aufhören» and the key Escape end the training at any time. After that, and after the third goal, the player stands at the pitch and all normal keys, buttons and the camera are back. | Browser test |
+| 9 | While training, all other controls are hidden: joystick, buttons, maps, help line. | Picture, browser test |
+| 10 | After «Nein» the two practise alone. Nobody passes the ball to the player. | Browser test |
 
 ### <a id="proposed-fr-082"></a>FR-082 Mission «Probetraining im Espenmoos»
 
-Status: **Confirmed** by Adrian on 2 January 2027. Built after FR-070.
+Status: **Confirmed** by Adrian on 2 January 2027. Rows 4 to 6 are **proposed** anew together with the simpler FR-070.
 
-Why: the first mission in the phone, and the pattern for all others. It replaces aiming and holding for power with the one button of FR-070.
+Why: the first mission in the phone, and the pattern for all others. It uses the fixed view of FR-070.
 
 | # | Requirement | Checked by |
 |---:|---|---|
 | 1 | The app «Aufträge» shows «Probetraining im Espenmoos» from the first start, with the sender Tranquillo Barnetta, one sentence on what to do, and the state: open, running or done. | Browser test |
 | 2 | It is started in the app or with «Ja» at the pitch. Both lead to the same game. | Browser test of both ways |
 | 3 | At the start in the app the phone asks «Direkt hin» or «Selber hingehen». «Direkt hin» puts the player at the edge of the pitch. After «Selber hingehen», one sentence on the screen says where to go, and a signpost with the distance and a mark on both maps lead to the pitch. | Browser test, picture |
-| 4 | One round has five passes. The screen shows goals and passes, for example «2 Tore, 3 von 5 Zuspiel». | Browser test |
-| 5 | With three goals the mission is done: Barnetta says so, and the app shows a tick. With fewer goals the next five passes follow, nothing is lost. | Unit test, browser test |
-| 6 | The mission can be stopped in the app at any time. Walking away ends the round, the mission stays open. | Browser test |
+| 4 | There are no rounds and no number of passes. The screen shows only the goals, for example «2 von 3 Goal». | Browser test |
+| 5 | With three goals the mission is done: Barnetta says so, and the app shows a tick. Misses cost nothing. | Unit test, browser test |
+| 6 | «Aufhören», Escape and the app stop the training at any time, the mission stays open. | Browser test |
 | 7 | The state is kept after a reload. | Browser test |
 | 8 | A finished mission can be played again. | Browser test |
-| 9 | Title, sentences, place, number of passes and goals are content in `missions.json`. Another mission made of the same kinds of steps needs no program code ([NFR-012](#nfr-012)). | Unit test with an invented mission |
+| 9 | Title, sentences, place, number of goals are content in `missions.json`. Another mission made of the same kinds of steps needs no program code ([NFR-012](#nfr-012)). | Unit test with an invented mission |
 
 The other missions of [plan-006](plan/plan-006-missions.md) are not part of this.
 
 ### Decisions
 
-Adrian confirmed on 2 January 2027: the phone is also at the edge while driving, one button is enough for the shot, the mission is there from the start, and its reward is praise and a tick.
+Adrian confirmed on 2 January 2027: the phone is also at the edge while driving, the mission is there from the start, and its reward is praise and a tick.
 
 ### <a id="proposed-fr-073"></a>FR-073 Audimax of the HSG (new version)
 

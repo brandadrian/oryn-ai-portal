@@ -1,0 +1,62 @@
+{
+  "models": [
+    {
+      "id": "man",
+      "file": "assets/models/2027/people/man.glb"
+    },
+    {
+      "id": "man-older",
+      "file": "assets/models/2027/people/man-older.glb"
+    },
+    {
+      "id": "woman",
+      "file": "assets/models/2027/people/woman.glb"
+    },
+    {
+      "id": "woman-bob",
+      "file": "assets/models/2027/people/woman-bob.glb"
+    }
+  ],
+  "looks": [
+    {
+      "id": "man-navy",
+      "model": "man",
+      "picture": "assets/models/2027/people/man-navy.webp"
+    },
+    {
+      "id": "man-olive",
+      "model": "man",
+      "picture": "assets/models/2027/people/man-olive.webp"
+    },
+    {
+      "id": "man-older-grey",
+      "model": "man-older",
+      "picture": "assets/models/2027/people/man-older-grey.webp"
+    },
+    {
+      "id": "man-older-brown",
+      "model": "man-older",
+      "picture": "assets/models/2027/people/man-older-brown.webp"
+    },
+    {
+      "id": "woman-red",
+      "model": "woman",
+      "picture": "assets/models/2027/people/woman-red.webp"
+    },
+    {
+      "id": "woman-cream",
+      "model": "woman",
+      "picture": "assets/models/2027/people/woman-cream.webp"
+    },
+    {
+      "id": "woman-bob-green",
+      "model": "woman-bob",
+      "picture": "assets/models/2027/people/woman-bob-green.webp"
+    },
+    {
+      "id": "woman-bob-blue",
+      "model": "woman-bob",
+      "picture": "assets/models/2027/people/woman-bob-blue.webp"
+    }
+  ]
+}

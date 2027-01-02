@@ -36,7 +36,7 @@ Stage 1 (new light and people on the Marktplatz) and stage 2 (MAN standard bus).
 | 7 Trains | FR-088 | `world/vehicles/train-*.ts`, `world/places/station/rolling-stock.ts` | Opus: four shapes | None | 4-6 h | Planned |
 | 8 Guide | FR-089 2 | `docs/guides/adding-a-model.md` with template and example, checks in `tools/content-check.ts` | Sonnet: described part | Tried with one new look | 1 h | Planned |
 
-Order: 1A before 1C, 1B can run beside them. Every stage ends with the speed and memory test (FR-089 13). After stage 1 Adrian compares and decides whether the rest follows.
+Order, set by Adrian on 2 January 2027: 1A first. Then public transport (stage 2) and the light (1B) run at the same time, neither waits for the other, and what is ready first is shown first. The people (1C) follow. Every stage ends with the speed and memory test (FR-089 13). After stage 1 Adrian compares and decides whether the rest follows.
 
 ## Photos Adrian can take
 

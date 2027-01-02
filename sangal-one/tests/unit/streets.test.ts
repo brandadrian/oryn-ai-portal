@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import { roundCorners, splitLine } from '../../src/domain/city/smooth-line';
+import { buildStreetStrips, type StreetWay } from '../../src/domain/city/street-strips';
+
+const corner = [
+  { x: 0, z: 0 },
+  { x: 20, z: 0 },
+  { x: 20, z: 20 },
+];
+const flat = { heightAt: () => 0, isLeftOut: () => false };
+const street = (line: StreetWay['line'], kind = 'residential'): StreetWay => ({
+  kind,
+  isOneWay: false,
+  line,
+});
+const KERB = '#cdc8be';
+const cornersOf = (list: readonly number[]) =>
+  Array.from({ length: list.length / 3 }, (_, i) => [list[i * 3] ?? 0, list[i * 3 + 2] ?? 0] as const);
+
+describe('rounded lines', () => {
+  it('keeps the ends and cuts the corner', () => {
+    const round = roundCorners(corner);
+    expect(round[0]).toEqual({ x: 0, z: 0 });
+    expect(round.at(-1)).toEqual({ x: 20, z: 20 });
+    expect(Math.min(...round.map(({ x, z }) => Math.hypot(x - 20, z)))).toBeGreaterThan(1.5);
+  });
+
+  it('splits long pieces', () => {
+    const points = splitLine(corner, 3);
+    for (const [i, point] of points.slice(1).entries()) {
+      const before = points[i] ?? point;
+      expect(Math.hypot(point.x - before.x, point.z - before.z)).toBeLessThanOrEqual(3);
+    }
+  });
+});
+
+describe('streets with kerbs', () => {
+  it('follows the ground', () => {
+    const strips = buildStreetStrips([street(corner)], { ...flat, heightAt: (x) => x });
+    for (const list of strips.values())
+      for (let i = 0; i < list.length; i += 3)
+        expect(Math.abs((list[i + 1] ?? 0) - (list[i] ?? 0))).toBeLessThan(0.2);
+  });
+
+  it('puts no kerb across a crossing street', () => {
+    const across = street([
+      { x: 20, z: -20 },
+      { x: 20, z: 20 },
+    ]);
+    const along = street([
+      { x: 0, z: 0 },
+      { x: 40, z: 0 },
+    ]);
+    const kerbs = cornersOf(buildStreetStrips([along, across], flat).get(KERB) ?? []);
+    expect(kerbs.length).toBeGreaterThan(0);
+    expect(kerbs.filter(([x, z]) => Math.abs(x - 20) < 1 && Math.abs(z) < 1)).toEqual([]);
+  });
+
+  it('gives paths no kerbs and leaves out places with their own ground', () => {
+    expect(buildStreetStrips([street(corner, 'footway')], flat).has(KERB)).toBe(false);
+    expect(buildStreetStrips([street(corner)], { ...flat, isLeftOut: () => true }).size).toBe(0);
+  });
+});

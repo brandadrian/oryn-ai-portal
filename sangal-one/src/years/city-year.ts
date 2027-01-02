@@ -1,6 +1,7 @@
 import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
+import type { DistrictStreetsContent } from '../content/schemas/district-streets';
 import type { DaylightContent } from '../content/schemas/daylight';
 import type { HotspotsContent } from '../content/schemas/hotspots';
 import type { MenusContent } from '../content/schemas/menus';
@@ -103,6 +104,7 @@ export interface YearContent {
   marketSquare?: OldTownHousesContent;
   phone?: PhoneContent;
   rail?: RailContent;
+  districtStreets?: DistrictStreetsContent;
   buses?: BusesContent;
   roadTraffic?: RoadTrafficContent;
   roadVehicles?: RoadVehiclesContent;

@@ -15,6 +15,8 @@ import type { TalkContent } from '../content/schemas/talk';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
+import type { BlumenbergplatzContent } from '../content/schemas/blumenbergplatz';
+import type { StationContent } from '../content/schemas/station';
 import type { StreetHousesContent } from '../content/schemas/houses';
 import type { OldTownShopsContent } from '../content/schemas/old-town-shops';
 import type { PeopleContent } from '../content/schemas/people';
@@ -57,6 +59,8 @@ export interface YearContent {
   scooters?: ScootersContent;
   multergasse?: MultergasseContent;
   neumarkt?: NeumarktContent;
+  blumenbergplatz?: BlumenbergplatzContent;
+  station?: StationContent;
   oldTownShops?: OldTownShopsContent;
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;

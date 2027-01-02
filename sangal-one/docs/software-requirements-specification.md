@@ -146,6 +146,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-081"></a>FR-081 | Mission «Ziitreis 1910» | The Textilmuseum misses a valuable embroidery. The player goes to 1910, follows clues at the same places in both eras and returns it in 2027. The story is marked as invented, facts about the embroidery age have a source. | Should | S-01 | UC-04, UC-10 |
 | <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player has to play five passes and score three goals. Direction and power are chosen with mouse or touch by aiming and holding. | Should | S-01 | UC-10 |
 | <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. | Should | S-01 | UC-09 |
+| <a id="fr-094"></a>FR-094 | Natural ambient sounds | City and vehicles sound natural through recordings that fit the place, the distance and the speed. Checks: [detail](#proposed-fr-094). | Should | S-01 | UC-01, UC-02 |
 
 ## Non Functional Requirements
 
@@ -273,6 +274,25 @@ Decided by Adrian on 2 January 2027 as proposed.
 | 1 | Should the way lead through the famous hall of the main building, as the real way does, or straight into the library building? | Both doors work, the signpost leads through the main building |
 | 2 | What stands at the places of the art works? | A plain placeholder without motif, for example a band of plain coloured tiles where Miró's frieze is, so that the wall is not empty |
 | 3 | Are the upper floors of the main building walkable? | No, only up to the first landing of the stair |
+
+### <a id="proposed-fr-094"></a>FR-094 Natural ambient sounds
+
+Status: **Proposed**, waits for Adrian.
+
+Why: Adrian asked on 2 January 2027 for more natural surroundings, cars too, with recordings from free sources. Candidates: [ambient-sounds.md](assets/sources/ambient-sounds.md). Decision: [ADR 0022](adr/0022-recorded-ambient-sounds.md). Once confirmed, the noises of [FR-067](#fr-067) may be recordings too, chants, songs and music stay generated.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Recordings are heard for: car outside and inside, bus, train, footsteps, voices, church bells, birds, wind and water. Where no good recording exists, the generated sound stays. | Adrian listens at each |
+| 2 | Each place has its own mix (for example old town, Marktplatz, park, station, water). Moving changes it smoothly. A sound with a source gets quieter with distance. | Walk through five places, unit test of the mix |
+| 3 | Loops have no click or gap. Nobody notices a repetition within two minutes at one place. | Adrian listens, unit test of the random order |
+| 4 | The engine follows the speed in at least three steps (idle, slow, fast) without a jump. Inside and outside sound different. | Drive from standing to top speed |
+| 5 | Ambient sound stays far quieter than the other sounds ([FR-026](#fr-026)) and follows the volume «city» in the settings. The radio is unchanged. | Measured level, Adrian listens |
+| 6 | The sounds do not delay the start ([NFR-003](#nfr-003)): they load after the player can walk and only when needed. Together at most 6 MB per year. Decoded at most 40 MB of memory. | Size check in the build, `tools/test.sh memory` |
+| 7 | They play on PC and on an iPhone, after the first touch. A file that fails to load does not stop the game. | Browser test with a missing file, Adrian's iPhone |
+| 8 | 2027 and 1910 have their own files and entries. In 1910 no car, electric train or modern voice is heard ([NFR-013](#nfr-013)). | `tools/test.sh years`, Adrian listens |
+| 9 | A new sound needs only a file and an entry with a short guide ([NFR-014](#nfr-014)). | Add one sound by the guide |
+| 10 | Every file is CC0, public domain, CC BY or Adrian's own, is listed with source, author, licence and changes, CC BY authors are named in the game, and nothing is loaded from other servers ([NFR-005](#nfr-005), [NFR-008](#nfr-008)). | Test that every file has an entry |
 
 ## Assumptions and open issues
 

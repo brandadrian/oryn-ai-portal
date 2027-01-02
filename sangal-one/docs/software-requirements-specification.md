@@ -1264,6 +1264,11 @@ Status: **Confirmed** by Adrian on 2 January 2027. The sample is built ([plan-02
 | 5 | Everything the characters can do today still works: walking, running, bike, scooter, riding along, Probetraining, Saba's punch and the choice of the character at the start. | Unit tests, browser tests on PC or Mac |
 | 6 | The speed and memory goals hold on PC and phone ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). Until the model is loaded, or if it is missing, today's figure is shown. | `tools/test.sh speed` and `memory` |
 | 7 | 2027 only ([NFR-013](#nfr-013)). | Test of the years |
+| 8 | While they stand, on the start screen and in the game, both breathe, look around and shift their weight from one leg to the other. The feet stay in place. It stops as soon as they walk, punch, greet or hold a vehicle. | Unit tests, picture sequence, Adrian looks |
+| 9 | Each does it in their own way: Saba slowly and with more sway, Ueli upright and looking around more often. | Unit test, Adrian looks |
+| 10 | With «reduced motion» in the system settings they do not do this. | Unit test |
+
+Points 8 to 10: Adrian said yes to movement while standing on 2 January 2027 and allowed building it as a sample. He has not seen it yet.
 
 Order: first a sample of both in the preview. It is switched on in the game after Adrian likes it.
 

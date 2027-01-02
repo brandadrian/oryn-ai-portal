@@ -1,6 +1,14 @@
 {
   "source": "Measured outlines in the tiles, these places were looked at on photos",
   "stoneShores": [{ "east": 640, "reach": 130, "level": 101 }],
+  "bentShores": [
+    [
+      [595.7, 483.1],
+      [598.3, 484.6],
+      [625.6, 469.4],
+      [623.9, 466.4]
+    ]
+  ],
   "withoutShore": [
     [703, 360, 2.6],
     [706, 363, 2.6],

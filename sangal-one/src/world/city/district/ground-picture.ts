@@ -7,6 +7,7 @@ import {
   roadKindOf,
   UNKNOWN_ROAD,
 } from '../../../domain/city/road-kinds';
+import { roundCorners } from '../../../domain/city/smooth-line';
 import type { CityTile, FlatLine, TileRoad } from '../../../domain/city/tile';
 import { releaseCanvasAfterUpload } from '../../rendering/canvas-memory';
 import type { Context } from '../../rendering/canvas-texture';
@@ -15,15 +16,15 @@ import type { Context } from '../../rendering/canvas-texture';
 export const GROUND_COLORS: Record<string, string> = {
   paved: '#8b8880',
   gravel: '#8d857a',
-  grass: '#4f8726',
-  garden: '#5c8e2e',
+  grass: '#39701a',
+  garden: '#477a22',
   sand: '#c6b48a',
   wood: '#5f7a3c',
   track: '#a85a44',
   pitch: '#6f9c45',
   water: '#5f8fa6',
 };
-const MEADOW_COLOR = '#6a9636';
+const MEADOW_COLOR = '#426d1e';
 const YARD = { width: 3.2, color: '#a19b8e' };
 const STREAM_COLOR = '#6694a8';
 const SIDEWALK = { extra: 3.6, color: '#a7a196' };
@@ -80,13 +81,28 @@ function paintYards(context: Context, { houses }: CityTile): void {
     }
 }
 
+/** The same rounded corners as the streets nearby, so that nothing peeks out under them. */
+function rounded(line: FlatLine): FlatLine {
+  const points = Array.from({ length: line.length / 2 }, (_, i) => ({
+    x: (line[i * 2] ?? 0) / 100,
+    z: (line[i * 2 + 1] ?? 0) / 100,
+  }));
+  return roundCorners(points).flatMap(({ x, z }) => [x * 100, z * 100]);
+}
+
 function paintRoads(context: Context, allRoads: readonly TileRoad[]): void {
   const order = Object.keys(ROAD_LOOKS);
   const kindOf = ([, kind]: TileRoad) => roadKindOf(kind);
   const lookOf = (road: TileRoad) => ROAD_LOOKS[kindOf(road)] ?? UNKNOWN_ROAD;
-  const roads = [...allRoads].sort(
-    (first, second) => order.indexOf(kindOf(second)) - order.indexOf(kindOf(first)),
-  );
+  const roads = allRoads
+    .map(([name, kind, isBridge, isOneWay, line]): TileRoad => [
+      name,
+      kind,
+      isBridge,
+      isOneWay,
+      rounded(line),
+    ])
+    .sort((first, second) => order.indexOf(kindOf(second)) - order.indexOf(kindOf(first)));
   for (const { extra, color } of [SIDEWALK, CURB])
     for (const road of roads)
       if (KINDS_WITH_SIDEWALK.has(kindOf(road))) strokeLine(context, road[4], lookOf(road)[0] + extra, color);

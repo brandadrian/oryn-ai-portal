@@ -5,7 +5,7 @@ import { colorNumber } from '../../building-kit/wall-frame';
 import type { CityBatch } from '../../building-kit/city-batch';
 import type { PlaceTools } from '../../building-kit/place-tools';
 import { createBathPictures, type BathPictures } from './bath-pictures';
-import { drawBathingSpot, drawReeds } from './bathing';
+import { drawBathingSpot } from './bathing';
 import { drawChurch } from './church';
 import { createChurchMaterials, type ChurchMaterials } from './church-materials';
 import { drawEastBath } from './east-bath';
@@ -14,6 +14,7 @@ import { changeForest, drawWalks, paintMeadows } from './landscape';
 import { createSouthMaterials, type SouthMaterials } from './materials';
 import { placeAt, type SouthSite } from './site';
 import type { QuarterHouses, RandomFor, SouthTile, SouthWater } from './south-tile';
+import { drawPondThings, paintPondGround } from './pond-things';
 import { drawStation } from './station';
 import { createStationMaterials, type StationMaterials } from './station-materials';
 import { drawMilkHouse } from './milk-house';
@@ -32,8 +33,6 @@ import type { Context } from '../../rendering/canvas-texture';
 
 const CHURCH_TILE = '3,6';
 const STATION_TILE = '2,4';
-/** Ponds above this level have natural shores with reeds */
-const REED_LEVEL_M = 103;
 const BATH_LEVEL_M = 101;
 
 /** What the south needs from the city around it */
@@ -91,6 +90,7 @@ export class South {
 
   paintGround(tile: SouthTile, context: Context): void {
     paintMeadows(context, tile, this.content.bathing.meadows, this.city.randomFor);
+    paintPondGround(context, tile, this.content.ponds);
   }
 
   get bathingTiles(): string[] {
@@ -105,13 +105,9 @@ export class South {
   drawPonds(tools: PlaceTools, batch: CityBatch, tile: SouthTile): void {
     const site = this.#site(tools, batch, tile);
     const colors = this.content.bathing.towelColors.map(colorNumber);
-    const done: [number, number][] = [];
-    for (const spot of this.content.bathing.spots[tile.key] ?? []) {
-      const shore = drawBathingSpot(site, spot, colors);
-      if (shore) done.push([shore.x, shore.z]);
-    }
+    for (const spot of this.content.bathing.spots[tile.key] ?? []) drawBathingSpot(site, spot, colors);
     this.#drawBuildings(site);
-    for (const water of tile.water ?? []) if (water.level > REED_LEVEL_M) drawReeds(site, water, 9, done);
+    drawPondThings(site, this.content.ponds);
   }
 
   #drawBuildings(site: SouthSite): void {

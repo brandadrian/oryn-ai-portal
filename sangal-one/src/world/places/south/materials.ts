@@ -11,6 +11,8 @@ export interface SouthMaterials {
   deck: MeshStandardMaterial;
   deckAcross: MeshStandardMaterial;
   tile: MeshStandardMaterial;
+  /** Weathered pantiles of the baths of 1899 */
+  tileAged: MeshStandardMaterial;
   tileBrown: MeshStandardMaterial;
   tileDark: MeshStandardMaterial;
   tileMoss: MeshStandardMaterial;
@@ -190,6 +192,7 @@ export function createSouthMaterials(random: Random): [SouthMaterials, CanvasTex
     deck: createSurface(paintPlanks(random, true)),
     deckAcross: createSurface(paintPlanks(random, true)),
     tile: createSurface(pantiles, 0xd98a5e),
+    tileAged: createSurface(pantiles, 0xa67a64),
     tileBrown: createSurface(flatTiles, 0x9a7360),
     tileDark: createSurface(flatTiles, 0x6a5449),
     tileMoss: createSurface(flatTiles, 0x77744f),

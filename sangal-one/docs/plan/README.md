@@ -23,6 +23,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-017](plan-017-displays.md) | Departure boards, one style for the screen, posters | In progress |
 | [plan-022](plan-022-lively-places.md) | People off the streets, lively places | In progress |
 | [plan-018](plan-018-continue-after-reload.md) | Go on at the last place after a reload | Built, browser tests open |
+| [plan-024](plan-024-drei-weieren.md) | Drei Weieren as in reality: water, shore, baths | In preview |
 | [plan-019](plan-019-banks-tibits-neumarkt.md) | Banks, Tibits and Neumarkt closer to reality | In progress, Tibits built and chosen |
 | [plan-020](plan-020-cyclists.md) | Cyclists | Built and live |
 | [plan-021](plan-021-cars.md) | Cars, vans and small lorries as in reality | Built, in the fourth preview |

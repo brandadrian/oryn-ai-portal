@@ -60,6 +60,8 @@ import * as wurstTrudi from './people/mustard/wurst-trudi';
 import * as mustard from './people/mustard/mustard';
 import * as campusPeople from './people/campus-people';
 import * as musicians from './people/musicians';
+import * as glace from './people/glace';
+import * as nature from './city/nature';
 import * as camera from './ui/camera';
 import * as travel from './ui/travel';
 import * as loading from './ui/loading';
@@ -142,6 +144,8 @@ const IN_ORDER = {
   mustard,
   campusPeople,
   musicians,
+  glace,
+  nature,
   camera,
   funicular,
   travel,

@@ -7,6 +7,7 @@ import start from '../../content/2027/start.json';
 import menus from '../../content/shared/menus.json';
 import models from '../../content/2027/models.json';
 import sounds from '../../content/2027/sounds.json';
+import dreiweieren from '../../content/2027/dreiweieren.json';
 import south from '../../content/2027/south.json';
 import stadium from '../../content/2027/stadium.json';
 import radio from '../../content/2027/radio.json';
@@ -89,6 +90,7 @@ export const year: CityYear = {
     scooters,
     sounds,
     south,
+    dreiweieren,
     stadium,
     oldTownShops,
     oldTownLandmarks,

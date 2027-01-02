@@ -113,7 +113,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-048"></a>FR-048 | Choose the start | At the start the player chooses where to begin: Marktplatz (default), railway station, university, Olma, Drei Weieren or stadium. | Shall | S-01 | UC-01 |
 | <a id="fr-049"></a>FR-049 | Two characters | At the start the player chooses between Saba (stout, sometimes grumbles "prcc", also on request with the key P or a button on the phone, can punch pedestrians, who stagger or run away, without blood) and Ueli (a typical Swiss man). Both are drawn in the style of the game. | Shall | S-01 | UC-01 |
 | <a id="fr-050"></a>FR-050 | Squares and station | Blumenbergplatz and the railway station with its surroundings come as close to reality as possible, based on recent photos and map data. | Shall | S-01 | UC-01, UC-05 |
-| <a id="fr-051"></a>FR-051 | Drei Weieren | The three ponds with bath houses, jetties, paths and surroundings are detailed. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-051"></a>FR-051 | Drei Weieren | The three ponds with bath houses, jetties, paths and surroundings are detailed. Details: [FR-110](#proposed-fr-110). | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-052"></a>FR-052 | Pipo | A cheerful, freely designed Rega spotter named Pipo stands at Marktplatz and at the station. When the player comes near he calls «Hoi mitänaaaand» with voice and speech bubble, and he cheers when the Rega flies. | Shall | S-01 | UC-01 |
 | <a id="fr-053"></a>FR-053 | The man with the «Stutz» | Every few minutes a passer-by walks up to the player in the centre and asks «Heschmer no en Stutz?». The player gives a franc or declines, he reacts kindly and walks on. He looks like anybody else. | Shall | S-01 | UC-01 |
 | <a id="fr-054"></a>FR-054 | Settings | A gear symbol opens the settings: picture quality, volume for everything, for the city and for the radio, start place and character. The choices are kept for the next visit. | Shall | S-01 | UC-08 |
@@ -1066,6 +1066,42 @@ Status: **Later**. Adrian, 2 January 2027: the outside is finished first. Nothin
 | 13 | Bibliothek Hauptpost | Shelves, reading seats | Not checked | S | No real book covers |
 | 14 | Botanischer Garten | Tropical house, beds (mostly outdoors) | Not checked | M | Goes with FR-104 |
 | 15 | Wildpark Peter und Paul | Ibex, deer, view (outdoors) | Not checked | M | Goes with FR-104 |
+
+### <a id="proposed-fr-110"></a>FR-110 Drei Weieren as in reality
+
+Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. The sample is built, the rest is not.
+
+Why: Adrian asked on 2 January 2027 to make the ponds as realistic as possible, with research online for the pictures, and to add the Milchhüsli, where one can get a Glace. This requirement supplements [FR-051](#fr-051) and says how it is checked. Facts and sources: [drei-weieren-2027.md](assets/sources/drei-weieren-2027.md). Only 2027.
+
+What exists: western changing house with jetty, eastern changing house, women's bath, store house with turret, Milchhüsli as a house without function, mapped jetties, seats on the south slope, reeds, lawns as light patches and a water polo field.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Outline, size and place of Mannenweier, Buebenweier and Frauenweiher (Familienbad) follow the city's aerial photo and OpenStreetMap. Shores, dams and paths are at most 3 m off. | Top view in the game next to the aerial photo |
+| 2 | Each bath house is compared with at least two photos from different sides: shape, roof, colours, windows and doors. | Pictures side by side, Adrian compares |
+| 3 | Mannenweier: western bank with its jetty, 1 m and 3 m diving boards, the northern changing house with jetty, divided swimming area and 3 m board, two jetties with a 50 m lane and 8 starting blocks each and the grandstand in the south-east, water polo in the south-west. Each is checked on the aerial photo before it is built. | Walk around the pond, pictures |
+| 4 | Frauenweiher: women's bath hut of 1896/97 with its entrance tower, large lawn with trees, children's pools and playground. Anyone can walk in, without an entry fee. | Walk around, pictures |
+| 5 | Lawns, paths, fences and larger single trees stand where the aerial photo shows them. Places where one cannot walk in reality because of fences or houses are closed in the game too. | Compare six places |
+| 6 | From the slope above the ponds the city is seen below, with the twin towers of the abbey church recognisable, without a visible end of the world. | Picture from two viewpoints, compared with a photo |
+| 7 | The Milchhüsli stands at its place between Mannenweier and Buebenweier and looks as on the photos, with counter, Glace sign, and seats outside. | Pictures side by side |
+| 8 | At the counter the game offers «E Glace hole». The player picks one of three: Vanille, Erdbeer or Schoggi. An invented seller says «Do isch dini Glace, en Guete!» with voice and speech bubble. The figure holds the Glace and eats it within 30 seconds, while walking is possible. There is no money in the game, so it costs nothing. | Browser test on PC and phone, Adrian tries it |
+| 9 | Jumping into the water, swimming or getting into a vehicle ends the Glace. A new one can be fetched afterwards. | Unit test |
+| 10 | Speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` before and after |
+| 11 | No photo or part of a photo is used as a picture in the game unless it is CC0 or CC BY and listed ([NFR-005](#nfr-005)). Data of the city is named as source. 1910 stays unchanged ([NFR-013](#nfr-013)). | Review, test of the years |
+
+Sample first: Mannenweier with the western changing house and its jetty, the Milchhüsli with Glace, together with the jetty samples of [FR-104](#proposed-fr-104) and [FR-106](#proposed-fr-106). The rest is built after Adrian has confirmed the look.
+
+Not part of this and unchanged: swimming ([FR-078](#fr-078), [FR-093](#proposed-fr-093)), plants, animals and grass ([FR-104](#proposed-fr-104), [FR-106](#proposed-fr-106)), sounds and bathing people (FR-108), existing texts about places.
+
+### Open questions for FR-110
+
+Decided by Adrian on 2 January 2027 as proposed.
+
+| # | Question | Proposal |
+|---:|---|---|
+| 1 | Is the Mannenweier with western bath house, jetty and Milchhüsli the right sample? | Yes |
+| 2 | Glace: three kinds (Vanille, Erdbeer, Schoggi), free of charge, eaten while walking? The real kinds and prices were not found. | Yes |
+| 3 | In reality nobody swims in the Buebenweier because of water plants. Keep it swimmable as confirmed in [FR-093](#proposed-fr-093)? | Yes, keep |
 
 ## Assumptions and open issues
 

@@ -1,4 +1,6 @@
 export interface GameLoopParts {
+  /** False lets a refresh of the screen pass without a picture */
+  isDue: (now: number) => boolean;
   /** An open window stops everything */
   isPaused: () => boolean;
   /** The large map stops the city, but the displays go on */
@@ -31,13 +33,18 @@ export class GameLoop {
     const run = (now: number) => {
       // An error in one picture must not stop the game
       try {
-        this.step(now);
+        this.tick(now);
       } catch (error) {
         console.error(error);
       }
       requestAnimationFrame(run);
     };
     requestAnimationFrame(run);
+  }
+
+  /** Called for each refresh of the screen. */
+  tick(now: number): void {
+    if (this.#parts.isDue(now)) this.step(now);
   }
 
   step(now: number): void {

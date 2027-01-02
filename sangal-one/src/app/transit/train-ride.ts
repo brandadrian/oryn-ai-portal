@@ -1,3 +1,4 @@
+import { easeLook } from './ease-look';
 import type { RailContent } from '../../content/schemas/rail';
 import { boardingRefusal, isLastStop, platformSide } from '../../domain/transit/rail-rules';
 import { trackAlong, trackBeside, trackSpot, TRACK_KIND, type Track } from '../../domain/transit/track';
@@ -204,14 +205,14 @@ export class TrainRide {
   }
 
   /** The camera of a ride: above the train or at the front window; in a tunnel always in front */
-  placeView(model: TrainModel, run: Run): void {
+  placeView(model: TrainModel, run: Run, dt: number): void {
     const track = this.#tracks[run.dir];
     if (!track) return;
     const player = this.#player;
     const index = Math.max(0, Math.min(track.count - 1, Math.round(run.s)));
     const isDeep = isInTunnel(track, index);
     const front = this.isInside || isDeep;
-    this.#limitLook(run, front);
+    this.#limitLook(run, front, dt);
     const body = model.cars[0]?.g;
     if (front) this.#placeFront(track, run, index, body?.rotation.x ?? 0);
     else this.#placeAbove(body?.position.y ?? 0);
@@ -221,12 +222,12 @@ export class TrainRide {
   }
 
   /** Looking around is limited at the front window and slowly comes back to the front */
-  #limitLook(run: Run, front: boolean): void {
+  #limitLook(run: Run, front: boolean, dt: number): void {
     const player = this.#player;
     const limit = front ? LOOK_LIMIT_INSIDE : Math.PI;
     player.carLook = Math.max(-limit, Math.min(limit, player.carLook));
     const calm = this.#world.now() - this.#world.lastLook() > CALM_AFTER_LOOK;
-    if (run.v > 1 && calm && front) player.carLook *= 0.96;
+    if (run.v > 1 && calm && front) player.carLook = easeLook(player.carLook, dt);
   }
 
   #placeFront(track: Track, run: Run, index: number, tilt: number): void {

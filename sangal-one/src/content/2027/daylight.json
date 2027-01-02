@@ -1,0 +1,22 @@
+{
+  "active": "summer",
+  "sets": {
+    "summer": {
+      "clear": {
+        "isFilmic": true,
+        "exposure": 1.12,
+        "sky": { "top": "#e6ebf5", "ground": "#d8c8ac", "strength": 1.35 },
+        "sun": { "color": "#ffefd8", "strength": 2.9 },
+        "haze": { "color": "#d9dde2", "density": 0.0017 },
+        "mirrored": { "zenith": "#8ea3bd", "horizon": "#e8e6e1", "ground": "#857b6c", "strength": 0.7 }
+      },
+      "plain": {
+        "isFilmic": false,
+        "exposure": 1,
+        "sky": { "top": "#e3ecff", "ground": "#eadcc6", "strength": 1.65 },
+        "sun": { "color": "#fff0de", "strength": 2.42 },
+        "haze": { "color": "#e7e3dc", "density": 0.0021 }
+      }
+    }
+  }
+}

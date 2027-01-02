@@ -9,6 +9,7 @@ import { drawRailway } from './railway';
 import type { SouthKit } from './south-kit';
 import { paintStreamGround, TILES } from './stream-ground';
 import { drawValleyHall } from './valley-hall';
+import type { CarMaterials } from './materials';
 
 /** Valley station of the Mühleggbahn: hall, funicular, waterfall and brook of the gorge */
 export function setUpMuehlegg(
@@ -16,7 +17,7 @@ export function setUpMuehlegg(
   districts: Districts,
   content: MuehleggContent,
   south: SouthKit,
-): void {
+): CarMaterials {
   setHouseLooks(districts.houseLooks, content.houseLooks);
   const materials = createHallMaterials(tools, south);
   animateWater(materials);
@@ -34,10 +35,11 @@ export function setUpMuehlegg(
     drawValleyHall(site(tile, batch), content);
   });
   districts.onTile('2,3', (tile, _group, batch) => {
-    drawRailway(site(tile, batch), car);
+    drawRailway(site(tile, batch));
   });
   for (const key of TILES)
     districts.onTile(key, (tile, _group, batch) => {
       drawGorge(site(tile, batch), content.stream);
     });
+  return car;
 }

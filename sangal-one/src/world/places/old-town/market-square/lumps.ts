@@ -1,22 +1,17 @@
-import {
-  Color,
-  InstancedMesh,
-  Object3D,
-  Vector3,
-  type BufferGeometry,
-  type Material,
-  type Matrix4,
-} from 'three';
+import { Color, Object3D, Vector3, type BufferGeometry, type Material } from 'three';
 import type { Position } from '../../../../shared/geometry';
 import type { Size } from '../../../building-kit/shape-builder';
+import { joinCopies } from '../../../rendering/merge-meshes';
+import { addMesh, createCopies, type Copy } from '../../../rendering/meshes';
 
-type Copies = [matrix: Matrix4, color: number | string][];
+/** Up to this number of copies, a body is joined with the others of its place */
+const FEW_COPIES = 12;
 /** Turn around the height, tilt to the side and nod forwards */
 export type LumpTurn = readonly [turn: number, tilt?: number, nod?: number];
 
 /** Small parts in their true height, joined per place and body into copies of one mesh */
 export class Lumps {
-  readonly #places = new Map<string, Map<BufferGeometry, Copies>>();
+  readonly #places = new Map<string, Map<BufferGeometry, Copy[]>>();
   readonly #pose = new Object3D();
   readonly #thin: BufferGeometry;
 
@@ -58,18 +53,19 @@ export class Lumps {
   }
 
   addTo(scene: Object3D, material: Material): void {
-    for (const bodies of this.#places.values())
+    const colored = material.clone();
+    colored.vertexColors = true;
+    for (const bodies of this.#places.values()) {
+      const rare = [...bodies].filter(([, copies]) => copies.length <= FEW_COPIES);
+      if (rare.length) addMesh(scene, joinCopies(rare), colored);
       for (const [body, copies] of bodies) {
-        const mesh = new InstancedMesh(body, material, copies.length);
-        const color = new Color();
-        copies.forEach(([matrix, tint], index) => {
-          mesh.setMatrixAt(index, matrix);
-          mesh.setColorAt(index, color.set(tint));
-        });
+        if (copies.length <= FEW_COPIES) continue;
+        const mesh = createCopies(body, material, copies);
         mesh.computeBoundingSphere();
         mesh.castShadow = mesh.receiveShadow = true;
         scene.add(mesh);
       }
+    }
   }
 
   #keep(place: string, body: BufferGeometry, color: number | string): void {
@@ -84,6 +80,6 @@ export class Lumps {
       copies = [];
       bodies.set(body, copies);
     }
-    copies.push([this.#pose.matrix.clone(), color]);
+    copies.push([this.#pose.matrix.clone(), new Color(color).getHex()]);
   }
 }

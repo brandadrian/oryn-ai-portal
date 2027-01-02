@@ -55,6 +55,7 @@ export function addStrip(
 }
 
 /** True or false where the level decides, null leaves it to the houses */
+export const isPlayerBelow = (): boolean => player.isBelow;
 export const levelSolid = (x: number, z: number): boolean | null => player.isSolid(x, z);
 /** Trees, lamps and vehicles on another level are not in the way */
 export const sameLevel = (x: number, z: number): boolean => player.isSameLevel(x, z);

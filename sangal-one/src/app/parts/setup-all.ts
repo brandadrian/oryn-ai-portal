@@ -30,6 +30,7 @@ import * as water from './city/water';
 import * as south from './city/places/south';
 import * as muehlegg from './city/places/muehlegg';
 import * as station from './city/places/station';
+import * as tibits from './city/places/tibits';
 import * as centre from './city/places/centre';
 import * as neumarkt from './city/places/neumarkt';
 import * as stadium from './city/places/stadium';
@@ -48,6 +49,7 @@ import * as busRides from './traffic/bus-rides';
 import * as reactions from './people/reactions';
 import * as districtLife from './traffic/district-life';
 import * as scooters from './traffic/scooters';
+import * as funicular from './traffic/funicular';
 import * as cyclists from './traffic/cyclists';
 import * as railway from './traffic/railway';
 import * as sound from './audio/sound';
@@ -59,8 +61,12 @@ import * as stand from './people/mustard/stand';
 import * as wurstTrudi from './people/mustard/wurst-trudi';
 import * as mustard from './people/mustard/mustard';
 import * as campusPeople from './people/campus-people';
+import * as musicians from './people/musicians';
+import * as glace from './people/glace';
+import * as nature from './city/nature';
 import * as camera from './ui/camera';
 import * as travel from './ui/travel';
+import * as loading from './ui/loading';
 import * as hotspots from './ui/hotspots';
 import * as citymap from './ui/citymap';
 import * as guide from './ui/guide';
@@ -72,6 +78,7 @@ import * as start from './ui/start';
 import * as input from './ui/input';
 import * as quality from './core/quality/quality';
 import * as loop from './core/loop';
+import * as missions from './people/missions';
 import * as calledPeople from './people/called-people';
 import * as footballTraining from './people/football-training';
 import * as eastPlaceTools from './city/old-town/east-place-tools';
@@ -111,6 +118,7 @@ const IN_ORDER = {
   south,
   muehlegg,
   station,
+  tibits,
   centre,
   neumarkt,
   stadium,
@@ -139,8 +147,13 @@ const IN_ORDER = {
   stand,
   mustard,
   campusPeople,
+  musicians,
+  glace,
+  nature,
   camera,
+  funicular,
   travel,
+  loading,
   hotspots,
   citymap,
   guide,
@@ -152,6 +165,7 @@ const IN_ORDER = {
   input,
   quality,
   loop,
+  missions,
   calledPeople,
   footballTraining,
 };
@@ -161,4 +175,5 @@ Object.assign(parts, { ...IN_ORDER, ...WITHOUT_SETUP } satisfies Parts);
 
 export function setupAll(): void {
   for (const part of Object.values(IN_ORDER)) part.setup();
+  loading.finishStart();
 }

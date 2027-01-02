@@ -2,12 +2,15 @@
 # Ältere Fassungen: /versionen/altstadt.html, /versionen/blaue-stunde.html · Aufbau siehe README.md
 # Start:  docker compose up -d   (Traefik im oryn-gateway liest die Labels, dort ist nichts einzutragen)
 # Ausgeliefert wird der gebaute Stand in site/: tools/preview.sh legt die Vorschau an, tools/publish.sh schaltet sie live
+# Fester Name, damit es nie zwei Webserver für dieselbe Adresse gibt
+name: sangalone
 services:
   sangalone:
     image: nginx:alpine
     restart: unless-stopped
     volumes:
       - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
     labels:
       - traefik.enable=true
       - traefik.http.routers.sangalone-oryn.rule=Host(`sangalone.oryn.brandadrian.com`)

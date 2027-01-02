@@ -1,0 +1,22 @@
+[
+  { "name": "marktplatz", "x": -151, "z": -153, "angle": 1.06, "pitch": 0.05 },
+  { "name": "rondelle", "x": -94, "z": -180, "angle": 1.65, "pitch": 0.02 },
+  { "name": "bohl", "x": 10, "z": -195, "angle": -1.2, "pitch": -0.02 },
+  { "name": "multergasse", "x": -100, "z": 12, "angle": -3, "pitch": 0 },
+  { "name": "neumarkt", "x": -474, "z": 311, "angle": 1.5, "pitch": 0 },
+  { "name": "graben", "x": -226, "z": -150, "angle": -1.35, "pitch": 0.08 },
+  { "name": "seeger", "x": -211, "z": -70, "angle": -0.75, "pitch": 0.12 },
+  { "name": "blumenberg", "x": -250, "z": -206, "angle": -0.62, "pitch": -0.02 },
+  { "name": "grabenhalle", "x": -203, "z": -298, "angle": -0.75, "pitch": -0.02 },
+  { "name": "bahnhof", "x": -488, "z": 120, "angle": -1.64, "pitch": 0.05 },
+  { "name": "kloster", "x": 20, "z": 110, "angle": 1.2, "pitch": 0.1 },
+  { "name": "spisergasse", "x": 38, "z": -40, "angle": 1.9, "pitch": 0.05 },
+  { "name": "universität", "x": -163.4, "z": -774.8, "angle": -0.943, "pitch": 0.1 },
+  { "name": "stadion", "x": -5320, "z": 1890, "angle": -0.58, "pitch": 0.1 },
+  { "name": "olma", "x": 480, "z": -800, "angle": -1, "pitch": 0.05 },
+  { "name": "drei weieren", "x": 598, "z": 406, "angle": -3.0, "pitch": 0 },
+  { "name": "st. georgen", "x": 368, "z": 908, "angle": 1.4, "pitch": 0.05 },
+  { "name": "sitterviadukt", "x": -3972, "z": 2551, "angle": 2.73, "pitch": 0.05 },
+  { "name": "kantonsspital", "x": 760, "z": -560, "angle": 0.85, "pitch": 0.1 },
+  { "name": "notkersegg", "x": 1185, "z": -128, "angle": 1.15, "pitch": -0.05 }
+]

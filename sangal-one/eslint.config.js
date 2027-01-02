@@ -38,7 +38,6 @@ export default tseslint.config(
       'no-useless-assignment': 'off',
     },
   },
-  { files: ['**/*.cjs'], languageOptions: { globals: globals.node } },
-  { files: ['tests/browser/**/*.js'], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
+  { files: ['**/*.cjs', 'tests/browser/*.mjs'], languageOptions: { globals: globals.node } },
   prettier,
 );

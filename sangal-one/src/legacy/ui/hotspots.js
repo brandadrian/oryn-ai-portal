@@ -23,7 +23,7 @@ export const HOTSPOTS = {
     ['Mühleggbahn', 'Standseilbahn nach St. Georgen', 38, 254, 48, 262],
     ['Stadtpark', 'Museen, Bäume, Volieren', 330, -300, 390, -370],
     ['St. Georgen', 'Dorfzentrum', 368, 908, 392, 904],
-    ['Sitterviadukt', 'Höchste Bahnbrücke der Schweiz', -4010, 2570, -3928, 2652],
+    ['Sitterviadukt', 'Höchste Bahnbrücke der Schweiz', -3972, 2551, -3928, 2652],
   ],
   Kultur: [
     ['Theater und Tonhalle', 'Museumstrasse', 190, -318, 217, -350],
@@ -38,7 +38,7 @@ export const HOTSPOTS = {
     ['Universität', 'HSG auf dem Rosenberg', -163.4, -774.8, -168.5, -778.5],
     ['Olma', 'Messegelände', 480, -800, 440, -822],
     ['Stadion', 'FC St. Gallen, Winkeln', -5320, 1890, -5372, 1810],
-    ['Espenmoos', 'Altes Stadion', 1500, -1475, 1455, -1500],
+    ['Espenmoos', 'Altes Stadion', 1454, -1475, 1500, -1478],
     ['Kantonsspital', 'Mit Landeplatz der Rega', 760, -560, 811, -605],
     ['Neumarkt', 'Einkaufszentrum', -474, 311, -454, 309.6],
     ['Coop City', 'Am Bohl', -7, -200, -5, -191],

@@ -1,0 +1,41 @@
+import type { Object3D, PerspectiveCamera, WebGLRenderer } from 'three';
+
+/** Names that the test build puts on window, see src/expose-for-tests.js. Only what the tests use. */
+declare global {
+  interface Window {
+    x: number;
+    z: number;
+    a: number;
+    v: number;
+    pitch: number;
+    drive: boolean;
+    keys: Record<string, number>;
+    camDistance: number;
+    ownCar: { x: number; z: number };
+    S: Object3D;
+    C: PerspectiveCamera;
+    R: WebGLRenderer;
+    hero: { group: Object3D };
+    people: { group?: Object3D }[];
+    fleet: { group?: Object3D }[];
+    readonly playerPhone: {
+      readonly screen: { toggle: (isOpen?: boolean) => void; readonly isOpen: boolean };
+      readonly callStep: string | null;
+      readonly visitors: readonly {
+        contact: { id: string };
+        state: string;
+        place: { x: number; z: number };
+      }[];
+    };
+    readonly lastUI: number;
+    readonly starting: boolean;
+    beginGame: () => void;
+    jumpTo: (x: number, z: number, then?: () => void) => void;
+    toggleRide: () => void;
+    placeCamera: (dt: number, hold: boolean) => void;
+    hit: (x: number, z: number) => boolean;
+    blocked: (x: number, z: number) => boolean;
+    solid: (x: number, z: number) => boolean;
+    gc: () => void;
+  }
+}

@@ -124,7 +124,8 @@ function drawHandle(frame: WallFrame, middle: number, width: number): void {
 /** Width in metres that suits a text of this length. */
 const signWidth = (text: string, limit: number): number => Math.min(limit, Math.max(1.2, text.length * 0.34));
 
-function drawLetters(
+/** Letters on the board above the windows */
+export function drawLetters(
   frame: WallFrame,
   sheet: SignSheet,
   { sign, signColor, textColor, font }: Shop,

@@ -7,7 +7,7 @@ Requirement: [FR-119](../software-requirements-specification.md#proposed-fr-119)
 | 1 | Sample: the Tibits house at Bahnhofplatz 1a | 1 | Built and chosen |
 | 2 | Kantonalbank headquarters and the name at the branch in Multergasse | 2 | Built, waits for pictures |
 | 3 | Raiffeisen houses at the Red Square | 3 | Built, waits for pictures |
-| 4 | Neumarkt 1 to 5 | 4 | Next |
+| 4 | Neumarkt 1 to 5 | 4 | Built, waits for pictures |
 
 Photos are only looked at, see the [list](../assets/sources/photo-references.md).
 
@@ -27,6 +27,14 @@ Hand-built fronts in `src/world/places/lounge/`, in place of the measured walls:
 
 Left out: the bank's logo. The house of the seventies does not belong to Raiffeisen and stays as it is.
 
+## Stage 4: Neumarkt
+
+New fronts in `src/world/places/neumarkt/`, with their looks in `src/content/2027/neumarkt.json`. Glass panels with joints, windows behind them, posts and light fins on the towers, shop windows with the goods behind the glass, canopies, a portal at each of the five entrances, louvres, skylights, ventilation and plants on the roofs. Shops, signs and boards stay where they were.
+
+Neumarkt 1 and 2 are pale on the photos, 3 to 5 are blue. Before, all were blue. The lettering on Neumarkt 1 is now dark, as in reality. The survey had joined two walls of Neumarkt 4, so that 32 metres of its north front were missing. The content corrects this.
+
+Left out: the steps up to the entrance of Neumarkt 1 and 2, because the ground is not part of FR-119.
+
 ## Test results
 
 | Stage | Check | Result |
@@ -38,3 +46,5 @@ Left out: the bank's logo. The house of the seventies does not belong to Raiffei
 | 2 | Pictures next to photos, speed and memory | Not run yet, needs the Linux PC |
 | 3 | `npm run check` with `tests/unit/raiffeisen.test.ts` | Passed on 2 January 2027. About 33,600 triangles instead of 46,500 before, 29,700 more only close by |
 | 3 | Pictures next to photos, speed and memory | Not run yet, needs the Linux PC |
+| 4 | `npm run check` with `tests/unit/neumarkt.test.ts` | Passed on 2 January 2027. About 32,500 triangles for all five buildings, 19,300 more only close by |
+| 4 | Pictures next to photos, speed and memory | Not run yet, needs the Linux PC |

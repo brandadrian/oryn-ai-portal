@@ -24,6 +24,9 @@
     "angle": 2.38,
     "pitch": 0.2
   },
+  { "name": "neumarkt 1", "x": -470, "z": 214, "angle": -0.32, "pitch": 0.2 },
+  { "name": "neumarkt 4", "x": -384, "z": 238, "angle": -0.36, "pitch": 0.2 },
+  { "name": "neumarkt 3", "x": -467, "z": 300, "angle": 2.38, "pitch": 0.15 },
   { "name": "bahnhof", "x": -488, "z": 120, "angle": -1.64, "pitch": 0.05 },
   { "name": "kloster", "x": 20, "z": 110, "angle": 1.2, "pitch": 0.1 },
   { "name": "spisergasse", "x": 38, "z": -40, "angle": 1.9, "pitch": 0.05 },

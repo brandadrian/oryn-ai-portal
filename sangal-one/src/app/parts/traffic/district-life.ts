@@ -17,6 +17,7 @@ import {
   drawFurniture,
   type FurnitureLook,
 } from '../../../world/vehicles/street-furniture';
+import { addTileThings } from '../city/street-things';
 import { content } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
@@ -182,6 +183,7 @@ function furnish(tile: FurnishedTile, parent: Group, world: FurnitureWorld, look
   for (const [x, z] of lamps) tile.trunks.push([x, z, LAMP_RADIUS]);
   for (const [, , , circles] of cars) tile.trunks.push(...circles);
   tile.life = { group, lamps, cars };
+  addTileThings(tile, group);
   parent.add(group);
   // The obstacles are collected again, now with these
   districts().near = '';

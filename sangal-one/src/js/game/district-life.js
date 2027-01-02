@@ -21,10 +21,15 @@ const leaving=()=>x< -285||x>165||z< -355||z>194,far=()=>x< -345-170||x>225+170|
 const inNet=p=>p[0]>NET_EDGE[0]&&p[0]<NET_EDGE[1]&&p[1]>NET_EDGE[2]&&p[1]<NET_EDGE[3]
 
 // ---- Strassennetz ----
+// Strassen, auf denen eine Buslinie fährt: dort dürfen Busse auch durch Quartierstrassen und Begegnungszonen
+let busCells=null
+function onBusLine(X,Z){if(!busCells){busCells=new Set;for(let L of busLines)for(let i=1;i<L.x.length;i++){let m=Math.ceil((L.at[i]-L.at[i-1])/3)||1;for(let k=0;k<=m;k++)busCells.add(Math.round((L.x[i-1]+(L.x[i]-L.x[i-1])*k/m)/6)+','+Math.round((L.z[i-1]+(L.z[i]-L.z[i-1])*k/m)/6))}}
+let i=Math.round(X/6),j=Math.round(Z/6);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(busCells.has((i+a)+','+(j+b)))return true
+return false}
 let net=null,building=null,links=[]
 function bendOf(p){let out=new Float32Array(p.length);for(let i=0;i<p.length;i++){let a=Math.max(0,i-2),b=Math.min(p.length-1,i+2);if(i-a<1||b-i<1)continue;out[i]=turned(heading(p[a],p[i]),heading(p[i],p[b]))/(hypot(p[b][0]-p[a][0],p[b][1]-p[a][1])/2||1)}return out}
 // Welche Fahrzeuge passen durch? Lange Wagen scheren in Kurven aus
-function fitting(p,major){let gap=p.map(q=>gapAt(q[0],q[1])),bend=bendOf(p),ok=0
+function fitting(p,major,deck){let gap=p.map(q=>deck?3:gapAt(q[0],q[1])),bend=bendOf(p),ok=0
 for(let t of [VEHICLES.klein,VEHICLES.van,VEHICLES.bus])if((t.bit!=4||major)&&gap.every((g,i)=>g>t.hw+.06+Math.min(.5,bend[i]*t.wb*t.wb/8)&&(t.bit!=4||bend[i]<.2)))ok|=t.bit
 return ok}
 // Arbeitet in kleinen Schritten, damit kein Bild stockt
@@ -34,16 +39,18 @@ let nodes=[],cells=new Map,edges=new Map
 let nodeAt=(X,Z)=>{let i=Math.round(X*2),j=Math.round(Z*2);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(let n of cells.get((i+a)+','+(j+b))||[])if(hypot(n.x-X,n.z-Z)<.08)return n
 let n={x:X,z:Z,id:nodes.length,e:[],rim:false,core:inNet([X,Z])},k=i+','+j;nodes.push(n);if(!cells.has(k))cells.set(k,[]);cells.get(k).push(n);return n}
 for(let key of tilesAround(cx,cz,NET)){let t=districts.tiles.get(key);if(!t?.ground)continue
-for(let [,kind,bridge,one,p] of t.roads){if(!DRIVABLE[kind])continue
+for(let [,kind,bridge,one,p] of t.roads){if(!DRIVABLE[kind]&&kind!='living_street')continue
 for(let i=2;i<p.length;i+=2){let A=nodeAt(t.cx+p[i-2]/100,t.cz+p[i-1]/100),B=nodeAt(t.cx+p[i]/100,t.cz+p[i+1]/100);if(A===B||A.core&&B.core)continue
-if(bridge||hypot((A.x+B.x)/2-cx,(A.z+B.z)/2-cz)>NET){if(!bridge)A.rim=B.rim=true;continue}
+let mx=(A.x+B.x)/2,mz=(A.z+B.z)/2;if(hypot(mx-cx,mz-cz)>NET){A.rim=B.rim=true;continue}
+let bus=[.15,.5,.85].every(k=>onBusLine(A.x+(B.x-A.x)*k,A.z+(B.z-A.z)*k));if(!bus&&!DRIVABLE[kind])continue
+let deck=!!bridge&&(deckTop(mx,mz)??-1e9)-ground(mx,mz)>1
 let k=Math.min(A.id,B.id)+'-'+Math.max(A.id,B.id);if(edges.has(k))continue
-let e={a:A,b:B,kind,one,w:width(kind)/2};edges.set(k,e);A.e.push(e);B.e.push(e)}}yield}
+let e={a:A,b:B,kind,one,deck,bus,w:width(kind)/2};edges.set(k,e);A.e.push(e);B.e.push(e)}}yield}
 // Strassenstücke von Kreuzung zu Kreuzung
-let passes=n=>{if(n.e.length!=2||n.core||n.rim)return false;let [p,q]=n.e;return !p.one&&!q.one||p.one&&q.one&&(p.a===n)!=(q.a===n)},chains=[],used=new Set
+let passes=n=>{if(n.e.length!=2||n.core||n.rim)return false;let [p,q]=n.e;return p.deck==q.deck&&(!p.one&&!q.one||p.one&&q.one&&(p.a===n)!=(q.a===n))},chains=[],used=new Set
 for(let n of nodes)if(!passes(n))for(let e of n.e){if(used.has(e)||e.one&&e.a!==n)continue
-let at=n,p=[[n.x,n.z]],c={one:e.one,lim:9,major:true,w:9,from:n,edges:[]}
-for(;;){used.add(e);c.edges.push(e);at=e.a===at?e.b:e.a;p.push([at.x,at.z]);c.lim=Math.min(c.lim,DRIVABLE[e.kind]);c.w=Math.min(c.w,e.w);if(!MAJOR.has(e.kind))c.major=false;if(!passes(at)||at===n)break;let f=at.e.find(o=>o!==e);if(used.has(f))break;e=f}
+let at=n,p=[[n.x,n.z]],c={one:e.one,deck:e.deck,lim:9,major:true,w:9,from:n,edges:[]}
+for(;;){used.add(e);c.edges.push(e);at=e.a===at?e.b:e.a;p.push([at.x,at.z]);c.lim=Math.min(c.lim,DRIVABLE[e.kind]||6);if(!DRIVABLE[e.kind])c.busOnly=true;c.w=Math.min(c.w,e.w);if(!MAJOR.has(e.kind)&&!e.bus)c.major=false;if(!passes(at)||at===n)break;let f=at.e.find(o=>o!==e);if(used.has(f))break;e=f}
 c.to=at;c.p=p;c.len=p.reduce((s,q,i)=>i?s+hypot(q[0]-p[i-1][0],q[1]-p[i-1][1]):0,0);chains.push(c)}
 yield
 // Sehr kurze Stücke gehören zur Kreuzung, ausser sie sind Teil eines Kreisels
@@ -55,7 +62,7 @@ let mid=smoothPath(resample(c.p),c.round?1:3)
 for(let back of c.one?[false]:[false,true]){let line=back?[...mid].reverse():mid,n=line.length,best=null,want=Math.max(1.35,c.w/2)
 for(let o of c.one?[0,.5,-.5,1,-1]:[want,want-.3,want-.6]){if(!c.one&&o<1)break
 let p=line.map((q,i)=>{let [a,b]=line[Math.max(0,i-1)],[d,e]=line[Math.min(n-1,i+1)],l=hypot(d-a,e-b)||1;return [q[0]-(e-b)/l*o,q[1]+(d-a)/l*o]});if(!c.round)p=smoothPath(p,3)
-let g=Math.min(...p.map(q=>gapAt(q[0],q[1])));if(!best||g>best.g)best={g,p};if(g>1.08)break}
+let g=c.deck?3:Math.min(...p.map(q=>gapAt(q[0],q[1])));if(!best||g>best.g)best={g,p};if(g>1.08)break}
 if(best.g<.9)continue
 let l={p:best.p,c,cut:[0,0],from:back?c.to:c.from,to:back?c.from:c.to};lanes.push(l);join(l.from,[l,0]);join(l.to,[l,1])}yield}
 // Spurenden zurücknehmen, bis sie an der Kreuzung genug Platz zueinander haben
@@ -67,8 +74,8 @@ if(round<(n<26?4:7)||ends.some(([o,u])=>{if(o.c===l.c)return false;let m=o.p.len
 if(!trim.length)break;for(let [l,w] of trim)l.cut[w]++}yield}
 // Jede Spur in Abschnitte teilen, jeder mit eigenem Tempo je nach Kurve
 let out=[]
-for(let l of lanes){let p=l.p.slice(l.cut[0],l.p.length-l.cut[1]),bend=bendOf(p),n=p.length-1,k=Math.max(1,Math.floor(n/22)),ok=fitting(p,l.c.major),last=null,end=find(l.to)
-for(let i=0;i<k;i++){let a=Math.round(n*i/k),b=Math.round(n*(i+1)/k),turn=Math.max(...bend.slice(a,b+1)),s=makeSeg(p.slice(a,b+1),{lane:true,lim:Math.max(3,Math.min(l.c.lim,Math.sqrt(2.2/Math.max(turn,.01)))),turn,exit:false});s.ok=ok;if(last)last.to=[s];else l.first=s;last=s;out.push(s)}
+for(let l of lanes){let p=l.p.slice(l.cut[0],l.p.length-l.cut[1]),bend=bendOf(p),n=p.length-1,k=Math.max(1,Math.floor(n/22)),ok=fitting(p,l.c.major,l.c.deck)&(l.c.busOnly?4:7),last=null,end=find(l.to)
+for(let i=0;i<k;i++){let a=Math.round(n*i/k),b=Math.round(n*(i+1)/k),turn=Math.max(...bend.slice(a,b+1)),s=makeSeg(p.slice(a,b+1),{lane:true,lim:Math.max(3,Math.min(l.c.lim,Math.sqrt(2.2/Math.max(turn,.01)))),turn,exit:false});s.ok=ok;s.deck=l.c.deck;if(last)last.to=[s];else l.first=s;last=s;out.push(s)}
 last.exit=end.rim||end.core;l.last=last;l.p=p;yield}
 yield
 // Verbindungen über die Kreuzung, nur auf der Fahrbahn

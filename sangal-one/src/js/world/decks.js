@@ -60,7 +60,7 @@ let y=levelPick(x,z,levelY??ground(x,z));levelOn=y===null?null:levelHit;levelY=y
 let deep=!!levelOn?.ring;if(deep!=levelDeep||deep){levelDeep=deep;for(let o of coreParts)o.visible=coreShown&&!deep;for(let t of districts.tiles.values())if(t.group)t.group.visible=!deep||tileDistance(t,x,z)<30}}
 // Räder eines Fahrzeugs: ve.y wird mitgeführt, nach einem Sprung gilt der Boden
 function wheelHeight(ve,X,Z){return levelPick(X,Z,ve.y,1)??ve.y}
-function trackVehicle(ve){if(ve===ride)ve.y=feet();else{if(ve.y==null||hypot(ve.x-ve.lx,ve.z-ve.lz)>12)ve.y=ground(ve.x,ve.z);ve.y=levelPick(ve.x,ve.z,ve.y)??ve.y}ve.lx=ve.x;ve.lz=ve.z}
+function trackVehicle(ve){if(ve===ride)ve.y=feet();else{if(ve.y==null||hypot(ve.x-ve.lx,ve.z-ve.lz)>12)ve.y=ve.ai?.path[0]?.deck?deckTop(ve.x,ve.z)??ground(ve.x,ve.z):ground(ve.x,ve.z);ve.y=levelPick(ve.x,ve.z,ve.y)??ve.y}ve.lx=ve.x;ve.lz=ve.z}
 // Brücke an dieser Stelle, für Verkehr und Passanten: Höhe der obersten Fahrbahn, sonst der Boden
 function deckTop(X,Z){return levelPick(X,Z,1e4)}
 

@@ -111,7 +111,7 @@ return true}
 function seenCar(X,Z,A,hl){return seen(X,Z)||seen(X+sin(A)*hl,Z-cos(A)*hl,1.5)||seen(X-sin(A)*hl,Z+cos(A)*hl,1.5)}
 // An einer freien Stelle nahe der Spielfigur einsetzen, ausser Sicht (anfangs und nach einem Sprung auch sichtbar)
 function enterTraffic(ve,open){
-if(ve===ride)return false
+if(ve===ride||!segs.length)return false // ohne Strassen ringsum, etwa im Wald
 let t=ve.type
 for(let n=0;n<24;n++){let s=segs[Math.floor(Math.random()*segs.length)];if(!s.lane||!(s.ok&t.bit)||s.len<t.hl*2+6)continue
 let d=t.hl+2+Math.random()*(s.len-t.hl*2-4);onPath([s],d);let X=px_,Z=pz_,l=hypot(X-x,Z-z);if(l<RING[0]||l>RING[1])continue

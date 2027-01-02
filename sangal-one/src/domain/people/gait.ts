@@ -138,7 +138,7 @@ function liePose(seconds: number, own: number): Pose {
 /** Upright on a towel, the legs in front, the hands on the ground behind. */
 function loungePose(seconds: number, own: number): Pose {
   const hasKneesUp = own % 4 < 2;
-  const limb = (bent: number) => leg(-1.5 - 0.45 * bent, 0.1 + 1.05 * bent, 0.42, -0.05);
+  const limb = (bent: number) => leg(-1.53 - 0.42 * bent, 0.02 + 1.05 * bent, 0.42, -0.05);
   return {
     left: limb(hasKneesUp ? 1 : 0),
     right: limb(hasKneesUp ? 0.8 : 0.1),

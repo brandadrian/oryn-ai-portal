@@ -9,11 +9,11 @@ import {
   type Ground,
   type Seated,
 } from '../../domain/people/place-crowd';
-import { planPond, type PondGround, type PondPlace } from '../../domain/people/pond-crowd';
+import { planPond, type PondGround, type PondPlace, type Resting } from '../../domain/people/pond-crowd';
 import { createRandom } from '../../shared/random';
 import { createBench, createGlass } from '../../world/people/bench';
 import type { PasserShapes } from '../../world/people/passer-shapes';
-import { createTowels } from '../../world/people/towels';
+import { createTowels, type Towel } from '../../world/people/towels';
 import { spawnPasser, type CityPasser } from './passers';
 
 /** A place is filled and its benches are shown up to this distance */
@@ -25,6 +25,7 @@ const NO_STEP_M = 0.001;
 const POND_VIEW_M = 90;
 const SWIM_SPEED = 0.55;
 const TOWEL_LIFT_M = 0.05;
+const HALF_TOWEL_M = 0.9;
 
 export type Place = BusyPlace & { pc: number; phone: number; glass?: boolean } & Partial<
     Pick<PondPlace, 'bathing'>
@@ -112,13 +113,20 @@ export class PlaceCrowds {
       });
     for (const spot of plan.floating)
       Object.assign(this.#stand(spot, random, look), inWater, { posture: 'floats' });
-    for (const spot of plan.resting)
-      Object.assign(this.#stand(spot, random, look), { posture: spot.posture, showDistance: POND_VIEW_M });
-    const towels = createTowels(
-      plan.resting.map(({ x, z, angle }) => ({ x, y: this.world.groundAt(x, z) + TOWEL_LIFT_M, z, angle })),
-    );
-    this.scene.add(towels);
-    return { towels, number: plan.swims.length + plan.floating.length + plan.resting.length };
+    const towels = plan.resting.map((spot) => this.#rest(spot, random, look));
+    const lying = createTowels(towels);
+    this.scene.add(lying);
+    return { towels: lying, number: plan.swims.length + plan.floating.length + plan.resting.length };
+  }
+
+  /** Somebody on a towel, which lies on the ground as it falls */
+  #rest(spot: Resting, random: () => number, look: Partial<Path>): Towel {
+    const { x, z, angle, posture } = spot;
+    const [dx, dz] = [Math.sin(angle) * HALF_TOWEL_M, Math.cos(angle) * HALF_TOWEL_M];
+    const fall = this.world.groundAt(x - dx, z - dz) - this.world.groundAt(x + dx, z + dz);
+    const slope = Math.atan2(fall, 2 * HALF_TOWEL_M);
+    Object.assign(this.#stand(spot, random, look), { posture, slope, showDistance: POND_VIEW_M });
+    return { x, y: this.world.groundAt(x, z) + TOWEL_LIFT_M, z, angle, slope };
   }
 
   #add(path: Path, random: () => number): CityPasser {

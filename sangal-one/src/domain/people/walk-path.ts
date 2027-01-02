@@ -25,6 +25,8 @@ export interface PathWalker {
   posture?: BathingPosture;
   /** Height of the water, for those who swim or stand in it */
   waterLevel?: number;
+  /** Angle by which the ground falls from the head to the feet of somebody on a towel */
+  slope?: number;
   /** Is seen from farther away than people in the streets, in metres */
   showDistance?: number;
   /** Stands with a glass in the right hand, as in front of a bar */

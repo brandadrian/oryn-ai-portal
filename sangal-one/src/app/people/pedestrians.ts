@@ -150,7 +150,7 @@ export class PedestrianWalker {
   ): void {
     const heading = Math.atan2(person.U - person.X, person.V - person.Z) + (path.phase > 1 ? Math.PI : 0);
     const ground = person.waterLevel ?? this.#world.groundAt(spot.x, spot.z);
-    const { x, y, z, tilt, turn } = placeBather(posture, spot, heading, ground);
+    const { x, y, z, tilt, turn } = placeBather(posture, spot, heading, ground, person.slope);
     person.group.position.set(x, y, z);
     person.group.rotation.set(tilt, turn, 0);
     takePose(person.limbs, bathingPose(posture, seconds, person.group.userData?.look?.number ?? 0));

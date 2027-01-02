@@ -12,13 +12,16 @@ const RAFT_M = 4.5;
 /** Towels lie this far from the water */
 const LAWN_FROM_M = 2.5;
 const LAWN_TO_M = 24;
-/** Somebody who lies does not reach over an edge: the ground differs less than this over the body */
-const HALF_BODY_M = 0.9;
-const LEVEL_M = 0.24;
+/** Ground for a towel: even, not steep, and only falling along the towel */
+const HALF_TOWEL_M = 0.9;
+const UNEVEN_M = 0.07;
+const STEEPEST_M = 0.55;
+const ASKEW_M = 0.16;
 
 export interface PondWorld {
   tileAt: (x: number, z: number) => TileView | undefined;
-  isOnDeck: (x: number, z: number) => boolean;
+  /** A jetty, the ducks or the kiosk are here */
+  isTaken: (x: number, z: number) => boolean;
   isFree: (x: number, z: number) => boolean;
   groundAt: (x: number, z: number) => number;
 }
@@ -27,7 +30,7 @@ const AROUND = [-1, 0, 1];
 
 export function pondGround(
   { x, z, radius }: Place,
-  { tileAt, isOnDeck, isFree, groundAt }: PondWorld,
+  { tileAt, isTaken, isFree, groundAt }: PondWorld,
 ): (PondGround & { level: number }) | null {
   const near = AROUND.flatMap((i) => AROUND.map((j) => tileAt(x + i * radius, z + j * radius)));
   const tiles = [...new Set(near.filter((tile) => tile !== undefined))];
@@ -43,17 +46,23 @@ export function pondGround(
   const isInside = (atX: number, atZ: number) =>
     AROUND.every((i) => AROUND.every((j) => isWet(atX + i * SHORE_M, atZ + j * SHORE_M)));
   const isOnPath = pathTest(tiles, { x, z }, radius + LAWN_TO_M);
-  const isLevel = (atX: number, atZ: number) => {
-    const heights = AROUND.flatMap((i) =>
-      AROUND.map((j) => groundAt(atX + i * HALF_BODY_M, atZ + j * HALF_BODY_M)),
+  const canLieAt = (atX: number, atZ: number, angle: number) => {
+    const [dx, dz] = [Math.sin(angle) * HALF_TOWEL_M, Math.cos(angle) * HALF_TOWEL_M];
+    const middle = groundAt(atX, atZ);
+    const [feet, head] = [groundAt(atX + dx, atZ + dz), groundAt(atX - dx, atZ - dz)];
+    const [left, right] = [groundAt(atX + dz, atZ - dx), groundAt(atX - dz, atZ + dx)];
+    return (
+      Math.abs((feet + head) / 2 - middle) < UNEVEN_M &&
+      Math.abs((left + right) / 2 - middle) < UNEVEN_M &&
+      Math.abs(head - feet) < STEEPEST_M &&
+      Math.abs(left - right) < ASKEW_M
     );
-    return Math.max(...heights) - Math.min(...heights) < LEVEL_M;
   };
   return {
     level: shore.level,
     isOpen: (atX, atZ) =>
       isInside(atX, atZ) &&
-      !isOnDeck(atX, atZ) &&
+      !isTaken(atX, atZ) &&
       rafts.every(([raftX, raftZ]) => Math.hypot(raftX - atX, raftZ - atZ) > RAFT_M),
     lawnTo: (atX, atZ) => {
       const edge = findShore(pond, atX, atZ, LAWN_TO_M);
@@ -63,9 +72,11 @@ export function pondGround(
         !isWet(atX, atZ) &&
         lawns.some((ring) => isInRing(ring, atX, atZ)) &&
         !isOnPath(atX, atZ) &&
-        isFree(atX, atZ) &&
-        isLevel(atX, atZ);
-      return canLie ? Math.atan2(edge.x - atX, edge.z - atZ) : null;
+        !isTaken(atX, atZ) &&
+        isFree(atX, atZ);
+      if (!canLie) return null;
+      const angle = Math.atan2(edge.x - atX, edge.z - atZ);
+      return canLieAt(atX, atZ, angle) ? angle : null;
     },
   };
 }

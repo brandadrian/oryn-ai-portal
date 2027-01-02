@@ -16,7 +16,9 @@ function findMissingModels(file: string, { models, looks, people }: ModelsConten
   const unknown = looks
     .filter(({ model }) => !models.some(({ id }) => id === model))
     .map(({ id, model }) => `${file}: look ${id} names the unknown model ${model}`);
-  const unnamed = Object.values(people?.looks ?? {})
+  const { bathers, ...dressed } = people?.looks ?? {};
+  const unnamed = [dressed, bathers ?? {}]
+    .flatMap((looksOf) => Object.values(looksOf))
     .flat()
     .filter((wanted) => !looks.some(({ id }) => id === wanted))
     .map((wanted) => `${file}: people names the unknown look ${wanted}`);

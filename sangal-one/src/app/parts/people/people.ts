@@ -103,6 +103,20 @@ function freeAround(streets: readonly Carriageway[], { x, z, radius }: Place) {
 /** No piece of a street is longer than this, in metres */
 const LONGEST_STREET_PIECE_M = 400;
 
+/** Bathers keep away from the ducks and from the counter of the kiosk */
+const DUCKS_MORE_M = 2;
+const KIOSK_M = 6;
+
+function isKeptFree(x: number, z: number): boolean {
+  const { areas, kiosk } = content.dreiweieren;
+  const isWithin = ([atX, atZ]: readonly [number, number], radius: number) =>
+    Math.hypot(atX - x, atZ - z) < radius;
+  return (
+    isWithin(kiosk.at, KIOSK_M) ||
+    areas.some(({ animals }) => animals.some(({ at, radius }) => isWithin(at, radius + DUCKS_MORE_M)))
+  );
+}
+
 function createPlaces(scene: Parameters<typeof spawnGroups>[1]): PlaceCrowds {
   let streets: Carriageway[] | null = null;
   const { places: list, passerGroups } = content.people;
@@ -121,7 +135,7 @@ function createPlaces(scene: Parameters<typeof spawnGroups>[1]): PlaceCrowds {
           const tile = parts.districts.districts.tileAt(x, z);
           return tile && 'group' in tile ? tile : undefined;
         },
-        isOnDeck: parts.water.isOnDeck,
+        isTaken: (x, z) => parts.water.isOnDeck(x, z) || isKeptFree(x, z),
         isFree: (x, z) => parts.traffic.gapAt(x, z) >= ROOM_M,
         groundAt: (x, z) => game.ground(x, z),
       }),

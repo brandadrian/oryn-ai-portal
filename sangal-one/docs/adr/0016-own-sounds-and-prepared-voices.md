@@ -1,7 +1,7 @@
 # 0016 - Own sounds and prepared voices
 
 ## Status
-Accepted
+Accepted, replaced for ambient noises by [ADR 0022](0022-recorded-ambient-sounds.md)
 
 ## Date
 2027-01-02

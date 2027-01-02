@@ -154,6 +154,9 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-090"></a>FR-090 | Rega flight with Pipo | The player calls the Rega by phone or starts it at Kantonsspital, flies it over the city and takes Pipo along, also as a mission. Checks: [details](#proposed-fr-090). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01, UC-10 |
 | <a id="fr-092"></a>FR-092 | Loading screen at the start place | After the choice of the start place, a loading screen with a picture of the place, real progress and a St. Gallen saying stays until the surroundings are built. Checks: [detail](#proposed-fr-092). | Should | S-01 | UC-01 |
 | <a id="fr-093"></a>FR-093 | Swimming and wading | Where there is water, the figure swims if it is deep and wades if it is shallow. Nobody can drown. Extends FR-078 to all waters, in both years. Checks: [detail](#proposed-fr-093). | Should | S-01 | UC-01 |
+| <a id="fr-094"></a>FR-094 | Natural ambient sounds | City and vehicles sound natural through recordings that fit the place, the distance and the speed. Checks: [detail](#proposed-fr-094). | Should | S-01 | UC-01, UC-02 |
+| <a id="fr-096"></a>FR-096 | More ambient sounds | Footsteps that fit the ground, echo in narrow places and typical sounds of St. Gallen add to [FR-094](#proposed-fr-094). Checks: [detail](#proposed-fr-096). | Could | S-01 | UC-01 |
+| <a id="fr-095"></a>FR-095 | Fast first load | At the first visit a loading screen is visible at once and the player can walk sooner, on PC and phone. Checks: [detail](#proposed-fr-095). | Should | S-02 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -538,7 +541,7 @@ flowchart LR
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 1 | After «Los gehts» a loading screen covers the game until everything within the view range of the quality level around the start place is built. The player cannot move behind it. | Browser test on PC and phone: no new part of the city appears after it closes, as long as the player stands |
+| 1 | After «Los gehts» a loading screen covers the game until everything within 150 m of the start place is built, the rest comes in the background ([FR-095](#proposed-fr-095) point 8). The player cannot move behind it. | Browser test on PC and phone: no new part of the city appears within 150 m after it closes |
 | 2 | If everything is already built, the game opens at once. There is no minimum time and no artificial wait. | Browser test: choose, wait, start |
 | 3 | The screen shows a picture of the start place taken from the game, its name, a progress bar and one saying. There is one picture per start place, at most 150 KB each. | Browser test at all six places, size check |
 | 4 | The progress is real: finished parts of all needed parts. It never goes back. | Unit test, browser test with a slow connection |
@@ -581,6 +584,76 @@ flowchart LR
 | 10 | The movement uses the skeleton of the people ([FR-089](#proposed-fr-089), point 10, [pull request 41](https://github.com/brandadrian/oryn-ai-portal/pull/41)). Until it exists, the simple figure moves its arms, and the change to the skeleton needs no new rules. | Review, picture |
 | 11 | The rules are the same in 2027 and 1910. The waters and their depth belong to one year each ([NFR-013](#nfr-013)). | Test of the years |
 
+### <a id="proposed-fr-094"></a>FR-094 Natural ambient sounds
+
+Status: **Confirmed** by Adrian on 2 January 2027, 2027 first, 1910 later. The recordings come from Adrian later ([O-07, O-08](#assumptions-and-open-issues)), until then the generated sounds stay.
+
+Why: Adrian asked on 2 January 2027 for more natural surroundings, cars too, with recordings from free sources. Candidates: [ambient-sounds.md](assets/sources/ambient-sounds.md). Decision: [ADR 0022](adr/0022-recorded-ambient-sounds.md). Once confirmed, the noises of [FR-067](#fr-067) may be recordings too, chants, songs and music stay generated.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Recordings are heard for: car outside and inside, bus, train, footsteps, voices, church bells, birds, wind and water. Where no good recording exists, the generated sound stays. | Adrian listens at each |
+| 2 | Each place has its own mix (for example old town, Marktplatz, park, station, water). Moving changes it smoothly. A sound with a source gets quieter with distance. | Walk through five places, unit test of the mix |
+| 3 | Loops have no click or gap. Nobody notices a repetition within two minutes at one place. | Adrian listens, unit test of the random order |
+| 4 | The engine follows the speed in at least three steps (idle, slow, fast) without a jump. Inside and outside sound different. | Drive from standing to top speed |
+| 5 | Ambient sound stays far quieter than the other sounds ([FR-026](#fr-026)) and follows the volume «city» in the settings. The radio is unchanged. | Measured level, Adrian listens |
+| 6 | The sounds do not delay the start ([NFR-003](#nfr-003)): they load after the player can walk and only when needed. Together at most 6 MB per year. Decoded at most 40 MB of memory. | Size check in the build, `tools/test.sh memory` |
+| 7 | They play on PC and on an iPhone, after the first touch. A file that fails to load does not stop the game. | Browser test with a missing file, Adrian's iPhone |
+| 8 | 2027 and 1910 have their own files and entries. In 1910 no car, electric train or modern voice is heard ([NFR-013](#nfr-013)). | `tools/test.sh years`, Adrian listens |
+| 9 | A new sound needs only a file and an entry with a short guide ([NFR-014](#nfr-014)). | Add one sound by the guide |
+| 10 | Every file is CC0, public domain, CC BY or Adrian's own, is listed with source, author, licence and changes, CC BY authors are named in the game, and nothing is loaded from other servers ([NFR-005](#nfr-005), [NFR-008](#nfr-008)). | Test that every file has an entry |
+
+### <a id="proposed-fr-096"></a>FR-096 More ambient sounds
+
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-011](plan/plan-011-ambient-sounds.md).
+
+Why: Adrian downloaded more recordings on 2 January 2027. Candidates and licences: [ambient-sounds.md](assets/sources/ambient-sounds.md#more-candidates-fr-096). The rules of [FR-094](#proposed-fr-094) apply too (size, licence, volume, years). 2027 first.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Footsteps sound different on cobblestones, asphalt, gravel and grass. | Walk over each |
+| 2 | In underpasses and narrow lanes, steps and voices echo, on open squares they do not. | Walk from Marktplatz into an underpass |
+| 3 | Sausages sizzle at Wurst-Trudi's stand and get louder when coming closer. | Walk to the stand |
+| 4 | The funicular is heard near the valley station of the Mühleggbahn. Riding it is not part of this requirement. | Walk there |
+| 5 | Near the stadium a crowd is heard from far away, louder on match day. No real chants ([FR-067](#fr-067)). | Walk to the stadium |
+| 6 | Music from Grabenhalle and Südbar is muffled and gets clear at the door. The music is generated in the game. | Walk to both doors |
+| 7 | An own voice announces the next stop in the bus ([ADR 0016](adr/0016-own-sounds-and-prepared-voices.md)). | Ride two stops |
+| 8 | Pipo is heard singing two lanes away, with an own song and voice. | Come near Pipo |
+| 9 | Someone grumbles quietly when the player passes with mustard, at most once a minute. | Buy mustard and walk |
+| 10 | Rain on the car roof and the moods of morning, evening and night (birds, bar, crickets) come only once the game has rain and times of day. Today it has neither. | With that later requirement |
+### <a id="proposed-fr-095"></a>FR-095 Fast first load
+
+Status: **Confirmed** by Adrian on 2 January 2027, with the change to FR-092 and the goals. Server settings are changed for the preview first, live only after Adrian's yes.
+
+Why: the first load of the live address takes too long for Adrian, on PC and on the phone.
+
+**Measured** on 2 January 2027:
+
+| What | Value |
+|---|---|
+| Live address, Mac with M2 Pro, first visit | «Los gehts» ready after 5.8 s, 14.4 MB |
+| Live address, same Mac, everything in the browser cache | Nothing is downloaded, but the browser is still busy for about 2.5 to 3 s, most of it in one block of 1.8 s |
+| Live server | Sends no compression and no cache rule, also not the one in `nginx.conf` |
+| Largest part | Pictures: 6.7 MB. As WebP with quality 80: 1.9 MB |
+| Code, city data and first tiles | About 5.9 MB, about 2.4 MB with gzip |
+| Download of 14.4 MB, calculated | 2.3 s at 50 Mbit/s, 5.8 s at 20 Mbit/s |
+| What is seen while waiting | Only the title. The start screen appears when code, data and city are ready |
+| Expensive computing at the start | Finding all walkable places, grain of the painted textures, preparing shaders and textures for the graphics card |
+
+Not measured: a real phone and Adrian's Windows PC. A test with an emulated phone had no graphics card, so its times are not usable.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Within 1 second after opening the page a loading screen with a progress bar and a saying is visible. It is part of `index.html` and needs no other file. It goes over into the start screen and has the look of [FR-092](#proposed-fr-092). | Browser test with limited connection |
+| 2 | The progress is real (downloaded and built parts), never goes back, and an error offers «Nomol probiere». | Unit test, browser test with blocked files |
+| 3 | First visit, «Los gehts» pressed at once: the player can walk after at most 5 seconds on a PC with 50 Mbit/s and at most 10 seconds on the iPhone 15 Pro with 20 Mbit/s. This sharpens [NFR-003](#nfr-003). The times are goals that still have to be proven. | Browser test for the download, Adrian times phone and PC |
+| 4 | Up to walking at most 7 MB are downloaded. | Browser test |
+| 5 | Pictures are WebP and look the same. | Pictures side by side, Adrian looks |
+| 6 | The server compresses code, data and tiles. | `curl` on the live address |
+| 7 | At the second visit unchanged files are not downloaded again, and a new version is there at once. | Browser test, check after publishing |
+| 8 | At the first visit the game opens when the surroundings within 150 m of the start place are built. The rest of the city comes in the background and may appear in the distance. The same applies to [FR-092](#proposed-fr-092) point 1. | Browser test |
+| 9 | Computing that is not needed to start (walkable places, painted textures) happens later or in a worker, without visible stutter. | Start time before and after, `tools/test.sh speed` |
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |
@@ -593,4 +666,6 @@ flowchart LR
 | O-03 | Should real brand names and logos stay in the public game? Proposal: replace them with invented names. | FR-016, NFR-005 | S-01 | Decided by Adrian on 2 January 2027: real names stay, the game is only for himself. The address and the repository are public, a password was offered |
 | O-04 | Usage rights for the city map of 1911. | FR-010 | S-03 | Open |
 | O-05 | Adrian sends a recording of Saba's grumble as a model. May it be stored in the public repository? | FR-049 | S-01 | Open |
-| O-06 | How do the students from Germany look? | FR-074 | S-01 | Open, before they are built |
+| O-08 | Download the chosen originals from Freesound (needs an account), see the [list](assets/sources/ambient-sounds.md#to-download). | FR-094 | S-01 | Open, Adrian does it later |
+| O-07 | Record the bells of the abbey and a VBSG bus with the phone. | FR-094 | S-01 | Open, Adrian does it later |
+| O-06 | How do the students from Germany look? | FR-074 | S-01 | Decided by Adrian on 2 January 2027: boat shoes, polo shirt, pullover over the shoulders, sunglasses, see [characters.md](characters.md#students-from-germany) |

@@ -29,6 +29,10 @@ flowchart LR
 
 Files are below `src/js/events/`.
 
+## Sample first
+
+One stall and a few figures of the first event, before the event and the others are built. Adrian confirms the look in the preview ([rule](README.md#sample-first)).
+
 ## Stages
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |

@@ -18,6 +18,9 @@ export const buses = z.strictObject({
   ),
   texts: z.strictObject({
     service: text,
+    /** On a departure board: a departure at once, and a board without any */
+    boardNow: text,
+    boardEmpty: text,
     nextStop: text,
     atStop: text,
     terminus: text,

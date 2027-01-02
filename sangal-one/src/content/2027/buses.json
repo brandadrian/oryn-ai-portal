@@ -943,6 +943,8 @@
     }
   ],
   "texts": {
+    "boardNow": "jetzt",
+    "boardEmpty": "Zurzeit kein Kurs",
     "service": "Dienstfahrt, kein Halt",
     "nextStop": "Nächster Halt: {stop}",
     "atStop": "Haltestelle {stop}",

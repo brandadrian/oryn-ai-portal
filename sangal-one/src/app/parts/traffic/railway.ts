@@ -14,13 +14,15 @@ import { releaseTraffic } from '../../../domain/traffic/path';
 import type { Ai } from '../../../domain/traffic/traffic-world';
 import { rectDistance, type Placed, type VehicleType } from '../../../domain/traffic/vehicle';
 import { createRailNetwork, type RailNetwork } from '../../../domain/transit/rail-network';
-import { isTrainComing } from '../../../domain/transit/rail-rules';
+import { isTrainComing, platformSide } from '../../../domain/transit/rail-rules';
 import type { Schedule } from '../../../domain/transit/timetable';
-import { trackSpot } from '../../../domain/transit/track';
+import { trackAlong, trackBeside, trackSpot } from '../../../domain/transit/track';
 import { cellKey } from '../../../domain/transit/track-pairs';
 import { outsideHill, tilesAroundRoadbed } from '../../../domain/transit/track-tiles';
 import { isInOutline } from '../../../shared/geometry';
 import { createRailScene } from '../../../world/transit/create-scene';
+import { createLiveBoard } from '../../../world/transit/live-board';
+import { createStopBoard } from '../../../world/transit/stop-board';
 import { PlatformDrawer } from '../../../world/transit/platform-mesh';
 import { createRailMaterials } from '../../../world/transit/rail-materials';
 import type { RailScene, RailWorld } from '../../../world/transit/rail-scene';
@@ -36,6 +38,7 @@ import type { ModelRun } from '../../../world/vehicles/train-types';
 import { content } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
+import { startDepartureBoards } from './departure-boards';
 
 /** For the traffic a piece of a train is a vehicle like a bus. Its length is that of the piece */
 const TRAIN_TYPE: Omit<VehicleType, 'len' | 'hl'> = {
@@ -60,6 +63,8 @@ const TRAIN_TYPE: Omit<VehicleType, 'len' | 'hl'> = {
 };
 /** Marks a train as driven, so that the traffic leaves it alone */
 const DRIVER: Partial<Ai> = { path: [], hold: [], stuck: 0, wait: 0, from: 0, to: 0, at: 0, back: 0, rub: 0 };
+const STATION_STOP = 'St. Gallen';
+const BOARD_FROM_TRACK_M = 3.4;
 /** Trains get a model within this distance, but not farther than the tiles are loaded */
 const NEAR_M = 420;
 const LEAVES_AWAY = { inside: 1, outside: 16 } as const;
@@ -281,6 +286,21 @@ function addTrackTo(scene: RailScene, tileAt: (x: number, z: number) => string):
   parts.districts.coreParts.push(core);
 }
 
+/** The board of the Appenzeller Bahn beside its stop at the station */
+function addStationBoard(): void {
+  const track = net.tracks[0];
+  const stop = net.stops.find(({ name }) => name === STATION_STOP);
+  if (!track || !stop) return;
+  const index = stop.at[0] ?? 0;
+  const side = platformSide(content.rail.service, STATION_STOP, 0);
+  const [x, y, z] = trackBeside(track, index, side * BOARD_FROM_TRACK_M);
+  const [east, south] = trackAlong(track, index);
+  const board = createLiveBoard('St. Gallen Bahnhof', { train: STATION_STOP });
+  const heading = Math.atan2(east, south) + Math.PI / 2;
+  parts.renderer.S.add(createStopBoard({ x, y, z, heading }, board.material));
+  (parts.trees.collisions as [number, number, number][]).push([x, z, 0.15]);
+}
+
 export function setup(): void {
   const isInTown = (x: number, z: number): boolean => parts.districts.inCore(x, z);
   net = createRailNetwork(content.rail, { isInTown, groundAt });
@@ -293,6 +313,8 @@ export function setup(): void {
   const tileAt = (x: number, z: number) => (isInTown(x, z) ? 'core' : parts.districts.tileKey(x, z));
   const scene = createRailScene(net, content.rail, createWorld(), tileAt);
   addTrackTo(scene, tileAt);
+  addStationBoard();
+  startDepartureBoards(trains, net.schedule);
   // Seen only on the way through the tunnel
   tunnelTube = createTunnelTube(scene);
   parts.renderer.S.add(tunnelTube);

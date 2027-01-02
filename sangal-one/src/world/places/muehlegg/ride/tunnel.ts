@@ -13,6 +13,7 @@ import {
 } from 'three';
 import type { Random } from '../../../../shared/random';
 import { addGrain, paintTexture } from '../../../rendering/canvas-texture';
+import { mergeMeshes } from '../../../rendering/merge-meshes';
 
 const RADIUS = 2.4;
 /** The middle of the tube above the floor of the car */
@@ -117,7 +118,10 @@ export function createRideTunnel(
   group.add(
     new Mesh(tube, new MeshBasicMaterial({ map: rock, side: BackSide, vertexColors: true, fog: false })),
   );
-  layTrack(group, way, [from, to]);
+  const track = new Group();
+  layTrack(track, way, [from, to]);
+  mergeMeshes(track);
+  group.add(track);
 
   return {
     group,

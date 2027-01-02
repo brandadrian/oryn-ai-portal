@@ -9,6 +9,7 @@ import {
   type Object3D,
 } from 'three';
 import { createSurface } from '../../../rendering/materials';
+import { mergeMeshes } from '../../../rendering/merge-meshes';
 import type { CarMaterials } from '../materials';
 
 const LENGTH = 5.4;
@@ -34,25 +35,25 @@ const add: Add = (size, at, material, parent) => {
   return mesh;
 };
 
-/** Doors at both ends, two leaves that slide apart */
+/** Doors at both ends, two leaves that slide apart. The leaves of one side move together */
 function createDoors(group: Group, red: Material, dark: Material, glass: Material) {
-  const leaves: { mesh: Group; side: number }[] = [];
-  for (const z of [-END, END]) {
-    add([2 * HALF_WIDTH, EAVE - 2.1, 0.08], [0, (EAVE + 2.1) / 2, z], red, group);
-    for (const side of [-1, 1]) {
+  const leaves = [-1, 1].map((side) => {
+    const leaf = new Group();
+    for (const z of [-END, END]) {
       const post = (HALF_WIDTH - DOOR_W) / 2;
       add([0.1, EAVE, 0.1], [side * (HALF_WIDTH - 0.05), EAVE / 2, z], red, group);
       add([post * 2, 1.9, 0.04], [side * (DOOR_W + post), 1.0, z], glass, group);
-      const leaf = new Group();
-      add([DOOR_W - 0.02, 2.0, 0.04], [0, 1.02, 0], glass, leaf);
+      add([DOOR_W - 0.02, 2.0, 0.04], [0, 1.02, z], glass, leaf);
       for (const x of [-DOOR_W / 2 + 0.02, DOOR_W / 2 - 0.02])
-        add([0.05, 2.05, 0.06], [x, 1.03, 0], dark, leaf);
-      add([DOOR_W, 0.2, 0.06], [0, 0.1, 0], red, leaf);
-      leaf.position.set((side * DOOR_W) / 2, 0, z);
-      group.add(leaf);
-      leaves.push({ mesh: leaf, side });
+        add([0.05, 2.05, 0.06], [x, 1.03, z], dark, leaf);
+      add([DOOR_W, 0.2, 0.06], [0, 0.1, z], red, leaf);
     }
-  }
+    mergeMeshes(leaf);
+    leaf.position.x = (side * DOOR_W) / 2;
+    group.add(leaf);
+    return { mesh: leaf, side };
+  });
+  for (const z of [-END, END]) add([2 * HALF_WIDTH, EAVE - 2.1, 0.08], [0, (EAVE + 2.1) / 2, z], red, group);
   return leaves;
 }
 
@@ -93,6 +94,7 @@ export function createRideCar(materials: CarMaterials): RideCar {
   const ceiling = createSurface(null, 0xd9dcd9);
   ceiling.emissive.set(0x6d6a60);
   add([2 * HALF_WIDTH - 0.1, 0.04, LENGTH - 0.1], [0, EAVE - 0.03, 0], ceiling, group);
+  mergeMeshes(group);
 
   return {
     group,

@@ -9,4 +9,4 @@
 
 ## Results
 
-`npm run check` on 2 January 2027: 825 unit tests, layers and build pass. Not yet checked: look and behaviour in the game, how often one comes by, speed and memory on real devices.
+`npm run check` on 2 January 2027: all unit tests, layers and build pass. Not yet checked: look and behaviour in the game, how often one comes by, speed and memory on real devices.

@@ -1,6 +1,8 @@
 // SANGAL ONE · Vehicles: the fleet, getting in and out, and driving. Types, paints and buses: road-vehicles.json
 import * as THREE from 'three';
 import type { RoadVehicle } from '../../traffic/road-vehicle';
+import { updateBusModels } from './bus-models';
+import { updateCarModel } from './car-models';
 import { drive, type DrivingWorld } from '../../../domain/traffic/driving';
 import {
   besideVehicle,
@@ -256,6 +258,22 @@ export function lifeStep(dt: number): void {
   for (const vehicle of fleet) parts.busRides.pullTails(vehicle);
   for (const vehicle of fleet) placeVehicle(vehicle);
   parts.busRides.foldBellows();
+  updateBusModels(fleet, {
+    camera: (parts.renderer.C as THREE.Camera).position,
+    seconds: dt,
+    isDetailed: parts.levels.DETAIL.big,
+    ride: game.ride,
+  });
+  // The sample car of FR-122
+  updateCarModel(ownCar, {
+    camera: (parts.renderer.C as THREE.Camera).position,
+    seconds: dt,
+    isDetailed: parts.levels.DETAIL.big,
+    ride: game.ride,
+    colour: content.roadVehicles.ownCar.paint,
+    plate: content.roadVehicles.ownCar.plate,
+    paintwork,
+  });
   parts.cyclists.ride(fleet, dt);
 }
 

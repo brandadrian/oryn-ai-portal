@@ -31,6 +31,7 @@ import {
   resizeRenderer,
 } from '../../../world/rendering/view';
 import { parts } from '../parts';
+import { content } from './loaded-data';
 import { game } from './state';
 
 let scene: Scene;
@@ -86,14 +87,20 @@ function fitWindow(): void {
 export function setup(): void {
   scene = new Scene();
   camera = createCamera();
-  renderer = createRenderer(parts.levels.DETAIL);
+  const { active, sets } = content.daylight;
+  const set = sets[active];
+  if (!set) throw new Error(`There is no light ${active}`);
+  const light = parts.levels.DETAIL.hasClearLight ? set.clear : set.plain;
+  renderer = createRenderer(parts.levels.DETAIL, light);
   renderer.domElement.id = 'game';
   document.body.append(renderer.domElement);
   // quality.ts replaces this as soon as the city stands
   window.onresize = fitWindow;
   fitWindow();
   sky = addSky(scene, picture);
-  sun = addLights(scene, parts.levels.DETAIL);
+  // The photo of the sky already has its final colours
+  sky.material.toneMapped = false;
+  sun = addLights(renderer, scene, parts.levels.DETAIL, light);
   ({ paving: stone, grass, street, roof, abbeyPaving } = createCitySurfaces(rand, picture));
   cube = new BoxGeometry();
   game.batch = new CityBatch(cube);

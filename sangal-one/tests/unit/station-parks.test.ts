@@ -29,7 +29,12 @@ const crowdAt = (name: string): BusyPlace & { pc: number; phone: number; benches
 describe.each(parks)('$name (FR-129)', (park) => {
   const place = crowdAt(park.name);
   const planFor = (level: string) =>
-    planCrowd(place, crowdOf(place, numberAt(place, level), 0), () => true, createRandom(1));
+    planCrowd(
+      place,
+      crowdOf(place, numberAt(place, level), 0),
+      { isFree: () => true, isBuilt: () => false },
+      createRandom(1),
+    );
 
   it('has people on its benches, and never on all of them', () => {
     for (const [level, least] of [

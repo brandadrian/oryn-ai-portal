@@ -16,9 +16,9 @@ test('all models and pictures together are at most 8 MB', () => {
   expect(sum).toBeLessThanOrEqual(MOST_BYTES);
 });
 
-test('the shapes of vehicles are packed, see tools/models/pack.py', () => {
+test('the shapes of vehicles and people are packed, see tools/models/pack.py', () => {
   const plain = files
-    .filter((path) => /\/(bus|car|train)\/.*\.glb$/.test(path))
+    .filter((path) => /\/(bus|car|people|train)\/.*\.glb$/.test(path))
     .filter((path) => !readFileSync(path).includes('EXT_meshopt_compression'));
   expect(plain).toEqual([]);
 });

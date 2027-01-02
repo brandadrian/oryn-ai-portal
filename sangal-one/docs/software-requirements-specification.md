@@ -1241,11 +1241,11 @@ All three parts: only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)).
 
 Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked on 2 January 2027 that people cross streets instead of walking on them, and for more people at Marktplatz, Bärenplatz, Multergasse and the lanes between. It adds to [FR-062](#fr-062).
 
-A street here is a carriageway on which vehicles drive.
+A street here is a carriageway on which vehicles drive, or a track. Walking less than 40 degrees to it for more than 5 m counts as walking along it, and a way across is at most 12 m long.
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 1 | People walk and stand only on pavements, squares, paths and in pedestrian zones, never along a street. | Test of all walks against the street surfaces |
+| 1 | People walk and stand only on pavements, squares, paths and in pedestrian zones, never along a street. | `street-rule.test.ts`: every walk and place of the whole city against the street surfaces |
 | 2 | They cross a street on a short straight way, at a zebra crossing if one is within 30 m, and never stand still on it. | Same test, and watching a crossing |
 | 3 | Cars and buses stop while someone crosses. | Watch a crossing |
 | 4 | Exceptions: parade and fan march on closed streets, and the player's figure. | Start the parade, walk onto a street |
@@ -1275,7 +1275,7 @@ Status: **Confirmed** by Adrian on 2 January 2027 (both tables). Order of work i
 |---:|---|---|
 | 10 | Multergasse, station, Marktplatz, Bohl and the Drei Weieren (bathing weather) always show the numbers of the table below, on every day and at every hour of the game. | Count per place |
 | 11 | People walk, wait at bus stops and platforms, stand in groups or sit; at the Drei Weieren they also lie on towels and swim. | Adrian looks |
-| 12 | Restaurants and cafés with outdoor tables have guests at more than half of their tables on a PC, and one or two people stand at the entrance. Phone: fewer guests, no people at entrances. | Walk past the terraces |
+| 12 | Restaurants and cafés with outdoor tables have guests at about a third of their tables (Adrian, 2 January 2027, before: more than half), built with FR-128. One or two people stand at the entrance on a PC, none on a phone. | Walk past the terraces |
 | 13 | The numbers are content per place and level, and rules 1 to 4 and the speed goals (point 8) hold. If a goal fails, the numbers go down. | Tests `speed` and `memory` on PC and phone |
 
 Numbers of people within 35 m (station: on the square in front and the platforms near the player; Drei Weieren: around one pond). PC is quality high, phone is quality low. The Marktplatz and Multergasse values on the PC are the ones confirmed above.
@@ -1318,6 +1318,13 @@ Bars: Adrian added on 2 January 2027 that people stand in front of bars, talk an
 | # | Requirement | Checked by |
 |---:|---|---|
 | 15 | In front of bars people stand in groups of two to four with a glass in the hand and talk: at the Marktplatz, the Südbar and Café Seeger 12 people each on a PC and 6 on a phone, at the other bars of the old town 4 and 2. The numbers are assumptions. | Walk past the bars |
+
+Lanes: Adrian asked on 2 January 2027 that the inner city has people everywhere, «einfach dezent belebter». Status of point 16: **Confirmed** by that message, the numbers are ours.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 16 | In every lane of the old town a few people are in view by day: about 3 to 6 on a PC and 2 to 3 on a phone, in side lanes about 2 to 3. They walk, stand in pairs or look into a shop window, and keep to rules 1 to 4. The numbers of the large places stay. | Count per lane, Adrian walks through |
+| 17 | People near the player differ in body, age, hair, skin, clothes and colours. People with the same body are drawn in one call, so that more people and more looks cost no draw calls. | Unit test, draw calls before and after |
 
 ### <a id="proposed-fr-125"></a>FR-125 Saba and Ueli in the style of the new people
 

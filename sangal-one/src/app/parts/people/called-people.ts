@@ -137,6 +137,7 @@ export function setup(): void {
     isPaused: () => isAnyWindowOpen() || parts.footballTraining.isShooting(),
     groundAt: (x, z) => game.ground(x, z),
     clearanceAt: (x, z) => (parts.player.hit(x, z) ? 0 : parts.traffic.gapAt(x, z)),
+    isStreet: parts.people.isOnCarriageway,
     vehicleDistance,
     isSeen: (x, z) => parts.traffic.seen(x, z, 1),
     cameraDistance: (x, z) => {

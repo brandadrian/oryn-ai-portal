@@ -10,8 +10,15 @@ KEPT_BONES = [
     'thigh_r', 'calf_r', 'foot_r',
 ]
 
-# What a face or a pixel of a figure shows. TRIM are collars and cuffs in a colour of their own
-SKIN, SHIRT, TROUSERS, SHOES, HAIR, EYES, HIDDEN, BODY, TRIM = range(9)
+# What a face or a pixel of a figure shows. TRIM are collars and cuffs in a colour of their own, SECOND is the shirt
+# below a jacket or the other stripe
+SKIN, SHIRT, TROUSERS, SHOES, HAIR, EYES, HIDDEN, BODY, TRIM, SECOND, TIGHTS = range(11)
+
+# The colours in which the pictures of passers-by are painted. The same values are in src/world/people/near-batch.ts
+PAINTED = dict(skin='#c99478', hair='#7a5a42', top='#b4b4b4', second='#b4b4b4', bottom='#b4b4b4', shoes='#6b6b6b')
+# Place of each part in the colour map. Parts that touch differ in one value only, so that no other part shows where
+# the picture is blurred between them
+PARTS = dict(skin=(0, 0, 0), hair=(0, 0, 1), top=(1, 0, 0), second=(1, 1, 0), bottom=(0, 1, 0), shoes=(0, 1, 1))
 
 
 def rotation_between(a, b):

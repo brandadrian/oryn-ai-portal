@@ -1,15 +1,27 @@
 // SANGAL ONE · The passers-by and the player's figure. Figures: src/world/people, walking groups: src/app/people
-import { Group, type BufferGeometry, type Material, type Object3D } from 'three';
+import {
+  Frustum,
+  Group,
+  Matrix4,
+  Sphere,
+  type BufferGeometry,
+  type Material,
+  type Object3D,
+  type Scene,
+  type Vector3,
+} from 'three';
+import { createPaintedStreet } from '../../../domain/people/painted-street';
 import { parts } from '../parts';
 import { gameModels } from '../core/game-models';
 import { NearFigures } from '../../people/near-figures';
 import { BeerGardens } from '../../people/beer-gardens';
-import { PlaceCrowds, type Place } from '../../people/place-crowds';
-import { carriageways, isOnStreet, type Carriageway } from '../../../domain/people/street-rule';
+import { PlaceCrowds } from '../../people/place-crowds';
+import { carriageways, createStreetFinder } from '../../../domain/people/street-rule';
 import { spawnGroups, spawnPasser, spawnStanding, spawnStill, type CityPasser } from '../../people/passers';
 import type { Hero } from '../../people/player-wardrobe';
 import { addBlobShadow } from '../../../world/people/passer';
 import { createPasserShapes, paintSoftShadow, type PasserShapes } from '../../../world/people/passer-shapes';
+import { NearBatch } from '../../../world/people/near-batch';
 import { CrowdBatch } from '../../../world/people/crowd-batch';
 import { colorNumber } from '../../../world/building-kit/wall-frame';
 import { seatsOf } from '../../../domain/people/beer-garden';
@@ -40,22 +52,39 @@ export function shadow(parent: Object3D, width: number, depth: number): void {
   addBlobShadow(shapes, parent, width, depth);
 }
 
-/** `now` is the time of the city in milliseconds, `elapsed` since the last picture in seconds. */
+/** After the camera has moved. `now` is the time of the city in milliseconds, `elapsed` since the last picture in seconds. */
 export function dressNearPeople(now: number, elapsed: number): void {
   // Models are loaded after the start, never during it
+  lookThroughCamera();
   if (!parts.start.starting) nearFigures?.update(now / 1000, elapsed);
 }
 
-function createNearFigures(): NearFigures | null {
+function createNearFigures(scene: Scene): NearFigures | null {
   const settings = content.models.people;
-  if (!settings) return null;
-  const { looks } = settings;
   const most = parts.levels.DETAIL.nearPeople;
-  return new NearFigures(people, { most, looks }, blob, {
+  if (!settings || !most) return null;
+  const { looks } = settings;
+  const grey = new Set(content.models.looks.filter(({ isGrey }) => isGrey).map(({ id }) => id));
+  return new NearFigures(people, { most, looks, grey }, new NearBatch(scene, most), {
     player: () => game,
     groundAt: (x, z) => parts.decks.walkerHeight(x, z),
     createModel: (look) => gameModels().create(look),
+    isSeen,
   });
+}
+/** More than half a person, because the camera still moves a little before the picture is drawn */
+const BODY_RADIUS_M = 3;
+const body = new Sphere();
+const view = new Frustum();
+const viewMatrix = new Matrix4();
+
+const isSeen = (place: Vector3): boolean => view.intersectsSphere(body.set(place, BODY_RADIUS_M));
+
+function lookThroughCamera(): void {
+  const { C: camera } = parts.renderer;
+  view.setFromProjectionMatrix(
+    viewMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+  );
 }
 
 /** Room a person needs to a house, a tree or a stand, in metres */
@@ -69,30 +98,34 @@ export function fillPlaces(): void {
   gardens.update();
 }
 
-function freeAround(streets: readonly Carriageway[], { x, z, radius }: Place) {
-  const reach = radius + LONGEST_STREET_PIECE_M;
-  const near = streets.filter(({ from }) => Math.hypot(from[0] - x, from[1] - z) < reach);
-  return (atX: number, atZ: number) =>
-    parts.traffic.gapAt(atX, atZ) >= ROOM_M &&
-    !isOnStreet([atX, atZ], near) &&
-    !parts.districtLife.isOnRoad(atX, atZ) &&
-    !parts.railway.onRails(atX, atZ);
+let isOnKnownStreet: ((x: number, z: number) => boolean) | null = null;
+let isPaintedStreet: ((x: number, z: number) => boolean) | null = null;
+
+/** Where cars, buses or trains drive, up to the kerb. People only cross it. */
+export function isOnCarriageway(x: number, z: number): boolean {
+  isOnKnownStreet ??= createStreetFinder(
+    carriageways(data, content.roadTraffic.oldTown, content.buses.lines),
+  );
+  isPaintedStreet ??= createPaintedStreet(content.blumenbergplatz);
+  return (
+    isOnKnownStreet(x, z) ||
+    isPaintedStreet(x, z) ||
+    parts.districtLife.isOnRoad(x, z) ||
+    parts.railway.onRails(x, z)
+  );
 }
-/** No piece of a street is longer than this, in metres */
-const LONGEST_STREET_PIECE_M = 400;
+
+const isFree = (x: number, z: number): boolean =>
+  parts.traffic.gapAt(x, z) >= ROOM_M && !isOnCarriageway(x, z);
 
 function createPlaces(scene: Parameters<typeof spawnGroups>[1]): PlaceCrowds {
-  let streets: Carriageway[] | null = null;
   const { places: list, passerGroups } = content.people;
   const waiting = parts.station.peopleOnPlatforms();
   const settings = { places: list, waiting, passerGroups, level: parts.levels.DETAIL.name.toLowerCase() };
   return new PlaceCrowds(scene, shapes, people, settings, {
     player: () => game,
     isKnown: ({ x, z, radius }) => parts.districtLife.isAreaLoaded(x, z, radius),
-    isFreeAround: (place) => {
-      streets ??= carriageways(data, content.roadTraffic.oldTown, content.buses.lines);
-      return freeAround(streets, place);
-    },
+    groundAround: () => ({ isFree, isBuilt: (x, z) => parts.traffic.gapAt(x, z) <= 0 }),
     groundAt: (x, z) => parts.decks.walkerHeight(x, z),
   });
 }
@@ -121,7 +154,7 @@ function createGardens(scene: Parameters<typeof spawnGroups>[1]): BeerGardens {
 }
 
 export function batchCrowd(): void {
-  crowd.batch(people, hero);
+  crowd.batch(people, hero, isSeen);
 }
 
 export function setup(): void {
@@ -132,7 +165,7 @@ export function setup(): void {
   shapes = createPasserShapes(tex(64, 64, paintSoftShadow), picture('faces'));
   ({ body: bodyGeo, blob, portrait: portraitMat, faces, shirt: shirtGeo, trousers, sleeves } = shapes);
   crowd = new CrowdBatch(scene, [portraitMat], blob);
-  nearFigures = createNearFigures();
+  nearFigures = createNearFigures(scene);
   places = createPlaces(scene);
   gardens = createGardens(scene);
 

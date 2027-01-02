@@ -38,3 +38,8 @@ export const roadKindOf = (kind: string): string => kind.replace('_link', '');
 /** Half width of the asphalt that is drawn in the old town, by kind */
 const OLD_TOWN_HALF_WIDTH_M: Partial<Record<string, number>> = { service: 2.1, residential: 3 };
 export const oldTownHalfWidth = (kind: string): number => OLD_TOWN_HALF_WIDTH_M[kind] ?? 4;
+
+/** Service ways on the abbey square are paved */
+const ABBEY_SQUARE = { minX: -78, maxX: 96, minZ: 65, maxZ: 151 };
+export const isOnAbbeySquare = ([x, z]: readonly [x: number, z: number]): boolean =>
+  x > ABBEY_SQUARE.minX && x < ABBEY_SQUARE.maxX && z > ABBEY_SQUARE.minZ && z < ABBEY_SQUARE.maxZ;

@@ -1,6 +1,6 @@
 import type { Material, MeshStandardMaterial } from 'three';
 import { clipToOldTown, type GroundPoint } from '../../domain/city/old-town-area';
-import { oldTownHalfWidth } from '../../domain/city/road-kinds';
+import { isOnAbbeySquare, oldTownHalfWidth } from '../../domain/city/road-kinds';
 import { roundCorners } from '../../domain/city/smooth-line';
 import { buildFlushStreets, type PavedStreet } from '../../domain/city/street-strips';
 import type { Random } from '../../shared/random';
@@ -23,13 +23,9 @@ const PAVED_KINDS = ['pedestrian', 'footway', 'steps', 'path', 'cycleway', 'corr
 const KERB_COLOR = 0xb9b4aa;
 const METRES_PER_PICTURE = 6;
 const MEADOW_UP_M = 0.012;
-/** Service ways on the abbey square are paved */
-const ABBEY_SQUARE = { minX: -78, maxX: 96, minZ: 65, maxZ: 151 };
 const ABBEY_PAVING = { minX: -80, maxX: 118, minZ: 70, maxZ: 154 };
 
 const isFarFrom = ([x, z]: GroundPoint): boolean => x < -340 || x > 220 || z < -410 || z > 250;
-const isOnAbbeySquare = ([x, z]: GroundPoint): boolean =>
-  x > ABBEY_SQUARE.minX && x < ABBEY_SQUARE.maxX && z > ABBEY_SQUARE.minZ && z < ABBEY_SQUARE.maxZ;
 
 /** Meadows and streets with asphalt. Returns all streets that have a name. */
 export function drawStreets(

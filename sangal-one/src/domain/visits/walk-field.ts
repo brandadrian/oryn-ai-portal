@@ -1,3 +1,4 @@
+import { streetsLast } from '../people/streets-last';
 import { distanceBetween, type Point } from '../../shared/geometry';
 
 const CELL_SIZE = 0.5;
@@ -10,13 +11,18 @@ const NEIGHBOURS = [1, -1, WIDTH, -WIDTH, WIDTH + 1, WIDTH - 1, 1 - WIDTH, -1 - 
 /** All places within 34 m that can be reached on foot from a centre, and the way from each of them to the centre. */
 export class WalkField {
   readonly center: Point;
-  /** Reachable cells, the nearest first. */
+  /** Reachable cells, the nearest first, but those beyond a street after all others. */
   readonly cells: readonly number[];
   #towardsCenter = new Int32Array(WIDTH * WIDTH).fill(UNREACHED);
 
-  constructor(center: Point, isFree: (x: number, z: number) => boolean) {
+  /** Ways lead over a street only where there is no other, and then by the shortest way across. */
+  constructor(
+    center: Point,
+    isFree: (x: number, z: number) => boolean,
+    isStreet: (x: number, z: number) => boolean = () => false,
+  ) {
     this.center = { ...center };
-    this.cells = this.#spread(isFree);
+    this.cells = this.#spread(isFree, isStreet);
   }
 
   placeOf(cell: number): Point {
@@ -57,11 +63,12 @@ export class WalkField {
     return isInside ? row * WIDTH + column : UNREACHED;
   }
 
-  #spread(isFree: (x: number, z: number) => boolean): number[] {
+  #spread(isFree: (x: number, z: number) => boolean, isStreet: (x: number, z: number) => boolean): number[] {
     const start = CELLS_TO_EDGE * WIDTH + CELLS_TO_EDGE;
     const reached = [start];
+    const later: number[] = [];
     this.#towardsCenter[start] = start;
-    for (const cell of reached) {
+    for (const cell of streetsLast(reached, later)) {
       const column = cell % WIDTH;
       if (column < 1 || column > WIDTH - 2 || cell < WIDTH || cell >= WIDTH * (WIDTH - 1)) continue;
       for (const offset of NEIGHBOURS) {
@@ -70,7 +77,7 @@ export class WalkField {
         const { x, z } = this.placeOf(neighbour);
         if (!isFree(x, z)) continue;
         this.#towardsCenter[neighbour] = cell;
-        reached.push(neighbour);
+        (isStreet(x, z) ? later : reached).push(neighbour);
       }
     }
     return reached;

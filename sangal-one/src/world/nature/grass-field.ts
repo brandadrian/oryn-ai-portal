@@ -8,6 +8,8 @@ import {
   InstancedMesh,
   MeshStandardMaterial,
   Object3D,
+  Sphere,
+  Vector3,
 } from 'three';
 import type { GrassLook } from '../../content/schemas/grass';
 import { GRASS_CELL_M, GrassCells, type GrassCell } from '../../domain/nature/grass-cells';
@@ -34,7 +36,10 @@ const FLOWERS_PER_CELL = Math.ceil(GRASS_CELL_M ** 2 / 2);
 /** Blades are at full height up to this share of the reach */
 const FULL_SHARE = 0.45;
 /** Squares planted in one picture, so that none takes long */
-const CELLS_AT_ONCE = 2;
+const CELLS_AT_ONCE = 1;
+
+/** Room for the blades around the bounds of a square */
+const TALLEST_M = 1;
 
 const pose = new Object3D();
 const color = new Color();
@@ -114,6 +119,13 @@ function fillRest(mesh: InstancedMesh, from: number, to: number): void {
   (mesh.instanceMatrix.array as Float32Array).fill(0, from * 16, to * 16);
 }
 
+/** From a place to the nearest point of a square */
+const distanceTo = ({ column, row }: GrassCell, x: number, z: number): number => {
+  const away = (place: number, index: number) =>
+    Math.max(0, index * GRASS_CELL_M - place, place - (index + 1) * GRASS_CELL_M);
+  return Math.hypot(away(x, column), away(z, row));
+};
+
 function markChanged(mesh: InstancedMesh, first: number, count: number): void {
   mesh.instanceMatrix.addUpdateRange(first * 16, count * 16);
   mesh.instanceMatrix.needsUpdate = true;
@@ -130,23 +142,25 @@ export class GrassField {
   readonly #cells: GrassCells;
   readonly #ground: GrassGround;
   readonly #tuftsPerCell: number;
-  readonly #tufts: InstancedMesh;
+  /** One body for each square, so that only the squares in view are drawn */
+  readonly #tufts: readonly InstancedMesh[];
   readonly #flowers: InstancedMesh;
   readonly #wind = { value: 0 };
-  /** Tufts in each square. Without any nothing is drawn, also empty places would cost time */
-  readonly #planted: Uint16Array;
+  /** The square that grows in each place */
+  readonly #planted = new Map<number, GrassCell>();
 
   constructor({ reach, density }: GrassDetail, ground: GrassGround) {
     this.#ground = ground;
     this.#cells = new GrassCells(reach);
-    this.#planted = new Uint16Array(this.#cells.slots);
     this.#tuftsPerCell = Math.round(density * GRASS_CELL_M ** 2);
     const material = createBladeMaterial(this.#wind, reach);
     const { slots } = this.#cells;
-    this.#tufts = new InstancedMesh(createTuft(createRandomFor(106)), material, slots * this.#tuftsPerCell);
+    const tuft = createTuft(createRandomFor(106));
+    this.#tufts = Array.from({ length: slots }, () => new InstancedMesh(tuft, material, this.#tuftsPerCell));
     this.#flowers = new InstancedMesh(createFlower(), material, slots * FLOWERS_PER_CELL);
-    for (const mesh of [this.#tufts, this.#flowers]) {
-      mesh.frustumCulled = false;
+    this.#flowers.frustumCulled = false;
+    for (const mesh of [...this.#tufts, this.#flowers]) {
+      mesh.name = 'grass';
       mesh.receiveShadow = true;
       mesh.setColorAt(0, color.set('#ffffff'));
       fillRest(mesh, 0, mesh.count);
@@ -159,7 +173,14 @@ export class GrassField {
     this.#wind.value += seconds;
     const cells = this.#cells.next(x, z, CELLS_AT_ONCE);
     for (const cell of cells) this.#plant(cell);
-    if (cells.length) this.group.visible = this.#planted.some((count) => count > 0);
+    let isGreen = false;
+    for (const [slot, cell] of this.#planted) {
+      const mesh = this.#tufts[slot];
+      if (!mesh) continue;
+      mesh.visible = mesh.count > 0 && distanceTo(cell, x, z) < this.#cells.reach;
+      isGreen ||= mesh.visible;
+    }
+    this.#flowers.visible = isGreen;
   }
 
   /** The ground has changed, all squares are planted again. */
@@ -167,15 +188,21 @@ export class GrassField {
     this.#cells.clear();
   }
 
-  #plant({ slot, column, row }: GrassCell): void {
+  #plant(cell: GrassCell): void {
+    const { slot, column, row } = cell;
+    const mesh = this.#tufts[slot];
+    if (!mesh) return;
+    this.#planted.set(slot, cell);
     const random = createRandomFor(column * 7919 + row * 104729);
     const corner = { x: column * GRASS_CELL_M, z: row * GRASS_CELL_M };
-    const first = slot * this.#tuftsPerCell;
-    let next = first;
-    for (let i = 0; i < this.#tuftsPerCell; i++) next += this.#plantTuft(next, corner, random) ? 1 : 0;
-    this.#planted[slot] = next - first;
-    fillRest(this.#tufts, next, first + this.#tuftsPerCell);
-    markChanged(this.#tufts, first, this.#tuftsPerCell);
+    let count = 0;
+    for (let i = 0; i < this.#tuftsPerCell; i++)
+      count += this.#plantTuft(mesh, count, corner, random) ? 1 : 0;
+    mesh.count = count;
+    if (count) {
+      markChanged(mesh, 0, count);
+      mesh.boundingSphere = this.#boundsOf(mesh, corner);
+    }
 
     const firstFlower = slot * FLOWERS_PER_CELL;
     let flower = firstFlower;
@@ -184,15 +211,27 @@ export class GrassField {
     markChanged(this.#flowers, firstFlower, FLOWERS_PER_CELL);
   }
 
-  #plantTuft(index: number, corner: { x: number; z: number }, random: Random): boolean {
+  /** Around the lowest and the highest tuft of a square */
+  #boundsOf({ count, instanceMatrix }: InstancedMesh, corner: { x: number; z: number }): Sphere {
+    let [low, high] = [Infinity, -Infinity];
+    for (let i = 0; i < count; i++) {
+      const height = instanceMatrix.getComponent(i, 13);
+      low = Math.min(low, height);
+      high = Math.max(high, height);
+    }
+    const middle = new Vector3(corner.x + GRASS_CELL_M / 2, (low + high) / 2, corner.z + GRASS_CELL_M / 2);
+    return new Sphere(middle, Math.hypot(GRASS_CELL_M * Math.SQRT1_2, (high - low) / 2) + TALLEST_M);
+  }
+
+  #plantTuft(mesh: InstancedMesh, index: number, corner: { x: number; z: number }, random: Random): boolean {
     const [x, z] = [corner.x + random() * GRASS_CELL_M, corner.z + random() * GRASS_CELL_M];
     const [turn, size, light] = [random() * 7, random(), random()];
     const height = this.#ground.heightAt(x, z);
     if (height === null) return false;
     const look = this.#ground.lookAt(x, z);
-    this.#put(this.#tufts, index, [x, height, z], [1, look.height * (0.6 + size * 0.7), turn]);
+    this.#put(mesh, index, [x, height, z], [1, look.height * (0.6 + size * 0.7), turn]);
     color.set(pick(look.greens, random)).multiplyScalar(0.72 + light * 0.3);
-    this.#tufts.setColorAt(index, color);
+    mesh.setColorAt(index, color);
     return true;
   }
 

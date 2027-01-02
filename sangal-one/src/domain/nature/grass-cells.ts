@@ -1,6 +1,6 @@
 // Grass grows in squares that are fixed in the city. Squares behind the player are used again for those ahead
 
-export const GRASS_CELL_M = 6;
+export const GRASS_CELL_M = 9;
 
 export interface GrassCell {
   /** Place in the list of drawn squares */

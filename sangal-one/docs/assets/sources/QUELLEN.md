@@ -107,3 +107,5 @@ These photos were only looked at to choose colours, oriels and windows in `src/c
 | [St.Gallen Spisergasse 02.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Spisergasse_02.jpg) | albinfo | CC BY-SA 3.0 |
 | [StGallen asv2022-10 Erker Spisergasse22.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Erker_Spisergasse22.jpg) | A.Savin | FAL |
 | [StGallen asv2022-10 Erker Spisergasse9.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Erker_Spisergasse9.jpg) | A.Savin | FAL |
+
+Plants and animals ([FR-104](../software-requirements-specification.md#proposed-fr-104)): facts and proposed models in [flora-and-fauna.md](flora-and-fauna.md).

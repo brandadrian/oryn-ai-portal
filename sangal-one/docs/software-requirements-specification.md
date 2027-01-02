@@ -160,6 +160,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-097"></a>FR-097 | Start screen tells who and where | The start screen says who each figure is instead of how it looks, and what there is at each start place. Checks: [detail](#proposed-fr-097). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
 | <a id="fr-098"></a>FR-098 | Running match at the stadium | Whoever goes to the stadium finds a running game of FC St. Gallen in front of full stands. Checks: [detail](#proposed-fr-098). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
 | <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). | Should | S-01 | UC-01 |
+| <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -823,6 +824,46 @@ Why: Adrian asked on 2 January 2027 whether 50 pictures per second are noticeabl
 | 9 | The speed tests for [NFR-001](#nfr-001) run without a limit. | `tools/test.sh speed` |
 
 Found in the code: movement and traffic are computed from the elapsed time. One exception: in a bus or train the view swings back to straight ahead by a fixed step per picture, so it would do so more slowly at 30. This is fixed as part of point 6.
+
+### <a id="proposed-fr-104"></a>FR-104 Plants and animals of St. Gallen
+
+Status: **Proposed**. Nothing is built. Adrian asked on 2 January 2027 to define the flora and fauna of St. Gallen. Facts, models and licences: [flora-and-fauna.md](assets/sources/flora-and-fauna.md).
+
+Today the districts have about 112,000 trees at measured places, all with the same two kinds of crown. There are flower beds and tubs, birds can be heard, and no animal is visible.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Every kind of plant and animal, and every area with its kinds and numbers, is an entry in the content of 2027. A new kind or area needs no program code ([NFR-014](#nfr-014)). A short guide says how. | Add one kind by the guide, content check with a broken entry |
+| 2 | Trees stay where they were measured and keep their height and crown width. Only their look depends on the area. Bushes and flowers stand where the map shows parks, gardens, forest or water banks. | Compare six places before and after |
+| 3 | Animals appear in the areas of the table below, in about these numbers. | Visit each area |
+| 4 | Animals move as in the table. They avoid the player and the traffic, nobody can hurt or run over them. | Walk and drive towards them |
+| 5 | Animals are computed and drawn only near the player. A phone shows about half. The speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). All files for plants and animals are at most 3 MB, part of the 8 MB of [FR-089](#proposed-fr-089). | `tools/test.sh speed` and `memory` before and after, size of the folder |
+| 6 | Nothing of it appears in 1910 ([NFR-013](#nfr-013)). | Test of the years |
+| 7 | Every model is listed with its source and licence ([NFR-005](#nfr-005)). | Review against the list |
+
+The numbers are the animals visible around the player. The choice of kinds per area is an estimate until it is checked against data or by Adrian.
+
+| Area | Plants | Animals, about | Behaviour |
+|---|---|---|---|
+| Old town, Klosterhof | Single limes, flower tubs | 12 pigeons, 6 sparrows, 10 swifts, 1 dog, 1 cat | Pigeons and sparrows peck and fly up, swifts circle high above the abbey, the dog walks with its owner |
+| Stadtpark | Large old limes, beeches, chestnuts, flower beds | 8 pigeons, 4 crows, 2 dogs, no squirrel | Crows walk on the grass |
+| Drei Weieren | Willows, alders, reeds, bushes | 8 ducks, 2 crows, 1 squirrel | Ducks swim and dive |
+| Rosenberg | Garden trees, hedges, blooming shrubs | 2 squirrels, 2 cats, 1 dog | Squirrels run up trunks, cats sit on walls |
+| Sitter valley | Alders, willows, maples, firs, thick undergrowth | 4 ducks, 1 fox, 2 crows | The fox runs away early |
+| Residential quarters | Fruit trees, maples, hedges, front gardens | 2 cats, 2 dogs, 4 sparrows | Dogs walk with their owners |
+| Edge of the town | Meadows with fruit trees, forest edge | 6 cows, 1 fox | Cows graze and stay on their pasture |
+
+Sample first: the jetty at Drei Weieren with three kinds of trees, one bush, reeds and six ducks. The rest is built after Adrian has confirmed the look. It starts after the samples for bus, light and people ([FR-089](#proposed-fr-089)).
+
+Not part of this: swans (not documented for these places), the Wildpark Peter und Paul, and the dog of [FR-084](#fr-084). Seasons ([FR-103](https://github.com/brandadrian/oryn-ai-portal/pull/60), proposed) would only change the colour of the leaves.
+
+### Open questions for FR-104
+
+| # | Question | Proposal |
+|---:|---|---|
+| 1 | Duck, sparrow, crow and squirrel were only found with the licence CC BY, but [FR-089](#proposed-fr-089), point 7, allows only CC0 or self-made. Allow CC BY with the author named in the info menu? | Yes, for models of animals and plants |
+| 2 | Is the jetty at Drei Weieren the right sample? | Yes |
+| 3 | If the city publishes no tree data with species, is the estimate per area enough? | Yes |
 
 ## Assumptions and open issues
 

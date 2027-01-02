@@ -39,8 +39,11 @@ def swatch(name, corners):
 
 
 def glass_uv(point):
+    """Tint by height within the windows of this shape, never in the fields of colour above the pane."""
     _, y, z = point
-    return ((y + 2.2) / 4.4), (GLASS_FROM + (1.55 - z) / 0.65 * (SIZE - GLASS_FROM)) / SIZE
+    down = min(1.0, max(0.0, (GLASS_TOP - z) / (GLASS_TOP - BELT + 0.05)))
+    along = min(1.0, max(0.0, (y - BACK) / (FRONT - BACK)))
+    return along, (GLASS_FROM + 2 + down * (SIZE - GLASS_FROM - 4)) / SIZE
 
 
 def picture():
@@ -126,7 +129,7 @@ def configure(name):
                        (door + 0.05, cowl))
             roof_y = (roof_rear, roof_front)
     values = dict(NAME=name, SECTIONS=tuple(sections), START=start, FRONT=front, BACK=back, W=w, BELT=belt,
-                  COWL=cowl, GLASS_Y=glass, SIDE_WINDOWS=windows, ROOF_Y=roof_y, WHEEL_R=c["r"],
+                  COWL=cowl, GLASS_Y=glass, SIDE_WINDOWS=windows, ROOF_Y=roof_y, WHEEL_R=c["r"], GLASS_TOP=roof,
                   ARCH=c["r"] + 0.07, AXLES=(front - c["axle"], back + c["rear"]), CLOSED=closed,
                   BOX=c.get("box"), SEAT_UP=max(0.0, belt - 0.95) * 0.9)
     globals().update(values)
@@ -160,9 +163,10 @@ def section(y):
 def stations(detail):
     ys = {row[0] for row in SECTIONS} | {*GLASS_Y, *ROOF_Y} | {v for pair in SIDE_WINDOWS for v in pair}
     ys |= {ROOF_Y[1] - 0.80 - 0.05, ROOF_Y[1] - 0.80 + 0.05}
-    if detail:
-        for axle in AXLES:
-            ys |= {axle + ARCH * math.cos(math.pi * i / 12) for i in range(13)}
+    # Without a line on both sides of each arch the body would end above the wheel
+    steps = 12 if detail else 6
+    for axle in AXLES:
+        ys |= {axle + ARCH * math.cos(math.pi * i / steps) for i in range(steps + 1)}
     return sorted(y for y in ys if START <= y <= FRONT)
 
 
@@ -259,7 +263,7 @@ def cargo(meshes, detail):
 # ---------- Wheels, lights, mirrors, inside ----------
 
 def wheel(mesh, side, y, detail, centre=True):
-    sides = 22 if detail else 8
+    sides = 22 if detail else 12
     r = WHEEL_R
     outer, inner = side * (W - 0.005), side * (W - 0.22)
     rim = r - 0.10
@@ -325,7 +329,7 @@ def outside(trim, lamp, detail):
             if at_y > AXLES[1] + ARCH * 0.6:
                 trim.box("black", (side * (W - 0.0015), at_y, (BELT + 0.34) / 2), (0.004, 0.012, BELT - 0.38))
     # Grille and bumpers
-    trim.soft_box("black", (0, FRONT - 0.05, nose_z - 0.18), (W, 0.10, 0.22), 0.04)
+    trim.soft_box("black", (0, FRONT - 0.035, nose_z - 0.18), (W, 0.10, 0.22), 0.04)
     trim.soft_box("dark", (0, FRONT - 0.08, 0.30), (2 * W - 0.40, 0.16, 0.10), 0.04)
     if not BOX:
         trim.soft_box("dark", (0, BACK + 0.08, 0.34), (2 * W - 0.34, 0.18, 0.16), 0.05)

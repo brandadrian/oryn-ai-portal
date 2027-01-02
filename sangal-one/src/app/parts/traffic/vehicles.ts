@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import type { RoadVehicle } from '../../traffic/road-vehicle';
 import { updateBusModels } from './bus-models';
+import { OWN_SHAPE, shapeOf, type ShapeGroup } from '../../../world/vehicles/car-shapes';
 import { updateCarModels } from './car-models';
 import { drive, type DrivingWorld } from '../../../domain/traffic/driving';
 import {
@@ -37,10 +38,12 @@ export let paintwork: THREE.MeshStandardMaterial;
 export let CAR_PAINTS: RoadVehiclesContent['carPaints'];
 export let ownCar: RoadVehicle;
 let carCount: number;
+/** How many vehicles of each group have a shape, so that the shapes take turns */
+let shapeCount: Record<ShapeGroup, number>;
 let messageBox: HTMLElement;
 let messageEnd: ReturnType<typeof setTimeout> | undefined;
 
-type CarLook = Pick<RoadVehicle, 'colour' | 'plateNumber'>;
+type CarLook = Pick<RoadVehicle, 'shape' | 'colour' | 'plateNumber'>;
 
 export function vehicleType(key: string): VehicleType {
   const type = VEHICLES[key];
@@ -65,14 +68,18 @@ function bodyOf(type: VehicleType, look: CarLook): THREE.BufferGeometry {
   return create(type, colour, plateNumber);
 }
 
-/** Colour and number plate of a car or van, the own car keeps its own */
+/** Shape, colour and number plate of a car or van, the own car keeps its own */
 function carLookOf(type: VehicleType): CarLook {
   if (type.bit === FITS.bus || type.pedals) return {};
   const count = carCount++;
   const { ownCar: own, carPaints, vanPaints } = content.roadVehicles;
-  if (type.kind === own.type) return { colour: own.paint, plateNumber: own.plate };
-  const paints = type.key === 'van' ? vanPaints : carPaints;
-  return { colour: paints[count % paints.length], plateNumber: count * 7 + 1 };
+  if (type.kind === own.type) return { shape: OWN_SHAPE, colour: own.paint, plateNumber: own.plate };
+  const [group, paints] = type.key === 'van' ? (['van', vanPaints] as const) : (['car', carPaints] as const);
+  return {
+    shape: shapeOf(group, shapeCount[group]++),
+    colour: paints[count % paints.length],
+    plateNumber: count * 7 + 1,
+  };
 }
 
 export function addVehicle(
@@ -308,6 +315,7 @@ export function setup(): void {
   });
   paintwork.map = parts.renderer.tex(1024, 1024, paintNumberPlates(plates), true);
   carCount = 0;
+  shapeCount = { car: 0, van: 0 };
   Object.assign(game, { ride: null, slide: 0, steerNow: 0 });
   ownCar = addVehicle(own.type, { x: game.cx, z: game.cz, a: game.ca }, parts.people.car);
   messageBox = document.createElement('div');

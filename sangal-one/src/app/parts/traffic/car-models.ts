@@ -4,7 +4,6 @@ import { Mesh, type Material, type Object3D } from 'three';
 import type { RoadVehicle } from '../../traffic/road-vehicle';
 import { createBodywork } from '../../../world/vehicles/bodywork';
 import { CarModel } from '../../../world/vehicles/car-model';
-import { CAR_SHAPES, shapeOf } from '../../../world/vehicles/car-shapes';
 import { gameModels } from '../core/game-models';
 
 /** The files are loaded when the vehicle is this close */
@@ -13,8 +12,6 @@ const NEAR_DETAILED = 60;
 const NEAR_SIMPLE = 30;
 
 const models = new WeakMap<RoadVehicle, CarModel | null>();
-/** How many vehicles of each group have a shape, so that the shapes take turns */
-const taken: Record<keyof typeof CAR_SHAPES, number> = { car: 0, van: 0 };
 
 export interface CarScene {
   camera: { x: number; z: number };
@@ -54,14 +51,13 @@ async function dress(vehicle: RoadVehicle, look: string, scene: CarScene): Promi
 export function updateCarModels(fleet: readonly RoadVehicle[], scene: CarScene): void {
   const { camera, seconds, ride } = scene;
   for (const vehicle of fleet) {
-    // Only cars and vans have a colour of their own; buses, bikes and scooters are drawn elsewhere
-    if (!vehicle.colour || !vehicle.group.visible) continue;
+    // Only cars and vans have a shape; buses, bikes and scooters are drawn elsewhere
+    if (!vehicle.shape || !vehicle.group.visible) continue;
     const distance = Math.hypot(vehicle.x - camera.x, vehicle.z - camera.z);
     const model = models.get(vehicle);
     if (model === undefined && distance < LOAD_M) {
       models.set(vehicle, null);
-      const group = vehicle.type.key === 'van' ? 'van' : 'car';
-      void dress(vehicle, shapeOf(vehicle.type.kind, group, taken[group]++), scene);
+      void dress(vehicle, vehicle.shape, scene);
     }
     model?.update({
       distance,

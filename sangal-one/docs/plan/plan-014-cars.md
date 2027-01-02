@@ -15,7 +15,7 @@ Parked cars show no number plates, because all cars of one shape are drawn at on
 
 | Test | How | Result |
 |---|---|---|
-| Types, lint, layers, unit tests, build | `npm run check` | Passed on 2 January 2027, 835 tests |
+| Types, lint, layers, unit tests, build | `npm run check` | Passed on 2 January 2027 |
 | Look of every shape | Picture of all shapes side by side, outside the game | Done |
-| Look in the game, turning wheels | Browser tests on the Mac or the Linux PC | Not tested yet |
+| Look in the game | Browser tests and pictures on the Mac | First run: groups traffic, bus, years and play green, but no lorry in the traffic and parked bodies too high above the wheels. Both fixed with unit tests, to be repeated |
 | Frame rate and memory | `tools/test.sh speed` and `memory` before and after | Not tested yet |

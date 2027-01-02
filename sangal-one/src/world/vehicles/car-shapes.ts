@@ -4,14 +4,15 @@
 /** Looks of models.json, in the order in which vehicles take them */
 export const CAR_SHAPES = {
   car: ['car-small', 'car-hatch', 'car-estate', 'car-saloon', 'car-suv'],
-  van: ['car-van', 'car-box-van', 'car-lorry'],
+  van: ['car-van', 'car-lorry', 'car-box-van'],
 } as const;
 
-/** The own car is always the same one */
-const OWN_SHAPE = 'car-hatch';
+export type ShapeGroup = keyof typeof CAR_SHAPES;
 
-export function shapeOf(kind: string, group: keyof typeof CAR_SHAPES, count: number): string {
-  if (kind === 'eigen') return OWN_SHAPE;
+/** The own car is always the same one */
+export const OWN_SHAPE = 'car-hatch';
+
+export function shapeOf(group: ShapeGroup, count: number): string {
   const shapes = CAR_SHAPES[group];
   return shapes[count % shapes.length] ?? OWN_SHAPE;
 }

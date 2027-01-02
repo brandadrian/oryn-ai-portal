@@ -5,7 +5,29 @@ import type { Plugin } from 'vite';
 const CONTENT = 'src/content/2027/loading.json';
 const LOGO = 'public/assets/logo/logo.svg';
 
-export function loadingPage(): Plugin {
+export function loadingPage(): Plugin[] {
+  return [fillLoadingScreen(), paintBeforeStylesheet()];
+}
+
+/**
+ * A stylesheet in the head holds back the first picture until it has arrived. The build puts it behind the loading
+ * screen, which has its own style: the screen is painted at once, everything after the link waits for the styles.
+ */
+function paintBeforeStylesheet(): Plugin {
+  const link = /[ \t]*<link rel="stylesheet"[^>]*>\n?/g;
+  return {
+    name: 'paint-before-stylesheet',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        const styles = html.match(link) ?? [];
+        return html.replace(link, '').replace(/[ \t]*<header>/, (header) => styles.join('') + header);
+      },
+    },
+  };
+}
+
+function fillLoadingScreen(): Plugin {
   return {
     name: 'loading-page',
     transformIndexHtml: {

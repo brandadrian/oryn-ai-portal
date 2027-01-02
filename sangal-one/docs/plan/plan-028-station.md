@@ -49,7 +49,8 @@ Decided on the way, open to change:
 - East of along -60 the ground below platforms 6/7 rises by about one metre. The platform follows it there, so its edge is low at that end.
 - The signals always show red. Their places are assumed, the kind comes from photos.
 - The track of platform 7 ends at along -61, as in the map data.
-- The ballast is part of the picture of the platforms, so that it costs no draw call of its own where both are drawn.
+- The ballast is part of the picture of the platforms, which keeps its size. So it costs no memory for pictures and no draw call of its own where both are drawn.
+- A phone has no memory left. The new shapes need about 1.2 MB, so the signs of the underpasses are painted at half size on phones. Each of the about 20 signs saves 0.5 MB.
 
 | Test | How | Result |
 |---|---|---|

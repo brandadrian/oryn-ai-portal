@@ -11,7 +11,7 @@ type Labels = StationContent['labels'];
 /** Part of a picture: left, bottom, right, top, from 0 to 1 */
 export type PicturePart = readonly [left: number, bottom: number, right: number, top: number];
 
-const GROUND_PX = { width: 512, height: 1536 };
+const GROUND_PX = { width: 512, height: 1024 };
 /** Metres along the tracks until the ground repeats */
 export const GROUND_REPEAT_M = 4;
 /** Metres across the tracks that the whole picture shows */
@@ -55,7 +55,7 @@ export const BED: readonly [number, number] = [shareUp(BED_M.from), shareUp(BED_
 function paintAsphalt(context: Context, fill: Fill, random: Random): void {
   const { width, height } = GROUND_PX;
   fill(0, 0, width, height, '#85827d');
-  for (let stain = 0; stain < 60; stain++) {
+  for (let stain = 0; stain < 40; stain++) {
     const radius = 12 + random() * 60;
     const [x, y] = [radius + random() * (width - 2 * radius), random() * height];
     const gradient = context.createRadialGradient(x, y, 0, x, y, radius);
@@ -64,7 +64,7 @@ function paintAsphalt(context: Context, fill: Fill, random: Random): void {
     gradient.addColorStop(1, `${tone}00`);
     fill(x - radius, y - radius, 2 * radius, 2 * radius, gradient);
   }
-  for (let stone = 0; stone < 3900; stone++)
+  for (let stone = 0; stone < 2600; stone++)
     fill(random() * width, random() * height, 2, 2, random() < 0.5 ? '#6a676366' : '#aeaaa366');
 }
 
@@ -110,8 +110,8 @@ function paintBed(fill: Fill, random: Random): void {
   const top = pxDown(BED_M.to + 0.1);
   const height = pxDown(BED_M.from - 0.1) - top;
   fill(0, top, width, height, '#6f675d');
-  for (let stone = 0; stone < 9000; stone++) {
-    const size = 4 + random() * 7;
+  for (let stone = 0; stone < 6000; stone++) {
+    const size = 3 + random() * 6;
     const tone = Math.floor(70 + random() * 90);
     const color = `rgb(${tone + 6},${tone},${tone - 9})`;
     fill(random() * width, top + random() * (height - size), size, size * 0.8, color);
@@ -128,8 +128,8 @@ function paintBed(fill: Fill, random: Random): void {
     fill(left, start, 3, long, '#bdb7ab');
     for (const side of [-1, 1]) {
       const rail = pxDown(middle + (side * BED_M.gauge) / 2);
-      fill(left + 2, rail - 24, thick - 4, 48, '#8a7461');
-      fill(left + thick / 2 - 6, rail - 20, 12, 40, '#4b4038');
+      fill(left + 2, rail - 0.15 * PX_PER_M, thick - 4, 0.3 * PX_PER_M, '#8a7461');
+      fill(left + thick / 2 - 6, rail - 0.12 * PX_PER_M, 12, 0.24 * PX_PER_M, '#4b4038');
     }
   }
 }

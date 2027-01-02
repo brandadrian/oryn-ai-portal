@@ -274,6 +274,33 @@ Decided by Adrian on 2 January 2027 as proposed.
 | 2 | What stands at the places of the art works? | A plain placeholder without motif, for example a band of plain coloured tiles where Miró's frieze is, so that the wall is not empty |
 | 3 | Are the upper floors of the main building walkable? | No, only up to the first landing of the stair |
 
+### <a id="proposed-fr-086"></a>FR-086 Schützengarten truck in the traffic
+
+Status: **Proposed** on 2 January 2027, waits for Adrian's confirmation. Built after the conversion of [plan-005](plan/plan-005-code-structure.md).
+
+Why: Adrian wants a truck of the Brauerei Schützengarten, the St. Gallen brewery founded in 1779, to pass by now and then, as in the real city. Sources are in [brewery-truck.md](assets/sources/brewery-truck.md).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | In 2027 a delivery truck of the Brauerei Schützengarten drives in the normal traffic. It follows the same rules as all other vehicles: lanes, right of way, traffic lights, gaps and collisions. | Browser test, unit test of the traffic rules with the truck |
+| 2 | It is a two-axle beverage truck of about 9 metres length, 2.55 metres width and 3.6 metres height, with a cab and a box body. It is slower and steers more slowly than the van. | Picture, unit test of the values |
+| 3 | Both sides of the box carry the word «Schützengarten» as large painted text, and a small line «St. Gallen seit 1779». The text is drawn by the game. No logo file and no photo of the brewery is used. | Picture |
+| 4 | Colours and layout of the truck follow a photo of a real Schützengarten truck (see open question 1). Until then it is white with dark lettering. | Picture next to the photo |
+| 5 | On average one truck passes the player about every 3 minutes of play, at most one is in sight at the same time. On foot, on the scooter and in the car. | Browser test: count over 15 minutes, 3 to 8 passes |
+| 6 | It has a deep engine sound and a horn like the bus. | Heard by Adrian |
+| 7 | In 1910 it does not exist ([NFR-013](#nfr-013)). | Test of the years |
+| 8 | Size, speed, colours, texts and frequency are content in `road-vehicles.json` and `road-traffic.json`, not program code ([NFR-014](#nfr-014)). | Review of the change, unit test: a changed value changes the truck |
+
+Not part of this: the truck stops and unloads crates at restaurants, the historical Saurer of 1917, horse carts of the brewery in 1910. These go to [ideas](ideas/README.md) if Adrian wants them.
+
+### Open questions for FR-086
+
+| # | Question | Proposal |
+|---:|---|---|
+| 1 | How does a truck of today really look? No free photo of the current fleet was found, only that about 50 vehicles deliver every day. | Adrian takes or sends a photo of one truck. Until then white with dark lettering (point 4) |
+| 2 | How often should it come? | About every 3 minutes near the player, at most one in sight (point 5) |
+| 3 | Only driving, or also stopping at restaurants to unload? | Only driving for now, unloading as an idea for later |
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |

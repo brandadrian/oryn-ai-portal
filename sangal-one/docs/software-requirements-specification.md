@@ -146,6 +146,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-081"></a>FR-081 | Mission «Ziitreis 1910» | The Textilmuseum misses a valuable embroidery. The player goes to 1910, follows clues at the same places in both eras and returns it in 2027. The story is marked as invented, facts about the embroidery age have a source. | Should | S-01 | UC-04, UC-10 |
 | <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player has to play five passes and score three goals. Direction and power are chosen with mouse or touch by aiming and holding. | Should | S-01 | UC-10 |
 | <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. | Should | S-01 | UC-09 |
+| <a id="fr-092"></a>FR-092 | Loading screen at the start place | After the choice of the start place, a loading screen with a picture of the place, real progress and a St. Gallen saying stays until the surroundings are built. Checks: [detail](#proposed-fr-092). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -273,6 +274,34 @@ Decided by Adrian on 2 January 2027 as proposed.
 | 1 | Should the way lead through the famous hall of the main building, as the real way does, or straight into the library building? | Both doors work, the signpost leads through the main building |
 | 2 | What stands at the places of the art works? | A plain placeholder without motif, for example a band of plain coloured tiles where Miró's frieze is, so that the wall is not empty |
 | 3 | Are the upper floors of the main building walkable? | No, only up to the first landing of the stair |
+
+### <a id="proposed-fr-092"></a>FR-092 Loading screen at the start place
+
+Status: **Proposed** on 2 January 2027. Nothing is built before Adrian has confirmed it.
+
+Why: Adrian wants a loading screen when the start place is chosen. Today the button «Los gehts» is ready after under a second on a PC, but parts of the city still appear for about three seconds.
+
+```mermaid
+flowchart LR
+	Choose["Start screen:<br/>choose the place"] --> Go["«Los gehts»"]
+	Go -->|"surroundings built"| Game["Game"]
+	Go -->|"still loading"| Load["Loading screen:<br/>picture, progress, saying"]
+	Load -->|"all built"| Game
+	Load -->|"error"| Error["«Nomol probiere»<br/>or back to the choice"]
+```
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | After «Los gehts» a loading screen covers the game until everything within the view range of the quality level around the start place is built. The player cannot move behind it. | Browser test on PC and phone: no new part of the city appears after it closes, as long as the player stands |
+| 2 | If everything is already built, the game opens at once. There is no minimum time and no artificial wait. | Browser test: choose, wait, start |
+| 3 | The screen shows a picture of the start place taken from the game, its name, a progress bar and one saying. There is one picture per start place, at most 150 KB each. | Browser test at all six places, size check |
+| 4 | The progress is real: finished parts of all needed parts. It never goes back. | Unit test, browser test with a slow connection |
+| 5 | With a 50 Mbit/s connection the player who presses «Los gehts» at once can walk within 10 seconds after opening the page ([NFR-003](#nfr-003)). | Browser test with limited connection, Adrian tries it on the phone |
+| 6 | After 10 seconds of waiting a button «Trotzdem los» appears, as soon as the ground around the player is there. | Browser test with a very slow connection |
+| 7 | If a part cannot be loaded, the screen says so and offers «Nomol probiere» and «Zrugg», which leads back to the choice. It never stays without a way out. | Browser test with blocked files |
+| 8 | A jump on the large map or to a hotspot shows the same screen with progress and saying, without a picture, only if the jump takes longer than half a second. | Browser test: near jump, far jump |
+| 9 | The sayings are friendly, in St. Gallen dialect and stored in `src/content/2027/`. A new one is one line, described in the [guide for sentences](guides/sentence.md) ([NFR-014](#nfr-014)). | Content check, Adrian reads the sayings |
+| 10 | Pictures and sayings belong to the year. The screen of 2027 never shows anything of 1910 and the other way round ([NFR-013](#nfr-013)). | `tools/test.sh years` |
 
 ## Assumptions and open issues
 

@@ -10,7 +10,8 @@ import {
 } from 'three';
 import { createRandomFor, type Random } from '../../shared/random';
 import type { PlaceTools } from '../building-kit/place-tools';
-import { createCrown } from './tree-crown';
+import type { DistanceSwitch } from '../rendering/distance-switch';
+import { createCrown, thinCrown } from './tree-crown';
 
 export interface Tree {
   x: number;
@@ -26,6 +27,9 @@ export const BARK_COLOR = 0x6b5a48;
 /** Trees of the old town are drawn in cells of this size */
 const CELL_M = 130;
 const TREE_SEED = 77;
+/** From here on a cell shows crowns with fewer leaves, and further away no trunks */
+const FAR_M = 130;
+const TRUNK_M = 260;
 
 const pose = new Object3D();
 
@@ -76,6 +80,7 @@ export function plantOldTownTrees(
   trees: readonly MeasuredTree[],
   leaves: Material,
   tools: TreeTools,
+  byDistance: DistanceSwitch,
 ): void {
   const random = createRandomFor(TREE_SEED);
   const cells = new Map<string, MeasuredTree[]>();
@@ -87,16 +92,19 @@ export function plantOldTownTrees(
     else cells.set(key, [tree]);
   }
   const crowns = [createCrown(random), createCrown(random)];
+  const farCrowns = crowns.map(thinCrown);
   const trunk = new CylinderGeometry(0.5, 0.8, 1, 7);
   const bark = new MeshLambertMaterial({ color: BARK_COLOR });
   for (const [key, cell] of cells) {
-    const crown = crowns[Number(key.at(-1))] ?? trunk;
-    plantCell(scene, cell, { crown, leaves, trunk, bark }, { ...tools, random });
+    const [crown, farCrown] = [crowns, farCrowns].map((shapes) => shapes[Number(key.at(-1))] ?? trunk);
+    if (!crown || !farCrown) continue;
+    plantCell(scene, cell, { crown, farCrown, leaves, trunk, bark }, { ...tools, random, byDistance });
   }
 }
 
 interface TreeBodies {
   crown: BufferGeometry;
+  farCrown: BufferGeometry;
   leaves: Material;
   trunk: BufferGeometry;
   bark: Material;
@@ -105,8 +113,8 @@ interface TreeBodies {
 function plantCell(
   scene: Object3D,
   cell: readonly MeasuredTree[],
-  { crown, leaves, trunk, bark }: TreeBodies,
-  { groundAt, addObstacle, random }: TreeTools & { random: Random },
+  { crown, farCrown, leaves, trunk, bark }: TreeBodies,
+  { groundAt, addObstacle, random, byDistance }: TreeTools & { random: Random; byDistance: DistanceSwitch },
 ): void {
   const crowns = new InstancedMesh(crown, leaves, cell.length);
   const trunks = new InstancedMesh(trunk, bark, cell.length);
@@ -125,4 +133,14 @@ function plantCell(
     scene.add(mesh);
   }
   crowns.receiveShadow = false;
+  const far = new InstancedMesh(farCrown, leaves, 0);
+  far.count = cell.length;
+  far.instanceMatrix = crowns.instanceMatrix;
+  far.instanceColor = crowns.instanceColor;
+  far.castShadow = true;
+  far.boundingSphere = crowns.boundingSphere;
+  scene.add(far);
+  byDistance.add(crowns, crowns.boundingSphere, { to: FAR_M });
+  byDistance.add(far, crowns.boundingSphere, { from: FAR_M });
+  byDistance.add(trunks, crowns.boundingSphere, { to: TRUNK_M });
 }

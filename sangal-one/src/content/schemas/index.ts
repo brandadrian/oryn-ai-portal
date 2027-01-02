@@ -1,6 +1,7 @@
 import { centre } from './centre';
 import { football } from './football';
 import { grabenhalle } from './grabenhalle';
+import { lounge } from './lounge';
 import { radio } from './radio';
 import { sounds } from './sounds';
 // Shape of the content files. The build checks every file against its schema, the types are derived from it
@@ -18,6 +19,7 @@ export const schemas = {
   centre,
   football,
   grabenhalle,
+  lounge,
   multergasse,
   mustard,
   neumarkt,

@@ -18,8 +18,8 @@ FACE = {'mouth/mouth-angles-up': 0.6, 'eyebrows/eyebrows-trans-up': 0.5}
 # weight: -1 (thinnest) to 1 (heaviest). Angles in degrees from the vertical. cuff: end of the sleeve as a
 # share of the upper arm. waist: metres that the trousers sit lower than on the base body
 PLAYERS = {
-    'saba': {'gender': 'male', 'age': 'young', 'hair': 'short', 'sleeves': 'short', 'hairline': 'usual',
-             'volume': 0.013, 'face': FACE, 'collar_drop': -0.016, 'neck': 0.08, 'hem': 0.014,
+    'saba': {'gender': 'male', 'age': 'young', 'hair': 'short', 'sleeves': 'short', 'hairline': 'curly',
+             'volume': 0.006, 'face': FACE, 'collar_drop': -0.016, 'neck': 0.08, 'hem': 0.014,
              'height': 1.75, 'weight': 1.0, 'width': 1.16, 'head_width': 1.1, 'girth': 0.2, 'belly': 0.085,
              'arms': 15, 'forearms': 3, 'legs': 0, 'cuff': 0.84, 'waist': -0.075,
              'limbs': {'thigh': 1.12, 'calf': 1.15, 'upperarm': 1.15, 'lowerarm': 1.12}},
@@ -32,14 +32,14 @@ PLAYERS = {
 
 PLAYER_LOOKS = {
     'saba': {
-        'player': dict(skin='#d29a78', hair='#3c3b3d', shirt='#7d2430', trousers='#2f3b52', shoes='#e9e6df',
-                       brow_hair='#332e2c', brow_half=0.0055, eyes='#4a3321', collar='#e9dfd2', placket='#6c1c27',
+        'player': dict(skin='#d29a78', hair='#454446', shirt='#7d2430', trousers='#2f3b52', shoes='#e9e6df',
+                       brow_hair='#332e2c', brow_half=0.0055, lid=0.9, eyes='#4a3321', collar='#e9dfd2', placket='#6c1c27',
                        belt='#1c1a19', buckle='#b08d45', sole='#ffffff', stripe='#7d2430',
                        stubble='#80746c', watch=('#c9ced2', '#1f2a33')),
     },
     'ueli': {
         'player': dict(skin='#e2aa86', hair='#2b2320', shirt='#3f6fa8', trousers='#6a5a44', shoes='#5b3d28',
-                       brow_half=0.0048, eyes='#3d5a63', collar='#7ba3d0', placket='#35609a',
+                       brow_half=0.0048, lid=0.9, eyes='#3d5a63', collar='#7ba3d0', placket='#35609a',
                        belt='#4b2f1d', buckle='#b08d45', sole='#2b211b', edelweiss=True,
                        watch=('#3a2a1e', '#f1ead8')),
     },

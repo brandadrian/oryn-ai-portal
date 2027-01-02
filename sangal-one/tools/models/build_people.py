@@ -60,6 +60,9 @@ HAIRLINES = {
               (90, 0.026), (106, 0.024), (118, -0.02), (136, -0.056), (180, -0.07)],
     'high': [(0, 0.078), (20, 0.084), (38, 0.082), (52, 0.05), (64, 0.01), (72, -0.012), (80, -0.012),
              (90, 0.012), (106, 0.01), (118, -0.018), (136, -0.05), (180, -0.064)],
+    # Without sideburns, the curls of the game cover its edge
+    'curly': [(0, 0.064), (24, 0.066), (40, 0.06), (54, 0.046), (64, 0.03), (72, 0.02), (80, 0.02),
+              (90, 0.03), (106, 0.024), (118, -0.02), (136, -0.056), (180, -0.07)],
 }
 
 FIGURES = {
@@ -489,6 +492,29 @@ def eye_middles(positions, groups):
     return [positions[sorted({v for face, _ in groups[f'helper-{s}-eye'] for v in face})].mean(axis=0) for s in 'lr']
 
 
+# Share of the picture
+EYE_SQUARE = 0.0625
+
+
+def spread_eyes(positions, uvs, faces, faces_uv, centres):
+    """Every eye gets a large square of its own in the picture, so that the pupils are round."""
+    faces_uv = list(faces_uv)
+    result = []
+    for centre in centres:
+        corner = free_square(uvs, faces_uv + result, EYE_SQUARE)
+        first = len(uvs)
+        own = [face for face in faces if positions[face][:, 0].mean() * centre[0] > 0]
+        places = np.concatenate([positions[face] for face in own])
+        flat = (places - centre)[:, [0, 2]]
+        flat = flat / (2.2 * np.abs(flat).max()) + 0.5
+        uvs = np.vstack([uvs, corner + flat * EYE_SQUARE])
+        for face in own:
+            result.append(list(range(first, first + len(face))))
+            first += len(face)
+    ordered = [face for centre in centres for face in faces if positions[face][:, 0].mean() * centre[0] > 0]
+    return uvs, list(zip(ordered, result))
+
+
 def mouth_middle(positions, faces, eyes):
     """The line between the lips: where the profile of the face steps back below the nose."""
     surface = surface_of(positions, faces)
@@ -549,6 +575,8 @@ def assemble(figure):
     faces_uv = [face_uv for i, face_uv in enumerate(faces_uv) if i not in feet]
     zones = [zone for i, zone in enumerate(zones) if i not in feet]
     on_body = len(faces)
+    if is_player:
+        uvs, eyes = spread_eyes(positions, uvs, [face for face, _ in eyes], faces_uv, eye_centres)
     for face, face_uv in eyes:
         faces.append(face)
         faces_uv.append(face_uv)
@@ -682,7 +710,7 @@ def paint_pixels(points, normals, zones, known, look, body):
         # Lashes along the upper lid
         across = (x - middle[0]) * side
         lid = face & (np.abs(across) < 0.0165) & (np.abs(z - middle[2] - 0.0075 + 14 * across ** 2) < 0.0016)
-        shade[lid] *= 0.6
+        shade[lid] *= look.get('lid', 0.6)
         # Brows: thin, arched, tapering outwards. They do not drop towards the nose, which would look grim
         along = (across + 0.016) / 0.042
         arch = middle[2] + look.get('brow', 0.0195) + 0.0055 * np.sin((0.3 + 0.62 * np.clip(along, 0, 1)) * math.pi)

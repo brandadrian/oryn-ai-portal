@@ -3,6 +3,7 @@ import {
   MeshBasicMaterial,
   MeshStandardMaterial,
   type CanvasTexture,
+  type ColorRepresentation,
   type Material,
   type Texture,
 } from 'three';
@@ -50,9 +51,11 @@ type FlatPictures = Pick<
 >;
 
 const flat = (map: Texture): MeshBasicMaterial => new MeshBasicMaterial({ map, side: DoubleSide });
+/** Letters are painted in white once, the colour comes with the material */
+const WHITE = '#ffffff';
 
-const cutOut = (map: CanvasTexture): MeshBasicMaterial =>
-  new MeshBasicMaterial({ transparent: true, alphaTest: 0.45, side: DoubleSide, map });
+const cutOut = (map: CanvasTexture, color: ColorRepresentation): MeshBasicMaterial =>
+  new MeshBasicMaterial({ transparent: true, alphaTest: 0.45, side: DoubleSide, map, color });
 
 function createSurfaces(random: Random, plaster: Texture | null, content: StadiumContent): Surfaces {
   const concrete = createPlaceSurface(plaster);
@@ -69,17 +72,21 @@ function createSurfaces(random: Random, plaster: Texture | null, content: Stadiu
 function createFlatPictures(content: StadiumContent): FlatPictures {
   const lamp = new MeshBasicMaterial({ color: 0xfffbe8, side: DoubleSide });
   const { gate, shop, roof, hall } = content.signs;
-  const small = { width: 512, font: 'bold 130px Arial' };
+  const roofName = field.paintFreeLetters(roof, WHITE);
+  const hallName = field.paintFreeLetters(hall, WHITE, { width: 512, font: 'bold 130px Arial' });
+  const shopName = field.paintFreeLetters(shop, WHITE, {
+    width: 1024,
+    font: 'italic bold 112px Arial',
+    baseline: 96,
+  });
   return {
     lamp,
     gateSign: flat(field.paintSign(gate, '#0b7a3e', '#f4f4ef')),
-    shop: cutOut(
-      field.paintFreeLetters(shop, '#1f4fa0', { width: 1024, font: 'italic bold 112px Arial', baseline: 96 }),
-    ),
-    hallNameBlue: cutOut(field.paintFreeLetters(hall, '#1a56a8', small)),
-    hallNameYellow: cutOut(field.paintFreeLetters(hall, '#f2c230', small)),
-    roofLetters: cutOut(field.paintFreeLetters(roof, '#f4f4ef')),
-    roofShade: cutOut(field.paintFreeLetters(roof, '#6a7276')),
+    shop: cutOut(shopName, '#1f4fa0'),
+    hallNameBlue: cutOut(hallName, '#1a56a8'),
+    hallNameYellow: cutOut(hallName, '#f2c230'),
+    roofLetters: cutOut(roofName, '#f4f4ef'),
+    roofShade: cutOut(roofName, '#6a7276'),
     pylon: flat(field.paintPylon(content)),
   };
 }

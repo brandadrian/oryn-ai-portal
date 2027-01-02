@@ -7,12 +7,12 @@ import type { RailGame } from '../../transit/rail-game';
 import { createTrainControls } from '../../transit/train-controls';
 import { TrainRide } from '../../transit/train-ride';
 import { TrainService } from '../../transit/train-service';
+import { DRIVER, TRAIN_TYPE } from '../../transit/train-vehicle';
 import { RailSounds } from '../../../audio/rail-sounds';
 import type { DistrictMap } from '../../../domain/city/district-map';
 import { lineGap } from '../../../domain/traffic/district-ground';
 import { releaseTraffic } from '../../../domain/traffic/path';
-import type { Ai } from '../../../domain/traffic/traffic-world';
-import { rectDistance, type Placed, type VehicleType } from '../../../domain/traffic/vehicle';
+import { rectDistance, type Placed } from '../../../domain/traffic/vehicle';
 import { createRailNetwork, type RailNetwork } from '../../../domain/transit/rail-network';
 import { isTrainComing, platformSide } from '../../../domain/transit/rail-rules';
 import type { Schedule } from '../../../domain/transit/timetable';
@@ -40,29 +40,6 @@ import { game } from '../core/state';
 import { parts } from '../parts';
 import { startDepartureBoards } from './departure-boards';
 
-/** For the traffic a piece of a train is a vehicle like a bus. Its length is that of the piece */
-const TRAIN_TYPE: Omit<VehicleType, 'len' | 'hl'> = {
-  key: 'bus',
-  bit: 4,
-  kind: 'tango',
-  name: 'Zug der Appenzeller Bahnen',
-  wid: HALF_WIDTH * 2,
-  hw: HALF_WIDTH,
-  hgt: 3.7,
-  wb: 4,
-  acc: 1,
-  top: 17,
-  turn: 0,
-  bite: 0,
-  quick: 1,
-  grip: 6,
-  brake: 3,
-  cam: 16,
-  tone: 0.3,
-  rear: 5,
-};
-/** Marks a train as driven, so that the traffic leaves it alone */
-const DRIVER: Partial<Ai> = { path: [], hold: [], stuck: 0, wait: 0, from: 0, to: 0, at: 0, back: 0, rub: 0 };
 const STATION_STOP = 'St. Gallen';
 const BOARD_FROM_TRACK_M = 3.4;
 /** Trains get a model within this distance, but not farther than the tiles are loaded */

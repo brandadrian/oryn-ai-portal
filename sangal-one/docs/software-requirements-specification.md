@@ -138,14 +138,14 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-073"></a>FR-073 | Audimax of the HSG | The player walks through the hall of the main building 01 and a passage into the foyer of the library building 09 and into the Audimax 09-010, built after photos and the values of [hsg-interior.md](assets/sources/hsg-interior.md). Art works are plain placeholders, upper floors are closed. Checks: [details](#proposed-fr-073). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-05, UC-10 |
 | <a id="fr-074"></a>FR-074 | Mission «Management-Seminar an der HSG» | After the training at Espenmoos. The player gets rid of the sales guy in front of the Audimax without signing anything and repairs the beamer. Then Martullo-Blocher, a marked parody, starts the seminar. The rules of FR-058 apply. Checks: [details](#proposed-fr-074). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-10 |
 | <a id="fr-075"></a>FR-075 | Mission «Bsuech bim Pipo» | The player visits Pipo and brings him his lost binoculars. | Should | S-01 | UC-10 |
-| <a id="fr-076"></a>FR-076 | Mission «Uf a s OpenAir» | The player goes to the OpenAir (FR-083) and finds the lost things of a tent neighbour. | Should | S-01 | UC-09, UC-10 |
+| <a id="fr-076"></a>FR-076 | Mission «Uf a s OpenAir» | The player goes to the OpenAir (FR-083) and finds the lost things of a tent neighbour. Checks: [detail](#proposed-fr-083-mission). | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-077"></a>FR-077 | Mission «Söilirenne» | At the Olma (FR-064) the player cheers a piglet to the finish. There are no bets with money. | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-078"></a>FR-078 | Swimming and mission «Bade i de Drei Weiere» | The player can swim in the ponds of Drei Weieren and get out at the jetties and the shore. Nobody can drown. In the mission the player swims a round. | Should | S-01 | UC-01, UC-10 |
 | <a id="fr-079"></a>FR-079 | Camera | The phone has a camera. The player takes photos with it and looks at the last ones. They stay on the device. | Should | S-01 | UC-01, UC-10 |
 | <a id="fr-080"></a>FR-080 | Mission «D Rega landet» | With Pipo on the roof of Kantonsspital the player photographs the Rega (FR-047) while it lands. The photo counts if the helicopter is well in the picture. | Should | S-01 | UC-10 |
 | <a id="fr-081"></a>FR-081 | Mission «Ziitreis 1910» | The Textilmuseum misses a valuable embroidery. The player goes to 1910, follows clues at the same places in both eras and returns it in 2027. The story is marked as invented, facts about the embroidery age have a source. | Should | S-01 | UC-04, UC-10 |
 | <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player has to play five passes and score three goals. Direction and power are chosen with mouse or touch by aiming and holding. | Should | S-01 | UC-10 |
-| <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. | Should | S-01 | UC-09 |
+| <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. Checks: [detail](#proposed-fr-083). | Should | S-01 | UC-09 |
 | <a id="fr-084"></a>FR-084 | The man with the dog | A friendly homeless man with a dog appears mainly at the station and at Marktplatz and asks once per visit «Hoi, hettsch mer vilicht füf Stutz?». Whatever the answer, he stays kind and is never the butt of a joke. Checks [below](#proposed-fr-084). | Should | S-01 | UC-01 |
 | <a id="fr-086"></a>FR-086 | Schützengarten truck | In 2027 a delivery truck of the Brauerei Schützengarten passes the player now and then in the normal traffic. | Should | S-01 | UC-01 |
 | <a id="fr-085"></a>FR-085 | Passages through houses | In the old town and the abbey district the player can walk through the small passages through and under houses, for example between Marktplatz and Neugasse and at the Klosterhof. Checks in [Changes in detail](#proposed-fr-085). | Should | S-01 | UC-01 |
@@ -709,6 +709,53 @@ Why: Adrian wants fans on the stands and a running match of FC St. Gallen, alway
 | 8 | Players and spectators are loaded and computed only near the stadium. The rest of the city runs as fast as before, and the speed goals still hold at the stadium on PC and phone ([NFR-001](#nfr-001)). | Measurement, browser test |
 
 Not part of this: taking part in the match. The training at Espenmoos ([FR-070](#fr-070), [FR-082](#fr-082)) stays as it is.
+
+### <a id="proposed-fr-083"></a>FR-083 OpenAir St. Gallen in detail
+
+Status: **Proposed**. Nothing is built. Adrian asked on 2 January 2027 to have the event fully specified from what can be found online. Facts and links: [openair.md](assets/sources/openair.md).
+
+The festival lies on the flat meadow inside the bend of the Sitter near Bruggen. According to the map data it is inside the measured area, about 3.8 km west of Marktplatz, around x -3800, z 1200. The ground there is nearly flat and rises to the west. This has not been tried in the game.
+
+```mermaid
+flowchart TB
+	West["Main entrance, on the slope in the west"] --> Info["Centre on the hill: info, Sanität, Plaza"]
+	Info --> Sitter["Sitterbühne, main stage by the river"]
+	Info --> Stern["Sternenbühne, north"]
+	Info --> Campo["Campo, small stage, south-west"]
+	Info --> Dance["Day Dance, southern tip"]
+	Sitter --- Intro["Intro, tent stage on the river bank"]
+	Bridge["Bridge over the Sitter, from the town"] --> Sitter
+```
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The event exists in 2027 only ([NFR-013](#nfr-013)). It uses the real ground, river, paths, bridge and farm houses of the place. | Test of the years, walk |
+| 2 | The places stand as on the festival's site plan of 2026: main entrance in the west, Sitterbühne at the river near the bridge, Sternenbühne north of it, Intro on the river bank, Plaza on the rise opposite the Sitterbühne, Campo in the south-west, Day Dance at the southern tip. | Compare a view from above with the plan |
+| 3 | Sitterbühne and Sternenbühne are large roofed stages with light, two screens and figures playing. The Intro is a tent, Campo and Plaza are small open stages, Day Dance is a dance floor with a DJ. | Visit all six |
+| 4 | At least 600 tents stand on the meadows and up to the edge of the forest, in many colours, with pavilions, tarps, camp chairs and fire places. Paths between them stay free. A phone may show fewer. | Walk through, count of the content |
+| 5 | Camp life can be seen: sausages over a fire, home-made bars, people playing Jass, people lying on straw, someone washing in the Sitter. | Walk through |
+| 6 | At least eight food and drink stands with own invented names: sausage, cheese, burger, pizza from a three-wheeler, Asian, Mexican, bar, milk bar. | Read all signs |
+| 7 | Also there: info stand, Sanität, toilets, showers, deposit stand, merch tent, lockers and a raised wheelchair platform at both large stages. | Find each |
+| 8 | Paths at the entrance, before the stages and between the tents are muddy with puddles and straw. Footsteps sound wet there. Most figures wear rubber boots, rain jackets or ponchos, and all wear a wristband. | Walk, Adrian looks and listens |
+| 9 | A large crowd stands before a playing stage and moves to the music, others walk between the places ([FR-062](#fr-062)). At least 150 figures are seen before the Sitterbühne, fewer on a phone. | Count, speed test |
+| 10 | Invented bands play music generated in the game ([FR-067](#fr-067)). The two large stages take turns, the screens show the name of the band. Music gets louder near a stage and is heard faintly on the whole meadow. No name belongs to a real band, which is checked by a web search. | Adrian listens, search per name |
+| 11 | Sponsor places are neutral («Bank-Lounge», «Festivalshop»). No logo, no real person, no photo or recording of the real festival is used. | Review of all signs and files |
+| 12 | While the event is active no car, bus or scooter drives on the festival ground. Without the event the meadow and its roads are as before ([FR-061](#fr-061)). | Drive to the edge, normal day |
+| 13 | When the event is chosen, the start screen offers «Haupteingang OpenAir» as start place, and the large map marks the ground. | Start there |
+| 14 | A phone keeps the same frame rate as at Marktplatz on a normal day, with an allowance of 10 % ([NFR-002](#nfr-002)). | Measurement |
+
+Sample first: one corner before the Sitterbühne with the stage, ten tents, one food stand, ten figures and a muddy path. The rest is built after Adrian has confirmed the look.
+
+### <a id="proposed-fr-083-mission"></a>FR-076 Mission «Uf a s OpenAir» in detail
+
+Status: **Proposed**.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Pipo sends the player to a tent neighbour on the camping ground. The mission needs the OpenAir to be active and offers to switch it on. | Play the mission |
+| 2 | Three things are searched in any order: a rubber boot stuck in the mud before the Sitterbühne, a sleeping bag drying on the bank of the Sitter, a tent peg borrowed at a fire place. | Play all orders |
+| 3 | A thing is found within 2 m, no swimming or skill is needed. The signpost shows the area, not the exact spot ([FR-072](#fr-072)). | Play the mission |
+| 4 | At the end the neighbour thanks the player and offers a sausage. The texts are invented. | Read all texts |
 
 ## Assumptions and open issues
 

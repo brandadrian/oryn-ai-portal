@@ -165,7 +165,11 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-107"></a>FR-107 | Mission «Uf a d Olma» | A phone call invites the player to the OLMA, and accepting it switches the event on. Checks: [detail](#proposed-fr-107). | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
 | <a id="fr-106"></a>FR-106 | Natural grass | Lawns and meadows look natural, with blades, flowers and patches near the player. Checks: [detail](#proposed-fr-106). | Could | S-01 | UC-01 |
+<<<<<<< HEAD
 | <a id="fr-114"></a>FR-114 | Logo of the game | The game has its own logo: on the start screen, on the loading screens, as browser and app icon and in the README. Checks: [detail](#proposed-fr-114). | Could | S-01 | UC-01 |
+=======
+| <a id="fr-120"></a>FR-120 | Continue after a reload | After the page is reloaded, the player stands where they were, without the start screen. Checks: [detail](#proposed-fr-120). | Should | S-01 | UC-01 |
+>>>>>>> 496751f (SANGAL ONE: FR-120 continue after a reload (proposal))
 
 ## Non Functional Requirements
 
@@ -940,6 +944,7 @@ Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked o
 
 Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
 
+<<<<<<< HEAD
 ### <a id="proposed-fr-114"></a>FR-114 Logo of the game
 
 Status: **Confirmed** by Adrian on 2 January 2027: draft A, two towers, in the dark version. Implementation and tests: [plan-014](plan/plan-014-logo.md).
@@ -952,6 +957,23 @@ Status: **Confirmed** by Adrian on 2 January 2027: draft A, two towers, in the d
 | 4 | The mark alone is the browser icon and the icon on the home screen of a phone. It can be told apart at 16 px. | Open the game, save it to the home screen |
 | 5 | The README of the game shows the logo, readable on light and dark ground. | Look at GitHub in both themes |
 | 6 | The logo appears without a wait and without a further font, all files together are at most 20 KB, apart from the PNG app icon. | Size check |
+=======
+### <a id="proposed-fr-120"></a>FR-120 Continue after a reload
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built, see [plan-018](plan/plan-018-continue-after-reload.md).
+
+Why: Adrian asked on 2 January 2027 that the last position is kept in the browser. Today the place is only kept if the browser takes the page away, a reload by the player starts at the start screen.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | A reload of the same browser tab shows no start screen. The player stands at the same place (at most 3 m away) and looks in the same direction. The saved place is at most 2 seconds old. | Browser test on PC and phone |
+| 2 | Figure and settings are as before (already kept today). The place is kept per year, so 2027 and 1910 never use each other's place ([NFR-013](#nfr-013)). | Unit test |
+| 3 | A new tab, or a visit after the tab was closed, starts with the start screen as today. | Unit test, browser test |
+| 4 | On a scooter or bike the player continues on foot at the same place. In a bus or train the player stands where they last were on foot. A mission in progress is not kept and can be started again. | Unit test, browser test |
+| 5 | If the saved place cannot be read or lies outside the city, the start screen is shown. If it is inside a house, for example after an update, the player stands at the nearest free place. | Unit test |
+| 6 | A place in the address has priority over the saved place. The start screen stays reachable from the game. | Browser test |
+| 7 | If the page is interrupted several times in a row, the start screen is shown, as today. | Unit test |
+>>>>>>> 496751f (SANGAL ONE: FR-120 continue after a reload (proposal))
 
 ## Assumptions and open issues
 

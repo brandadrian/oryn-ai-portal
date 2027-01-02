@@ -44,3 +44,7 @@ Each kind has its own script. `build_people.py` describes its call at the top.
 ## Buses (FR-087)
 
 `buses.py` makes one GLB per bus or part of a bus in `bus/` (`man`, `post`, `hess-front`, `hess-mid`, `hess-tail`, `hess-end`), `bus_pictures.py` their pictures, both after `bus_layout.py`. Every surface takes its colour from the picture. The names of the parts are used by `src/world/vehicles/bus-model.ts`, which also gives glass, lacquer and lamps their own materials.
+
+## Sample car (FR-122)
+
+`car.py` makes `car/hatch.glb` and its picture. The meshes named `paint` take the colour of the car, all others the picture; `src/world/vehicles/car-model.ts` uses the names. The number plates are added by the game. For now only the own car uses it.

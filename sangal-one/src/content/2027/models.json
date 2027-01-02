@@ -39,6 +39,10 @@
     {
       "id": "bus-hess-end",
       "file": "assets/models/2027/bus/hess-end.glb"
+    },
+    {
+      "id": "car-hatch",
+      "file": "assets/models/2027/car/hatch.glb"
     }
   ],
   "looks": [
@@ -111,6 +115,11 @@
       "id": "bus-hess-end",
       "model": "bus-hess-end",
       "picture": "assets/models/2027/bus/hess-end.webp"
+    },
+    {
+      "id": "car-hatch",
+      "model": "car-hatch",
+      "picture": "assets/models/2027/car/hatch.webp"
     }
   ],
   "people": {

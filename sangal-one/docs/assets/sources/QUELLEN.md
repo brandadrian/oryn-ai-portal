@@ -162,3 +162,7 @@ Shape and picture in `public/assets/models/2027/bus/` are made by our own script
 
 Ducks, bushes, reeds, tufts of grass, the Milchhüsli, its seller and the Glace are made in the program, no model files. The Milchhüsli follows the photo by EtschPat (CC BY-SA 4.0), listed in [photo-references.md](photo-references.md); the photo itself is not used in the game.
 Shapes and pictures in `public/assets/models/2027/bus/` are made by our own scripts `tools/models/buses.py` and `bus_pictures.py`. No foreign picture, logo or model is used. The photos looked at are listed under «Buses, trains and cars» in [photo-references.md](photo-references.md). Measures follow the photos by eye, not a data sheet.
+
+## Sample car of 2027 (FR-122)
+
+Shape and picture in `public/assets/models/2027/car/` are made by our own script `tools/models/car.py`. A compact hatchback of no particular make, no foreign picture or model.

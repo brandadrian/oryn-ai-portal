@@ -5,14 +5,18 @@ import { bridges } from './bridges';
 import { buses } from './buses';
 import { campusPeople } from './campus-people';
 import { centre } from './centre';
+import { churches } from './churches';
 import { controls } from './controls';
 import { credits } from './credits';
+import { espenmoos } from './espenmoos';
 import { football } from './football';
 import { graben } from './graben';
 import { grabenhalle } from './grabenhalle';
 import { hotspots } from './hotspots';
+import { landmarks } from './landmarks';
 import { lounge } from './lounge';
 import { menus } from './menus';
+import { muehlegg } from './muehlegg';
 import { multergasse } from './multergasse';
 import { mustard } from './mustard';
 import { neumarkt } from './neumarkt';
@@ -35,6 +39,7 @@ import { streetHouses } from './houses';
 import { streetPeople } from './street-people';
 import { talk } from './talk';
 import { underpasses } from './underpasses';
+import { university } from './university';
 import { voices } from './voices';
 import { waters } from './waters';
 
@@ -55,14 +60,18 @@ export const schemas = {
   bridges,
   buses,
   centre,
+  churches,
   controls,
   credits,
+  espenmoos,
   football,
   graben,
   grabenhalle,
   hotspots,
+  landmarks,
   lounge,
   menus,
+  muehlegg,
   multergasse,
   mustard,
   neumarkt,
@@ -77,6 +86,7 @@ export const schemas = {
   station,
   talk,
   underpasses,
+  university,
   voices,
   waters,
 };

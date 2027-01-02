@@ -7,6 +7,11 @@ import menus from '../../content/shared/menus.json';
 import sounds from '../../content/2027/sounds.json';
 import radio from '../../content/2027/radio.json';
 import centre from '../../content/2027/centre.json';
+import churches from '../../content/2027/churches.json';
+import university from '../../content/2027/university.json';
+import muehlegg from '../../content/2027/muehlegg.json';
+import landmarks from '../../content/2027/landmarks.json';
+import espenmoos from '../../content/2027/espenmoos.json';
 import football from '../../content/2027/football.json';
 import grabenhalle from '../../content/2027/grabenhalle.json';
 import lounge from '../../content/2027/lounge.json';
@@ -52,6 +57,11 @@ export const year: CityYear = {
     menus,
     start,
     centre,
+    churches,
+    university,
+    muehlegg,
+    landmarks,
+    espenmoos,
     football,
     grabenhalle,
     lounge,

@@ -35,6 +35,11 @@ import type { RoadTrafficContent } from '../content/schemas/road-traffic';
 import type { RoadVehiclesContent } from '../content/schemas/road-vehicles';
 import type { ScootersContent } from '../content/schemas/scooters';
 import type { WatersContent } from '../content/schemas/waters';
+import type { ChurchesContent } from '../content/schemas/churches';
+import type { UniversityContent } from '../content/schemas/university';
+import type { MuehleggContent } from '../content/schemas/muehlegg';
+import type { LandmarksContent } from '../content/schemas/landmarks';
+import type { EspenmoosContent } from '../content/schemas/espenmoos';
 
 /**
  * Everything that makes up one year of the city. What a year does not list does not exist in it,
@@ -92,4 +97,9 @@ export interface YearContent {
   roadTraffic?: RoadTrafficContent;
   roadVehicles?: RoadVehiclesContent;
   waters?: WatersContent;
+  churches?: ChurchesContent;
+  university?: UniversityContent;
+  muehlegg?: MuehleggContent;
+  landmarks?: LandmarksContent;
+  espenmoos?: EspenmoosContent;
 }

@@ -7,6 +7,7 @@ import { campusPeople } from './campus-people';
 import { centre } from './centre';
 import { churches } from './churches';
 import { controls } from './controls';
+import { districtStreets } from './district-streets';
 import { credits } from './credits';
 import { daylight } from './daylight';
 import { dreiweieren } from './dreiweieren';
@@ -56,6 +57,7 @@ export const schemas = {
   'old-town-landmarks': oldTownLandmarks,
   'old-town-paving': oldTownPaving,
   'old-town-shops': oldTownShops,
+  'district-streets': districtStreets,
   'road-traffic': roadTraffic,
   'road-vehicles': roadVehicles,
   'street-people': streetPeople,

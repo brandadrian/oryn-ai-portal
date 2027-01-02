@@ -1,8 +1,10 @@
 // Draws the tiles of the districts. Far away only painted ground, houses and simple trees, nearby with all details
-import { Group, InstancedMesh, MeshStandardMaterial, type Material, type Object3D } from 'three';
+import { DoubleSide, Group, InstancedMesh, MeshStandardMaterial, type Material, type Object3D } from 'three';
 import { partsOnGround } from '../../../domain/city/ground-lines';
 import type { DistrictMap } from '../../../domain/city/district-map';
-import type { CityTile, TilePlace } from '../../../domain/city/tile';
+import { buildStreetStrips } from '../../../domain/city/street-strips';
+import { isInOldTown } from '../../../domain/city/old-town-area';
+import { heightInTile, type CityTile, type TilePlace } from '../../../domain/city/tile';
 import type { LevelMap } from '../../../domain/levels/level-map';
 import type { Point } from '../../../shared/geometry';
 import { addMesh, isMesh } from '../../rendering/meshes';
@@ -11,6 +13,7 @@ import { cutOpenings } from './ground-material';
 import { paintGroundPicture, type GroundWays, type PaintHook } from './ground-picture';
 import { drawQuarter, type HouseDetailTools } from './house-details';
 import { addHouseShells } from './house-shells';
+import { createStreetMesh } from './street-mesh';
 import { createTileGround } from './tile-ground';
 import { plantTileTrees } from './tile-trees';
 import type { Quarter, TileView } from './tile-view';
@@ -40,15 +43,22 @@ export interface DistrictTools extends HouseDetailTools {
   districts: DistrictMap<TileView>;
   levels: LevelMap;
   additions: DistrictAdditions;
+  /** Places that draw their own ground, as west, east, north, south */
+  ownGround: readonly (readonly [number, number, number, number])[];
   materials: DistrictMaterials;
   trees: TreeBodies;
   leaves: Material;
+  /** Distance from the camera up to which a tree has leaves */
+  treeReach: { value: number };
   addGrit: (material: MeshStandardMaterial) => MeshStandardMaterial;
   /** Height of the topmost bridge above the ground */
   heightAboveGround: (x: number, z: number) => number;
   /** Collects what is drawn and returns it as one group */
   collect: (name: string, draw: (group: Group, batch: CityBatch) => void) => Group;
 }
+
+/** Near and far trees are both drawn this far around the border, each tree shows only one of them */
+const TREE_OVERLAP_M = 60;
 
 /** Distances in metres */
 export interface DetailRange {
@@ -68,6 +78,8 @@ interface Moment {
 }
 
 const COARSE_PX = 256;
+/** Streets with sharp edges and kerbs up to here, and gone again further away than `drop` */
+const STREETS_M = { build: 110, drop: 170 };
 const GROUND_M = { fine: 30, coarse: 90 };
 /** One tile at a time, so that no picture takes long */
 const PAUSE_MS = 60;
@@ -146,9 +158,10 @@ export class DistrictView {
     const { range, now } = moment;
     this.#detailGround(tile, distance, moment);
     if (tile.leaves) {
-      const isNear = distance < range.tree;
-      tile.leaves.near.visible = tile.leaves.stem.visible = isNear;
-      tile.leaves.far.visible = !isNear;
+      this.#tools.treeReach.value = range.tree;
+      tile.leaves.near.visible = tile.leaves.stem.visible = distance < range.tree;
+      // The middle of a tile is further than its border, so look ahead before the far crowns are left out
+      tile.leaves.far.visible = distance > range.tree - TREE_OVERLAP_M - this.#tools.districts.tile * 1.5;
     }
     let hasNewHouses = false;
     for (const [index, quarter] of tile.quarters.entries()) {
@@ -160,7 +173,9 @@ export class DistrictView {
         hasNewHouses = true;
       } else if (away > range.rough) this.#dropQuarter(quarter);
     }
-    return hasNewHouses;
+    // After the houses, so that their doors and shutters do not have to wait for the streets
+    const hasNewStreets = this.#detailStreets(tile, distance, now);
+    return hasNewHouses || hasNewStreets;
   }
 
   #detailGround(tile: TileView, distance: number, { now, groundPx }: Moment): void {
@@ -173,6 +188,53 @@ export class DistrictView {
       tile.fine.dispose();
       tile.fine = null;
     }
+  }
+
+  #detailStreets(tile: TileView, distance: number, now: number): boolean {
+    if (distance < STREETS_M.build && !tile.streets && now > this.#busyUntil) {
+      tile.streets = this.#buildStreets(tile);
+      this.#busyUntil = now + PAUSE_MS;
+      return true;
+    }
+    if (distance > STREETS_M.drop && tile.streets) {
+      tile.streets.geometry.dispose();
+      (tile.streets.material as Material).dispose();
+      tile.streets.removeFromParent();
+      tile.streets = null;
+    }
+    return false;
+  }
+
+  #buildStreets(tile: TileView) {
+    const { districts, levels, addGrit, ownGround } = this.#tools;
+    const ways = this.#ways.roadsOf(tile).map(([, kind, , isOneWay, line]) => ({
+      kind,
+      isOneWay: Boolean(isOneWay),
+      line: Array.from({ length: line.length / 2 }, (_, i) => ({
+        x: tile.cx + (line[i * 2] ?? 0) / 100,
+        z: tile.cz + (line[i * 2 + 1] ?? 0) / 100,
+      })),
+    }));
+    const strips = buildStreetStrips(ways, {
+      heightAt: (x, z) => heightInTile(tile, districts, x, z),
+      isLeftOut: (x, z) =>
+        isInOldTown(x, z) ||
+        ownGround.some(([west, east, north, south]) => x > west && x < east && z > north && z < south),
+    });
+    const material = addGrit(
+      new MeshStandardMaterial({
+        vertexColors: true,
+        side: DoubleSide,
+        roughness: 0.95,
+        // Drawn a little in front of the painted ground, otherwise both would flicker
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -2,
+      }),
+    );
+    const mesh = createStreetMesh(strips, cutOpenings(material, levels.holes, tile));
+    tile.group.add(mesh);
+    return mesh;
   }
 
   #dropQuarter(quarter: Quarter): void {
@@ -189,6 +251,7 @@ export class DistrictView {
     tile.coarse.dispose();
     tile.fine?.dispose();
     tile.groundMat.dispose();
+    (tile.streets?.material as Material | undefined)?.dispose();
     tile.group.removeFromParent();
   }
 }

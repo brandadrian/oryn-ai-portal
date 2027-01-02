@@ -27,5 +27,5 @@ export function setup(): void {
     const height = parts.districts.isReady && !isInOldTown(x, z) ? game.districtGround(x, z) : null;
     return height ?? heightInGrid(grid, x, z);
   };
-  addOldTownGround(parts.renderer.S, grid, parts.renderer.stone);
+  addOldTownGround(parts.renderer.S, grid, parts.districtBuild.withGrit(parts.renderer.stone));
 }

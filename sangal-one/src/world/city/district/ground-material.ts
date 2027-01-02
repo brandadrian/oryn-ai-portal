@@ -21,6 +21,14 @@ export function createGrit(random: Random): Texture {
   return texture;
 }
 
+/**
+ * Fine grain, spots and large patches. The three layers are turned against each other, so that no tile shows,
+ * and from far away the picture pyramid makes them calm.
+ */
+const GRAIN = `diffuseColor.rgb*=1.+.7*(texture2D(grit,vGrit*.43).g-.5)
++.4*(texture2D(grit,mat2(.8,.6,-.6,.8)*vGrit*.061).g-.5)
++.5*(texture2D(grit,mat2(.6,-.8,.8,.6)*vGrit*.0093).g-.5);`;
+
 /** Lays the noise over a material, by the place on the ground. */
 export function addGrit(material: MeshStandardMaterial, grit: () => Texture): MeshStandardMaterial {
   material.onBeforeCompile = (shader) => {
@@ -30,10 +38,7 @@ export function addGrit(material: MeshStandardMaterial, grit: () => Texture): Me
       shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvGrit=position.xz;');
     shader.fragmentShader =
       'uniform sampler2D grit;varying vec2 vGrit;\n' +
-      shader.fragmentShader.replace(
-        '#include <map_fragment>',
-        '#include <map_fragment>\ndiffuseColor.rgb*=.55+.45*texture2D(grit,vGrit*.37).g+.45*texture2D(grit,vGrit*.061).g;',
-      );
+      shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\n${GRAIN}`);
   };
   return material;
 }

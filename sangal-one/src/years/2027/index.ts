@@ -1,6 +1,7 @@
 import campusPeople from '../../content/2027/campus-people.json';
 import controls from '../../content/2027/controls.json';
 import credits from '../../content/2027/credits.json';
+import districtStreets from '../../content/2027/district-streets.json';
 import daylight from '../../content/2027/daylight.json';
 import hotspots from '../../content/2027/hotspots.json';
 import start from '../../content/2027/start.json';
@@ -59,6 +60,7 @@ export const year: CityYear = {
     controls,
     credits,
     daylight,
+    districtStreets,
     hotspots,
     menus,
     models,

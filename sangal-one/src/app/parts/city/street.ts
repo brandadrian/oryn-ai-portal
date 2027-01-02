@@ -1,5 +1,5 @@
 // Furniture of the streets, and then everything that was collected is put onto the ground. See world/city/furniture/
-import type { BufferGeometry } from 'three';
+import { MeshStandardMaterial, type BufferGeometry } from 'three';
 import { drawBicycle } from '../../../world/city/furniture/bicycle';
 import {
   drawBanner,
@@ -49,5 +49,7 @@ export function setup(): void {
   });
   parts.market.marketFurniture();
   parts.facades.buildFacades();
-  addOldTownMeshes(scene, batch, game.ground, [street, grass, abbeyPaving]);
+  addOldTownMeshes(scene, batch, game.ground, [street, grass, abbeyPaving], (material) => {
+    if (material instanceof MeshStandardMaterial) parts.districtBuild.withGrit(material);
+  });
 }

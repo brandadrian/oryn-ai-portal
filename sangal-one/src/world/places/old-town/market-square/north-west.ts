@@ -1,6 +1,7 @@
 import { CylinderGeometry, type Material } from 'three';
 import { createPlacedSurface } from '../../../rendering/materials';
 import { addMesh } from '../../../rendering/meshes';
+import { finishFront } from './front-finish';
 import { PhotoFront } from './photo-front';
 import { GEORGIA, type PhotoKit } from './photo-kit';
 import { drawDormers, drawWindows } from './photo-windows';
@@ -87,6 +88,7 @@ function drawCornerOriel(front: PhotoFront): void {
 /** Nr. 24: carved band, tin roof above the shops */
 export function drawNr24(kit: PhotoKit): void {
   const front = new PhotoFront(kit, {
+    look: 'nr24',
     line: [-183.2, -174.1, -172.2, -174.8],
     base: 0.5,
     eave: 18.2,
@@ -95,6 +97,7 @@ export function drawNr24(kit: PhotoKit): void {
   drawBandedFront(front);
   drawShopRoof(front);
   drawCornerOriel(front);
+  finishFront(front);
 }
 
 function drawCornerHouseFront(front: PhotoFront): void {
@@ -150,6 +153,7 @@ function drawTowerOriel(front: PhotoFront): void {
 /** Nr. 22: corner house with a round oriel */
 export function drawNr22(kit: PhotoKit): void {
   const front = new PhotoFront(kit, {
+    look: 'nr22',
     line: [-172.1, -174.8, -160.2, -175.4],
     base: 0.1,
     eave: 16.8,
@@ -158,4 +162,5 @@ export function drawNr22(kit: PhotoKit): void {
   drawCornerHouseFront(front);
   drawTowerOriel(front);
   drawDormers(front, [[578, 656, 734], 30], [62, 93], 0x4c5052);
+  finishFront(front);
 }

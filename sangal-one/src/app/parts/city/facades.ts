@@ -36,11 +36,12 @@ export function facadeDetail(): void {
 
 export function setup(): void {
   const { signs, trades } = content.oldTownShops;
-  cityKit = new BuildingKit(
-    parts.renderer.rand,
-    { signs, trades, kinds: measured.names.kinds },
-    createPosterSheet(content.posters, parts.levels.DETAIL.big),
-  );
+  const shops = { signs, trades, kinds: measured.names.kinds };
+  cityKit = new BuildingKit(parts.renderer.rand, shops, {
+    posters: createPosterSheet(content.posters, parts.levels.DETAIL.big),
+    hasLargePictures: parts.levels.DETAIL.big,
+    cityLook: content.facades.city,
+  });
   detail = new FacadeDetail(parts.levels.DETAIL);
   byDistance = new DistanceSwitch();
 }

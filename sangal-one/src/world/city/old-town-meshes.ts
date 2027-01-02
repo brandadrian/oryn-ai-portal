@@ -31,6 +31,7 @@ export function addOldTownMeshes(
       mesh.castShadow = false;
       onFlat(material, position);
     }
+    if (material.userData.isOverlay) mesh.castShadow = false;
   }
   // Everything is in the scene now, the lists would only take memory
   batch.boxes.clear();

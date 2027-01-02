@@ -1,3 +1,4 @@
+import { finishFront } from './front-finish';
 import { PhotoFront } from './photo-front';
 import { ARIAL, type PhotoKit } from './photo-kit';
 import { drawAwning, drawGable } from './photo-trim';
@@ -17,6 +18,7 @@ function drawRows(
 /** Nr. 16: Löwen Apotheke */
 export function drawNr16(kit: PhotoKit): void {
   const front = new PhotoFront(kit, {
+    look: 'nr16',
     line: [-134.8, -187.3, -129.3, -191],
     base: -1.1,
     eave: 11.35,
@@ -45,11 +47,13 @@ export function drawNr16(kit: PhotoKit): void {
   front.part([front.across(114), front.up(743), -0.9], [2.9, 2.75, 2.2], 0xefd5c6);
   drawWindows(front, [[113], 66], [708, 760], stone, { bars: 2, out: 0.22 });
   drawGable(front, [52, 175], [625, 697], [stone, pink], 0.22);
+  finishFront(front);
 }
 
 /** Nr. 14: yellow house with a long balcony */
 export function drawNr14(kit: PhotoKit): void {
   const front = new PhotoFront(kit, {
+    look: 'nr14',
     line: [-129.4, -191.1, -122, -196.4],
     base: -1.3,
     eave: 14.1,
@@ -75,11 +79,13 @@ export function drawNr14(kit: PhotoKit): void {
   drawAwning(front, [512, 800], [1092, 1118], 1.5, ['#b94a44', '#efe6da']);
   front.sign({ text: 'Kiosk-Shop', color: '#f2c230', font: ARIAL, board: '#22272b' }, [657, 1077], 0.8, 0.14);
   drawDormers(front, [[577, 663, 744], 26], [640, 682]);
+  finishFront(front);
 }
 
 /** Nr. 12: Schwarzer Adler */
 export function drawNr12(kit: PhotoKit): void {
   const front = new PhotoFront(kit, {
+    look: 'nr12',
     line: [-122.1, -196.4, -117.9, -199.6],
     base: -1.5,
     eave: 14.2,
@@ -113,11 +119,13 @@ export function drawNr12(kit: PhotoKit): void {
     0.1,
   );
   drawDormers(front, [[1065, 1127], 24], [668, 698]);
+  finishFront(front);
 }
 
 /** Nr. 10: green house, Conditorei Pfund */
 export function drawNr10(kit: PhotoKit): void {
   const front = new PhotoFront(kit, {
+    look: 'nr10',
     line: [-118, -199.6, -113.4, -202.8],
     base: -1.7,
     eave: 13,
@@ -140,4 +148,5 @@ export function drawNr10(kit: PhotoKit): void {
   front.sign({ text: 'Pfund', color: '#6f8273', font: 'bold 50px Georgia' }, [1642, 988], 0.62, 0.06);
   front.part([front.across(1604), front.up(984), 0.05], [0.5, 0.75, 0.06], 0xb0603f);
   drawDormers(front, [[1558, 1629], 26], [668, 706]);
+  finishFront(front);
 }

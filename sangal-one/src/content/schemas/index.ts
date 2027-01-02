@@ -17,6 +17,7 @@ import { espenmoos } from './espenmoos';
 import { football } from './football';
 import { grass } from './grass';
 import { graben } from './graben';
+import { facades } from './facades';
 import { grabenhalle } from './grabenhalle';
 import { hotspots } from './hotspots';
 import { landmarks } from './landmarks';
@@ -92,6 +93,7 @@ export const schemas = {
   doener,
   dreiweieren,
   espenmoos,
+  facades,
   football,
   graben,
   grass,

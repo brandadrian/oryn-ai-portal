@@ -184,6 +184,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-138"></a>FR-138 | Olma grounds on a normal day | In 2027 the Olma grounds look as they do outside the fair: halls, forecourts, paths, trees, fences and signs, without people or stalls. Checks: [detail](#proposed-fr-138). | Should | S-01 | UC-01, UC-05 |
 | <a id="fr-133"></a>FR-133 | Haus des Döners | In 2027 the player walks into the Haus des Döners at Spisergasse 41, orders a Döner from an always cheerful man who calls everybody «Chef», and eats it. Checks: [detail](#proposed-fr-133). | Should | S-01 | UC-01, UC-05 |
 | <a id="fr-132"></a>FR-132 | Berit Sitterstadion as in reality | The stadium with its new name and its surroundings look like the real ones: base with terrace, stands, solar roof, lettering, forecourt, IKEA, bridges and streets. Checks: [detail](#proposed-fr-132). | Should | S-01 | UC-01, UC-05 |
+| <a id="fr-134"></a>FR-134 | Lived-in facades | In 2027 plastered fronts look used: rough plaster, light stains, shutters, flower boxes and light behind single windows. Checks: [detail](#proposed-fr-134). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -1774,6 +1775,27 @@ Not part of this: running match, fans and derby ([FR-098](#proposed-fr-098)), wh
 |---:|---|---|
 | 1 | Does the look of the sample fit, and should the rest be built like this? | Yes, decided by Adrian on 2 January 2027 |
 | 2 | May the shops on the advertising column and the fronts carry their real names as plain text, as elsewhere in the city? | Already decided for the whole game in [ADR 0015](adr/0015-real-names-of-shops-and-brands.md): yes. Here as plain text without logos |
+
+### <a id="proposed-fr-134"></a>FR-134 Lived-in facades
+
+Status: **Confirmed** by Adrian on 2 January 2027. Released for the whole city by Adrian on the same day («ich akzeptiere alles baue mal»). Built; he has not seen the pictures of the running game yet.
+
+Why: proposed on 2 January 2027, because the facades look smooth and clean. Adrian: «ja mach mal 1 bis 4», this is point 2. It adds to [FR-030](#fr-030) and [FR-042](#fr-042).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Plastered walls show rough plaster from close by. The colour of the house stays recognisable. | Picture before and after, Adrian compares |
+| 2 | Light stains: dirt below the eave and at the foot, streaks below some windows, a few pale patches. No house looks run down. | Picture, Adrian compares |
+| 3 | Some old houses have shutters beside the windows. Shutters never overlap and are left out where the wall is too narrow. | Unit test, picture |
+| 4 | Some windows have boxes with leaves and blossoms. | Picture |
+| 5 | Light is seen behind single windows, at most 3 of 10 per house. | Unit test, picture |
+| 6 | Which house gets what is content of 2027 and can be changed without code ([NFR-014](#nfr-014)). Nothing changes in 1910 ([NFR-013](#nfr-013)). | Content check, review |
+| 7 | All pictures are painted by the game. Real photos are only a model, none is used in the game ([NFR-005](#nfr-005)). | Review |
+| 8 | At most 1800 draw calls and 3.5 million triangles on a PC, 1200 and 1.8 million on a phone, and the memory goal holds ([NFR-011](#nfr-011)). Quality «Niedrig», the start level of a phone, loads no new picture: the row at Marktplatz gets shutters, boxes and plain light there, the rest of the city stays as it is. | `tools/test.sh speed` and `memory` |
+
+Sample first: the row of houses on the north side of Marktplatz, from number 24 to Ryser Optik. Then the houses of the building kit in the old town and the districts. Shutters, flower boxes, stains and lit windows are invented there; the models drawn after the photos of the city had none, except the boxes at Ryser Optik. The banks, Tibits, Neumarkt and the hotspots belong to [FR-119](#proposed-fr-119) and are not touched.
+
+Order of work and test results: [plan-032](plan/plan-032-facades.md).
 
 ## Assumptions and open issues
 

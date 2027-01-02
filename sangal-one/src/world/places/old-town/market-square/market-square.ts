@@ -18,7 +18,7 @@ import { drawMarketStalls, type StreetProps } from './market-stalls';
 import type { MarketSite } from './market-site';
 import { drawNeugasse2 } from './neugasse2';
 import { drawNorthSide } from './north-side';
-import { createPhotoKit, type PhotoKit } from './photo-kit';
+import { createPhotoKit, type MarketFacades, type PhotoKit } from './photo-kit';
 import { drawRondelle } from './rondelle';
 import { drawStopRoof } from './stop-roof';
 import { drawStopThings } from './stop-things';
@@ -55,12 +55,14 @@ export interface MarketSquare {
    */
   drawRestWalls: (fronts: PhotoKit['fronts']) => void;
   materials: Pick<MarketMaterials, 'rubble' | 'slateRoof'>;
+  /** Plaster, stains and lit windows of the fronts */
+  facades?: MarketFacades;
 }
 
 /** Marktplatz, Bohl, Waaghaus and Karlstor. Returns what is drawn later with the street furniture. */
 export function drawMarketSquare(
   site: MarketSite,
-  { materials, drawRestWalls }: MarketSquare,
+  { materials, drawRestWalls, facades }: MarketSquare,
 ): (props: StreetProps) => void {
   drawWaaghaus(site);
   drawKarlstor(site, materials);
@@ -68,7 +70,7 @@ export function drawMarketSquare(
   drawBohl17(site, site.city.wallOf('309961305'));
   drawHecht(site);
   drawHotelName(site);
-  const photo = createPhotoKit(site, materials.slateRoof);
+  const photo = createPhotoKit(site, materials.slateRoof, facades);
   drawPhotoFronts(photo);
   drawRestWalls(photo.fronts);
   const clearPavilion = drawRondelle(photo);

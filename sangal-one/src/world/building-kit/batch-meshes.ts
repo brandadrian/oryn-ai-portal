@@ -44,6 +44,7 @@ function addFacesTo(parent: Object3D, batch: CityBatch): void {
   for (const [material, [position, uv]] of batch.faces) {
     const geometry = createGeometry({ position, uv });
     geometry.computeVertexNormals();
-    addMesh(parent, geometry, material);
+    const mesh = addMesh(parent, geometry, material);
+    if (material.userData.isOverlay) mesh.castShadow = false;
   }
 }

@@ -26,6 +26,7 @@ import landmarks from '../../content/2027/landmarks.json';
 import espenmoos from '../../content/2027/espenmoos.json';
 import football from '../../content/2027/football.json';
 import beerGardens from '../../content/2027/beer-gardens.json';
+import facades from '../../content/2027/facades.json';
 import grabenhalle from '../../content/2027/grabenhalle.json';
 import loading from '../../content/2027/loading.json';
 import lounge from '../../content/2027/lounge.json';
@@ -137,6 +138,7 @@ export const year: CityYear = {
     westLanes,
     eastLanes,
     marketSquare,
+    facades,
     underpasses,
     voices,
     waters,

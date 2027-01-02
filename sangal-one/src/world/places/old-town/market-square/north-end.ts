@@ -1,4 +1,5 @@
 import type { FaceLine } from './market-face';
+import { finishFront } from './front-finish';
 import { PhotoFront, type Photo } from './photo-front';
 import type { PhotoKit } from './photo-kit';
 import { drawAwning, evenly } from './photo-trim';
@@ -84,9 +85,10 @@ function drawGridShops(front: PhotoFront, { photo, isWest }: GridHouse): void {
 /** Nr. 4: commercial house with a concrete grid and a roof that reaches far out */
 export function drawNr4(kit: PhotoKit): void {
   for (const house of GRID_HOUSES) {
-    const front = new PhotoFront(kit, { line: house.line, base: -2.1, eave: 15.75, photo: house.photo });
+    const front = new PhotoFront(kit, { ...house, base: -2.1, eave: 15.75, look: 'nr4' });
     drawGrid(front, house);
     drawGridShops(front, house);
+    finishFront(front);
   }
 }
 
@@ -123,15 +125,17 @@ function drawStreetSide(front: PhotoFront): void {
 
 /** Metzgergasse 2: Ryser Optik, white with geraniums */
 export function drawRyser(kit: PhotoKit): void {
-  drawStreetSide(
-    new PhotoFront(kit, {
-      line: [-80.7, -223, -75.1, -230.5],
-      base: -2.6,
-      eave: 9.15,
-      photo: [1010, 1400, 580, 112],
-    }),
-  );
+  const street = new PhotoFront(kit, {
+    look: 'ryser',
+    line: [-80.7, -223, -75.1, -230.5],
+    base: -2.6,
+    eave: 9.15,
+    photo: [1010, 1400, 580, 112],
+  });
+  drawStreetSide(street);
+  finishFront(street);
   const side = new PhotoFront(kit, {
+    look: 'ryser',
     line: [-95.9, -237.5, -80.8, -222.9],
     base: -2.6,
     eave: 9.15,
@@ -148,4 +152,5 @@ export function drawRyser(kit: PhotoKit): void {
   for (let i = 0; i < 6; i++) side.shop([20 + i * 142, 140 + i * 142], [386, 440], 5, { mullions: 2 });
   side.sign({ text: 'RYSER OPTIK', color: '#3a6fc4' }, [620, 345], 1, 0.14);
   side.part([0, side.height + 0.02, 0.4], [side.length, 0.3, 1.1], 0xd7d6d0);
+  finishFront(side);
 }

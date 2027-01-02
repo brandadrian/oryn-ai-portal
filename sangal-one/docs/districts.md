@@ -6,7 +6,7 @@ How the city from St. Fiden to Winkeln is stored, loaded and drawn, and how to a
 
 | File | Content |
 |---|---|
-| `tools/fetch_city.sh`, `tools/build_city.py` | Download the raw data and write the tiles. The tiles are not in Git, run both scripts to create them (a few minutes, limit the memory to 5 GB with `systemd-run --user --scope -p MemoryMax=5G`) |
+| `tools/fetch_city.sh`, `tools/build_city.py` | Download the raw data and write the tiles. The tiles are in Git (42 MB). Run both scripts only to rebuild them (a few minutes, limit the memory to 5 GB with `systemd-run --user --scope -p MemoryMax=5G`) |
 | `src/js/world/districts.js` | Loading and forgetting tiles, height, obstacles, street names |
 | `src/js/world/district-build.js` | Drawing a tile: ground, houses, trees, horizon |
 | `src/js/game/citymap.js` | Large map with zoom, jumping into a district |

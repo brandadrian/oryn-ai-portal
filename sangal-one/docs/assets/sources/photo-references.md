@@ -860,3 +860,13 @@ Only looked at for shape and colour, no photo is part of the repository. The rig
 | Raiffeisenplatz as a panorama, on [flickr.com](https://www.flickr.com/) | Not noted | All rights reserved |
 | Entrance and concrete grid, in articles of [beobachter.ch](https://www.beobachter.ch/) and [leaderdigital.ch](https://www.leaderdigital.ch/) | Not noted | All rights reserved |
 | Red Square with the houses, on [switzerlanding.com](https://switzerlanding.com/) and [alamy.de](https://www.alamy.de/) | Not noted | All rights reserved |
+
+## Neumarkt 1 to 5, fronts
+
+Only looked at for shape and colour, no photo is part of the repository. The rights stay with the named pages. The photos from Wikimedia Commons are listed above under "Multergasse and Neumarkt".
+
+| Photo or page | Author | Licence |
+|---|---|---|
+| [Sanierung Neumarkt 3/4/5 St. Gallen](https://aepli.ch/referenze/sanierung-neumarkt-3-4-5-st-gallen/) | Aepli Metallbau | All rights reserved |
+| [Neumarkt 1 & 2](https://www.world-architects.com/de/mint-architecture/project/neumarkt-1-and-2), steps and entrance | Mint Architecture | All rights reserved |
+| [Neumarkt 1 from the crossing](https://www.kinderarzthaus.ch/) | Kinderarzthaus | All rights reserved |

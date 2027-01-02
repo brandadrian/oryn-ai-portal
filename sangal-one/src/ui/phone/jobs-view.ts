@@ -73,13 +73,13 @@ export function jobsView(book: JobBook, state: JobsViewState): HTMLElement[] {
     sign.append(book.labels[job.state]);
     const actions = element('div', { className: 'actions' });
     actions.append(...actionsOf(job, book, state));
-    entry.append(
-      element('strong', { textContent: job.title }),
-      element('small', { textContent: job.from }),
-      element('p', { textContent: job.task }),
-      sign,
-      actions,
-    );
+    entry.append(element('strong', { textContent: job.title }));
+    // A phone held sideways has little height, so the question stands alone
+    if (state.asked !== job.id) {
+      const from = element('small', { textContent: job.from });
+      entry.append(from, element('p', { textContent: job.task }), sign);
+    }
+    entry.append(actions);
     list.append(entry);
   }
   return [titleBar(state.title), list];

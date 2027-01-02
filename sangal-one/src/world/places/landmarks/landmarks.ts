@@ -6,6 +6,8 @@ import { setHouseLooks } from '../place-kit/house-looks';
 import { tileKeyAt } from '../place-kit/place-surface';
 import { drawArtMuseum } from './art-museum';
 import { drawBenches } from './benches';
+import { drawExhibitionHall } from './exhibition-hall';
+import { paintGrounds, plantYoungTrees } from './grounds';
 import { drawHospital } from './hospital';
 import { drawInstitute } from './institute';
 import { drawKirchhoferHouse } from './kirchhofer';
@@ -55,12 +57,19 @@ export function setUpLandmarks(
   setHouseLooks(districts.houseLooks, content.houseLooks);
   let painted: LandmarkMaterials | undefined;
   const materials = (): LandmarkMaterials => (painted ??= createLandmarkMaterials(tools, content.labels));
+  districts.onGround((tile, context, phase) => {
+    if (phase) paintGrounds(tile, context, content.grounds);
+    else plantYoungTrees(tile, content.youngTrees);
+  });
   const onTile = tileDrawer(tools, districts, materials);
   addUniversity(onTile, content);
   for (const { at, halls } of content.halls)
     onTile(at, (site) => {
       for (const one of halls) drawHall(site, one);
     });
+  onTile(content.exhibitionHall.at, (site) => {
+    drawExhibitionHall(site, content.exhibitionHall);
+  });
   for (const block of content.hospital)
     onTile(block.at, (site) => {
       drawHospital(site, block);

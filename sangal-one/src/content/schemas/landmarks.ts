@@ -4,6 +4,48 @@ import { houseLook, spot } from './place-basics';
 
 const hall = z.strictObject({ house: text, color, signs: z.number().int().nonnegative() });
 
+/** Distance along a wall or behind it, from and to, in metres */
+const span = pair;
+
+/** Hall of the Olma over the motorway. Its roof is measured from the wall of the foyer. */
+const exhibitionHall = z.strictObject({
+  at: spot,
+  house: text,
+  /** Start of the long wall of the foyer */
+  foyerFrom: pair,
+  /** Walls with the name */
+  signsFrom: z.array(pair),
+  bayM: z.number().positive(),
+  pierM: z.number().positive(),
+  baseM: z.number().positive(),
+  colors: z.strictObject({ pier: color, panel: color, ring: color, roof: color, strip: color, edge: color }),
+  roof: z.strictObject({
+    edges: z.array(span),
+    strip: span,
+    units: span,
+    solarRows: z.array(span),
+    solarAlong: span,
+    solarFields: z.number().int().positive(),
+  }),
+});
+export type ExhibitionHallContent = z.infer<typeof exhibitionHall>;
+
+/** Painted ground: an area, or a path if it has a width */
+const ground = z.strictObject({
+  note: text,
+  color,
+  widthM: z.number().positive().optional(),
+  points: z.array(pair).min(2),
+});
+export type GroundContent = z.infer<typeof ground>;
+
+const youngTree = z.strictObject({
+  ...spot.shape,
+  heightM: z.number().positive(),
+  crownM: z.number().positive(),
+});
+export type YoungTreeContent = z.infer<typeof youngTree>;
+
 const ward = z.strictObject({
   house: text,
   color: color.optional(),
@@ -17,11 +59,14 @@ const ward = z.strictObject({
 export const landmarks = z.strictObject({
   source: text,
   houseLooks: z.array(houseLook),
-  labels: z.strictObject({ olma: text, museum: text, tonhalle: text, hospital: text }),
+  labels: z.strictObject({ olma: text, museum: text, tonhalle: text, hospital: text, exhibitionHall: text }),
   /** Round benches on the forecourt of the university */
   benches: z.array(spot),
   /** Halls of the Olma, `at` decides the tile */
   halls: z.array(z.strictObject({ at: spot, halls: z.array(hall) })),
+  exhibitionHall,
+  grounds: z.array(ground),
+  youngTrees: z.array(youngTree),
   /** Buildings of the cantonal hospital, per tile */
   hospital: z.array(
     z.strictObject({ at: spot, houses: z.array(ward), cross: text.optional(), entrance: text.optional() }),

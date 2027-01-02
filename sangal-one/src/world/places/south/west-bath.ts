@@ -1,0 +1,175 @@
+import { BLUE, CONCRETE, RED, drawBathHouse } from './bath-house';
+import type { BathPictures } from './bath-pictures';
+import type { HandPlace } from './hand-place';
+import { drawMeasuredShape, onlyRoof } from './measured-shape';
+import { placeAt, type SouthSite } from './site';
+
+const HOUSE = '125066740';
+const WATER = 101;
+const FLOOR = 103.75;
+const EAVE = 107;
+const DECK_Y = 101.6;
+const DECK_NEAR = -2.1;
+const DECK_FAR = -6.9;
+const RAILING = 0x9a4a32;
+const POST_WOOD = 0x4f4232;
+const DARK_PANE = 0x35464c;
+const HEAD_WIDTH = 5.4;
+const HEAD_LENGTH = 4;
+const HEAD_TOP = 109.7;
+
+/** Base under the gallery and wide bathing jetty with a slanted edge, railing, ladder and life ring */
+function drawJetty(site: SouthSite, place: HandPlace): void {
+  const { materials } = site;
+  const [y, near, far] = [DECK_Y, DECK_NEAR, DECK_FAR];
+  place.wall(materials.rough, [14, -14], [WATER - 0.4, FLOOR - 0.3], -2.1, 3);
+  place.quad(
+    materials.deck,
+    [
+      [11, y, far + 1.8],
+      [-9, y, far],
+      [-12, y, near],
+      [13, y, near],
+    ],
+    9,
+    2.2,
+  );
+  place.beam([11, y - 0.12, far + 1.8], [-9, y - 0.12, far], [0.24, 0.12], 0x756d5f);
+  for (let along = -8; along <= 11; along += 3.1)
+    place.box([along, y - 0.8, far + 1 + (along + 8) * 0.09], [0.2, 1.4, 0.2], POST_WOOD);
+  const middle = place.at(1, 0, (near + far) / 2 + 0.3);
+  site.water.addDeck(site.tile, [middle[0], middle[2]], [11.6, 2.1], place.turn, y);
+  for (const along2 of [-9, -6, -3, 2, 5, 8])
+    place.box([along2, y + 0.5, far + 0.12 + (along2 + 9) * 0.09], [0.08, 1, 0.08], RAILING);
+  place.beam([-9, y + 1, far + 0.12], [-3, y + 1, far + 0.66], [0.06, 0.06], RAILING);
+  place.beam([2, y + 1, far + 1.11], [8, y + 1, far + 1.65], [0.06, 0.06], RAILING);
+  place.box([-3.1, y + 1.3, far + 0.66], [0.06, 2, 0.06], 0xdfe3e3);
+  place.part('ring', [-3.1, y + 0.9, far + 0.5], [0.6, 0.35, 1], 0xe34b3d, Math.PI);
+  place.box([-3.1, y + 2, far + 0.6], [0.5, 0.4, 0.04], 0x2b62a8);
+  for (const sign of [-1, 1]) place.box([-1 + sign * 0.35, y - 0.1, far + 0.5], [0.05, 2.2, 0.05], 0xb9bdbd);
+}
+
+/** Long side of a head building with its gable, s is -1 to the water and 1 to the land */
+function drawHeadSide(
+  site: SouthSite,
+  head: HandPlace,
+  [sign2, toLand]: readonly [number, number],
+  pictures: BathPictures,
+): void {
+  const [length, half, eave] = [HEAD_LENGTH, HEAD_WIDTH / 2, EAVE];
+  const wall = sign2 * (half - 0.05);
+  const sill = sign2 > 0 ? 104 : FLOOR - 0.3;
+  head.wall(site.materials.sage, [-length / 2, length / 2], [sill, eave - 0.1], wall);
+  head.triangle(
+    site.materials.sage,
+    [
+      [-length / 2, eave - 0.1, wall],
+      [length / 2, eave - 0.1, wall],
+      [0, HEAD_TOP - 0.15, wall],
+    ],
+    [0, 0, 2, 0, 1, 1.4],
+  );
+  const value = wall + sign2 * 0.05;
+  for (const along3 of [-length / 2 + 0.07, -0.7, 0.7, length / 2 - 0.07])
+    head.box([along3, (sill + eave) / 2, value], [0.15, eave - sill, 0.1], BLUE);
+  for (const item of [sill + 0.08, eave - 0.12, (sill + eave) / 2 + 0.5])
+    head.box([0, item, value], [length, 0.15, 0.1], BLUE);
+  head.box([0, eave + 1.2, value], [0.13, 2.4, 0.1], BLUE);
+  for (const item2 of [-1, 1]) {
+    head.beam(
+      [item2 * 2.55, 106.82, sign2 * (half + 0.62)],
+      [0, 109.82, sign2 * (half + 0.62)],
+      [0.27, 0.08],
+      RED,
+    );
+    head.beam(
+      [item2 * 1.9, eave - 0.9, value],
+      [item2 * 1.9, eave - 0.05, sign2 * (half + 0.55)],
+      [0.12, 0.12],
+      BLUE,
+    );
+    head.box([item2 * 1.35, sill + 1.5, value], [0.8, 1.1, 0.08], sign2 > 0 ? 0x93ae8c : DARK_PANE);
+  }
+  if (sign2 > 0) drawEntrance(head, value, toLand > 0, pictures);
+}
+
+/** Door with the enamel sign to the land or the irises to the water */
+function drawEntrance(head: HandPlace, value: number, isFront: boolean, pictures: BathPictures): void {
+  const eave = EAVE;
+  const sill = 104;
+  head.box([0, sill + 1.05, value + 0.02], [1.2, 2.1, 0.08], 0x1f2624);
+  if (isFront) {
+    head.wall(pictures.communityBath, [-1, 1], [eave - 0.05, eave + 0.95], value + 0.08, 99);
+    head.quad(pictures.communityBath, [
+      [-1, eave - 0.05, value + 0.1],
+      [1, eave - 0.05, value + 0.1],
+      [1, eave + 0.95, value + 0.1],
+      [-1, eave + 0.95, value + 0.1],
+    ]);
+  } else
+    head.triangle(
+      pictures.iris,
+      [
+        [-1.75, eave + 0.02, value + 0.07],
+        [1.75, eave + 0.02, value + 0.07],
+        [0, eave + 2, value + 0.07],
+      ],
+      [0, 0, 1, 0, 0.5, 1],
+    );
+}
+
+/** Head buildings with gables to the water and to the land */
+function drawHead(
+  site: SouthSite,
+  [x, z, toLand]: readonly [number, number, number],
+  turn: number,
+  pictures: BathPictures,
+): void {
+  const head = placeAt(site, x, z, turn);
+  const [length, half] = [HEAD_LENGTH, HEAD_WIDTH / 2];
+  for (const sign3 of [-1, 1]) drawHeadSide(site, head, [sign3, toLand], pictures);
+  for (const sign4 of [-1, 1]) {
+    const along4 = (sign4 * length) / 2;
+    head.side(site.materials.sage, along4, [FLOOR - 0.3, EAVE + 0.1], [-half, half]);
+    const value2 = along4 + sign4 * 0.05;
+    for (const deep of [-half + 0.1, 0, half - 0.1])
+      head.box([value2, (FLOOR + EAVE) / 2, deep], [0.1, EAVE - FLOOR, 0.15], BLUE);
+    head.box([value2, EAVE - 0.1, 0], [0.1, 0.15, HEAD_WIDTH], BLUE);
+    head.box([value2, FLOOR + 1.5, 0], [0.1, 0.13, HEAD_WIDTH], BLUE);
+    for (const deep2 of [-1.3, 1.3]) head.box([value2, FLOOR + 2.1, deep2], [0.06, 0.9, 1.1], DARK_PANE);
+  }
+  for (const sign5 of [-1, 1])
+    head.box(
+      [sign5 * (length / 2 - 0.25), (FLOOR + WATER) / 2 - 0.6, -half + 0.3],
+      [0.45, FLOOR - WATER + 0.8, 0.5],
+      CONCRETE,
+    );
+}
+
+/** South-western changing house of 1899, the community bath: gallery over the jetty, two head buildings */
+export function drawWestBath(site: SouthSite, pictures: BathPictures): void {
+  drawMeasuredShape(site.batch, site.tile, { id: HOUSE, pick: onlyRoof(site.materials.tile), metres: 2.6 });
+  const place = drawBathHouse(site, {
+    f: FLOOR,
+    e: EAVE,
+    lv: WATER,
+    n: [0.485, 0.875],
+    frame: BLUE,
+    board: site.materials.sage,
+    sill: 104.2,
+    rail: true,
+    x: 615.8,
+    z: 477,
+    L: 27.6,
+    W: 3.75,
+    tief: 1.9,
+    top: 108.1,
+    ends: [0, 0],
+  });
+  drawJetty(site, place);
+  for (const head of [
+    [601.2, 483.7, -1],
+    [629.3, 468.2, 1],
+  ] as const)
+    drawHead(site, head, place.turn, pictures);
+}

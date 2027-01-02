@@ -33,6 +33,8 @@ import { roadTraffic } from './road-traffic';
 import { roadVehicles } from './road-vehicles';
 import { scooters } from './scooters';
 import { sounds } from './sounds';
+import { south } from './south';
+import { stadium } from './stadium';
 import { start } from './start';
 import { station } from './station';
 import { streetHouses } from './houses';
@@ -81,7 +83,9 @@ export const schemas = {
   rail,
   scooters,
   sounds,
+  south,
   spisergasse: streetHouses,
+  stadium,
   start,
   station,
   talk,

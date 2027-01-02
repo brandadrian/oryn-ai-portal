@@ -178,6 +178,8 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-127"></a>FR-127 | Simple touch controls | On a phone the joystick, at most three buttons and one menu button are enough, and nothing covers the figure. Checks: [detail](#proposed-fr-127). | Should | S-01 | UC-01 to UC-07 |
 | <a id="fr-130"></a>FR-130 | Station as in reality | In 2027 the platforms, the Bahnhofplatz and the buildings around the station look close to the real ones, also from a few metres away. Checks: [detail](#proposed-fr-130). | Should | S-01 | UC-01 |
 | <a id="fr-131"></a>FR-131 | Hotspots as in reality | In 2027 the best known places of the city centre get the details that make them recognisable from nearby. Checks: [detail](#proposed-fr-131). | Should | S-01 | UC-01 |
+| <a id="fr-136"></a>FR-136 | Museum quarter as in reality | In 2027 the Kantonsschule am Burggraben, the theatre, the Tonhalle, the museums and the Stadtpark look close to the real ones, also from a few metres away. Checks: [detail](#proposed-fr-136). | Should | S-01 | UC-01, UC-05 |
+| <a id="fr-138"></a>FR-138 | Olma grounds on a normal day | In 2027 the Olma grounds look as they do outside the fair: halls, forecourts, paths, trees, fences and signs, without people or stalls. Checks: [detail](#proposed-fr-138). | Should | S-01 | UC-01, UC-05 |
 
 ## Non Functional Requirements
 
@@ -1522,6 +1524,73 @@ Sample first: Wirtschaft zur alten Post, because its side to the street is known
 | # | Question | Proposal |
 | 1 | Schwanen is closed in reality. Show it open with guests? | Yes |
 | 2 | On which side of the house is the garden of Schwanen? No plan or free photo was found that shows it. A newspaper places the house [at Gallusplatz](https://www.businessclassost.ch/article/228156-wqlbmhch). | On the side of Gallusplatz. Built like this, still an assumption |
+### <a id="proposed-fr-136"></a>FR-136 Museum quarter as in reality
+
+Status: **Proposed**. Adrian allowed on 2 January 2027 that the sample is built before he confirms. The rest waits for his yes to the look.
+
+Why: Adrian asked on 2 January 2027 to make the museum quarter more realistic, from the Waaghaus past the Kantonsschule and the Stadtpark to the Olma. Outside only, 2027 only ([NFR-013](#nfr-013)). Extends [FR-043](#fr-043). Facts and sources: [museum-quarter.md](assets/sources/museum-quarter.md).
+
+| # | Part | Today | Requirement | Checked by |
+|---:|---|---|---|---|
+| 1 | Kulturmuseum (Museumstrasse 50) | Plain house without details | Neoclassical museum: broad west front with flight of steps and tall columns over both storeys, columns again on the east side, hipped roof with dormers, terrace in front | Picture from the terrace and from Parkstrasse |
+| 2 | Voliere and pond | Only the water | The listed aviary building beside the Kulturmuseum with its pond, fountain and footbridge, in its state of 2027 (question 1) | Picture from the path |
+| 3 | Stadtpark | Lawns, paths and trees of the map | Paths with edges, old trees, the round fountain bed in front of the Kunstmuseum, the oval garden with beds, benches, the Frauenpavillon. Art in the park only as a neutral placeholder | Walk from the theatre to the Kulturmuseum |
+| 4 | Kunstmuseum | Facade by hand, good from afar | Compare with photos: steps, doors, window depth, the curved terrace on the park side | Picture from the park |
+| 5 | Theatre and forecourt | Folded concrete with planted walkway | State since 2023: board-marked concrete, small canopy, extension at the north-west corner, gravel forecourt with new trees and fountain | Picture from the forecourt |
+| 6 | Tonhalle | Facade with round bay | Compare with photos: steps, iron and glass canopy over the door, lamps, grooves in the plaster | Picture from the steps |
+| 7 | Kantonsschule am Burggraben | Front of the old town kit | Main building begun around 1855 by Kubly with cornices, window surrounds and portal; the annexe of 1964 as a building of its own time; the small Kantonsschulpark | Picture from the Burggraben |
+| 8 | Museumstrasse and the way to the Olma | Streets of the map | Kerbs, parking bays, trees and lamps up to the edge of the grounds of [FR-138](#proposed-fr-138) | Walk along the street |
+
+For all parts:
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 9 | Each building is compared with at least three photos or plans before it is built. What could not be verified is named in the plan and not invented as a fact. | List in the plan |
+| 10 | Every path of today stays walkable, and nobody walks on a carriageway ([FR-111](#fr-111)). | Browser test |
+| 11 | At most 1,200 draw calls and 1.8 million triangles on a phone, 1,800 and 3.5 million on a PC. [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011) hold. | `tools/test.sh speed` and `memory` |
+| 12 | Existing texts of the places stay. Names appear as plain text, no logo is copied. Pictures in the repository are CC0, CC BY with credit, or made in the game ([NFR-005](#nfr-005)). | Review |
+
+Sample first: the west front of the Kulturmuseum with steps and terrace. The rest after Adrian has confirmed its look.
+
+Not part of this: Waaghaus and stop roof (FR-131), ordinary house fronts (FR-134), leaves, grass and grounds ([FR-104](#proposed-fr-104), [FR-106](#proposed-fr-106)), insides ([FR-118](#proposed-fr-118)). The Stadtpark moves here from FR-131. The Naturmuseum is not in this area.
+
+| # | Open question | Proposal, used until Adrian decides |
+|---:|---|---|
+| 1 | The Voliere closed at the end of 2025 and becomes a hen house. What does the game show? | The listed building with hens, without the shop |
+| 2 | Order after the sample? | As in the table |
+
+Plan: [plan-033](plan/plan-033-museum-quarter.md).
+
+### <a id="proposed-fr-138"></a>FR-138 Olma grounds on a normal day
+
+Status: **Proposed**. Adrian allowed on 2 January 2027 that the sample is built before he confirms. The rest waits for his yes to the look.
+
+Why: Adrian asked on 2 January 2027 for the basics of the Olma, still without people, so that the surroundings look good. 2027 only ([NFR-013](#nfr-013)). Extends [FR-045](#fr-045). The fair itself stays in [FR-064](#proposed-fr-064) and [FR-107](#proposed-fr-107) and is built on top of this. Facts and sources: [olma.md](assets/sources/olma.md#normal-day).
+
+| # | Part | Today | Requirement | Checked by |
+|---:|---|---|---|---|
+| 1 | St.Galler Kantonalbank Halle | Plain hall | Dark textured concrete piers as base, concrete ring above, glazed foyer towards the grounds, flat roof with solar panels and a separate strip along the north-west side. Name as plain text | Picture from the forecourt |
+| 2 | Halls 2, 3, 4 and 5 | Same sheet-metal look for all | Row along St. Jakob-Strasse with its lower linking blocks, light roofs with solar panels, doors, number on each hall | Walk along the street |
+| 3 | Hall 9 | Same sheet-metal look | Large dark roof with many small skylights, steel, timber, glass and concrete | Picture from the forecourt |
+| 4 | Arena and Hall 7 | Closed block and plain hall | Open oval of sand with stands. Hall 7 as a triangle with a planted roof. Replaces the arena part of [FR-064](#proposed-fr-064) point 1 | Walk into the arena |
+| 5 | Forecourts and paths | Ground of the map | Asphalt with joints and wear, the light curved path between the halls, gravel area, green strip along Splügenstrasse, kerbs | Walk across the grounds |
+| 6 | Trees, fences, signs | None by hand | Trees where the aerial photo shows them, gates and fences that stand open, hall numbers and direction signs, lamps, bollards | Picture, walk |
+
+For all parts:
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 7 | No visitors, stalls, animals, banners or fair decoration. Nothing blocks the places of [FR-064](#proposed-fr-064) for stalls and rides. | Look, review |
+| 8 | The player can walk everywhere between the halls and into the arena. The halls stay closed. | Browser test |
+| 9 | Points 9 to 12 of [FR-136](#proposed-fr-136) apply here too. | As there |
+
+Sample first: the St.Galler Kantonalbank Halle with the forecourt in front of it.
+
+| # | Open question | Proposal, used until Adrian decides |
+|---:|---|---|
+| 1 | The canopy, roof lantern and surroundings of the new hall were to follow within about four years of its opening in 2024. Their state in 2027 is not verified. Show them? | No, as in the latest aerial photo |
+
+Plan: [plan-036](plan/plan-036-olma-grounds.md).
 
 ## Assumptions and open issues
 

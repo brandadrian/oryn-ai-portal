@@ -11,7 +11,7 @@ export interface SettingsHost extends MenuHost {
   levels: readonly { id: string; name: string }[];
   currentLevel: string;
   chooseLevel: (id: string) => void;
-  /** Pictures per second to choose from, 0 is no limit */
+  /** Pictures per second to choose from */
   frameLimits: readonly number[];
   frameLimit: () => number;
   setFrameLimit: (limit: number) => void;
@@ -89,10 +89,10 @@ export class SettingsMenu {
   }
 
   #frameRateArticle(): HTMLElement {
-    const { frameRateTitle, frameRateNote, frameRateUnlimited, frameRateShow } = this.#labels.settings;
+    const { frameRateTitle, frameRateNote, frameRateShow } = this.#labels.settings;
     const host = this.#host;
     const buttons = host.frameLimits.map((limit) => {
-      const button = element('button', { textContent: limit ? String(limit) : frameRateUnlimited });
+      const button = element('button', { textContent: String(limit) });
       button.dataset.frames = String(limit);
       return button;
     });

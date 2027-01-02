@@ -4,7 +4,7 @@ import type { TourStop } from '../../../domain/people/player-rules';
 import { pageCanvas, pageElement } from '../../../ui/page-elements';
 import { createFrameCounter } from '../../../ui/settings/frame-counter';
 import { GameLoop } from '../../loop/game-loop';
-import { FrameLimiter, FrameMeter, FrameRate } from '../../quality/frame-rate';
+import { FrameLimiter, FrameMeter, FrameRate, MOST_FRAMES } from '../../quality/frame-rate';
 import {
   describeExploring,
   describeTour,
@@ -152,9 +152,9 @@ function draw(dt: number, now: number): void {
 
 const isDue = (now: number): boolean => limiter.isDue(now, frameRate.limit);
 
-/** A limit makes the pictures slow on purpose, the quality must not answer to that. */
+/** A lower limit makes the pictures slow on purpose, the quality must not answer to that. */
 function measure(gap: number): void {
-  if (frameRate.limit === 0) parts.quality.qualityStep(gap);
+  if (frameRate.limit === MOST_FRAMES) parts.quality.qualityStep(gap);
 }
 
 function isPaused(): boolean {

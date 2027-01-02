@@ -160,6 +160,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-097"></a>FR-097 | Start screen tells who and where | The start screen says who each figure is instead of how it looks, and what there is at each start place. Checks: [detail](#proposed-fr-097). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
 | <a id="fr-098"></a>FR-098 | Running match at the stadium | Whoever goes to the stadium finds a running game of FC St. Gallen in front of full stands. Checks: [detail](#proposed-fr-098). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
 | <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). | Should | S-01 | UC-01 |
+| <a id="fr-102"></a>FR-102 | Hungry guest at the sausage stand | A friendly regular at Wurst-Trudi's stand on Marktplatz asks «Hets no Würst?» when the player comes near, and Trudi answers. Checks: [detail](#proposed-fr-102). | Could | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -190,6 +191,7 @@ The figures of the game are described in [characters.md](characters.md), an appe
 | Ueli | Player character | 2027 | FR-049 | [Ueli](characters.md#ueli) |
 | Pipo | Rega spotter, phone contact | 2027 | FR-052, FR-069, FR-075, FR-080 | [Pipo](characters.md#pipo) |
 | Wurst-Trudi | Bratwurst seller, phone contact | 2027 | FR-068, FR-069 | [Wurst-Trudi](characters.md#wurst-trudi) |
+| Walti | Regular at the sausage stand, proposed | 2027 | [FR-102](#fr-102) | [Profile](characters.md#walti) |
 | The man with the «Stutz» | Passer-by | 2027 | FR-053 | [Profile](characters.md#the-man-with-the-stutz) |
 | The man with the dog | Homeless man, planned | 2027 | [FR-084](#fr-084) | [Profile](characters.md#the-man-with-the-dog) |
 | Sales guy | Parody, phone contact | 2027 | FR-058, FR-069, FR-074 | [Sales guy](characters.md#sales-guy) |
@@ -823,6 +825,21 @@ Why: Adrian asked on 2 January 2027 whether 50 pictures per second are noticeabl
 | 9 | The speed tests for [NFR-001](#nfr-001) run without a limit. | `tools/test.sh speed` |
 
 Found in the code: movement and traffic are computed from the elapsed time. One exception: in a bus or train the view swings back to straight ahead by a fixed step per picture, so it would do so more slowly at 30. This is fixed as part of point 6.
+
+### <a id="proposed-fr-102"></a>FR-102 Hungry guest at the sausage stand
+
+Status: **Proposed**. Nothing is built.
+
+Why: Adrian asked on 2 January 2027 for one more figure: a somewhat fat man at the sausage stand who asks «Hets no Würst?». Figure: [Walti](characters.md#walti).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | An invented, round and friendly man stands at the stand of Metzgerei Rietmann on Marktplatz, beside the counter. He does not block the way to it. Only in 2027. | Browser test, picture |
+| 2 | When the player comes within 10 m, he asks «Hets no Würst?» with voice and speech bubble, once per visit. A new visit starts after the player was more than 30 m away. | Unit test |
+| 3 | About two seconds later Wurst-Trudi answers with voice and speech bubble: «Für di immer, Walti. Aber ohni Senf!», and he says «Sowieso ohni!». Without Trudi at this stand (chase, phone call) he gets no answer. | Unit test |
+| 4 | Their lines never overlap, and Trudi's «Wötsch e Wurst?» to the player comes after this exchange. | Unit test, Adrian listens |
+| 5 | While the player stays near, he now and then says one of the other lines of his profile, at most once every 20 seconds. | Unit test |
+| 6 | He has his own generated voice, different from the other figures. The joke is never about his body. | Adrian listens, review of the lines |
 
 ## Assumptions and open issues
 

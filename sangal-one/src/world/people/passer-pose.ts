@@ -28,3 +28,16 @@ export function swingLimbs(
     arm.rotation.x = -0.34 * swing * s * sin - 0.12 + up;
   }
 }
+
+export function sitLimbs(limbs: readonly PasserLimbs[]): void {
+  for (const { hip, knee, arm } of limbs) {
+    hip.rotation.x = -1.5;
+    knee.rotation.x = 1.5;
+    arm.rotation.x = -0.45;
+  }
+}
+
+/** The right forearm comes forward to hold a glass. */
+export function holdUp(limbs: readonly PasserLimbs[]): void {
+  for (const { arm, s } of limbs) if (s > 0) arm.rotation.x = -0.6;
+}

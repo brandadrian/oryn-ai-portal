@@ -1,13 +1,15 @@
 import type { Bystander } from '../../domain/people/bystander';
 import type { Escape } from '../../domain/people/run-away';
 import { pathPosition, turnAround, type PathPosition, type PathWalker } from '../../domain/people/walk-path';
-import { swingLimbs, type PasserLimbs } from '../../world/people/passer-pose';
+import { holdUp, sitLimbs, swingLimbs, type PasserLimbs } from '../../world/people/passer-pose';
 
 const SHOW_DISTANCE = 55;
 const DETAIL_DISTANCE = 16;
 const PERSONAL_SPACE = 1.1;
 const CAMERA_CLEARANCE = 0.9;
 const MAX_STEP_SECONDS = 0.1;
+/** A sitting person is this much lower than a standing one, in metres */
+const SIT_DROP = 0.42;
 
 /** A passer-by as the walker sees it. */
 export interface Passer extends PathWalker, Bystander {
@@ -73,7 +75,7 @@ export class PedestrianWalker {
     const me = this.#world.player();
     let { x, z } = path;
     let near = Math.hypot(x - me.x, z - me.z);
-    if (near < SHOW_DISTANCE) {
+    if (near < SHOW_DISTANCE && person.speed) {
       const back = path.phase > 1 ? -1 : 1;
       const walking = {
         x: (back * (person.U - person.X)) / person.L,
@@ -84,7 +86,7 @@ export class PedestrianWalker {
       z += person.oz ?? 0;
       near = Math.hypot(x - me.x, z - me.z);
     }
-    if (!me.isDriving && near < PERSONAL_SPACE) {
+    if (!me.isDriving && !person.sits && near < PERSONAL_SPACE) {
       x = me.x + ((x - me.x) * PERSONAL_SPACE) / (near || 0.01);
       z = me.z + ((z - me.z) * PERSONAL_SPACE) / (near || 0.01);
       near = PERSONAL_SPACE;
@@ -97,7 +99,10 @@ export class PedestrianWalker {
     const { group } = person;
     group.position.set(
       spot.x,
-      this.#world.groundAt(spot.x, spot.z) + 0.026 * Math.abs(Math.cos(path.step)) + (person.hop ?? 0),
+      this.#world.groundAt(spot.x, spot.z) +
+        0.026 * Math.abs(Math.cos(path.step)) +
+        (person.hop ?? 0) -
+        (person.sits ? SIT_DROP : 0),
       spot.z,
     );
     const along = Math.atan2(person.U - person.X, person.V - person.Z) + (path.phase > 1 ? Math.PI : 0);
@@ -107,7 +112,9 @@ export class PedestrianWalker {
       this.#world.stagger(person);
       step = person.stride ?? 0;
     }
-    swingLimbs(person.limbs, step, person.waits ? 0.12 : 1, scared > 0.5);
+    if (person.sits) sitLimbs(person.limbs);
+    else swingLimbs(person.limbs, step, person.waits ? 0.12 : 1, scared > 0.5);
+    if (person.holdsGlass) holdUp(person.limbs);
   }
 
   #isShown(person: Passer, spot: Spot, distance: number): boolean {

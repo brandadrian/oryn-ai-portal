@@ -1,4 +1,4 @@
-// FR-089: people near the player on the sample square get a body with a skeleton
+// FR-089: people near the player get a body with a skeleton
 import { expect, test, type Page } from '@playwright/test';
 import { GamePage } from './game-page';
 

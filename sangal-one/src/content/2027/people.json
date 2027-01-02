@@ -197,15 +197,15 @@
       "count": 4
     },
     {
-      "fromX": -164,
-      "fromZ": -159,
+      "fromX": -162,
+      "fromZ": -155,
       "toX": -53,
-      "toZ": -213,
+      "toZ": -205,
       "count": 8
     },
     {
       "fromX": -64,
-      "fromZ": -194,
+      "fromZ": -192,
       "toX": -6,
       "toZ": -198,
       "count": 5
@@ -288,25 +288,347 @@
       "count": 6
     },
     {
-      "fromX": -60,
+      "fromX": -58,
       "fromZ": -201,
       "toX": 9,
       "toZ": -204,
       "count": 9
     },
     {
-      "fromX": -66,
-      "fromZ": -230,
-      "toX": -60,
-      "toZ": -262,
+      "fromX": -207,
+      "fromZ": -167,
+      "toX": -168,
+      "toZ": -170,
       "count": 4
+    }
+  ],
+  "places": [
+    {
+      "name": "Marktplatz",
+      "x": -151,
+      "z": -153,
+      "radius": 35,
+      "pc": 26,
+      "phone": 12,
+      "standing": 0.31,
+      "sitting": 0.15
     },
     {
-      "fromX": -205,
-      "fromZ": -165,
-      "toX": -168,
-      "toZ": -164,
-      "count": 4
+      "name": "Bärenplatz",
+      "x": -36,
+      "z": -49,
+      "radius": 35,
+      "pc": 24,
+      "phone": 13,
+      "standing": 0.25,
+      "sitting": 0.08
+    },
+    {
+      "name": "Multergasse",
+      "x": -114,
+      "z": 22,
+      "radius": 35,
+      "pc": 18,
+      "phone": 8,
+      "standing": 0.22,
+      "sitting": 0.11
+    },
+    {
+      "name": "Bahnhof",
+      "x": -488,
+      "z": 120,
+      "radius": 45,
+      "pc": 45,
+      "phone": 20,
+      "standing": 0.3,
+      "sitting": 0.1
+    },
+    {
+      "name": "Bohl",
+      "x": -33,
+      "z": -214,
+      "radius": 35,
+      "pc": 30,
+      "phone": 14,
+      "standing": 0.4,
+      "sitting": 0.1
+    },
+    {
+      "name": "Klosterplatz",
+      "x": 85,
+      "z": 88,
+      "radius": 35,
+      "pc": 30,
+      "phone": 12,
+      "standing": 0.35,
+      "sitting": 0.15
+    },
+    {
+      "name": "Marktgasse mit Vadian-Denkmal",
+      "x": -55,
+      "z": -125,
+      "radius": 35,
+      "pc": 20,
+      "phone": 9,
+      "standing": 0.3,
+      "sitting": 0.1
+    },
+    {
+      "name": "Spisergasse",
+      "x": 38,
+      "z": -40,
+      "radius": 35,
+      "pc": 20,
+      "phone": 10,
+      "standing": 0.3,
+      "sitting": 0.05
+    },
+    {
+      "name": "Blumenbergplatz",
+      "x": -245,
+      "z": -203,
+      "radius": 35,
+      "pc": 12,
+      "phone": 6,
+      "standing": 0.25,
+      "sitting": 0.1
+    },
+    {
+      "name": "Broderbrunnen",
+      "x": -226,
+      "z": 80,
+      "radius": 35,
+      "pc": 15,
+      "phone": 7,
+      "standing": 0.5,
+      "sitting": 0.15
+    },
+    {
+      "name": "Roter Platz",
+      "x": -300,
+      "z": 262,
+      "radius": 35,
+      "pc": 20,
+      "phone": 8,
+      "standing": 0.25,
+      "sitting": 0.4
+    },
+    {
+      "name": "Neumarkt",
+      "x": -474,
+      "z": 311,
+      "radius": 35,
+      "pc": 35,
+      "phone": 0,
+      "standing": 0.3,
+      "sitting": 0.05
+    },
+    {
+      "name": "Stadtpark",
+      "x": 330,
+      "z": -300,
+      "radius": 35,
+      "pc": 20,
+      "phone": 8,
+      "standing": 0.2,
+      "sitting": 0.4
+    },
+    {
+      "name": "Universität",
+      "x": -163,
+      "z": -775,
+      "radius": 35,
+      "pc": 25,
+      "phone": 10,
+      "standing": 0.35,
+      "sitting": 0.3
+    },
+    {
+      "name": "Bar am Marktplatz",
+      "x": -140,
+      "z": -158,
+      "radius": 8,
+      "pc": 12,
+      "phone": 6,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Südbar",
+      "x": -217,
+      "z": -106,
+      "radius": 8,
+      "pc": 12,
+      "phone": 6,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Café Seeger",
+      "x": -235,
+      "z": -141,
+      "radius": 8,
+      "pc": 12,
+      "phone": 6,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Caipirinha Bar",
+      "x": 16.5,
+      "z": -239.4,
+      "radius": 5,
+      "pc": 4,
+      "phone": 2,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Bagutta",
+      "x": -198.4,
+      "z": -227.1,
+      "radius": 5,
+      "pc": 4,
+      "phone": 2,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Maverick's",
+      "x": -198.9,
+      "z": -262.3,
+      "radius": 5,
+      "pc": 4,
+      "phone": 2,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "August Bar",
+      "x": -181.5,
+      "z": -302,
+      "radius": 5,
+      "pc": 4,
+      "phone": 2,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Øya",
+      "x": 42.6,
+      "z": -348.1,
+      "radius": 5,
+      "pc": 4,
+      "phone": 2,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Escape Bar",
+      "x": -214.2,
+      "z": -190.8,
+      "radius": 5,
+      "pc": 4,
+      "phone": 2,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Paparazzo",
+      "x": -246.8,
+      "z": -238.6,
+      "radius": 5,
+      "pc": 4,
+      "phone": 2,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Amici",
+      "x": -90.9,
+      "z": 54.9,
+      "radius": 5,
+      "pc": 4,
+      "phone": 2,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Affekt-Bar",
+      "x": 78,
+      "z": -115.3,
+      "radius": 5,
+      "pc": 4,
+      "phone": 2,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Spisertor",
+      "x": 188.9,
+      "z": -13.7,
+      "radius": 5,
+      "pc": 4,
+      "phone": 2,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Caliente",
+      "x": 129.9,
+      "z": -51.3,
+      "radius": 5,
+      "pc": 4,
+      "phone": 2,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Timeout",
+      "x": -59.7,
+      "z": -308.9,
+      "radius": 5,
+      "pc": 4,
+      "phone": 2,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Cattaneo",
+      "x": -82.8,
+      "z": 243.7,
+      "radius": 5,
+      "pc": 4,
+      "phone": 2,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
+    },
+    {
+      "name": "Dezent",
+      "x": -246.2,
+      "z": -83.8,
+      "radius": 5,
+      "pc": 4,
+      "phone": 2,
+      "standing": 1,
+      "sitting": 0,
+      "glass": true
     }
   ],
   "slowPasser": {

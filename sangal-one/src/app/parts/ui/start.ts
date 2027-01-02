@@ -85,10 +85,13 @@ export function setup(): void {
     },
     host,
   );
-  // With a place in the address or after a change of the quality the game goes on at once
+  // With a place in the address or a saved one the game goes on at once
   if (!parts.levels.savedSpot && !/^#-?\d/.test(location.hash)) showStart();
   keepSession(
-    () => (starting ? null : { x: game.x, z: game.z, ...parts.citymap.travelTarget, angle: game.a }),
+    () =>
+      starting || game.passenger
+        ? null
+        : { x: game.x, z: game.z, ...parts.citymap.travelTarget, angle: game.a },
     parts.renderer.R.domElement,
   );
 }

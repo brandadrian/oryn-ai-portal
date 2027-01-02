@@ -2,7 +2,7 @@
 import type { DistrictMap } from '../../../domain/city/district-map';
 import { isLoaded } from '../../../domain/city/tile';
 import { readAddress } from '../../../domain/map/address-spot';
-import type { Area } from '../../../domain/map/area';
+import { isInArea, type Area } from '../../../domain/map/area';
 import { MapView } from '../../../domain/map/map-view';
 import { nearestOutside as findOutside, streetPieces } from '../../../domain/map/nearest-outside';
 import type { RoundObstacle } from '../../../domain/people/player-rules';
@@ -81,8 +81,8 @@ function nearestOutside({ x, z }: Point): Point | null {
   return decks.onGround(() => findOutside({ x, z }, streets, isFree));
 }
 
-export function travelFar(x: number, z: number, then?: () => void): void {
-  void journeys.go({ x, z }, then);
+export function travelFar(x: number, z: number, then?: () => void, isExact?: boolean): void {
+  void journeys.go({ x, z }, then, isExact);
 }
 
 function createJourneys(): FarTravel {
@@ -142,12 +142,25 @@ export function setup(): void {
   });
   journeys = createJourneys();
 
-  const spot = levels.savedSpot ?? readAddress(location.hash);
-  if (spot)
-    travelFar(spot.x, spot.z, () => {
-      if (spot.angle) game.a = spot.angle;
-      parts.loading.coverStart();
-    });
+  if (levels.savedSpot && !isInArea(cityArea(), levels.savedSpot)) levels.discardSavedSpot();
+  const address = readAddress(location.hash);
+  const spot = address ?? levels.savedSpot;
+  if (spot) {
+    const look = () => {
+      if (spot.angle !== undefined) game.a = spot.angle;
+    };
+    // Already now, so that another reload during the journey keeps the direction
+    look();
+    travelFar(
+      spot.x,
+      spot.z,
+      () => {
+        look();
+        parts.loading.coverStart();
+      },
+      !address,
+    );
+  }
   void parts.districts.loadAround(game.x, game.z, levels.DETAIL.view.load);
 
   pageElement('map').addEventListener('click', openMap);

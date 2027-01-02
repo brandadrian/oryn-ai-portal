@@ -32,7 +32,7 @@ function clearPassage(site: MarketSite): void {
 }
 
 /** A pointed vault instead of the flat ceiling */
-function drawVault(site: MarketSite, materials: MarketMaterials): void {
+function drawVault(site: MarketSite, materials: Pick<MarketMaterials, 'rubble' | 'slateRoof'>): void {
   const [dx, dz] = ALONG;
   const isCeiling = ([x, y, z]: Position): boolean => {
     const distance = (x - START[0]) * dx + (z - START[1]) * dz;
@@ -131,7 +131,10 @@ function drawRails(site: MarketSite): void {
 }
 
 /** Vault and floor of the passage, then the steps down to the street between walls with hedges */
-export function drawPassage(site: MarketSite, materials: MarketMaterials): void {
+export function drawPassage(
+  site: MarketSite,
+  materials: Pick<MarketMaterials, 'rubble' | 'slateRoof'>,
+): void {
   clearPassage(site);
   drawVault(site, materials);
   const [dx, dz] = ALONG;

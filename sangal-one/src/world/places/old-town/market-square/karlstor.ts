@@ -5,7 +5,10 @@ import type { MarketMaterials } from './market-materials';
 import type { MarketSite } from './market-site';
 
 /** Karlstor: quarry stone, pointed arch, relief and the steps to the Moosbruggstrasse */
-export function drawKarlstor(site: MarketSite, materials: MarketMaterials): void {
+export function drawKarlstor(
+  site: MarketSite,
+  materials: Pick<MarketMaterials, 'rubble' | 'slateRoof'>,
+): void {
   drawInnerSide(site);
   drawRelief(drawOuterSide(site));
   drawPassage(site, materials);

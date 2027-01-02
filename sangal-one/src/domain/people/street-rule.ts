@@ -1,6 +1,6 @@
 // People do not walk along streets, they only cross them (FR-111)
 import type { RoadTrafficContent } from '../../content/schemas/road-traffic';
-import { oldTownHalfWidth } from '../city/road-kinds';
+import { isOnAbbeySquare, oldTownHalfWidth } from '../city/road-kinds';
 import { isCarStreet, type Way } from '../traffic/old-town-net';
 import { TRACK_KIND, unpackTrack, type KindSpan } from '../transit/track';
 
@@ -49,14 +49,20 @@ function busPoints(path: readonly number[]): Point[] {
   return points;
 }
 
-/** Everything in and around the old town on which cars or buses drive. */
+/** Painted like a street with kerbs, though few cars come. On the abbey square these ways are paved. */
+const isPaintedWay = (points: readonly Point[], kind: string): boolean =>
+  kind === 'service' && !points.some(isOnAbbeySquare);
+
+/** Everything in and around the old town on which cars or buses drive or that looks like it. */
 export function carriageways(
   ways: readonly Way[],
   rules: RoadTrafficContent['oldTown'],
   buses: readonly { path: readonly number[] }[],
 ): Carriageway[] {
   const streets = ways.flatMap(([id, points, isBuilding, kind]) =>
-    !isBuilding && kind && isCarStreet(rules, id, points, kind) ? pieces(points, oldTownHalfWidth(kind)) : [],
+    !isBuilding && kind && (isCarStreet(rules, id, points, kind) || isPaintedWay(points, kind))
+      ? pieces(points, oldTownHalfWidth(kind))
+      : [],
   );
   return [...streets, ...buses.flatMap(({ path }) => pieces(busPoints(path), BUS_HALF_M))];
 }
@@ -97,8 +103,12 @@ function around({ fromX, fromZ, toX, toZ }: Line, streets: readonly Carriageway[
   );
 }
 
-/** Nobody walks along a street on this line, and nobody turns round or stops on one. */
-export function keepsOffStreets(line: Line, streets: readonly Carriageway[]): boolean {
+/** Nobody walks along a street on this line, and nobody turns round or stops on one. `isPainted` is further road. */
+export function keepsOffStreets(
+  line: Line,
+  streets: readonly Carriageway[],
+  isPainted: (x: number, z: number) => boolean = () => false,
+): boolean {
   const near = around(line, streets);
   const [dx, dz] = [line.toX - line.fromX, line.toZ - line.fromZ];
   const length = Math.hypot(dx, dz);
@@ -113,7 +123,7 @@ export function keepsOffStreets(line: Line, streets: readonly Carriageway[]): bo
     const at = i / steps;
     const spot: Point = [line.fromX + dx * at, line.fromZ + dz * at];
     const below = near.filter((piece) => distanceTo(spot, piece) < piece.half);
-    if (!below.length) {
+    if (!below.length && !isPainted(...spot)) {
       onStreet = along = 0;
       continue;
     }

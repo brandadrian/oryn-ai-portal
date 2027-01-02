@@ -14,12 +14,13 @@ import { WalkNet } from '../../src/domain/people/walk-net';
 import { findWalk, type CrowdWorld } from '../../src/domain/traffic/passers-by';
 import { WalkField } from '../../src/domain/visits/walk-field';
 import { createRandom } from '../../src/shared/random';
-import { hasSidewalk, innerStreets, outerStreets, readTiles, roadLines } from './city-streets';
+import { hasSidewalk, innerStreets, isPainted, outerStreets, readTiles, roadLines } from './city-streets';
 
 const tiles = readTiles();
 /** Every street with cars, every bus line and every track of the city */
 const streets = [...innerStreets(), ...outerStreets(tiles)];
-const isStreet = createStreetFinder(streets);
+const isOnLine = createStreetFinder(streets);
+const isStreet = (x: number, z: number): boolean => isOnLine(x, z) || isPainted(x, z);
 /** Everybody of a group walks a little beside the line (see passers.ts) */
 const BESIDE = [-1.9, 0, 1.9];
 
@@ -42,6 +43,9 @@ test('the whole city is known', () => {
   expect(streets.length).toBeGreaterThan(10_000);
   // The middle of the street beside the market, where people once walked between the rails
   expect(isStreet(-190, -165)).toBe(true);
+  // At the kerb in front of the Grabenhalle, beside the lanes, and on the pavement behind it
+  expect(isStreet(-211, -297.5)).toBe(true);
+  expect(isStreet(-214, -299)).toBe(false);
 });
 
 test('the walk of an older version on the carriageway beside the market is found', () => {
@@ -61,7 +65,9 @@ test(
   'no fixed walk of the passers-by runs along a street or ends on one (FR-111)',
   () => {
     const walks = [...people.passerGroups, people.slowPasser];
-    const wrong = walks.filter((walk) => !spread(walk).every((line) => keepsOffStreets(line, streets)));
+    const wrong = walks.filter(
+      (walk) => !spread(walk).every((line) => keepsOffStreets(line, streets, isPainted)),
+    );
     expect(wrong).toEqual([]);
   },
   SLOW_MS,

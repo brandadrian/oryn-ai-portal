@@ -1,9 +1,11 @@
 // The streets, tracks and ways of the whole city of 2027 for the tests, read from the files of the game
 import { readdirSync, readFileSync } from 'node:fs';
 import buses from '../../src/content/2027/buses.json';
+import blumenbergplatz from '../../src/content/2027/blumenbergplatz.json';
 import rail from '../../src/content/2027/rail.json';
 import traffic from '../../src/content/2027/road-traffic.json';
 import { KINDS_WITH_SIDEWALK, ROAD_LOOKS, roadKindOf, UNKNOWN_ROAD } from '../../src/domain/city/road-kinds';
+import { createPaintedStreet } from '../../src/domain/people/painted-street';
 import { carriageways, trackways, type Carriageway } from '../../src/domain/people/street-rule';
 import type { District } from '../../src/domain/traffic/district-ground';
 import type { Way } from '../../src/domain/traffic/old-town-net';
@@ -57,3 +59,8 @@ export const outerStreets = (tiles: readonly District[]): Carriageway[] =>
     .flatMap(([x1, z1, x2, z2, half, kind]) =>
       isCarRoad(kind) ? [{ from: [x1, z1] as const, to: [x2, z2] as const, half }] : [],
     );
+
+/** The road of the Blumenbergplatz up to its kerbs */
+export const isPainted = createPaintedStreet(
+  blumenbergplatz as unknown as Parameters<typeof createPaintedStreet>[0],
+);

@@ -10,6 +10,7 @@ import {
   type Scene,
   type Vector3,
 } from 'three';
+import { createPaintedStreet } from '../../../domain/people/painted-street';
 import { parts } from '../parts';
 import { gameModels } from '../core/game-models';
 import { NearFigures } from '../../people/near-figures';
@@ -98,13 +99,20 @@ export function fillPlaces(): void {
 }
 
 let isOnKnownStreet: ((x: number, z: number) => boolean) | null = null;
+let isPaintedStreet: ((x: number, z: number) => boolean) | null = null;
 
-/** Where cars, buses or trains drive. People only cross it. */
+/** Where cars, buses or trains drive, up to the kerb. People only cross it. */
 export function isOnCarriageway(x: number, z: number): boolean {
   isOnKnownStreet ??= createStreetFinder(
     carriageways(data, content.roadTraffic.oldTown, content.buses.lines),
   );
-  return isOnKnownStreet(x, z) || parts.districtLife.isOnRoad(x, z) || parts.railway.onRails(x, z);
+  isPaintedStreet ??= createPaintedStreet(content.blumenbergplatz);
+  return (
+    isOnKnownStreet(x, z) ||
+    isPaintedStreet(x, z) ||
+    parts.districtLife.isOnRoad(x, z) ||
+    parts.railway.onRails(x, z)
+  );
 }
 
 const isFree = (x: number, z: number): boolean =>

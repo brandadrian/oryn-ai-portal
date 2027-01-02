@@ -1,6 +1,6 @@
 // Drawing of the rental scooters: parked ones as instances nearest to the player first, the ridden one as a group
 // with a turning fork and wheels.
-import * as T from 'three';
+import * as THREE from 'three';
 import type { ScootersContent } from '../../content/schemas/scooters';
 import type { ScooterGeometries } from './scooter-parts';
 
@@ -12,7 +12,7 @@ export interface DrawnScooter {
   z: number;
   livery: number;
   isShown: boolean;
-  group: T.Object3D;
+  group: THREE.Object3D;
 }
 
 export interface ParkedScooters {
@@ -21,12 +21,12 @@ export interface ParkedScooters {
 
 export function createParkedScooters(
   geometries: readonly ScooterGeometries[],
-  materials: { scooter: T.Material; shadow: T.Material },
-  scene: T.Object3D,
+  materials: { scooter: THREE.Material; shadow: THREE.Material },
+  scene: THREE.Object3D,
   maxDrawn: number,
 ): ParkedScooters {
-  const createInstances = (geometry: T.BufferGeometry, material: T.Material, castShadow: boolean) => {
-    const instances = new T.InstancedMesh(geometry, material, maxDrawn);
+  const createInstances = (geometry: THREE.BufferGeometry, material: THREE.Material, castShadow: boolean) => {
+    const instances = new THREE.InstancedMesh(geometry, material, maxDrawn);
     instances.count = 0;
     instances.frustumCulled = false;
     instances.matrixAutoUpdate = false;
@@ -35,7 +35,9 @@ export function createParkedScooters(
     scene.add(instances);
     return instances;
   };
-  const shadowGeometry = new T.PlaneGeometry(...SHADOW_SIZE_M).rotateX(-Math.PI / 2).translate(0, SHADOW_HEIGHT_M, 0);
+  const shadowGeometry = new THREE.PlaneGeometry(...SHADOW_SIZE_M)
+    .rotateX(-Math.PI / 2)
+    .translate(0, SHADOW_HEIGHT_M, 0);
   const byLivery = geometries.map(({ parked }) => createInstances(parked, materials.scooter, true));
   const shadows = createInstances(shadowGeometry, materials.shadow, false);
   const layers = [...byLivery, shadows];
@@ -60,15 +62,20 @@ export function createParkedScooters(
 export type RiddenPartName = 'body' | 'fork' | 'frontWheel' | 'rearWheel';
 
 export interface RiddenScooter {
-  group: T.Group;
-  steering: T.Group;
-  parts: Record<RiddenPartName, T.Mesh>;
+  group: THREE.Group;
+  steering: THREE.Group;
+  parts: Record<RiddenPartName, THREE.Mesh>;
   /** Shows the livery of a scooter on the ridden model */
   wear: (geometries: ScooterGeometries) => void;
 }
 
-function addMesh(geometry: T.BufferGeometry, material: T.Material, parent: T.Object3D, position: T.Vector3Tuple = [0, 0, 0]): T.Mesh {
-  const part = new T.Mesh(geometry, material);
+function addMesh(
+  geometry: THREE.BufferGeometry,
+  material: THREE.Material,
+  parent: THREE.Object3D,
+  position: THREE.Vector3Tuple = [0, 0, 0],
+): THREE.Mesh {
+  const part = new THREE.Mesh(geometry, material);
   part.position.set(...position);
   parent.add(part);
   part.castShadow = part.receiveShadow = true;
@@ -77,12 +84,12 @@ function addMesh(geometry: T.BufferGeometry, material: T.Material, parent: T.Obj
 
 export function createRiddenScooter(
   geometries: ScooterGeometries,
-  material: T.Material,
+  material: THREE.Material,
   model: ScootersContent['model'],
-  addShadow: (parent: T.Object3D, width: number, depth: number) => void,
+  addShadow: (parent: THREE.Object3D, width: number, depth: number) => void,
 ): RiddenScooter {
-  const group = new T.Group();
-  const steering = new T.Group();
+  const group = new THREE.Group();
+  const steering = new THREE.Group();
   const parts = {
     body: addMesh(geometries.body, material, group),
     fork: addMesh(geometries.fork, material, steering),

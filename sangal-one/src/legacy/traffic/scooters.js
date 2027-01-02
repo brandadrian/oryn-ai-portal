@@ -10,7 +10,6 @@ import { DETAIL, LEVEL } from '../core/quality/levels.js';
 import { S, cube, tex } from '../core/renderer.js';
 import { ball } from '../core/parts.js';
 import { blob, hero, shadow } from '../people/people.js';
-import { lineGap } from './district-life.js';
 import { districts, inCore, inRing, outside, tileDistance, tileKey, tilesAround } from '../city/districts.js';
 import { inHole, inRect, levelAt, stripHeight } from '../city/decks.js';
 import { gapAt, segs } from './traffic.js';
@@ -46,13 +45,15 @@ function visitWays(tramTracks, halfWidths) {
   };
   return (centreX, centreZ, radius, visit) => {
     for (const track of tramTracks) {
-      for (let i = 2; i < track.length; i += 2) visit(track[i - 2], track[i - 1], track[i], track[i + 1], 'tram');
+      for (let i = 2; i < track.length; i += 2)
+        visit(track[i - 2], track[i - 1], track[i], track[i + 1], 'tram');
     }
     for (const [, points, isBridge, kind] of data) {
       if (isBridge || !halfWidths[kind]) continue;
       for (let i = 1; i < points.length; i++) visit(...points[i - 1], ...points[i], kind);
     }
-    for (const tileName of tilesAround(centreX, centreZ, radius)) visitTile(districts.tiles.get(tileName), visit);
+    for (const tileName of tilesAround(centreX, centreZ, radius))
+      visitTile(districts.tiles.get(tileName), visit);
   };
 }
 
@@ -110,8 +111,15 @@ function createLooks(isDetailed) {
     roughness: 0.5,
     metalness: 0.05,
   });
-  const geometries = liveries.map((livery, index) => createGeometries(model, livery, index, shapes, isDetailed));
-  const parked = createParkedScooters(geometries, { scooter: material, shadow: blob }, S, isDetailed ? 140 : 60);
+  const geometries = liveries.map((livery, index) =>
+    createGeometries(model, livery, index, shapes, isDetailed),
+  );
+  const parked = createParkedScooters(
+    geometries,
+    { scooter: material, shadow: blob },
+    S,
+    isDetailed ? 140 : 60,
+  );
   const ridden = createRiddenScooter(geometries[0], material, model, shadow);
   S.add(ridden.group);
   return { geometries, parked, ridden };
@@ -125,7 +133,8 @@ function addControls(scooters, sounds, SCOOTER) {
   });
   const nearby = () => {
     if (scooters.isScooter(game.ride)) return 'riding';
-    const isBeside = !game.drive && document.getElementById('big').hidden && scooters.isScooter(nearVehicle());
+    const isBeside =
+      !game.drive && document.getElementById('big').hidden && scooters.isScooter(nearVehicle());
     return isBeside ? 'beside' : 'none';
   };
   const helpForOthers = game.busHelp;
@@ -186,7 +195,12 @@ export function setup() {
       return false;
     }
     const isBraking = key('Space');
-    rider.pose(dt, { steer: game.steerNow, speed: game.v, isBraking, isPushing: !isBraking && key('KeyW', 'ArrowUp') });
+    rider.pose(dt, {
+      steer: game.steerNow,
+      speed: game.v,
+      isBraking,
+      isPushing: !isBraking && key('KeyW', 'ArrowUp'),
+    });
     heroShadow.position.y = -9;
     return true;
   };
@@ -196,8 +210,10 @@ export function setup() {
     isPlaying: playing,
     isPhone: () => !!phone,
     gainNode,
-    tone,
-    burst,
+    tone: (target, note) =>
+      tone(target, note.wave, note.frequency, note.at, note.duration, note.volume, note.envelope),
+    burst: (target, noise) =>
+      burst(target, noise.at, noise.duration, noise.volume, noise.filter, noise.frequency, noise.quality),
   });
   addControls(scooters, sounds, SCOOTER);
   // Read by the test scripts

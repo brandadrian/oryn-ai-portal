@@ -54,13 +54,13 @@ function touchesPost(me: Vehicle, pose: { x: number; z: number; a: number }, wor
   const { hl, hw } = me.type;
   const sin = Math.sin(pose.a);
   const cos = Math.cos(pose.a);
-  for (const [u, w, k] of world.posts) {
-    const dx = u - pose.x;
-    const dz = w - pose.z;
-    if (Math.abs(dx) > 9 || Math.abs(dz) > 9 || !world.isPostReachable(me, u, w)) continue;
-    const p = Math.max(0, Math.abs(dx * sin - dz * cos) - hl);
-    const q = Math.max(0, Math.abs(dx * cos + dz * sin) - hw);
-    if (p * p + q * q < k * k) return true;
+  for (const [across, width, step] of world.posts) {
+    const dx = across - pose.x;
+    const dz = width - pose.z;
+    if (Math.abs(dx) > 9 || Math.abs(dz) > 9 || !world.isPostReachable(me, across, width)) continue;
+    const point = Math.max(0, Math.abs(dx * sin - dz * cos) - hl);
+    const next = Math.max(0, Math.abs(dx * cos + dz * sin) - hw);
+    if (point * point + next * next < step * step) return true;
   }
   return false;
 }
@@ -69,13 +69,13 @@ function touchesHouse(me: Vehicle, pose: { x: number; z: number; a: number }, wo
   const { hl, hw } = me.type;
   const sin = Math.sin(pose.a);
   const cos = Math.cos(pose.a);
-  const l = hl - 0.25;
-  const n = Math.ceil(l / 0.9);
-  for (let i = -n; i <= n; i++)
+  const len = hl - 0.25;
+  const count = Math.ceil(len / 0.9);
+  for (let i = -count; i <= count; i++)
     for (let j = -1; j <= 1; j += 2) {
-      const p = (i / n) * l;
-      const q = j * hw * (Math.abs(i) === n ? 0.86 : 1);
-      if (world.isSolid(pose.x + sin * p + cos * q, pose.z - cos * p + sin * q)) return true;
+      const point = (i / count) * len;
+      const next = j * hw * (Math.abs(i) === count ? 0.86 : 1);
+      if (world.isSolid(pose.x + sin * point + cos * next, pose.z - cos * point + sin * next)) return true;
     }
   return false;
 }
@@ -104,9 +104,9 @@ export function nearestVehicle(
   let best: Vehicle | null = null;
   let min = 3.6;
   for (const vehicle of fleet) {
-    const d = rectDistance(vehicle, player.x, player.z);
-    if (d < min && canReach(vehicle)) {
-      min = d;
+    const dist = rectDistance(vehicle, player.x, player.z);
+    if (dist < min && canReach(vehicle)) {
+      min = dist;
       best = vehicle;
     }
   }
@@ -121,9 +121,9 @@ export function findStepOut(
 ): Point | null {
   const sin = Math.sin(pose.a);
   const cos = Math.cos(pose.a);
-  for (const [p, q] of spots) {
-    const x = pose.x + sin * p + cos * q;
-    const z = pose.z - cos * p + sin * q;
+  for (const [point, next] of spots) {
+    const x = pose.x + sin * point + cos * next;
+    const z = pose.z - cos * point + sin * next;
     if (isFree(x, z)) return { x, z };
   }
   return null;

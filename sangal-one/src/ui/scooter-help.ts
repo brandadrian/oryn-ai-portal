@@ -8,12 +8,15 @@ const DOT_RADIUS = 2.2;
 const DOT_RADIUS_RIDDEN = 3.4;
 const MAP_RANGE_M = 80;
 
+/** Wide space between key and text, as in the help lines of the other vehicles */
+const GAP = '\u3000';
+
 export type ScooterNearby = 'riding' | 'beside' | 'none';
 
 /** Help line; null leaves it to the other vehicles */
 export function scooterHelp(texts: Texts, nearby: ScooterNearby): string | null {
-  if (nearby === 'riding') return `<strong>E</strong>　${texts.leave}　　<strong>H</strong>　${texts.ring}`;
-  return nearby === 'beside' ? `<strong>E</strong>　${texts.rent}` : null;
+  if (nearby === 'riding') return `<strong>E</strong>${GAP}${texts.leave}${GAP}${GAP}<strong>H</strong>${GAP}${texts.ring}`;
+  return nearby === 'beside' ? `<strong>E</strong>${GAP}${texts.rent}` : null;
 }
 
 export interface TouchButtons {
@@ -38,7 +41,11 @@ export interface MapScooter {
   wasRidden: boolean;
 }
 
-export function drawScootersOnMap(canvas: CanvasRenderingContext2D, scooters: readonly MapScooter[], player: { x: number; z: number }): void {
+export function drawScootersOnMap(
+  canvas: CanvasRenderingContext2D,
+  scooters: readonly MapScooter[],
+  player: { x: number; z: number },
+): void {
   canvas.fillStyle = DOT_COLOR;
   canvas.strokeStyle = '#fff';
   canvas.lineWidth = 0.8;

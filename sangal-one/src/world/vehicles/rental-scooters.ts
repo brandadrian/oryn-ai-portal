@@ -1,7 +1,14 @@
 // The rental scooters around the player: groups are parked step by step as the ground loads, near ones join the
 // fleet so that people, cars and the player notice them, and the ridden one swaps to the model with a turning fork.
-import * as T from 'three';
-import { parkGroup, planQuarter, plannedGroups, type ParkingWorld, type PlannedGroup, type QuarterTile } from '../../domain/traffic/scooter-parking';
+import * as THREE from 'three';
+import {
+  parkGroup,
+  planQuarter,
+  plannedGroups,
+  type ParkingWorld,
+  type PlannedGroup,
+  type QuarterTile,
+} from '../../domain/traffic/scooter-parking';
 import type { ParkedScooters, RiddenScooter } from './scooter-drawing';
 import type { ScooterGeometries } from './scooter-parts';
 
@@ -12,7 +19,7 @@ const UPDATE_INTERVAL_MS = 300;
 
 export interface RentalScooter {
   type: unknown;
-  group: T.Object3D;
+  group: THREE.Object3D;
   x: number;
   z: number;
   a: number;
@@ -54,7 +61,20 @@ export interface ScooterLooks {
 // "front" points to the scooter itself: traffic never takes vehicles with a front part back into traffic.
 // "left" marks it as parked, so that nobody drives or moves it
 function createScooter(type: unknown, x: number, z: number, angle: number, livery: number): RentalScooter {
-  const scooter: RentalScooter = { type, group: new T.Object3D(), x, z, a: angle, v: 0, ai: null, left: 1, livery, wasRidden: false, isInFleet: false, isShown: false };
+  const scooter: RentalScooter = {
+    type,
+    group: new THREE.Object3D(),
+    x,
+    z,
+    a: angle,
+    v: 0,
+    ai: null,
+    left: 1,
+    livery,
+    wasRidden: false,
+    isInFleet: false,
+    isShown: false,
+  };
   scooter.front = scooter;
   return scooter;
 }
@@ -71,13 +91,17 @@ export class RentalScooters {
   #needsRedraw = true;
   #lastRidden: RentalScooter | null = null;
 
-  constructor(world: ScooterSurroundings, looks: ScooterLooks, ground: Omit<ParkingWorld, 'standing' | 'park'>) {
+  constructor(
+    world: ScooterSurroundings,
+    looks: ScooterLooks,
+    ground: Omit<ParkingWorld, 'standing' | 'park'>,
+  ) {
     this.#world = world;
     this.#looks = looks;
     this.#parking = {
       ...ground,
       standing: () => this.list,
-      park: ({ x, z, a, livery }) => this.list.push(createScooter(world.type, x, z, a, livery)),
+      park: ({ x, z, a: angle, livery }) => this.list.push(createScooter(world.type, x, z, angle, livery)),
     };
     this.#waiting = plannedGroups(this.#parking);
   }
@@ -111,7 +135,12 @@ export class RentalScooters {
   #planNearbyQuarters(): void {
     const { player, drawDistance, tileDistance } = this.#world;
     for (const tile of this.#world.tiles().values()) {
-      if (!tile.ground || this.#plannedTiles.has(tile.key) || tileDistance(tile, player.x, player.z) >= drawDistance) continue;
+      if (
+        !tile.ground ||
+        this.#plannedTiles.has(tile.key) ||
+        tileDistance(tile, player.x, player.z) >= drawDistance
+      )
+        continue;
       this.#plannedTiles.add(tile.key);
       planQuarter(tile, this.#waiting, this.#parking);
     }
@@ -124,7 +153,9 @@ export class RentalScooters {
       [...tilesAround(group.x, group.z, group.radius + 4)].every((key) => tiles().get(key)?.ground);
     const ready = this.#waiting.filter(isReady);
     if (!ready.length) return;
-    const nearest = ready.reduce((best, group) => (this.#distance(group) < this.#distance(best) ? group : best));
+    const nearest = ready.reduce((best, group) =>
+      this.#distance(group) < this.#distance(best) ? group : best,
+    );
     this.#waiting.splice(this.#waiting.indexOf(nearest), 1);
     this.#search = parkGroup(nearest, this.#parking);
   }
@@ -149,7 +180,8 @@ export class RentalScooters {
   }
 
   #updateVisibility(scooter: RentalScooter): void {
-    const shouldShow = this.#distance(scooter) < this.#world.drawDistance && this.#world.isGroundLoaded(scooter.x, scooter.z);
+    const shouldShow =
+      this.#distance(scooter) < this.#world.drawDistance && this.#world.isGroundLoaded(scooter.x, scooter.z);
     if (shouldShow === scooter.isShown) return;
     if (shouldShow) {
       this.#world.placeVehicle(scooter);
@@ -178,7 +210,7 @@ export class RentalScooters {
   }
 
   #putBackOnGround(scooter: RentalScooter): void {
-    scooter.group = new T.Object3D();
+    scooter.group = new THREE.Object3D();
     scooter.wasRidden = true;
     scooter.isShown = true;
     this.#world.placeVehicle(scooter);

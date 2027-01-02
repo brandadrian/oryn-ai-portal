@@ -1,5 +1,5 @@
 // The player standing on the deck of the rental scooter: steering, turning wheels, lean, nod, legs and arms.
-import * as T from 'three';
+import * as THREE from 'three';
 import type { ScootersContent } from '../../content/schemas/scooters';
 import type { RiddenScooter } from './scooter-drawing';
 
@@ -19,15 +19,15 @@ const REAR_LEG = { hip: -0.02, knee: 0.36 };
 const LEGS_TOGETHER_RAD = 0.05;
 
 export interface Limbs {
-  hip: T.Object3D;
-  knee: T.Object3D;
-  arm: T.Object3D;
+  hip: THREE.Object3D;
+  knee: THREE.Object3D;
+  arm: THREE.Object3D;
   /** Side of the body: 1 or -1 */
   s: number;
 }
 
 export interface Rider {
-  group: T.Object3D;
+  group: THREE.Object3D;
   limbs: readonly Limbs[];
 }
 
@@ -46,11 +46,48 @@ export interface RiderPose {
   reset: () => void;
 }
 
-export function createRiderPose(scooter: RiddenScooter, rider: Rider, model: ScootersContent['model']): RiderPose {
+function placeLeg({ hip, knee, s: side }: Limbs, nod: number): void {
+  const leg = side > 0 ? FRONT_LEG : REAR_LEG;
+  hip.rotation.x = leg.hip - NOD_RAD - nod;
+  hip.rotation.z = -side * LEGS_TOGETHER_RAD;
+  knee.rotation.x = leg.knee;
+}
+
+const grip = new THREE.Vector3();
+
+/**
+ * Points the straight arm at its grip and fits its length, which also works for figures of another size.
+ * `toRider` turns world coordinates into those of the figure.
+ */
+function placeArm(
+  { arm, s: side }: Limbs,
+  scooter: RiddenScooter,
+  model: ScootersContent['model'],
+  toRider: THREE.Matrix4,
+): void {
+  const { steering } = scooter;
+  grip.set(-side * model.gripX, model.gripY, model.gripZ).sub(steering.position);
+  grip.applyQuaternion(steering.quaternion).add(steering.position);
+  grip.applyMatrix4(scooter.group.matrix).applyMatrix4(toRider).sub(arm.position);
+  const distance = grip.length();
+  arm.rotation.x = Math.atan2(-grip.z, -grip.y);
+  arm.rotation.z = Math.asin(grip.x / distance);
+  arm.scale.y = Math.max(0.6, Math.min(1.25, distance / ARM_LENGTH_M));
+}
+
+const wantedNod = (riding: RidingState) => {
+  if (riding.isBraking) return NOD_BRAKE_RAD;
+  return riding.isPushing ? NOD_PUSH_RAD : 0;
+};
+
+export function createRiderPose(
+  scooter: RiddenScooter,
+  rider: Rider,
+  model: ScootersContent['model'],
+): RiderPose {
   const { group: ridden, steering, parts } = scooter;
-  const steeringAxis = new T.Vector3(0, Math.cos(model.steeringLean), Math.sin(model.steeringLean));
-  const toRider = new T.Matrix4();
-  const grip = new T.Vector3();
+  const steeringAxis = new THREE.Vector3(0, Math.cos(model.steeringLean), Math.sin(model.steeringLean));
+  const toRider = new THREE.Matrix4();
   let steeringAngle = 0;
   let wheelDistance = 0;
   let riderNod = 0;
@@ -63,11 +100,6 @@ export function createRiderPose(scooter: RiddenScooter, rider: Rider, model: Sco
     steering.quaternion.setFromAxisAngle(steeringAxis, -steeringAngle);
     parts.frontWheel.rotation.x = -wheelDistance / model.frontWheel.radius;
     parts.rearWheel.rotation.x = -wheelDistance / model.rearWheel.radius;
-  };
-
-  const wantedNod = (riding: RidingState) => {
-    if (riding.isBraking) return NOD_BRAKE_RAD;
-    return riding.isPushing ? NOD_PUSH_RAD : 0;
   };
 
   // The scooter drives towards -z, the figure looks towards +z: half a turn between them mirrors tilt and lean
@@ -85,24 +117,6 @@ export function createRiderPose(scooter: RiddenScooter, rider: Rider, model: Sco
     figure.updateMatrix();
   };
 
-  const placeLeg = ({ hip, knee, s: side }: Limbs) => {
-    const leg = side > 0 ? FRONT_LEG : REAR_LEG;
-    hip.rotation.x = leg.hip - NOD_RAD - riderNod;
-    hip.rotation.z = -side * LEGS_TOGETHER_RAD;
-    knee.rotation.x = leg.knee;
-  };
-
-  // Points the straight arm at its grip and fits its length, which also works for figures of another size
-  const placeArm = ({ arm, s: side }: Limbs) => {
-    grip.set(-side * model.gripX, model.gripY, model.gripZ).sub(steering.position);
-    grip.applyQuaternion(steering.quaternion).add(steering.position);
-    grip.applyMatrix4(ridden.matrix).applyMatrix4(toRider).sub(arm.position);
-    const distance = grip.length();
-    arm.rotation.x = Math.atan2(-grip.z, -grip.y);
-    arm.rotation.z = Math.asin(grip.x / distance);
-    arm.scale.y = Math.max(0.6, Math.min(1.25, distance / ARM_LENGTH_M));
-  };
-
   return {
     pose(dt, riding) {
       isPosed = true;
@@ -114,8 +128,8 @@ export function createRiderPose(scooter: RiddenScooter, rider: Rider, model: Sco
       placeRider(dt, lean, speedShare, riding);
       toRider.copy(rider.group.matrix).invert();
       for (const limbs of rider.limbs) {
-        placeLeg(limbs);
-        placeArm(limbs);
+        placeLeg(limbs, riderNod);
+        placeArm(limbs, scooter, model, toRider);
       }
     },
     reset() {

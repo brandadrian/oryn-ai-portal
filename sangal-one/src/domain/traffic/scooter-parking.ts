@@ -29,7 +29,7 @@ export interface ScooterPlace {
 
 export interface ParkingWorld extends ScooterGround {
   /** Random sequence for a number, the same number gives the same sequence */
-  dice: (n: number) => Random;
+  dice: (count: number) => Random;
   busStops: readonly (readonly [string, number, number])[];
   /** Share of the first livery */
   firstLivery: number;
@@ -52,8 +52,12 @@ const MIN_HOUSES_IN_QUARTER = 12;
 export const pickCount = ([least, most]: readonly [number, number], random: Random): number =>
   least + Math.floor(random() * (most - least + 1));
 
-export const isNearList = (list: readonly { x: number; z: number }[], x: number, z: number, distance: number): boolean =>
-  list.some((other) => Math.hypot(other.x - x, other.z - z) < distance);
+export const isNearList = (
+  list: readonly { x: number; z: number }[],
+  x: number,
+  z: number,
+  distance: number,
+): boolean => list.some((other) => Math.hypot(other.x - x, other.z - z) < distance);
 
 /** Parking zones, fixed places, single scooters and some bus stops */
 export function plannedGroups(world: ParkingWorld): PlannedGroup[] {
@@ -68,7 +72,12 @@ export function plannedGroups(world: ParkingWorld): PlannedGroup[] {
   world.busStops.forEach(([, stopX, stopZ], i) => {
     const random = world.dice(i * 131 + 17);
     if (random() < parking.busStopShare && !isNearList(planned, stopX, stopZ, 40))
-      planned.push({ x: stopX, z: stopZ, count: pickCount(parking.busStopCount, random), radius: NARROW_SEARCH_M });
+      planned.push({
+        x: stopX,
+        z: stopZ,
+        count: pickCount(parking.busStopCount, random),
+        radius: NARROW_SEARCH_M,
+      });
   });
   return planned;
 }
@@ -121,7 +130,10 @@ function nearestWalkway(walkways: readonly Way[], x: number, z: number) {
 }
 
 /** Candidates around the wanted place, nearest first */
-function* findCandidates({ x: wantedX, z: wantedZ, radius }: PlannedGroup, walkways: readonly Way[]): Generator<undefined, Candidate[]> {
+function* findCandidates(
+  { x: wantedX, z: wantedZ, radius }: PlannedGroup,
+  walkways: readonly Way[],
+): Generator<undefined, Candidate[]> {
   const candidates: Candidate[] = [];
   for (let dx = -radius; dx <= radius; dx += SEARCH_STEP_M) {
     for (let dz = -radius; dz <= radius; dz += SEARCH_STEP_M) {
@@ -130,7 +142,8 @@ function* findCandidates({ x: wantedX, z: wantedZ, radius }: PlannedGroup, walkw
       const x = wantedX + dx;
       const z = wantedZ + dz;
       const { edgeDistance, angle } = nearestWalkway(walkways, x, z);
-      if (edgeDistance > PATH_GAP_M && edgeDistance < reachBesideWay('paved')) candidates.push({ x, z, distance, angle, wallGap: null });
+      if (edgeDistance > PATH_GAP_M && edgeDistance < reachBesideWay('paved'))
+        candidates.push({ x, z, distance, angle, wallGap: null });
     }
     yield;
   }
@@ -151,7 +164,9 @@ function findRow(candidate: Candidate, count: number, ways: readonly Way[], worl
     const angle = candidate.angle + turn;
     const row = rowAt(candidate.x, candidate.z, angle, count);
     // The ends fail most often, so they are checked first
-    const endsFirst = [row[0], row[count - 1], ...row.slice(1, -1)].filter((p): p is [number, number] => !!p);
+    const endsFirst = [row[0], row[count - 1], ...row.slice(1, -1)].filter(
+      (point): point is [number, number] => !!point,
+    );
     if (endsFirst.every(([x, z]) => canStandAt(world, x, z, angle, ways))) return { row, angle };
   }
   return null;
@@ -159,16 +174,26 @@ function findRow(candidate: Candidate, count: number, ways: readonly Way[], worl
 
 function freeWayAhead(world: ParkingWorld, x: number, z: number, angle: number): number {
   let distance = 0;
-  while (distance < RIDE_OFF_CHECK_M && world.gapAt(x + Math.sin(angle) * distance, z - Math.cos(angle) * distance) > world.width)
+  while (
+    distance < RIDE_OFF_CHECK_M &&
+    world.gapAt(x + Math.sin(angle) * distance, z - Math.cos(angle) * distance) > world.width
+  )
     distance += SEARCH_STEP_M;
   return distance;
 }
 
 /** The front points to the open side, so that the player can ride off without turning */
-function parkRow({ row, angle }: { row: [number, number][]; angle: number }, random: Random, world: ParkingWorld): void {
+function parkRow(
+  { row, angle }: { row: [number, number][]; angle: number },
+  random: Random,
+  world: ParkingWorld,
+): void {
   const jitter = (size: number) => (random() - 0.5) * size;
   const [x0, z0] = row[0] ?? [0, 0];
-  const facing = freeWayAhead(world, x0, z0, angle) >= freeWayAhead(world, x0, z0, angle + Math.PI) ? angle : angle + Math.PI;
+  const facing =
+    freeWayAhead(world, x0, z0, angle) >= freeWayAhead(world, x0, z0, angle + Math.PI)
+      ? angle
+      : angle + Math.PI;
   for (const [x, z] of row) {
     const livery = random() < world.firstLivery ? 0 : 1;
     world.park({ x: x + jitter(0.06), z: z + jitter(0.06), a: facing + jitter(0.16), livery });

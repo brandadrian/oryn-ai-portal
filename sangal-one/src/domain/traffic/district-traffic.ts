@@ -15,10 +15,21 @@ export interface DistrictTrafficWorld {
   isLeaving: () => boolean;
   /** So far out that the net of the old town is not needed */
   isFar: () => boolean;
-  areTilesLoaded: (x: number, z: number, d: number) => boolean;
+  areTilesLoaded: (x: number, z: number, dist: number) => boolean;
   /** Milliseconds per picture for building the net */
   budget: number;
   now: () => number;
+}
+
+/** Read again after enterTraffic, which may give the vehicle a driver */
+const isDriving = (vehicle: TrafficVehicle) => !!vehicle.ai;
+
+/** A vehicle waits on the same spot of the new net */
+function moveHold(vehicle: TrafficVehicle, seg: Segment, found: Segment | undefined): void {
+  const busy = seg.spot?.busy;
+  const index = busy ? busy.indexOf(vehicle) : -1;
+  if (busy && index >= 0) busy.splice(index, 1);
+  found?.spot?.busy.push(vehicle);
 }
 
 export class DistrictTraffic {
@@ -31,38 +42,32 @@ export class DistrictTraffic {
 
   /** Takes over a new net: who is on the way goes on on the same pieces of the new one */
   useNet(next: DistrictNet): void {
-    for (const [s, c] of this.links) {
-      const k = s.to.indexOf(c);
-      if (k >= 0) s.to.splice(k, 1);
+    for (const [seg, segC] of this.links) {
+      const step = seg.to.indexOf(segC);
+      if (step >= 0) seg.to.splice(step, 1);
     }
     this.links = next.links;
-    for (const [s, c] of this.links) s.to.push(c);
+    for (const [segS, seg2] of this.links) segS.to.push(seg2);
     if (this.net) this.moveVehicles(this.net, next);
     this.net = next;
-    next.lanes = next.segs.filter((s) => s.lane && s.ok);
+    next.lanes = next.segs.filter((seg) => seg.lane && seg.ok);
   }
 
   private moveVehicles(old: DistrictNet, next: DistrictNet): void {
-    const twin = (s: Segment) => next.twins.get(signOf(s));
-    for (const s of old.segs) {
-      const t = twin(s);
-      if (t && t.lane === s.lane) {
-        s.to = t.to;
-        s.exit = t.exit;
-      }
+    const twin = (seg: Segment) => next.twins.get(signOf(seg));
+    for (const seg of old.segs) {
+      const found = twin(seg);
+      if (found?.lane !== seg.lane) continue;
+      seg.to = found.to;
+      seg.exit = found.exit;
     }
     const core = new Set(this.world.coreSegs);
-    const swap = (s: Segment) => (core.has(s) ? s : (twin(s) as Segment));
-    for (const ve of this.world.traffic.fleet) {
-      const ai = ve.ai;
-      if (!ai || ![...ai.path, ...ai.hold].every((s) => core.has(s) || twin(s))) continue;
+    const swap = (seg: Segment) => (core.has(seg) ? seg : twin(seg)) ?? seg;
+    for (const vehicle of this.world.traffic.fleet) {
+      const { ai } = vehicle;
+      if (!ai || ![...ai.path, ...ai.hold].every((seg) => core.has(seg) || twin(seg))) continue;
       ai.path = ai.path.map(swap);
-      for (const s of ai.hold)
-        if (!core.has(s)) {
-          const k = s.spot?.busy.indexOf(ve) ?? -1;
-          if (k >= 0) s.spot?.busy.splice(k, 1);
-          twin(s)?.spot?.busy.push(ve);
-        }
+      for (const seg of ai.hold) if (!core.has(seg)) moveHold(vehicle, seg, twin(seg));
       ai.hold = ai.hold.map(swap);
     }
   }
@@ -71,15 +76,20 @@ export class DistrictTraffic {
   pickSegs(): void {
     const { traffic, coreSegs, coreRing } = this.world;
     const net = this.net;
-    const m = !this.world.isLeaving() || !net ? 'in' : this.world.isFar() ? 'out' : 'both';
-    const key = m + (m === 'in' || !net ? '' : `${net.x},${net.z}`);
+    const where = this.whereTrafficGoes();
+    const key = where + (where === 'in' || !net ? '' : `${net.x},${net.z}`);
     if (key === this.mode) return;
     this.mode = key;
     traffic.segs.length = 0;
-    if (m !== 'out') traffic.segs.push(...coreSegs);
-    if (m !== 'in' && net?.lanes) traffic.segs.push(...net.lanes);
-    traffic.ring[0] = m === 'in' ? coreRing[0] : 60;
-    traffic.ring[1] = m === 'in' ? coreRing[1] : 165;
+    if (where !== 'out') traffic.segs.push(...coreSegs);
+    if (where !== 'in' && net?.lanes) traffic.segs.push(...net.lanes);
+    traffic.ring[0] = where === 'in' ? coreRing[0] : 60;
+    traffic.ring[1] = where === 'in' ? coreRing[1] : 165;
+  }
+
+  private whereTrafficGoes(): 'in' | 'out' | 'both' {
+    if (!this.world.isLeaving() || !this.net) return 'in';
+    return this.world.isFar() ? 'out' : 'both';
   }
 
   private build(player: Point): void {
@@ -93,12 +103,12 @@ export class DistrictTraffic {
       this.building = makeNet(player.x, player.z, net);
     if (!this.building) return;
     const end = this.world.now() + this.world.budget;
-    let r: IteratorResult<undefined, DistrictNet>;
-    do r = this.building.next();
-    while (!r.done && this.world.now() < end);
-    if (r.done) {
+    let district: IteratorResult<undefined, DistrictNet>;
+    do district = this.building.next();
+    while (!district.done && this.world.now() < end);
+    if (district.done) {
       this.building = null;
-      this.useNet(r.value);
+      this.useNet(district.value);
     }
   }
 
@@ -116,22 +126,23 @@ export class DistrictTraffic {
     // Right after a jump there is traffic again at once
     const net = this.net;
     const isOpen = arrived > 0 && !!net && Math.hypot(player.x - net.x, player.z - net.z) < 80;
-    traffic.fleet.forEach((ve, i) => {
-      this.keepOrPark(ve, i, isOpen);
+    traffic.fleet.forEach((vehicle, i) => {
+      this.keepOrPark(vehicle, i, isOpen);
     });
     return isOpen;
   }
 
-  private keepOrPark(ve: TrafficVehicle, i: number, isOpen: boolean): void {
+  private keepOrPark(vehicle: TrafficVehicle, i: number, isOpen: boolean): void {
     const { traffic } = this.world;
     const player = traffic.player;
-    if (ve === player.ride || ve === traffic.ownCar() || ve.left) return;
-    if (ve.ai && Math.hypot(ve.x - player.x, ve.z - player.z) > 340) releaseTraffic(ve);
-    if (ve.ai) return;
-    if (isOpen) enterTraffic(ve, true, traffic);
-    if (!ve.ai) {
-      ve.x = 9e4 + i * 60;
-      ve.z = 9e4;
+    if (vehicle === player.ride || vehicle === traffic.ownCar() || vehicle.left) return;
+    if (vehicle.ai && Math.hypot(vehicle.x - player.x, vehicle.z - player.z) > 340) releaseTraffic(vehicle);
+    if (vehicle.ai) return;
+    if (isOpen) enterTraffic(vehicle, true, traffic);
+    // Vehicles without a place wait far away
+    if (!isDriving(vehicle)) {
+      vehicle.x = 9e4 + i * 60;
+      vehicle.z = 9e4;
     }
   }
 }

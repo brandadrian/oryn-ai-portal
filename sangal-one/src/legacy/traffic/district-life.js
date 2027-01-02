@@ -27,7 +27,7 @@ const districtMap = { tileAt: (key) => districts.tiles.get(key), keyAt: tileKey 
 export function districtGap(X, Z) {
   return gapOutside(districtMap, X, Z);
 }
-export const lineGap = distanceToLine;
+export const lineGap = (x1, z1, x2, z2, x, z) => distanceToLine([x1, z1, x2, z2], x, z);
 
 // Strassen, auf denen eine Buslinie fährt: dort dürfen Busse auch durch Quartierstrassen und Begegnungszonen
 function busLineCells() {
@@ -89,7 +89,7 @@ export function setup() {
       radius: NET,
       types,
       gapAt,
-      lineGap,
+      lineGap: distanceToLine,
       tilesAround,
       tileAt: (key) => districts.tiles.get(key),
       isInOldTownNet: inNet,

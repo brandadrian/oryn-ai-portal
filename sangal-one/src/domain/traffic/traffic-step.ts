@@ -9,23 +9,40 @@ export interface TrafficState {
   lastSpot: [number, number];
 }
 
+/** A parked vehicle that may drive on: not ridden, not the own car and not part of a longer vehicle */
+const isParked = (vehicle: TrafficVehicle, world: TrafficWorld) =>
+  !vehicle.ai &&
+  vehicle !== world.player.ride &&
+  vehicle !== world.ownCar() &&
+  !!vehicle.left &&
+  !vehicle.front;
+
+const isHidden = (vehicle: TrafficVehicle, world: TrafficWorld) =>
+  !isCarSeen(world.isSeen, vehicle.x, vehicle.z, vehicle.a, vehicle.type.hl);
+
 /** Left vehicles stay; when several stand far away, the oldest one drives on */
 function reuseParked(world: TrafficWorld): void {
-  const { player, fleet } = world;
-  const ownCar = world.ownCar();
-  let parked = 0;
+  const { player } = world;
+  const parked = world.fleet.filter((vehicle) => isParked(vehicle, world));
   let oldest: TrafficVehicle | null = null;
-  for (const ve of fleet)
-    if (!ve.ai && ve !== player.ride && ve !== ownCar && ve.left && !ve.front) {
-      parked++;
-      if (
-        Math.hypot(ve.x - player.x, ve.z - player.z) > 120 &&
-        (!oldest || ve.left < oldest.left) &&
-        !isCarSeen(world.isSeen, ve.x, ve.z, ve.a, ve.type.hl)
-      )
-        oldest = ve;
-    }
-  if (parked > 4 && oldest) enterTraffic(oldest, false, world);
+  for (const vehicle of parked) {
+    const isFar = Math.hypot(vehicle.x - player.x, vehicle.z - player.z) > 120;
+    if (isFar && (!oldest || vehicle.left < oldest.left) && isHidden(vehicle, world)) oldest = vehicle;
+  }
+  if (parked.length > 4 && oldest) enterTraffic(oldest, false, world);
+}
+
+/** One vehicle: waiting ones enter traffic now and then, far ones come back near the player, others drive */
+function stepVehicle(vehicle: TrafficVehicle, dt: number, world: TrafficWorld, isJump: boolean): void {
+  const { player } = world;
+  if (!vehicle.ai) {
+    if (isJump || world.random() < dt * 2) enterTraffic(vehicle, isJump, world);
+    return;
+  }
+  const distance = Math.hypot(vehicle.x - player.x, vehicle.z - player.z);
+  const isGone = (distance > 170 && isHidden(vehicle, world)) || distance > 300;
+  if (isGone && enterTraffic(vehicle, isJump, world)) return;
+  driveTraffic(vehicle, dt, world);
 }
 
 export function trafficStep(dt: number, world: TrafficWorld, state: TrafficState): void {
@@ -35,16 +52,8 @@ export function trafficStep(dt: number, world: TrafficWorld, state: TrafficState
   state.lastSpot[0] = player.x;
   state.lastSpot[1] = player.z;
   reuseParked(world);
-  for (const ve of fleet) {
-    if (ve === player.ride || ve === ownCar || ve.left) continue;
-    if (!ve.ai) {
-      if (isJump || world.random() < dt * 2) enterTraffic(ve, isJump, world);
-      continue;
-    }
-    const l = Math.hypot(ve.x - player.x, ve.z - player.z);
-    const isGone = (l > 170 && !isCarSeen(world.isSeen, ve.x, ve.z, ve.a, ve.type.hl)) || l > 300;
-    if (isGone && enterTraffic(ve, isJump, world)) continue;
-    driveTraffic(ve, dt, world);
-  }
-  for (const ve of fleet) if (!ve.ai && ve !== player.ride) ve.v = 0;
+  for (const vehicle of fleet)
+    if (vehicle !== player.ride && vehicle !== ownCar && !vehicle.left)
+      stepVehicle(vehicle, dt, world, isJump);
+  for (const vehicle of fleet) if (!vehicle.ai && vehicle !== player.ride) vehicle.v = 0;
 }

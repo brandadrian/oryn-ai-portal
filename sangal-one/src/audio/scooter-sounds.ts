@@ -7,16 +7,28 @@ export interface ScooterMixer {
   /** The player listens on the phone: small speakers need a louder hum */
   isPhone: () => boolean;
   gainNode: (volume: number, target: AudioNode) => GainNode;
-  tone: (
-    target: AudioNode,
-    wave: OscillatorType,
-    frequency: number,
-    at: number,
-    duration: number,
-    volume: number,
-    envelope?: { r?: number; a?: number },
-  ) => void;
-  burst: (target: AudioNode, at: number, duration: number, volume: number, filter: BiquadFilterType, frequency: number, quality?: number) => void;
+  tone: (target: AudioNode, note: Note) => void;
+  burst: (target: AudioNode, noise: Noise) => void;
+}
+
+export interface Note {
+  wave: OscillatorType;
+  frequency: number;
+  at: number;
+  duration: number;
+  volume: number;
+  /** Release and attack in seconds */
+  envelope?: { r?: number; a?: number };
+}
+
+/** Filtered noise */
+export interface Noise {
+  at: number;
+  duration: number;
+  volume: number;
+  filter: BiquadFilterType;
+  frequency: number;
+  quality?: number;
 }
 
 export interface Riding {
@@ -63,7 +75,11 @@ export class ScooterSounds {
     const hum = (this.#hum ??= this.#createHum());
     const speed = Math.abs(riding.speed);
     for (const { oscillator, ratio } of hum.voices)
-      oscillator.frequency.setTargetAtTime((HUM_BASE_HZ + speed * HUM_HZ_PER_MPS) * ratio, context().currentTime, 0.07);
+      oscillator.frequency.setTargetAtTime(
+        (HUM_BASE_HZ + speed * HUM_HZ_PER_MPS) * ratio,
+        context().currentTime,
+        0.07,
+      );
     const load = riding.isPushing ? 1 : HUM_COASTING;
     const boost = this.#mixer.isPhone() ? HUM_PHONE_BOOST : 1;
     const loudness = (0.012 + 0.03 * Math.min(1, speed / riding.topSpeed)) * load * boost;
@@ -75,7 +91,14 @@ export class ScooterSounds {
     if (!isPlaying()) return;
     for (const delay of BELL_STROKES_S)
       for (const { frequency, volume, ring } of BELL_TONES)
-        tone(effects(), 'sine', frequency, context().currentTime + delay, 0.01, volume, { r: ring, a: 0.002 });
+        tone(effects(), {
+          wave: 'sine',
+          frequency,
+          at: context().currentTime + delay,
+          duration: 0.01,
+          volume,
+          envelope: { r: ring, a: 0.002 },
+        });
   }
 
   /** Click of the stand and two notes from the lock: up when rented, down when returned */
@@ -83,11 +106,11 @@ export class ScooterSounds {
     const { isPlaying, tone, burst, effects, context } = this.#mixer;
     if (!isPlaying()) return;
     const start = context().currentTime;
-    burst(effects(), start, 0.05, 0.16, 'bandpass', 1700, 1.4);
-    burst(effects(), start + 0.07, 0.04, 0.1, 'bandpass', 900, 1.2);
+    burst(effects(), { at: start, duration: 0.05, volume: 0.16, filter: 'bandpass', frequency: 1700, quality: 1.4 });
+    burst(effects(), { at: start + 0.07, duration: 0.04, volume: 0.1, filter: 'bandpass', frequency: 900, quality: 1.2 });
     const notes = isRented ? [880, 1320] : [1180, 790];
     notes.forEach((frequency, i) => {
-      tone(effects(), 'sine', frequency, start + 0.14 + i * 0.1, 0.07, 0.05, { r: 0.08 });
+      tone(effects(), { wave: 'sine', frequency, at: start + 0.14 + i * 0.1, duration: 0.07, volume: 0.05, envelope: { r: 0.08 } });
     });
   }
 

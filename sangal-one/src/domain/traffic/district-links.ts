@@ -3,42 +3,67 @@ import { curveTo } from './district-curves';
 import type { DistrictLane } from './district-lanes';
 import type { NetNode, NetWorld } from './district-net';
 import { FITS } from './vehicle';
-import type { Segment } from './segment';
+import { pointOf, type Coordinate, type Segment } from './segment';
 
 const newSpot = () => ({ busy: [], list: [] });
+
+const RIM_REACH_M = 16;
+
+const isNear = (from: Coordinate, to: Coordinate) =>
+  Math.hypot(from[0] - to[0], from[1] - to[1]) < RIM_REACH_M;
+
+interface Joining {
+  find: (node: NetNode) => NetNode;
+  out: Segment[];
+  world: NetWorld;
+}
+
+const planFor = (lane: DistrictLane, out: Segment[]) => ({
+  spot: newSpot(),
+  major: lane.c.major,
+  onRoad: null,
+  out,
+  most: 1,
+});
+
+/** From the end of an old-town lane into the first segment of a lane outside */
+function joinInto(
+  seg: Segment,
+  lane: DistrictLane,
+  first: Segment,
+  { find, out, world }: Joining,
+): Segment | null {
+  const end = pointOf(seg, seg.n - 1);
+  if (!find(lane.from).core || !world.isAtOldTownRim(...end) || !isNear(end, pointOf(first, 0))) return null;
+  return curveTo(seg, first, planFor(lane, out), world);
+}
+
+/** From the last segment of a lane outside into the start of an old-town lane */
+function joinOut(seg: Segment, lane: DistrictLane, last: Segment, { find, out, world }: Joining): void {
+  const start = pointOf(seg, 0);
+  if (find(lane.to).core && world.isAtOldTownRim(...start) && isNear(start, pointOf(last, last.n - 1)))
+    curveTo(last, seg, planFor(lane, out), world);
+}
 
 /** Curves from lanes of the old town into lanes outside and back; returns the ones into this net */
 export function joinOldTown(
   lanes: readonly DistrictLane[],
-  find: (n: NetNode) => NetNode,
+  find: (node: NetNode) => NetNode,
   out: Segment[],
   world: NetWorld,
 ): [Segment, Segment][] {
   const found: [Segment, Segment][] = [];
-  for (const l of lanes)
-    for (const s of world.coreSegs) {
-      if (!s.lane || !l.first || !l.last) continue;
-      const m = s.n - 1;
-      const first = l.first;
-      if (
-        find(l.from).core &&
-        world.isAtOldTownRim(s.x[m] ?? 0, s.z[m] ?? 0) &&
-        Math.hypot((s.x[m] ?? 0) - (first.x[0] ?? 0), (s.z[m] ?? 0) - (first.z[0] ?? 0)) < 16
-      ) {
-        const c = curveTo(s, first, { spot: newSpot(), major: l.c.major, onRoad: null, out, most: 1 }, world);
-        if (c) {
-          s.to.pop();
-          found.push([s, c]);
-        }
+  const joining = { find, out, world };
+  for (const lane of lanes)
+    for (const seg of world.coreSegs) {
+      const { first, last } = lane;
+      if (!seg.lane || !first || !last) continue;
+      const curve = joinInto(seg, lane, first, joining);
+      if (curve) {
+        seg.to.pop();
+        found.push([seg, curve]);
       }
-      const last = l.last;
-      const n = last.n - 1;
-      if (
-        find(l.to).core &&
-        world.isAtOldTownRim(s.x[0] ?? 0, s.z[0] ?? 0) &&
-        Math.hypot((s.x[0] ?? 0) - (last.x[n] ?? 0), (s.z[0] ?? 0) - (last.z[n] ?? 0)) < 16
-      )
-        curveTo(last, s, { spot: newSpot(), major: l.c.major, onRoad: null, out, most: 1 }, world);
+      joinOut(seg, lane, last, joining);
     }
   return found;
 }
@@ -48,9 +73,9 @@ export function* pruneAll(out: readonly Segment[]): Generator<undefined> {
   for (const bit of [FITS.car, FITS.van, FITS.bus])
     for (let again = true; again;) {
       again = false;
-      for (const s of out)
-        if (s.ok & bit && !s.exit && !s.to.some((o) => o.ok & bit)) {
-          s.ok &= ~bit;
+      for (const seg of out)
+        if (seg.ok & bit && !seg.exit && !seg.to.some((next) => next.ok & bit)) {
+          seg.ok &= ~bit;
           again = true;
         }
       yield;

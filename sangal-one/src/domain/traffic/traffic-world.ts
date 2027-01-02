@@ -52,16 +52,16 @@ export interface TrafficWorld {
   ring: [number, number];
   random: Random;
   gapAt: (x: number, z: number) => number;
-  isSeen: (x: number, z: number, r?: number) => boolean;
+  isSeen: (x: number, z: number, radius?: number) => boolean;
   /** Passers-by that are shown */
   nearPeople: () => readonly { group: { position: Point } }[];
   railAhead: (vehicle: TrafficVehicle, x: number, z: number) => boolean;
-  clearPeople: (vehicle: TrafficVehicle, x: number, z: number, a: number) => boolean;
+  clearPeople: (vehicle: TrafficVehicle, x: number, z: number, angle: number) => boolean;
   honk: (vehicle: TrafficVehicle) => void;
   /** Buses only: takes the line that passes here, false if none does */
-  boardLine: (vehicle: TrafficVehicle, x: number, z: number, a: number, isLate: boolean) => boolean;
+  boardLine: (vehicle: TrafficVehicle, x: number, z: number, angle: number, isLate: boolean) => boolean;
   followLine: (vehicle: TrafficVehicle, options: Segment[]) => Segment;
-  busStops: (vehicle: TrafficVehicle, limit: (d: number, b?: number) => void, dt: number) => void;
+  busStops: (vehicle: TrafficVehicle, limit: (dist: number, other?: number) => void, dt: number) => void;
 }
 
 /** Metres of path that a vehicle plans ahead */

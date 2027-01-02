@@ -1,5 +1,5 @@
 // Puts a vehicle on the ground: height between the axles, pitch along and roll across the slope
-import type * as T from 'three';
+import type * as THREE from 'three';
 
 export interface PoseInput {
   x: number;
@@ -16,7 +16,7 @@ export const VEHICLE_SIGHT_M = 320;
  * Returns false and hides the group when the vehicle is too far from the camera.
  */
 export function placeOnGround(
-  group: T.Object3D,
+  group: THREE.Object3D,
   vehicle: PoseInput,
   ground: (x: number, z: number) => number,
   { isShown, lean }: { isShown: boolean; lean: number },
@@ -25,16 +25,17 @@ export function placeOnGround(
   if (!isShown) return false;
   const sin = Math.sin(vehicle.a);
   const cos = Math.cos(vehicle.a);
-  const l = vehicle.type.wb / 2;
-  const w = vehicle.type.hw * 0.85;
-  const front = ground(vehicle.x + sin * l, vehicle.z - cos * l);
-  const back = ground(vehicle.x - sin * l, vehicle.z + cos * l);
+  const len = vehicle.type.wb / 2;
+  const width = vehicle.type.hw * 0.85;
+  const front = ground(vehicle.x + sin * len, vehicle.z - cos * len);
+  const back = ground(vehicle.x - sin * len, vehicle.z + cos * len);
   const roll =
     Math.atan2(
-      ground(vehicle.x + cos * w, vehicle.z + sin * w) - ground(vehicle.x - cos * w, vehicle.z - sin * w),
-      w * 2,
+      ground(vehicle.x + cos * width, vehicle.z + sin * width) -
+        ground(vehicle.x - cos * width, vehicle.z - sin * width),
+      width * 2,
     ) + lean;
   group.position.set(vehicle.x, (front + back) / 2, vehicle.z);
-  group.rotation.set(Math.atan2(front - back, l * 2), -vehicle.a, roll, 'YXZ');
+  group.rotation.set(Math.atan2(front - back, len * 2), -vehicle.a, roll, 'YXZ');
   return true;
 }

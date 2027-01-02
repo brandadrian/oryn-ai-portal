@@ -26,7 +26,21 @@
   },
   "mix": {
     "small": ["klein", "gelenk", "van", "klein", "klein", "bus", "klein"],
-    "big": ["klein", "gelenk", "van", "klein", "klein", "bus", "klein", "doppel", "klein", "van", "klein", "post", "klein"]
+    "big": [
+      "klein",
+      "gelenk",
+      "van",
+      "klein",
+      "klein",
+      "bus",
+      "klein",
+      "doppel",
+      "klein",
+      "van",
+      "klein",
+      "post",
+      "klein"
+    ]
   },
   "parkedCar": "klein"
 }

@@ -7,58 +7,68 @@ import { AHEAD, type Ai, type TrafficVehicle, type TrafficWorld } from './traffi
 
 export function releaseTraffic(vehicle: TrafficVehicle): void {
   if (!vehicle.ai) return;
-  for (const s of vehicle.ai.hold) s.spot?.busy.splice(s.spot.busy.indexOf(vehicle), 1);
+  for (const seg of vehicle.ai.hold) seg.spot?.busy.splice(seg.spot.busy.indexOf(vehicle), 1);
   vehicle.ai = null;
 }
 
+type PathWorld = Pick<TrafficWorld, 'random' | 'followLine'>;
+
 /** Adds segments until the path reaches AHEAD metres; straight on a little more often than turning. */
-export function extendPath(
-  vehicle: TrafficVehicle,
-  world: Pick<TrafficWorld, 'random' | 'followLine'>,
-): void {
+export function extendPath(vehicle: TrafficVehicle, world: PathWorld): void {
   const ai = vehicle.ai;
   if (!ai) return;
-  const p = ai.path;
-  let l = -ai.s;
-  for (const s of p) l += s.len;
-  while (l < AHEAD) {
-    const last = p.at(-1);
-    const options = last?.to.filter((o) => o.ok & vehicle.type.bit) ?? [];
-    if (!options.length) break;
-    let next = options[Math.floor(world.random() * options.length)] as Segment;
-    if (next.lim < 7 && world.random() < 0.4)
-      next = options[Math.floor(world.random() * options.length)] as Segment;
-    if (vehicle.line && options.length > 1) next = world.followLine(vehicle, options);
-    p.push(next);
-    l += next.len;
+  const path = ai.path;
+  let length = -ai.s;
+  for (const seg of path) length += seg.len;
+  while (length < AHEAD) {
+    const options = path.at(-1)?.to.filter((seg) => seg.ok & vehicle.type.bit) ?? [];
+    const next = chooseNext(vehicle, options, world);
+    if (!next) break;
+    path.push(next);
+    length += next.len;
   }
 }
 
+function chooseNext(vehicle: TrafficVehicle, options: Segment[], world: PathWorld): Segment | undefined {
+  if (!options.length) return undefined;
+  const pick = () => options[Math.floor(world.random() * options.length)];
+  let next = pick();
+  if (!next) return undefined;
+  // Slow curves are taken less often
+  if (next.lim < 7 && world.random() < 0.4) next = pick() ?? next;
+  return vehicle.line && options.length > 1 ? world.followLine(vehicle, options) : next;
+}
+
 /** May the vehicle drive into the curve s? Not while a foe holds the crossing, and only with room behind it */
-export function mayCross(vehicle: TrafficVehicle, s: Segment, fleet: readonly TrafficVehicle[]): boolean {
-  for (const o of (s.spot?.busy ?? []) as TrafficVehicle[])
-    if (o !== vehicle && o.ai?.hold.some((h) => s.foes?.has(h))) return false;
-  const next = s.next;
-  if (!next) return true;
-  for (let d = 1; d < vehicle.type.len + 3; d += 3) {
-    const p = pointOnPath([next], Math.min(d, next.len));
-    for (const o of fleet)
-      if (o !== vehicle && Math.abs(o.v) < 0.6 && rectDistance(o, p.x, p.z) < 1.2) return false;
+export function mayCross(vehicle: TrafficVehicle, seg: Segment, fleet: readonly TrafficVehicle[]): boolean {
+  const holders = (seg.spot?.busy ?? []) as TrafficVehicle[];
+  if (holders.some((car) => car !== vehicle && car.ai?.hold.some((held) => seg.foes?.has(held))))
+    return false;
+  return !seg.next || isRoomAfter(vehicle, seg.next, fleet);
+}
+
+/** No standing vehicle on the first metres after the curve */
+function isRoomAfter(vehicle: TrafficVehicle, next: Segment, fleet: readonly TrafficVehicle[]): boolean {
+  for (let dist = 1; dist < vehicle.type.len + 3; dist += 3) {
+    const point = pointOnPath([next], Math.min(dist, next.len));
+    const isStanding = (car: TrafficVehicle) =>
+      car !== vehicle && Math.abs(car.v) < 0.6 && rectDistance(car, point.x, point.z) < 1.2;
+    if (fleet.some(isStanding)) return false;
   }
   return true;
 }
 
 /** Offset to the left while passing: from `from` to `to`, at an angle from `at` on */
 export function sideways(pos: number, from: number, to: number, at: number): number {
-  const k = Math.max(0, pos - at) * 0.6;
-  return to > from ? Math.min(to, from + k) : Math.max(to, from - k);
+  const step = Math.max(0, pos - at) * 0.6;
+  return to > from ? Math.min(to, from + step) : Math.max(to, from - step);
 }
 
 /** Point on the path including the offset */
 export function onLine(ai: Ai, pos: number, from = ai.from, to = ai.to, at = ai.at): Point {
   const here = pointOnPath(ai.path, pos);
-  const o = sideways(pos, from, to, at);
-  if (!o) return here;
+  const obj = sideways(pos, from, to, at);
+  if (!obj) return here;
   let ahead = pointOnPath(ai.path, pos + 0.6);
   let dx = ahead.x - here.x;
   let dz = ahead.z - here.z;
@@ -67,43 +77,62 @@ export function onLine(ai: Ai, pos: number, from = ai.from, to = ai.to, at = ai.
     dx = here.x - ahead.x;
     dz = here.z - ahead.z;
   }
-  const l = Math.hypot(dx, dz) || 1;
-  return { x: here.x + (dz / l) * o, z: here.z - (dx / l) * o };
+  const len = Math.hypot(dx, dz) || 1;
+  return { x: here.x + (dz / len) * obj, z: here.z - (dx / len) * obj };
 }
 
 /** Middle and direction of a vehicle whose axles are on the path at pos ± wb/2 */
 export function poseOnLine(ai: Ai, front: number, back: number): { x: number; z: number; a: number } {
-  const f = onLine(ai, front);
-  const b = onLine(ai, back);
-  return { x: (f.x + b.x) / 2, z: (f.z + b.z) / 2, a: Math.atan2(f.x - b.x, -(f.z - b.z)) };
+  const share = onLine(ai, front);
+  const other = onLine(ai, back);
+  return {
+    x: (share.x + other.x) / 2,
+    z: (share.z + other.z) / 2,
+    a: Math.atan2(share.x - other.x, -(share.z - other.z)),
+  };
 }
 
-function newAi(path: Segment[], s: number, cruise: number): Ai {
-  return { path, s, stuck: 0, wait: 0, hold: [], from: 0, to: 0, at: 0, honk: 0, back: 0, rub: 0, cruise };
+function newAi(path: Segment[], side: number, cruise: number): Ai {
+  return {
+    path,
+    s: side,
+    stuck: 0,
+    wait: 0,
+    hold: [],
+    from: 0,
+    to: 0,
+    at: 0,
+    honk: 0,
+    back: 0,
+    rub: 0,
+    cruise,
+  };
 }
 
 /** A lane and a place on it in the ring around the player, or null */
-function findPlace(vehicle: TrafficVehicle, world: TrafficWorld, open: boolean, n: number) {
-  const t = vehicle.type;
-  const s = world.segs[Math.floor(world.random() * world.segs.length)];
-  if (!s?.lane || !(s.ok & t.bit) || s.len < t.hl * 2 + 6) return null;
-  const d = t.hl + 2 + world.random() * (s.len - t.hl * 2 - 4);
-  const middle = pointOnPath([s], d);
-  const l = Math.hypot(middle.x - world.player.x, middle.z - world.player.z);
-  if (l < world.ring[0] || l > world.ring[1]) return null;
-  const f = pointOnPath([s], d + t.wb / 2);
-  const b = pointOnPath([s], d - t.wb / 2);
-  const a = Math.atan2(f.x - b.x, -(f.z - b.z));
-  const x = (f.x + b.x) / 2;
-  const z = (f.z + b.z) / 2;
+function findPlace(vehicle: TrafficVehicle, world: TrafficWorld, open: boolean, count: number) {
+  const along = vehicle.type;
+  const seg = world.segs[Math.floor(world.random() * world.segs.length)];
+  if (!seg?.lane || !(seg.ok & along.bit) || seg.len < along.hl * 2 + 6) return null;
+  const dist = along.hl + 2 + world.random() * (seg.len - along.hl * 2 - 4);
+  const middle = pointOnPath([seg], dist);
+  const lenL = Math.hypot(middle.x - world.player.x, middle.z - world.player.z);
+  if (lenL < world.ring[0] || lenL > world.ring[1]) return null;
+  const share = pointOnPath([seg], dist + along.wb / 2);
+  const other = pointOnPath([seg], dist - along.wb / 2);
+  const angle = Math.atan2(share.x - other.x, -(share.z - other.z));
+  const x = (share.x + other.x) / 2;
+  const z = (share.z + other.z) / 2;
   if (
-    world.fleet.some((o) => o !== vehicle && Math.hypot(o.x - x, o.z - z) < 9 + t.hl + o.type.hl) ||
-    (!open && isCarSeen(world.isSeen, x, z, a, t.hl))
+    world.fleet.some(
+      (car) => car !== vehicle && Math.hypot(car.x - x, car.z - z) < 9 + along.hl + car.type.hl,
+    ) ||
+    (!open && isCarSeen(world.isSeen, x, z, angle, along.hl))
   )
     return null;
   // Buses only on a street that their line takes
-  if (t.bit === 4 && !world.boardLine(vehicle, x, z, a, n > 18)) return null;
-  return { s, d, x, z, a };
+  if (along.bit === 4 && !world.boardLine(vehicle, x, z, angle, count > 18)) return null;
+  return { s: seg, d: dist, x, z, a: angle };
 }
 
 /**
@@ -112,8 +141,8 @@ function findPlace(vehicle: TrafficVehicle, world: TrafficWorld, open: boolean, 
  */
 export function enterTraffic(vehicle: TrafficVehicle, open: boolean, world: TrafficWorld): boolean {
   if (vehicle === world.player.ride || !world.segs.length) return false;
-  for (let n = 0; n < 24; n++) {
-    const place = findPlace(vehicle, world, open, n);
+  for (let count = 0; count < 24; count++) {
+    const place = findPlace(vehicle, world, open, count);
     if (!place) continue;
     if (vehicle.ai) releaseTraffic(vehicle);
     vehicle.ai = newAi([place.s], place.d, 0.85 + world.random() * 0.3);

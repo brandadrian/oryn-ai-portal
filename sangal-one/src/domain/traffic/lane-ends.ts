@@ -14,17 +14,22 @@ export interface Lane {
 }
 
 /** The remaining points of the lane come closer than 3.4 m to q */
-function comesClose(o: Lane, q: Coordinate): boolean {
-  return o.p.slice(o.cut[0], o.p.length - o.cut[1]).some((r) => Math.hypot(r[0] - q[0], r[1] - q[1]) < 3.4);
+function comesClose(obj: Lane, next: Coordinate): boolean {
+  return obj.p
+    .slice(obj.cut[0], obj.p.length - obj.cut[1])
+    .some((radius) => Math.hypot(radius[0] - next[0], radius[1] - next[1]) < 3.4);
 }
 
 function endsToTrim(ends: readonly [Lane, number][], round: number): [Lane, number][] {
   const trim: [Lane, number][] = [];
   for (const end of ends) {
-    const [l, w] = end;
-    if (l.p.length - l.cut[0] - l.cut[1] < 9) continue;
-    const q = (w ? l.p[l.p.length - 1 - l.cut[1]] : l.p[l.cut[0]]) ?? [0, 0];
-    if (round < (l.p.length < 26 ? 4 : 7) || ends.some(([o]) => o.chain !== l.chain && comesClose(o, q)))
+    const [len, width] = end;
+    if (len.p.length - len.cut[0] - len.cut[1] < 9) continue;
+    const next = (width ? len.p[len.p.length - 1 - len.cut[1]] : len.p[len.cut[0]]) ?? [0, 0];
+    if (
+      round < (len.p.length < 26 ? 4 : 7) ||
+      ends.some(([obj]) => obj.chain !== len.chain && comesClose(obj, next))
+    )
       trim.push(end);
   }
   return trim;
@@ -32,10 +37,10 @@ function endsToTrim(ends: readonly [Lane, number][], round: number): [Lane, numb
 
 /** `ends` are the lanes at one crossing with 0 for their start and 1 for their end. */
 export function trimLaneEnds(ends: readonly [Lane, number][]): void {
-  if (new Set(ends.map((e) => e[0].chain)).size < 2) return;
+  if (new Set(ends.map((entry) => entry[0].chain)).size < 2) return;
   for (let round = 0; round < 32; round++) {
     const trim = endsToTrim(ends, round);
     if (!trim.length) break;
-    for (const [l, w] of trim) l.cut[w as 0 | 1]++;
+    for (const [len, width] of trim) len.cut[width as 0 | 1]++;
   }
 }

@@ -61,9 +61,9 @@ export interface NetWorld extends NetTools {
   rules: DistrictRules;
   /** Radius of the net around its middle */
   radius: number;
-  tilesAround: (x: number, z: number, d: number) => string[];
+  tilesAround: (x: number, z: number, dist: number) => string[];
   tileAt: (key: string) => District | undefined;
-  isInOldTownNet: (p: Coordinate) => boolean;
+  isInOldTownNet: (point: Coordinate) => boolean;
   isAtOldTownRim: (x: number, z: number) => boolean;
   /** Lanes of the old town */
   coreSegs: readonly Segment[];
@@ -83,127 +83,148 @@ interface Nodes {
 function nodeAt(nodes: Nodes, x: number, z: number, world: NetWorld): NetNode {
   const i = Math.round(x * 2);
   const j = Math.round(z * 2);
-  for (let a = -1; a < 2; a++)
-    for (let b = -1; b < 2; b++)
-      for (const n of nodes.cells.get(`${i + a},${j + b}`) ?? [])
-        if (Math.hypot(n.x - x, n.z - z) < 0.08) return n;
-  const n: NetNode = { x, z, id: nodes.list.length, e: [], rim: false, core: world.isInOldTownNet([x, z]) };
+  for (let angle = -1; angle < 2; angle++)
+    for (let other = -1; other < 2; other++)
+      for (const count of nodes.cells.get(`${i + angle},${j + other}`) ?? [])
+        if (Math.hypot(count.x - x, count.z - z) < 0.08) return count;
+  const countN: NetNode = {
+    x,
+    z,
+    id: nodes.list.length,
+    e: [],
+    rim: false,
+    core: world.isInOldTownNet([x, z]),
+  };
   const key = `${i},${j}`;
-  nodes.list.push(n);
+  nodes.list.push(countN);
   if (!nodes.cells.has(key)) nodes.cells.set(key, []);
-  nodes.cells.get(key)?.push(n);
-  return n;
+  nodes.cells.get(key)?.push(countN);
+  return countN;
 }
 
+interface NetBuild {
+  nodes: Nodes;
+  world: NetWorld;
+  /** Middle of the net */
+  centre: Coordinate;
+}
+
+/** Edge between the points i - 2 and i of a road */
 function addEdge(
-  nodes: Nodes,
+  { nodes, world, centre }: NetBuild,
   tile: District,
   road: District['roads'][number],
   i: number,
-  centre: Coordinate,
-  world: NetWorld,
 ): void {
-  const [, kind, bridge, one, p] = road;
-  const at = (k: number) =>
-    nodeAt(nodes, tile.cx + (p[k] ?? 0) / 100, tile.cz + (p[k + 1] ?? 0) / 100, world);
-  const a = at(i - 2);
-  const b = at(i);
-  if (a === b || (a.core && b.core)) return;
-  const mx = (a.x + b.x) / 2;
-  const mz = (a.z + b.z) / 2;
+  const [, kind, bridge, one, point] = road;
+  const at = (step: number) =>
+    nodeAt(nodes, tile.cx + (point[step] ?? 0) / 100, tile.cz + (point[step + 1] ?? 0) / 100, world);
+  const start = at(i - 2);
+  const end = at(i);
+  if (start === end || (start.core && end.core)) return;
+  const mx = (start.x + end.x) / 2;
+  const mz = (start.z + end.z) / 2;
   if (Math.hypot(mx - centre[0], mz - centre[1]) > world.radius) {
-    a.rim = b.rim = true;
+    start.rim = end.rim = true;
     return;
   }
-  const bus = [0.15, 0.5, 0.85].every((k) => world.onBusLine(a.x + (b.x - a.x) * k, a.z + (b.z - a.z) * k));
+  const bus = [0.15, 0.5, 0.85].every((step) =>
+    world.onBusLine(start.x + (end.x - start.x) * step, start.z + (end.z - start.z) * step),
+  );
   if (!bus && !(kind in world.rules.limits)) return;
   const deck = !!bridge && world.deckHeight(mx, mz) > 1;
-  const key = `${Math.min(a.id, b.id)}-${Math.max(a.id, b.id)}`;
+  const key = `${Math.min(start.id, end.id)}-${Math.max(start.id, end.id)}`;
   if (nodes.edges.has(key)) return;
-  const edge: Edge = { a, b, kind, one, deck, bus, w: world.roadWidth(kind) / 2 };
+  const edge: Edge = { a: start, b: end, kind, one, deck, bus, w: world.roadWidth(kind) / 2 };
   nodes.edges.set(key, edge);
-  a.e.push(edge);
-  b.e.push(edge);
+  start.e.push(edge);
+  end.e.push(edge);
 }
 
 /** A node where a street just goes on, without a crossing */
-function passes(n: NetNode): boolean {
-  if (n.e.length !== 2 || n.core || n.rim) return false;
-  const [p, q] = n.e as [Edge, Edge];
-  return p.deck === q.deck && ((!p.one && !q.one) || (!!p.one && !!q.one && (p.a === n) !== (q.a === n)));
+function passes(count: NetNode): boolean {
+  if (count.e.length !== 2 || count.core || count.rim) return false;
+  const [point, next] = count.e as [Edge, Edge];
+  return (
+    point.deck === next.deck &&
+    ((!point.one && !next.one) || (!!point.one && !!next.one && (point.a === count) !== (next.a === count)))
+  );
 }
 
-function followChain(n: NetNode, first: Edge, used: Set<Edge>, rules: DistrictRules): Chain {
-  let at = n;
-  let e = first;
-  const p: Coordinate[] = [[n.x, n.z]];
-  const c: Chain = {
-    one: e.one,
-    deck: e.deck,
+function followChain(count: NetNode, first: Edge, used: Set<Edge>, rules: DistrictRules): Chain {
+  let at = count;
+  let entry = first;
+  const point: Coordinate[] = [[count.x, count.z]];
+  const cell: Chain = {
+    one: entry.one,
+    deck: entry.deck,
     lim: 9,
     major: true,
     w: 9,
-    from: n,
-    to: n,
+    from: count,
+    to: count,
     edges: [],
-    p,
+    p: point,
     len: 0,
   };
   for (;;) {
-    used.add(e);
-    c.edges.push(e);
-    at = e.a === at ? e.b : e.a;
-    p.push([at.x, at.z]);
-    c.lim = Math.min(c.lim, rules.limits[e.kind] ?? rules.busOnlyLimit);
-    if (!(e.kind in rules.limits)) c.busOnly = true;
-    c.w = Math.min(c.w, e.w);
-    if (!rules.major.includes(e.kind) && !e.bus) c.major = false;
-    if (!passes(at) || at === n) break;
-    const f = at.e.find((o) => o !== e);
-    if (!f || used.has(f)) break;
-    e = f;
+    used.add(entry);
+    cell.edges.push(entry);
+    at = entry.a === at ? entry.b : entry.a;
+    point.push([at.x, at.z]);
+    cell.lim = Math.min(cell.lim, rules.limits[entry.kind] ?? rules.busOnlyLimit);
+    if (!(entry.kind in rules.limits)) cell.busOnly = true;
+    cell.w = Math.min(cell.w, entry.w);
+    if (!rules.major.includes(entry.kind) && !entry.bus) cell.major = false;
+    if (!passes(at) || at === count) break;
+    const share = at.e.find((obj) => obj !== entry);
+    if (!share || used.has(share)) break;
+    entry = share;
   }
-  c.to = at;
-  c.len = p.reduce((s, q, i) => {
-    const prev = p[i - 1];
-    return prev ? s + Math.hypot(q[0] - prev[0], q[1] - prev[1]) : 0;
+  cell.to = at;
+  cell.len = point.reduce((side, next, i) => {
+    const prev = point[i - 1];
+    return prev ? side + Math.hypot(next[0] - prev[0], next[1] - prev[1]) : 0;
   }, 0);
-  return c;
+  return cell;
 }
 
 function findChains(nodes: Nodes, rules: DistrictRules): Chain[] {
   const chains: Chain[] = [];
   const used = new Set<Edge>();
-  for (const n of nodes.list)
-    if (!passes(n))
-      for (const e of n.e) {
-        if (used.has(e) || (e.one && e.a !== n)) continue;
-        chains.push(followChain(n, e, used, rules));
+  for (const count of nodes.list)
+    if (!passes(count))
+      for (const entry of count.e) {
+        if (used.has(entry) || (entry.one && entry.a !== count)) continue;
+        chains.push(followChain(count, entry, used, rules));
       }
   return chains;
 }
 
 /** Very short pieces belong to the crossing, unless they are part of a roundabout */
-function crossingRoots(chains: readonly Chain[]): (n: NetNode) => NetNode {
+function crossingRoots(chains: readonly Chain[]): (count: NetNode) => NetNode {
   const root = new Map<NetNode, NetNode>();
   const find = (node: NetNode) => {
-    let n = node;
-    while (root.has(n)) n = root.get(n) ?? n;
-    return n;
+    let count = node;
+    while (root.has(count)) count = root.get(count) ?? count;
+    return count;
   };
-  for (const c of chains) {
-    const p = c.p;
-    c.round =
-      !!c.one &&
-      turned(heading(p[0] ?? [0, 0], p[1] ?? [0, 0]), heading(p.at(-2) ?? [0, 0], p.at(-1) ?? [0, 0])) > 0.35;
-    c.short = c.len < (c.round ? 6 : 13);
-    if (!c.short) continue;
-    const a = find(c.from);
-    const b = find(c.to);
-    if (a !== b) {
-      root.set(a, b);
-      b.rim ||= a.rim;
-      b.core ||= a.core;
+  for (const cell of chains) {
+    const point = cell.p;
+    cell.round =
+      !!cell.one &&
+      turned(
+        heading(point[0] ?? [0, 0], point[1] ?? [0, 0]),
+        heading(point.at(-2) ?? [0, 0], point.at(-1) ?? [0, 0]),
+      ) > 0.35;
+    cell.short = cell.len < (cell.round ? 6 : 13);
+    if (!cell.short) continue;
+    const angle = find(cell.from);
+    const other = find(cell.to);
+    if (angle !== other) {
+      root.set(angle, other);
+      other.rim ||= angle.rim;
+      other.core ||= angle.core;
     }
   }
   return find;
@@ -219,15 +240,23 @@ function connectCrossings(
     for (const [node, ends] of cross) {
       const spot: Spot = { busy: [], list: [] };
       const near = [...edges.values()].filter(
-        (e) => world.lineGap(e.a.x, e.a.z, e.b.x, e.b.z, node.x, node.z) < 32,
+        (entry) => world.lineGap([entry.a.x, entry.a.z, entry.b.x, entry.b.z], node.x, node.z) < 32,
       );
-      const onRoad = (q: Coordinate) =>
-        near.some((e) => world.lineGap(e.a.x, e.a.z, e.b.x, e.b.z, q[0], q[1]) < e.w + 0.9);
-      for (const [l, w] of ends)
-        if (w)
-          for (const [o, u] of ends)
-            if (!u && o.c !== l.c && l.last && o.first)
-              curveTo(l.last, o.first, { spot, major: l.c.major && o.c.major, onRoad, out }, world);
+      const onRoad = (next: Coordinate) =>
+        near.some(
+          (entry) =>
+            world.lineGap([entry.a.x, entry.a.z, entry.b.x, entry.b.z], next[0], next[1]) < entry.w + 0.9,
+        );
+      for (const [district, width] of ends)
+        if (width)
+          for (const [districtO, across] of ends)
+            if (!across && districtO.c !== district.c && district.last && districtO.first)
+              curveTo(
+                district.last,
+                districtO.first,
+                { spot, major: district.c.major && districtO.c.major, onRoad, out },
+                world,
+              );
       foesOf(spot);
       yield;
     }
@@ -242,7 +271,7 @@ export function* makeNet(cx: number, cz: number, world: NetWorld): Generator<und
     if (!tile?.ground) continue;
     for (const road of tile.roads) {
       if (!(road[1] in world.rules.limits) && road[1] !== 'living_street') continue;
-      for (let i = 2; i < road[4].length; i += 2) addEdge(nodes, tile, road, i, [cx, cz], world);
+      for (let i = 2; i < road[4].length; i += 2) addEdge({ nodes, world, centre: [cx, cz] }, tile, road, i);
     }
     yield;
   }
@@ -251,35 +280,37 @@ export function* makeNet(cx: number, cz: number, world: NetWorld): Generator<und
   const find = crossingRoots(chains);
   const lanes: DistrictLane[] = [];
   const cross = new Map<NetNode, [DistrictLane, number][]>();
-  const join = (n: NetNode, e: [DistrictLane, number]) => {
-    const root = find(n);
+  const join = (count: NetNode, district: [DistrictLane, number]) => {
+    const root = find(count);
     if (!cross.has(root)) cross.set(root, []);
-    cross.get(root)?.push(e);
+    cross.get(root)?.push(district);
   };
-  for (const c of chains) {
-    if (c.short) continue;
-    for (const l of lanesOfChain(c, world)) {
-      lanes.push(l);
-      join(l.from, [l, 0]);
-      join(l.to, [l, 1]);
+  for (const cell of chains) {
+    if (cell.short) continue;
+    for (const districtL of lanesOfChain(cell, world)) {
+      lanes.push(districtL);
+      join(districtL.from, [districtL, 0]);
+      join(districtL.to, [districtL, 1]);
     }
     yield;
   }
   yield* trimDistrictEnds(cross, find);
   const out: Segment[] = [];
-  for (const l of lanes) {
-    laneSegments(l, find, out, world);
+  for (const district2 of lanes) {
+    laneSegments(district2, find, out, world);
     yield;
   }
   yield;
   yield* connectCrossings(cross, nodes.edges, out, world)();
   const links = joinOldTown(lanes, find, out, world);
   yield* pruneAll(out);
-  return { x: cx, z: cz, segs: out, links, twins: new Map(out.map((s) => [signOf(s), s])) };
+  return { x: cx, z: cz, segs: out, links, twins: new Map(out.map((seg) => [signOf(seg), seg])) };
 }
 
 /** Ends of a segment, rounded: the same piece of road in the next net has the same sign */
-export const signOf = (s: Segment): string =>
-  [s.x[0] ?? 0, s.z[0] ?? 0, s.x[s.n - 1] ?? 0, s.z[s.n - 1] ?? 0].map((v) => v.toFixed(1)).join();
+export const signOf = (seg: Segment): string =>
+  [seg.x[0] ?? 0, seg.z[0] ?? 0, seg.x[seg.n - 1] ?? 0, seg.z[seg.n - 1] ?? 0]
+    .map((speed) => speed.toFixed(1))
+    .join();
 
 export { fitting };

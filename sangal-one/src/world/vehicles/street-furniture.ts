@@ -1,5 +1,5 @@
 // Draws the street lamps and parked cars of a tile, each kind as one instanced mesh
-import * as T from 'three';
+import * as THREE from 'three';
 import type { Furniture } from '../../domain/traffic/street-furniture';
 
 const LAMP_PARTS = [
@@ -10,71 +10,71 @@ const LAMP_PARTS = [
 ] as const;
 
 /** Pole, foot, head and light of a lamp, from the unit cylinder `slat` */
-export function createLampGeometry(slat: T.BufferGeometry): T.BufferGeometry {
+export function createLampGeometry(slat: THREE.BufferGeometry): THREE.BufferGeometry {
   const positions: number[] = [];
   const normals: number[] = [];
   const colors: number[] = [];
-  const color = new T.Color();
-  for (const [y, w, h, paint] of LAMP_PARTS) {
+  const color = new THREE.Color();
+  for (const [y, width, height, paint] of LAMP_PARTS) {
     const part = slat.toNonIndexed();
-    part.scale(w, h, w);
+    part.scale(width, height, width);
     part.translate(0, y, 0);
     color.set(paint);
-    const position = part.attributes.position as T.BufferAttribute;
+    const position = part.attributes.position as THREE.BufferAttribute;
     positions.push(...position.array);
-    normals.push(...(part.attributes.normal as T.BufferAttribute).array);
+    normals.push(...(part.attributes.normal as THREE.BufferAttribute).array);
     for (let i = 0; i < position.count; i++) colors.push(color.r, color.g, color.b);
   }
-  const geometry = new T.BufferGeometry();
-  geometry.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('normal', new T.Float32BufferAttribute(normals, 3));
-  geometry.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   return geometry;
 }
 
 export interface FurnitureLook {
-  lamp: T.BufferGeometry;
-  lampMaterial: T.Material;
-  car: () => T.BufferGeometry;
-  carMaterial: T.Material;
+  lamp: THREE.BufferGeometry;
+  lampMaterial: THREE.Material;
+  car: () => THREE.BufferGeometry;
+  carMaterial: THREE.Material;
   carType: { wb: number; hw: number };
-  paints: readonly T.ColorRepresentation[];
+  paints: readonly THREE.ColorRepresentation[];
 }
 
 function addInstances(
-  group: T.Group,
-  geometry: T.BufferGeometry,
-  material: T.Material,
+  group: THREE.Group,
+  geometry: THREE.BufferGeometry,
+  material: THREE.Material,
   count: number,
-): T.InstancedMesh {
-  const mesh = new T.InstancedMesh(geometry, material, count);
+): THREE.InstancedMesh {
+  const mesh = new THREE.InstancedMesh(geometry, material, count);
   mesh.castShadow = mesh.receiveShadow = true;
   group.add(mesh);
   return mesh;
 }
 
 function drawCars(
-  group: T.Group,
-  place: T.Object3D,
+  group: THREE.Group,
+  place: THREE.Object3D,
   furniture: Furniture,
   look: FurnitureLook,
   y: (x: number, z: number) => number,
 ): void {
   const mesh = addInstances(group, look.car(), look.carMaterial, furniture.cars.length);
-  const color = new T.Color();
-  const l = look.carType.wb / 2;
-  const w = look.carType.hw * 0.85;
+  const color = new THREE.Color();
+  const len = look.carType.wb / 2;
+  const width = look.carType.hw * 0.85;
   place.rotation.order = 'YXZ';
-  furniture.cars.forEach(([x, z, a, , paint], i) => {
-    const s = Math.sin(a);
-    const e = Math.cos(a);
-    const front = y(x + s * l, z - e * l);
-    const back = y(x - s * l, z + e * l);
+  furniture.cars.forEach(([x, z, angle, , paint], i) => {
+    const side = Math.sin(angle);
+    const entry = Math.cos(angle);
+    const front = y(x + side * len, z - entry * len);
+    const back = y(x - side * len, z + entry * len);
     place.position.set(x, (front + back) / 2, z);
     place.rotation.set(
-      Math.atan2(front - back, l * 2),
-      -a,
-      Math.atan2(y(x + e * w, z + s * w) - y(x - e * w, z - s * w), w * 2),
+      Math.atan2(front - back, len * 2),
+      -angle,
+      Math.atan2(y(x + entry * width, z + side * width) - y(x - entry * width, z - side * width), width * 2),
     );
     place.updateMatrix();
     mesh.setMatrixAt(i, place.matrix);
@@ -88,10 +88,10 @@ export function drawFurniture(
   furniture: Furniture,
   look: FurnitureLook,
   y: (x: number, z: number) => number,
-): T.Group {
-  const group = new T.Group();
+): THREE.Group {
+  const group = new THREE.Group();
   // One helper for all instances, as Three.js takes a random number for every new object
-  const place = new T.Object3D();
+  const place = new THREE.Object3D();
   if (furniture.lamps.length) {
     const mesh = addInstances(group, look.lamp, look.lampMaterial, furniture.lamps.length);
     furniture.lamps.forEach(([x, z], i) => {

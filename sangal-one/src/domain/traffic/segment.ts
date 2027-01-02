@@ -37,17 +37,17 @@ export function createSegment(
   points: readonly Coordinate[],
   fields: Omit<Segment, 'x' | 'z' | 'n' | 'len' | 'to' | 'ok'>,
 ): Segment {
-  const n = points.length;
+  const count = points.length;
   let length = 0;
-  for (let i = 1; i < n; i++) {
+  for (let i = 1; i < count; i++) {
     const [x, z] = points[i] ?? [0, 0];
     const [px, pz] = points[i - 1] ?? [0, 0];
     length += Math.hypot(x - px, z - pz);
   }
   return {
-    x: Float32Array.from(points, (p) => p[0]),
-    z: Float32Array.from(points, (p) => p[1]),
-    n,
+    x: Float32Array.from(points, (point) => point[0]),
+    z: Float32Array.from(points, (point) => point[1]),
+    n: count,
     len: length,
     to: [],
     ok: 0,
@@ -55,10 +55,23 @@ export function createSegment(
   };
 }
 
+/** Number at a place of a list; 0 beyond its end */
+export const valueAt = (list: ArrayLike<number>, index: number): number => list[index] ?? 0;
+
+/** Point of a list; [0, 0] beyond its end */
+export const coordinateAt = (points: readonly Coordinate[], index: number): Coordinate =>
+  points[index] ?? [0, 0];
+
+/** Point `index` of a segment */
+export const pointOf = (seg: Pick<Segment, 'x' | 'z'>, index: number): Coordinate => [
+  valueAt(seg.x, index),
+  valueAt(seg.z, index),
+];
+
 export const lengthOf = (points: readonly Coordinate[]): number =>
-  points.reduce((sum, q, i) => {
-    const p = points[i - 1];
-    return p ? sum + Math.hypot(q[0] - p[0], q[1] - p[1]) : 0;
+  points.reduce((sum, next, i) => {
+    const point = points[i - 1];
+    return point ? sum + Math.hypot(next[0] - point[0], next[1] - point[1]) : 0;
   }, 0);
 
 /** Points at even distances of about `step` metres */
@@ -66,78 +79,92 @@ export function resample(points: readonly Coordinate[], step = 1): Coordinate[] 
   let length = 0;
   const at = [0];
   for (let i = 1; i < points.length; i++) {
-    const [x, z] = points[i] ?? [0, 0];
-    const [px, pz] = points[i - 1] ?? [0, 0];
+    const [x, z] = coordinateAt(points, i);
+    const [px, pz] = coordinateAt(points, i - 1);
     at.push((length += Math.hypot(x - px, z - pz)));
   }
-  const n = Math.max(2, Math.round(length / step) + 1);
+  const count = Math.max(2, Math.round(length / step) + 1);
   const out: Coordinate[] = [];
-  for (let i = 0, k = 1; i < n; i++) {
-    const s = (length * i) / (n - 1);
-    while (k < points.length - 1 && (at[k] ?? 0) < s) k++;
-    const from = at[k - 1] ?? 0;
-    const f = (s - from) / ((at[k] ?? 0) - from || 1);
-    const [ax, az] = points[k - 1] ?? [0, 0];
-    const [bx, bz] = points[k] ?? [0, 0];
-    out.push([ax + (bx - ax) * f, az + (bz - az) * f]);
+  for (let i = 0, stepK = 1; i < count; i++) {
+    const side = (length * i) / (count - 1);
+    while (stepK < points.length - 1 && valueAt(at, stepK) < side) stepK++;
+    const from = valueAt(at, stepK - 1);
+    const share = (side - from) / (valueAt(at, stepK) - from || 1);
+    const [ax, az] = coordinateAt(points, stepK - 1);
+    const [bx, bz] = coordinateAt(points, stepK);
+    out.push([ax + (bx - ax) * share, az + (bz - az) * share]);
   }
   return out;
 }
 
 /** Average over r points on each side */
-export function smoothPath(points: readonly Coordinate[], r: number): Coordinate[] {
+export function smoothPath(points: readonly Coordinate[], radius: number): Coordinate[] {
   return points.map((_q, i) => {
-    const k = Math.min(r, i, points.length - 1 - i);
+    const step = Math.min(radius, i, points.length - 1 - i);
     let x = 0;
     let z = 0;
-    for (let j = -k; j <= k; j++) {
+    for (let j = -step; j <= step; j++) {
       const [px, pz] = points[i + j] ?? [0, 0];
       x += px;
       z += pz;
     }
-    return [x / (2 * k + 1), z / (2 * k + 1)];
+    return [x / (2 * step + 1), z / (2 * step + 1)];
   });
 }
 
 /** Point at distance d along the segments of a path, starting at segment `from`. */
 export function pointOnPath(path: readonly Segment[], distance: number, from = 0): Point {
-  let d = distance;
+  let dist = distance;
   let i = from;
-  while (i < path.length - 1 && d > (path[i]?.len ?? 0)) {
-    d -= path[i]?.len ?? 0;
+  const lengthAt = (index: number) => path[index]?.len ?? 0;
+  while (i < path.length - 1 && dist > lengthAt(i)) {
+    dist -= lengthAt(i);
     i++;
   }
-  const s = path[i];
-  if (!s) return { x: 0, z: 0 };
-  let f = (d / s.len) * (s.n - 1);
-  const k = Math.max(0, Math.min(s.n - 2, Math.floor(f)));
-  f -= k;
-  const x0 = s.x[k] ?? 0;
-  const z0 = s.z[k] ?? 0;
-  return { x: x0 + ((s.x[k + 1] ?? 0) - x0) * f, z: z0 + ((s.z[k + 1] ?? 0) - z0) * f };
+  const seg = path[i];
+  if (!seg) return { x: 0, z: 0 };
+  let share = (dist / seg.len) * (seg.n - 1);
+  const step = Math.max(0, Math.min(seg.n - 2, Math.floor(share)));
+  share -= step;
+  const [x0, z0] = pointOf(seg, step);
+  const [x1, z1] = pointOf(seg, step + 1);
+  return { x: x0 + (x1 - x0) * share, z: z0 + (z1 - z0) * share };
 }
 
 /** Direction of travel from p to q: 0 north (-z), a quarter turn east. */
-export const heading = (p: Coordinate, q: Coordinate): number => Math.atan2(q[0] - p[0], -(q[1] - p[1]));
+export const heading = (point: Coordinate, next: Coordinate): number =>
+  Math.atan2(next[0] - point[0], -(next[1] - point[1]));
 
-export const turned = (e: number, f: number): number =>
-  Math.abs(Math.atan2(Math.sin(f - e), Math.cos(f - e)));
+export const turned = (entry: number, share: number): number =>
+  Math.abs(Math.atan2(Math.sin(share - entry), Math.cos(share - entry)));
 
 /** A soft curve from P, heading e, to Q, heading f; `share` sets how far the handles reach. */
-export function bezier(from: Coordinate, e: number, to: Coordinate, f: number, share: number): Coordinate[] {
-  const k = Math.hypot(to[0] - from[0], to[1] - from[1]) * share;
-  const c: Coordinate[] = [
+export function bezier(
+  from: Coordinate,
+  entry: number,
+  to: Coordinate,
+  shareF: number,
+  share: number,
+): Coordinate[] {
+  const step = Math.hypot(to[0] - from[0], to[1] - from[1]) * share;
+  const cell: Coordinate[] = [
     from,
-    [from[0] + Math.sin(e) * k, from[1] - Math.cos(e) * k],
-    [to[0] - Math.sin(f) * k, to[1] + Math.cos(f) * k],
+    [from[0] + Math.sin(entry) * step, from[1] - Math.cos(entry) * step],
+    [to[0] - Math.sin(shareF) * step, to[1] + Math.cos(shareF) * step],
     to,
   ];
   const points: Coordinate[] = [];
   for (let i = 0; i <= 40; i++) {
-    const t = i / 40;
-    const s = 1 - t;
-    const weights = [s * s * s, 3 * s * s * t, 3 * s * t * t, t * t * t];
-    const value = (j: 0 | 1) => weights.reduce((m, w, n) => m + w * (c[n]?.[j] ?? 0), 0);
+    const along = i / 40;
+    const side = 1 - along;
+    const weights = [
+      side * side * side,
+      3 * side * side * along,
+      3 * side * along * along,
+      along * along * along,
+    ];
+    const value = (j: 0 | 1) =>
+      weights.reduce((item, width, count) => item + width * (cell[count]?.[j] ?? 0), 0);
     points.push([value(0), value(1)]);
   }
   return points;
@@ -145,17 +172,18 @@ export function bezier(from: Coordinate, e: number, to: Coordinate, f: number, s
 
 /** Curves across one crossing that come too close to each other are foes: only one at a time. */
 export function markFoes(spot: Spot): void {
-  for (const s of spot.list)
-    for (const o of spot.list)
-      if (s !== o && s.prev !== o.prev && !s.foes?.has(o) && comeClose(s, o)) {
-        s.foes?.add(o);
-        o.foes?.add(s);
+  for (const seg of spot.list)
+    for (const segO of spot.list)
+      if (seg !== segO && seg.prev !== segO.prev && !seg.foes?.has(segO) && comeClose(seg, segO)) {
+        seg.foes?.add(segO);
+        segO.foes?.add(seg);
       }
 }
 
-function comeClose(s: Segment, o: Segment): boolean {
-  for (let i = 0; i < s.n; i++)
-    for (let j = 0; j < o.n; j++)
-      if (Math.hypot((s.x[i] ?? 0) - (o.x[j] ?? 0), (s.z[i] ?? 0) - (o.z[j] ?? 0)) < 3.1) return true;
+function comeClose(seg: Segment, segO: Segment): boolean {
+  for (let i = 0; i < seg.n; i++)
+    for (let j = 0; j < segO.n; j++)
+      if (Math.hypot((seg.x[i] ?? 0) - (segO.x[j] ?? 0), (seg.z[i] ?? 0) - (segO.z[j] ?? 0)) < 3.1)
+        return true;
   return false;
 }

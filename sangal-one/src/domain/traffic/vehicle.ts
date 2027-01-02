@@ -70,13 +70,13 @@ export function rectsMeet(
   const cos = Math.cos(first.a);
   const otherSin = Math.sin(other.a);
   const otherCos = Math.cos(other.a);
-  const p = Math.abs(sin * otherSin + cos * otherCos);
-  const q = Math.abs(sin * otherCos - cos * otherSin);
+  const point = Math.abs(sin * otherSin + cos * otherCos);
+  const next = Math.abs(sin * otherCos - cos * otherSin);
   return (
-    Math.abs(dx * sin - dz * cos) < hl + otherHl * p + otherHw * q &&
-    Math.abs(dx * cos + dz * sin) < hw + otherHl * q + otherHw * p &&
-    Math.abs(dx * otherSin - dz * otherCos) < otherHl + hl * p + hw * q &&
-    Math.abs(dx * otherCos + dz * otherSin) < otherHw + hl * q + hw * p
+    Math.abs(dx * sin - dz * cos) < hl + otherHl * point + otherHw * next &&
+    Math.abs(dx * cos + dz * sin) < hw + otherHl * next + otherHw * point &&
+    Math.abs(dx * otherSin - dz * otherCos) < otherHl + hl * point + hw * next &&
+    Math.abs(dx * otherCos + dz * otherSin) < otherHw + hl * next + hw * point
   );
 }
 
@@ -88,14 +88,14 @@ export function beyond(
 ): number {
   const sin = Math.abs(Math.sin(place.a));
   const cos = Math.abs(Math.cos(place.a));
-  const w = sin * type.hl + cos * type.hw;
-  const h = cos * type.hl + sin * type.hw;
+  const width = sin * type.hl + cos * type.hw;
+  const height = cos * type.hl + sin * type.hw;
   const [west, east, north, south] = area;
   return Math.max(
     0,
-    west + 150 - place.x + w,
-    place.x + w - east + 150,
-    north + 150 - place.z + h,
-    place.z + h - south + 150,
+    west + 150 - place.x + width,
+    place.x + width - east + 150,
+    north + 150 - place.z + height,
+    place.z + height - south + 150,
   );
 }

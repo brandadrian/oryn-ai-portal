@@ -21,9 +21,9 @@ export interface Controls {
 
 export interface DrivingWorld {
   /** Does the vehicle fit there, without touching houses, trees or other vehicles? */
-  isFree: (x: number, z: number, a: number) => boolean;
+  isFree: (x: number, z: number, angle: number) => boolean;
   /** Pushes people aside, false if somebody is in the way */
-  clearPeople: (x: number, z: number, a: number) => boolean;
+  clearPeople: (x: number, z: number, angle: number) => boolean;
   bump: (speed: number) => void;
 }
 
@@ -44,12 +44,14 @@ export function steer(
   state.v *= Math.exp(-dt * (isBraking ? type.brake : move ? type.acc / type.top : 1.7));
   if (!move && Math.abs(state.v) < 0.05) state.v = 0;
   if (type.maxReverse) state.v = Math.max(state.v, -type.maxReverse);
-  const d = state.steerNow * dt * type.turn * Math.min(1, Math.abs(state.v) * type.bite) * Math.sign(state.v);
-  const forwards = state.v * Math.cos(d) + state.slide * Math.sin(d);
+  const dist =
+    state.steerNow * dt * type.turn * Math.min(1, Math.abs(state.v) * type.bite) * Math.sign(state.v);
+  const forwards = state.v * Math.cos(dist) + state.slide * Math.sin(dist);
   state.slide =
-    (state.slide * Math.cos(d) - state.v * Math.sin(d)) * Math.exp(-dt * type.grip * (isBraking ? 0.55 : 1));
+    (state.slide * Math.cos(dist) - state.v * Math.sin(dist)) *
+    Math.exp(-dt * type.grip * (isBraking ? 0.55 : 1));
   state.v = forwards;
-  return d;
+  return dist;
 }
 
 interface Pose {
@@ -62,15 +64,15 @@ interface Pose {
 function findFreePose(
   state: DriverState,
   wanted: Pose,
-  d: number,
+  dist: number,
   dt: number,
   world: DrivingWorld,
 ): Pose | null {
   const sin = Math.sin(wanted.a);
   const cos = Math.cos(wanted.a);
-  for (const q of [0.08, -0.08, 0.2, -0.2])
-    if (d && world.isFree(wanted.x + cos * q, wanted.z + sin * q, wanted.a))
-      return { ...wanted, x: wanted.x + cos * q, z: wanted.z + sin * q };
+  for (const next of [0.08, -0.08, 0.2, -0.2])
+    if (dist && world.isFree(wanted.x + cos * next, wanted.z + sin * next, wanted.a))
+      return { ...wanted, x: wanted.x + cos * next, z: wanted.z + sin * next };
   const tries: [number, number, number][] = [
     [wanted.x, wanted.z, state.a],
     [wanted.x, state.z, wanted.a],
@@ -78,11 +80,11 @@ function findFreePose(
     [wanted.x, state.z, state.a],
     [state.x, wanted.z, state.a],
   ];
-  for (const [x, z, a] of tries)
-    if (world.isFree(x, z, a)) {
+  for (const [x, z, angle] of tries)
+    if (world.isFree(x, z, angle)) {
       state.v *= Math.exp(-dt * 2.5);
       if (Math.hypot(x - state.x, z - state.z) < Math.abs(state.v) * dt * 0.25) state.v *= Math.exp(-dt * 9);
-      return { x, z, a };
+      return { x, z, a: angle };
     }
   return null;
 }
@@ -95,19 +97,19 @@ export function drive(
   controls: Controls,
   world: DrivingWorld,
 ): void {
-  const d = steer(state, type, dt, controls);
+  const dist = steer(state, type, dt, controls);
   if (!dt) return;
-  const a = state.a + d;
-  const sin = Math.sin(a);
-  const cos = Math.cos(a);
+  const angle = state.a + dist;
+  const sin = Math.sin(angle);
+  const cos = Math.cos(angle);
   const wanted = {
     x: state.x + (sin * state.v + cos * state.slide) * dt,
     z: state.z + (sin * state.slide - cos * state.v) * dt,
-    a,
+    a: angle,
   };
-  let pose: Pose | null = world.isFree(wanted.x, wanted.z, a)
+  let pose: Pose | null = world.isFree(wanted.x, wanted.z, angle)
     ? wanted
-    : findFreePose(state, wanted, d, dt, world);
+    : findFreePose(state, wanted, dist, dt, world);
   if (!pose) {
     if (Math.abs(state.v) > 2) world.bump(Math.abs(state.v));
     state.v *= -0.12;

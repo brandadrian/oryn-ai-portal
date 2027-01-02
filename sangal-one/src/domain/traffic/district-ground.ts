@@ -24,12 +24,18 @@ export interface DistrictMap {
   keyAt: (x: number, z: number) => string;
 }
 
-/** Distance from (x, z) to the line from (a, b) to (c, d) */
-export function lineGap(a: number, b: number, c: number, d: number, x: number, z: number): number {
-  const u = c - a;
-  const w = d - b;
-  const k = Math.max(0, Math.min(1, ((x - a) * u + (z - b) * w) / (u * u + w * w || 1)));
-  return Math.hypot(a + u * k - x, b + w * k - z);
+/** Distance from (x, z) to the line [x1, z1, x2, z2]; more numbers after these four are left alone */
+export type Line = readonly [number, number, number, number, ...unknown[]];
+
+export function lineGap(line: Line, x: number, z: number): number {
+  const [x1, z1, x2, z2] = line;
+  const alongX = x2 - x1;
+  const alongZ = z2 - z1;
+  const share = Math.max(
+    0,
+    Math.min(1, ((x - x1) * alongX + (z - z1) * alongZ) / (alongX * alongX + alongZ * alongZ || 1)),
+  );
+  return Math.hypot(x1 + alongX * share - x, z1 + alongZ * share - z);
 }
 
 function gapToSolids(tile: District, x: number, z: number, most: number): number {
@@ -39,16 +45,16 @@ function gapToSolids(tile: District, x: number, z: number, most: number): number
     if (x < west - best || x > east + best || z < north - best || z > south + best) continue;
     if (isInOutline(ring, x, z)) return 0;
     for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2)
-      best = Math.min(best, lineGap(ring[j] ?? 0, ring[j + 1] ?? 0, ring[i] ?? 0, ring[i + 1] ?? 0, x, z));
+      best = Math.min(best, lineGap([ring[j] ?? 0, ring[j + 1] ?? 0, ring[i] ?? 0, ring[i + 1] ?? 0], x, z));
   }
   return best;
 }
 
 function gapToTrunks(tile: District, x: number, z: number, most: number): number {
   let best = most;
-  for (const [u, w, k] of tile.trunks)
-    if (Math.abs(u - x) < best + k && Math.abs(w - z) < best + k)
-      best = Math.min(best, Math.hypot(u - x, w - z) - k);
+  for (const [across, width, step] of tile.trunks)
+    if (Math.abs(across - x) < best + step && Math.abs(width - z) < best + step)
+      best = Math.min(best, Math.hypot(across - x, width - z) - step);
   return best;
 }
 

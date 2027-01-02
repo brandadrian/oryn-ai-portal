@@ -50,7 +50,7 @@ const TRAFFIC_ROADS = new Set([
 const TRAFFIC_MIN_M = 3.45;
 const KERB_GAP_M = 0.7;
 export const PATH_GAP_M = 0.45;
-const FIXED_MIN_M: Record<string, number> = { service: 2.1, rail: 2.6, tram: 3.6, steps: 2.4 };
+const FIXED_MIN_M: Record<string, number | undefined> = { service: 2.1, rail: 2.6, tram: 3.6, steps: 2.4 };
 const LANE_MIN_M = 2.1;
 /** Free space to walls keeps doors and shop windows clear */
 export const WALL_GAP_M = 1.15;
@@ -67,10 +67,11 @@ export function reachBesideWay(surface: string, isOldTown = false): number {
 
 function minimumDistance({ kind, halfWidth }: Way): number {
   if (TRAFFIC_ROADS.has(kind)) return Math.max(halfWidth + KERB_GAP_M, TRAFFIC_MIN_M);
-  return FIXED_MIN_M[kind] || halfWidth + PATH_GAP_M;
+  return FIXED_MIN_M[kind] ?? halfWidth + PATH_GAP_M;
 }
 
-export const distanceToWay = (way: Way, x: number, z: number): number => lineGap(way.x1, way.z1, way.x2, way.z2, x, z);
+export const distanceToWay = (way: Way, x: number, z: number): number =>
+  lineGap([way.x1, way.z1, way.x2, way.z2], x, z);
 
 export function waysAround(ground: ScooterGround, centreX: number, centreZ: number, radius: number): Way[] {
   const ways: Way[] = [];
@@ -82,17 +83,26 @@ export function waysAround(ground: ScooterGround, centreX: number, centreZ: numb
       Math.max(z1, z2) > centreZ - radius;
     if (!isNear) return;
     const widths: Record<string, number | undefined> = ground.parking.halfWidths;
-    const halfWidth = widths[kind] || ground.parking.halfWidths.service;
+    const halfWidth = widths[kind] ?? ground.parking.halfWidths.service;
     ways.push({ x1, z1, x2, z2, kind, halfWidth });
   });
   return ways;
 }
 
 function isOnOldTownLane(ground: ScooterGround, x: number, z: number): boolean {
-  return ground.isInOldTown(x, z) && ground.oldTownLanes.some(([laneX, laneZ]) => Math.hypot(laneX - x, laneZ - z) < LANE_MIN_M);
+  return (
+    ground.isInOldTown(x, z) &&
+    ground.oldTownLanes.some(([laneX, laneZ]) => Math.hypot(laneX - x, laneZ - z) < LANE_MIN_M)
+  );
 }
 
-function isPointFree(ground: ScooterGround, x: number, z: number, wallGap: number, height: number, ways: readonly Way[]): boolean {
+/** Free point at the same height as the middle of the scooter, `wallGap` away from walls */
+function isPointFree(
+  ground: ScooterGround,
+  [x, z]: readonly [number, number],
+  { wallGap, height }: { wallGap: number; height: number },
+  ways: readonly Way[],
+): boolean {
   return (
     ground.gapAt(x, z) >= wallGap &&
     Math.abs(ground.groundAt(x, z) - height) <= MAX_STEP_M &&
@@ -103,12 +113,26 @@ function isPointFree(ground: ScooterGround, x: number, z: number, wallGap: numbe
 }
 
 /** Nobody is blocked here: clear of houses, lanes, tracks, stairs and the middle of paths, but still beside a way */
-export function canStandAt(ground: ScooterGround, x: number, z: number, angle: number, ways: readonly Way[]): boolean {
+export function canStandAt(
+  ground: ScooterGround,
+  x: number,
+  z: number,
+  angle: number,
+  ways: readonly Way[],
+): boolean {
   if (ground.isOutside(x, z)) return false;
   const height = ground.groundAt(x, z);
   for (const offset of [-ground.halfLength, 0, ground.halfLength]) {
     const wallGap = offset ? WALL_GAP_AT_ENDS_M : WALL_GAP_M;
-    if (!isPointFree(ground, x + Math.sin(angle) * offset, z - Math.cos(angle) * offset, wallGap, height, ways)) return false;
+    if (
+      !isPointFree(
+        ground,
+        [x + Math.sin(angle) * offset, z - Math.cos(angle) * offset],
+        { wallGap, height },
+        ways,
+      )
+    )
+      return false;
   }
   const surface = ground.surfaceAt(x, z);
   if (FORBIDDEN_SURFACES.has(surface)) return false;

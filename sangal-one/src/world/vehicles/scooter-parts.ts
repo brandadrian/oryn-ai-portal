@@ -1,5 +1,5 @@
 // The shapes a scooter is made of: boxes, balls, tubes, side profiles, mudguards, lettering and wheels
-import * as T from 'three';
+import * as THREE from 'three';
 import {
   addSingleTube,
   createBuilder,
@@ -17,7 +17,7 @@ import {
   type Triple,
 } from './scooter-model';
 
-type Shaped = Part & { color: T.ColorRepresentation };
+type Shaped = Part & { color: THREE.ColorRepresentation };
 type Wheel = Model['frontWheel'];
 
 function addBox({ builder, shapes }: Kit, part: Shaped): void {
@@ -40,15 +40,16 @@ function addTube(kit: Kit, part: Shaped): void {
   const to = ('to' in part ? part.to : undefined) ?? [0, 0, 0];
   const radius = ('radius' in part ? part.radius : 0) ?? 0;
   addSingleTube(kit, from, to, radius, part.color);
-  if (part.mirrored) addSingleTube(kit, [-from[0], from[1], from[2]], [-to[0], to[1], to[2]], radius, part.color);
+  if (part.mirrored)
+    addSingleTube(kit, [-from[0], from[1], from[2]], [-to[0], to[1], to[2]], radius, part.color);
 }
 
 /** Side view outline [z, y], extruded to both sides */
 function addProfile({ builder }: Kit, part: Shaped): void {
   const outline = ('outline' in part ? part.outline : undefined) ?? [];
   const halfWidth = ('halfWidth' in part ? part.halfWidth : 0) ?? 0;
-  const contour = outline.map(([z, y]) => new T.Vector2(z, y));
-  for (const triangle of T.ShapeUtils.triangulateShape(contour, []))
+  const contour = outline.map(([z, y]) => new THREE.Vector2(z, y));
+  for (const triangle of THREE.ShapeUtils.triangulateShape(contour, []))
     for (const x of [-halfWidth, halfWidth])
       builder.addTriangle(
         part.color,
@@ -71,8 +72,12 @@ function addMudguard({ builder, shapes }: Kit, part: Shaped): void {
   const width = ('width' in part ? part.width : 0) ?? 0;
   const start = ('start' in part ? part.start : 0) ?? 0;
   const sweep = ('sweep' in part ? part.sweep : 0) ?? 0;
-  const arc = new T.CylinderGeometry(1, 1, 1, shapes.tubeSides, 1, true, start, sweep);
-  builder.addGeometry(arc, part.color, placement(part.at ?? [0, 0, 0], [radius, width, radius], [0, 0, Math.PI / 2]));
+  const arc = new THREE.CylinderGeometry(1, 1, 1, shapes.tubeSides, 1, true, start, sweep);
+  builder.addGeometry(
+    arc,
+    part.color,
+    placement(part.at ?? [0, 0, 0], [radius, width, radius], [0, 0, Math.PI / 2]),
+  );
 }
 
 /** Corners of the lettering field on the picture */
@@ -92,7 +97,8 @@ function fieldUvs(field: number): [number, number][] {
 
 /** The name reads from bottom to top on both sides, as on the real scooters */
 function addLettering({ builder }: Kit, part: Shaped, liveryIndex: number): void {
-  const field = ('background' in part ? part.background : undefined) === 'battery' ? FIELD.battery : liveryIndex;
+  const field =
+    ('background' in part ? part.background : undefined) === 'battery' ? FIELD.battery : liveryIndex;
   const [x, y, z] = part.at ?? [0, 0, 0];
   const [length = 0, height = 0] = part.size ?? [];
   const tilt = ('tilt' in part ? part.tilt : 0) ?? 0;
@@ -104,7 +110,12 @@ function addLettering({ builder }: Kit, part: Shaped, liveryIndex: number): void
     ];
     builder.addQuad(
       '#ffffff',
-      [corner(-length / 2, -height / 2), corner(length / 2, -height / 2), corner(length / 2, height / 2), corner(-length / 2, height / 2)],
+      [
+        corner(-length / 2, -height / 2),
+        corner(length / 2, -height / 2),
+        corner(length / 2, height / 2),
+        corner(-length / 2, height / 2),
+      ],
       fieldUvs(field),
     );
   }
@@ -119,7 +130,13 @@ const PART_SHAPES: Record<Part['shape'], (kit: Kit, part: Shaped, liveryIndex: n
   lettering: addLettering,
 };
 
-function addParts(kit: Kit, parts: readonly Part[], livery: Livery, liveryIndex: number, isDetailed: boolean): void {
+function addParts(
+  kit: Kit,
+  parts: readonly Part[],
+  livery: Livery,
+  liveryIndex: number,
+  isDetailed: boolean,
+): void {
   const paints: Record<string, unknown> = livery;
   const colorOf = (name = '') => {
     const paint = paints[name];
@@ -147,19 +164,29 @@ function addWheel(kit: Kit, { radius, y, z }: Wheel, rimColor: string, colors: M
     const angle = (i / SPOKES) * Math.PI * 2;
     const middle = radius * 0.34;
     const position = [0, y + Math.cos(angle) * middle, z + Math.sin(angle) * middle];
-    builder.addGeometry(shapes.box, rimColor, placement(position, [0.026, radius * 0.56, 0.024], [angle, 0, 0]));
+    builder.addGeometry(
+      shapes.box,
+      rimColor,
+      placement(position, [0.026, radius * 0.56, 0.024], [angle, 0, 0]),
+    );
   }
 }
 
 export interface ScooterGeometries {
-  parked: T.BufferGeometry;
-  body: T.BufferGeometry;
-  fork: T.BufferGeometry;
-  frontWheel: T.BufferGeometry;
-  rearWheel: T.BufferGeometry;
+  parked: THREE.BufferGeometry;
+  body: THREE.BufferGeometry;
+  fork: THREE.BufferGeometry;
+  frontWheel: THREE.BufferGeometry;
+  rearWheel: THREE.BufferGeometry;
 }
 
-export function createGeometries(model: Model, livery: Livery, index: number, shapes: ScooterShapes, isDetailed: boolean): ScooterGeometries {
+export function createGeometries(
+  model: Model,
+  livery: Livery,
+  index: number,
+  shapes: ScooterShapes,
+  isDetailed: boolean,
+): ScooterGeometries {
   const build = (addAll: (kit: Kit) => void) => {
     const kit = { builder: createBuilder(), shapes };
     addAll(kit);

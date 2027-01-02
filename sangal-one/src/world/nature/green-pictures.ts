@@ -3,12 +3,26 @@ import { readGreenMap, type GreenMap } from '../../domain/nature/green-map';
 import type { Bounds } from '../../domain/city/ring';
 import { releaseCanvas } from '../rendering/canvas-memory';
 
-/** Reads the picture and gives its memory back. */
-export function readGreen(canvas: HTMLCanvasElement, place: Pick<GreenMap, 'x0' | 'z0' | 'scale'>): GreenMap {
+const partsOf = (color: string): [number, number, number] => {
+  const part = (start: number) => Number.parseInt(color.slice(start, start + 2), 16);
+  return [part(1), part(3), part(5)];
+};
+
+/** Reads the picture and gives its memory back. `open` is the colour of open land, such as #426d1e. */
+export function readGreen(
+  canvas: HTMLCanvasElement,
+  place: Pick<GreenMap, 'x0' | 'z0' | 'scale'>,
+  open?: string,
+): GreenMap {
   const context = canvas.getContext('2d');
   if (!context) throw new Error('The browser does not offer a canvas to read from');
   const { width, height } = canvas;
-  const map = readGreenMap(context.getImageData(0, 0, width, height).data, width, place);
+  const map = readGreenMap(
+    context.getImageData(0, 0, width, height).data,
+    width,
+    place,
+    open ? partsOf(open) : undefined,
+  );
   releaseCanvas(canvas);
   return map;
 }

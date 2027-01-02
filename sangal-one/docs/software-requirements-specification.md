@@ -941,7 +941,7 @@ Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow
 
 ### <a id="proposed-fr-125"></a>FR-125 Saba and Ueli in the style of the new people
 
-Status: **Proposed** on 2 January 2027, not built. Adrian asked on 2 January 2027 for the two player characters in the same style as the new people of [FR-089](#proposed-fr-089). It changes the looks of [FR-049](#fr-049).
+Status: **Confirmed** by Adrian on 2 January 2027, not built yet. Adrian asked on 2 January 2027 for the two player characters in the same style as the new people of [FR-089](#proposed-fr-089). It changes the looks of [FR-049](#fr-049).
 
 | # | Requirement | Checked by |
 |---:|---|---|

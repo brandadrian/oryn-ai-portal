@@ -6,6 +6,7 @@ import { setHouseLooks } from '../place-kit/house-looks';
 import { tileKeyAt } from '../place-kit/place-surface';
 import { drawArtMuseum } from './art-museum';
 import { drawBenches } from './benches';
+import { drawCultureMuseum } from './culture-museum/culture-museum';
 import { drawExhibitionHall } from './exhibition-hall';
 import { paintGrounds, plantYoungTrees } from './grounds';
 import { drawHospital } from './hospital';
@@ -69,6 +70,9 @@ export function setUpLandmarks(
     });
   onTile(content.exhibitionHall.at, (site) => {
     drawExhibitionHall(site, content.exhibitionHall);
+  });
+  onTile(content.cultureMuseum.at, (site) => {
+    drawCultureMuseum(site, content.cultureMuseum);
   });
   for (const block of content.hospital)
     onTile(block.at, (site) => {

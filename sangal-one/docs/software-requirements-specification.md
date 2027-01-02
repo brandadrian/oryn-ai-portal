@@ -1231,7 +1231,7 @@ Why: Adrian asked on 2 January 2027 to make the museum quarter more realistic, f
 
 | # | Part | Today | Requirement | Checked by |
 |---:|---|---|---|---|
-| 1 | Kulturmuseum (Museumstrasse 50) | Plain house without details | Neoclassical museum: broad west front with flight of steps and tall columns over both storeys, columns again on the east side, hipped roof with dormers, terrace in front | Picture from the terrace and from Parkstrasse |
+| 1 | Kulturmuseum (Museumstrasse 50) | Plain house without details | Neoclassical museum: broad west front with six tall Ionic columns over both storeys, stairs and raised terrace, columns again on the east side, hipped roof with dormers | Picture from the terrace and from Parkstrasse |
 | 2 | Voliere and pond | Only the water | The listed aviary building beside the Kulturmuseum with its pond, fountain and footbridge, in its state of 2027 (question 1) | Picture from the path |
 | 3 | Stadtpark | Lawns, paths and trees of the map | Paths with edges, old trees, the round fountain bed in front of the Kunstmuseum, the oval garden with beds, benches, the Frauenpavillon. Art in the park only as a neutral placeholder | Walk from the theatre to the Kulturmuseum |
 | 4 | Kunstmuseum | Facade by hand, good from afar | Compare with photos: steps, doors, window depth, the curved terrace on the park side | Picture from the park |

@@ -4,7 +4,7 @@ Status: requirement [FR-136](../software-requirements-specification.md#proposed-
 
 | Stage | Spec | Content | Status |
 |---|---|---|---|
-| 1 Sample | FR-136 #1 | West front of the Kulturmuseum with steps and terrace | In progress |
+| 1 Sample | FR-136 #1 | West front of the Kulturmuseum with steps and terrace | Built, not yet seen by Adrian |
 | 2 | FR-136 #1, #2 | Other fronts of the Kulturmuseum, Voliere and pond | After Adrian's yes |
 | 3 | FR-136 #3, #4 | Stadtpark and Kunstmuseum | After stage 2 |
 | 4 | FR-136 #5, #6 | Theatre with forecourt, Tonhalle | After stage 3 |
@@ -14,6 +14,8 @@ Status: requirement [FR-136](../software-requirements-specification.md#proposed-
 
 | Test | How | Result |
 |---|---|---|
-| Shapes | Unit test | Not tested yet |
-| Look | Pictures before and after on the Mac or PC, Adrian compares | Not tested yet |
+| Shapes, stairs that can be walked | Unit test `culture-museum.test.ts` | Passed |
+| Look | View `kulturmuseum` in `views.json`, pictures before and after on the Mac or PC, Adrian compares | Not tested yet |
 | Speed and memory | `tools/test.sh speed` and `memory` on the Mac or PC | Not tested yet |
+
+The front follows one photo of October 2022 and the aerial photo, both listed in [museum-quarter.md](../assets/sources/museum-quarter.md). Two more photos are to be compared before stage 2 (FR-136 #9). Heights of terrace and floor are estimated from the photo. The exhibition banners are left out. The other walls are plain until stage 2.

@@ -23,8 +23,8 @@ html.touch #map {
   width: 84px;
   height: 84px;
 }
-html.touch header b {
-  font-size: 22px;
+html.touch header img {
+  height: 36px;
 }
 #tc .stick {
   position: fixed;

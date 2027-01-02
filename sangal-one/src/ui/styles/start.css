@@ -18,9 +18,11 @@ html.starting body > :not(#game, #start, script, #say) {
   display: none;
 }
 #start h1 {
-  font: italic 1000 clamp(38px, 5vw, 62px) Arial;
-  letter-spacing: -3px;
   margin: 0;
+}
+#start h1 img {
+  display: block;
+  width: min(100%, 400px);
 }
 #start .lead {
   margin: 4px 0 26px;
@@ -129,8 +131,8 @@ html.starting body > :not(#game, #start, script, #say) {
   #start {
     padding-top: 14px;
   }
-  #start h1 {
-    font-size: 44px;
+  #start h1 img {
+    width: 310px;
   }
   #start .lead {
     margin: 2px 0 10px;
@@ -155,9 +157,8 @@ html.starting body > :not(#game, #start, script, #say) {
     width: 58vw;
     padding: 10px 3vw 12px calc(3vw + env(safe-area-inset-left));
   }
-  #start h1 {
-    font-size: 30px;
-    letter-spacing: -1.5px;
+  #start h1 img {
+    width: 220px;
   }
   #start .lead {
     display: none;
@@ -209,8 +210,8 @@ html.starting body > :not(#game, #start, script, #say) {
   #start div {
     max-width: none;
   }
-  #start h1 {
-    font-size: 36px;
+  #start h1 img {
+    width: min(100%, 290px);
   }
   #start .lead {
     margin-bottom: 14px;

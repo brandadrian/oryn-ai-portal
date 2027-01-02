@@ -942,7 +942,7 @@ Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow
 
 ### <a id="proposed-fr-114"></a>FR-114 Logo of the game
 
-Status: **Proposed**. Adrian asked for a logo on 2 January 2027 and chooses one of four drafts: A two towers, B bear, C tower as the figure 1, D oriel window.
+Status: **Confirmed** by Adrian on 2 January 2027: draft A, two towers, in the dark version. Implementation and tests: [plan-014](plan/plan-014-logo.md).
 
 | # | Requirement | Checked by |
 |---:|---|---|

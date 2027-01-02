@@ -6,6 +6,7 @@ import { paintBusSigns } from '../../../../world/vehicles/bus-signs';
 import { StandingBuses } from '../../../../world/vehicles/standing-buses';
 import { gameModels } from '../../core/game-models';
 import { parts } from '../../parts';
+import { createSignTexture } from '../../traffic/vehicle-signs';
 
 /** Fleet numbers and plates that the driving buses do not use */
 const FIRST_NUMBER = 190;
@@ -31,21 +32,19 @@ function signOf({ line, destination }: BusLine): MeshBasicMaterial {
   const known = signs.get(key);
   if (known) return known;
   const index = signs.size;
-  const map = parts.renderer.tex(
-    1024,
-    512,
-    (pen) => {
-      paintBusSigns(pen, {
-        kind: 'gelenk',
-        line: { ref: line, destination },
-        number: String(FIRST_NUMBER + index),
-        plate: FIRST_PLATE + index,
-        plateCount: PLATE_COUNT,
-        plates: parts.vehicles.paintwork.map?.image as CanvasImageSource,
-      });
-    },
-    true,
-  );
+  const plates = parts.vehicles.paintwork.map?.image as HTMLCanvasElement;
+  const map = createSignTexture();
+  map.repaint((pen) => {
+    paintBusSigns(pen, {
+      kind: 'gelenk',
+      line: { ref: line, destination },
+      number: String(FIRST_NUMBER + index),
+      plate: FIRST_PLATE + index,
+      plateCount: PLATE_COUNT,
+      plates,
+      platesWidth: plates.width,
+    });
+  });
   const sign = new MeshBasicMaterial({ map, transparent: true, depthWrite: false });
   signs.set(key, sign);
   return sign;

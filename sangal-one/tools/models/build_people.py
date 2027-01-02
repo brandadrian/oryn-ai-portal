@@ -14,7 +14,6 @@ Clothes, hair and pictures are made by this script.
 import gzip
 import json
 import math
-import struct
 import sys
 from pathlib import Path
 
@@ -24,6 +23,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from PIL import Image
 
+from pack import pack
 from people_kit import (BODY, EYES, HAIR, HIDDEN, KEPT_BONES, PAINTED, PARTS, SECOND, SHIRT, SHOES, SKIN, TIGHTS, TRIM,
                         TROUSERS, colour, noise, rotation_between)
 from player_figures import (PLAYER_LOOKS, PLAYERS, fill_trunk, hang_forearms, paint_edelweiss,
@@ -1040,55 +1040,6 @@ def export(name, positions, uvs, weights, skeleton, faces, faces_uv, **_):
     return sum(len(p.vertices) - 2 for p in body.data.polygons), max(positions[used, 2])
 
 
-def shrink(path):
-    """Stores normals, places in the picture, weights and bones in small whole numbers, which halves the file."""
-    raw = path.read_bytes()
-    length = struct.unpack_from('<I', raw, 12)[0]
-    head, binary = json.loads(raw[20:20 + length]), raw[20 + length + 8:]
-    wanted = {'NORMAL': (np.int8, 5120, 127), 'TEXCOORD_0': (np.uint16, 5123, 65535),
-              'WEIGHTS_0': (np.uint8, 5121, 255)}
-    kind_of = {}
-    for mesh in head['meshes']:
-        for part in mesh['primitives']:
-            kind_of.update({index: wanted[name] for name, index in part['attributes'].items() if name in wanted})
-    types = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
-    wide = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
-    views, packed = [], b''
-    for i, accessor in enumerate(head['accessors']):
-        view = head['bufferViews'][accessor['bufferView']]
-        start = view.get('byteOffset', 0) + accessor.get('byteOffset', 0)
-        columns = wide[accessor['type']]
-        values = np.frombuffer(binary, types[accessor['componentType']], accessor['count'] * columns, start)
-        values = values.reshape(-1, columns)
-        target = {'target': view['target']} if 'target' in view else {}
-        if i in kind_of:
-            dtype, code, most = kind_of[i]
-            values = np.round(np.clip(values, -1 if dtype == np.int8 else 0, 1) * most)
-            if code == 5121:  # the four weights of a place add up to exactly one
-                values[np.arange(len(values)), values.argmax(axis=1)] += 255 - values.sum(axis=1)
-            values = values.astype(dtype)
-            accessor.update(componentType=code, normalized=True)
-            for key in ('min', 'max'):
-                accessor.pop(key, None)
-        stride = {}
-        if values.itemsize * columns % 4 and target.get('target') == 34962:
-            filler = np.zeros((len(values), 4 - values.itemsize * columns % 4), values.dtype)
-            values = np.hstack([values, filler])
-            stride = {'byteStride': values.itemsize * values.shape[1]}
-        data = values.tobytes()
-        views.append({'buffer': 0, 'byteOffset': len(packed), 'byteLength': len(data), **stride, **target})
-        packed += data + b'\0' * (-len(data) % 4)
-        accessor.update(bufferView=i)
-        accessor.pop('byteOffset', None)
-    head.update(bufferViews=views, buffers=[{'byteLength': len(packed)}],
-                extensionsUsed=['KHR_mesh_quantization'], extensionsRequired=['KHR_mesh_quantization'])
-    text = json.dumps(head, separators=(',', ':')).encode()
-    text += b' ' * (-len(text) % 4)
-    size = 12 + 8 + len(text) + 8 + len(packed)
-    path.write_bytes(struct.pack('<4sII', b'glTF', 2, size) + struct.pack('<I4s', len(text), b'JSON') + text
-                     + struct.pack('<I4s', len(packed), b'BIN\0') + packed)
-
-
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, figure in FIGURES.items():
@@ -1097,8 +1048,7 @@ def main():
         body = assemble(figure)
         paint(name, body)
         triangles, height = export(name, **body)
-        if name not in PLAYERS:
-            shrink(OUT / f'{name}.glb')
+        pack(OUT / f'{name}.glb')
         print(f'{name}: {triangles} triangles, {height:.2f} m')
         if name in PLAYERS:
             # Where the game puts glasses and hair, for models.json: glTF has y up and z to the front

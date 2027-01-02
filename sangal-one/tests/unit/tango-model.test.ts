@@ -1,18 +1,10 @@
-import {
-  BoxGeometry,
-  CanvasTexture,
-  Group,
-  Mesh,
-  MeshStandardMaterial,
-  Scene,
-  Texture,
-  Vector3,
-} from 'three';
+import { BoxGeometry, Group, Mesh, MeshStandardMaterial, Scene, Texture, Vector3 } from 'three';
 import { readFileSync } from 'node:fs';
 import { expect, test, vi } from 'vitest';
 import models from '../../src/content/2027/models.json';
 import { TANGO_LOOKS, TANGO_NOSE, TangoCar } from '../../src/world/vehicles/tango-model';
 import { loadTango } from '../../src/world/vehicles/tango-loading';
+import { SignTexture } from '../../src/world/vehicles/sign-texture';
 import type { TrainCarMesh } from '../../src/world/vehicles/train-types';
 import { TrainBody } from '../../src/world/vehicles/train-body';
 import { createTrainBuilder } from '../../src/world/vehicles/train-builder';
@@ -86,7 +78,7 @@ test('the files are asked for once, when a train is near and the game has starte
     tracks: [{ count: 200, x: straight, y: level, z: level, kind: new Uint8Array(200) }],
     bodywork: createTrainBuilder,
     paintwork: new MeshStandardMaterial(),
-    signTexture: () => new CanvasTexture({} as HTMLCanvasElement),
+    signTexture: () => new SignTexture({ share: 1, upload: () => undefined }, {} as HTMLCanvasElement),
     shadow: () => undefined,
     detailed: false,
     lamp: 0,

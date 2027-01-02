@@ -68,8 +68,10 @@ function pickLine(world: CrowdWorld): RoadLine | undefined {
 
 /** Nothing in the way: not in the old town, not at a house and not on a street */
 function isWalkClear(world: CrowdWorld, at: (along: number) => [number, number], length: number): boolean {
-  for (let along = 0; along <= length; along += 0.8) {
-    const [x, z] = at(along);
+  const steps = Math.ceil(length / 0.8);
+  // Up to and with the end, where people turn round
+  for (let step = 0; step <= steps; step++) {
+    const [x, z] = at((length * step) / steps);
     if (world.isInOldTown(x, z) || world.gapAt(x, z) < 0.45 || world.isStreet(x, z)) return false;
   }
   return true;

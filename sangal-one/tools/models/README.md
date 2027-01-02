@@ -45,6 +45,10 @@ Each kind has its own script. `build_people.py` describes its call at the top. N
 
 Their pictures are painted in fixed reference colours. A second, small picture (`parts` in `models.json`) says which part every place belongs to: skin, hair, top, second colour (stripes, shirt below a jacket), trousers or skirt, shoes. The game gives each person own colours for these parts (`src/domain/people/near-colours.ts`) and draws all people with the same look in one call (`src/world/people/near-batch.ts`). A new piece of clothing is a line in `PICTURES` of the script and an entry in `models.json`.
 
+## Size of the files
+
+All files together may have 8 MB (FR-089); `tests/unit/model-files.test.ts` checks it. All scripts call `pack.py` after the export, which needs Node. It makes a file about a fifth as large; the game unpacks it while loading. Blender cannot open a packed file, so change the script and build again.
+
 ## Buses (FR-087)
 
 `buses.py` makes one GLB per bus or part of a bus in `bus/` (`man`, `post`, `hess-front`, `hess-mid`, `hess-tail`, `hess-end`), `bus_pictures.py` their pictures, both after `bus_layout.py`. Every surface takes its colour from the picture. The names of the parts are used by `src/world/vehicles/bus-model.ts`, which also gives glass, lacquer and lamps their own materials.

@@ -36,7 +36,12 @@ describe('people in front of the Grabenhalle (FR-115)', () => {
     ['phone', place?.phone, 25],
   ])('finds room for all on a %s', (_device, number, total) => {
     if (!place || number === undefined) throw new Error('the Grabenhalle is not a busy place');
-    const plan = planCrowd(place, crowdOf(place, number, 0), { isFree, isBuilt: () => false }, createRandom(4100 + index));
+    const plan = planCrowd(
+      place,
+      crowdOf(place, number, 0),
+      { isFree, isBuilt: () => false },
+      createRandom(4100 + index),
+    );
     const placed = plan.walks.length + plan.standing.length + plan.sitting.length;
     expect(placed + atTheDoor).toBe(total);
   });

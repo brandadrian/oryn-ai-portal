@@ -25,7 +25,7 @@ const BESIDE = [-1.9, 0, 1.9];
 
 /** Every line is looked at in small steps against every street, which takes a while */
 const SLOW_MS = 120_000;
-const TRIES_PER_TILE = 12;
+const TRIES_PER_TILE = 120;
 
 const spread = (line: Line): Line[] =>
   BESIDE.flatMap((dx) =>
@@ -125,14 +125,13 @@ test(
         isStreet,
         crowd: 1,
       };
+      const here = outerStreets(around);
       for (let i = 0; i < TRIES_PER_TILE; i++) {
         const walk = findWalk(world);
         if (!walk) continue;
         found++;
         const line = { fromX: walk.X, fromZ: walk.Z, toX: walk.U, toZ: walk.V };
-        expect(keepsOffStreets(line, around.length ? outerStreets(around) : []), JSON.stringify(line)).toBe(
-          true,
-        );
+        expect(keepsOffStreets(line, here), JSON.stringify(line)).toBe(true);
       }
     }
     expect(found).toBeGreaterThan(1000);

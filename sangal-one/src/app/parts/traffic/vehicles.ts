@@ -313,7 +313,17 @@ export function setup(): void {
     roughness: 0.38,
     metalness: 0.08,
   });
-  paintwork.map = parts.renderer.tex(1024, 1024, paintNumberPlates(plates), true);
+  const { lettering: share } = parts.levels.DETAIL;
+  const paintPlates = paintNumberPlates(plates);
+  paintwork.map = parts.renderer.tex(
+    1024 * share,
+    1024 * share,
+    (pen, fill) => {
+      pen.scale(share, share);
+      paintPlates(pen, fill);
+    },
+    true,
+  );
   carCount = 0;
   shapeCount = { car: 0, van: 0 };
   Object.assign(game, { ride: null, slide: 0, steerNow: 0 });

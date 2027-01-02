@@ -10,7 +10,6 @@ import {
   Quaternion,
   Vector3,
   type BufferGeometry,
-  type CanvasTexture,
   type Material,
 } from 'three';
 import { TRACK_KIND, trackSpot, type Track } from '../../domain/transit/track';
@@ -20,6 +19,7 @@ import type { ModelRun, TrainCarMesh, TrainKit, TrainModel, TrainVehicle } from 
 import { TangoLoader } from './tango-loading';
 import { TANGO_NOSE } from './tango-model';
 import { createTrainSigns, drawOpenDoor } from './train-signs';
+import type { SignTexture } from './sign-texture';
 import { paintSignTexture } from './train-paint';
 
 /** The order of the pieces of a train, front to back; the back half is the front half turned round */
@@ -189,7 +189,7 @@ export class TrainBody {
   dress(model: TrainModel, run: ModelRun): void {
     model.run = run;
     run.model = model;
-    paintSignTexture(model.sign.map as CanvasTexture, {
+    paintSignTexture(model.sign.map as SignTexture, {
       ref: run.ref,
       destination: run.dest,
       unitName: this.#kit.unitNames[run.unit] ?? '',

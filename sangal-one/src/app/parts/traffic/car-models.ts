@@ -8,7 +8,8 @@ import { gameModels } from '../core/game-models';
 import { parts } from '../parts';
 
 /** The files are loaded when the vehicle is this close */
-const LOAD_M = 150;
+const LOAD_DETAILED_M = 150;
+const LOAD_SIMPLE_M = 80;
 const NEAR_DETAILED = 60;
 const NEAR_SIMPLE = 30;
 
@@ -57,7 +58,7 @@ export function updateCarModels(fleet: readonly RoadVehicle[], scene: CarScene):
     if (!vehicle.shape || !vehicle.group.visible) continue;
     const distance = Math.hypot(vehicle.x - camera.x, vehicle.z - camera.z);
     const model = models.get(vehicle);
-    if (model === undefined && distance < LOAD_M) {
+    if (model === undefined && distance < (scene.isDetailed ? LOAD_DETAILED_M : LOAD_SIMPLE_M)) {
       models.set(vehicle, null);
       void dress(vehicle, vehicle.shape, scene);
     }

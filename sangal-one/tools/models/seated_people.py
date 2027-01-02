@@ -19,6 +19,7 @@ import bpy
 import numpy as np
 from PIL import Image
 
+from pack import pack
 from people_kit import PAINTED, PARTS, colour
 
 FOLDER = Path(__file__).resolve().parents[2] / "public/assets/models/2027/people"
@@ -162,4 +163,5 @@ if __name__ == "__main__":
             build(name, column, f"driver-{name}", DRIVER)
     bpy.ops.export_scene.gltf(filepath=str(FOLDER / "seated.glb"), export_format="GLB", export_yup=True,
                               export_materials="NONE", export_normals=True)
+    pack(FOLDER / "seated.glb")
     picture()

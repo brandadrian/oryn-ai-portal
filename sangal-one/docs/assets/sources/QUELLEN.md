@@ -178,8 +178,11 @@ Shapes and picture in `public/assets/models/2027/train/` are made by our own scr
 
 `src/content/2027/street-things.json`. Fetched on 2 January 2027 from Overture Maps, release 2026-12-16.0, theme `base/infrastructure`, which holds the entries of OpenStreetMap (© OpenStreetMap contributors, ODbL).
 
+`tools/build_street_things.py` writes the entries of the whole city (`from: osm`) and keeps those drawn by the game (`from: game`).
+
 | Entry | From |
 |---|---|
+| Benches, litter bins, bollards, post boxes and stop signs outside the Marktplatz sample | OpenStreetMap |
 | Post box at the Marktplatz, one bench west of the market stalls, black benches without backrest at the Vadian fountain | OpenStreetMap |
 | Places of the other benches, bins and bollards | As drawn in the game before |
 | Stop signs «Marktplatz Bohl»: places | Stops from OpenStreetMap, moved about 2 m so that they do not stand inside the departure displays |

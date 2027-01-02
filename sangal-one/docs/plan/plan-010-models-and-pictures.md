@@ -54,8 +54,8 @@ Per bus type: left side, right side, front and back, straight on, from far with 
 | FR-089 1, 2 | Add a second bus look with the guide, break an entry | Not tested yet |
 | FR-089 3 | Pictures of six places before and after, Adrian compares | Not tested yet |
 | FR-089 4 | Watch passers-by near and far | Pictures with software rendering, `models.spec` passes; Adrian's look is open |
-| FR-089 5 | Remove a model file, measure the folder and the start | Removed files: simple figures stay (`models.spec`). Folder 1.9 MB. Start time not measured |
-| FR-089 6 | `tools/test.sh speed` and `memory` on PC and phone | Not tested yet |
+| FR-089 5 | Remove a model file, measure the folder and the start | Removed files: simple figures stay (`models.spec`). Folder 1.9 MB. Start time not measured. Later the folder grew to 17.0 MB; since the vehicles are packed (`tools/models/pack.py`) it is 6.2 MB, and `tests/unit/model-files.test.ts` fails above 8 MB |
+| FR-089 6 | `tools/test.sh speed` and `memory` on PC and phone | Vehicles on the phone take about 55 MB less by calculation: lettering at half size without a kept canvas (32 MB with at most four trains and four buses), pictures of buses and trains 512 wide (16 MB), number plates at half size (7 MB). Not measured on a device yet |
 | FR-089 7, 8 | Review of the source list, `tools/test.sh years` | Not tested yet |
 | FR-089 9, 10 | Pictures of the sample square and of the six places, Adrian compares | Not tested yet |
 | FR-089 11 | Pictures from close and far next to own photos | Point 11: pictures before and after made on 2 January 2027 (software graphics), Adrian compares. |

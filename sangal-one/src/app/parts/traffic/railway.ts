@@ -39,6 +39,7 @@ import { content } from '../core/loaded-data';
 import { gameModels } from '../core/game-models';
 import { game } from '../core/state';
 import { parts } from '../parts';
+import { createSignTexture } from './vehicle-signs';
 import { startDepartureBoards } from './departure-boards';
 
 const STATION_STOP = 'St. Gallen';
@@ -115,7 +116,7 @@ const createBody = (): TrainBody =>
     tracks: net.tracks,
     bodywork: createTrainBuilder,
     paintwork: parts.vehicles.paintwork,
-    signTexture: () => parts.renderer.tex(1024, 512, () => undefined, true),
+    signTexture: createSignTexture,
     shadow: (parent, width, depth) => {
       parts.people.shadow(parent, width, depth);
     },

@@ -19,6 +19,7 @@ import bpy
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).parent))
+from pack import pack  # noqa: E402
 from vehicle_mesh import Mesh, empty, seats as seat_places  # noqa: E402
 
 FOLDER = Path(__file__).resolve().parents[2] / "public/assets/models/2027/train"
@@ -682,6 +683,7 @@ def build(name):
     out = FOLDER / f"{name}.glb"
     bpy.ops.export_scene.gltf(filepath=str(out), export_format="GLB", export_yup=True, export_materials="NONE",
                               export_normals=True)
+    pack(out)
     totals = []
     for root in (near, far):
         total = 0

@@ -693,9 +693,9 @@ Not part of this: a match with spectators at the stadium. Today the players are 
 
 ### <a id="proposed-fr-098"></a>FR-098 Running match at the stadium
 
-Status: **Confirmed** by Adrian on 2 January 2027. Not built yet, it waits until the conversion of [plan-005](plan/plan-005-code-structure.md) is done.
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Low priority: Adrian decided on 2 January 2027 that it comes later, at the end, together with the stadium surroundings ([FR-044](#fr-044)).
 
-Why: Adrian wants fans on the stands and a running match of FC St. Gallen, always, not only on a chosen match day (Adrian on 2 January 2027). Decided by Adrian on 2 January 2027: the stadium is built first, the march of the fans from Bahnhof Winkeln comes later ([FR-063](#fr-063)), and the opponent is an invented club such as «FC Bodensee». [FR-063](#fr-063) already asks for the way of the fans, full stands, food stands and invented chants, but not for a match on the pitch. Today 22 standing figures are on the pitch and the stands are empty. [FR-044](#fr-044) covers only the building and its surroundings.
+Why: Adrian wants fans on the stands and a running match of FC St. Gallen, always, not only on a chosen match day (Adrian on 2 January 2027). Decided by Adrian on 2 January 2027: the stadium is built first, the march of the fans from Bahnhof Winkeln comes later ([FR-063](#fr-063)), and the opponent is the city rival SC Brühl (changed by Adrian the same day). Players of both teams are invented, both clubs and their fans are shown in a friendly way. Home colours of SC Brühl: green, white and red ([Football Kit Archive, home kit 2024/25](https://www.footballkitarchive.com/id/sc-bruhl-st-gallen-2024-25-home-kit), a collector's site, to be checked against the club before building). [FR-063](#fr-063) already asks for the way of the fans, full stands, food stands and invented chants, but not for a match on the pitch. Today 22 standing figures are on the pitch and the stands are empty. [FR-044](#fr-044) covers only the building and its surroundings.
 
 | # | Requirement | Checked by |
 |---:|---|---|
@@ -705,7 +705,7 @@ Why: Adrian wants fans on the stands and a running match of FC St. Gallen, alway
 | 4 | The stands are full ([FR-063](#fr-063)). The fans jump and cheer at a goal of FC St. Gallen. | Browser test, picture |
 | 5 | Sounds of the crowd are generated in the game and follow the volume setting ([FR-067](#fr-067)). | Adrian listens |
 | 6 | The player can get into the stadium and watch. The pitch is closed during the match. | Browser test |
-| 7 | No real player is copied: no names, no faces. The opponent is an invented club such as «FC Bodensee». | Content check |
+| 7 | No real player is copied: no names, no faces. The opponent is SC Brühl in its colours, with a neutral placeholder instead of the crest. | Content check |
 | 8 | Players and spectators are loaded and computed only near the stadium. The rest of the city runs as fast as before, and the speed goals still hold at the stadium on PC and phone ([NFR-001](#nfr-001)). | Measurement, browser test |
 
 Not part of this: taking part in the match. The training at Espenmoos ([FR-070](#fr-070), [FR-082](#fr-082)) stays as it is.

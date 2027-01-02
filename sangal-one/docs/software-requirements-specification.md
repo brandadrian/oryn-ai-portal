@@ -179,6 +179,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-130"></a>FR-130 | Station as in reality | In 2027 the platforms, the Bahnhofplatz and the buildings around the station look close to the real ones, also from a few metres away. Checks: [detail](#proposed-fr-130). | Should | S-01 | UC-01 |
 | <a id="fr-131"></a>FR-131 | Hotspots as in reality | In 2027 the best known places of the city centre get the details that make them recognisable from nearby. Checks: [detail](#proposed-fr-131). | Should | S-01 | UC-01 |
 | <a id="fr-133"></a>FR-133 | Haus des Döners | In 2027 the player walks into the Haus des Döners at Spisergasse 41, orders a Döner from an always cheerful man who calls everybody «Chef», and eats it. Checks: [detail](#proposed-fr-133). | Should | S-01 | UC-01, UC-05 |
+| <a id="fr-140"></a>FR-140 | Mission «Hunger, Chef?» | The phone has a mission to go to the Haus des Döners and eat a Döner there. Checks: [detail](#proposed-fr-140). | Should | S-01 | UC-10 |
 
 ## Non Functional Requirements
 
@@ -1564,6 +1565,29 @@ Sample first: Wirtschaft zur alten Post, because its side to the street is known
 | # | Question | Proposal |
 | 1 | Schwanen is closed in reality. Show it open with guests? | Yes |
 | 2 | On which side of the house is the garden of Schwanen? No plan or free photo was found that shows it. A newspaper places the house [at Gallusplatz](https://www.businessclassost.ch/article/228156-wqlbmhch). | On the side of Gallusplatz. Built like this, still an assumption |
+
+### <a id="proposed-fr-140"></a>FR-140 Mission «Hunger, Chef?»
+
+Status: **Proposed**, waits for Adrian. Nothing is built.
+
+Why: Adrian asked on 2 January 2027: «kannst du noch eine mission für haus des döners machen, einmal dort essen gehen», «im handy». It uses the shop of [FR-133](#proposed-fr-133) and the missions of [FR-071](#fr-071) and [FR-072](#fr-072). Only 2027.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The app «Aufträge» of the phone shows «Hunger, Chef?» from the first start, from «Haus des Döners», with the sentence «Chum verbii und iss en Döner bi üs, Chef!» and the state: open, running or done. | Browser test |
+| 2 | At the start the phone asks «Direkt hin» or «Selber hingehen», as in [FR-082](#proposed-fr-082). «Direkt hin» puts the player in the lane in front of the door. Otherwise the signpost and both maps lead there. | Browser test |
+| 3 | Step 1 «Gang is Haus des Döners» is done at the shop. Step 2 «Bstell en Döner und iss en uf» is done when a Döner is eaten up inside the shop. The kind does not matter. | Unit test, browser test |
+| 4 | Whoever leaves the shop with the Döner in the hand has not failed: the step stays open, and the next Döner counts. | Unit test |
+| 5 | At the end the game says «Guet gässe, Chef! Chunsch wieder, gäll?», and the app shows a tick. The reward is praise, no money. | Browser test |
+| 6 | The mission can be stopped, goes on after a reload and can be played again, as all missions. | Browser test |
+| 7 | Without the mission everything in the shop works as before. | `tools/test.sh doener` |
+| 8 | Sentences and place are content in `missions.json` ([NFR-012](#nfr-012)). The shop only reports «eaten up» to the missions. | Unit test, review |
+
+### Open question for FR-140
+
+| # | Question | Proposal |
+|---:|---|---|
+| 1 | Does the Döner have to be eaten inside, or does eating it outside count too? | Inside, because Adrian wrote «dort essen gehen» |
 
 ### <a id="proposed-fr-133"></a>FR-133 Haus des Döners
 

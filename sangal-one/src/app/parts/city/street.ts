@@ -40,7 +40,13 @@ export function setup(): void {
   drawBanner(batch, furniture.banner);
   for (const { at, scale } of furniture.fountains) drawFountain(batch, basin, at, scale);
   for (const place of furniture.benches) drawBench(batch, place);
-  plantOldTownTrees(scene, measured.trees, parts.trees.leafMat, tools, parts.facades.byDistance);
+  plantOldTownTrees(
+    scene,
+    measured.trees,
+    { leaves: parts.trees.leafMat, bark: parts.trees.bark },
+    tools,
+    parts.facades.byDistance,
+  );
   for (const place of furniture.planters) drawPlanter(batch, tools, place);
   const [glass] = tools.kit.materials.shopWindows;
   if (glass) drawPavilion(batch, glass, furniture.pavilion);

@@ -19,7 +19,25 @@ const houseLook = z.strictObject({
   shingle: z.literal(true).optional(),
 });
 
-const spot = z.strictObject({ at: pair, hasJetty: z.literal(true).optional() });
+const spot = z.strictObject({ at: pair });
+const placed = { at: pair, turn: z.number() };
+
+/** Things at the ponds, all places in metres of the city */
+const ponds = z.strictObject({
+  source: text,
+  /** Diving boards: foot of the stand, a place in front of the board, height in metres */
+  boards: z.array(z.strictObject({ at: pair, toward: pair, height: z.number().positive() })),
+  /** Low walls in the water that can be walked on */
+  walls: z.array(z.strictObject({ from: pair, to: pair, width: z.number().positive() })),
+  /** Wooden decks: middle, direction, length and width */
+  decks: z.array(z.strictObject({ ...placed, size: pair })),
+  /** Ropes with floats, each of them in one tile */
+  floats: z.array(z.array(pair).min(2)),
+  slides: z.array(z.strictObject({ at: pair, toward: pair })),
+  playgrounds: z.array(z.strictObject(placed)),
+  /** Paved walks along the shore */
+  promenades: z.array(z.strictObject({ line: z.array(pair).min(2), width: z.number().positive() })),
+});
 
 export const south = z.strictObject({
   source: text,
@@ -33,6 +51,7 @@ export const south = z.strictObject({
     /** Lawns for lying in the sun: middle and radius */
     meadows: z.array(triple),
   }),
+  ponds: ponds,
   village: z.strictObject({
     middle: pair,
     radius: z.number().positive(),
@@ -55,3 +74,4 @@ export const south = z.strictObject({
 export type SouthContent = z.infer<typeof south>;
 export type SouthBathingContent = SouthContent['bathing'];
 export type HouseLookContent = z.infer<typeof houseLook>;
+export type PondThings = SouthContent['ponds'];

@@ -103,9 +103,9 @@ test('the menu opens, closes beside it and has the radio only in the car', async
   await expect(menu).toBeHidden();
 
   await placeCarBeside(game);
-  await page.evaluate(() => {
-    window.toggleRide();
-  });
+  // The car only moves there with the next picture, before that nobody can get in
+  await expect.poll(() => shownButtons(page)).toContain('Einsteigen');
+  await page.locator('#tc .bE').tap();
   await page.locator('#moreTrigger').tap();
   await expect(menu.getByText('Radio')).toBeVisible();
   const station = () => page.evaluate(() => window.radio.stationNumber);

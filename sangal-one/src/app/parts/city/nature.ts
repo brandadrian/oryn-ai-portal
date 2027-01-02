@@ -7,6 +7,7 @@ import { createDucks, moveDuck, type Duck, type Pond } from '../../../domain/nat
 import { createRandomFor, type Random } from '../../../shared/random';
 import type { TileView } from '../../../world/city/district/tile-view';
 import { createDuck, createLilies, createReeds } from '../../../world/nature/nature-view';
+import { createBark } from '../../../world/city/bark';
 import {
   createShorePlants,
   createShoreTrees,
@@ -169,7 +170,7 @@ export function setup(): void {
   let plants: ShorePlants | undefined;
   const plantsOnce = (): ShorePlants =>
     (plants ??= createShorePlants(
-      parts.trees.leafMat,
+      { leaves: parts.trees.leafMat, bark: createBark(parts.trees.leafClear, 0xffffff) },
       isSmall ? LEAVES.small : LEAVES.full,
       createRandomFor(4712),
     ));

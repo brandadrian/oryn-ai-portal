@@ -15,7 +15,6 @@ import type { PlasterPictures } from '../../building-kit/facade-materials';
 import { addGrain, paintTexture, type Context, type Fill } from '../../rendering/canvas-texture';
 import { createSurface } from '../../rendering/materials';
 import { createCrown } from '../tree-crown';
-import { BARK_COLOR } from '../trees';
 
 const CROWN_SEED = 78;
 
@@ -138,12 +137,12 @@ function createFarCrown(): BufferGeometry {
   return geometry;
 }
 
-export const createTreeBodies = (): TreeBodies => ({
+export const createTreeBodies = (bark: Material): TreeBodies => ({
   farCrown: createFarCrown(),
   farLeaves: new MeshLambertMaterial({ color: FAR_LEAVES_COLOR }),
   nearCrown: createCrown(createRandomFor(CROWN_SEED)),
   trunk: new CylinderGeometry(0.5, 0.8, 1, 5),
-  bark: new MeshLambertMaterial({ color: BARK_COLOR }),
+  bark,
 });
 
 const toColors = (colors: readonly string[]): Color[] => colors.map((color) => new Color(color));

@@ -59,7 +59,6 @@ Per bus type: left side, right side, front and back, straight on, from far with 
 | FR-089 7, 8 | Review of the source list, `tools/test.sh years` | Not tested yet |
 | FR-089 9, 10 | Pictures of the sample square and of the six places, Adrian compares | Not tested yet |
 | FR-089 11 | Pictures from close and far next to own photos | Point 11: pictures before and after made on 2 January 2027 (software graphics), Adrian compares. |
-| FR-089 11 | Pictures from close and far next to own photos | Pictures before and after made on 2 January 2027 (software graphics), Adrian compares. |
 | FR-089 12 | Pictures of the sample square before and after, places from the map data | Sample: `npm run check` without errors, pictures made. Adrian has not compared yet. Wires, masts, rails and kerbs at the stops were already in the game |
 | FR-089 13 | `tools/test.sh speed` and `memory` after each stage | Stage 3: types, lint, unit tests and build pass. Draw calls and triangles stay within the limits at the pictured places. Frame rate and memory not tested yet |
 

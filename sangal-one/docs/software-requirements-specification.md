@@ -724,7 +724,7 @@ Not measured: a real phone and Adrian's Windows PC. A test with an emulated phon
 
 ### <a id="proposed-fr-097"></a>FR-097 Start screen tells who and where
 
-Status: **Confirmed** by Adrian on 2 January 2027. Not built yet, it waits until the conversion of [plan-005](plan/plan-005-code-structure.md) is done.
+Status: **Confirmed** by Adrian on 2 January 2027. Built on 2 January 2027, not yet in the preview.
 
 Why: Adrian wants the figures to be described more personally, who they are and not how they look, and a few words for every start place about what is there and what is special. Today the figure texts mostly describe looks. A place card shows the short hint of the hotspot (for example «FC St. Gallen, Winkeln»), and phones show only the name.
 
@@ -753,6 +753,14 @@ Texts, in German as in the game. The names stay.
 | 5 | A text names only what is in the game at that place on a normal day. | Review |
 | 6 | The texts belong to 2027 ([NFR-013](#nfr-013)). | `tools/test.sh years` |
 | 7 | All existing descriptions of places (old town, stadium, squares, hotspot list, map, short description on the place cards) stay unchanged. The new texts are only added on the start screen. | Review: `hotspots.json` unchanged |
+
+Test results of 2 January 2027:
+
+| Points | Result |
+|---|---|
+| 1, 2, 5, 6, 7 | Fulfilled: content check, unit tests, `hotspots.json` unchanged |
+| 3, 4 | Fulfilled in a browser without graphics card: texts on PC and phone, pictures of phone portrait and landscape checked. On the phone the screen scrolls, the text and «Los gehts» stay in sight |
+| Picture comparison | Open, to be done on Adrian's PC. The start screen looks different on purpose |
 
 Not part of this: a match with spectators at the stadium. Today the players are standing figures and the stands are empty, the match day is [FR-063](#fr-063).
 

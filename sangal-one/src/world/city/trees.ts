@@ -2,7 +2,6 @@ import {
   Color,
   CylinderGeometry,
   InstancedMesh,
-  MeshLambertMaterial,
   Object3D,
   type BufferGeometry,
   type Material,
@@ -23,7 +22,6 @@ export interface Tree {
   radius: number;
 }
 
-export const BARK_COLOR = 0x6b5a48;
 /** Trees of the old town are drawn in cells of this size */
 const CELL_M = 130;
 const TREE_SEED = 77;
@@ -78,7 +76,7 @@ type TreeTools = Pick<PlaceTools, 'groundAt' | 'addObstacle'>;
 export function plantOldTownTrees(
   scene: Object3D,
   trees: readonly MeasuredTree[],
-  leaves: Material,
+  { leaves, bark }: Pick<TreeBodies, 'leaves' | 'bark'>,
   tools: TreeTools,
   byDistance: DistanceSwitch,
 ): void {
@@ -94,7 +92,6 @@ export function plantOldTownTrees(
   const crowns = [createCrown(random), createCrown(random)];
   const farCrowns = crowns.map(thinCrown);
   const trunk = new CylinderGeometry(0.5, 0.8, 1, 7);
-  const bark = new MeshLambertMaterial({ color: BARK_COLOR });
   for (const [key, cell] of cells) {
     const [crown, farCrown] = [crowns, farCrowns].map((shapes) => shapes[Number(key.at(-1))] ?? trunk);
     if (!crown || !farCrown) continue;

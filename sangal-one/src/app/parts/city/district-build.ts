@@ -99,7 +99,7 @@ export function setup(): void {
   const { rand: random, roof, S: scene } = parts.renderer;
   grit = createGrit(random);
   const materials = createDistrictMaterials(random, parts.facades.cityKit.plasters, roof.map);
-  treeBodies = createTreeBodies();
+  treeBodies = createTreeBodies(parts.trees.bark);
   const treeReach = { value: parts.districts.VIEW.tree };
   const tileLeaves = parts.trees.createTileLeaves();
   showTreesByDistance(tileLeaves, treeReach, false);

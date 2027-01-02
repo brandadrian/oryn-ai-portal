@@ -51,8 +51,10 @@ export class ShopHost {
     this.#say(line, kind);
   }
 
-  /** The player has ordered without waiting for the question. */
+  /** The player has ordered, maybe without waiting for the greeting or the question. */
   takeOrder(): void {
+    this.#hasGreeted = true;
+    this.#owesGoodbye = true;
     this.#hasAsked = true;
     this.speak('working');
   }

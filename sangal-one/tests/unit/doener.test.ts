@@ -138,6 +138,16 @@ describe('the man behind the counter', () => {
     expect(visit([atDoor], LINES)).toEqual([]);
   });
 
+  test('says goodbye to a guest who orders before the greeting, without greeting them afterwards', () => {
+    const said: string[] = [];
+    const host = new ShopHost({ ...LINES, working: ['Chunnt sofort, Chef!'] }, (line) => said.push(line));
+    const here = { isInside: true, isAtCounter: true, distance: 2, canSpeak: true };
+    host.takeOrder();
+    for (let time = 0; time < 10; time += STEP) host.update(STEP, here);
+    host.update(STEP, { ...here, isInside: false, isAtCounter: false });
+    expect(said).toEqual(['Chunnt sofort, Chef!', 'Tschau Chef!']);
+  });
+
   test('never says the same greeting twice in a row', () => {
     const said = visit(
       Array.from({ length: 16 }, (_, i) => (i % 2 ? {} : inside)),

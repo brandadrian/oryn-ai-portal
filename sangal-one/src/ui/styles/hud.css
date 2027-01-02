@@ -47,6 +47,10 @@ html.touch {
   text-align: center;
   white-space: normal;
 }
+/* Comes from below, so that it never touches the mission above it on its way */
+#say:not(.on) {
+  transform: translate(-50%, 8px);
+}
 #help {
   padding: 11px 18px;
   font-weight: 400;
@@ -163,6 +167,10 @@ html.touch #loc {
 html.touch #msg {
   font-size: 17px;
 }
+/* The phone in the hand needs the room of the buttons, they come back when it is put away */
+html.touch:has(#phone.open) :is(#guideTrigger, #soundTrigger, #settingsTrigger, #infoTrigger) {
+  display: none;
+}
 
 @media (orientation: landscape) {
   /* Little height: two rows beside the phone in the pocket, above the joystick */
@@ -194,6 +202,10 @@ html.touch #msg {
   }
   html.touch #say {
     max-width: min(320px, 42vw);
+  }
+  /* A long name of a place would reach under the phone in the hand */
+  html.touch:has(#phone.open) aside {
+    display: none;
   }
   html.touch aside {
     right: max(3vw, env(safe-area-inset-right));
@@ -231,9 +243,9 @@ html.touch #msg {
   }
   html.touch body:has(:is(#mission, #busLine):not([hidden])) #say,
   html.touch body:has(#mission:not([hidden])) #busLine {
-    top: calc(var(--hud-below) + 82px);
+    top: calc(var(--hud-below) + 92px);
   }
   html.touch body:has(#mission:not([hidden])):has(#busLine:not([hidden])) #say {
-    top: calc(var(--hud-below) + 149px);
+    top: calc(var(--hud-below) + 159px);
   }
 }

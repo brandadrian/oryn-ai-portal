@@ -32,8 +32,8 @@ Buses only exist near the player, so a board would often list none. Therefore ea
 | Test | How | Result |
 |---|---|---|
 | FR-105 B1 | Pictures before and after, Adrian compares | Not tested yet |
-| FR-105 B2, B3 | `tools/test.sh hud`, PC and phone, upright and across | Not run yet. A page with only these parts, without the game, shows no overlap at 1280 x 720, 1000 x 720, 734 x 343 and 393 x 659 |
-| FR-105 B4 | `tools/test.sh` windows, sound, phone, missions, football, play | Not run yet |
+| FR-105 B2, B3 | `tools/test.sh hud`, PC and phone, upright and across | Mac, 9d21659: task and hint overlapped once on the phone while the hint slid in. Fixed, to be run again. A page with only these parts, without the game, shows no overlap at 1280 x 720, 1000 x 720, 734 x 343 and 393 x 659 |
+| FR-105 B4 | `tools/test.sh` windows, sound, phone, missions, football, play | Mac, 9d21659: all passed except phone, the open phone covered the buttons. Fixed, phone to be run again |
 | FR-105 B5 | Review: no text or content file changed | Fulfilled |
 
-On a phone held across, the four buttons stand in two rows of two instead of three rows, because 44 px each would reach the joystick. The small line below the logo is hidden on phones, it would be unreadable.
+On a phone held across, the four buttons stand in two rows of two instead of three rows, because 44 px each would reach the joystick. The small line below the logo is hidden on phones, it would be unreadable. While the phone is in the hand, the four buttons step aside on phones. FR-127 replaces them with one menu button there.

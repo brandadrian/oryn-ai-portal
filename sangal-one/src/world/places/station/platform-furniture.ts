@@ -122,7 +122,7 @@ function hangClock(
   for (const side of [-1, 1]) {
     const at = (offset: number, y: number): [number, number, number] =>
       site.grid.position(along + side * 0.1, across + side * offset, top + y);
-    site.quad(look.materials.clockWhite, [at(0.5, -0.5), at(-0.5, -0.5), at(-0.5, 0.5), at(0.5, 0.5)]);
+    site.quad(look.materials.clockWhite, [at(-0.5, -0.5), at(0.5, -0.5), at(0.5, 0.5), at(-0.5, 0.5)]);
   }
   site.box([along, across, height], [0.16, 0.9, 0.9], 0x2b2e31);
   site.rod([x, top + 0.4, z], [x, top + 1.4, z], 0.06, DARK_METAL);

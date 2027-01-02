@@ -21,6 +21,8 @@ export interface MapScene {
   player: Point & { angle: number };
   /** The parked car, null while somebody drives */
   car: Point | null;
+  /** Where the running mission leads */
+  goal: Point | null;
 }
 
 const MIN_SCALE_FOR_HOTSPOTS = 0.45;
@@ -41,12 +43,13 @@ export class CityMap {
     this.#settings = settings;
   }
 
-  draw(canvas: HTMLCanvasElement, { player, car }: MapScene): void {
+  draw(canvas: HTMLCanvasElement, { player, car, goal }: MapScene): void {
     const context = canvas.getContext('2d');
     if (!context) return;
     this.#drawCity(context);
     this.#drawNames(context);
     if (car) drawDot(context, this.#settings.view.positionOf(car, canvas), 4.5, '#6bd8ff');
+    if (goal) this.#drawGoal(context, goal);
     this.#drawPlayer(context, player);
     this.#drawHelp(context);
   }
@@ -90,6 +93,14 @@ export class CityMap {
       write(name, view.positionOf({ x, z }, context.canvas), isLarge ? 14 : 11, '#fff');
     }
     context.shadowBlur = 0;
+  }
+
+  #drawGoal(context: CanvasRenderingContext2D, goal: Point): void {
+    const { view, enlargement } = this.#settings;
+    const at = view.positionOf(goal, context.canvas);
+    drawDot(context, at, 11 * enlargement, '#102022');
+    drawDot(context, at, 8 * enlargement, '#cafa76');
+    drawDot(context, at, 3 * enlargement, '#102022');
   }
 
   #drawPlayer(context: CanvasRenderingContext2D, player: MapScene['player']): void {

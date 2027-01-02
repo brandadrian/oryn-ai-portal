@@ -1,11 +1,7 @@
 import { TorusGeometry, type BufferGeometry } from 'three';
-import { MarketFace } from './market-face';
 import type { MarketSite } from './market-site';
-import { drawSign, type PhotoKit } from './photo-kit';
 
 const IRON = 0x4d5a5c;
-const RED = 0xc8262c;
-const PLACES = ['Marktplatz', 'Kloster', 'Bahnhof', 'Museen', 'Spisergasse'];
 const BOLLARD = 0xb3b0a6;
 
 /** Lanterns with two bells */
@@ -42,36 +38,6 @@ export function drawBellLanterns(site: MarketSite): void {
       add(cylinder, [side * 0.84, 3.42], [0.4, 0.2, 0.4], 0xfff1cf);
     }
     site.tools.addObstacle({ x, z }, 0.2);
-  }
-}
-
-/** Signposts with the names on both sides */
-export function drawSignposts(kit: PhotoKit): void {
-  const { site } = kit;
-  const { cube } = site.tools.shapes;
-  for (const [x, z, angle] of [
-    [-67.4, -176.6, 0.9],
-    [-57.2, -196.4, 0.2],
-    [18.6, -199.8, 1.8],
-  ] as const) {
-    const ground = site.tools.groundAt(x, z);
-    const [dx, dz] = [0.3 * Math.cos(angle), 0.3 * Math.sin(angle)];
-    const front = new MarketFace(site, [x - dx, z + dz, x + dx, z - dz], ground, 'bohl');
-    front.lump(cube, [0, 1.25, 0], [0.56, 2.5, 0.16], 0x2a2022);
-    for (const side of [-1, 1]) front.lump(cube, [side * 0.31, 1.3, 0], [0.07, 2.75, 0.2], RED);
-    front.lump(cube, [0, 2.64, 0], [0.62, 0.07, 0.2], RED);
-    PLACES.forEach((text, i) => {
-      const back = new MarketFace(site, [x + dx, z - dz, x - dx, z + dz], ground, 'bohl');
-      for (const face of [front, back])
-        drawSign(
-          kit,
-          face,
-          { text, color: '#ffffff', font: '56px Arial', longest: 0.5 },
-          [0, 2.25 - i * 0.26, 0.1],
-          0.19,
-        );
-    });
-    site.tools.addObstacle({ x, z }, 0.35);
   }
 }
 

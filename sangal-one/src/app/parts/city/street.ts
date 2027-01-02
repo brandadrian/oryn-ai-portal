@@ -21,6 +21,7 @@ import { plantOldTownTrees } from '../../../world/city/trees';
 import { content, measured } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
+import { drawOldTownSigns } from './signs';
 
 /** Body of all umbrellas */
 export let umbrella: BufferGeometry;
@@ -48,6 +49,7 @@ export function setup(): void {
     large: furniture.fountains,
   });
   parts.market.marketFurniture();
+  drawOldTownSigns(scene, tools);
   parts.facades.buildFacades();
   addOldTownMeshes(scene, batch, game.ground, [street, grass, abbeyPaving]);
 }

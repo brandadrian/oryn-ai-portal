@@ -1,5 +1,7 @@
 # SANGAL ONE
 
+<img src="docs/assets/images/logo.svg" alt="SANGAL ONE" width="420" />
+
 3D game in St. Gallen (summer): walk around freely, drive a car, ride the bus, visit shops, use the shop guide.
 Live at **https://sangalone.oryn.brandadrian.com**, served statically by nginx (`docker-compose.yml`). Traefik in oryn-gateway reads the labels.
 

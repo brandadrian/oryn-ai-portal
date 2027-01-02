@@ -28,7 +28,7 @@ A new look of a known shape is a picture and one line in `looks`. The build chec
 ## Use in the game
 
 ```ts
-import { gameModels } from '../models/game-models';
+import { gameModels } from '../core/game-models'; // in a part below src/app/parts/
 
 const model = await gameModels().create('man-navy'); // null: keep the former shape
 if (model) group.add(model);
@@ -40,3 +40,7 @@ Call it only when the model is needed, never during the start.
 
 Blender as a Python package, no window needed: `pip install bpy==5.3.1 numpy pillow` with Python 3.13.
 Each kind has its own script. `build_people.py` describes its call at the top.
+
+## Standard bus (FR-087)
+
+`man_bus.py` makes `bus/man.glb`, `man_bus_picture.py` its picture, both after `bus_layout.py`. Every surface takes its colour from the picture. The names of the parts are used by `src/world/vehicles/bus-model.ts`, which also gives glass, lacquer and lamps their own materials.

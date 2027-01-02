@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import mustardContent from '../../src/content/2027/mustard.json' with { type: 'json' };
 import { test, type GamePage } from './game-page';
 
-const { lines, question, stands } = mustardContent;
+const { guest, lines, question, stands } = mustardContent;
 const CHASE_ENDS_MS = 90_000;
 
 async function goToCounter(game: GamePage, stand: number): Promise<void> {
@@ -34,6 +34,14 @@ for (const [index, { name, butcher }] of stands.entries()) {
     game.expectNoErrors();
   });
 }
+
+test('Walti asks for sausages and Trudi answers', async ({ sharedGame: game }, { outputDir }) => {
+  await goToCounter(game, 0);
+  await expect(bubbleWith(game, [guest.lines.call])).toBeVisible({ timeout: 8000 });
+  await expect(bubbleWith(game, [guest.lines.reply])).toBeVisible({ timeout: 8000 });
+  await game.page.screenshot({ path: `${outputDir}/../walti.png` });
+  game.expectNoErrors();
+});
 
 test('she sells without mustard and stays at the grill', async ({ sharedGame: game }) => {
   await goToCounter(game, 0);

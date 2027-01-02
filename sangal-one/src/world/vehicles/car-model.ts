@@ -2,7 +2,6 @@
 // form far away. The shape and the names of its parts: tools/models/car.py
 import { Mesh, MeshStandardMaterial, type Object3D, type Texture } from 'three';
 
-const WHEEL_RADIUS_M = 0.33;
 const WHEEL = /^(far-)?wheel-/;
 
 const PAINT = { roughness: 0.3, metalness: 0.35 };
@@ -19,7 +18,7 @@ interface Materials {
 /** One set of materials for each picture, shared by all cars */
 const materialSets = new WeakMap<Texture, Materials>();
 
-function materialsOf(map: Texture): Materials {
+export function materialsOf(map: Texture): Materials {
   let set = materialSets.get(map);
   if (!set) {
     set = {
@@ -69,7 +68,7 @@ function part(model: Object3D, name: string): Object3D {
   return found;
 }
 
-function picture(model: Object3D): Texture {
+export function picture(model: Object3D): Texture {
   const trim = part(model, 'trim');
   const map =
     trim instanceof Mesh && trim.material instanceof MeshStandardMaterial ? trim.material.map : null;
@@ -108,6 +107,8 @@ export class CarModel {
     model.traverse((object) => {
       if (WHEEL.test(object.name)) this.#wheels.push(object);
     });
+    // Only the parked ones use this form, see parked-cars.ts
+    part(model, 'parked').visible = false;
     this.#showForm(0);
   }
 
@@ -119,7 +120,7 @@ export class CarModel {
   update({ distance, speed, seconds, hasDriver }: CarState): void {
     this.#showForm(distance);
     this.#driver.visible = hasDriver;
-    const turn = (speed * seconds) / WHEEL_RADIUS_M;
-    for (const wheel of this.#wheels) wheel.rotation.x -= turn;
+    // A wheel turns about its own middle, as high above the road as it is large
+    for (const wheel of this.#wheels) wheel.rotation.x -= (speed * seconds) / wheel.position.y;
   }
 }

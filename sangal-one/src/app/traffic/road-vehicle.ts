@@ -9,6 +9,9 @@ type BusLook = Pick<BusVehicle, 'plate' | 'number' | 'sign' | 'tails'>;
 
 /** A vehicle of the fleet with everything that traffic, buses, trains and scooters keep about it */
 export interface RoadVehicle extends TrafficVehicle, BusRiding, BusLook {
+  /** Paint and number plate of a car or van */
+  colour?: string;
+  plateNumber?: number;
   group: Object3D;
   ai: Ai | null;
   line?: BusCar['line'];

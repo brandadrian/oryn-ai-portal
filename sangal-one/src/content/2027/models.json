@@ -41,8 +41,36 @@
       "file": "assets/models/2027/bus/hess-end.glb"
     },
     {
+      "id": "car-small",
+      "file": "assets/models/2027/car/small.glb"
+    },
+    {
       "id": "car-hatch",
       "file": "assets/models/2027/car/hatch.glb"
+    },
+    {
+      "id": "car-saloon",
+      "file": "assets/models/2027/car/saloon.glb"
+    },
+    {
+      "id": "car-estate",
+      "file": "assets/models/2027/car/estate.glb"
+    },
+    {
+      "id": "car-suv",
+      "file": "assets/models/2027/car/suv.glb"
+    },
+    {
+      "id": "car-van",
+      "file": "assets/models/2027/car/van.glb"
+    },
+    {
+      "id": "car-box-van",
+      "file": "assets/models/2027/car/box-van.glb"
+    },
+    {
+      "id": "car-lorry",
+      "file": "assets/models/2027/car/lorry.glb"
     }
   ],
   "looks": [
@@ -117,9 +145,44 @@
       "picture": "assets/models/2027/bus/hess-end.webp"
     },
     {
+      "id": "car-small",
+      "model": "car-small",
+      "picture": "assets/models/2027/car/car.webp"
+    },
+    {
       "id": "car-hatch",
       "model": "car-hatch",
-      "picture": "assets/models/2027/car/hatch.webp"
+      "picture": "assets/models/2027/car/car.webp"
+    },
+    {
+      "id": "car-saloon",
+      "model": "car-saloon",
+      "picture": "assets/models/2027/car/car.webp"
+    },
+    {
+      "id": "car-estate",
+      "model": "car-estate",
+      "picture": "assets/models/2027/car/car.webp"
+    },
+    {
+      "id": "car-suv",
+      "model": "car-suv",
+      "picture": "assets/models/2027/car/car.webp"
+    },
+    {
+      "id": "car-van",
+      "model": "car-van",
+      "picture": "assets/models/2027/car/car.webp"
+    },
+    {
+      "id": "car-box-van",
+      "model": "car-box-van",
+      "picture": "assets/models/2027/car/car.webp"
+    },
+    {
+      "id": "car-lorry",
+      "model": "car-lorry",
+      "picture": "assets/models/2027/car/car.webp"
     }
   ]
 }

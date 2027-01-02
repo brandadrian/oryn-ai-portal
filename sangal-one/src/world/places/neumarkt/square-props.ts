@@ -1,22 +1,14 @@
 import type { BodyCollector } from '../../building-kit/body-collector';
 import { colorNumber } from '../../building-kit/wall-frame';
-import {
-  CONCRETE,
-  YELLOW,
-  addCube,
-  createPlate,
-  drawStandingText,
-  type DrawProp,
-  type Prop,
-  type PropSite,
-} from './prop-site';
+import type { Position } from '../../../shared/geometry';
+import { sharedLiveBoard } from '../../transit/live-board';
+import { CONCRETE, YELLOW, addCube, createPlate, drawStandingText, type DrawProp } from './prop-site';
 
 /** Texts of the things on the square */
 export interface PropLabels {
   posterColumn: string;
   letterBox: string;
   parkingGarage: string;
-  departures: string;
 }
 
 const POSTER_COLORS = ['#d9d3c4', '#b8433a', '#2f5f86', '#e0b84a', '#4b4e52', '#7fa39a'];
@@ -101,47 +93,30 @@ export const stele: DrawProp = (body, prop, site) => {
   return 0.5;
 };
 
-function drawStopBoards(site: PropSite, prop: Prop, departures: string): void {
-  const board = site.sheet.addText({
-    text: departures,
-    color: '#15181a',
-    textColor: '#f2b53c',
-    font: 'sans',
-    width: 1.2,
-    height: 0.66,
-  });
-  const name = site.sheet.addText({
-    text: prop.text ?? '',
-    color: '#b51f2a',
-    textColor: '#ffffff',
-    font: 'sans',
-    width: 1.2,
-    height: 0.18,
-  });
-  const shifted = { ...prop, x: prop.x + 0.75 * Math.cos(prop.turn), z: prop.z - 0.75 * Math.sin(prop.turn) };
-  drawStandingText(site, shifted, board, [
-    2.75 + site.groundAt(prop.x, prop.z) - site.groundAt(shifted.x, shifted.z),
-    1.2,
-    0.66,
-    0.085,
-  ]);
-  drawStandingText(site, shifted, name, [
-    2.32 + site.groundAt(prop.x, prop.z) - site.groundAt(shifted.x, shifted.z),
-    1.2,
-    0.18,
-    0.085,
-  ]);
-}
+const STOP_BOARD = { width: 1.24, height: 0.62, middle: 2.75, beside: 0.75 } as const;
 
-export const stopPost =
-  (labels: PropLabels): DrawProp =>
-  (body, prop, site) => {
-    addCube(body, colorNumber('#7d8285'), [0, 1.6, 0], [0.2, 3.2, 0.14]);
-    addCube(body, colorNumber('#15181a'), [0.75, 2.75, 0], [1.3, 0.75, 0.16]);
-    addCube(body, colorNumber('#b51f2a'), [0.75, 2.32, 0], [1.3, 0.2, 0.16]);
-    drawStopBoards(site, prop, labels.departures);
-    return 0.2;
-  };
+/** Post of a bus stop with a board of its departures, readable from both sides */
+export const stopPost: DrawProp = (body, prop, site) => {
+  const { width, height, middle, beside } = STOP_BOARD;
+  addCube(body, colorNumber('#7d8285'), [0, 1.6, 0], [0.2, 3.2, 0.14]);
+  addCube(body, colorNumber('#15181a'), [beside, middle, 0], [width + 0.06, height + 0.06, 0.16]);
+  const name = prop.text ?? '';
+  const { material } = sharedLiveBoard(name, { bus: name, kerbs: [[prop.x, prop.z]] });
+  const level = site.groundAt(prop.x, prop.z) + middle;
+  for (const side of [-1, 1]) {
+    const at = (right: number, up: number): Position => {
+      const along = beside + side * right * width;
+      const out = side * 0.085;
+      return [
+        prop.x + along * Math.cos(prop.turn) + out * Math.sin(prop.turn),
+        level + up * height,
+        prop.z - along * Math.sin(prop.turn) + out * Math.cos(prop.turn),
+      ];
+    };
+    site.batch.quad(material, [at(-0.5, -0.5), at(0.5, -0.5), at(0.5, 0.5), at(-0.5, 0.5)]);
+  }
+  return 0.2;
+};
 
 const SHEET_TALL = createPlate([
   [-0.5, 0],

@@ -1,5 +1,5 @@
 import type { Position } from '../../../shared/geometry';
-import { drawBusRoof } from './bus-roof';
+import { drawBusRoof, type BusRoofLine } from './bus-roof';
 import { drawFountain } from './fountain';
 import { drawRailCar } from './rail-car';
 import type { DrawStationPart, StationLook } from './station-look';
@@ -23,6 +23,29 @@ const TREES: Place[] = [
   [46, -50],
   [24, -58],
   [34, -60],
+];
+/** The four roofs, each with the kerbs of the bus lines that stop there */
+const BUS_ROOFS: readonly BusRoofLine[] = [
+  {
+    from: -29,
+    to: 3.6,
+    across: -23,
+    kerbs: [
+      [-526, 173],
+      [-505, 142],
+    ],
+  },
+  {
+    from: 25.4,
+    to: 52,
+    across: -23,
+    kerbs: [
+      [-483, 123],
+      [-469, 101],
+    ],
+  },
+  { from: -19, to: 2.6, across: -37.6, side: -1, kerbs: [[-491, 152]] },
+  { from: 27, to: 53, across: -38.4, side: -1, kerbs: [[-456, 114]] },
 ];
 const BUSES: Place[] = [
   [-24, -28.7],
@@ -121,10 +144,7 @@ function drawBuses(site: StationSite, look: StationLook): void {
 
 /** Station square: bus stops, trolley wires, guide lines, steles, buses and the textile fountain */
 export const drawSquare: DrawStationPart = (site, look) => {
-  drawBusRoof(site, look, { from: -29, to: 3.6, across: -23 });
-  drawBusRoof(site, look, { from: 25.4, to: 52, across: -23 });
-  drawBusRoof(site, look, { from: -19, to: 2.6, across: -37.6, side: -1 });
-  drawBusRoof(site, look, { from: 27, to: 53, across: -38.4, side: -1 });
+  for (const roof of BUS_ROOFS) drawBusRoof(site, look, roof);
   drawMasts(site);
   drawWires(site);
   drawGuideLines(site);

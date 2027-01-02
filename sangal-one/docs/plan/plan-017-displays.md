@@ -9,6 +9,18 @@ Status: **In progress**. [FR-105](../software-requirements-specification.md#prop
 | FR-105 B | **3** One style for map, tasks, hints and buttons | Sonnet | – | Waits until phone, loading screen and start texts are in plan-005 |
 | FR-105 C | **4** Posters | Sonnet | Poster texts, checked | Planned |
 
+## More stops, part A
+
+The plain orange displays under the four bus roofs at the station are now live boards. Each roof lists only the lines of its own kerbs (`kerbs` in `square.ts`). The boards with fixed texts at Poststrasse and at both Bleicheli stops are live too. A line that ends at a stop is not listed there. A bus that one board near the player lists is not taken away for another one.
+
+| Test | How | Result |
+|---|---|---|
+| FR-105 A2, kerbs | Unit tests `departures` | Passed |
+| FR-105 A1, A5 look | Pictures at the station and at Poststrasse, software rendering | Boards show lines, destinations and minutes of their kerb |
+| A listed bus arrives, phone, frame rate | Groups `transit`, `pictures`, `traffic`, `speed`, `memory` on the Mac and the PC | Not tested yet |
+
+Boards that stay fixed: those of the SBB at the platforms, in the arrival hall and in the underpasses, because those trains do not run.
+
 ## Found while planning
 
 The only trains that run in the game are those of the Appenzeller Bahn. The SBB, Thurbo and SOB trains at the station stand still, so their boards have no real trains to show. They keep the fixed times until Adrian decides otherwise.

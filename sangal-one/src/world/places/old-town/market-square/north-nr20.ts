@@ -1,6 +1,7 @@
 import { CircleGeometry } from 'three';
 import { addMesh } from '../../../rendering/meshes';
 import { drawNarrowArch } from './north-arches';
+import { finishFront } from './front-finish';
 import { PhotoFront } from './photo-front';
 import { ARIAL, type PhotoKit } from './photo-kit';
 import { drawAwning, drawGable } from './photo-trim';
@@ -66,6 +67,7 @@ function drawStreetClock(front: PhotoFront): void {
 /** Nr. 20: narrow corner house with a balcony, Frischknecht */
 export function drawNr20(kit: PhotoKit): void {
   const front = new PhotoFront(kit, {
+    look: 'nr20',
     line: [-150.5, -178.1, -144.6, -181.1],
     base: -0.5,
     eave: 16.6,
@@ -74,4 +76,5 @@ export function drawNr20(kit: PhotoKit): void {
   drawUpperFloors(front);
   drawShopsAndRoof(front);
   drawStreetClock(front);
+  finishFront(front);
 }

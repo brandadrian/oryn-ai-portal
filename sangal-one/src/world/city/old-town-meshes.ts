@@ -26,6 +26,6 @@ export function addOldTownMeshes(
     const geometry = createGeometry({ position, uv });
     geometry.computeVertexNormals();
     const mesh = addMesh(scene, geometry, material);
-    if (isFlat) mesh.castShadow = false;
+    if (isFlat || material.userData.isOverlay) mesh.castShadow = false;
   }
 }

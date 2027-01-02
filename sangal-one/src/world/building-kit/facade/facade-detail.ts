@@ -18,7 +18,7 @@ interface Cell extends Point {
   kind: string;
 }
 
-const NEAR_KINDS = ['frame', 'sash', 'shutter'];
+const NEAR_KINDS = ['frame', 'sash', 'shutter', 'flowerBox'];
 const FAR_KINDS = ['frameFar', 'shutterFar'];
 const HOOD_KINDS = ['hood', 'trim'];
 const GLASS_KINDS = ['pane', 'curtain'];

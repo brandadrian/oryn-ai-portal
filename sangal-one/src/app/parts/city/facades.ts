@@ -31,6 +31,10 @@ export function facadeDetail(): void {
 
 export function setup(): void {
   const { signs, trades } = content.oldTownShops;
-  cityKit = new BuildingKit(parts.renderer.rand, { signs, trades, kinds: measured.names.kinds });
+  const shops = { signs, trades, kinds: measured.names.kinds };
+  cityKit = new BuildingKit(parts.renderer.rand, shops, {
+    hasLargePictures: parts.levels.DETAIL.big,
+    cityLook: content.facades.city,
+  });
   detail = new FacadeDetail(parts.levels.DETAIL);
 }

@@ -13,6 +13,7 @@ import { dreiweieren } from './dreiweieren';
 import { espenmoos } from './espenmoos';
 import { football } from './football';
 import { graben } from './graben';
+import { facades } from './facades';
 import { grabenhalle } from './grabenhalle';
 import { hotspots } from './hotspots';
 import { landmarks } from './landmarks';
@@ -81,6 +82,7 @@ export const schemas = {
   daylight,
   dreiweieren,
   espenmoos,
+  facades,
   football,
   graben,
   grabenhalle,

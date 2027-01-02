@@ -15,6 +15,7 @@ import {
 import { CORNER_PIECE_M, createSite, drawWall, type FacadeSite, type FacadeWall } from './facade-site';
 import { drawOriel } from './oriel';
 import { drawShopFront } from './shop-window';
+import { drawWeathering } from './weathering';
 import { divideIntoColumns, drawFloorWindow, drawWindow, type Columns } from './windows';
 
 const LOWEST_CORNER_M = 6;
@@ -46,6 +47,7 @@ export function drawFacade(kit: BuildingKit, batch: CityBatch, wall: FacadeWall,
   if (wall.isMain && style.plate) drawPlate(site, style.plate);
   if (site.hasShop) drawShopFront(site);
   else if (!wall.isRaised) drawHomeFloor(site, columns);
+  drawWeathering(site);
 }
 
 function drawMural({ frame, kit, ground, height }: FacadeSite): void {

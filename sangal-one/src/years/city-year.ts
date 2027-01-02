@@ -16,6 +16,7 @@ import type { StadiumContent } from '../content/schemas/stadium';
 import type { RadioContent } from '../content/schemas/radio';
 import type { CentreContent } from '../content/schemas/centre';
 import type { FootballContent } from '../content/schemas/football';
+import type { FacadesContent } from '../content/schemas/facades';
 import type { GrabenhalleContent } from '../content/schemas/grabenhalle';
 import type { LoungeContent } from '../content/schemas/lounge';
 import type { BridgesContent } from '../content/schemas/bridges';
@@ -119,6 +120,8 @@ export interface YearContent {
   westLanes?: OldTownHousesContent;
   eastLanes?: OldTownHousesContent;
   marketSquare?: OldTownHousesContent;
+  /** Plaster, stains, shutters, flower boxes and lit windows of fronts drawn by hand */
+  facades?: FacadesContent;
   phone?: PhoneContent;
   posters?: PostersContent;
   missions?: MissionsContent;

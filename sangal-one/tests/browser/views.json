@@ -1,6 +1,8 @@
 [
   { "name": "marktplatz", "x": -151, "z": -153, "angle": 1.06, "pitch": 0.05 },
   { "name": "rondelle", "x": -94, "z": -180, "angle": 1.65, "pitch": 0.02 },
+  { "name": "marktplatz fassaden", "x": -120.5, "z": -186.5, "angle": -0.62, "pitch": 0.3 },
+  { "name": "marktplatz fassaden schräg", "x": -105.9, "z": -201.7, "angle": -1.85, "pitch": 0.2 },
   { "name": "bohl", "x": 10, "z": -195, "angle": -1.2, "pitch": -0.02 },
   { "name": "multergasse", "x": -100, "z": 12, "angle": -3, "pitch": 0 },
   { "name": "neumarkt", "x": -474, "z": 311, "angle": 1.5, "pitch": 0 },

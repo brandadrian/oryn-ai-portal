@@ -1,5 +1,6 @@
 import { ExtrudeGeometry, PlaneGeometry, ShapeGeometry, type BufferGeometry, type Material } from 'three';
 import type { FacadeMaterials } from './facade-materials';
+import { createFlowerBox } from './flower-box';
 import {
   createArch,
   createArchHole,
@@ -28,6 +29,7 @@ type StandardPart =
   | 'shutter'
   | 'shutterFar'
   | 'hood'
+  | 'flowerBox'
   | 'bell'
   | 'hip'
   | 'pane'
@@ -97,6 +99,7 @@ export function createPartCatalog({ painted, plain, pane, curtain }: FacadeMater
     frameFar: [createBoxes(FRAME_FAR), painted],
     shutterFar: [createBoxes([[0, 0, 0, 1, 1, 0.02, 0xf0f0f0, true]]), painted],
     hood: [createBoxes(HOOD), painted],
+    flowerBox: [createFlowerBox(), painted],
     bell: [createOrielRoof(BELL_ROOF), plain],
     hip: [createOrielRoof(HIP_ROOF), plain],
     pane: [new PlaneGeometry(1, 1), pane],

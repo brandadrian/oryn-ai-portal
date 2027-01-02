@@ -1,4 +1,5 @@
 import { Color } from 'three';
+import type { Opening } from '../../../../domain/city/front-openings';
 import type { PhotoFront, Pixels } from './photo-front';
 
 export interface WindowLook {
@@ -12,13 +13,6 @@ export interface WindowLook {
   hood?: number;
   /** Box with geraniums below */
   flowers?: boolean;
-}
-
-interface Opening {
-  along: number;
-  up: number;
-  width: number;
-  height: number;
 }
 
 function drawBars(
@@ -40,6 +34,21 @@ function drawBars(
       inner ? 'trim' : 'part',
     );
   }
+}
+
+/** Some windows of a front with a look of its own have light behind them instead. */
+function drawGlass(
+  front: PhotoFront,
+  [along, up, out]: readonly [number, number, number],
+  [width, height]: readonly [number, number],
+  [kind, tint]: readonly [string, number],
+): void {
+  if (!front.isNextLit()) {
+    front.part([along, up, out], [width, height, 1], tint, 0, kind);
+    return;
+  }
+  const { lit } = front.kit.site.tools.kit.materials;
+  front.face.quad(lit, [along - width / 2, along + width / 2], [up - height / 2, up + height / 2], out);
 }
 
 function drawFittings(
@@ -82,6 +91,8 @@ export function drawWindows(
 ): void {
   const { bars = -1, sash = 0xffffff, out = 0.03, glass = 0xdfe6ea } = look;
   const { random } = front.kit;
+  const row: Opening[] = [];
+  front.rows.push(row);
   for (const centre of centres) {
     const opening = {
       along: front.across(centre),
@@ -89,11 +100,12 @@ export function drawWindows(
       width: widthPx * front.scale[0],
       height: (bottom - top) * front.scale[1],
     };
+    row.push(opening);
     const { along, up, width, height } = opening;
     const shade = 0.8 + random() * 0.2;
     const tint = new Color(glass).multiplyScalar(shade).getHex();
     const isDrawn = random() < 0.45 && bars < 0;
-    front.part([along, up, out], [width, height, 1], tint, 0, isDrawn ? 'curtain' : 'pane');
+    drawGlass(front, [along, up, out], [width, height], [isDrawn ? 'curtain' : 'pane', tint]);
     if (bars < 0)
       for (const [kind, frameColor] of [
         ['frame', color],

@@ -170,6 +170,33 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 
 Nothing here is built before Adrian has confirmed it. Each one has its own status.
 
+### <a id="proposed-fr-089"></a>FR-089 Nicer details with pictures and models
+
+Status: **Proposed** on 2 January 2027. Order of work in [plan-010](plan/plan-010-models-and-pictures.md), decision in [ADR 0021](adr/0021-models-with-picture-textures.md).
+
+Why: buses, people and other details should look better and be easy to add. Today they are made of plain coloured shapes in the program. The detail comes mainly from pictures. What buses and trains must look like is in FR-087 and FR-088 ([pull request 39](https://github.com/brandadrian/oryn-ai-portal/pull/39)), the figures are described in [pull request 32](https://github.com/brandadrian/oryn-ai-portal/pull/32). This requirement only says how they are built in.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | A vehicle or figure can be a model file (shape) with one picture file (paint, lettering, clothes), named by one entry in the content of its year. A new look of a known shape is only a new picture and an entry, no program code ([NFR-014](#nfr-014)). | A second bus look is added without program code |
+| 2 | A guide says how to add one, with the template of the picture, the allowed sizes and one example. The content check names a missing file or a wrong value. | Content check with a broken entry |
+| 3 | Glass and paint reflect the sky, shadows are soft and colours keep their contrast, on the levels good and medium. | Pictures of the same six places before and after, Adrian compares |
+| 4 | People near the player have joints and walk smoothly, with differences in clothes, hair and height. Far away the simple figure stays. | Picture, Adrian plays |
+| 5 | Until a model is loaded, or if it is missing, the present shape is shown. The start is not slower ([NFR-003](#nfr-003)) and all model and picture files together are at most 8 MB. | Browser test with a removed file, size of the folder |
+| 6 | Each quality level has its own values: picture size, number of detailed figures and vehicles, reflections. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
+| 7 | Every picture and model is an own photo, self-made or CC0, and listed with its source. No recognisable face or real number plate. Logos only as drawn by the game. | Review of the change against the list ([NFR-005](#nfr-005)) |
+| 8 | Models and pictures belong to one year. 2027 never uses a file of 1910 and the other way round ([NFR-013](#nfr-013)). | Test of the years |
+
+Not part of this: gameplay, map, traffic rules, missions, and photos on the fronts of houses.
+
+### Open questions for FR-089
+
+| # | Question | Proposal |
+|---:|---|---|
+| 1 | Does «mainly with pictures» mean: simple clean shapes, with the details painted on them as pictures? | Yes. Shape stays real where pictures cannot do it: outline, glass, interior, wheels, collectors, arms and legs |
+| 2 | Where do the pictures come from? | Own photos of Adrian for the buses, painted by a script where no photo exists, CC0 for people |
+| 3 | Should the first sample be the MAN standard bus with the new light? | Yes, one bus first, everything else only after Adrian likes it |
+
 ### <a id="proposed-fr-069"></a>FR-069 Phone always in sight
 
 Status: **Confirmed** by Adrian on 2 January 2027.

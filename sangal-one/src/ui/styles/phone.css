@@ -373,12 +373,6 @@ html.touch #phoneTrigger.taken-out {
   html.touch #phoneTrigger .icon {
     height: 30px;
   }
-  html.touch:has(#phoneTrigger) :is(#guideTrigger, #soundTrigger, #infoTrigger) {
-    right: calc(62px + env(safe-area-inset-right));
-  }
-  html.touch:has(#phoneTrigger) #settingsTrigger {
-    right: calc(104px + env(safe-area-inset-right));
-  }
   /* While the phone is out, the sentence of a mission and a question in the middle wait */
   html.touch:has(#phone.open) :is(#mission, .questionButtons) {
     visibility: hidden;

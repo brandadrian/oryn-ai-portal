@@ -1,3 +1,4 @@
+import { showKeyLabel } from '../key-label';
 import type { HotspotsContent } from '../../content/schemas/hotspots';
 import type { MenusContent } from '../../content/schemas/menus';
 import type { Spot } from '../../domain/search/place-search';
@@ -38,7 +39,7 @@ export class GuideWindow {
       this.#note,
       ...this.#lists,
     );
-    trigger.textContent = host.hasKeyboard ? `${title}\u3000${SHORTCUT}` : title;
+    showKeyLabel(trigger, title, host.hasKeyboard ? SHORTCUT : '');
     document.body.append(dialog, trigger);
   }
 

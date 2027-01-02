@@ -1,11 +1,14 @@
 import type { Material } from 'three';
 import type { Position } from '../../../shared/geometry';
+import { drawPortalDoor, drawWallLantern } from './portal-door';
 import type { StationLook } from './station-look';
 import type { StationSite } from './station-site';
 import { WallPlane, type StationWall } from './wall-plane';
 
 export const STONE = 0xc2b9a6;
 const LIGHT_STONE = 0xb5a88c;
+/** Depth of the windows of the station building */
+export const REVEAL = 0.2;
 const AXES = 6;
 const STEPS = 16;
 
@@ -40,13 +43,18 @@ function drawWindows(plane: WallPlane, look: StationLook, out: number): void {
   });
   for (const along of [-0.82, 0.82])
     plane.window({ along, y: 16.7, width: 1.15, height: 1.95 }, STONE, { bars: 2, rows: 3, out });
-  // Portal with a canopy
-  plane.quad(look.materials.oak, [-1, 1], [0.3, 3.3], out + 0.14);
+  drawPortal(plane, look, out);
+}
+
+/** Door between two pillars, below a canopy, with a lantern on each side */
+function drawPortal(plane: WallPlane, look: StationLook, out: number): void {
+  drawPortalDoor(plane, look, { along: 0, bottom: 0.3, width: 1.86, height: 3, out: out + 0.15 });
+  for (const side of [-1, 1]) drawWallLantern(plane, [side * 1.35, 2.6, out + 0.62]);
   for (const side of [-1, 1]) {
-    plane.add('part', [side * 1.35, 1.9, out + 0.15], [0.6, 3.6, 0.35], STONE);
+    plane.add('part', [side * 1.35, 1.9, out + 0.25], [0.6, 3.6, 0.75], STONE);
     plane.add('part', [side * 1.5, 3.8, out + 0.55], [0.3, 0.6, 1.1], STONE);
   }
-  plane.add('part', [0, 3.6, out + 0.12], [2.2, 0.5, 0.3], STONE);
+  plane.add('part', [0, 3.62, out + 0.25], [2.2, 0.5, 0.7], STONE);
   plane.add('stBox', [0, 4.25, out + 0.8], [3.9, 0.26, 1.7], 0x6f685c);
   plane.add('stBox', [0, 4.45, out + 0.7], [3.3, 0.16, 1.4], 0x7c7568);
   for (let step = 0; step < 3; step++)
@@ -93,7 +101,7 @@ export function drawAxes(site: StationSite, look: StationLook, walls: readonly S
   for (let i = 0; i < AXES; i++) {
     const [toX = 0, toZ = 0] = COLUMNS[i] ?? [];
     const [x = 0, z = 0] = COLUMNS[i + 1] ?? [];
-    const plane = new WallPlane(site, [x, z, toX, toZ], walls);
+    const plane = new WallPlane(site, [x, z, toX, toZ], walls, REVEAL);
     const out = plane.depth(0, 8, 2.6) + 0.03;
     drawWindows(plane, look, out);
     followWall(plane, i, out, path);

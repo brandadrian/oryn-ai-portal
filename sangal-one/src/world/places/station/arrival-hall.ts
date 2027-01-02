@@ -1,6 +1,9 @@
+import type { Material } from 'three';
 import type { Position } from '../../../shared/geometry';
+import { drawRaisedLetters } from './raised-letters';
 import type { DrawStationPart } from './station-look';
 import type { StationSite } from './station-site';
+import { WallPlane } from './wall-plane';
 
 // Glass cube above the main stairs: along from, along to, across from, across to, floor and roof height
 const ALONG_FROM = 3.3;
@@ -9,6 +12,13 @@ const ACROSS_FROM = -7.6;
 const ACROSS_TO = 12.6;
 const FLOOR = 4;
 const ROOF = 14;
+/** Panels of milky glass: size, joint and how far foot and top stand out. The marks of the clock fit into them. */
+const PANEL = { width: 1.93, rows: 5, joint: 0.03, foot: 0.24, top: 0.1, thick: 0.03 };
+/** Panels in front of which the clock stands, from the left and from below */
+const CLOCK = { column: 2, row: 1, columns: 6, rows: 3, out: 0.3 };
+const STEEL = 0x72898a;
+const CLAMP = 0xd5dddd;
+const OPERATOR_RED = 0xd3222a;
 const SLAB_LIGHT = 0xb9c2c2;
 const SLAB_DARK = 0x3b4043;
 
@@ -24,24 +34,58 @@ const SUPPORTS: [number, number][] = [
 const at = (site: StationSite, along: number, across: number, y: number): Position =>
   site.grid.position(along, across, y);
 
-/** Frosted glass walls, the ceiling and the floor slabs */
-function drawCube(site: StationSite, glass: Parameters<StationSite['quad']>[0], ceiling: typeof glass): void {
+/** Sides of the cube from left to right as seen from outside: along and across of both edges */
+const SIDES = [
+  [ALONG_FROM, ACROSS_FROM, ALONG_TO, ACROSS_FROM],
+  [ALONG_TO, ACROSS_FROM, ALONG_TO, ACROSS_TO],
+  [ALONG_TO, ACROSS_TO, ALONG_FROM, ACROSS_TO],
+  [ALONG_FROM, ACROSS_TO, ALONG_FROM, ACROSS_FROM],
+] as const;
+
+function planeOfSide(site: StationSite, [from, fromAcross, to, toAcross]: (typeof SIDES)[number]): WallPlane {
+  return new WallPlane(site, [...site.grid.spot(from, fromAcross), ...site.grid.spot(to, toAcross)]);
+}
+
+/** Panels of one side. Each one leans out at its foot over the one below, the joints are open. */
+function drawPanels(plane: WallPlane, glass: Material): void {
+  const columns = Math.round(plane.length / PANEL.width);
+  const [width, height] = [plane.length / columns, (ROOF - FLOOR) / PANEL.rows];
+  for (let column = 0; column < columns; column++)
+    for (let row = 0; row < PANEL.rows; row++) {
+      const left = column * width - plane.length / 2 + PANEL.joint / 2;
+      const right = left + width - PANEL.joint;
+      const foot = FLOOR + row * height - 0.04;
+      const top = foot + height;
+      const edge = (out: number): [Position, Position] => [
+        plane.at(left, foot, out),
+        plane.at(right, foot, out),
+      ];
+      const [footLeft, footRight] = edge(PANEL.foot);
+      const [backLeft, backRight] = edge(PANEL.foot - PANEL.thick);
+      plane.site.quad(glass, [
+        footLeft,
+        footRight,
+        plane.at(right, top, PANEL.top),
+        plane.at(left, top, PANEL.top),
+      ]);
+      plane.site.quad(glass, [backLeft, backRight, footRight, footLeft], 1, 0.02);
+      plane.site.later(() => {
+        for (const along of [left + 0.25, right - 0.25])
+          plane.add('trim', [along, foot + 0.05, PANEL.foot - 0.01], [0.09, 0.12, 0.07], CLAMP);
+      });
+    }
+}
+
+/** Panels of milky glass in front of a frame of steel, and the floor slabs */
+function drawCube(site: StationSite, glass: Material): void {
   const [s0, s1, n0, n1, lo, hi] = [ALONG_FROM, ALONG_TO, ACROSS_FROM, ACROSS_TO, FLOOR, ROOF];
-  const point = (along: number, across: number, y: number): Position => at(site, along, across, y);
-  site.quad(glass, [point(s0, n0, lo), point(s1, n0, lo), point(s1, n0, hi), point(s0, n0, hi)], 10, 6);
-  site.quad(glass, [point(s1, n0, lo), point(s1, n1, lo), point(s1, n1, hi), point(s1, n0, hi)], 7, 6);
-  site.quad(glass, [point(s1, n1, lo), point(s0, n1, lo), point(s0, n1, hi), point(s1, n1, hi)], 10, 6);
-  site.quad(glass, [point(s0, n1, lo), point(s0, n0, lo), point(s0, n0, hi), point(s0, n1, hi)], 7, 6);
-  site.quad(
-    ceiling,
-    [point(s0, n0, hi - 0.3), point(s1, n0, hi - 0.3), point(s1, n1, hi - 0.3), point(s0, n1, hi - 0.3)],
-    9,
-    6,
-  );
+  for (const side of SIDES) drawPanels(planeOfSide(site, side), glass);
   const [x, z] = site.grid.spot((s0 + s1) / 2, (n0 + n1) / 2);
   const slab = (y: number, height: number, extra: number, color: number): void => {
     site.part('stBox', [x, y, z], [s1 - s0 + extra, height, n1 - n0 + extra], site.grid.turn, color);
   };
+  slab((lo + hi) / 2, hi - lo, 0, STEEL);
+  slab(hi + 0.03, 0.06, 0.3, SLAB_LIGHT);
   slab(lo - 0.3, 0.5, 0.5, SLAB_LIGHT);
   slab(lo - 0.75, 0.45, -0.6, SLAB_DARK);
 }
@@ -49,21 +93,31 @@ function drawCube(site: StationSite, glass: Parameters<StationSite['quad']>[0], 
 /** Binary clock on the front, name of the station on the roof with its two posts */
 function drawFront(site: StationSite, look: Parameters<DrawStationPart>[1]): void {
   const { binaryClock, stationName } = look.materials;
-  const [s0, n0, lo, hi] = [ALONG_FROM, ACROSS_FROM, FLOOR, ROOF];
+  const [n0, hi] = [ACROSS_FROM, ROOF];
   const middle = (ALONG_FROM + ALONG_TO) / 2;
-  site.quad(binaryClock.material, [
-    at(site, s0 + 4.6, n0 - 0.06, lo + 2.25),
-    at(site, s0 + 16.1, n0 - 0.06, lo + 2.25),
-    at(site, s0 + 16.1, n0 - 0.06, lo + 7.9),
-    at(site, s0 + 4.6, n0 - 0.06, lo + 7.9),
-  ]);
+  const front = planeOfSide(site, SIDES[0]);
+  const width = front.length / Math.round(front.length / PANEL.width);
+  const height = (ROOF - FLOOR) / PANEL.rows;
+  const left = CLOCK.column * width - front.length / 2;
+  const foot = FLOOR + CLOCK.row * height;
+  front.quad(
+    binaryClock.material,
+    [left, left + CLOCK.columns * width],
+    [foot, foot + CLOCK.rows * height],
+    CLOCK.out,
+  );
+  front.add('part', [-3.2, hi + 0.75, -0.25], [5.1, 0.9, 0.1], OPERATOR_RED);
+  drawRaisedLetters(front, look.place.labels.operator, [-3.2, hi + 0.75, -0.18], {
+    height: 0.5,
+    color: 0xffffff,
+  });
   site.quad(stationName, [
     at(site, middle + 1, n0 + 0.2, hi + 0.3),
     at(site, middle + 6.1, n0 + 0.2, hi + 0.3),
     at(site, middle + 6.1, n0 + 0.2, hi + 1.2),
     at(site, middle + 1, n0 + 0.2, hi + 1.2),
   ]);
-  for (const along of [1.4, 5.7])
+  for (const along of [-5.2, -1.2, 1.4, 5.7])
     site.part(
       'stBox',
       at(site, middle + along, n0 + 0.4, hi + 0.4),
@@ -122,7 +176,7 @@ function drawFurniture(site: StationSite, look: Parameters<DrawStationPart>[1]):
 
 /** Arrival hall: cube of frosted glass above the main stairs, with the binary clock */
 export const drawArrivalHall: DrawStationPart = (site, look) => {
-  drawCube(site, look.materials.frostedGlass, look.materials.flatGrey);
+  drawCube(site, look.materials.frostedGlass);
   drawFront(site, look);
   drawBelow(site);
   drawFurniture(site, look);

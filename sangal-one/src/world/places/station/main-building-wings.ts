@@ -1,5 +1,8 @@
 import { dressWall, type DressLook } from './dress';
-import { STONE } from './main-building-axes';
+import { REVEAL, STONE } from './main-building-axes';
+import { drawPortalDoor, drawWallLantern } from './portal-door';
+import { drawRaisedLetters } from './raised-letters';
+import { drawRoughStones, type FreeSpan } from './rough-stones';
 import type { StationLook } from './station-look';
 import type { StationSite } from './station-site';
 import { WallPlane, type StationWall } from './wall-plane';
@@ -10,7 +13,19 @@ const CORNERS: [number, number, number, number, number][] = [
   [-554.4, 165, -548.3, 160.8, 1],
 ];
 
-const LOOK: DressLook = { axis: 4.2, groundFloor: 5, floor: 4.3, windowWidth: 1.15, group: 2, stone: STONE };
+const ROUGH_STONE = 0xada38f;
+const LETTERS = { height: 0.5, color: 0x33363a };
+const LOOK: DressLook = {
+  axis: 4.2,
+  groundFloor: 5,
+  floor: 4.3,
+  windowWidth: 1.15,
+  group: 2,
+  stone: STONE,
+  plinth: ROUGH_STONE,
+  reveal: REVEAL,
+  hasRoughFoot: true,
+};
 
 function drawCornerWindows(plane: WallPlane, out: number): void {
   plane.window({ along: 0, y: 7.3, width: 2.5, height: 6.8 }, STONE, { bars: 5, rows: 10, out });
@@ -24,7 +39,7 @@ function drawCornerWindows(plane: WallPlane, out: number): void {
 export function drawCorners(site: StationSite, look: StationLook, walls: readonly StationWall[]): void {
   const { ashlar, clockWhite, stationName } = look.materials;
   for (const [x, z, toX, toZ, side] of CORNERS) {
-    const plane = new WallPlane(site, [x, z, toX, toZ], walls);
+    const plane = new WallPlane(site, [x, z, toX, toZ], walls, REVEAL);
     const out = plane.depth(0, 8, 3) + 0.03;
     const length = plane.length;
     drawCornerWindows(plane, out);
@@ -34,7 +49,9 @@ export function drawCorners(site: StationSite, look: StationLook, walls: readonl
     plane.add('part', [0, 4.1, out + 0.1], [length, 0.3, 0.3], STONE);
     plane.add('part', [0, 0.9, out + 0.1], [length, 2.8, 0.3], 0xaca18a);
     plane.quad(ashlar, [-length / 2, length / 2], [-0.5, 2.3], out + 0.262, [1.6, 0.9]);
-    plane.add('part', [0, 2.35, out + 0.14], [length + 0.2, 0.22, 0.4], STONE);
+    drawRoughStones(plane, { bottom: -0.3, top: 2.2, rows: 5, color: ROUGH_STONE, out: out + 0.25 });
+    drawRaisedLetters(plane, look.place.labels.operator, [0, 3.2, out + 0.1], LETTERS);
+    plane.add('part', [0, 2.35, out + 0.2], [length + 0.2, 0.22, 0.56], STONE);
     const along = side * 3.1;
     const clockOut = plane.depth(along, 11) + 0.7;
     plane.quad(clockWhite, [along - 0.85, along + 0.85], [10.1, 11.8], clockOut);
@@ -65,8 +82,11 @@ function drawColonnadeBays(plane: WallPlane, look: StationLook, [bays, step]: [n
   for (let i = 0; i < bays; i++) {
     const along = (i + 0.5) * step - plane.length / 2;
     if (i % 4 === 1) {
-      plane.quad(look.materials.oak, [along - 1, along + 1], [0, 3.1], 0.16);
-      for (const side of [-1, 1]) plane.add('part', [along + side * 1.3, 1.6, 0.1], [0.5, 3.6, 0.4], STONE);
+      drawPortalDoor(plane, look, { along, bottom: 0.15, width: 1.86, height: 3.05, out: 0.06 });
+      for (const side of [-1, 1]) {
+        plane.add('part', [along + side * 1.3, 1.6, 0.25], [0.5, 3.6, 0.8], STONE);
+        drawWallLantern(plane, [along + side * 1.3, 2.5, 0.65]);
+      }
       plane.add('part', [along, 3.6, 0.6], [3.6, 0.45, 1.4], STONE);
       plane.add('stBox', [along, 0.02, 0.9], [3, 0.25, 1.4], 0xa39a86);
       plane.window({ along, y: 5, width: 2.3, height: 1.5 }, STONE, { bars: 4, rows: 2, out: 0.03 });
@@ -75,9 +95,15 @@ function drawColonnadeBays(plane: WallPlane, look: StationLook, [bays, step]: [n
   }
 }
 
+/** Doors with their pillars, where the foot of the wing has no rough stones */
+const doorSpans = (length: number, [bays, step]: [number, number]): FreeSpan[] =>
+  Array.from({ length: bays }, (_, bay) => bay)
+    .filter((bay) => bay % 4 === 1)
+    .map((bay) => ({ along: (bay + 0.5) * step - length / 2, half: 1.55, bottom: -1, top: 4 }));
+
 /** Long west wing: colonnade with a terrace */
 function drawColonnade(site: StationSite, look: StationLook, low: StationWall): void {
-  const plane = new WallPlane(site, [low.x, low.z, low.toX, low.toZ]);
+  const plane = new WallPlane(site, [low.x, low.z, low.toX, low.toZ], undefined, REVEAL);
   const bays = 10;
   const step = low.length / bays;
   for (let i = 0; i <= bays; i++) {
@@ -87,6 +113,11 @@ function drawColonnade(site: StationSite, look: StationLook, low: StationWall): 
     plane.add('part', [along, 10.5, 0.75], [1.35, 0.5, 0.7], STONE);
   }
   drawColonnadeBays(plane, look, [bays, step]);
+  drawRoughStones(
+    plane,
+    { bottom: -0.5, top: 0.55, rows: 2, color: ROUGH_STONE, out: 0.02 },
+    doorSpans(low.length, [bays, step]),
+  );
   plane.add('part', [0, 11.2, 0.9], [low.length + 0.6, 0.8, 1.9], STONE);
   plane.add('part', [0, 12.75, 1.2], [low.length + 0.6, 0.2, 0.4], STONE);
   for (let i = 0; i <= bays; i++)
@@ -100,7 +131,7 @@ function drawColonnade(site: StationSite, look: StationLook, low: StationWall): 
 
 /** Floors set back above the terrace, with round dormers */
 function drawUpperWing(site: StationSite, up: StationWall): void {
-  const plane = new WallPlane(site, [up.x, up.z, up.toX, up.toZ]);
+  const plane = new WallPlane(site, [up.x, up.z, up.toX, up.toZ], undefined, REVEAL);
   const bays = 11;
   const step = up.length / bays;
   for (let i = 0; i < bays; i++) {

@@ -67,6 +67,9 @@ export const station = z.strictObject({
     posterTitle: text,
     timetable: text,
     ticketMachine: text,
+    /** Raised letters on the station building and on the town hall, capitals of `raised-letters.ts` */
+    operator: text,
+    townHall: text,
     /** Info stele on the square: its title and places around it */
     stele: z.strictObject({ title: text, places: z.array(text).length(4) }),
     /** What goes into the four parts of a bin */
@@ -134,7 +137,7 @@ export const station = z.strictObject({
   ),
   /** What stands on the square; turned around it looks away from the tracks */
   squareThings: z.array(
-    z.strictObject({ kind: z.enum(['bench', 'litter', 'lamp', 'stele']), at: pair, ...turned }),
+    z.strictObject({ kind: z.enum(['bench', 'litter', 'lamp', 'stele', 'stall']), at: pair, ...turned }),
   ),
   /** What stands or hangs on the raised platforms: along and across the tracks */
   platformThings: z.array(platformThing),

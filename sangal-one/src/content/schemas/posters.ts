@@ -29,6 +29,8 @@ export const posters = z
     columns: z.array(z.strictObject({ at: pair, posters: z.tuple([text, text, text]) })),
     /** Upright panels: east, south and direction in radians, with the front and the back */
     panels: z.array(z.strictObject({ at: triple, posters: z.tuple([text, text]) })),
+    /** Posters in the windows of ordinary shops, spread by chance */
+    shopWindows: z.array(text),
   })
   .superRefine((content, context) => {
     const ids = content.posters.map(({ id }) => id);
@@ -36,16 +38,13 @@ export const posters = z
       if (ids.indexOf(id) !== i)
         context.addIssue({ code: 'custom', path: ['posters', i, 'id'], message: `${id} exists twice` });
     });
-    for (const place of ['columns', 'panels'] as const)
-      content[place].forEach(({ posters: shown }, i) => {
-        for (const id of shown)
-          if (!ids.includes(id))
-            context.addIssue({
-              code: 'custom',
-              path: [place, i, 'posters'],
-              message: `names the unknown poster ${id}`,
-            });
-      });
+    const shown = (['columns', 'panels'] as const).flatMap((place) =>
+      content[place].map(({ posters: names }, i) => ({ path: [place, i, 'posters'], names })),
+    );
+    for (const { path, names } of [...shown, { path: ['shopWindows'], names: content.shopWindows }])
+      for (const id of names)
+        if (!ids.includes(id))
+          context.addIssue({ code: 'custom', path, message: `names the unknown poster ${id}` });
   });
 
 export type PostersContent = z.infer<typeof posters>;

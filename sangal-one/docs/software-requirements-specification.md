@@ -599,7 +599,7 @@ Proposed texts, in German as in the game. The names stay.
 |---|---|
 | Marktplatz | Rondelle und Vadian. Wurst-Trudi grilliert, Pipo wartet auf die Rega. |
 | Bahnhof | Züge und Appenzeller Bahn. Dazu eine Bratwurst bei Wurst-Trudi. |
-| Universität | Die HSG auf dem Rosenberg, mit Studis, Sales Guy und Prahlhans Jakob. |
+| Universität | Die HSG auf dem Rosenberg, mit Studis, Sales Guy und Jakob. |
 | Olma | Die grossen Messehallen. Scooter stehen bereit. |
 | Drei Weieren | Drei Weiher mit Badehäusern, hoch über der Stadt. |
 | Stadion | FC St. Gallen im Kybunpark: Spieler auf dem Rasen, 2:1 in der 78. Minute. |

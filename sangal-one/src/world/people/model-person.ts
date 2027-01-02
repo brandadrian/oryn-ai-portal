@@ -30,6 +30,17 @@ export function follow({ bone, rest, parent }: Joint, rotation: Quaternion): voi
   bone.quaternion.copy(turn.copy(parent).invert()).multiply(rotation).multiply(parent).multiply(rest);
 }
 
+/** Turns a bone further, on top of the turn that it has. */
+export function nudge({ bone, parent }: Joint, rotation: Quaternion): void {
+  bone.quaternion.premultiply(parent).premultiply(rotation).premultiply(turn.copy(parent).invert());
+}
+
+/** Moves a bone along an axis of the whole figure. */
+export function moveAlong({ bone, parent }: Joint, axis: Vector3, metres: number): void {
+  bone.position.addScaledVector(way.copy(axis).applyQuaternion(turn.copy(parent).invert()), metres);
+}
+const way = new Vector3();
+
 export function restingJoint(model: Object3D, name: string): Joint {
   const bone = model.getObjectByName(name);
   if (!bone) throw new Error(`The model has no bone ${name}`);

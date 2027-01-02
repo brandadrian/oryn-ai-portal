@@ -153,7 +153,7 @@ Moved to its own plan: [plan-005](plan-005-code-structure.md). Station, hospital
 
 ## Stage 7: Schützengarten truck
 
-Comes after the conversion of [plan-005](plan-005-code-structure.md) and is built directly in the new structure. Only after Adrian has confirmed [FR-086](../software-requirements-specification.md#proposed-fr-086).
+Comes after the conversion of [plan-005](plan-005-code-structure.md) and is built directly in the new structure. [FR-086](../software-requirements-specification.md#proposed-fr-086) is confirmed.
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|

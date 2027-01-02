@@ -1,8 +1,8 @@
 import type { Mixer } from '../../src/audio/mixer';
 import type { Radio } from '../../src/audio/radio';
-import type { Object3D, PerspectiveCamera, WebGLRenderer } from 'three';
+import type { BufferGeometry, Object3D, PerspectiveCamera, WebGLRenderer } from 'three';
 
-/** Names that the test build puts on window, see src/expose-for-tests.js. Only what the tests use. */
+/** Names that the test build puts on window, see src/expose-for-tests.ts. Only what the tests use. */
 declare global {
   interface Window {
     x: number;
@@ -15,6 +15,7 @@ declare global {
     camDistance: number;
     ownCar: { x: number; z: number };
     S: Object3D;
+    readonly shirtGeo: BufferGeometry;
     C: PerspectiveCamera;
     R: WebGLRenderer;
     hero: { group: Object3D };

@@ -133,14 +133,13 @@ export function showFixedView(view: FixedView | null): void {
 
 /** `isLooking`: the player looks around in the vehicle and the view does not go back to the front. */
 export function placeCamera(dt: number, isLooking: boolean): void {
-<<<<<<< HEAD
   if (fixedView) {
     aimCamera(fixedView, CLEAR_OF_LEAVES_M);
     hero().group.visible = true;
-=======
+    return;
+  }
   if (parts.funicular.riding) {
     parts.funicular.placeCamera();
->>>>>>> 90c5731477fea884937be56b99eb26bf7e16007c
     return;
   }
   if (game.passenger && game.busInside) {

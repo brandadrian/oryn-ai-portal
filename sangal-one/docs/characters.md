@@ -40,12 +40,8 @@ Each year is its own module ([ADR 0020](adr/0020-one-module-per-year.md), [NFR-0
 | [Ueli](#ueli) | Player character | Everywhere | FR-049 |
 | [Pipo](#pipo) | Rega spotter, phone contact | Marktplatz, station, Kantonsspital | FR-052, FR-069, FR-075, FR-080 |
 | [Wurst-Trudi](#wurst-trudi) | Bratwurst seller, phone contact | Stands at station and Marktplatz | FR-068, FR-069 |
-<<<<<<< HEAD
 | [Walti](#walti) | Regular at the sausage stand | Marktplatz | FR-102 |
-=======
-| [Walti](#walti) | Regular at the sausage stand, proposed | Marktplatz | FR-102 |
 | [Köbi](#koebi) | Street musician | Bärenplatz | FR-113 |
->>>>>>> 5236f13d7441703ecbb3256f13d2de21142d1f57
 | [The man with the «Stutz»](#the-man-with-the-stutz) | Passer-by | City centre | FR-053 |
 | [The man with the dog](#the-man-with-the-dog) | Homeless man, planned | Station, Marktplatz | FR-084 |
 | [Sales guy](#sales-guy) | Parody, phone contact | University terrace | FR-058, FR-069, FR-074 |

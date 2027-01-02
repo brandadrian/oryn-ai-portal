@@ -886,7 +886,6 @@ Why: Adrian asked on 2 January 2027 for one more figure: a somewhat fat man at t
 | 5 | While the player stays near, he now and then says one of the other lines of his profile, at most once every 20 seconds. | Unit test |
 | 6 | He has his own generated voice, different from the other figures. The joke is never about his body. | Adrian listens, review of the lines |
 
-<<<<<<< HEAD
 Tested on 2 January 2027:
 
 | Points | Result |
@@ -895,7 +894,7 @@ Tested on 2 January 2027:
 | 1 | Fulfilled on PC, browser test and picture. Phone not tested. |
 | 4 | Fulfilled by the rules, Adrian still listens |
 | 6 | Open: the recordings are made on the PC with `tools/build_voices.py walti_1 walti_2 walti_3 walti_4 walti_5 trudi_41` |
-=======
+
 ### <a id="proposed-fr-113"></a>FR-113 Street musician at Bärenplatz
 
 Status: **Confirmed** by Adrian on 2 January 2027. Built in [plan-013](plan/plan-013-street-musician.md), Adrian has not seen or heard it yet.
@@ -916,7 +915,6 @@ Why: Adrian asked on 2 January 2027 for a street musician at Bärenplatz. Figure
 | 10 | When the player stays until the end of a tune, he lifts his hat: «Merci fürs Zuelose!». There is no money: a coin in the case is only part of the picture. | Unit test, picture |
 | 11 | He has his own generated voice, different from the other figures. He does not speak while another figure near the player speaks. | Unit test, Adrian listens |
 | 12 | Name, place, look, tunes and lines are one entry in the content of 2027. A further musician is a new entry without program code ([NFR-014](#nfr-014)). | Unit test with an invented second musician |
->>>>>>> 5236f13d7441703ecbb3256f13d2de21142d1f57
 
 ### <a id="proposed-fr-104"></a>FR-104 Plants and animals of St. Gallen
 
@@ -975,7 +973,6 @@ Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked o
 
 Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
 
-<<<<<<< HEAD
 ### <a id="proposed-fr-108"></a>FR-108 Murmur, Drei Weieren and organ
 
 Status: **Confirmed** by Adrian on 2 January 2027. Built, tests in [plan-011](plan/plan-011-ambient-sounds.md).
@@ -1011,10 +1008,10 @@ Licences read on 2 January 2027 from the Freesound pages. Nobody has listened to
 | Music | none | own | | Made in the game |
 | Organ | none needed, Bach is made in the game | own | | Made in the game |
 | Organ, only if the made one does not convince | [Organ chords, no known piece](https://freesound.org/people/Beetlemuse/sounds/527206/), Beetlemuse | CC0 | 0:43 | Optional |
-=======
+
 ### <a id="proposed-fr-109"></a>FR-109 Ride the Mühleggbahn
 
-Status: **Confirmed** by Adrian on 2 January 2027. The sample, the ride up, is being built in [plan-013](plan/plan-013-muehleggbahn.md). 2027 only.
+Status: **Confirmed** by Adrian on 2 January 2027. The sample, the ride up, is being built in [plan-014](plan/plan-014-muehleggbahn.md). 2027 only.
 
 Why: Adrian asked on 2 January 2027 to be able to ride the funicular, with a kiosk at the top in St. Georgen.
 
@@ -1034,7 +1031,6 @@ There already: the valley station with a short stretch of track, a car and the t
 | 10 | Works on PC and phone. Frame rate and memory stay within [NFR-001](#nfr-001) and [NFR-002](#nfr-002). 1910 is unchanged ([NFR-013](#nfr-013)). | `tools/test.sh speed`, `memory`, `years` |
 
 Sample first: the ride from the valley station up with the cabin and the tunnel. The way back and the kiosk follow after Adrian has confirmed the look.
->>>>>>> 90c5731477fea884937be56b99eb26bf7e16007c
 
 ## Assumptions and open issues
 

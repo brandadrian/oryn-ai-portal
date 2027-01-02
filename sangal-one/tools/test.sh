@@ -2,11 +2,7 @@
 # Runs the browser tests in a container and prints only failures. Details: test-results/
 #
 # tools/test.sh                        all browser tests, PC and phone
-<<<<<<< HEAD
-# tools/test.sh hotspots               one group: start, hotspots, play, pipo, trudi, menus, phone, football, missions, stadium, sound, transit, traffic, bus, windows, years, session, pictures, memory, speed
-=======
-# tools/test.sh hotspots               one group: start, loading, hotspots, play, pipo, trudi, menus, phone, football, stadium, sound, transit, traffic, windows, years, session, pictures, memory, speed
->>>>>>> bebdf82aab29b5bcba52186aafd8a30e9a57139d
+# tools/test.sh hotspots               one group: start, loading, hotspots, play, pipo, trudi, menus, phone, football, missions, stadium, sound, transit, traffic, bus, windows, years, session, pictures, memory, speed
 # tools/test.sh hotspots Olma          one place or one test, part of the name is enough
 # tools/test.sh pictures Olma --accept takes the new picture as the reference
 #

@@ -32,5 +32,5 @@ Photos: [photo-references.md](../assets/sources/photo-references.md), section «
 | FR-110 2, 12, 13 | Pictures before and after from four places next to the photos | Made on 2 January 2027 with software graphics. Adrian compares |
 | FR-110 14 | Walk from the land onto the jetty and back, unit test `shore.test` | Fulfilled |
 | FR-110 8, 9 | `tools/test.sh glace` | Not repeated after stage 2 |
-| FR-110 10 | Draw calls and triangles at four places, phone layout, level low | At most 163 draw calls (before 155, limit 1200) and 582 000 triangles (before 309 000, limit 1 800 000). Frame rate and memory not measured yet |
+| FR-110 10 | Draw calls and triangles at four places, phone layout, level low | At most 166 draw calls (before 155, limit 1200) and 575 000 triangles (before 309 000, limit 1 800 000). Frame rate and memory not measured yet |
 | FR-110 11 | Review, `tools/test.sh years` | No photo was added. Test of the years not run yet |

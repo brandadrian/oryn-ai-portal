@@ -8,7 +8,7 @@ Lines are quoted in the original dialect, everything else is English.
 
 Marks used:
 
-- **Proposed:** confirmed by Adrian as part of the character, but the game does not do it yet. The change is listed under [Proposed changes](software-requirements-specification.md#proposed-characters) and is only built after Adrian confirms it there.
+- **Planned:** confirmed by Adrian, but the game does not do it yet. The change is listed under [Character changes](software-requirements-specification.md#proposed-characters).
 - **Open:** something Adrian still has to deliver or decide.
 
 Heights are measured to the top of the head. The standard figure of the game is about 1.75 m tall.
@@ -41,7 +41,7 @@ Each year is its own module ([ADR 0020](adr/0020-one-module-per-year.md), [NFR-0
 | [Pipo](#pipo) | Rega spotter, phone contact | Marktplatz, station, Kantonsspital | FR-052, FR-069, FR-075, FR-080 |
 | [Wurst-Trudi](#wurst-trudi) | Bratwurst seller, phone contact | Stands at station and Marktplatz | FR-068, FR-069 |
 | [The man with the «Stutz»](#the-man-with-the-stutz) | Passer-by | City centre | FR-053 |
-| [The man with the dog](#the-man-with-the-dog) | Homeless man, proposed | Station, Marktplatz | Proposed FR-084 |
+| [The man with the dog](#the-man-with-the-dog) | Homeless man, planned | Station, Marktplatz | FR-084 |
 | [Sales guy](#sales-guy) | Parody, phone contact | University terrace | FR-058, FR-069, FR-074 |
 | [Jakob](#jakob) | Boaster | University terrace | FR-058, FR-074 |
 | [Lecturer](#lecturer) | Parody | University, lectern | FR-058, FR-074 |
@@ -85,7 +85,7 @@ No characters yet. They come with [plan-002](plan/plan-002-st-gallen-1910.md).
 
 **Voice and way of speaking**
 - No words. Only a grumble, written «Prcc».
-- **Proposed:** a deep, throaty grumble with a closed mouth, the lips flutter slightly at the end. Half a second to one second long, in several variants (short, long, annoyed), never the same one twice in a row. Today it is a short synthesised sound.
+- **Planned:** a deep, throaty grumble with a closed mouth, the lips flutter slightly at the end. Half a second to one second long, in several variants (short, long, annoyed), never the same one twice in a row. Today it is a short synthesised sound.
 - **Open:** Adrian sends a recording of his own grumble as a model. It goes into the public repository only with his permission.
 
 **Typical lines:** «Prcc …», «Prrrcc.», «Prc, prc …», «Hmpf. Prcc!»
@@ -109,7 +109,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 **Role:** The other player character: a typical Swiss man.
 
 **Looks**
-- **Proposed:** tall and slim, about 1.88 m. Today he has the height of Saba and a small belly.
+- **Planned:** tall and slim, about 1.88 m. Today he has the height of Saba and a small belly.
 - Short dark hair with a high forehead, a dense dark moustache, blue-grey eyes.
 - Round gold-rimmed glasses.
 - Blue shirt with fine stripes and small white edelweiss flowers (`#3f6fa8`), light blue collar and cuffs, breast pocket. Brown trousers (`#6a5a44`), brown leather belt with a brass buckle, brown leather shoes.
@@ -119,16 +119,16 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 **Nature and behaviour**
 - Always friendly and polite. Always on time.
 - Greets people instead of grumbling.
-- **Proposed:** now and then he looks at his watch and says something about the time.
+- **Planned:** now and then he looks at his watch and says something about the time.
 
 **Triggers and reactions**
 
 | Trigger | Reaction |
 |---|---|
 | Every 35 to 75 seconds, or key P or the button | Says one greeting. Not faster than once per second. |
-| **Proposed:** now and then while walking | Looks at his watch and says «Scho Viertel ab, gäll!» or a similar line. |
+| **Planned:** now and then while walking | Looks at his watch and says «Scho Viertel ab, gäll!» or a similar line. |
 
-**Voice and way of speaking:** **Proposed:** a high voice, calm and friendly. Today he uses the standard male voice.
+**Voice and way of speaking:** **Planned:** a high voice, calm and friendly. Today he uses the standard male voice.
 
 **Typical lines:** «Hoi zäme!», «Grüezi!», «Schöne Tag mitenand!», «Isch das schö do, gäll!»
 
@@ -177,7 +177,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 - «Hüt fliegt si no!», «Lueg, d Rega! … Ah nei, e Taube.», «I ha scho drü Föteli gmacht!», «Rot und wiss, da isch mis!», «Losed emol … nei, no nüt.»
 - Phone: «Hoi, do isch de Pipo!», «I chume! De Feldstecher nimm i mit!», «Jetz nöd, i lueg grad ue!», «I muess wieder go luege. Tschau zäme!»
 
-**Places:** Marktplatz and the station. **Proposed:** also at the Rega landing place of Kantonsspital.
+**Places:** Marktplatz and the station. **Planned:** also at the Rega landing place of Kantonsspital.
 
 **Phone and missions:** contact «Pipo, Rega-Fan». Missions «Bsuech bim Pipo» (FR-075) and «D Rega landet» (FR-080).
 
@@ -305,20 +305,20 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** is pushy, follows the player, is shown drunk or dirty as a joke, is laughed at by other figures.
 
-**Requirements:** [proposed FR-084](software-requirements-specification.md#proposed-fr-084).
+**Requirements:** [FR-084](software-requirements-specification.md#fr-084).
 
 ---
 
 ## Sales guy
 
-**Role:** **Proposed:** a friendly parody of a finance influencer (today: invented). Sells ETFs. Phone contact, obstacle in the seminar mission.
+**Role:** **Planned:** a friendly parody of a finance influencer (today: invented). Sells ETFs. Phone contact, obstacle in the seminar mission.
 
 **Looks**
 - About 1.80 m, slim.
 - Slicked-back dark brown hair, sunglasses.
 - Light blue shirt (`#bcd3e6`), open dark blue quilted gilet (`#1d2b45`), beige chinos (`#c9b48c`), white trainers.
 - A phone in one hand, a coffee cup in the other.
-- **Proposed:** the plain face of the figure kit and a «Parodie» mark, as for the other parodies.
+- **Planned:** the plain face of the figure kit and a «Parodie» mark, as for the other parodies.
 - **Recognised by:** quilted gilet, sunglasses, phone and coffee.
 
 **Nature and behaviour**
@@ -338,7 +338,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Typical lines**
 - «Ich bin mega busy, lass mal connecten!», «Das sind easy multiple Hundert!», «Das isch e Win-win, hundert Prozent!», «Mir closed da no hüt, versproche!», «I bruuch en Kafi. Triple Shot. As soon as possible!»
-- Phone: «Hoi, bi grad im Call. Was lauft?», «Mega! I ha es Slot, i füf Minute bini do!» (**Proposed:** «füf» instead of «fünf» today), «Perfekt, denn mached mer es Meeting!», «I stand näbed dir. Das isch Premium-Support!»
+- Phone: «Hoi, bi grad im Call. Was lauft?», «Mega! I ha es Slot, i füf Minute bini do!» (**Planned:** «füf» instead of «fünf» today), «Perfekt, denn mached mer es Meeting!», «I stand näbed dir. Das isch Premium-Support!»
 
 **Places:** terrace of the university. During FR-074 in the foyer of the library building, in front of the door of the Audimax, which he blocks.
 
@@ -372,14 +372,14 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 | Trigger | Reaction |
 |---|---|
 | The player comes near on the terrace | Boasts, in turn with the sales guy and the lecturer. |
-| **Proposed:** he boasts about a thing | The thing lets him down: the big watch has stopped, the briefcase springs open and holds only a sandwich, his yacht is a pedalo. He says «Das isch … geplant gsi.» |
+| **Planned:** he boasts about a thing | The thing lets him down: the big watch has stopped, the briefcase springs open and holds only a sandwich, his yacht is a pedalo. He says «Das isch … geplant gsi.» |
 
 **Voice and way of speaking:** loud and self-satisfied, laughs at his own jokes. Becomes small and hasty after a mishap.
 
 **Typical lines**
 - «Ich chönt täglich Millione verdiene i dem Büsney!», «Mini Uhr isch grösser als dini Wohnig!», «I ha drü Jacht. Eini nume für d Badtüecher!»
 - «Mini Jacht liit am Bodesee.» (It is a pedalo.), «Mini Uhr isch so exklusiv, die lauft nume a Fiirtäg.» (It has stopped.), «De Koffer? Nume für mini Visitechärtli!» (It springs open, a sandwich lies inside.) These come from [plan-007](plan/plan-007-hsg-audimax.md#lines-of-jakob-examples) and replace «De Koffer? Randvoll mit Erfolg!».
-- **Proposed:** «Das isch … geplant gsi.»
+- **Planned:** «Das isch … geplant gsi.»
 
 **Places:** terrace of the university. During FR-074 in the foyer of the library building, then seated in the Audimax.
 
@@ -503,7 +503,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 | Trigger | Reaction |
 |---|---|
 | Call on the phone | Answers from the saddle, cycles to the player, chats, follows for about 50 seconds and rides off. |
-| **Proposed:** now and then | Rides through the city on his bike, also without a call. |
+| **Planned:** now and then | Rides through the city on his bike, also without a call. |
 
 **Voice and way of speaking:** neutral generated voice, cheerful.
 
@@ -512,7 +512,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 - «So, do bin i! Nöd emol gschwitzt.», «Chunsch mit? Mir fahred gmüetlich uf Drei Weiere.», «Hesch gnueg Luft i de Reife?», «Im chliine Gang chunt mer überall ue!», «I fahr no gschwind en Hoger. Tschau!»
 - «D Alp d Huez isch no chli stiler gsi.» refers to his documented stage win on 20 July 1982.
 
-**Places:** **Proposed:** on the streets of the city now and then. Today only after a call.
+**Places:** **Planned:** on the streets of the city now and then. Today only after a call.
 
 **Phone and missions:** contact «Beat Breu, Bergfloh, Parodie».
 
@@ -565,7 +565,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 **Looks**
 - Standard height, plain face of the figure kit, sign «Parodie» above the head.
 - White goalkeeper's shirt with long sleeves, green shorts, long socks, big gloves.
-- **Proposed:** long hair. Today he has the short hair of the figure kit.
+- **Planned:** long hair. Today he has the short hair of the figure kit.
 - **Recognised by:** white goalkeeper's shirt and big gloves in the goal.
 
 **Nature and behaviour:** good-natured, teases a little, never angry for long about a goal.

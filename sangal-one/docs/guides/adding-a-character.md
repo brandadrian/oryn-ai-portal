@@ -7,8 +7,8 @@ For everybody who adds a figure to the game ([NFR-014](../software-requirements-
 1. Check the [rules for real persons](../characters.md#rules-for-real-persons). If the figure has a real model, it is a friendly parody or it is invented without any hint of the model.
 2. Copy the template below into [characters.md](../characters.md), under the year the figure belongs to, and add a row to the cast table of that year.
 3. Add the figure to the table «Characters» in the [requirements](../software-requirements-specification.md#characters).
-4. What the figure does in the game goes into a requirement (FR), as Proposed, not into the profile.
-5. Mark everything the game does not do yet as **Proposed**, and everything still missing as **Open**.
+4. What the figure does in the game goes into a requirement (FR), as a proposal, not into the profile.
+5. Mark everything the game does not do yet as **Planned** once Adrian has confirmed it, and everything still missing as **Open**.
 6. Lines are written in the original dialect, the rest in English. A sentence of a real person needs its source in [QUELLEN.md](../assets/sources/QUELLEN.md).
 7. Adrian confirms the profile before anything is built.
 

@@ -146,6 +146,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-081"></a>FR-081 | Mission «Ziitreis 1910» | The Textilmuseum misses a valuable embroidery. The player goes to 1910, follows clues at the same places in both eras and returns it in 2027. The story is marked as invented, facts about the embroidery age have a source. | Should | S-01 | UC-04, UC-10 |
 | <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player has to play five passes and score three goals. Direction and power are chosen with mouse or touch by aiming and holding. | Should | S-01 | UC-10 |
 | <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. | Should | S-01 | UC-09 |
+| <a id="fr-084"></a>FR-084 | The man with the dog | A friendly homeless man with a dog appears mainly at the station and at Marktplatz and asks once per visit «Hoi, hettsch mer vilicht füf Stutz?». Whatever the answer, he stays kind and is never the butt of a joke. Checks [below](#proposed-fr-084). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -177,7 +178,7 @@ The figures of the game are described in [characters.md](characters.md), an appe
 | Pipo | Rega spotter, phone contact | 2027 | FR-052, FR-069, FR-075, FR-080 | [Pipo](characters.md#pipo) |
 | Wurst-Trudi | Bratwurst seller, phone contact | 2027 | FR-068, FR-069 | [Wurst-Trudi](characters.md#wurst-trudi) |
 | The man with the «Stutz» | Passer-by | 2027 | FR-053 | [Profile](characters.md#the-man-with-the-stutz) |
-| The man with the dog | Homeless man, proposed | 2027 | [FR-084](#proposed-fr-084) | [Profile](characters.md#the-man-with-the-dog) |
+| The man with the dog | Homeless man, planned | 2027 | [FR-084](#fr-084) | [Profile](characters.md#the-man-with-the-dog) |
 | Sales guy | Parody, phone contact | 2027 | FR-058, FR-069, FR-074 | [Sales guy](characters.md#sales-guy) |
 | Jakob | Boaster | 2027 | FR-058, FR-074 | [Jakob](characters.md#jakob) |
 | Lecturer | Parody | 2027 | FR-058, FR-074 | [Lecturer](characters.md#lecturer) |
@@ -298,7 +299,7 @@ Decided by Adrian on 2 January 2027 as proposed.
 
 ### <a id="proposed-characters"></a>Character changes
 
-Status: **Proposed**, waiting for Adrian's confirmation.
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet, it waits until the conversion of [plan-005](plan/plan-005-code-structure.md) is done.
 
 Why: Adrian described the figures on 2 January 2027, see [characters.md](characters.md). Where the game differs from his description, the change is listed here. The accent of the lecturer, the ETFs of the sales guy and the stories of Jakob in the mission are already confirmed in [FR-074](#proposed-fr-074).
 
@@ -316,7 +317,7 @@ Why: Adrian described the figures on 2 January 2027, see [characters.md](charact
 
 ### <a id="proposed-fr-084"></a>FR-084 The man with the dog
 
-Status: **Proposed**, waiting for Adrian's confirmation.
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet, it waits until the conversion of [plan-005](plan/plan-005-code-structure.md) is done.
 
 Why: Adrian wants a friendly homeless man who asks for five francs, as a figure of his own next to the man with the «Stutz» ([FR-053](#fr-053)). His profile is in [characters.md](characters.md#the-man-with-the-dog).
 

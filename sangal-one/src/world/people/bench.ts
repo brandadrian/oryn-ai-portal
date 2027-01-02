@@ -3,6 +3,7 @@ import {
   BoxGeometry,
   Color,
   CylinderGeometry,
+  DoubleSide,
   Float32BufferAttribute,
   Mesh,
   MeshStandardMaterial,
@@ -43,12 +44,52 @@ export function createBench(): Mesh {
   return bench;
 }
 
-const drink = new MeshStandardMaterial({ color: 0xe8b23c, roughness: 0.2, transparent: true, opacity: 0.85 });
-const glass = new CylinderGeometry(0.038, 0.03, 0.14, 8);
+/** What is in a glass: the colour of the drink and of its upper edge */
+interface Drink {
+  color: number;
+  top: number;
+}
 
-/** In the right hand of a person who stands at the origin and looks to +z */
-export function createGlass(): Mesh {
-  const held = new Mesh(glass, drink);
+const BEER: Drink = { color: 0xd98a1c, top: 0xf7efdc };
+const SPRITZ: Drink = { color: 0xe2552b, top: 0xe9774a };
+
+/** One round piece of a glass with its own colour and transparency */
+function round(
+  [top, bottom, height]: [number, number, number],
+  y: number,
+  [color, opacity]: [number, number],
+  isOpen = false,
+): BufferGeometry {
+  const piece = new CylinderGeometry(top, bottom, height, 12, 1, isOpen).translate(0, y, 0);
+  const { r, g, b } = new Color(color);
+  const corners = piece.getAttribute('position').count;
+  piece.setAttribute(
+    'color',
+    new Float32BufferAttribute(Array.from({ length: corners }, () => [r, g, b, opacity]).flat(), 4),
+  );
+  return piece;
+}
+
+/** The drink comes first, so that the clear glass in front of it lets it show */
+const fill = ({ color, top }: Drink) =>
+  mergeGeometries([
+    round([0.033, 0.028, 0.088], -0.016, [color, 0.82]),
+    round([0.0335, 0.033, 0.014], 0.035, [top, 0.95]),
+    round([0.03, 0.029, 0.01], -0.065, [0xe6f1f5, 0.5]),
+    round([0.038, 0.031, 0.14], 0, [0xe6f1f5, 0.28], true),
+  ]);
+
+const glasses = [fill(BEER), fill(SPRITZ)];
+const clear = new MeshStandardMaterial({
+  vertexColors: true,
+  transparent: true,
+  roughness: 0.08,
+  side: DoubleSide,
+});
+
+/** In the right hand of a person who stands at the origin and looks to +z. Every other one holds a beer. */
+export function createGlass(number: number): Mesh {
+  const held = new Mesh(glasses[number % glasses.length], clear);
   held.position.set(0.21, 0.94, 0.4);
   // It stays when the figure gets a skeleton
   held.userData.isHeld = true;

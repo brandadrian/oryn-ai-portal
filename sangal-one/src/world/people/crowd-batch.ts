@@ -80,8 +80,9 @@ export class CrowdBatch {
   #instancedFor(geometry: BufferGeometry, material: Material): InstancedMesh {
     const known = this.#meshes.get(geometry);
     if (known) return known;
+    // Shadows and clear things such as a glass need their own material, the rest shares a plain one
     const paint =
-      material === this.#shadow
+      material === this.#shadow || material.transparent
         ? material
         : new MeshStandardMaterial({ map: null, color: 0xffffff, side: DoubleSide });
     const instanced = new InstancedMesh(geometry, paint, (this.#capacity + 1) * PIECES_PER_PERSON);

@@ -42,11 +42,15 @@ PARENTS = {
        for s in 'lr' for bone, parent in [('thigh', 'pelvis'), ('calf', 'thigh'), ('foot', 'calf')]},
 }
 
-SKIN, SHIRT, TROUSERS, SHOES, HAIR, EYES = range(6)
+SKIN, SHIRT, TROUSERS, SHOES, HAIR, EYES, TRIM = range(7)
 # How far clothes and hair stand out from the body, in metres
 OFFSETS = {SKIN: 0.0, SHIRT: 0.011, TROUSERS: 0.009, SHOES: 0.011, HAIR: 0.014, EYES: 0.0}
 # Half the breadth from shoulder to shoulder
 SHOULDER = 0.17
+# The player's figures: end of the sleeve as a share of the upper arm, and of the trousers above the ankle
+SHORT_SLEEVE = 0.78
+HEM = 0.014
+TRIM_AROUND = 20
 SMOOTHING = {SHIRT: 45, TROUSERS: 14, SHOES: 25}
 
 FIGURES = {
@@ -58,10 +62,10 @@ FIGURES = {
     # The player's figures (FR-125). `weight` goes from -1 (thinnest) to 1 (heaviest). Glasses, moustache,
     # toothpick and curls are added by the game.
     'saba': {'gender': 'male', 'age': 'young', 'hair': 'short', 'sleeves': 'elbow', 'height': 1.75,
-             'weight': 1.0, 'width': 1.16, 'head_width': 1.1, 'girth': 0.2, 'belly': 0.085, 'arms': 14, 'legs': 2,
+             'weight': 1.0, 'width': 1.16, 'head_width': 1.1, 'girth': 0.2, 'belly': 0.085, 'arms': 15, 'forearms': 3, 'legs': 0,
              'limbs': {'thigh': 1.12, 'calf': 1.15, 'upperarm': 1.15, 'lowerarm': 1.12}, 'waist': -0.075},
     'ueli': {'gender': 'male', 'age': 'young', 'hair': 'short', 'sleeves': 'long', 'height': 1.88,
-             'weight': -0.35, 'width': 1.03, 'head_width': 1.0, 'girth': 0.0, 'belly': 0.0, 'arms': 9, 'legs': 2,
+             'weight': -0.35, 'width': 1.03, 'head_width': 1.0, 'girth': 0.13, 'belly': 0.012, 'arms': 8, 'forearms': 2, 'legs': 0,
              'limbs': {'thigh': 1.08, 'calf': 1.15}, 'waist': -0.05},
 }
 
@@ -194,6 +198,35 @@ def lower_arms(positions, weights, skeleton, from_vertical=ARM_FROM_VERTICAL):
     return result
 
 
+def hang_forearms(positions, weights, skeleton, from_vertical):
+    """Relaxed arms: below the elbow they hang almost straight down."""
+    result = positions.copy()
+    for side, sign in [('l', 1), ('r', -1)]:
+        elbow, wrist = skeleton[f'lowerarm_{side}'][0].copy(), skeleton[f'hand_{side}'][0]
+        forward = (wrist - elbow)[1] / np.linalg.norm(wrist - elbow)
+        hanging = np.array([sign * math.sin(from_vertical), forward, -math.cos(from_vertical)])
+        turn = rotation_between(wrist - elbow, hanging)
+        share = weights[:, [KEPT_BONES.index(f'{bone}_{side}') for bone in ('lowerarm', 'hand')]].sum(axis=1)
+        result += share[:, None] * ((positions - elbow) @ turn.T + elbow - positions)
+        for bone in ('lowerarm', 'hand'):
+            name = f'{bone}_{side}'
+            skeleton[name] = tuple(turn @ (point - elbow) + elbow for point in skeleton[name])
+        skeleton[f'upperarm_{side}'] = (skeleton[f'upperarm_{side}'][0], skeleton[f'lowerarm_{side}'][0])
+    return result
+
+
+def straight_trousers(positions, weights, skeleton, width):
+    """Trouser legs that fall straight from the knee instead of following the calf."""
+    result = positions.copy()
+    for side in 'lr':
+        knee, ankle = skeleton[f'calf_{side}'][0], skeleton[f'foot_{side}'][0]
+        along = np.clip((knee[2] - positions[:, 2]) / (knee[2] - ankle[2]), 0, 1)
+        axis = knee + np.outer(along, ankle - knee)
+        share = weights[:, KEPT_BONES.index(f'calf_{side}')] * along * (width - 1)
+        result[:, :2] += share[:, None] * (positions - axis)[:, :2]
+    return result
+
+
 def thicken_limbs(positions, weights, skeleton, factors):
     """Thicker arms and legs: every point moves away from the axis of its bone."""
     result = positions.copy()
@@ -246,7 +279,7 @@ def zone_of_face(centre, bone, figure, skeleton):
         if abs(x) > 0.062 and y > head_low[1] - 0.045:
             hairline = min(hairline, head_low[2] + height * 0.52)
         return HAIR if z > hairline else SKIN
-    if bone.startswith(('foot', 'calf')) and z < ankle + 0.035:
+    if bone.startswith(('foot', 'calf')) and z < ankle + (HEM if 'height' in figure else 0.035):
         return SHOES
     if bone.startswith(('thigh', 'calf')):
         return TROUSERS
@@ -257,7 +290,8 @@ def zone_of_face(centre, bone, figure, skeleton):
         return SHIRT if figure['sleeves'] == 'long' and z > wrist + 0.015 else SKIN
     if bone.startswith('upperarm'):
         elbow, shoulder = skeleton['lowerarm_' + bone[-1]][0][2], skeleton['upperarm_' + bone[-1]][0][2]
-        return SHIRT if figure['sleeves'] != 'short' or z > (elbow + shoulder) / 2 else SKIN
+        end = {'short': 0.5, 'elbow': SHORT_SLEEVE, 'long': 2}[figure['sleeves']]
+        return SHIRT if z > shoulder + end * (elbow - shoulder) else SKIN
     if 'height' in figure:  # a shirt with a collar, closed around the neck
         if z > neckline(centre, skeleton):
             return SKIN
@@ -371,6 +405,122 @@ def straighten_neckline(positions, faces, zones, skeleton, has_collar):
     return positions
 
 
+def straighten_hems(positions, faces, zones, skeleton):
+    """Waist and trouser legs end in a level line instead of following the edges of the faces."""
+    used = {}
+    for face, zone in zip(faces, zones):
+        for vertex in face:
+            used.setdefault(vertex, set()).add(zone)
+    for vertex, around in used.items():
+        if around == {SHIRT, TROUSERS}:
+            positions[vertex][2] = skeleton['waist'][0][2]
+        elif around == {SHOES, TROUSERS}:
+            positions[vertex][2] = skeleton['foot_l'][0][2] + HEM
+    return positions
+
+
+def ring_sheet(rings):
+    """Rings of points, from the top down, as a closed band whose outer side is its front."""
+    rows, columns = len(rings), len(rings[0])
+    points = np.array(rings).reshape(-1, 3)
+    uvs = np.array([[column / (columns - 1), row / (rows - 1)] for row in range(rows) for column in range(columns)])
+    faces = []
+    for row in range(rows - 1):
+        for column in range(columns - 1):
+            i = row * columns + column
+            faces.append([i, i + columns, i + columns + 1, i + 1])
+    return points, uvs, faces
+
+
+def reach_around(angles, distances, wanted):
+    """How far the body reaches in every direction, evened out."""
+    apart = np.abs((angles[None] - wanted[:, None] + math.pi) % (2 * math.pi) - math.pi)
+    reach = np.where(apart < 0.35, distances[None], 0).max(axis=1)
+    reach = np.where(reach == 0, np.median(reach), reach)
+    return (np.roll(reach, 1) + 2 * reach + np.roll(reach, -1)) / 4
+
+
+def cuff(positions, weights, skeleton, side, bone, start, end):
+    """A turned-up cuff around the arm, from one share of the bone to another."""
+    child = {'upperarm': 'lowerarm', 'lowerarm': 'hand'}[bone]
+    top, bottom = skeleton[f'{bone}_{side}'][0], skeleton[f'{child}_{side}'][0]
+    axis = bottom - top
+    length = np.linalg.norm(axis)
+    axis = axis / length
+    across = np.cross(axis, [0, 1, 0])
+    across /= np.linalg.norm(across)
+    third = np.cross(axis, across)
+    along = (positions - top) @ axis / length
+    near = (weights[:, [KEPT_BONES.index(f'{b}_{side}') for b in (bone, child)]].sum(axis=1) > 0.5)
+    near &= (along > start + 0.04) & (along < end + 0.03)
+    offset = positions[near] - top
+    wanted = np.linspace(0, 2 * math.pi, TRIM_AROUND, endpoint=False)
+    reach = reach_around(np.arctan2(offset @ third, offset @ across), np.hypot(offset @ third, offset @ across), wanted)
+    wanted, reach = np.append(wanted, wanted[0]), np.append(reach, reach[0])
+    ring = lambda share, more: [top + axis * length * share + (size + more) * (math.cos(a) * across + math.sin(a) * third)
+                                for a, size in zip(wanted, reach)]
+    return ring_sheet([ring(start, -0.02), ring(start, 0.004), ring(end, 0.006), ring(end + 0.01, 0.002), ring(end, -0.012)])
+
+
+def shirt_collar(positions, faces, zones, skeleton):
+    """A folded collar: up along the neck, over the edge and down onto the shirt, with two points in front."""
+    zone_of = {vertex: zone for face, zone in zip(faces, zones) for vertex in face}
+    body = np.array([v for v, zone in zone_of.items() if zone in (SKIN, SHIRT)])
+    neck = skeleton['neck_01'][0]
+    points = positions[body]
+    edge = np.array([neckline(point, skeleton) for point in points])
+    ring = points[(points[:, 2] > edge + 0.004) & (points[:, 2] < edge + 0.03) & (np.hypot(points[:, 0], points[:, 1] - neck[1]) < 0.12)]
+    middle = np.array([0, (ring[:, 1].min() + ring[:, 1].max()) / 2])
+    wanted = np.linspace(math.radians(5), math.radians(355), 2 * TRIM_AROUND)  # 0 is in front
+
+    def sizes(chosen):
+        return reach_around(np.arctan2(chosen[:, 0], middle[1] - chosen[:, 1]),
+                            np.hypot(chosen[:, 0], chosen[:, 1] - middle[1]), wanted)
+
+    def place(angle, size, z):
+        return [size * math.sin(angle), middle[1] - size * math.cos(angle), z]
+
+    upright = sizes(ring)
+    rings = [[], [], [], []]
+    for angle, size in zip(wanted, upright):
+        line = neckline(place(angle, size, 0), skeleton)
+        front = max(0, 1 - min(angle, 2 * math.pi - angle) / math.radians(50))
+        low = line - 0.03 - 0.03 * front
+        below = points[(points[:, 2] > low - 0.008) & (points[:, 2] < low + 0.025)]
+        apart = np.abs((np.arctan2(below[:, 0], middle[1] - below[:, 1]) - angle + math.pi) % (2 * math.pi) - math.pi)
+        reach = np.hypot(below[:, 0], below[:, 1] - middle[1])[apart < 0.25]
+        # On the shoulders the shirt runs outwards, there the collar lies on it
+        out = min(reach.max() if len(reach) else size, size + 0.03)
+        rings[0].append(place(angle, size - 0.002, line))
+        rings[1].append(place(angle, size + 0.005, line + 0.006))
+        rings[2].append(place(angle, size + 0.01, line + 0.002))
+        rings[3].append(place(angle, max(out, size) + 0.006, low))
+    return ring_sheet(rings)
+
+
+def outward(points, sheet, middle_of):
+    """Turns the faces of a band so that they look away from its middle."""
+    votes = 0
+    for face in sheet:
+        a, b, c = points[face[0]], points[face[1]], points[face[2]]
+        votes += np.cross(b - a, c - a) @ (a - middle_of)
+    return sheet if votes > 0 else [face[::-1] for face in sheet]
+
+
+def trimmings(positions, faces, zones, weights, skeleton, figure):
+    """Collar and cuffs of the player's figures, which also cover the edges of the shirt."""
+    bone, start, end = ('lowerarm', 0.84, 0.95) if figure['sleeves'] == 'long' else ('upperarm', 0.66, 0.84)
+    sheets = [shirt_collar(positions, faces, zones, skeleton)]
+    sheets += [cuff(positions, weights, skeleton, side, bone, start, end) for side in 'lr']
+    return [(points, uvs, outward(points, sheet, points.mean(axis=0)), TRIM, None) for points, uvs, sheet in sheets]
+
+
+def nearest_weights(points, positions, weights, faces):
+    """Sewn-on pieces move like the closest place of the body."""
+    body = np.array(sorted({v for face in faces for v in face}))
+    return np.array([weights[body[((positions[body] - point) ** 2).sum(axis=1).argmin()]] for point in points])
+
+
 def free_square(uvs, faces_uv, size=0.125):
     """A part of the picture that no face uses, for the hair sheet."""
     used = np.zeros((64, 64), bool)
@@ -431,6 +581,9 @@ def fill_trunk(positions, faces, weights, skeleton, figure):
     bulge = np.exp(-(off / np.where(off > 0, 0.11, 0.075)) ** 2) * trunk
     radius *= 1 + figure['girth'] * bulge
     radius += figure['belly'] * bulge * np.clip(np.cos(around), 0, 1)
+    # The cloth falls a little over the belt
+    above = positions[:, 2] - skeleton['waist'][0][2]
+    radius += 0.02 * trunk * np.clip((above + 0.001) / 0.008, 0, 1) * np.exp(-(np.maximum(above, 0) / 0.06) ** 2)
     moved = trunk > 0
     result[moved, 0] = radius[moved] * np.sin(around[moved])
     result[moved, 1] = middle[1] - radius[moved] * np.cos(around[moved])
@@ -458,6 +611,9 @@ def assemble(figure):
     if 'legs' in figure:
         positions = close_legs(positions, weights, skeleton, math.radians(figure['legs']))
     positions = lower_arms(positions, weights, skeleton, arms)
+    if 'forearms' in figure:
+        positions = hang_forearms(positions, weights, skeleton, math.radians(figure['forearms']))
+        positions = straight_trousers(positions, weights, skeleton, 1.35)
 
     faces = [face for face, _ in body]
     faces_uv = [face_uv for _, face_uv in body]
@@ -469,6 +625,8 @@ def assemble(figure):
     if 'height' in figure:
         positions = fill_trunk(positions, faces, weights, skeleton, figure)
     positions = straighten_neckline(positions, faces, zones, skeleton, 'height' in figure)
+    if 'height' in figure:
+        positions = straighten_hems(positions, faces, zones, skeleton)
     # The bare feet inside the shoes are left out
     ankle = skeleton['foot_l'][0][2]
     feet = [i for i, (face, zone) in enumerate(zip(faces, zones))
@@ -488,6 +646,9 @@ def assemble(figure):
         sheets.append((*shoe(bare), SHOES, f'foot_{side}'))
     if figure['hair'] != 'short':
         sheets.append((*hair_fall(skeleton, figure['hair']), HAIR, None))
+    if 'height' in figure:
+        sheets += trimmings(positions, faces, zones, weights, skeleton, figure)
+    body_faces = list(faces)
     for points, sheet_uvs, sheet, zone, bone in sheets:
         corner = free_square(uvs, faces_uv, 0.125 if zone == HAIR else 0.0625)
         first_vertex, first_uv = len(positions), len(uvs)
@@ -496,6 +657,8 @@ def assemble(figure):
         own = np.zeros((len(points), len(KEPT_BONES)))
         if bone:
             own[:, KEPT_BONES.index(bone)] = 1
+        elif zone == TRIM:
+            own = nearest_weights(points, positions[:first_vertex], weights, body_faces)
         else:  # long hair hangs from the head onto the shoulders
             falls = np.clip((skeleton['head'][0][2] + 0.02 - points[:, 2]) / 0.19, 0, 1) * 0.6
             own[:, KEPT_BONES.index('head')] = 1 - falls
@@ -541,6 +704,7 @@ def paint_pixels(points, normals, zones, look, skeleton, eye_centres):
     for zone, name in [(SKIN, 'skin'), (SHIRT, 'shirt'), (TROUSERS, 'trousers'), (SHOES, 'shoes'), (HAIR, 'hair')]:
         rgb[zones == zone] = colour(look[name])
     rgb[zones == EYES] = colour('#dcd6d0')
+    rgb[zones == TRIM] = colour(look.get('collar', look['shirt']))
     shade = np.ones(len(points))
     cloth = (zones == SHIRT) | (zones == TROUSERS)
 
@@ -565,8 +729,8 @@ def paint_pixels(points, normals, zones, look, skeleton, eye_centres):
     if 'edelweiss' in look:
         paint_edelweiss(rgb, points, zones == SHIRT, skeleton)
     belt = cloth & (np.abs(z - waist) < (0.018 if 'belt' in look else 0.01))
-    if 'belt' in look:  # the hanging arms pass the waist and wear no belt
-        belt &= np.abs(x) < skeleton['upperarm_l'][0][0] + 0.02
+    if 'belt' in look:  # below the shirt, and not on the arms that hang beside it
+        belt = (zones == TROUSERS) & (z > waist - 0.034)
     rgb[belt] = colour(look.get('belt', '#25211f'))
 
     neck = skeleton['neck_01'][0]
@@ -649,18 +813,16 @@ def paint_outfit(rgb, points, zones, look, skeleton, waist):
     x, y, z = points[:, 0], points[:, 1], points[:, 2]
     shirt = zones == SHIRT
     neck = skeleton['neck_01'][0]
-    rgb[shirt & (np.linalg.norm(points - neck, axis=1) < 0.1) & (z > neck[2] - 0.045)] = colour(look['collar'])
     strip = shirt & (np.abs(x) < 0.017) & (y < 0) & (z < neck[2] - 0.03)
     rgb[strip] = colour(look['placket'])
     rgb[strip & (np.abs(x) < 0.005) & (np.mod(z, 0.085) < 0.009)] = colour('#eee6d6')
-    rgb[(np.abs(z - waist) < 0.017) & (np.abs(x) < 0.032) & (y < 0) & (zones != SKIN)] = colour(look['buckle'])
+    buckle = (zones == TROUSERS) & (z > waist - 0.033) & (np.abs(x) < 0.03) & (y < 0)
+    rgb[buckle] = colour(look['buckle'])
     for side in 'lr':
         elbow, wrist = skeleton[f'lowerarm_{side}'][0], skeleton[f'hand_{side}'][0]
         along = wrist - elbow
         share = (points - elbow) @ along / (along @ along)
         arm = np.linalg.norm(points - elbow - np.outer(share, along), axis=1) < 0.09
-        cuff_at = (-0.14, 1.0) if look.get('stripe') else (0.86, 1.0)
-        rgb[shirt & arm & (share > cuff_at[0]) & (share < cuff_at[1])] = colour(look['collar'])
         if side == 'r':  # the watch is on the right wrist
             band = arm & (share > 0.87) & (share < 0.97) & ((zones == SKIN) | shirt)
             rgb[band] = colour(look['watch'][0])

@@ -39,6 +39,18 @@ export function addSabaFeatures(head: PartTaker, shapes: FigureShapes): void {
     head.add(ball, 0xbd8463, [side * 0.041, -0.046, 0.109], [0.007, 0.042, 0.012], {
       turn: [0.1, 0, side * 0.42],
     });
+  addSabaHair(head, shapes);
+}
+
+/** Hair and a toothpick for the modelled head, which has a mouth of its own. */
+export function addSabaModelFeatures(head: PartTaker, shapes: FigureShapes): void {
+  addSabaHair(head, shapes);
+  head.add(shapes.rod(0.0028, 0.0018, 0.095), 0xf0dcae, [-0.05, -0.068, 0.165], undefined, {
+    turn: [1.25, 0, 0.72],
+  });
+}
+
+function addSabaHair(head: PartTaker, shapes: FigureShapes): void {
   head.add(createHairShell(shapes.createFineBall(), HAIR), 0, [0, 0, 0]);
   addCurls(head, shapes.isFine);
 }

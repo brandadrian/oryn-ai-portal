@@ -5,7 +5,7 @@ import { addLimbs, type PlayerLimbs } from './limbs';
 import { PLAYER_LOOKS } from './looks';
 import { createFigureMaterials, type FigureMaterials } from './materials';
 import { PartCollector, type PartTaker } from './part-collector';
-import { addSabaFeatures } from './saba-head';
+import { addSabaFeatures, addSabaModelFeatures } from './saba-head';
 import { createFigureShapes, type FigureShapes, type Ring } from './shapes';
 import { createSkull } from './skull';
 import { addTorso } from './torso';
@@ -56,7 +56,8 @@ export const SKULL_EYES = { x: 0.043, y: 0.022, z: 0.103 };
 export function createHeadFeatures(kit: PlayerFigureKit, id: CharacterId): Group {
   const group = new Group();
   const parts = new PartCollector(kit.materials.plain);
-  FEATURES[id](parts, kit);
+  if (id === 'saba') addSabaModelFeatures(parts, kit.shapes);
+  else FEATURES[id](parts, kit);
   parts.build(group);
   return group;
 }

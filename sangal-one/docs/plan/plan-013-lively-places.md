@@ -2,14 +2,18 @@
 
 Requirement: [FR-111](../software-requirements-specification.md#proposed-fr-111) and its [addition](../software-requirements-specification.md#proposed-fr-111-places). Builds on the near figures of [plan-010](plan-010-models-and-pictures.md); works with the simple figures too.
 
+Numbers per place are in `src/content/2027/people.json` under `places` (`pc`, `phone`); turn them up there.
+
 | Spec | Package | Status |
 |---|---|---|
-| FR-111 1 to 4 | Street rule with test, fixed walks moved off the streets and bus lanes | Planned |
-| FR-111 5 to 9, 10, 11, 14 | Places as content (numbers PC and phone): walkers, groups, benches. Marktplatz, Bärenplatz, Multergasse first, then station and Bohl, then the rest | Planned |
+| FR-111 1 to 4 | Street rule with test, fixed walks moved off the streets and bus lanes (one walk in the Goliathgasse removed) | Built |
+| FR-111 5 to 9, 10, 11, 14 | Places as content (numbers PC and phone): walkers, groups, benches. Marktplatz, Bärenplatz, Multergasse first, then station and Bohl, then the rest | Built; Neumarkt on the phone waits for the draw calls |
+| FR-111 15 | Groups with glasses in front of bars | Built |
+| FR-089 | Near people with a skeleton everywhere, 24 on high and 12 on medium | Built |
 | FR-111 12 | Guests on restaurant terraces and at entrances | Planned |
 | FR-111 11 | Bathers at the Drei Weieren, after the Mannenweiher sample (FR-110) is merged | Planned |
 
 | Test | How | Result |
 |---|---|---|
-| FR-111 1, 2 | `tests/unit/street-rule.test.ts` | Not tested yet |
-| FR-111 3, 5 to 14 | Browser run on the Mac, speed and memory on the PC | Not tested yet |
+| FR-111 1, 2 | `tests/unit/street-rule.test.ts` | Passed for the fixed walks and placed people in the old town; no walk of a busy place crosses a street |
+| FR-111 3, 5 to 14 | Browser run on the Mac, speed and memory on the PC | Looked at in a few pictures only |

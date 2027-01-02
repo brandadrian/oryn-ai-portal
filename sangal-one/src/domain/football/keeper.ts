@@ -9,7 +9,7 @@ const REACTION_SECONDS = 0.18;
 const STANDING_REACH = 0.8;
 const LYING_SECONDS = 0.6;
 const GETTING_UP_SECONDS = 0.5;
-const SAVE_CHANCE = { straight: 0.95, perMetre: 0.22, highBall: 0.15 };
+const SAVE_CHANCE = { straight: 0.64, perMetre: 0.12, highBall: 0.15 };
 const SURE_CATCH = 1.1;
 
 export type SaveKind = 'catch' | 'parry';

@@ -1,0 +1,48 @@
+{
+  "labels": {
+    "open": "offe",
+    "running": "lauft",
+    "done": "erledigt",
+    "start": "Aafange",
+    "again": "Nomol spiele",
+    "stop": "Uufhöre",
+    "question": "Wie wotsch hii?",
+    "direct": "Direkt hin",
+    "walk": "Selber hingehen"
+  },
+  "places": {
+    "espenmoos": {
+      "name": "Espenmoos",
+      "x": 1472.15,
+      "z": -1481.64,
+      "direct": { "x": 1463.42, "z": -1478.66, "angle": 1.576 }
+    }
+  },
+  "missions": [
+    {
+      "id": "trialTraining",
+      "title": "Probetraining im Espenmoos",
+      "from": "Tranquillo Barnetta",
+      "task": "Chum is Espenmoos und mach drü Goal. I spil dir d Bäll.",
+      "steps": [
+        {
+          "id": "arrive",
+          "type": "goTo",
+          "hint": "Gang is Espenmoos zum Probetraining",
+          "place": "espenmoos",
+          "radius": 20
+        },
+        {
+          "id": "score",
+          "type": "miniGame",
+          "hint": "Mach drü Goal",
+          "place": "espenmoos",
+          "game": "football",
+          "goal": 3,
+          "score": "{hits} von {goal} Goal"
+        }
+      ],
+      "completion": "Drü Goal! Probetraining bestande, du bisch debii!"
+    }
+  ]
+}

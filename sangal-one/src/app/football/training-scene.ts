@@ -1,12 +1,13 @@
-import { Group, type Sprite } from 'three';
+import { Group, type BufferGeometry, type Mesh, type MeshBasicMaterial, type Sprite } from 'three';
 import type { FootballContent, TrainingPerson } from '../../content/schemas/football';
 import type { PitchFrame } from '../../domain/football/pitch-frame';
 import type { Runner } from '../../domain/football/runner';
+import type { GoalPlace } from '../../domain/football/shooting-view';
 import type { Training } from '../../domain/football/training';
 import { distanceBetween, type Point } from '../../shared/geometry';
 import { createKeeperFigure, createPasserFigure } from '../../world/football/footballer-looks';
 import { KeeperFigure, PasserFigure } from '../../world/football/footballer-motion';
-import { addCones, BallMeshes, createGoal } from '../../world/football/training-props';
+import { addCones, BallMeshes, createGoal, createTarget } from '../../world/football/training-props';
 import type { Figure, FigurePose } from '../../world/people/figure-kit';
 import { createNameLabel } from '../../world/people/name-label';
 import type { FootballWorld } from './football-world';
@@ -24,6 +25,7 @@ export class TrainingScene {
   #keeper: KeeperFigure;
   #passer: PasserFigure;
   #balls: BallMeshes;
+  #target: Mesh<BufferGeometry, MeshBasicMaterial> = createTarget();
   #labels: Record<TrainingPerson, Sprite>;
 
   constructor(content: FootballContent, world: FootballWorld, frame: PitchFrame) {
@@ -36,7 +38,7 @@ export class TrainingScene {
     this.#passer = new PasserFigure(kit, this.figures.passer);
     this.#area.position.set(frame.origin.x, this.#level, frame.origin.z);
     this.#area.rotation.y = frame.facing;
-    this.#area.add(createGoal(kit));
+    this.#area.add(createGoal(kit), this.#target);
     addCones(
       kit,
       this.#area,
@@ -63,6 +65,14 @@ export class TrainingScene {
     this.#balls.update(training.balls, (place) => this.#heightAt(place));
     this.#placeLabel('keeper', player);
     this.#placeLabel('passer', player);
+  }
+
+  /** The circle in the goal, bright as soon as the ball lies ready. */
+  showTarget(target: GoalPlace | null, isReady: boolean): void {
+    this.#target.visible = target !== null;
+    if (!target) return;
+    this.#target.position.set(target.x, target.y, 0.15);
+    this.#target.material.opacity = isReady ? 1 : 0.35;
   }
 
   /** Height of the grass compared with the goal line. */

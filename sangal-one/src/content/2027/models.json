@@ -15,6 +15,10 @@
     {
       "id": "woman-bob",
       "file": "assets/models/2027/people/woman-bob.glb"
+    },
+    {
+      "id": "bus-man",
+      "file": "assets/models/2027/bus/man.glb"
     }
   ],
   "looks": [
@@ -57,6 +61,22 @@
       "id": "woman-bob-blue",
       "model": "woman-bob",
       "picture": "assets/models/2027/people/woman-bob-blue.webp"
+    },
+    {
+      "id": "bus-man-vbsg",
+      "model": "bus-man",
+      "picture": "assets/models/2027/bus/man.webp"
     }
-  ]
+  ],
+  "people": {
+    "square": {
+      "x": -125,
+      "z": -165,
+      "radius": 60
+    },
+    "looks": {
+      "man": ["man-navy", "man-olive", "man-older-grey", "man-older-brown"],
+      "woman": ["woman-red", "woman-cream", "woman-bob-green", "woman-bob-blue"]
+    }
+  }
 }

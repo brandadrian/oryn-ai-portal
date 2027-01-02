@@ -90,9 +90,15 @@ function drawHeadSide(
     );
     head.box([item2 * 1.35, sill + 1.5, value], [0.8, 1.1, 0.08], sign2 > 0 ? 0x93ae8c : DARK_PANE);
   }
-  if (sign2 < 0) return;
+  if (sign2 > 0) drawEntrance(head, value, toLand > 0, pictures);
+}
+
+/** Door with the enamel sign to the land or the irises to the water */
+function drawEntrance(head: HandPlace, value: number, isFront: boolean, pictures: BathPictures): void {
+  const eave = EAVE;
+  const sill = 104;
   head.box([0, sill + 1.05, value + 0.02], [1.2, 2.1, 0.08], 0x1f2624);
-  if (toLand > 0) {
+  if (isFront) {
     head.wall(pictures.communityBath, [-1, 1], [eave - 0.05, eave + 0.95], value + 0.08, 99);
     head.quad(pictures.communityBath, [
       [-1, eave - 0.05, value + 0.1],

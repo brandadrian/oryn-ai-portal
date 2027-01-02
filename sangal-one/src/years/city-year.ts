@@ -4,6 +4,7 @@ import type { HotspotsContent } from '../content/schemas/hotspots';
 import type { MenusContent } from '../content/schemas/menus';
 import type { StartContent } from '../content/schemas/start';
 import type { SoundsContent } from '../content/schemas/sounds';
+import type { SouthContent } from '../content/schemas/south';
 import type { RadioContent } from '../content/schemas/radio';
 import type { CentreContent } from '../content/schemas/centre';
 import type { FootballContent } from '../content/schemas/football';
@@ -46,6 +47,7 @@ export interface YearContent {
   start: StartContent;
   mustard?: MustardContent;
   sounds?: SoundsContent;
+  south?: SouthContent;
   radio?: RadioContent;
   football?: FootballContent;
   grabenhalle?: GrabenhalleContent;

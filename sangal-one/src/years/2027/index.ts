@@ -4,6 +4,7 @@ import hotspots from '../../content/2027/hotspots.json';
 import start from '../../content/2027/start.json';
 import menus from '../../content/shared/menus.json';
 import sounds from '../../content/2027/sounds.json';
+import south from '../../content/2027/south.json';
 import radio from '../../content/2027/radio.json';
 import centre from '../../content/2027/centre.json';
 import football from '../../content/2027/football.json';
@@ -46,6 +47,7 @@ export const year: CityYear = {
     radio,
     scooters,
     sounds,
+    south,
     oldTownShops,
     spisergasse,
     people,

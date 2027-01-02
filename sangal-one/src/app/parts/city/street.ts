@@ -49,7 +49,9 @@ export function setup(): void {
   });
   parts.market.marketFurniture();
   parts.facades.buildFacades();
-  addOldTownMeshes(scene, batch, game.ground, [street, grass, abbeyPaving], (material) => {
+  addOldTownMeshes(scene, batch, game.ground, [street, grass, abbeyPaving], (material, positions) => {
+    // The paving of the abbey lies below its lawns
+    if (material !== abbeyPaving) parts.grass.rememberFlatPart({ positions, isMeadow: material === grass });
     if (material instanceof MeshStandardMaterial) parts.districtBuild.withGrit(material);
   });
 }

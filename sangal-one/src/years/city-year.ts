@@ -29,6 +29,7 @@ import type { OldTownShopsContent } from '../content/schemas/old-town-shops';
 import type { OldTownLandmarksContent } from '../content/schemas/old-town-landmarks';
 import type { OldTownPavingContent } from '../content/schemas/old-town-paving';
 import type { AbbeyContent } from '../content/schemas/abbey';
+import type { GrassContent } from '../content/schemas/grass';
 import type { GrabenContent } from '../content/schemas/graben';
 import type { StreetPeopleContent } from '../content/schemas/street-people';
 import type { PeopleContent } from '../content/schemas/people';
@@ -93,6 +94,7 @@ export interface YearContent {
   oldTownPaving?: OldTownPavingContent;
   abbey?: AbbeyContent;
   graben?: GrabenContent;
+  grass?: GrassContent;
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
   people?: PeopleContent;

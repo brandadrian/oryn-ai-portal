@@ -216,8 +216,11 @@ export class DistrictView {
       })),
     }));
     const strips = buildStreetStrips(ways, {
-      heightAt: (x, z) => heightInTile(tile, districts, x, z),
+      // Only the last corners reach into the neighbour
+      heightAt: (x, z) => districts.heightAt(x, z) ?? heightInTile(tile, districts, x, z),
       isLeftOut: (x, z) =>
+        // Streets across the border are listed in both tiles, each one draws its own part
+        districts.keyAt(x, z) !== tile.key ||
         isInOldTown(x, z) ||
         ownGround.some(([west, east, north, south]) => x > west && x < east && z > north && z < south),
     });

@@ -89,6 +89,7 @@ function advance(dt: number, now: number): void {
   camera.moveHero(dt, Math.hypot(game.x - x, game.z - z), facing);
   game.heroStep(dt);
   moveFeatures(dt);
+  parts.grass.grassStep(dt);
   camera.placeCamera(dt, now - input.lastLook < LOOKS_AROUND_MS);
   if (start.starting) start.startCamera(now);
   moveSun();

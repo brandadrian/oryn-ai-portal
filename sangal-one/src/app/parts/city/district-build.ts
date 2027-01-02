@@ -33,8 +33,17 @@ export const tileHooks: DistrictAdditions['tile'] = additions.tile;
 export function landmark(key: string, draw: Landmark): void {
   additions.addLandmark(key, draw);
 }
+function lawnPicture(): Texture {
+  const { map } = parts.renderer.grass;
+  if (!map) throw new Error('The meadow has no picture');
+  return map;
+}
 export const withGrit = (material: MeshStandardMaterial): MeshStandardMaterial =>
-  addGrit(material, () => grit);
+  addGrit(
+    material,
+    () => grit,
+    () => lawnPicture(),
+  );
 
 /** Changes of the places to measured houses, by the number of the building */
 export const QUARTER_HOUSES: Record<string, HouseLook> = {};

@@ -1004,7 +1004,7 @@ Adrian added on the same day that the hotspots of St. Gallen should be livelier 
 | Blumenbergplatz | 0 | 12 | 6 | Walk, cross, wait |
 | Broderbrunnen | only following walkers | 15 | 7 | Meet and talk at the fountain, wait |
 | Roter Platz | only following walkers | 20 | 8 | Sit in the red lounge, talk |
-| Neumarkt and Vadianstrasse | only following walkers | 20 | 8 | Walk, shop, wait for the bus |
+| Neumarkt and Vadianstrasse | only following walkers | 35 | 14 | Walk, shop, wait for the bus |
 | Stadtpark (theatre, museums) | only following walkers | 20 | 8 | Stroll, sit on benches and on the grass |
 | Grabenhalle (evening events) | only following walkers | 15 | 7 | Stand in groups; FR-115 takes precedence |
 | University (HSG) | only following walkers | 25 | 10 | Walk between buildings, sit on steps, talk |
@@ -1015,7 +1015,7 @@ Adrian added on the same day that the hotspots of St. Gallen should be livelier 
 |---:|---|---|
 | 14 | At every place of both tables the people do something that fits: stand and talk, sit, shop at a stall or a window, wait, or walk. Not everybody walks. | Adrian looks at each place |
 
-Bars: Adrian added on 2 January 2027 that people stand in front of bars, talk and clink glasses, for example at the Marktplatz, the Südbar and Café Seeger. Status of point 15: **Proposed**, the numbers wait for Adrian's confirmation. The sounds of talk and glasses belong to the work on the ambient sounds (FR-108).
+Bars: Adrian added on 2 January 2027 that people stand in front of bars, talk and clink glasses, for example at the Marktplatz, the Südbar and Café Seeger. Status of point 15: **Confirmed** by Adrian on 2 January 2027. The sounds of talk and glasses belong to the work on the ambient sounds (FR-108).
 
 | # | Requirement | Checked by |
 |---:|---|---|

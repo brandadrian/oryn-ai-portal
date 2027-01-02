@@ -226,6 +226,47 @@ The other missions of [plan-006](plan/plan-006-missions.md) are not part of this
 | 3 | Is the mission there from the start, or only after the mission with Pipo as planned before? | From the start, as the first mission |
 | 4 | Is there a reward for three goals? | Only praise from Barnetta and the tick |
 
+### <a id="proposed-fr-073"></a>FR-073 Audimax of the HSG (new version)
+
+Why: Adrian wants the university as real as possible. The research in [hsg-interior.md](assets/sources/hsg-interior.md) shows that the Audimax is not in the main building but in the library building (room 09-010, 642 seats). This version replaces the «lecture hall» of the table above. Values marked there as estimates may change once own photos exist.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The player can walk into the main building 01 through its door on the side of the terrace, and into the library building 09 through its sliding door. Going out the same way puts them outside in front of that door. | Browser test, both doors |
+| 2 | The entrance hall of the main building has raw board-marked concrete, square columns, a dark polished floor, the free concrete stair with a dark wooden handrail, the info desk and the cafeteria, with the values of the source file. The stair can be climbed to the first landing. | Picture next to photo P1, browser test |
+| 3 | A passage leads from the hall to the foyer of the library building. Green signs «Audimax 09-010» with an arrow show the way at every turn. | Browser test, picture |
+| 4 | The foyer of the library building is bright and low, with concrete ribs on the ceiling, a radial floor, round columns, the cafeteria in a window niche with a long bench, and the curved rear wall of the Audimax with the cloakroom under it. | Picture next to photo P7 |
+| 5 | The Audimax is a quarter circle with 19 rising rows around a low curved stage, two aisles with steps, continuous light desks and light wooden seats, about 650 seats, a dark wooden ceiling with downlights, a lighting truss, concrete side walls, a band of inner windows to the library, a lectern and one large screen beside the stage. Sizes and colours as in the source file. | Picture next to photo P8, count of seats 620 to 680 |
+| 6 | The player can walk up and down both aisles and along every row and stand at the lectern. No wall, desk or step can be walked through, nobody falls out of the room. | Browser test along every wall |
+| 7 | At the places of the art works listed in the source file there is no copy of any work. A spot stays plain or gets a neutral placeholder without motif. | Picture check against the list |
+| 8 | All sizes, colours, texts of signs and positions of the rooms are in one content file, so that they can be changed without program code ([NFR-014](#nfr-014)). | Unit test: a changed value changes the room |
+| 9 | The rooms are loaded when the player enters and removed when they leave ([NFR-011](#nfr-011)). | Enter and leave ten times, memory stays the same |
+| 10 | The info menu names the photos that were looked at, as for the other places. | Picture |
+
+### <a id="proposed-fr-074"></a>FR-074 Mission «Management-Seminar an der HSG» (new version)
+
+Why: the mission now plays in the real Audimax, comes after the training at Espenmoos, and the sales guy stands in front of the door. Replaces the text of the table above.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The mission arrives when «Probetraining im Espenmoos» ([FR-082](#proposed-fr-082)) is done. The seminar office calls with the text of the mission. | Browser test, unit test of `after` |
+| 2 | The signpost leads to the door of the main building 01, then through the hall and the passage to the Audimax. | Browser test, picture |
+| 3 | The sales guy stands in the foyer in front of the door of the Audimax and lets nobody through. Three rounds of answers as in [plan-006](plan/plan-006-missions.md). No answer leads to a signature, the pen is always empty. After three clear answers he leaves for his next call, and the door opens. | Browser test of all answers |
+| 4 | During the mission Jakob and the three students stand in the foyer and talk to the player. When the door opens they go into the Audimax and sit down. | Browser test, picture |
+| 5 | The beamer is repaired in three parts: choose the right cable among four, choose the right source, turn the picture sharp. Mouse, touch and keys work. A wrong choice only shows «No signal», there is no time limit. Order and right answers change every game. | Browser test with each input, each with a wrong choice |
+| 6 | When the beamer works, the screen lights up, the lecturer at the lectern starts the seminar, the students applaud, and the app shows a tick. | Browser test |
+| 7 | The lecturer is a parody of Magdalena Martullo-Blocher as in [FR-058](#fr-058): marked in the info menu, a plain face, a neutral computer voice. She only says the sentences listed in [QUELLEN.md](assets/sources/QUELLEN.md) or a harmless greeting. No politics. | Every sentence compared with the list |
+| 8 | After the mission the figures return to the terrace. The Audimax stays open and can be visited at any time. | Browser test |
+| 9 | All texts, places and figures of the mission are content in `missions.json`. Only the game `beamer` is new program code. | Review of the change |
+
+### Open questions for FR-073 and FR-074
+
+| # | Question | Proposal |
+|---:|---|---|
+| 1 | Should the way lead through the famous hall of the main building, as the real way does, or straight into the library building? | Both doors work, the signpost leads through the main building |
+| 2 | What stands at the places of the art works? | A plain placeholder without motif, for example a band of plain coloured tiles where Miró's frieze is, so that the wall is not empty |
+| 3 | Are the upper floors of the main building walkable? | No, only up to the first landing of the stair |
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |

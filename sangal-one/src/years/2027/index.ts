@@ -36,6 +36,7 @@ import abbey from '../../content/2027/abbey.json';
 import graben from '../../content/2027/graben.json';
 import people from '../../content/2027/people.json';
 import phone from '../../content/2027/phone.json';
+import posters from '../../content/2027/posters.json';
 import buses from '../../content/2027/buses.json';
 import rail from '../../content/2027/rail.json';
 import roadTraffic from '../../content/2027/road-traffic.json';
@@ -86,6 +87,7 @@ export const year: CityYear = {
     bridges,
     oldTownFurniture,
     phone,
+    posters,
     radio,
     scooters,
     sounds,

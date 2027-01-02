@@ -37,6 +37,7 @@ import type { PeopleContent } from '../content/schemas/people';
 import type { OldTownHousesContent } from '../content/schemas/old-town-houses';
 import type { MissionsContent } from '../content/schemas/missions';
 import type { PhoneContent } from '../content/schemas/phone';
+import type { PostersContent } from '../content/schemas/posters';
 import type { RailContent } from '../content/schemas/rail';
 import type { BusesContent } from '../content/schemas/buses';
 import type { RoadTrafficContent } from '../content/schemas/road-traffic';
@@ -110,6 +111,7 @@ export interface YearContent {
   eastLanes?: OldTownHousesContent;
   marketSquare?: OldTownHousesContent;
   phone?: PhoneContent;
+  posters?: PostersContent;
   missions?: MissionsContent;
   rail?: RailContent;
   buses?: BusesContent;

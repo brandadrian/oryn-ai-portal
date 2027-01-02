@@ -86,28 +86,7 @@ function drawMachines(site: MarketSite): void {
       0x23303a,
       [0.05],
     );
-    site.lumps.add(
-      'bohl',
-      cube,
-      [
-        [x + 1.5, y + 1.25, z],
-        [1.25, 2.1, 0.16],
-      ],
-      0x3a4044,
-      [1.3],
-    );
-    site.lumps.add(
-      'bohl',
-      cube,
-      [
-        [x + 1.5, y + 1.3, z],
-        [1.05, 1.8, 0.2],
-      ],
-      0xdfe3da,
-      [1.3],
-    );
     site.tools.addObstacle({ x, z }, 0.55);
-    site.tools.addObstacle({ x: x + 1.5, z }, 0.35);
   }
 }
 

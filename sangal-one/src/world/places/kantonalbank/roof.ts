@@ -8,6 +8,7 @@ import {
   type Triangle,
 } from '../../city/measured-triangles';
 import type { OutlineSide } from '../../building-kit/masonry/outline';
+import { isOnLine } from '../../building-kit/masonry/surveyed-line';
 import type { BankDrawing } from './bank-drawing';
 import { BAND, PARAPET } from './storeys';
 
@@ -28,13 +29,18 @@ const SINK_M = 0.6;
 /** Flat roof of the single storey that stands out at the southern corner */
 const ANNEX_TOP = 7.2;
 
-const isOnSide = ([x, , z]: Position, { surface, length }: OutlineSide): boolean => {
-  const [fromX, , fromZ] = surface.at(0, 0, 0);
+const isOnSide = (corner: Position, { surface, length }: OutlineSide): boolean => {
+  const [x, , z] = surface.at(0, 0, 0);
   const [toX, , toZ] = surface.at(length, 0, 0);
-  const [dx, dz] = [(toX - fromX) / length, (toZ - fromZ) / length];
-  const along = (x - fromX) * dx + (z - fromZ) * dz;
-  const away = Math.abs((x - fromX) * dz - (z - fromZ) * dx);
-  return away < ON_FRONT_M && along > -PAST_END_M && along < length + PAST_END_M;
+  const margin = { away: ON_FRONT_M, past: PAST_END_M };
+  return isOnLine(
+    corner,
+    [
+      { x, z },
+      { x: toX, z: toZ },
+    ],
+    margin,
+  );
 };
 
 const lowestOf = (triangle: Triangle): number => Math.min(...triangle.map(([, up]) => up));

@@ -47,11 +47,11 @@ export function createTrainControls(controls: TrainControls): RideControls {
       bus.busButtons(enter, second);
       if (!passenger() && nearTrain()) second.style.display = 'none';
     },
-    insideCamera: () => {
+    insideCamera: (dt) => {
       const model = ridden();
       const run = model?.run as Run | null | undefined;
-      if (model && run) ride.placeView(model, run);
-      else bus.insideCamera();
+      if (model && run) ride.placeView(model, run, dt);
+      else bus.insideCamera(dt);
     },
   };
 }

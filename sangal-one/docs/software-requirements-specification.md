@@ -159,7 +159,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-095"></a>FR-095 | Fast first load | At the first visit a loading screen is visible at once and the player can walk sooner, on PC and phone. Checks: [detail](#proposed-fr-095). | Should | S-02 | UC-01 |
 | <a id="fr-097"></a>FR-097 | Start screen tells who and where | The start screen says who each figure is instead of how it looks, and what there is at each start place. Checks: [detail](#proposed-fr-097). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
 | <a id="fr-098"></a>FR-098 | Running match at the stadium | Whoever goes to the stadium finds a running game of FC St. Gallen in front of full stands. Checks: [detail](#proposed-fr-098). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
-| <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). | Should | S-01 | UC-01 |
+| <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -713,7 +713,7 @@ Not part of this: taking part in the match. The training at Espenmoos ([FR-070](
 
 ### <a id="proposed-fr-101"></a>FR-101 Frame rate control
 
-Status: **Proposed** on 2 January 2027, not yet confirmed.
+Status: **Confirmed** by Adrian on 2 January 2027. Built, tests in [plan-012](plan/plan-012-frame-rate.md).
 
 Why: Adrian asked on 2 January 2027 whether 50 pictures per second are noticeable and wants a control in the settings to try it.
 

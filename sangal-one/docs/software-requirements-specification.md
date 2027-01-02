@@ -1253,7 +1253,7 @@ Bars: Adrian added on 2 January 2027 that people stand in front of bars, talk an
 
 ### <a id="proposed-fr-125"></a>FR-125 Saba and Ueli in the style of the new people
 
-Status: **Confirmed** by Adrian on 2 January 2027. The sample is built ([plan-020](plan/plan-020-player-figures.md)) and waits for Adrian's look. Adrian asked on 2 January 2027 for the two player characters in the same style as the new people of [FR-089](#proposed-fr-089). It changes the looks of [FR-049](#fr-049).
+Status: **Confirmed** by Adrian on 2 January 2027. The sample is built ([plan-025](plan/plan-025-player-figures.md)) and waits for Adrian's look. Adrian asked on 2 January 2027 for the two player characters in the same style as the new people of [FR-089](#proposed-fr-089). It changes the looks of [FR-049](#fr-049).
 
 | # | Requirement | Checked by |
 |---:|---|---|

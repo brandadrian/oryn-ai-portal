@@ -7,6 +7,8 @@ import {
   loopPart,
   murmurLevel,
   crowdStepPause,
+  easedCrowd,
+  peopleShare,
   placeLevel,
   toDrop,
 } from '../../src/domain/audio/ambience';
@@ -86,6 +88,14 @@ describe('murmur and organ (FR-108)', () => {
     expect(organLevel(organ, { x: -2, z: 8 }).level).toBe(1);
     expect(organLevel(organ, { x: 17, z: -22 }).level).toBeGreaterThan(0.4);
     expect(organLevel(organ, { x: 100, z: -2 }).level).toBe(0);
+  });
+
+  it('is nearly silent without people and changes softly (FR-108)', () => {
+    expect(peopleShare(0)).toBeLessThan(0.1);
+    expect(peopleShare(1)).toBe(1);
+    const first = easedCrowd(0, 1);
+    expect(first).toBeLessThan(0.3);
+    expect(easedCrowd(first, 1)).toBeGreaterThan(first);
   });
 
   it('has steps only with 5 walkers or more, faster with more (FR-108)', () => {

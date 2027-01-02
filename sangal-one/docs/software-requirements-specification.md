@@ -896,6 +896,8 @@ What exists: the murmur follows the visible walkers, is quiet and already loudes
 
 The game knows no time of day (always a summer day), so there is no «more in the evening».
 
+Adrian's wish on 2 January 2027 («es soll einfach leiser werde je weniger menschen zu sehen sind»): murmur, old town crowd, terraces and glasses follow the people nearby, softly. Without people about 5 % of the full level is left. The full levels stay.
+
 #### Recordings
 
 Licences read on 2 January 2027 from the Freesound pages. Nobody has listened to them.

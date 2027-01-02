@@ -48,6 +48,16 @@ export const murmurLevel = (listener: Point, people: Iterable<Point>): number =>
   return Math.min(1, Math.sqrt(count / FULL_CROWD));
 };
 
+/** What is left of voices and glasses when nobody is around */
+const EMPTY_SHARE = 0.05;
+/** Share of the way to the new level per update, so nothing jumps */
+const CROWD_EASE = 0.15;
+
+/** The sounds of people follow the people around, softly: `crowd` so far, `now` from `murmurLevel`. */
+export const easedCrowd = (crowd: number, now: number): number => crowd + (now - crowd) * CROWD_EASE;
+
+export const peopleShare = (crowd: number): number => EMPTY_SHARE + (1 - EMPTY_SHARE) * crowd;
+
 const STEPS_RANGE = 15;
 const STEPS_FROM = 5;
 

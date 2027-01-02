@@ -1,6 +1,8 @@
 import type { SoundsContent } from '../content/schemas/sounds';
 import {
   crowdStepPause,
+  easedCrowd,
+  peopleShare,
   engineBands,
   murmurLevel,
   placeLevel,
@@ -32,6 +34,8 @@ export interface AmbienceWorld {
 
 const CLINK_VOLUME = 0.07;
 const CROWD_STEP_SHARE = 0.6;
+/** Sounds with a place that come from people and follow how many are to be seen */
+const OF_PEOPLE = new Set(['cityCrowd', 'terrace']);
 const PLAN_AHEAD = 0.3;
 const SILENT = { idle: 0, slow: 0, fast: 0, rate: 1 };
 const CAR_RANGE = 55;
@@ -60,6 +64,8 @@ export class RecordedSounds {
   #lastStep = 0;
   #nextCrowdStep = 0;
   #nextClink = 0;
+  /** How busy it is around the player, 0 to 1 */
+  #crowd = 0;
 
   constructor(content: SoundsContent, world: AmbienceWorld) {
     this.#content = content;
@@ -82,10 +88,13 @@ export class RecordedSounds {
       fountain: this.#world.fountains(),
       sausages: this.#world.sausageStands(),
     };
+    this.#crowd = easedCrowd(this.#crowd, murmurLevel(listener, this.#world.people()));
+    const share = peopleShare(this.#crowd);
     for (const [name, recording] of Object.entries(this.#content.recordings)) {
       const places = live[name] ?? recording.places;
       if (!places || !recording.range) continue;
-      const level = placeLevel(listener, places, recording.range);
+      const near = placeLevel(listener, places, recording.range);
+      const level = OF_PEOPLE.has(name) ? near * share : near;
       if (name === 'terrace') this.#clink(studio, level);
       const pause = NOW_AND_THEN[name];
       if (pause) {
@@ -93,7 +102,7 @@ export class RecordedSounds {
         if (level > 0) this.#once(studio, name, level, shortest + studio.random() * (longest - shortest));
       } else this.#loop(studio, name, level);
     }
-    this.#loop(studio, 'murmur', murmurLevel(listener, this.#world.people()));
+    this.#loop(studio, 'murmur', this.#crowd);
     this.#crowdSteps(studio, listener);
   }
 

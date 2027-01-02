@@ -33,8 +33,6 @@ test('a limit of the pictures per second works at once and is kept', async ({ ga
   await expect(game.page.locator('#frameCounter')).toHaveText(/^\d+ Bilder\/s$/);
   await game.page.reload();
   await game.waitUntilRunning();
-  await game.page.locator('#go').waitFor();
-  await game.begin();
   await expect(game.page.locator('#settings [data-frames="30"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(game.page.locator('#frameCounter')).toBeVisible();
 });

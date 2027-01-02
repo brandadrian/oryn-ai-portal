@@ -1,9 +1,10 @@
 import type { SoundsContent } from '../content/schemas/sounds';
-import { playBump, playDoor, playFootstep, playHorn } from '../domain/audio/effects';
+import { HORN_BLASTS, playBump, playDoor, playFootstep, playHorn } from '../domain/audio/effects';
 import { forVehicle, type VehicleSound } from '../domain/audio/engine-sound';
 import { nearness } from '../domain/audio/loudness';
 import { distanceBetween, type Point } from '../shared/geometry';
 import { CityAmbience } from './city-ambience';
+import type { FunicularMotion, FunicularSound } from './funicular-sound';
 import type { PlaceMusic } from './place-music';
 import type { Organ } from './organ';
 import type { Mixer } from './mixer';
@@ -20,6 +21,9 @@ export interface Recorded {
   sounds: RecordedSounds;
   music: PlaceMusic;
   organ: Organ;
+  funicular: FunicularSound;
+  /** Null while the car stands */
+  funicularMotion: () => FunicularMotion | null;
   /** How much the place of the player echoes */
   echo: () => number;
 }
@@ -55,12 +59,21 @@ export class GameSounds {
       return;
     }
     const near = isOwn ? 'own' : nearness(distanceBetween(place, this.#world.listener()), HORN_RANGE);
-    playHorn(studio.effects, forVehicle(this.#content.horns, vehicle.kind), studio.now, near);
+    const chord = forVehicle(this.#content.horns, vehicle.kind);
+    playHorn(studio.effects, chord, studio.now, near, forVehicle(HORN_BLASTS, vehicle.kind));
   }
 
   door(): void {
     const studio = this.#mixer.playing;
     if (studio) playDoor(studio.effects, studio.now);
+  }
+
+  /** Signal and doors of the funicular, `level` is how near they are */
+  funicularDoor(level: number): void {
+    const studio = this.#mixer.playing;
+    if (!studio || level <= 0) return;
+    this.#recorded?.funicular.signal(studio, level);
+    if (level > 0.5) playDoor(studio.effects, studio.now + 0.4);
   }
 
   busDoor(): void {
@@ -86,8 +99,7 @@ export class GameSounds {
     const ride = this.#world.ride();
     this.#world.humOwnSounds(!isPaused && Boolean(ride?.vehicle.hasOwnSounds));
     const recorded = this.#recorded;
-    recorded?.music.update(studio, isPaused ? null : listener);
-    recorded?.organ.update(studio, isPaused ? null : listener);
+    this.#updateMusicAndFunicular(studio, isPaused ? null : listener);
     if (isPaused) {
       this.#pause(vehicles, listener, ride !== null);
       return;
@@ -96,6 +108,15 @@ export class GameSounds {
     this.#updateSurroundings(studio, listener);
     if (!ride) this.#updateSteps(studio);
     city.update(listener, recorded?.sounds.isHeard('birds'));
+  }
+
+  /** Without a listener they fade out */
+  #updateMusicAndFunicular(studio: Studio, listener: Point | null): void {
+    if (!this.#recorded) return;
+    const { music, organ, funicular, funicularMotion } = this.#recorded;
+    music.update(studio, listener);
+    organ.update(studio, listener);
+    funicular.update(studio, listener && funicularMotion());
   }
 
   #updateSurroundings(studio: Studio, listener: Point): void {

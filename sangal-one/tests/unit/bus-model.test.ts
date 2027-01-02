@@ -2,7 +2,7 @@ import { BoxGeometry, Group, Mesh, MeshStandardMaterial, Texture } from 'three';
 import { expect, test } from 'vitest';
 import { BusModel, type BusState } from '../../src/world/vehicles/bus-model';
 
-/** A stand-in with the names of the parts that tools/models/man_bus.py writes */
+/** A stand-in with the names of the parts that tools/models/buses.py writes */
 function shape(): Group {
   const painted = new MeshStandardMaterial({ map: new Texture() });
   const model = new Group();
@@ -66,4 +66,18 @@ test('the glass is see-through and the rest is painted', () => {
     (bus.root.getObjectByName(name) as Mesh).material as MeshStandardMaterial;
   expect(material('glass').transparent).toBe(true);
   expect(material('body').transparent).toBe(false);
+});
+
+test('a part behind a joint has one door, one axle and no driver, and carries poles only if told to', () => {
+  const model = shape();
+  const near = model.getObjectByName('near') as Group;
+  for (const name of ['driver', 'door-2-a', 'door-2-b', 'door-3-a', 'door-3-b', 'wheel-front-left'])
+    near.getObjectByName(name)?.removeFromParent();
+  const poles = new Group();
+  poles.name = 'poles';
+  model.add(poles);
+  const tail = new BusModel(model, { hasExtras: true, near: 70 });
+  tail.update({ ...standing, isAtStop: true, seconds: 5 });
+  expect(tail.openness).toBe(1);
+  expect(visible(tail, 'poles')).toBe(false);
 });

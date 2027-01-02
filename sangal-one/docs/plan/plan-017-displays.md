@@ -2,12 +2,13 @@
 
 Status: **In progress**. [FR-105](../software-requirements-specification.md#proposed-fr-105) confirmed by Adrian on 2 January 2027. Each part starts with a sample, shown in the preview only until Adrian has confirmed its look.
 
-| Spec | Package | Claude | Glimmer 1.5 | Status |
-|---|---|---|---|---|
-| FR-105 A, sample | **1** Live board at Marktplatz Bohl and at the Appenzeller Bahn stop at the station | Sonnet | – | In progress |
-| FR-105 A, rest | **2** The other stops with a board | Sonnet | – | Waits for the sample |
-| FR-105 B | **3** One style for map, tasks, hints and buttons | Sonnet | – | Waits until phone, loading screen and start texts are in plan-005 |
-| FR-105 C | **4** Posters | Sonnet | Poster texts, checked | Planned |
+| Spec | Package | Claude | Status |
+|---|---|---|---|
+| FR-105 A, sample | **1** Live board at Marktplatz Bohl and at the Appenzeller Bahn stop at the station | Sonnet | Done and live |
+| FR-105 A, rest | **2** The other stops with a board | Opus | Planned |
+| FR-105 B, sample | **3** One style for map, task, hints and buttons: `hud.css` | Opus | Built, waits for the browser run and for Adrian's look |
+| FR-105 B, rest | **4** Place card, questions, windows and picture counter in the same style | Opus | Waits for the sample |
+| FR-105 C | **5** Posters, sample first | Opus | Planned |
 
 ## Found while planning
 
@@ -47,3 +48,14 @@ Fourteen posters. They hang on two columns (Bohl, Neumarkt), in 25 panels at bus
 | FR-105 A2 against the arriving bus | Adrian waits at a stop | Not tested yet |
 | FR-105 A2, a listed bus arrives | `transit.spec` on the Mac, commit 3c5a2bb | Passed on PC and phone. «jetzt» without a bus was seen and fixed afterwards, to be run again |
 | Phone, frame rate, memory, the other browser tests | `tools/test.sh` needs Docker with a graphics card | Not tested yet |
+
+## Tests of part B, sample
+
+| Test | How | Result |
+|---|---|---|
+| FR-105 B1 | Pictures before and after, Adrian compares | Not tested yet |
+| FR-105 B2, B3 | `tools/test.sh hud`, PC and phone, upright and across | Mac, 9d21659: task and hint overlapped once on the phone while the hint slid in. Fixed, to be run again. A page with only these parts, without the game, shows no overlap at 1280 x 720, 1000 x 720, 734 x 343 and 393 x 659 |
+| FR-105 B4 | `tools/test.sh` windows, sound, phone, missions, football, play | Mac, 9d21659: all passed except phone, the open phone covered the buttons. Fixed, phone to be run again |
+| FR-105 B5 | Review: no text or content file changed | Fulfilled |
+
+On a phone held across, the four buttons stand in two rows of two instead of three rows, because 44 px each would reach the joystick. The small line below the logo is hidden on phones, it would be unreadable. While the phone is in the hand, the four buttons step aside on phones. FR-127 replaces them with one menu button there.

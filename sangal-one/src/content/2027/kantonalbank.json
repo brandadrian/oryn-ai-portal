@@ -1,0 +1,76 @@
+{
+  "source": "Headquarters of the St.Galler Kantonalbank, St.Leonhard-Strasse. Outline, heights and roof: measured house 145470766. Divisions of the fronts: estimated from the photos in docs/assets/sources/photo-references.md.",
+  "houseId": "145470766",
+  "centre": [-352, 184],
+  "colors": {
+    "concrete": "#cfcac0",
+    "spandrel": "#5d5147",
+    "frames": "#2f2a26",
+    "soffit": "#a9a59c",
+    "hallFrames": "#c9cbc8",
+    "cladding": "#4b443e",
+    "roof": "#8d8a83",
+    "railing": "#77797a"
+  },
+  "lettering": {
+    "text": "Kantonalbank",
+    "color": "#f6f6f2",
+    "font": "bold 100px 'Open Sans', Tahoma, Arial, sans-serif"
+  },
+  "lines": [
+    {
+      "name": "West",
+      "points": [
+        [-348.84, 160.6],
+        [-352.67, 159.87],
+        [-375.9, 175.09],
+        [-376.4, 177.22],
+        [-379.04, 189.79],
+        [-388.95, 196.3],
+        [-389.76, 200.07],
+        [-378.63, 216.93],
+        [-374.75, 217.78],
+        [-364.05, 210.78]
+      ]
+    },
+    {
+      "name": "East",
+      "points": [
+        [-358.15, 207.27],
+        [-354.22, 208.05],
+        [-331.0, 192.83],
+        [-329.38, 184.99],
+        [-316.01, 176.15],
+        [-315.17, 171.24],
+        [-328.57, 151.13],
+        [-332.29, 150.31],
+        [-342.92, 157.18],
+        [-343.38, 159.12]
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "line": "West",
+      "side": 3,
+      "along": 6.4,
+      "width": 4.8
+    },
+    {
+      "line": "East",
+      "side": 2,
+      "along": 4.2,
+      "width": 4.2
+    }
+  ],
+  "annex": {
+    "eastEdge": -360,
+    "columns": [
+      [-387, 203.2],
+      [-384.9, 212.4],
+      [-382.6, 219.6],
+      [-373.6, 218],
+      [-366.2, 213.4]
+    ]
+  }
+}

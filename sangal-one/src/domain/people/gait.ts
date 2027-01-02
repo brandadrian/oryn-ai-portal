@@ -73,3 +73,15 @@ export function raiseArms(pose: Pose): Pose {
   pose.left.shoulder = pose.right.shoulder = ARMS_UP;
   return pose;
 }
+
+/** The right hand holds a glass in front of the body. */
+export function holdGlass(pose: Pose): Pose {
+  Object.assign(pose.right, { shoulder: -0.3, elbow: -1.1 });
+  return pose;
+}
+
+/** On a bench: thighs level, lower legs down, hands near the lap. */
+export function sitPose(seconds: number, own: number): Pose {
+  const leg = (): LimbAngles => ({ hip: -1.5, knee: 1.5, foot: 0, shoulder: -0.25, elbow: -0.9 });
+  return { left: leg(), right: leg(), twist: 0, headTurn: 0.4 * Math.sin(seconds * 0.4 + own * 7), rise: 0 };
+}

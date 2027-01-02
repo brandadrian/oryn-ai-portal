@@ -5,6 +5,7 @@ import type { CityBatch } from '../../building-kit/city-batch';
 import type { PlaceTools } from '../../building-kit/place-tools';
 import { drawAnnex } from './annex';
 import { drawArrivalHall } from './arrival-hall';
+import { drawBuses, type StandingBus } from './buses';
 import { drawCollege } from './college';
 import { groundFields, prepareGround, type GroundOfCity } from './ground';
 import { drawMainBuilding } from './main-building';
@@ -20,16 +21,16 @@ import { createStationMaterials } from './station-materials';
 import { StationSite, type StationTile } from './station-site';
 import { drawTownHall } from './town-hall';
 import { TrackGrid } from './track-grid';
-import { drawTrains } from './trains';
+import { drawTrains, type StandingCar } from './trains';
 
-const PARTS: Record<StationPart, DrawStationPart> = {
+/** The trains are drawn apart, as their models take the place of the plain ones */
+const PARTS: Record<Exclude<StationPart, 'trains'>, DrawStationPart> = {
   mainBuilding: drawMainBuilding,
   arrivalHall: drawArrivalHall,
   townHall: drawTownHall,
   squareHouses: drawSquareHouses,
   platforms: drawPlatforms,
   overhead: drawOverhead,
-  trains: drawTrains,
   square: drawSquare,
   college: drawCollege,
   annex: drawAnnex,
@@ -46,6 +47,10 @@ export interface StationCity extends GroundOfCity {
   heightOnTile: (tile: StationTile, x: number, z: number) => number;
   /** Distance from which the fine details are hidden */
   detailDistance: number;
+  /** Puts the models of the trains in the place of the plain ones */
+  dressTrains: (plain: Group, cars: readonly StandingCar[]) => void;
+  /** The same for the buses that wait on the square */
+  dressBuses: (plain: Group, buses: readonly StandingBus[]) => void;
 }
 
 const isSolid = (body: BufferGeometry): boolean => /^(Box|Cylinder)/.test(body.type);
@@ -100,7 +105,7 @@ export class Station {
     let site: StationSite | undefined;
     const main = city.collect(`${tile.key}/bahnhof`, (_, batch) => {
       site = new StationSite({ tile, grid, batch }, random, groundAt);
-      for (const part of spec.parts) PARTS[part](site, this.#look);
+      for (const part of spec.parts) if (part !== 'trains') PARTS[part](site, this.#look);
     });
     if (!site) return;
     const drawn = site;
@@ -109,11 +114,37 @@ export class Station {
     const [x, z] = spec.centre;
     const lod = new LOD();
     near.position.set(-x, 0, -z);
+    near.updateMatrix();
     lod.position.set(x, 0, z);
     lod.addLevel(near, 0);
     lod.addLevel(new Object3D(), city.detailDistance);
     group.add(main, lod);
     castShadows(main);
+    if (spec.parts.includes('trains'))
+      group.add(this.#drawStanding(`${tile.key}/bahnhof-zuege`, drawn, drawTrains, city.dressTrains));
+    if (spec.parts.includes('square'))
+      group.add(this.#drawStanding(`${tile.key}/bahnhof-busse`, drawn, drawBuses, city.dressBuses));
+  }
+
+  /** Trains or buses in a batch of their own, which their models replace */
+  #drawStanding<Vehicle>(
+    name: string,
+    site: StationSite,
+    draw: (site: StationSite, look: StationLook) => Vehicle[],
+    dress: (plain: Group, vehicles: readonly Vehicle[]) => void,
+  ): Group {
+    site.rods = [];
+    let vehicles: Vehicle[] = [];
+    const plain = this.#city.collect(name, (_, batch) => {
+      site.batch = batch;
+      vehicles = draw(site, this.#look);
+    });
+    this.#addRods(plain, site);
+    castShadows(plain);
+    const standing = new Group();
+    standing.add(plain);
+    if (vehicles.length) dress(plain, vehicles);
+    return standing;
   }
 
   /** Glazing bars, railings and rails, only shown close by */

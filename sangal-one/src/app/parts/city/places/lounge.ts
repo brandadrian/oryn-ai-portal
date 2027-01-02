@@ -7,8 +7,11 @@ import { parts } from '../../parts';
 
 /** Read when the tile is drawn: other parts fill these in their own setup(). */
 function surroundings(): LoungeSurroundings {
-  const { nearCrown, trunk, bark } = parts.districtBuild.treeBodies;
+  const { collect, treeBodies } = parts.districtBuild;
+  const { nearCrown, trunk, bark } = treeBodies;
   return {
+    collect,
+    detailDistance: parts.levels.DETAIL.walls,
     city: measured,
     drape: parts.terrain.drape,
     isInCore: parts.districts.inCore,

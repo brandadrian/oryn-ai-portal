@@ -2,6 +2,7 @@
 import { parts } from '../parts';
 import { SoundControls } from '../../audio/sound-controls';
 import { SoundMemory } from '../../audio/sound-memory';
+import { FunicularSound } from '../../../audio/funicular-sound';
 import { Organ } from '../../../audio/organ';
 import { PlaceMusic } from '../../../audio/place-music';
 import { GameSounds } from '../../../audio/game-sounds';
@@ -103,6 +104,10 @@ export function sfxDoor(): void {
   sounds.door();
 }
 
+export function sfxFunicularDoor(level: number): void {
+  sounds.funicularDoor(level);
+}
+
 export function sfxBump(speed: number): void {
   sounds.bump(speed);
 }
@@ -125,7 +130,7 @@ function* traffic(): Generator<HeardVehicle> {
   // Trains have their own sounds
   for (const vehicle of parts.vehicles.fleet as readonly (TrafficVehicle & { rail?: unknown })[]) {
     const { x, z, v: speed, ai, rail, type } = vehicle;
-    if (ai && !rail) yield { x, z, speed, vehicle: soundOf(type) };
+    if (ai && !rail && !type.pedals) yield { x, z, speed, vehicle: soundOf(type) };
   }
 }
 
@@ -180,6 +185,10 @@ const ambience: AmbienceWorld = {
   fountains: () => measured.fountains,
   sausageStands: () => placesOf(content.mustard.stands),
   people: () => parts.people.people.filter(({ group }) => group.visible).map(({ group }) => group.position),
+  walkers: () =>
+    parts.people.people
+      .filter(({ group, speed }) => group.visible && speed > 0)
+      .map(({ group }) => group.position),
 };
 
 function update(): void {
@@ -205,6 +214,8 @@ export function setup(): void {
     sounds: new RecordedSounds(content.sounds, ambience),
     music: new PlaceMusic(content.sounds.music, content.radio.stations, () => game.a),
     organ: new Organ(content.sounds.organ),
+    funicular: new FunicularSound(),
+    funicularMotion: () => parts.funicular.motion(),
     echo: () => echoAmount(parts.decks.isPlayerBelow(), wallsAround()),
   });
   controls = new SoundControls(mixer, memory, content.sounds.texts, {

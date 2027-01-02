@@ -8,6 +8,8 @@ import menus from '../../content/shared/menus.json';
 import models from '../../content/2027/models.json';
 import sounds from '../../content/2027/sounds.json';
 import dreiweieren from '../../content/2027/dreiweieren.json';
+import type { SignsContent } from '../../content/schemas/signs';
+import signs from '../../content/2027/signs.json';
 import south from '../../content/2027/south.json';
 import stadium from '../../content/2027/stadium.json';
 import radio from '../../content/2027/radio.json';
@@ -23,7 +25,9 @@ import grabenhalle from '../../content/2027/grabenhalle.json';
 import loading from '../../content/2027/loading.json';
 import lounge from '../../content/2027/lounge.json';
 import bridges from '../../content/2027/bridges.json';
+import type { StreetThingsContent } from '../../content/schemas/street-things';
 import oldTownFurniture from '../../content/2027/old-town-furniture.json';
+import streetThings from '../../content/2027/street-things.json';
 import multergasse from '../../content/2027/multergasse.json';
 import mustard from '../../content/2027/mustard.json';
 import neumarkt from '../../content/2027/neumarkt.json';
@@ -49,6 +53,8 @@ import talk from '../../content/2027/talk.json';
 import westLanes from '../../content/2027/west-lanes.json';
 import eastLanes from '../../content/2027/east-lanes.json';
 import marketSquare from '../../content/2027/market-square.json';
+import tibits from '../../content/2027/tibits.json';
+import kantonalbank from '../../content/2027/kantonalbank.json';
 import underpasses from '../../content/2027/underpasses.json';
 import voices from '../../content/2027/voices.json';
 import waters from '../../content/2027/waters.json';
@@ -84,13 +90,19 @@ export const year: CityYear = {
     neumarkt,
     blumenbergplatz,
     station,
+    tibits,
+    kantonalbank,
     bridges,
     oldTownFurniture,
+    // The JSON import widens the words of `kind` and `material`, the content check has checked them
+    streetThings: streetThings as StreetThingsContent,
     phone,
     posters,
     radio,
     scooters,
     sounds,
+    // The JSON import widens pairs and words, the content check has checked them
+    signs: signs as unknown as SignsContent,
     south,
     dreiweieren,
     stadium,

@@ -37,3 +37,78 @@ export function rideMoment({ seconds, doorSeconds, rampSeconds }: RideTimes, ela
     isOver: elapsed >= seconds,
   };
 }
+
+export type Station = 'valley' | 'top';
+
+export interface Trip {
+  to: Station;
+  /** The player is in the car. Otherwise it comes because somebody called it */
+  isRide: boolean;
+}
+
+export const otherStation = (station: Station): Station => (station === 'valley' ? 'top' : 'valley');
+
+/** The one car of the line: where it stands or goes */
+export class FunicularLine {
+  readonly #times: { ride: RideTimes; call: RideTimes };
+  #at: Station = 'valley';
+  #trip: Trip | null = null;
+  #elapsed = 0;
+
+  constructor(times: { ride: RideTimes; call: RideTimes }) {
+    this.#times = times;
+  }
+
+  get trip(): Readonly<Trip> | null {
+    return this.#trip;
+  }
+
+  /** The car stands here with open doors */
+  isWaitingAt(station: Station): boolean {
+    return !this.#trip && this.#at === station;
+  }
+
+  /** Full seconds until the doors open at the end of the trip, 0 while the car stands */
+  get secondsLeft(): number {
+    return this.#trip ? Math.max(0, Math.ceil(this.#timesOfTrip.seconds - this.#elapsed)) : 0;
+  }
+
+  /** The player rides to the other station. False if the car is not free */
+  ride(): boolean {
+    return this.#start({ to: otherStation(this.#at), isRide: true });
+  }
+
+  /** The button at a station. False if the car is there already or on its way */
+  call(to: Station): boolean {
+    return this.#at !== to && this.#start({ to, isRide: false });
+  }
+
+  /** Ends a trip at once, the car is back where it started */
+  cancel(): void {
+    this.#trip = null;
+  }
+
+  /** `height` is 0 in the valley and 1 at the top, `arrived` is set in the one step that ends a trip */
+  update(seconds: number): { doors: number; height: number; arrived: Trip | null } {
+    const trip = this.#trip;
+    if (!trip) return { doors: 1, height: this.#at === 'top' ? 1 : 0, arrived: null };
+    this.#elapsed += seconds;
+    const { doors, progress, isOver } = rideMoment(this.#timesOfTrip, this.#elapsed);
+    if (isOver) {
+      this.#at = trip.to;
+      this.#trip = null;
+    }
+    return { doors, height: trip.to === 'top' ? progress : 1 - progress, arrived: isOver ? trip : null };
+  }
+
+  get #timesOfTrip(): RideTimes {
+    return this.#trip?.isRide ? this.#times.ride : this.#times.call;
+  }
+
+  #start(trip: Trip): boolean {
+    if (this.#trip) return false;
+    this.#trip = trip;
+    this.#elapsed = 0;
+    return true;
+  }
+}

@@ -1,3 +1,4 @@
+import type { CanvasTexture } from 'three';
 import { FRONT } from './train-signs';
 import { PICTURE_SIZE } from './picture-cards';
 
@@ -60,4 +61,12 @@ export function paintTrainSigns(pen: Context, lettering: TrainLettering): void {
   pen.font = 'bold 78px Arial';
   pen.fillText(String(4001 + lettering.unit), 4, 452, 190);
   pen.fillText(String(4101 + lettering.unit), 260, 452, 190);
+}
+
+/** Paints the picture of a train anew for its next run */
+export function paintSignTexture(texture: CanvasTexture, lettering: TrainLettering): void {
+  const pen = (texture.image as HTMLCanvasElement).getContext('2d');
+  if (!pen) return;
+  paintTrainSigns(pen, lettering);
+  texture.needsUpdate = true;
 }

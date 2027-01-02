@@ -163,6 +163,8 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-103"></a>FR-103 | Choose the season | Later, the player chooses spring, summer (default), autumn or winter in the settings. Checks: [detail](#proposed-fr-103). | Could | S-01 | UC-08 |
 | <a id="fr-102"></a>FR-102 | Hungry guest at the sausage stand | A friendly regular at Wurst-Trudi's stand on Marktplatz asks «Hets no Würst?» when the player comes near, and Trudi answers. Checks: [detail](#proposed-fr-102). | Could | S-01 | UC-01 |
 | <a id="fr-113"></a>FR-113 | Street musician at Bärenplatz | An invented street musician plays Swiss folk tunes at Bärenplatz, passers-by listen, and he greets whoever stays. Checks: [detail](#proposed-fr-113). | Could | S-01 | UC-01 |
+| <a id="fr-121"></a>FR-121 | Buses and cars honk | A bus or car that has to wait because the player stands in front of it honks clearly. Checks: [detail](#proposed-fr-121). | Should | S-01 | UC-01 |
+| <a id="fr-123"></a>FR-123 | Balkan musician at the Vadian monument | A second invented street musician plays Balkan music on a clarinet in front of the Vadian monument. Checks: [detail](#proposed-fr-123). | Could | S-01 | UC-01 |
 | <a id="fr-107"></a>FR-107 | Mission «Uf a d Olma» | A phone call invites the player to the OLMA, and accepting it switches the event on. Checks: [detail](#proposed-fr-107). | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
 | <a id="fr-106"></a>FR-106 | Natural grass | Lawns and meadows look natural, with blades, flowers and patches near the player. Checks: [detail](#proposed-fr-106). | Could | S-01 | UC-01 |
@@ -172,6 +174,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-115"></a>FR-115 | Grabenhalle alive outside | The Grabenhalle looks like the real one, there are always many people in front of it and muffled music is heard. Checks in [detail](#proposed-fr-115). | Should | S-01 | UC-01, UC-05 |
 | <a id="fr-118"></a>FR-118 | Walk into buildings | Later: a list of buildings the player can walk into, see [list](#proposed-fr-118). | Could | S-01 | UC-05 |
 | <a id="fr-105"></a>FR-105 | Displays, signs and posters | In 2027 the departure boards show the buses and trains that really come in the game, map, tasks, hints and buttons look alike and are easy to read, and the city has invented posters. Three parts, each built on its own. Checks: [detail](#proposed-fr-105). | Should | S-01 | UC-01, UC-02 |
+| <a id="fr-120"></a>FR-120 | Continue after a reload | After the page is reloaded, the player stands where they were, without the start screen. Checks: [detail](#proposed-fr-120). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -975,6 +978,25 @@ What exists: [FR-094](#proposed-fr-094) plays a crowd at fixed places of the old
 
 The game is always a summer day, so no switch for season or time of day is needed.
 
+#### <a id="proposed-fr-108-lively"></a>FR-108 addition: lively places
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built, checked by unit tests, not heard yet.
+
+Why: Adrian asked on 2 January 2027: «generell etwas lebendiger auch mit sound von sprechenden oder laufenden menschen wenn es viele hat», «und vor bars sind leute am reden und gläser klirren», «z.B am marktplatz oder süd bar seeger etc».
+
+What exists: the murmur follows the visible walkers, is quiet and already loudest with 4 people close by. Steps are heard only from the player. One recorded terrace plays at südbar.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 8 | The murmur grows with the number of people up to about 15 within 20 m and is clearly heard over the city. This counts walking, standing and seated people, also those of [FR-111](#fr-062). | Unit test of the level, Adrian listens |
+| 9 | Where 5 or more people walk within 15 m, their steps are heard, more steps with more people. A single passer-by stays silent. | Unit test, Adrian listens |
+| 10 | In front of bars and restaurants with outdoor tables, among them at Marktplatz, südbar and Café Seeger, people talk and glasses clink now and then. | Walk to each place |
+| 11 | All of it follows the volume «city» and stays within 40 MB of decoded memory. No new download: recordings already there, the clinking is generated. | Measurement, check of the source list |
+
+The game knows no time of day (always a summer day), so there is no «more in the evening».
+
+Adrian's wish on 2 January 2027 («es soll einfach leiser werde je weniger menschen zu sehen sind»): murmur, old town crowd, terraces and glasses follow the people nearby, softly. Without people about 5 % of the full level is left. The full levels stay.
+
 #### Recordings
 
 Licences read on 2 January 2027 from the Freesound pages. Nobody has listened to them.
@@ -993,7 +1015,7 @@ Licences read on 2 January 2027 from the Freesound pages. Nobody has listened to
 
 ### <a id="proposed-fr-109"></a>FR-109 Ride the Mühleggbahn
 
-Status: **Confirmed** by Adrian on 2 January 2027. The sample, the ride up, is being built in [plan-015](plan/plan-015-muehleggbahn.md). 2027 only.
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work and state in [plan-015](plan/plan-015-muehleggbahn.md). 2027 only.
 
 Why: Adrian asked on 2 January 2027 to be able to ride the funicular, with a kiosk at the top in St. Georgen.
 
@@ -1146,6 +1168,213 @@ Sample: map, task box, one hint and the buttons, on PC and phone.
 Sample: one poster column and one bus stop on Marktplatz with three posters.
 
 All three parts: only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)).
+
+### <a id="proposed-fr-111"></a>FR-111 People off the streets, more people in the old town
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked on 2 January 2027 that people cross streets instead of walking on them, and for more people at Marktplatz, Bärenplatz, Multergasse and the lanes between. It adds to [FR-062](#fr-062).
+
+A street here is a carriageway on which vehicles drive.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | People walk and stand only on pavements, squares, paths and in pedestrian zones, never along a street. | Test of all walks against the street surfaces |
+| 2 | They cross a street on a short straight way, at a zebra crossing if one is within 30 m, and never stand still on it. | Same test, and watching a crossing |
+| 3 | Cars and buses stop while someone crosses. | Watch a crossing |
+| 4 | Exceptions: parade and fan march on closed streets, and the player's figure. | Start the parade, walk onto a street |
+| 5 | On a PC at high quality there are about twice as many people at these places as today (table below), as walkers, standing groups and seated people. | Count per place, Adrian looks |
+| 6 | Quality low shows fewer, about as many as today. | Compare both levels |
+| 7 | The numbers per place and quality level are content, not program code ([NFR-009](#nfr-009)). | Change one entry |
+| 8 | A PC keeps 60 frames per second at high quality, and the phone goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). If not, the numbers go down. | `tools/test.sh speed` and `memory`, measured on the PC |
+| 9 | 2027 only ([NFR-013](#nfr-013)). | Test of the years |
+
+Numbers of people within 35 m of a place, on a PC at high quality. Today's values are averages calculated from the walks; all of these people walk.
+
+| Place | Today | Proposed | Walking | Standing in groups | Seated |
+|---|---:|---:|---:|---:|---:|
+| Marktplatz | 11 | 26 | 14 | 8 | 4 |
+| Bärenplatz | 13 | 24 | 16 | 6 | 2 |
+| Multergasse | 5 | 18 | 12 | 4 | 2 |
+
+The lanes between these places get about twice as many walkers. The old town as a whole has 106 walkers today.
+
+Findings for point 1: according to the map data, about 15 of the 105 walkers in groups walk along a street today (Marktplatz and Marktgasse, Goliathgasse and Magnihalden, Augustinergasse). About 2 more only cross one. Bus lanes were not checked yet. Walkers outside the old town already keep off the roads.
+
+#### <a id="proposed-fr-111-places"></a>FR-111 addition: busy places
+
+Status: **Confirmed** by Adrian on 2 January 2027 (both tables). Order of work in [plan-022](plan/plan-022-lively-places.md). Adrian said on 2 January 2027 that Multergasse, the station, Marktplatz, Bohl, restaurants and the Drei Weieren always have many people.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 10 | Multergasse, station, Marktplatz, Bohl and the Drei Weieren (bathing weather) always show the numbers of the table below, on every day and at every hour of the game. | Count per place |
+| 11 | People walk, wait at bus stops and platforms, stand in groups or sit; at the Drei Weieren they also lie on towels and swim. | Adrian looks |
+| 12 | Restaurants and cafés with outdoor tables have guests at more than half of their tables on a PC, and one or two people stand at the entrance. Phone: fewer guests, no people at entrances. | Walk past the terraces |
+| 13 | The numbers are content per place and level, and rules 1 to 4 and the speed goals (point 8) hold. If a goal fails, the numbers go down. | Tests `speed` and `memory` on PC and phone |
+
+Numbers of people within 35 m (station: on the square in front and the platforms near the player; Drei Weieren: around one pond). PC is quality high, phone is quality low. The Marktplatz and Multergasse values on the PC are the ones confirmed above.
+
+| Place | Today | PC | Phone | Basis |
+|---|---:|---:|---:|---|
+| Multergasse | 5 | 18 | 8 | Counted: about 11,300 passers-by a day in 2025 |
+| Station | only the walkers that follow the player (up to 28 in a wider area) | 45 | 20 | Counted: 46,900 boardings and alightings a day in 2025 |
+| Marktplatz | 11 | 26 | 12 | Assumption, no count found |
+| Bohl (bus stop) | 14 | 30 | 14 | Assumption, no count found |
+| Drei Weieren, each pond | not counted | 40 | 15 | Assumption, no visitor numbers found |
+
+How the counts become game numbers (assumption): about a tenth of a day's people pass in a busy hour, and each is in view for about one minute. For the Multergasse this gives about 17 people at once. The station value is set lower than the about 70 this would give, because the game shows only its square and platforms.
+
+Sources: [passers-by in the Multergasse, city of St. Gallen](https://daten.stadt.sg.ch/explore/assets/fussganger-stgaller-innenstadt-multergasse/), average of all days of 2025; [passengers at the stations, city of St. Gallen](https://daten.stadt.sg.ch/explore/assets/passagierfrequenz/) (SBB, SOB and Thurbo, without Appenzeller Bahnen).
+
+Adrian added on the same day that the hotspots of St. Gallen should be livelier in general. The further places of the game:
+
+| Place | Today | PC | Phone | What people do |
+|---|---:|---:|---:|---|
+| Klosterplatz | 3 | 30 | 12 | Walk, stand in groups, take photos, sit on the lawn in fine weather |
+| Marktgasse with the Vadian monument | 3 | 20 | 9 | Walk, shop, talk at the monument |
+| Spisergasse | 11 | 20 | 10 | Walk, shop, wait at shop windows |
+| Blumenbergplatz | 0 | 12 | 6 | Walk, cross, wait |
+| Broderbrunnen | only following walkers | 15 | 7 | Meet and talk at the fountain, wait |
+| Roter Platz | only following walkers | 20 | 8 | Sit in the red lounge, talk |
+| Neumarkt and Vadianstrasse | only following walkers | 35 | 14 | Walk, shop, wait for the bus |
+| Stadtpark (theatre, museums) | only following walkers | 20 | 8 | Stroll, sit on benches and on the grass |
+| Grabenhalle (evening events) | only following walkers | 15 | 7 | Stand in groups; FR-115 takes precedence |
+| University (HSG) | only following walkers | 25 | 10 | Walk between buildings, sit on steps, talk |
+
+On the phone, the Neumarkt stays as today until its draw calls are within the limit; that is the case since 2 January 2027, and 14 are on. "Today" counts the fixed walks within 35 m. All numbers of this table are assumptions. The stadium and Olma have crowds of their own with their events.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 14 | At every place of both tables the people do something that fits: stand and talk, sit, shop at a stall or a window, wait, or walk. Not everybody walks. | Adrian looks at each place |
+
+Bars: Adrian added on 2 January 2027 that people stand in front of bars, talk and clink glasses, for example at the Marktplatz, the Südbar and Café Seeger. Status of point 15: **Confirmed** by Adrian on 2 January 2027. The sounds of talk and glasses belong to the work on the ambient sounds (FR-108).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 15 | In front of bars people stand in groups of two to four with a glass in the hand and talk: at the Marktplatz, the Südbar and Café Seeger 12 people each on a PC and 6 on a phone, at the other bars of the old town 4 and 2. The numbers are assumptions. | Walk past the bars |
+
+### <a id="proposed-fr-125"></a>FR-125 Saba and Ueli in the style of the new people
+
+Status: **Confirmed** by Adrian on 2 January 2027. The sample is built ([plan-025](plan/plan-025-player-figures.md)) and waits for Adrian's look. Adrian asked on 2 January 2027 for the two player characters in the same style as the new people of [FR-089](#proposed-fr-089). It changes the looks of [FR-049](#fr-049).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Saba and Ueli are built like the new people: same free base body with skeleton (CC0), same proportions, folds in the clothes, relaxed standing and walking without sliding feet. | Picture next to new people, Adrian compares |
+| 2 | Both stay recognisable by hair, clothes and build as in [characters.md](characters.md): Saba with grey curls, toothpick, belly and dark red shirt; Ueli with moustache, gold glasses and edelweiss shirt. | Picture from the front and the side, Adrian compares |
+| 3 | Ueli is tall and slim, about 1.88 m, Saba about 1.75 m and wide, as already confirmed in the [character changes](#proposed-characters). | Picture of both side by side |
+| 4 | The faces stay stylised. No photo and no lifelike portrait of a real person is used, and nothing private. | Review of the change ([NFR-005](#nfr-005)) |
+| 5 | Everything the characters can do today still works: walking, running, bike, scooter, riding along, Probetraining, Saba's punch and the choice of the character at the start. | Unit tests, browser tests on PC or Mac |
+| 6 | The speed and memory goals hold on PC and phone ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). Until the model is loaded, or if it is missing, today's figure is shown. | `tools/test.sh speed` and `memory` |
+| 7 | 2027 only ([NFR-013](#nfr-013)). | Test of the years |
+
+Order: first a sample of both in the preview. It is switched on in the game after Adrian likes it.
+
+### <a id="proposed-fr-121"></a>FR-121 Buses and cars honk
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built, checked by unit tests, not heard yet.
+
+Why: Adrian asked on 2 January 2027: «achja busse und autos hupen wenn man davor steht».
+
+Today (read in the code, not tried): a bus or car in traffic stops before the player. Standing for 3 s with less than 4 m free, it honks once, and again every 5 to 11 s. The tone is generated, short (0.3 s), lower for the bus than for cars, and heard up to 70 m. It also honks at passers-by and at the player's parked vehicle.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | A bus or car that stands because the player or their vehicle is less than 4 m in front of it honks after 2 s. | Unit test |
+| 2 | While the player stays there, it honks again every 4 to 6 s. Where there is room, it drives around after 3.5 s instead. | Unit test |
+| 3 | A car honks twice, short. A bus honks once, long (1 s) and low. The van sounds between them. | Unit test, Adrian listens |
+| 4 | The horn is clearly heard over the city, comes from the place of the vehicle and follows the volume «city». | Adrian listens |
+| 5 | No honking at a normal halt at a bus stop when nobody stands in front. | Unit test |
+| 6 | The horns are generated in the game (own, no recording). | Check of the source list |
+| 7 | 2027 only. 1910 is not built yet; it gets no electric horn, its sounds are a separate requirement. | Review |
+
+### <a id="proposed-fr-123"></a>FR-123 Balkan musician at the Vadian monument
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built in [plan-013](plan/plan-013-street-musician.md), Adrian has not seen or heard it yet.
+
+Why: Adrian asked on 2 January 2027 for a Balkan musician in front of the Vadian monument. Figure: [Mirko](characters.md#mirko). Builds on [FR-113](#proposed-fr-113). Only 2027.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Mirko, an invented clarinet player, stands a few metres south of the Vadian monument on Marktplatz, facing away from it, with his open case in front of him. He does not block the way. Only in 2027, never in 1910 ([NFR-013](#nfr-013)). | Browser test of both years, picture |
+| 2 | He is drawn with respect and without clichés: everyday clothes of his profile, no caricature of face, accent or origin. His fingers, arms and upper body move with the music. | Picture, Adrian compares |
+| 3 | He plays three different tunes in turn with pauses, at least one of them in 7/8 time. | Unit test, Adrian listens |
+| 4 | The tunes are composed for the game and the clarinet sound is made in the game. A traditional tune or a recording is only used if the tune is checked to be public domain and a recording is CC0 or CC BY, listed with its source ([NFR-005](#nfr-005)). | Review against the source list |
+| 5 | Distance, side and volume work as for Köbi ([FR-113](#proposed-fr-113), points 5 to 7). | Unit test |
+| 6 | Mirko and Köbi are never heard at the same time: they are about 90 m apart and each is silent beyond 35 m. Near Wurst-Trudi's stand the music stays quiet while somebody speaks. | Unit test with both places, Adrian walks from one to the other |
+| 7 | Two or three passers-by listen and clap, as for Köbi. | Picture |
+| 8 | Who stays hears once per visit «Zell mit: das goht uf sibe, nöd uf vier!», and after a whole tune «Hvala, merci vilmol!». Generated voice of his own. No money. | Unit test, Adrian listens |
+| 9 | He is one entry in the content of 2027; the instrument shape and sound are added once ([NFR-014](#nfr-014)). | Content check |
+
+### <a id="proposed-fr-120"></a>FR-120 Continue after a reload
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built, see [plan-018](plan/plan-018-continue-after-reload.md).
+
+Why: Adrian asked on 2 January 2027 that the last position is kept in the browser. Today the place is only kept if the browser takes the page away, a reload by the player starts at the start screen.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | A reload of the same browser tab shows no start screen. The player stands at the same place (at most 3 m away) and looks in the same direction. The saved place is at most 2 seconds old. | Browser test on PC and phone |
+| 2 | Figure and settings are as before (already kept today). The place is kept per year, so 2027 and 1910 never use each other's place ([NFR-013](#nfr-013)). | Unit test |
+| 3 | A new tab, or a visit after the tab was closed, starts with the start screen as today. | Unit test, browser test |
+| 4 | On a scooter or bike the player continues on foot at the same place. In a bus or train the player stands where they last were on foot. A mission in progress is not kept and can be started again. | Unit test, browser test |
+| 5 | If the saved place cannot be read or lies outside the city, the start screen is shown. If it is inside a house, for example after an update, the player stands at the nearest free place. | Unit test |
+| 6 | A place in the address has priority over the saved place. The start screen stays reachable from the game. | Browser test |
+| 7 | If the page is interrupted several times in a row, the start screen is shown, as today. | Unit test |
+
+### <a id="proposed-fr-119"></a>FR-119 Banks, Tibits and Neumarkt closer to reality
+
+Status: **Confirmed** by Adrian on 2 January 2027. In progress, see [plan-019](plan/plan-019-banks-tibits-neumarkt.md). Adrian asked for nicer Kantonalbank, Raiffeisen and Tibits buildings and a more realistic Neumarkt.
+
+Why: these places are well known. Today the Tibits house is a standard town house, the headquarters of the Kantonalbank has no look of its own, and the Neumarkt and the houses at the Red Square are flat.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Tibits, Bahnhofplatz 1a (former Eidgenössische Bank): light sandstone front with its division into base, floors and roof, framed windows, the small round entrance hall with the three-part relief above it (drawn neutrally, not copied), tall ground-floor windows and the lettering «tibits». | Pictures next to photos, Adrian compares |
+| 2 | St.Galler Kantonalbank, headquarters in St.-Leonhard-Strasse: its real outline, number of floors, materials and window grid, a ground floor all of glass so that the building seems to float, the entrances and the name. The branch in Multergasse also shows its name. | Pictures next to photos, Adrian compares |
+| 3 | Raiffeisen houses at Raiffeisenplatz: windows and piers with depth, visible entrances and lettering. Number 8 has dark, long, flat clinker bricks, five floors, a set-back top floor and box windows on the stairs to the west. | Pictures next to photos, Adrian compares |
+| 4 | Neumarkt 1 to 5: window frames, joints and panels with depth instead of a flat picture, glass that reflects the sky, deep shop windows with canopies, clear entrances and structures on the roofs. Shops and signs stay where they are. | Pictures before and after, Adrian compares |
+| 5 | Names are written as plain text, without copied logos or advertising. Art is a neutral placeholder. No photos of others are stored in the repository ([NFR-005](#nfr-005)). | Review |
+| 6 | 2027 only ([NFR-013](#nfr-013)). The look is content where possible ([NFR-014](#nfr-014)). The speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | Test of the years, `tools/test.sh speed` and `memory` before and after |
+
+Sample first: the Tibits house. The others are built after Adrian has seen it in the preview.
+
+Not part of this: interiors ([FR-118](https://github.com/brandadrian/oryn-ai-portal/pull/84)), ground, kerbs, trees and street furniture, and the existing place descriptions, which stay unchanged.
+
+Sources: [tibits, event rooms](https://www.tibits.ch/tl_files/content/file/catering/Angebot/tibits_Eventlocation_StGallen.pdf), [Saiten on the Tibits house](https://www.saiten.ch/essen-in-der-bankschalterhalle/), [RLC on the Kantonalbank](https://www.rlc.ch/de/referenzen/hauptsitz-st-galler-kantonalbank-st-gallen-263), [Raiffeisenplatz 8](https://www.swiss-arc.ch/de/projekt/neubau-geschaeftshaus-raiffeisen-schweiz/13187405), [Aepli on Neumarkt 3 to 5](https://www.aepli.ch/referenze/sanierung-neumarkt-3-4-5-st-gallen/), [Mint on Neumarkt 1 and 2](https://world-architects.com/de/mint-architecture/project/neumarkt-1-and-2). Photos are compared before building.
+
+### <a id="proposed-fr-126"></a>FR-126 Signposts with directions
+
+Status: **Confirmed** by Adrian on 2 January 2027, with street names in the whole city and the further destinations. Order of work in [plan-023](plan/plan-023-signs.md). Adrian wished for road signs with directions, and for more of those that already exist.
+
+Already in the game (2027):
+
+| Where | What |
+|---|---|
+| Marktplatz and Bohl, three places | Posts with the names Marktplatz, Kloster, Bahnhof, Museen, Spisergasse, the same on all three and without arrows |
+| Blumenbergplatz, four places | Road signs with arrows: Gossau, Herisau, Altstätten, Appenzell, Rotmonten, Wildpark, Universität, Zentrum, parking |
+| University, two places | Campus posts with a lit panel |
+| Blumenbergplatz, Multergasse | Street name plates. Blue signs at the Graben and signs at the south station and church |
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | More road signs for drivers at the important junctions, in the Swiss colours: blue for main roads, green for the motorway, white for local destinations. The four at Blumenbergplatz stay as they are. | Drive the main roads, pictures |
+| 2 | Signs for walkers in the old town and on the ways out of it, to Kloster, Bahnhof, Marktplatz and Drei Weieren, with an arrow on every board. The three posts at Marktplatz and Bohl get arrows and only the destinations that make sense from there. | Walk to each destination by following the signs |
+| 3 | Every arrow points the way one has to go from that post. The direction is computed from the positions of the post and the next junction towards the destination, not typed by hand. | Unit test of all arrows, Adrian follows three routes |
+| 4 | Places of the posts are the real ones where OpenStreetMap has them (31 guide posts for hikers in the game area). Where it has none, for example for road signs, they stand at the junction and the list says so. | Comparison with the map, review |
+| 5 | A sign is one entry in the content: place, destinations and kind, no program code ([NFR-014](#nfr-014)). | Add one by hand |
+| 6 | The frame rate and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` before and after |
+| 7 | 2027 only. 1910 gets its own signs in a later requirement ([NFR-013](#nfr-013)). No logos are copied ([NFR-005](#nfr-005)). | Test of the years, review |
+
+Sample first: the posts at Marktplatz and Bohl and one road junction.
+
+### Decisions for FR-126
+
+Decided by Adrian on 2 January 2027.
+
+| # | Question | Decision |
+|---:|---|---|
+| 1 | Street name plates in the whole city as well? | Yes |
+| 2 | Destinations for walkers besides Kloster, Bahnhof, Marktplatz and Drei Weieren? | Stadion, Universität and OpenAir as well |
+
+Style, after photos Adrian showed on 2 January 2027: name plates are blue enamel with a white edge and drawn-in corners. A plate that explains a name hangs only where one hangs in reality, with an own short text.
 
 ## Assumptions and open issues
 

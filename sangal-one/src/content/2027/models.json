@@ -19,6 +19,26 @@
     {
       "id": "bus-man",
       "file": "assets/models/2027/bus/man.glb"
+    },
+    {
+      "id": "bus-post",
+      "file": "assets/models/2027/bus/post.glb"
+    },
+    {
+      "id": "bus-hess-front",
+      "file": "assets/models/2027/bus/hess-front.glb"
+    },
+    {
+      "id": "bus-hess-mid",
+      "file": "assets/models/2027/bus/hess-mid.glb"
+    },
+    {
+      "id": "bus-hess-tail",
+      "file": "assets/models/2027/bus/hess-tail.glb"
+    },
+    {
+      "id": "bus-hess-end",
+      "file": "assets/models/2027/bus/hess-end.glb"
     }
   ],
   "looks": [
@@ -66,6 +86,31 @@
       "id": "bus-man-vbsg",
       "model": "bus-man",
       "picture": "assets/models/2027/bus/man.webp"
+    },
+    {
+      "id": "bus-post",
+      "model": "bus-post",
+      "picture": "assets/models/2027/bus/post.webp"
+    },
+    {
+      "id": "bus-hess-front",
+      "model": "bus-hess-front",
+      "picture": "assets/models/2027/bus/hess-front.webp"
+    },
+    {
+      "id": "bus-hess-mid",
+      "model": "bus-hess-mid",
+      "picture": "assets/models/2027/bus/hess-mid.webp"
+    },
+    {
+      "id": "bus-hess-tail",
+      "model": "bus-hess-tail",
+      "picture": "assets/models/2027/bus/hess-tail.webp"
+    },
+    {
+      "id": "bus-hess-end",
+      "model": "bus-hess-end",
+      "picture": "assets/models/2027/bus/hess-end.webp"
     }
   ]
 }

@@ -11,7 +11,8 @@ if(/^Digit[0-9]$/.test(e.code)){exploring=false;idx=(+e.code.at(-1)+9)%10;let t=
 if(e.code=='KeyM'){sources.open=false}
 if(e.code=='KeyM'){big.hidden=!big.hidden;if(wide){mapView.x=x;mapView.z=z}}
 if(e.code=='KeyR'){exploring=true;cityTime=0;sources.open=false;x=-151;z=-153;a=1.06;pitch=.065;drive=false;cx=-155;cz=-154;ca=1.45;v=0;idx=5;big.hidden=true}
-if(e.code=='KeyE'&&big.hidden&&!sources.open)toggleRide()}
+if(e.code=='KeyE'&&big.hidden&&!sources.open)toggleRide()
+if(e.code=='KeyF'&&big.hidden&&!sources.open)secondRide()}
 let lastLook=-9999
 onkeyup=e=>keys[e.code]=0;onblur=()=>keys={}
 onmousemove=e=>{if(e.buttons&&!archive.open&&!info.open&&big.hidden){if(drive){carLook+=e.movementX*.004;lastLook=performance.now()}else a+=e.movementX*.004;pitch=Math.max(-1,Math.min(1.45,pitch-e.movementY*.004))}}

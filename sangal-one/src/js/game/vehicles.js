@@ -4,16 +4,28 @@ const VEHICLES={
 eigen:{name:'Dein Wagen',len:4.3,wid:1.84,hgt:1.52,wb:2.7,acc:10,top:20,turn:1.52,bite:.4,quick:7,grip:6.5,brake:10,cam:6,tone:1,bit:1},
 klein:{name:'Kleinwagen',len:3.6,wid:1.66,hgt:1.52,wb:2.3,acc:12.5,top:22,turn:1.75,bite:.45,quick:9,grip:7.5,brake:11,cam:5.4,tone:1.25,bit:1},
 van:{name:'Lieferwagen',len:5.4,wid:2,hgt:2.45,wb:3.3,acc:5.8,top:16,turn:1.15,bite:.3,quick:4.5,grip:5,brake:7,cam:7.6,tone:.72,bit:2},
-bus:{name:'Stadtbus',len:10.6,wid:2.5,hgt:3.1,wb:5.6,acc:3,top:12.5,turn:.66,bite:.24,quick:2.4,grip:6,brake:4.5,cam:13,tone:.46,bit:4}}
-for(let k in VEHICLES)Object.assign(VEHICLES[k],{key:k,hl:VEHICLES[k].len/2,hw:VEHICLES[k].wid/2})
+bus:{name:'Stadtbus',len:12,wid:2.5,hgt:3.15,wb:5.9,acc:3,top:12.5,turn:.66,bite:.24,quick:2.4,grip:6,brake:4.5,cam:13.5,tone:.46,bit:4}}
+// Gelenkbusse und Postauto fahren wie der Stadtbus. len ist die ganze Länge, front der vordere Wagenteil; tails: [Länge,Gelenk bis Achse]
+VEHICLES.gelenk={...VEHICLES.bus,name:'Gelenkbus',len:18.7,front:9.9,wb:6,hgt:3.3,cam:19,tails:[[7.5,5.45]]}
+VEHICLES.doppel={...VEHICLES.bus,name:'Doppelgelenkbus',len:24.7,front:9.9,wb:6,hgt:3.3,cam:23,turn:.6,tails:[[5.4,5.05],[6.8,5.05]]}
+VEHICLES.post={...VEHICLES.bus,name:'Postauto'}
+for(let k in VEHICLES){let t=VEHICLES[k],n=t.front||t.len;Object.assign(t,{key:t.bit==4?'bus':k,kind:k,hl:n/2,hw:t.wid/2,rear:t.len-n/2})}
 
 // Karosserie aus Seitenprofilen: alle Teile eines Fahrzeugs in einem Netz mit Eckfarben
 const paintwork=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.38,metalness:.08})
-function bodywork(){
-let pos=[],col=[],c=new T.Color,m=new T.Matrix4,w=new T.Vector3
-let face=(color,...q)=>{c.set(color);for(let i=2;i<q.length;i++)for(let p of [q[0],q[i-1],q[i]]){pos.push(...p);col.push(c.r,c.g,c.b)}}
+// Kontrollschilder: je 15 Zeilen zu 2 Nummern, links das hintere, rechts das vordere Schild; die unterste Zeile bleibt weiss für alle übrigen Flächen. Die Nummern sind erfunden
+const PLATES=30
+paintwork.map=tex(1024,1024,(g,f)=>{f(0,0,1024,1024,'#fff');g.textBaseline='middle';g.textAlign='center'
+for(let i=0;i<PLATES;i++){let x=i%2*512,y=(i>>1)*64,k=i%5==2?'TG':i%5==4?'AR':'SG',n=String(k=='AR'?61e3+i*313:712345+i*8317).replace(/(...)$/,' $1'),shield=(x,draw)=>{g.save();g.beginPath();g.moveTo(x,y+12);g.lineTo(x+32,y+12);g.lineTo(x+32,y+34);g.quadraticCurveTo(x+30,y+46,x+16,y+52);g.quadraticCurveTo(x+2,y+46,x,y+34);g.closePath();g.clip();draw(x);g.restore();g.stroke()}
+g.lineWidth=2.5;g.strokeStyle='#26282a';g.strokeRect(x+3,y+2,284,60);g.strokeRect(x+295,y+2,210,60);g.lineWidth=1
+shield(x+9,x=>{f(x,y,40,64,'#d8161f');f(x+13,y+17,7,24,'#fff');f(x+5,y+25,23,7,'#fff')})
+shield(x+249,x=>{f(x,y,40,64,k=='AR'?'#fff':'#0f8a43');if(k=='SG')f(x+12,y+16,9,30,'#fff');else if(k=='TG'){g.fillStyle='#fff';g.beginPath();g.moveTo(x,y+10);g.lineTo(x+34,y+10);g.lineTo(x,y+48);g.fill()}else f(x+9,y+20,15,20,'#111')})
+g.fillStyle='#101214';g.font='bold 42px Arial';g.fillText(k+' '+n,x+146,y+34,190);g.fillText(k+' '+n,x+400,y+34,194)}})
+function bodywork(number=0){
+let pos=[],col=[],uv=[],c=new T.Color,m=new T.Matrix4,w=new T.Vector3
+let face=(color,...q)=>{c.set(color);for(let i=2;i<q.length;i++)for(let p of [q[0],q[i-1],q[i]]){pos.push(...p);col.push(c.r,c.g,c.b);uv.push(.5,.02)}}
 let add=(geo,color,x,y,z,sx,sy,sz,rx=0,rz=0)=>{let g=geo.index?geo.toNonIndexed():geo,p=g.attributes.position;c.set(color);m.compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,0,rz)),new T.Vector3(sx,sy,sz))
-for(let i=0;i<p.count;i++){w.fromBufferAttribute(p,i).applyMatrix4(m);pos.push(w.x,w.y,w.z);col.push(c.r,c.g,c.b)}}
+for(let i=0;i<p.count;i++){w.fromBufferAttribute(p,i).applyMatrix4(m);pos.push(w.x,w.y,w.z);col.push(c.r,c.g,c.b);uv.push(.5,.02)}}
 return {
 // Profil [z,y,halbe Breite] über die Wagenbreite ziehen
 hull(color,pts,edge=color){for(let t of T.ShapeUtils.triangulateShape(pts.map(([z,y])=>new T.Vector2(z,y)),[]))for(let s of [-1,1])face(color,...t.map(i=>[s*pts[i][2],pts[i][1],pts[i][0]]))
@@ -23,15 +35,18 @@ side(color,pts,only=0){for(let s of only?[only]:[-1,1])face(color,...pts.map(([z
 flat(color,...q){face(color,...q)},
 block(color,x,y,z,a,b,d,rx=0){add(cube,color,x,y,z,a,b,d,rx)},
 pair(color,x,y,z,a,b,d,rx=0){for(let s of [-1,1])add(cube,color,s*x,y,z,a,b,d,rx)},
+// Kontrollschild, Mitte bei (0,y,z): hinten breit, vorne schmal
+plate(y,z,back){let h=.055,w=back?.25:.2,i=number%PLATES,u=i%2*.5+(back?.002:.288),e=u+(back?.28:.207),o=1-(i>>1)/16-.002,m=o-.0595,q=[[-w,y-h],[w,y-h],[w,y+h],[-w,y+h]].map(([x,y])=>[back?x:-x,y,z+(back?.012:-.012)]);add(cube,0x1a1c1e,0,y,z,w*2+.03,h*2+.03,.02)
+face(0xffffff,...q);uv.splice(-12,12,u,m,e,m,e,o,u,m,e,o,u,o)},
 wheels(hw,r,zs,w=.22){for(let s of [-1,1])for(let z of zs){
 add(WHEEL,0x0c0d0e,s*(hw-.09),r+.03,z,r*2.34,.2,r*2.34,0,PI/2);add(WHEEL,0x1b1c1e,s*(hw-w/2+.03),r,z,r*2,w,r*2,0,PI/2)
 add(WHEEL,0xa9aeb3,s*(hw-w/2+.045),r,z,r*1.24,w,r*1.24,0,PI/2);add(WHEEL,0x4a4e52,s*(hw-w/2+.055),r,z,r*.5,w,r*.5,0,PI/2)}},
-done(){let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals();return g}}}
+done(){let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();return g}}}
 const WHEEL=new T.CylinderGeometry(.5,.5,1,22),GLASS=0x18242c,DARK=0x1d2022,LAMP=0xfff6dc,TAIL=0xd01a12,AMBER=0xff9a2a
 
 // Limousine: k streckt die Länge, damit eigener Wagen und Kleinwagen verwandt, aber verschieden sind
-function carBody(t,paint){
-let b=bodywork(),{hl,hw}=t,small=t.key=='klein',top=t.hgt,R=small?.3:.33,ax=t.wb/2,w=hw,n=hw-.07,r=hw-.27
+function carBody(t,paint,number){
+let b=bodywork(number),{hl,hw}=t,small=t.key=='klein',top=t.hgt,R=small?.3:.33,ax=t.wb/2,w=hw,n=hw-.07,r=hw-.27
 let nose=small?.55:.98,tail=small?0:.42,belt=small?.97:.9
 b.hull(paint,[[-hl+.1,.26,n],[-hl,.42,n-.02],[-hl+.02,.62,n],[-hl+.2,.76,n],[-hl+nose+.25,belt-.05,w],[-hl+nose+.5,belt,w],[hl-.3-tail,belt+.02,w],[hl-.08,belt-.03,n],[hl,.66,n],[hl-.03,.4,n],[hl-.12,.26,n]])
 b.hull(DARK,[[-ax-.2,.2,w-.1],[-ax-.2,.34,w+.012],[ax+.2,.34,w+.012],[ax+.2,.2,w-.1]])
@@ -48,12 +63,12 @@ b.pair(DARK,w,belt-.13,mid-.18,.03,.035,.16);if(!small)b.pair(DARK,w,belt-.13,b0
 b.block(DARK,0,.48,-hl,1.02,.17,.05);b.block(0x0b0c0d,0,.3,-hl+.04,1.3,.1,.08)
 b.pair(LAMP,hw-.3,.65,-hl+.07,small?.3:.4,small?.19:.13,.1);b.pair(AMBER,hw-.1,.63,-hl+.1,.07,.09,.12)
 if(small)b.pair(TAIL,hw-.17,.8,hl-.06,.16,.32,.1);else b.block(TAIL,0,.74,hl-.02,hw*2-.3,.07,.05),b.pair(TAIL,hw-.3,.72,hl-.03,.42,.14,.09)
-b.block(0xf4f4f0,0,small?.52:.52,hl+.005,.5,.12,.03);b.block(0xf4f4f0,0,.36,-hl-.005,.42,.1,.04);b.block(DARK,0,.33,hl-.02,1.25,.14,.08)
+b.plate(.52,hl+.012,true);b.plate(.37,-hl-.012);b.block(DARK,0,.33,hl-.02,1.25,.14,.08)
 b.pair(DARK,w+.09,belt+.1,f0+.42,.2,.13,.11)
 b.wheels(hw,R,[-ax,ax]);return b.done()}
 
-function vanBody(t,paint){
-let b=bodywork(),{hl,hw}=t,top=t.hgt,w=hw,u=hw-.1,ax=t.wb/2
+function vanBody(t,paint,number){
+let b=bodywork(number),{hl,hw}=t,top=t.hgt,w=hw,u=hw-.1,ax=t.wb/2
 b.hull(paint,[[-hl+.12,.3,w-.06],[-hl,.5,w-.07],[-hl+.02,.86,w-.05],[-hl+.22,1.08,w-.02],[-hl+.62,1.24,w],[-hl+1.42,2.22,u],[-hl+1.75,top-.06,u-.03],[-hl+2.3,top,u-.05],[hl-.25,top,u-.05],[hl-.05,top-.12,u],[hl,1.1,w],[hl-.02,.42,w-.03],[hl-.1,.3,w-.06]])
 b.hull(DARK,[[-hl+.02,.24,w-.1],[-hl-.03,.5,w-.05],[-hl+.1,.56,w+.01],[hl-.05,.56,w+.01],[hl+.03,.5,w-.05],[hl,.24,w-.1]])
 // Frontscheibe, Türfenster, Hecktüren
@@ -65,58 +80,72 @@ for(let s of [-1,1])b.flat(GLASS,[s*.07,1.4,hl+.005],[s*(w-.2),1.4,hl+.005],[s*(
 b.block(0x000000,0,1.3,hl-.005,.02,1.6,.02)
 b.block(DARK,0,.84,-hl+.02,1.05,.2,.06);b.pair(LAMP,w-.27,.92,-hl+.08,.36,.24,.16);b.pair(AMBER,w-.08,.92,-hl+.16,.08,.2,.16)
 b.pair(TAIL,w-.1,1.05,hl-.01,.13,.46,.06);b.pair(DARK,w+.13,1.44,-hl+.92,.22,.34,.12);b.pair(DARK,w+.01,1.05,-hl+1.98,.03,.04,.18)
-b.block(0xf4f4f0,0,.66,hl+.02,.5,.12,.03);b.block(0xf4f4f0,0,.62,-hl-.02,.46,.1,.03)
+b.plate(.66,hl+.03,true);b.plate(.62,-hl-.04)
 b.wheels(hw,.35,[-ax-.1,ax-.1]);return b.done()}
 
-function busBody(t){
-let b=bodywork(),{hl,hw}=t,top=t.hgt,w=hw,ax=t.wb/2,WHITE=0xf3f5f0,GREEN=0x1d8a4c,LIME=0x8fc63d
-b.hull(WHITE,[[-hl+.1,.3,w-.08],[-hl,.55,w-.05],[-hl,1.05,w-.03],[-hl+.16,2.6,w-.08],[-hl+.3,top-.12,w-.12],[-hl+.6,top-.02,w-.2],[hl-.4,top-.02,w-.2],[hl-.12,top-.12,w-.12],[hl,2.5,w-.05],[hl,.5,w-.03],[hl-.1,.3,w-.06]])
-// Fensterband, grüner Sockel und Schwung nach oben zum Heck
-b.side(GLASS,[[-hl+.1,1.12,w+.004],[-hl+.24,2.62,w-.02],[hl-.35,2.62,w-.02],[hl-.35,1.12,w+.004]])
-b.side(GREEN,[[-hl+.06,.32,w-.01],[-hl+.06,.72,w+.008],[1.4,.72,w+.008],[2.6,1.1,w+.008],[hl-.04,1.1,w+.008],[hl-.04,.32,w-.01]])
-b.side(LIME,[[-hl+.06,.72,w+.01],[-hl+.06,.8,w+.01],[1.3,.8,w+.01],[3.5,2.66,w+.012],[3.9,2.66,w+.012],[1.55,.72,w+.01]])
-b.side(GREEN,[[1.75,.78,w+.011],[3.9,2.66,w+.013],[hl-.02,2.66,w+.005],[hl-.02,.78,w+.011]])
-b.side(GLASS,[[3.15,1.45,w+.016],[4.05,2.3,w+.018],[hl-.45,2.3,w+.018],[hl-.45,1.45,w+.016]])
-for(let z of [-3.5,-1.9,-.3,1.3])b.side(0x0c1216,[[z,1.14,w+.01],[z+.08,1.14,w+.01],[z+.08,2.6,w-.005],[z,2.6,w-.005]])
-// Türen rechts
-for(let z of [-4.35,-.35]){b.side(0x11181c,[[z-.62,.36,w+.014],[z-.62,2.56,w+.004],[z+.62,2.56,w+.004],[z+.62,.36,w+.014]],1)
-for(let d of [-.31,.31])b.side(0x33464f,[[z+d-.25,.48,w+.02],[z+d-.25,2.45,w+.01],[z+d+.25,2.45,w+.01],[z+d+.25,.48,w+.02]],1)}
-// Front und Heck
-let f=(x,y,d=.012)=>[x,y,-hl+(y>1.05?(y-1.05)*.103:0)-d]
-b.flat(GLASS,f(-w+.14,1.1),f(w-.14,1.1),f(w-.18,2.62),f(-w+.18,2.62))
-b.flat(GREEN,[-w+.06,.42,-hl-.008],[w-.06,.42,-hl-.008],[w-.05,.74,-hl-.012],[-w+.05,.74,-hl-.012]);b.flat(LIME,[-w+.05,.74,-hl-.014],[w-.05,.74,-hl-.014],[w-.05,.81,-hl-.014],[-w+.05,.81,-hl-.014])
-b.block(DARK,0,.36,-hl+.04,2.2,.16,.12);b.pair(LAMP,w-.32,.93,-hl,.36,.17,.07);b.pair(AMBER,w-.1,.93,-hl+.02,.08,.15,.08)
-b.block(0x15191b,.02,1.16,-hl-.025,1.3,.02,.02,0)
-b.flat(GREEN,[-w+.05,.4,hl+.008],[w-.05,.4,hl+.008],[w-.07,2.5,hl+.008],[-w+.07,2.5,hl+.008]);b.flat(GLASS,[-w+.3,1.55,hl+.016],[w-.3,1.55,hl+.016],[w-.34,2.2,hl+.016],[-w+.34,2.2,hl+.016])
-b.pair(TAIL,w-.16,1.15,hl,.15,.5,.06);b.pair(AMBER,w-.16,1.52,hl,.15,.16,.06);b.block(DARK,0,.85,hl,1.5,.34,.05);b.block(DARK,0,.36,hl-.02,2.2,.18,.12);b.block(0xf4f4f0,0,.57,hl+.02,.52,.12,.03)
-for(let s of [-1,1]){b.block(DARK,s*(w+.14),2.28,-hl-.06,.2,.44,.13);b.block(DARK,s*(w+.04),2.55,-hl+.04,.2,.06,.2)}
-b.block(0xdfe3de,0,top+.05,-1.6,1.5,.16,2.2);b.block(0xdfe3de,0,top+.05,2.4,1.6,.18,1.8)
-b.wheels(hw,.47,[-ax-.15,ax-.15],.3);return b.done()}
-// Zielanzeige und Schriftzug des Busses (erfundene Linie)
-function busSigns(t){
-let map=tex(1024,256,(g,f)=>{f(0,0,1024,256,'#0b0e10');g.textBaseline='middle';g.font='bold 100px Arial';g.fillStyle='#ffc24a';g.fillText('77',24,66);g.fillText('Bratwurstplatz',190,66,800)
-f(0,128,1024,128,'#f3f5f0');g.fillStyle='#1d8a4c';g.font='italic bold 84px Arial';g.fillText('stadtlinie',40,194);g.fillStyle='#8fc63d';g.fillText('77',470,194)}),p=[],u=[]
-let card=(a,b,c,d,[l,o,r,h])=>{for(let [q,s,e] of [[a,l,o],[b,r,o],[c,r,h],[a,l,o],[c,r,h],[d,l,h]]){p.push(...q);u.push(s,e)}},{hl,hw}=t,w=hw
-let Z=y=>-hl+(y-1.05)*.103-.022
-card([.85,2.62,Z(2.62)],[-.85,2.62,Z(2.62)],[-.85,2.94,-hl+.25],[.85,2.94,-hl+.25],[0,.5,1,1])
-card([w+.02,2.3,-1.5],[w+.02,2.3,-3.3],[w+.01,2.56,-3.3],[w+.01,2.56,-1.5],[0,.5,1,1])
-card([-.34,2.26,hl+.02],[.34,2.26,hl+.02],[.34,2.5,hl+.02],[-.34,2.5,hl+.02],[.01,.52,.14,.98])
-card([w+.016,.83,-1.45],[w+.016,.83,-2.55],[w+.016,1.1,-2.55],[w+.016,1.1,-1.45],[.02,0,.56,.5]);card([-w-.016,.83,-3.5],[-w-.016,.83,-2.4],[-w-.016,1.1,-2.4],[-w-.016,1.1,-3.5],[.02,0,.56,.5])
-let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.computeVertexNormals()
-return [g,new T.MeshBasicMaterial({map,side:T.DoubleSide})]}
+// Busse: Stadtbus und Gelenkbusse in den Stadtfarben Weiss, Rot und Schwarz, Postauto gelb. Querschnitt [Höhe,halbe Breite,Farbe bis zur nächsten Höhe]
+const BUS_RED=0xdc232b,BUS_BLACK=0x1b2024,BUS_WHITE=0xf7f7f4,BUS_GREY=0x77726e,POST_YELLOW=0xffcb05
+const BUS_LOOKS={
+hess:{w:1.25,low:.98,belt:1.36,sec:[[.3,-.04,BUS_GREY],[.55,0,BUS_WHITE],[.98,0,BUS_RED],[1.36,0,0],[2.42,-.02,0x24292d],[2.84,-.05,BUS_WHITE],[3.04,-.1,BUS_WHITE],[3.18,-.28,BUS_WHITE],[3.25,-.62,BUS_WHITE],[3.27,-1.25]],nose:[.03,0,0,.04,.17,.22,.3,.42,.6,.62],dome:BUS_WHITE,frame:0x2a3034},
+man:{w:1.25,low:.98,belt:1.3,sec:[[.3,-.04,BUS_GREY],[.55,0,BUS_WHITE],[.98,0,BUS_RED],[1.3,0,0],[2.62,-.03,0x24292d],[2.9,-.07,BUS_WHITE],[3,-.16,BUS_WHITE],[3.08,-.42,BUS_WHITE],[3.11,-1.25]],nose:[.03,0,.02,.05,.14,.17,.24,.4,.62],dome:BUS_BLACK,frame:0xb9bdbf},
+post:{w:1.25,low:1,belt:1.09,sec:[[.3,-.04,POST_YELLOW],[.55,0,POST_YELLOW],[1,0,BUS_RED],[1.09,0,0],[2.62,-.03,0x24292d],[2.9,-.07,BUS_WHITE],[3,-.16,BUS_WHITE],[3.08,-.42,BUS_WHITE],[3.11,-1.25]],nose:[.03,0,.02,.04,.14,.17,.24,.4,.62],dome:BUS_BLACK,frame:0x2a3034}}
+const lookOf=t=>BUS_LOOKS[t.kind=='post'?'post':t.kind=='bus'?'man':'hess']
+// Achsen und Türmitten ab Wagenanfang; part 0 ist der vordere Wagenteil, danach die Teile hinter den Gelenken
+function busPlan(t,part){let n=t.tails?.length||0
+if(!n)return {axles:[2.75,8.65],doors:[1.55,5.75,10.45]}
+if(!part)return {axles:[2.75,8.75],doors:[1.55,5.6]}
+return {axles:[t.tails[part-1][1]-.65],doors:[part==n&&n==1?2.5:2.15]}}
+function busBody(t,part=0){
+let b=bodywork(),L=lookOf(t),last=part==(t.tails?.length||0),{hl}=t,w=L.w,{axles,doors}=busPlan(t,part),sec=L.sec,zs=part?-hl:-hl+1.02,T4=(a,c,d,e,col)=>b.flat(col,a,c,d,e)
+// Wagenkasten: Streifen für Streifen, Fensterband in einzelnen Scheiben
+sec.forEach(([y,o,col],i)=>{if(i==sec.length-1)return;let [Y,O]=sec[i+1]
+if(col)b.side(col,[[zs,y,w+o],[zs,Y,w+O],[hl,Y,w+O],[hl,y,w+o]])
+else{let n=Math.round((hl-zs)/1.45);for(let k=0;k<n;k++){let a=zs+(hl-zs)*k/n,c=zs+(hl-zs)*(k+1)/n,u=.03;b.side([0x25323a,0x2e3c44,0x202c33][(k*7+part)%3],[[a,y,w+o],[a,Y,w+O],[c,Y,w+O],[c,y,w+o]]);b.side(0x0b0e10,[[c-u,y,w+.006],[c-u,Y,w+O+.006],[c+u,Y,w+O+.006],[c+u,y,w+.006]])
+// Klappfenster oben
+if(k%2)b.side(0x10171b,[[a+.1,Y-.36,w+.004],[a+.1,Y-.33,w+.004],[c-.1,Y-.33,w+.004],[c-.1,Y-.36,w+.004]])}}})
+// Türen auf der rechten Seite, zweiflüglig
+for(let d of doors){let z=-hl+d;b.side(BUS_BLACK,[[z-.66,.34,w+.012],[z-.66,2.44,w-.006],[z+.66,2.44,w-.006],[z+.66,.34,w+.012]],1)
+for(let e of [-.33,.33])b.side(L.frame,[[z+e-.3,.4,w+.018],[z+e-.3,2.38,w],[z+e+.3,2.38,w],[z+e+.3,.4,w+.018]],1),b.side(0x26343b,[[z+e-.24,.48,w+.024],[z+e-.24,2.32,w+.006],[z+e+.24,2.32,w+.006],[z+e+.24,.48,w+.024]],1)}
+// Front: Querschnitt nach vorne gerundet
+if(!part){let plan=[[1,0],[1,.36],[.965,.17],[.84,.05],[.5,0],[-.5,0],[-.84,.05],[-.965,.17],[-1,.36],[-1,0]],at=(i,k)=>{let [f,d]=plan[k];return [f*(w+sec[i][1]),sec[i][0],k&&k<plan.length-1?-hl+L.nose[i]+d:zs]}
+for(let i=0;i<sec.length-1;i++)for(let k=0;k<plan.length-1;k++){let y=sec[i][0],low=y<L.low,edge=!k||k==plan.length-2,col=low?(L===BUS_LOOKS.post?POST_YELLOW:L===BUS_LOOKS.man&&y<.5?BUS_GREY:BUS_WHITE):L===BUS_LOOKS.post&&y<1.05?BUS_RED:y<2.8?BUS_BLACK:edge&&y>2.85?BUS_WHITE:L.dome
+T4(at(i,k),at(i,k+1),at(i+1,k+1),at(i+1,k),col)}
+let hessTop=L===BUS_LOOKS.hess?2.4:2.52
+// Rote Blende unter der Scheibe, Scheinwerfer, Wischer, Spiegel
+let skin=(y,k,e)=>{let i=sec.findIndex((q,i)=>sec[i+1][0]>y),q=(y-sec[i][0])/(sec[i+1][0]-sec[i][0]),A=at(i,k),B=at(i+1,k);return [A[0]+(B[0]-A[0])*q,y,A[2]+(B[2]-A[2])*q-e]}
+for(let k=2;k<7;k++)T4(skin(1.46,k,.01),skin(1.46,k+1,.01),skin(hessTop,k+1,.01),skin(hessTop,k,.01),0x2c3a42)
+if(L!==BUS_LOOKS.post)for(let k=3;k<6;k++){let u=k==3?.72:.62,e=k==5?.72:.62;T4(skin(u,k,.016),skin(e,k+1,.016),skin(1.07,k+1,.016),skin(1.07,k,.016),BUS_RED)}
+if(L===BUS_LOOKS.hess){b.pair(0x2a2d30,1.02,.86,-hl+.08,.14,.14,.1);b.pair(LAMP,1.02,.86,-hl+.07,.09,.09,.1);b.pair(0x2a2d30,.98,.68,-hl+.07,.14,.14,.1);b.pair(LAMP,.98,.68,-hl+.06,.09,.09,.1);b.pair(0x2a2d30,.84,.44,-hl+.07,.2,.06,.1)}
+else{b.pair(0x2a2d30,.97,.76,-hl+.1,.36,.2,.12);b.pair(LAMP,.97,.76,-hl+.085,.28,.13,.12);b.pair(AMBER,.88,.44,-hl+.07,.2,.07,.1);b.block(0xc9cccd,0,.74,-hl-.005,.5,.05,.03)}
+b.block(DARK,0,.29,-hl+.3,2,.1,.4);for(let s of [-.5,.35])b.block(0x0a0c0d,s,1.27,-hl+.03,.8,.025,.03,0)
+if(L===BUS_LOOKS.hess)b.pair(0x14181a,w+.1,2.55,-hl+.85,.18,.26,.3);else{b.pair(0x14181a,w+.16,2.1,-hl-.02,.2,.46,.16);b.pair(0x14181a,w+.08,2.42,-hl+.06,.12,.08,.3)}}
+else T4([-w,.5,-hl],[w,.5,-hl],[w-.1,3,-hl],[-w+.1,3,-hl],0x3a3c3e)
+// Heck
+if(last){let red=L===BUS_LOOKS.post?POST_YELLOW:BUS_RED,z=hl+.05;sec.forEach(([y,o],i)=>{if(i==sec.length-1)return;let [Y,O]=sec[i+1],col=y<.5?BUS_GREY:y<2.8?red:BUS_WHITE,e=y<2.8?.05:.05-.03*(i-5),f=Y<2.95?.05:.05-.03*(i-4),p=w+o,q=w+O;T4([-p+.06,y,hl+e],[p-.06,y,hl+e],[q-.06,Y,hl+f],[-q+.06,Y,hl+f],col);for(let s of [-1,1])T4([s*p,y,hl],[s*(p-.06),y,hl+e],[s*(q-.06),Y,hl+f],[s*q,Y,hl],col)})
+b.flat(BUS_BLACK,[-w+.2,1.5,z+.008],[w-.2,1.5,z+.008],[w-.24,2.72,z+.008],[-w+.24,2.72,z+.008]);b.pair(TAIL,w-.16,1.22,z,.14,.34,.04);b.pair(AMBER,w-.16,.98,z,.14,.12,.04);b.pair(0xe9e9e4,w-.16,.84,z,.14,.1,.04)
+b.block(DARK,0,1.08,z,1.5,.4,.03);for(let i=0;i<4;i++)b.block(0x3a3e41,0,.95+i*.09,z+.016,1.4,.02,.02);b.block(DARK,0,.36,hl,2.2,.14,.12)}
+else T4([-w,.5,hl],[w,.5,hl],[w-.1,3,hl],[-w+.1,3,hl],0x3a3c3e)
+// Aufbauten und abgelegte Stromabnehmer auf dem Dach
+let top=sec.at(-1)[0],hess=L===BUS_LOOKS.hess
+if(hess){b.block(0xe7e8e6,0,top+.06,part?-.2:-.9,1.7,.2,part?2.2:2.6);if(!part)b.block(0xdcdedd,0,top+.05,2.3,1.6,.16,1.8)
+if(part==1&&t.tails.length==2||!part&&t.tails.length==1){let z=part?.5:2.6;for(let s of [-.28,.28]){b.block(0x3b4044,s,top+.2,z,.14,.14,.5);for(let i=0;i<5;i++)b.block(i%2?0xc62a2a:0xe8e8e4,s*1.3,top+.3,z-4.2+i*.84,.05,.05,.84)}}}
+else{b.block(0xe7e8e6,0,top+.07,-2.9,1.6,.18,2.3);b.block(0xe7e8e6,0,top+.09,2.9,1.7,.22,2.8)}
+b.wheels(w,.48,axles.map(a=>-hl+a),.3);return b.done()}
 
-const COLOURS={klein:[0xc23b2e,0xf0c63c,0x3f7fb5,0xeceae4,0x6fb39a,0x2f3338],van:[0xf1f1ec,0x35597a,0xd9dbd8,0xb8562f],bus:[0]}
-const bodies={};let busSign=null
-function bodyOf(t,i){let paint=t.key=='eigen'?0x1c5148:COLOURS[t.key][i%COLOURS[t.key].length],k=t.key+paint;return bodies[k]||=t.key=='bus'?busBody(t):t.key=='van'?vanBody(t,paint):carBody(t,paint)}
+// Autofarben nach ihrer Häufigkeit: viel Grau, Schwarz und Weiss, wenig Buntes (Neuwagen 2025: Grau 32 %, Schwarz 27 %, Weiss 19 %, Blau 10 %, Rot 4 %, Grün 4 %)
+const CAR_PAINTS=[0x8b9094,0x17191c,0xeeefee,0x4c5156,0x23395c,0x101214,0xb4b8ba,0xe9eae8,0x62676b,0x9c1c1f,0x1c1e21,0x777c80,0x2d5480,0xf1f1ee,0x393d41,0x212427,0xa3a7aa,0x414c40,0x13161a,0xc8cbcc,0xefefec,0x2b2e32,0x5b6065,0xb9a98c],VAN_PAINTS=[0xf1f1ec,0xf1f1ec,0x8d9296,0xf1f1ec,0x24282c]
+const bodies={};let carCount=0
+// Autos haben eine eigene Karosserie, weil die Nummer darauf steht; Busse teilen sie, ihre Nummer klebt fitBus auf
+function bodyOf(t,i){if(t.bit==4)return bodies[t.kind]||=busBody(t)
+let n=carCount++;return t.key=='eigen'?carBody(t,0x1c5148,10):t.key=='van'?vanBody(t,VAN_PAINTS[n%VAN_PAINTS.length],n*7+1):carBody(t,CAR_PAINTS[n%CAR_PAINTS.length],n*7+1)}
 
 // Alle Fahrzeuge; Nummer 0 ist der eigene Wagen. ride ist das gerade gefahrene
 const fleet=[]
 let ride=null,slide=0,steerNow=0,rideMsgEnd=0
 function addVehicle(key,i,X,Z,A,group){
 let t=VEHICLES[key],o=new T.Mesh(bodyOf(t,i),paintwork);group||=new T.Group;S.add(group);group.clear();group.add(o)
-if(key=='bus'){busSign||=busSigns(t);group.add(new T.Mesh(...busSign))}
-shadow(group,t.wid*1.7,t.len*1.28)
-let ve={type:t,group,x:X,z:Z,a:A,v:0,ai:null,left:0};fleet.push(ve);return ve}
+shadow(group,t.wid*1.7,t.hl*2.56)
+let ve={type:t,group,x:X,z:Z,a:A,v:0,ai:null,left:0};fleet.push(ve);if(t.bit==4)fitBus(ve);return ve}
 const ownCar=addVehicle('eigen',0,cx,cz,ca,car)
 
 // Liegt (X,Z) im Umkreis r des Fahrzeugs? Abstand zum Rechteck, innen negativ
@@ -127,7 +156,7 @@ function rectsMeet(X,Z,A,hl,hw,ve,pad=0){let dx=ve.x-X,dz=ve.z-Z,HL=ve.type.hl,H
 if(dx*dx+dz*dz>(hl+hw+HL+HW)**2)return false
 let s=sin(A),c=cos(A),S2=sin(ve.a),C2=cos(ve.a),p=Math.abs(s*S2+c*C2),q=Math.abs(s*C2-c*S2)
 return Math.abs(dx*s-dz*c)<hl+HL*p+HW*q&&Math.abs(dx*c+dz*s)<hw+HL*q+HW*p&&Math.abs(dx*S2-dz*C2)<HL+hl*p+hw*q&&Math.abs(dx*C2+dz*S2)<HW+hl*q+hw*p}
-function meetsVehicle(me,X,Z,A,pad=0){for(let ve of fleet)if(ve!==me&&rectsMeet(X,Z,A,me.type.hl,me.type.hw,ve,pad))return ve;return null}
+function meetsVehicle(me,X,Z,A,pad=0){for(let ve of fleet)if(ve!==me&&ve.front!==me&&rectsMeet(X,Z,A,me.type.hl,me.type.hw,ve,pad))return ve;return null}
 
 // Wie weit ragt das Fahrzeug über den Spielbereich hinaus?
 function beyond(t,X,Z,A){let s=Math.abs(sin(A)),c=Math.abs(cos(A)),w=s*t.hl+c*t.hw,h=c*t.hl+s*t.hw;if(wide){let [l,r,o,u]=districts.area;return Math.max(0,l+150-X+w,X+w-r+150,o+150-Z+h,Z+h-u+150)}return Math.max(0,-283-X+w,X+w-158,-354-Z+h,Z+h-191)}
@@ -144,6 +173,7 @@ return !meetsVehicle(me,X,Z,A)}
 // Ein Zeitschritt am Steuer: Längs- und Seitentempo im Wagen, Lenken dreht die Nase schneller als den Schwung
 function driveVehicle(dt,move,turn){
 if(!ride)ride=ownCar
+if(passenger)return rideAlong(dt)
 let t=ride.type,braking=key('Space')
 steerNow+=Math.max(-dt*t.quick,Math.min(dt*t.quick,turn-steerNow))
 v+=move*dt*t.acc*(move<0&&v<.5?.55:1)
@@ -167,18 +197,25 @@ function bump(s){if(typeof sfxBump==='function')sfxBump(s)}
 
 // Ein- und Aussteigen
 function nearVehicle(){if(drive)return ride
-let best=null,min=3.6;for(let ve of fleet){let d=rectDistance(ve,x,z);if(d<min&&!hit(ve.x,ve.z)){min=d;best=ve}}return best}
+let best=null,min=3.6;for(let ve of fleet){let d=rectDistance(ve,x,z);if(d<min&&!hit(ve.x,ve.z)){min=d;best=ve}}return best&&best.front||best}
 // Steht das Fahrzeug direkt neben einem, geht Einsteigen vor Ladentür
 function vehicleFirst(){let ve=nearVehicle();return !!ve&&rectDistance(ve,x,z)<1.5}
 function leaveRide(){if(!ride)return
+if(passenger){passenger=ride=null;return}
 ride.v=0;ride.left=performance.now();if(ride===ownCar){cx=ride.x;cz=ride.z;ca=ride.a}ride=null;slide=steerNow=0}
-function toggleRide(){
-if(drive){let ve=ride||ownCar,{hl,hw}=ve.type,s=sin(a),c=cos(a),fx=x,fz=z;drive=false;leaveRide()
+// Auf die erste freie Stelle neben dem Fahrzeug treten: [nach vorne,nach rechts]
+function stepOut(spots){let s=sin(a),c=cos(a),fx=x,fz=z
+for(let [p,q] of spots){let X=fx+s*p+c*q,Z=fz-c*p+s*q
+if(![-.3,.3].some(r=>hit(X+r,Z-.3)||hit(X+r,Z+.3))&&!collisions.some(([u,w,k])=>hypot(u-X,w-Z)<k+.3)&&!fleet.some(o=>rectDistance(o,X,Z)<.3)){x=X;z=Z;return true}}
+return false}
+function toggleRide(wheel){
+if(passenger)return askOff()
+if(drive){let ve=ride||ownCar,{hl,hw}=ve.type;drive=false;leaveRide()
 // Zuerst links hinaus (Fahrertür), sonst rechts, hinten oder vorne
-for(let [p,q] of [[hl*.3,-hw-.75],[hl*.3,hw+.75],[-hl*.5,-hw-.6],[-hl*.5,hw+.6],[-hl-.8,0],[hl+.8,0]]){let X=fx+s*p+c*q,Z=fz-c*p+s*q
-if(![-.3,.3].some(r=>hit(X+r,Z-.3)||hit(X+r,Z+.3))&&!collisions.some(([u,w,k])=>hypot(u-X,w-Z)<k+.3)&&!fleet.some(o=>rectDistance(o,X,Z)<.3)){x=X;z=Z;break}}
+stepOut([[hl*.3,-hw-.75],[hl*.3,hw+.75],[-hl*.5,-hw-.6],[-hl*.5,hw+.6],[-hl-.8,0],[hl+.8,0]])
 pitch=0;v=0;say(ve.type.name+' parkiert');if(typeof sfxDoor==='function')sfxDoor();return}
 let ve=nearVehicle();if(!ve)return
+if(ve.type.bit==4&&ve.ai&&!wheel)return boardBus(ve)
 if(ve.ai)releaseTraffic(ve)
 ride=ve;drive=true;x=ve.x;z=ve.z;a=ve.a;v=slide=steerNow=0;pitch=-.24
 say(ve===ownCar?'Dein Wagen':ve.type.name+' ausgeliehen');if(typeof sfxDoor==='function')sfxDoor()}
@@ -196,7 +233,9 @@ if(ride!==ownCar){ownCar.x=cx;ownCar.z=cz;ownCar.a=ca}else{ownCar.x=x;ownCar.z=z
 document.documentElement.classList.toggle('driving',!!ride)
 trafficStep(dt)
 if(!drive)for(let ve of fleet)if(ve.ai&&rectDistance(ve,x,z)<.25){let s=sin(ve.a),c=cos(ve.a),q=(x-ve.x)*c+(z-ve.z)*s,m=(q<0?-1:1)*(ve.type.hw+.28)-q,X=x+c*m,Z=z+s*m;if(!hit(X,Z)){x=X;z=Z}}
-for(let ve of fleet)placeVehicle(ve)}
+for(let ve of fleet)if(ve.tails)pullTails(ve)
+for(let ve of fleet)placeVehicle(ve)
+foldBellows()}
 function placeVehicle(ve){let g=ve.group;g.visible=ve===ride||hypot(ve.x-C.position.x,ve.z-C.position.z)<320
 if(!g.visible)return
 let s=sin(ve.a),c=cos(ve.a),l=ve.type.wb/2,w=ve.type.hw*.85,f=ground(ve.x+s*l,ve.z-c*l),b=ground(ve.x-s*l,ve.z+c*l)

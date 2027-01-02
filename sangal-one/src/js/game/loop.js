@@ -19,6 +19,6 @@ loc.textContent=label+'  ·  '+(drive?Math.round(Math.abs(v)*3.6)+' km/h':'Zu Fu
 if(!exploring&&idx<targets.length&&hypot(x-targets[idx][0],z-targets[idx][1])<9)idx++
 count.textContent='ALTSTADTTOUR   '+idx+' / '+targets.length;msg.textContent=idx<targets.length?targets[idx][2]+' · '+Math.round(hypot(x-targets[idx][0],z-targets[idx][1]))+' m':'Tour geschafft'
 if(exploring){count.textContent='';msg.textContent=label;loc.textContent=drive?Math.round(Math.abs(v)*3.6)+' km/h':'St. Gallen　•　CH'}
-help.innerHTML=big.hidden?drive?'<strong>E</strong>　aussteigen':nearVehicle()?'<strong>E</strong>　einsteigen':'':'';drawMap(map,false);if(!big.hidden)drawMap(big,true)}
+help.innerHTML=big.hidden?busHelp()||(drive?'<strong>E</strong>　aussteigen':nearVehicle()?'<strong>E</strong>　einsteigen':''):'';drawMap(map,false);if(!big.hidden)drawMap(big,true)}
 if(big.hidden&&!sources.open){cityTime+=dt*1000;walk(cityTime);batchCrowd();placeBubbles();R.render(S,C)}requestAnimationFrame(frame)}
 requestAnimationFrame(frame)

@@ -1,5 +1,5 @@
 // The stands, the gates, the roof and the outer wall, side by side around the oval
-import { CO, SI, HA, TUN, Y0, ANG, point, type Gate } from './plan';
+import { CO, SI, HA, TUN, Y0, ANG, point, type Gate, type Spot } from './plan';
 import { DECK, EDGE, GAP, GREEN, LOGE, MESH, ROOF_I, ROOF_O, STEEL, rake, type Bowl } from './bowl';
 import type { Position } from '../../../shared/geometry';
 import type { Uv } from '../place-kit/colored-faces';
@@ -214,9 +214,14 @@ function drawRoof(bowl: Bowl, i: number): void {
   drawSolarFields(bowl, i);
 }
 
-/** North side: concrete base and the blue glass front */
+/** Dark recess between the concrete base and the glass front, in metres above the pitch */
+const NORTH = { recessFrom: 0.9, glassFrom: 6.2, glassTo: 20.9, pictureM: [24, 15.5], recess: 0.9 } as const;
+const SLOT = { everyM: 4.4, width: 1.3, height: 6, top: Y0 - 0.4 };
+const FRAME_WHITE = 0xe3e6e4;
+
+/** North side: concrete base with narrow openings, a dark recess and the framed glass front */
 function drawNorthFront(bowl: Bowl, i: number): void {
-  const { concrete, office, roofM } = bowl.materials;
+  const { concrete, office, roofM, glass } = bowl.materials;
   const step2 = i + 1;
   const [u0, v0] = bowl.outer(i);
   const [u1, v1] = bowl.outer(step2);
@@ -229,11 +234,38 @@ function drawNorthFront(bowl: Bowl, i: number): void {
       [bowl.alongOuter(i) / 4, 3],
     ],
   });
-  bowl.wall(office, 0xffffff, [i, 1], [0.9, 20.9], [24, 20]);
-  bowl.wall(roofM, 0x1f262b, [i, 0.93], [20.9, ROOF_O]);
-  bowl.band(concrete, 0x6c7275, i, { t: [0.93, 1.01], y: [20.9, 20.9] });
+  bowl.wall(glass, 0x59625f, [i, NORTH.recess], [NORTH.recessFrom, NORTH.glassFrom], [5, 2.7]);
+  for (const y of [NORTH.recessFrom, NORTH.glassFrom])
+    bowl.band(concrete, 0x6c7275, i, { t: [NORTH.recess, 1.005], y: [y, y] });
+  bowl.wall(office, 0xffffff, [i, 1], [NORTH.glassFrom, NORTH.glassTo], NORTH.pictureM);
+  for (const y of [NORTH.glassFrom, NORTH.glassTo])
+    bowl.bar(bowl.pt(i, 1.005, y), bowl.pt(step2, 1.005, y), [0.4, 0.5], FRAME_WHITE);
+  for (const end of [i, step2])
+    if (!bowl.isMain(end === i ? i - 1 + bowl.count : step2))
+      bowl.bar(
+        bowl.pt(end, 1.005, NORTH.glassFrom),
+        bowl.pt(end, 1.005, NORTH.glassTo),
+        [0.5, 0.5],
+        FRAME_WHITE,
+      );
+  bowl.wall(roofM, 0x1f262b, [i, 0.93], [NORTH.glassTo, ROOF_O]);
+  bowl.band(concrete, 0x6c7275, i, { t: [0.93, 1.01], y: [NORTH.glassTo, NORTH.glassTo] });
+  drawSlots(bowl, [u0, v0], [u1, v1]);
+}
+
+/** Narrow dark openings in the concrete base */
+function drawSlots(bowl: Bowl, [u0, v0]: Spot, [u1, v1]: Spot): void {
   const rot = Math.atan2(-(-(u1 - u0) * SI + (v1 - v0) * CO), (u1 - u0) * CO + (v1 - v0) * SI);
-  bowl.part(point((u0 + u1) / 2, (v0 + v1) / 2 - 0.22, Y0 - 2), [3.4, 2.6, 0.25], 0x22282c, rot + Math.PI);
+  const count = Math.max(1, Math.round(Math.hypot(u1 - u0, v1 - v0) / SLOT.everyM));
+  for (let slot = 0; slot < count; slot++) {
+    const share = (slot + 0.5) / count;
+    bowl.part(
+      point(u0 + (u1 - u0) * share, v0 + (v1 - v0) * share - 0.02, SLOT.top - SLOT.height / 2),
+      [SLOT.width, SLOT.height, 0.25],
+      0x22282c,
+      rot + Math.PI,
+    );
+  }
 }
 
 /** Foot of the stands on the terrace, stepped underside and perforated sheet */

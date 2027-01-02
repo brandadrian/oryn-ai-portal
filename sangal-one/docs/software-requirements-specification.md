@@ -1746,7 +1746,7 @@ Decided by Adrian on 2 January 2027 as proposed. He sent no photo.
 
 ### <a id="proposed-fr-132"></a>FR-132 Berit Sitterstadion as in reality
 
-Status: **Confirmed** by Adrian on 2 January 2027, after the pictures of the sample («stadion ist super»). The sample (points 1 to 7) is built, the rest follows in [plan-030](plan/plan-030-berit-sitterstadion.md).
+Status: **Confirmed** by Adrian on 2 January 2027, after the pictures of the sample («stadion ist super»). All points are built, the browser tests on a Mac or PC are open. Results: [plan-030](plan/plan-030-berit-sitterstadion.md).
 
 Why: Adrian asked on 2 January 2027 to make the stadium of St. Gallen still more realistic, with its new name, and to look online at how it and its surroundings look. This supplements [FR-044](#fr-044) and says how it is checked. Facts, sources and the comparison with the game: [stadium-2027.md](assets/sources/stadium-2027.md). Only 2027.
 

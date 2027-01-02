@@ -1,8 +1,9 @@
 // Shop signs, the advertising column at the road, the annex in the west with the way into the car park
 import type { Position } from '../../../shared/geometry';
-import type { StadiumTile } from './ground';
+import { addOutline, type StadiumTile } from './ground';
+import { ANNEX, ANNEX_FLOOR_Y, annexColumns } from './annex-plan';
 import type { Bowl } from './bowl';
-import { ANG, Y0, point, type Spot } from './plan';
+import { Y0, point, toWorld, type Spot } from './plan';
 import { TITLE_SHARE } from './pylon-picture';
 import { edgePieces, STREET_Y, TERRACE_EDGE, TERRACE_Y } from './terrace-plan';
 
@@ -84,9 +85,9 @@ export function drawPylon(bowl: Bowl): void {
     );
 }
 
-/** One side of the annex: plinth, shop front, bands of green glass and roof edge */
+/** One side of the annex: shop front, bands of green glass and roof edge */
 function drawAnnexSide(bowl: Bowl, [first2, second2]: Spot, [third, fourth3]: Spot, top: number): void {
-  const { concrete, glass, clad, roofM } = bowl.materials;
+  const { glass, clad, roofM } = bowl.materials;
   const length2 = Math.hypot(third - first2, fourth3 - second2);
   const count = Math.max(1, Math.round(length2 / 5));
   const rise2 = (top - Y0 - 4.6) / 4;
@@ -96,7 +97,7 @@ function drawAnnexSide(bowl: Bowl, [first2, second2]: Spot, [third, fourth3]: Sp
     point(third, fourth3, y1),
     point(first2, second2, y1),
   ];
-  bowl.quad(concrete, 0x9a9a94, { corners: band(-22, Y0 + 0.3) });
+  bowl.quad(roofM, 0x3f474b, { corners: band(ANNEX.underside, Y0 + 0.3) });
   bowl.quad(glass, 0xffffff, {
     corners: band(Y0 + 0.3, Y0 + 4.6),
     uvs: [
@@ -118,31 +119,84 @@ function drawAnnexSide(bowl: Bowl, [first2, second2]: Spot, [third, fourth3]: Sp
   bowl.quad(roofM, 0x3f474b, { corners: band(top, top + 0.7) });
 }
 
-/** Box office, fan shop and ramp to the car park */
-function drawAnnex(bowl: Bowl, [ua, ub]: Spot, [va, vb]: Spot, top: number): void {
+/** The building in the west stands on slim round columns above an open floor of asphalt. */
+function drawAnnex(bowl: Bowl, top: number): void {
+  const { west, east, north, south, underside } = ANNEX;
   const corners: Spot[] = [
-    [ua, va],
-    [ub, va],
-    [ub, vb],
-    [ua, vb],
+    [west, north],
+    [east, north],
+    [east, south],
+    [west, south],
   ];
   corners.forEach((from, i) => {
     drawAnnexSide(bowl, from, corners[(i + 1) % 4] ?? from, top);
   });
-  bowl.quad(bowl.materials.roofM, 0x7f8556, {
-    corners: [point(ua, va, top), point(ub, va, top), point(ub, vb, top), point(ua, vb, top)],
+  const levelAt = (y: number): [Position, Position, Position, Position] =>
+    corners.map(([along, across]) => point(along, across, y)) as [Position, Position, Position, Position];
+  const uvs = [
+    [0, 0],
+    [4, 0],
+    [4, 4],
+    [0, 4],
+  ] as const;
+  bowl.quad(bowl.materials.roofM, 0x7f8556, { corners: levelAt(top), uvs });
+  bowl.quad(bowl.materials.clad, 0x8d9294, { corners: levelAt(underside), uvs });
+  const foot = ANNEX_FLOOR_Y - 0.5;
+  for (const at of annexColumns()) bowl.column(at, [foot, underside], ANNEX.columnM);
+  drawBackWall(bowl, foot);
+}
+
+/** Concrete wall that holds up the terrace beside the stadium, with the terrace as far as the stands */
+function drawBackWall(bowl: Bowl, foot: number): void {
+  const { concrete } = bowl.materials;
+  const { wall, north, courtEast, courtSouth } = ANNEX;
+  const face = (from: Spot, to: Spot): void => {
+    const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+    bowl.quad(concrete, 0xa39d90, {
+      corners: [point(...from, foot), point(...to, foot), point(...to, TERRACE_Y), point(...from, TERRACE_Y)],
+      uvs: [
+        [0, 0],
+        [length / 4, 0],
+        [length / 4, 1.5],
+        [0, 1.5],
+      ],
+    });
+  };
+  face([wall, north], [wall, courtSouth]);
+  face([wall, courtSouth], [courtEast, courtSouth]);
+  bowl.quad(concrete, 0x98958d, {
+    corners: [
+      point(wall, north, TERRACE_Y),
+      point(courtEast, north, TERRACE_Y),
+      point(courtEast, courtSouth, TERRACE_Y),
+      point(wall, courtSouth, TERRACE_Y),
+    ],
     uvs: [
       [0, 0],
-      [4, 0],
-      [4, 4],
-      [0, 4],
+      [3, 0],
+      [3, 12],
+      [0, 12],
     ],
   });
 }
 
+/** Columns and the wall behind them */
+export function addAnnexSolids(tile: StadiumTile): void {
+  for (const at of annexColumns()) tile.trunks.push([...toWorld(...at), ANNEX.columnM / 2]);
+  const { wall, east, north, courtSouth } = ANNEX;
+  // As far as the front above, which nobody on the terrace may walk through
+  const [near, far] = [wall - 0.2, east];
+  addOutline(
+    tile,
+    [
+      [near, north],
+      [far, north],
+      [far, courtSouth],
+      [near, courtSouth],
+    ].flatMap(([along = 0, across = 0]) => toWorld(along, across)),
+  );
+}
+
 export function drawAnnexes(bowl: Bowl): void {
-  drawAnnex(bowl, [-140, -99], [-61, 14], 7.02);
-  // The way into the car park on the south side of the annex
-  bowl.part(point(-120, 14.1, -14.2), [9, 3.6, 0.3], 0x15191b, ANG);
-  bowl.part(point(-120, 14.3, -12.1), [9.8, 0.7, 0.5], 0xf0c32c, ANG);
+  drawAnnex(bowl, 7.02);
 }

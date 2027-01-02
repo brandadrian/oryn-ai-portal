@@ -7,6 +7,7 @@ import type { ColoredFaces, Uv } from '../place-kit/colored-faces';
 import type { StadiumMaterials } from './materials';
 import { CO, SI, Y0, point, toWorld, type Plan, type Spot } from './plan';
 
+const COLUMN = 'stadiumColumn';
 export const LOGE = 0.56;
 /** Terrace at the foot of the stands */
 export const DECK = 0.23;
@@ -45,6 +46,9 @@ export class Bowl {
     readonly plan: Plan,
     readonly materials: StadiumMaterials,
   ) {
+    // Boxes of the batch are lifted onto the ground, parts keep their height
+    const { parts, materials: surfaces } = tools.kit;
+    parts[COLUMN] ??= [tools.shapes.cylinder, surfaces.plain];
     const { outline, inner, count } = plan;
     for (let i = 1; i <= count; i++) {
       const first = outline[i - 1] ?? [0, 0, 0];
@@ -165,6 +169,12 @@ export class Bowl {
     turn = Math.atan2(SI, CO),
   ): void {
     this.batch.part('part', at, size, turn, color);
+  }
+
+  /** Round column of concrete between two heights */
+  column([along, across]: Spot, [foot, top]: readonly [number, number], diameter: number): void {
+    const size = [diameter, top - foot, diameter] as const;
+    this.batch.part(COLUMN, point(along, across, (foot + top) / 2), size, 0, 0xa9aaa6);
   }
 
   world(along2: number, value: number): [number, number] {

@@ -124,7 +124,6 @@ function addStandSolids(tile: StadiumTile, plan: Plan, isMain: (i: number) => bo
       ...toWorld(...innerAt(i)),
     ]);
   }
-  addOutline(tile, [...toWorld(-140, -61), ...toWorld(-99, -61), ...toWorld(-99, 14), ...toWorld(-140, 14)]);
 }
 
 function clearGreen(tile: StadiumTile): void {

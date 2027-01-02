@@ -14,6 +14,11 @@ Research on 2 January 2027 for [FR-132](../../software-requirements-specificatio
 | Forecourt | Paved triangle in the south-east with single trees and the advertising column | Aerial photo |
 | Base | Concrete band of the terrace on round columns, glazed shops below it, concrete wall with board marks at the street | Photo «Kybunpark Nordseite» |
 | Surroundings | Blue IKEA hall with a yellow side and a green roof with solar panels in the east, glazed building with a green roof in the west, two footbridges over Zürcher Strasse and two over the motorway | Aerial photo, photo «Kybunpark Nordseite» |
+| North front | Dark green-grey glass with five storeys in a slim white frame, dark recess below it, light concrete base with narrow upright openings. The lettering hangs in front of the gap below the roof and starts in the west part | Three photos of the builder HRS, 1 July 2026, all rights reserved |
+| Building in the west | Stands on slim round concrete columns above an open asphalt floor, concrete wall behind | Photo «AFG Arena 02» |
+| Arcade | Thick round concrete columns before dark glass | Photo «AFG Arena 01» |
+| Streets | Lanes, arrows, crossings and car parks traced by hand from the aerial photo into `content/2027/stadium-streets.json` | SWISSIMAGE |
+| Shops | Names as plain text | [shoppingcenter.ch](https://www.shoppingcenter.ch/shopping-arena), undated, new ones after leaderdigital.ch of 30 April 2026, and pages of single shops |
 
 Aerial photo: SWISSIMAGE, © swisstopo. Photos with author and licence are listed in [photo-references.md](photo-references.md). Both are for looking only, nothing of them is in the repository.
 
@@ -31,6 +36,6 @@ The slope came from the height data: it holds the terrace as if it were ground.
 
 ## Not verified
 
-- No photo with the finished new lettering was found. Shape and height of the letters follow the measures of the application.
-- The photos of the outside are older than 2026, the shops in the base may have changed.
-- Glass front in the north and the entrances: no clear photo seen yet.
+- Spacing and count of the columns under the building in the west are estimated.
+- The photos of the outside are older than 2026, except for the north side.
+- Entrances: no second clear photo seen.

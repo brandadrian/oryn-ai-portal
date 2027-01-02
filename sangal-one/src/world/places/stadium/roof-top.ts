@@ -14,6 +14,11 @@ const FLOODS = [
 ] as const;
 /** Measures of the sign in the application to the city, without the sign of the sponsor */
 const LETTERS = { width: 74.66, height: 5.3 };
+/** On the photos of July 2026 the sign in the north hangs before the gap below the roof, a little to the west */
+const LETTER_PLACES = [
+  { sign: -1, across: -65, y: Y0 + 21.3, along: -3.4 },
+  { sign: 1, across: 61.9, y: Y0 + ROOF_O + 0.9, along: 0 },
+];
 const LIGHT_STEEL = 0xc5cacc;
 
 /** Frame with two posts, slanting struts and a field of lamps */
@@ -54,9 +59,7 @@ export function drawFloods(bowl: Bowl, lamps: ColoredFaces): void {
 /** Big letters on the roof edge, north and south */
 export function drawRoofLetters(bowl: Bowl): void {
   const { roofLetters, roofShade } = bowl.materials;
-  for (const sign of [-1, 1]) {
-    const value2 = sign * (sign < 0 ? 63.3 : 61.9);
-    const y = Y0 + ROOF_O + 0.9;
+  for (const { sign, across: value2, y, along } of LETTER_PLACES) {
     const deep2 = LETTERS.width / 2;
     const rise = LETTERS.height;
     for (const [material, options] of [
@@ -65,17 +68,17 @@ export function drawRoofLetters(bowl: Bowl): void {
     ] as const)
       bowl.quad(material, 0xffffff, {
         corners: [
-          point(-deep2 * sign, value2 + options, y),
-          point(deep2 * sign, value2 + options, y),
-          point(deep2 * sign, value2 + options, y + rise),
-          point(-deep2 * sign, value2 + options, y + rise),
+          point(along - deep2 * sign, value2 + options, y),
+          point(along + deep2 * sign, value2 + options, y),
+          point(along + deep2 * sign, value2 + options, y + rise),
+          point(along - deep2 * sign, value2 + options, y + rise),
         ],
       });
-    bowl.part(point(0, value2 - sign * 0.18, y - 0.05), [deep2 * 2, 0.14, 0.3], STEEL, ANG);
+    bowl.part(point(along, value2 - sign * 0.18, y - 0.05), [deep2 * 2, 0.14, 0.3], STEEL, ANG);
     for (let material5 = -36; material5 <= 36; material5 += 6)
       bowl.bar(
-        point(material5, value2 - sign * 0.3, y + 2.2),
-        point(material5, value2 - sign * 2.4, y - 0.3),
+        point(along + material5, value2 - sign * 0.3, y + 2.2),
+        point(along + material5, value2 - sign * 2.4, y - 0.3),
         [0.1, 0.1],
         STEEL,
       );

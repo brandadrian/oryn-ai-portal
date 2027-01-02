@@ -1,5 +1,6 @@
 // Ground of the terrace and of the square before it: levelled before the tile is drawn, paved on its picture
 import type { Grid, StadiumTile } from './ground';
+import { ANNEX_FLOOR_Y, isBelowAnnex } from './annex-plan';
 import { toPitch, toWorld, type Spot } from './plan';
 import {
   DECK_DEPTH_M,
@@ -11,7 +12,7 @@ import {
 } from './terrace-plan';
 import type { FlatLine, TileRoad } from '../../../domain/city/tile';
 
-const REACH = { along: 125, across: 125 };
+const REACH = { along: 160, across: 125 };
 const PAVING = { color: '#8f8b82', joint: '#7f7b72', jointEveryM: 4, jointWidthM: 0.12 };
 const TERRACE_COLOR = '#8b8880';
 
@@ -23,7 +24,8 @@ export function levelTerraceGround(tile: StadiumTile, { step, pointsPerSide }: G
       if (Math.abs(place[0]) > REACH.along || Math.abs(place[1]) > REACH.across) continue;
       const index = j * pointsPerSide + i;
       const height = (tile.ground[index] ?? 0) / 100;
-      tile.ground[index] = Math.round(levelledHeight(place, height) * 100);
+      const levelled = isBelowAnnex(place) ? Math.min(height, ANNEX_FLOOR_Y) : levelledHeight(place, height);
+      tile.ground[index] = Math.round(levelled * 100);
     }
 }
 

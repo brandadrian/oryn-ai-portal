@@ -117,10 +117,11 @@ export const paintRoofing = (random: Random): CanvasTexture =>
     addGrain(base6, 8, random);
   });
 
-const PANES = ['#4f86b4', '#3f76a6', '#5c95c2', '#35689a', '#477fae'];
-const BRIGHT = ['#7fb0d3', '#8fbcda', '#74a6cc'];
+/** Closed panels between the floors and windows with the light of the offices behind them */
+const PANES = ['#27312f', '#2b3634', '#2f3b38', '#242d2c', '#2a3533'];
+const BRIGHT = ['#566b69', '#6d8582', '#475a59'];
 
-/** Blue glass front of the north side: five floors with posts and parapets */
+/** Dark green glass front of the north side: five floors with posts and parapets */
 export const paintOffice = (random: Random): CanvasTexture => {
   const map = paintTexture(512, 512, (base7, floor8) => {
     for (let radius4 = 0; radius4 < 10; radius4++)
@@ -129,16 +130,16 @@ export const paintOffice = (random: Random): CanvasTexture => {
         floor8(step2 * 42.7, radius4 * 51.2, 42.7, 51.2, color ?? '');
       }
     for (let radius5 = 0; radius5 < 5; radius5++) {
-      floor8(0, radius5 * 102.4 + 48, 512, 5, '#1d2f42');
-      floor8(0, radius5 * 102.4, 512, 6, '#21364a');
+      floor8(0, radius5 * 102.4 + 48, 512, 5, '#1a2221');
+      floor8(0, radius5 * 102.4, 512, 6, '#1d2625');
     }
-    for (let step3 = 0; step3 < 12; step3++) floor8(step3 * 42.7, 0, 3, 512, '#233a50');
-    floor8(0, 0, 7, 512, '#1a2836');
-    floor8(256, 0, 7, 512, '#1a2836');
+    for (let step3 = 0; step3 < 12; step3++) floor8(step3 * 42.7, 0, 3, 512, '#1f2928');
+    floor8(0, 0, 7, 512, '#171e1d');
+    floor8(256, 0, 7, 512, '#171e1d');
     const length = base7.createLinearGradient(0, 0, 512, 512);
     length.addColorStop(0, '#ffffff30');
     length.addColorStop(0.5, '#ffffff00');
-    length.addColorStop(1, '#0a1a2a40');
+    length.addColorStop(1, '#0a141240');
     floor8(0, 0, 512, 512, length);
   });
   map.anisotropy = 8;

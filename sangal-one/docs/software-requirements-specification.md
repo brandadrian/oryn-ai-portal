@@ -939,6 +939,22 @@ Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked o
 
 Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
 
+### <a id="proposed-fr-125"></a>FR-125 Saba and Ueli in the style of the new people
+
+Status: **Proposed** on 2 January 2027, not built. Adrian asked on 2 January 2027 for the two player characters in the same style as the new people of [FR-089](#proposed-fr-089). It changes the looks of [FR-049](#fr-049).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Saba and Ueli are built like the new people: same free base body with skeleton (CC0), same proportions, folds in the clothes, relaxed standing and walking without sliding feet. | Picture next to new people, Adrian compares |
+| 2 | Both stay recognisable by hair, clothes and build as in [characters.md](characters.md): Saba with grey curls, toothpick, belly and dark red shirt; Ueli with moustache, gold glasses and edelweiss shirt. | Picture from the front and the side, Adrian compares |
+| 3 | Ueli is tall and slim, about 1.88 m, Saba about 1.75 m and wide, as already confirmed in the [character changes](#proposed-characters). | Picture of both side by side |
+| 4 | The faces stay stylised. No photo and no lifelike portrait of a real person is used, and nothing private. | Review of the change ([NFR-005](#nfr-005)) |
+| 5 | Everything the characters can do today still works: walking, running, bike, scooter, riding along, Probetraining, Saba's punch and the choice of the character at the start. | Unit tests, browser tests on PC or Mac |
+| 6 | The speed and memory goals hold on PC and phone ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). Until the model is loaded, or if it is missing, today's figure is shown. | `tools/test.sh speed` and `memory` |
+| 7 | 2027 only ([NFR-013](#nfr-013)). | Test of the years |
+
+Order: first a sample of both in the preview. It is switched on in the game after Adrian likes it.
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |

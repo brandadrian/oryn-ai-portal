@@ -159,3 +159,15 @@ Rough guess: one working day of Claude, including tests. Writing the roughly 860
 | NFR-014 | Glimmer 1.5 adds a shop, a sentence, a contact and a stand from a finished specification and the guide, without help | Not tested yet, stage 6 |
 | FR-070 | `tools/test.sh football`: both greet, pass to the player, shot with result, both marked as a parody. Unit tests for ball, keeper, passer and aim | Passed on PC and emulated phone. Nobody has played it by hand yet |
 | NFR-009 | Old and new sound rendered and compared sample by sample: walking, driving, all six stations | Largest difference 1.5e-5, in one helper 4.7e-4 for 2 ms |
+
+## Added wish: phone at the bottom right
+
+Confirmed by Adrian on 2 January 2027: [change of FR-069](../software-requirements-specification.md#proposed-fr-069-bottom-right). Starts after the conversion. Model: Sonnet, simple controls.
+
+| Spec | Package | Claude | Glimmer 1.5 | Status |
+|---|---|---|---|---|
+| [FR-069](../software-requirements-specification.md#proposed-fr-069-bottom-right) | Pocket and slide-in in `phone.css`, arrow up in `phone-keys.ts`, walking and driving without arrow keys in `legacy/core/loop.js`, `legacy/traffic/scooters.js` and `legacy/audio/sound.js`, texts in `controls.json`, `tests/browser/phone.spec.ts` | Sonnet, small and clearly described | None | Planned |
+
+| Test | How | Result |
+|---|---|---|
+| FR-069 change, points 1 to 7 | `tools/test.sh phone` on PC and emulated phone, pictures upright and sideways | Not tested yet |

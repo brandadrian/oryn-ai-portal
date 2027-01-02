@@ -71,9 +71,7 @@ function drawGuideLines(site: StationSite): void {
 
 /** Station square: bus stops, trolley wires, guide lines, lamps, benches and the textile fountain */
 export const drawSquare: DrawStationPart = (site, look) => {
-  look.place.busStops.forEach((stop, number) => {
-    drawBusStop(site, look, stop, number);
-  });
+  for (const stop of look.place.busStops) drawBusStop(site, look, stop);
   drawMasts(site);
   drawWires(site);
   drawGuideLines(site);

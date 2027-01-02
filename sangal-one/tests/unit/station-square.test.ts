@@ -60,12 +60,13 @@ describe('the stairs and ramps to the platforms between two tracks', () => {
 });
 
 describe('the bus stops', () => {
-  it('name lines that exist, in their colours', () => {
-    for (const { lines } of place.busStops)
-      for (const { line, to, color } of lines) {
-        const real = buses.lines.find(({ ref, destination }) => ref === line && destination.startsWith(to));
-        expect(real?.colour.toLowerCase(), `${line} ${to}`).toBe(color);
-      }
+  it('have kerbs where buses stop, each with one roof', () => {
+    const kerbs = place.busStops.flatMap((stop) => stop.kerbs);
+    for (const [x, z] of kerbs) {
+      const near = buses.stops.filter((stop) => Math.hypot(stop.x - x, stop.z - z) < 12);
+      expect(near.length, `${x} ${z}`).toBeGreaterThan(0);
+    }
+    expect(new Set(kerbs.map(String)).size).toBe(kerbs.length);
   });
 
   it('have letters of their own', () => {
@@ -77,7 +78,7 @@ describe('the bus stops', () => {
       signPart.machine,
       signPart.poster,
       signPart.stele,
-      ...[0, 1, 2, 3].flatMap((number) => [signPart.bin(number), signPart.display(number)]),
+      ...[0, 1, 2, 3].map((number) => signPart.bin(number)),
       ...Array.from('ABCDEF', (letter) => signPart.sector(letter)),
     ];
     parts.forEach(([left, bottom, right, top], i) => {

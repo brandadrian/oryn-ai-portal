@@ -25,6 +25,7 @@ export interface Parts {
   blumenbergplatz: typeof import('./city/places/blumenbergplatz');
   graben: typeof import('./city/old-town/graben');
   doenerFront: typeof import('./city/old-town/doener-front');
+  posters: typeof import('./city/posters');
   street: typeof import('./city/street');
   merge: typeof import('./core/merge');
   districts: typeof import('./city/districts');

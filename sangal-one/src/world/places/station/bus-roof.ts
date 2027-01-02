@@ -1,5 +1,6 @@
 import type { Position } from '../../../shared/geometry';
 import type { StationContent } from '../../../content/schemas/station';
+import { sharedLiveBoard } from '../../transit/live-board';
 import { signPart } from './platform-pictures';
 import { pictureFace } from './platform-slab-view';
 import type { StationLook } from './station-look';
@@ -20,15 +21,16 @@ const IRON = 0x4a5054;
 const DARK = 0x22282b;
 const BLUE = 0x1b4fa0;
 const KERB = 0xcfcabe;
-const DISPLAY = { width: 1.5, height: 0.85, below: 0.85 };
+/** As in content/2027/buses.json */
+const STOP_NAME = 'St. Gallen Bahnhof';
+const DISPLAY = { width: 1.6, height: 0.8, below: 0.85 };
+const WHOLE = [0, 0, 1, 1] as const;
 
 /** Four metres of a roof */
 interface Bay {
   site: StationSite;
   look: StationLook;
   stop: BusStop;
-  /** Number of the stop in the content */
-  number: number;
   ground: number;
   start: number;
   end: number;
@@ -76,14 +78,16 @@ function drawPoster({ site, look, stop, ground, start, end }: Bay, index: number
   }
 }
 
-/** Dark display under the roof and the letter of the stop, both read along the street */
-function drawDisplay({ site, look, stop, number, start, at }: Bay): void {
+/** Live departures on a dark display under the roof and the letter of the stop, both read along the street */
+function drawDisplay({ site, look, stop, start, at }: Bay): void {
   const { platformSigns } = look.materials;
+  const board = sharedLiveBoard(STOP_NAME, { bus: STOP_NAME, kerbs: stop.kerbs });
   const { turn } = site.grid;
   const along = start + 0.8;
   const [displayAt, letterAt] = [0, stop.side * 0.75];
   const facing = (
     share: number,
+    material: StationLook['materials']['plain'],
     size: readonly [number, number],
     picture: readonly [number, number, number, number],
   ) => {
@@ -93,7 +97,7 @@ function drawDisplay({ site, look, stop, number, start, at }: Bay): void {
         const [x, , z] = at(along + face * 0.065, share + face * out * half, 0);
         return [x, at(along, share, up * tall - DISPLAY.below)[1], z];
       };
-      pictureFace(site, platformSigns, [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], picture);
+      pictureFace(site, material, [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], picture);
     }
   };
   site.part(
@@ -105,8 +109,8 @@ function drawDisplay({ site, look, stop, number, start, at }: Bay): void {
   );
   site.part('stBox', at(along, letterAt, -DISPLAY.below), [0.1, 0.56, 0.56], turn, BLUE);
   site.later(() => {
-    facing(displayAt, [DISPLAY.width, DISPLAY.height], signPart.display(number));
-    facing(letterAt, [0.5, 0.5], signPart.sector(stop.letter));
+    facing(displayAt, board.material, [DISPLAY.width, DISPLAY.height], WHOLE);
+    facing(letterAt, platformSigns, [0.5, 0.5], signPart.sector(stop.letter));
     for (const share of [-0.2, 0.2, letterAt])
       site.rod(at(along, share, -0.1), at(along, share, 0.45 - DISPLAY.below), 0.04, IRON);
   });
@@ -152,7 +156,7 @@ function drawBay(bay: Bay, index: number, count: number): void {
 }
 
 /** Glass roof of a bus stop, rising towards one end, with pillars, benches, displays and the kerb */
-export function drawBusStop(site: StationSite, look: StationLook, stop: BusStop, number: number): void {
+export function drawBusStop(site: StationSite, look: StationLook, stop: BusStop): void {
   const { from, to, across, side } = stop;
   const rise = (along: number): number =>
     4.15 + 0.9 * Math.pow(Math.max(0, ((along - from) / (to - from)) * 2 - 1), 2);
@@ -169,7 +173,7 @@ export function drawBusStop(site: StationSite, look: StationLook, stop: BusStop,
         across + share * HALF_WIDTH_M,
         ground + rise(along) + share * side * 0.3 + up,
       );
-    drawBay({ site, look, stop, number, ground, start, end, at }, i, count);
+    drawBay({ site, look, stop, ground, start, end, at }, i, count);
   }
   // Kerb of light concrete
   for (let along = from - 3; along < to + 3; along += 4)

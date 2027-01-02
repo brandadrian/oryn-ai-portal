@@ -1,13 +1,26 @@
 {
   "lead": "St. Gallen im Sommer, zu Fuss und auf Rädern.",
   "places": [
-    { "name": "Marktplatz", "text": "Rondelle und Vadian. Wurst-Trudi grilliert, Pipo wartet auf die Rega." },
-    { "name": "Bahnhof", "text": "Züge und Appenzeller Bahn. Dazu eine Bratwurst bei Wurst-Trudi." },
-    { "name": "Universität", "text": "Die HSG auf dem Rosenberg, mit Studis, Sales Guy und Jakob." },
-    { "name": "Olma", "text": "Die grossen Messehallen. Scooter stehen bereit." },
-    { "name": "Drei Weieren", "text": "Drei Weiher mit Badehäusern, hoch über der Stadt." },
+    {
+      "name": "Marktplatz",
+      "turn": 25,
+      "text": "Rondelle und Vadian. Wurst-Trudi grilliert, Pipo wartet auf die Rega."
+    },
+    {
+      "name": "Bahnhof",
+      "turn": -20,
+      "text": "Züge und Appenzeller Bahn. Dazu eine Bratwurst bei Wurst-Trudi."
+    },
+    {
+      "name": "Universität",
+      "turn": -40,
+      "text": "Die HSG auf dem Rosenberg, mit Studis, Sales Guy und Jakob."
+    },
+    { "name": "Olma", "turn": -65, "text": "Die grossen Messehallen. Scooter stehen bereit." },
+    { "name": "Drei Weieren", "turn": 0, "text": "Drei Weiher mit Badehäusern, hoch über der Stadt." },
     {
       "name": "Stadion",
+      "turn": 0,
       "text": "FC St. Gallen im Berit Sitterstadion: Spieler auf dem Rasen, 2:1 in der 78. Minute."
     }
   ],

@@ -3,6 +3,7 @@ import {
   busDepartures,
   dueText,
   nextDepartures,
+  stopOf,
   trainDepartures,
   type BusOnWay,
 } from '../../src/domain/transit/departures';
@@ -18,27 +19,32 @@ const bus: BusOnWay = {
   wait: 0,
   served: null,
   stops: [
-    { name: 'Theater', at: 100 },
-    { name: 'Bohl', at: 356 },
+    { name: 'Theater', x: 100, z: 0, at: 100 },
+    { name: 'Bohl', x: 356, z: 0, at: 356 },
   ],
 };
 
 test('lists a bus with the time to the stop and the stops before it', () => {
-  expect(busDepartures([bus], 'Bohl')).toMatchObject([
+  expect(busDepartures([bus], stopOf('Bohl'))).toMatchObject([
     { line: '1', destination: 'Winkeln', seconds: 56, isHere: false },
   ]);
 });
 
 test('shows a bus that waits as now and drops it once it drives off', () => {
-  const stop = { name: 'Bohl', at: 356 };
+  const stop = { name: 'Bohl', x: 356, z: 0, at: 356 };
   const here = { ...bus, at: 350, served: stop, stops: [stop] };
-  expect(busDepartures([{ ...here, wait: 3 }], 'Bohl')[0]?.seconds).toBe(0);
-  expect(busDepartures([here], 'Bohl')).toEqual([]);
+  expect(busDepartures([{ ...here, wait: 3 }], stopOf('Bohl'))[0]?.seconds).toBe(0);
+  expect(busDepartures([here], stopOf('Bohl'))).toEqual([]);
 });
 
 test('does not list a bus that is past the stop or never comes there', () => {
-  expect(busDepartures([{ ...bus, at: 400 }], 'Bohl')).toEqual([]);
-  expect(busDepartures([bus], 'Lachen')).toEqual([]);
+  expect(busDepartures([{ ...bus, at: 400 }], stopOf('Bohl'))).toEqual([]);
+  expect(busDepartures([bus], stopOf('Lachen'))).toEqual([]);
+});
+
+test('a board at one kerb lists only the buses that stop there', () => {
+  expect(busDepartures([bus], stopOf('Bohl', [[350, 3]]))).toHaveLength(1);
+  expect(busDepartures([bus], stopOf('Bohl', [[300, 40]]))).toEqual([]);
 });
 
 const service = {
@@ -82,8 +88,8 @@ test('keeps the soonest and words the time', () => {
 
 test('says «now» only for a bus that stands at the stop or pulls in', () => {
   const words = (at: number): string[] =>
-    busDepartures([{ ...bus, at, stops: [{ name: 'Bohl', at: 356 }] }], 'Bohl').map((item) =>
-      dueText(item, 'jetzt'),
+    busDepartures([{ ...bus, at, stops: [{ name: 'Bohl', x: 356, z: 0, at: 356 }] }], stopOf('Bohl')).map(
+      (item) => dueText(item, 'jetzt'),
     );
   expect(words(200)).toEqual(["1'"]);
   expect(words(325)).toEqual(['jetzt']);

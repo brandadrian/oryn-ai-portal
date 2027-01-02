@@ -11,6 +11,8 @@ export interface BoardRow {
 /** Which departures a board lists: the name of the stop for buses and for trains */
 export interface BoardStops {
   bus?: string;
+  /** Only the kerbs of this stop near these places, otherwise all with its name */
+  kerbs?: readonly (readonly [x: number, z: number])[];
   train?: string;
 }
 
@@ -78,5 +80,15 @@ export function createLiveBoard(title: string, stops: BoardStops): LiveBoard {
     },
   };
   liveBoards.push(board);
+  return board;
+}
+
+const shared = new Map<string, LiveBoard>();
+
+/** The same board for everybody who asks for the same stop, for places that are drawn again and again */
+export function sharedLiveBoard(title: string, stops: BoardStops): LiveBoard {
+  const key = JSON.stringify([title, stops]);
+  const board = shared.get(key) ?? createLiveBoard(title, stops);
+  shared.set(key, board);
   return board;
 }

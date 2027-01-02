@@ -132,7 +132,8 @@ export const station = z.strictObject({
       across: z.number(),
       side: z.union([z.literal(-1), z.literal(1)]),
       letter: z.string().regex(/^[A-F]$/),
-      lines: z.array(z.strictObject({ line: text, to: text, color })).length(3),
+      /** Kerbs of the bus lines that stop here, east and south in metres */
+      kerbs: z.array(pair).min(1),
     }),
   ),
   /** What stands on the square; turned around it looks away from the tracks */

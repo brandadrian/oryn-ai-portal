@@ -56,6 +56,16 @@ export class CityBatch {
     this.triangle(material, [first, third, fourth], [0, 0, across, up, 0, up]);
   }
 
+  /** Part of a picture: `area` is its left, bottom, right and top edge, from 0 to 1. */
+  picture(
+    material: Material,
+    [first, second, third, fourth]: Corners,
+    [left, bottom, right, top]: readonly [number, number, number, number],
+  ): void {
+    this.triangle(material, [first, second, third], [left, bottom, right, bottom, right, top]);
+    this.triangle(material, [first, third, fourth], [left, bottom, right, top, left, top]);
+  }
+
   /** Flat area with any outline. */
   area(material: Material, outline: readonly (readonly [x: number, z: number])[], height: number): void {
     const corners = outline.map(([x, z]) => new Vector2(x, z));

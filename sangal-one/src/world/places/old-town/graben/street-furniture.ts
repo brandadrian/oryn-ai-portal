@@ -1,8 +1,11 @@
+import { sharedLiveBoard } from '../../../transit/live-board';
 import { Plane, type Extent, type Vec3 } from './plane';
 import type { GrabenWork } from './work';
 
 const GLASS = 0xe9f0f2;
 const SHELTER = 0x4a5053;
+/** As in content/2027/buses.json */
+const STOP_NAME = 'Poststrasse';
 
 function drawPanes(plane: Plane, foot: number): void {
   for (const along of [-1.15, 1.15]) {
@@ -34,9 +37,17 @@ export function drawBusShelter(work: GrabenWork): void {
   part([1.5, 1.35, 0.14], [1.1, 1.5, 0.05], 0xf1efe8);
   plane.text('Fahrplan', [1.5, foot + 1.95, 0.18], 0.14, '#2b3337');
   part([3.2, 1.7, 1.1], [0.1, 3.4, 0.1], 0x9aa0a2);
-  part([3.2, 3.1, 1.15], [1.15, 0.62, 0.14], 0x1b1d1e);
-  plane.text('Poststrasse', [3.2, foot + 3.22, 1.24], 0.16, '#ffb52e');
-  plane.text('5  Bus  3’', [3.2, foot + 2.98, 1.24], 0.15, '#ffb52e');
+  // Parts of walls have no back, this board is seen from both sides
+  plane.box([3.2, foot + 3.1 - plane.foot(3.2, 1.15), 1.15], [1.3, 0.68, 0.14], 0x1b1d1e);
+  const { material } = sharedLiveBoard(STOP_NAME, { bus: STOP_NAME });
+  for (const side of [-1, 1])
+    plane.quad(
+      material,
+      [3.2 - side * 0.62, 3.2 + side * 0.62],
+      [foot + 2.79, foot + 3.41],
+      1.15 + side * 0.08,
+      [1, 1],
+    );
   plane.stop(3.2, 1.05, 0.15);
 }
 

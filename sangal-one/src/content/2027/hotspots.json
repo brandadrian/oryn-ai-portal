@@ -136,10 +136,10 @@
         {
           "name": "Drei Weieren",
           "hint": "Baden über der Stadt",
-          "x": 598,
-          "z": 406,
-          "lookX": 594,
-          "lookZ": 466,
+          "x": 539.5,
+          "z": 511.5,
+          "lookX": 558.2,
+          "lookZ": 465.1,
           "searchWords": "weiher dreilinden baden mannenweier familienbad"
         },
         {
@@ -238,7 +238,7 @@
           "name": "Bahnhof",
           "hint": "Bahnhofplatz",
           "x": -488,
-          "z": 120,
+          "z": 121.6,
           "lookX": -562,
           "lookZ": 125,
           "searchWords": "hauptbahnhof sbb"

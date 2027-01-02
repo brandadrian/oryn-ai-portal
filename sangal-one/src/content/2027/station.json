@@ -619,22 +619,9 @@
       "across": -23,
       "side": 1,
       "letter": "A",
-      "lines": [
-        {
-          "line": "1",
-          "to": "Stephanshorn",
-          "color": "#ffdd2b"
-        },
-        {
-          "line": "3",
-          "to": "Wittenbach Bahnhof",
-          "color": "#a6ce39"
-        },
-        {
-          "line": "5",
-          "to": "Rotmonten",
-          "color": "#1d90d0"
-        }
+      "kerbs": [
+        [-526, 173],
+        [-505, 142]
       ]
     },
     {
@@ -643,22 +630,9 @@
       "across": -23,
       "side": 1,
       "letter": "B",
-      "lines": [
-        {
-          "line": "7",
-          "to": "Neudorf",
-          "color": "#00a54f"
-        },
-        {
-          "line": "8",
-          "to": "Neudorf",
-          "color": "#c69e82"
-        },
-        {
-          "line": "9",
-          "to": "Neudorf",
-          "color": "#f68b29"
-        }
+      "kerbs": [
+        [-483, 123],
+        [-469, 101]
       ]
     },
     {
@@ -667,23 +641,7 @@
       "across": -37.6,
       "side": -1,
       "letter": "C",
-      "lines": [
-        {
-          "line": "1",
-          "to": "Winkeln",
-          "color": "#ffdd2b"
-        },
-        {
-          "line": "2",
-          "to": "Wolfganghof",
-          "color": "#ef59a1"
-        },
-        {
-          "line": "5",
-          "to": "Riethüsli",
-          "color": "#1d90d0"
-        }
-      ]
+      "kerbs": [[-491, 152]]
     },
     {
       "from": 27,
@@ -691,23 +649,7 @@
       "across": -38.4,
       "side": -1,
       "letter": "D",
-      "lines": [
-        {
-          "line": "120",
-          "to": "Heiden Post",
-          "color": "#ffcc00"
-        },
-        {
-          "line": "200",
-          "to": "Arbon Bahnhof",
-          "color": "#ffcc00"
-        },
-        {
-          "line": "210",
-          "to": "Arbon Bahnhof",
-          "color": "#ffcc00"
-        }
-      ]
+      "kerbs": [[-456, 114]]
     }
   ],
   "squareThings": [

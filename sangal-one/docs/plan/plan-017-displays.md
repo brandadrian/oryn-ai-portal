@@ -10,6 +10,18 @@ Status: **In progress**. [FR-105](../software-requirements-specification.md#prop
 | FR-105 B, rest | **4** Place card, questions, windows and picture counter in the same style | Opus | Waits for the sample |
 | FR-105 C | **5** Posters, sample first | Opus | Planned |
 
+## More stops, part A
+
+The plain orange displays under the four bus roofs at the station are now live boards. Each roof lists only the lines of its own kerbs (`kerbs` in `square.ts`). The boards with fixed texts at Poststrasse and at both Bleicheli stops are live too. A line that ends at a stop is not listed there. A bus that one board near the player lists is not taken away for another one.
+
+| Test | How | Result |
+|---|---|---|
+| FR-105 A2, kerbs | Unit tests `departures` | Passed |
+| FR-105 A1, A5 look | Pictures at the station and at Poststrasse, software rendering | Boards show lines, destinations and minutes of their kerb |
+| A listed bus arrives, phone, frame rate | Groups `transit`, `pictures`, `traffic`, `speed`, `memory` on the Mac and the PC | Not tested yet |
+
+Boards that stay fixed: those of the SBB at the platforms, in the arrival hall and in the underpasses, because those trains do not run.
+
 ## Found while planning
 
 The only trains that run in the game are those of the Appenzeller Bahn. The SBB, Thurbo and SOB trains at the station stand still, so their boards have no real trains to show. They keep the fixed times until Adrian decides otherwise.
@@ -26,6 +38,17 @@ One column and the two panels of the stop at Marktplatz Bohl, with three invente
 | FR-105 C3 | Unit tests `posters`: a new poster and a new column are accepted as content, mistakes are named | Passed |
 | FR-105 C1 look | Pictures of the column and the stop, PC size, software rendering | Adrian looks at the sample |
 | FR-105 C4 frame rate and memory | Groups `speed` and `memory` on the Mac and the PC | Not tested yet |
+
+## Part C, rest
+
+Fourteen posters. They hang on two columns (Bohl, Neumarkt), in 25 panels at bus stops from St. Leonhard to St. Fiden, at the Olma, at the university and in St. Georgen, in the shelters at Blumenbergplatz, and in about every third window of ordinary shops. The panels stand at the edge of the pavement, calculated from the measured streets, houses, trees and rails.
+
+| Test | How | Result |
+|---|---|---|
+| FR-105 C1, at least twelve | Unit test `posters` counts them | Passed |
+| FR-105 C1 look | Pictures, software rendering | Adrian looks at them and reads the texts |
+| FR-105 C2 | All pictures are drawn from our own shapes | Fulfilled |
+| FR-105 C4 | Groups `speed` and `memory` on the Mac and the PC. All posters share one texture, smaller on weak devices | Not tested yet |
 
 ## Tests of the sample
 

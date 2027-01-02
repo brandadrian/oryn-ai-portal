@@ -14,6 +14,8 @@ import { parts } from '../parts';
 export let starting: boolean;
 let screen: StartScreen;
 let chosenPlace: string | undefined;
+/** How far the picture is turned away from the view of the place, in radians */
+let turn = 0;
 
 export function showStart(): void {
   screen.show();
@@ -33,6 +35,7 @@ const host: StartScreenHost = {
   },
   travelTo({ name, x, z }, onArrival) {
     chosenPlace = name;
+    turn = turnAt(name);
     parts.travel.jumpToPlace(x, z, onArrival);
   },
   lookAt({ lookX, lookZ }) {
@@ -58,7 +61,7 @@ const host: StartScreenHost = {
 /** Looks at the player from the front while the start screen is open. */
 export function startCamera(now: number): void {
   const view = startCameraFor(
-    { x: game.x, z: game.z, angle: game.a },
+    { x: game.x, z: game.z, angle: game.a + turn },
     { width: window.innerWidth, height: window.innerHeight },
     now,
   );
@@ -73,8 +76,17 @@ function findHotspot(name: string): Hotspot {
   return found;
 }
 
+/** The player looks into the camera, seen from the direction in which they walk. */
+export const facing = (): number => Math.PI - turn;
+
+function turnAt(name: string): number {
+  const degrees = content.start.places.find((place) => place.name === name)?.turn ?? 0;
+  return (degrees * Math.PI) / 180;
+}
+
 export function setup(): void {
   starting = false;
+  turn = 0;
   const { menus, start, credits } = content;
   screen = new StartScreen(
     {

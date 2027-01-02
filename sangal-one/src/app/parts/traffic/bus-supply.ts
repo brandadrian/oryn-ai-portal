@@ -2,6 +2,7 @@
 import type { RoadVehicle } from '../../traffic/road-vehicle';
 import type { RideLine } from '../../transit/bus-types';
 import { placeOnLane } from '../../../domain/traffic/path';
+import type { IsStop, ServedStop } from '../../../domain/transit/departures';
 import { spotOnLine } from '../../../domain/transit/bus-route';
 import { FITS } from '../../../domain/traffic/vehicle';
 import { game } from '../core/state';
@@ -15,6 +16,10 @@ const PLACE_NEAR_PLAYER = 160;
 const UP_LINE = { least: 50, most: 400 } as const;
 const PACE = 7;
 const ON_LINE = 9;
+
+/** Only here a bus is supplied */
+export const isNearPlayer = ({ x, z }: ServedStop): boolean =>
+  Math.hypot(x - game.x, z - game.z) <= STOP_NEAR_PLAYER;
 
 /** Is a bus free to be moved to another line? */
 function isSpare(vehicle: RoadVehicle, used: ReadonlySet<object>): boolean {
@@ -30,12 +35,12 @@ function isSpare(vehicle: RoadVehicle, used: ReadonlySet<object>): boolean {
  */
 export function supplyBus(
   line: RideLine,
-  stop: string,
+  isStop: IsStop,
   seconds: number,
   used: ReadonlySet<object>,
 ): RoadVehicle | null {
-  const target = line.stops.find((item) => item.name === stop);
-  if (!target || Math.hypot(target.x - game.x, target.z - game.z) > STOP_NEAR_PLAYER) return null;
+  const target = line.stops.find(isStop);
+  if (!target || !isNearPlayer(target)) return null;
   const bus = parts.vehicles.fleet.find((vehicle) => isSpare(vehicle, used));
   if (!bus) return null;
   const wanted = Math.max(UP_LINE.least, seconds * PACE);

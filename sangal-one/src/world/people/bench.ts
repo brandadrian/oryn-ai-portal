@@ -87,6 +87,13 @@ const clear = new MeshStandardMaterial({
   side: DoubleSide,
 });
 
+/** The same glass for a guest who sits at a table and is about to drink. */
+export function createSeatedGlass(number: number): Mesh {
+  const held = createGlass(number);
+  held.position.set(0.21, 1.2, 0.58);
+  return held;
+}
+
 /** In the right hand of a person who stands at the origin and looks to +z. Every other one holds a beer. */
 export function createGlass(number: number): Mesh {
   const held = new Mesh(glasses[number % glasses.length], clear);

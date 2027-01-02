@@ -57,7 +57,8 @@ function drawRound(site: ParkSite, fountain: FountainContent<'round'>): void {
   const { place, ground } = placeOn(site, at, radians(turn));
   const top = ground + height;
   const wide = 2 * radius;
-  place.part(DISC, [0, ground - 0.1, 0], [wide + 1.4, 0.3, wide + 1.4], GROUT);
+  // The lawn is not level: the step reaches deep enough down on the low side
+  place.part(DISC, [0, ground - 0.15, 0], [wide + 1.4, 0.7, wide + 1.4], GROUT);
   place.part(DISC, [0, ground + 0.15, 0], [wide, 0.2, wide], stone);
   // The rim is made of blocks, each a little longer than its share of the circle
   const middle = radius - RIM_M;

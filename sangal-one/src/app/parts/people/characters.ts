@@ -5,6 +5,7 @@ import { PlayerTemper, type Passerby, type TemperWorld } from '../../people/play
 import { PlayerWardrobe, rememberedCharacter, type LoadModel } from '../../people/player-wardrobe';
 import { PlayerSounds } from '../../../audio/player-sounds';
 import type { StartContent } from '../../../content/schemas/start';
+import { idleStance } from '../../../domain/people/idle-stance';
 import { isBoxer, type CharacterId } from '../../../domain/people/player-character';
 import { DizzyStars } from '../../../world/people/player/dizzy-stars';
 import {
@@ -74,13 +75,20 @@ const createWorld = (): TemperWorld => ({
 let showFirstFrame: () => void;
 const firstFrame = new Promise<void>((resolve) => (showFirstFrame = resolve));
 
+const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
 const loadModel =
   (kit: PlayerFigureKit): LoadModel =>
   async (id, figure) => {
     const entry = content.models.players?.[id];
     await firstFrame;
     const model = entry && (await gameModels().create(entry.look));
-    return model ? createModelFigure(model, figure, createHeadFeatures(kit, id), entry.eyes) : null;
+    if (!model) return null;
+    return createModelFigure(model, figure, createHeadFeatures(kit, id), entry.eyes, {
+      stanceAt: (seconds) => idleStance(id, seconds),
+      seconds: () => performance.now() / 1000,
+      isAllowed: () => !lessMotion.matches,
+    });
   };
 
 export function setup(): void {

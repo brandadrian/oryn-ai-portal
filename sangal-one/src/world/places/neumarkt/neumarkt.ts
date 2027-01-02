@@ -17,6 +17,7 @@ import { drawGroundFloors, type HeightOnTile } from './ground-floors';
 import { drawRoofBox, drawRoofDetail, drawRoofs } from './roofs';
 import type { DrawProp, PropSite } from './prop-site';
 import { fountain, parkingPavilion, posterColumn, stele, stopPost, type PropLabels } from './square-props';
+import { seatsAround } from '../../../domain/people/beer-garden';
 import { bicycle, bin, bowlPlanter, cafeTable, letterBox, lightMast, slatBench } from './street-props';
 import { drawAdvertisingBoard, drawLetters } from './wall-signs';
 import { drawTowerWall } from './tower';
@@ -59,6 +60,11 @@ export function drawBuilding(site: BuildingSite, tile: MeasuredTile): void {
     if (isRoofBox(wall)) drawRoofBox(site, wall);
     else if (isTower(wall)) drawTowerWall(site, wall, wall.isOnGround ? wall.podiumTop : wall.base);
   drawRoofs(site.batch, site.materials.roof, tile, site.houseId);
+}
+
+/** Two chairs, one on each side of the table, see `cafeTable` */
+function serve(tools: PlaceTools, { x, z, turn }: { x: number; z: number; turn: number }): void {
+  tools.addServedTable({ x, z, seats: seatsAround([x, z], turn + Math.PI / 2, 2, 0.7) });
 }
 
 /**
@@ -123,6 +129,7 @@ export class Neumarkt {
     for (const prop of this.#place.props) {
       body.moveTo([prop.x, tools.groundAt(prop.x, prop.z), prop.z], prop.turn);
       const radius = this.#props[prop.type](body, prop, site);
+      if (prop.type === 'cafeTable') serve(tools, prop);
       if (radius) tile.trunks.push([prop.x, prop.z, radius]);
     }
     body.addTo(group, tools.kit.materials.painted);

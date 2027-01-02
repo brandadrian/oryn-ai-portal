@@ -949,7 +949,7 @@ Decided by Adrian on 2 January 2027 as proposed.
 
 ### <a id="proposed-fr-106"></a>FR-106 Natural grass
 
-Status: **Confirmed** by Adrian on 2 January 2027. Built as a sample on 2 January 2027: `world/nature/grass-field.ts`, looks and areas in `content/2027/grass.json`, speed and memory not tested yet. Adrian asked on 2 January 2027 for more natural grass. Today meadows are one flat, evenly tinted picture. The other surfaces are covered by [FR-089](#proposed-fr-089), point 11.
+Status: **Confirmed** by Adrian on 2 January 2027. Built as a sample on 2 January 2027: `world/nature/grass-field.ts`, looks and areas in `content/2027/grass.json`, high grass on open land at the edge of the town by the number of houses (`edgeOfTown`), speed and memory not tested yet. Adrian asked on 2 January 2027 for more natural grass. Today meadows are one flat, evenly tinted picture. The other surfaces are covered by [FR-089](#proposed-fr-089), point 11.
 
 | # | Requirement | Checked by |
 |---:|---|---|
@@ -1272,6 +1272,11 @@ Status: **Confirmed** by Adrian on 2 January 2027. The sample is built ([plan-02
 | 5 | Everything the characters can do today still works: walking, running, bike, scooter, riding along, Probetraining, Saba's punch and the choice of the character at the start. | Unit tests, browser tests on PC or Mac |
 | 6 | The speed and memory goals hold on PC and phone ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). Until the model is loaded, or if it is missing, today's figure is shown. | `tools/test.sh speed` and `memory` |
 | 7 | 2027 only ([NFR-013](#nfr-013)). | Test of the years |
+| 8 | While they stand, on the start screen and in the game, both breathe, look around and shift their weight from one leg to the other. The feet stay in place. It stops as soon as they walk, punch, greet or hold a vehicle. | Unit tests, picture sequence, Adrian looks |
+| 9 | Each does it in their own way: Saba slowly and with more sway, Ueli upright and looking around more often. | Unit test, Adrian looks |
+| 10 | With «reduced motion» in the system settings they do not do this. | Unit test |
+
+Points 8 to 10: Adrian said yes to movement while standing on 2 January 2027 and allowed building it as a sample. He has not seen it yet.
 
 Order: first a sample of both in the preview. It is switched on in the game after Adrian likes it.
 
@@ -1468,15 +1473,15 @@ Decision of Adrian on 2 January 2027: the order is right, more places come later
 Sources: photos of Wikimedia Commons, section «Hotspots for FR-131» in [photo-references.md](assets/sources/photo-references.md).
 ### <a id="proposed-fr-129"></a>FR-129 Small parks at the station
 
-Status: **Proposed**, waits for Adrian's confirmation. Nothing is built. 2027 only ([NFR-013](#nfr-013)).
+Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions below. Order of work and results in [plan-027](plan/plan-027-station-parks.md). 2027 only ([NFR-013](#nfr-013)).
 
 Why: Adrian asked on 2 January 2027: «beim bahnhof hat es so einen park mit einem brunnen, dort ist immer so eine esdiele und leute die auf den bänken sitzen» (a park with a fountain at the station, with an ice cream parlour and people on the benches). Asked which place, Adrian answered «alle drei»: all three below.
 
-| Place | In the game about | In reality | In the game today |
+| Place | In the game about | In reality | In the game before |
 |---|---|---|---|
-| Bahnhofpärkli, beside the town hall at the start of Poststrasse | x -411, z 11 | Small gravel park with two rows of trees, high flower beds, many seats, a fountain and the bronze «Schreitende mit erhobenen Armen» by Wilhelm Meier ([city brochure on the station square](https://www.stadt.sg.ch/home/raum-umwelt/staedtische-projekte/realisierte-projekte/tiefbauamt/_jcr_content/Par/stsg_accordion_list/AccordionListPar/stsg_accordion/AccordionPar/downloadlist/DownloadListPar/download.ocFile/201549_Stadt_SG_Bahnhofbrosch_low.pdf), page 23). OpenStreetMap has a drinking fountain made of a stone block there ([node](https://www.openstreetmap.org/node/9946768625), [park](https://www.openstreetmap.org/way/635407881)). | Not checked |
+| Bahnhofpärkli, beside the town hall at the start of Poststrasse | x -411, z 11 | Small gravel park with two rows of trees, high flower beds, many seats, a fountain and the bronze «Schreitende mit erhobenen Armen» by Wilhelm Meier ([city brochure on the station square](https://www.stadt.sg.ch/home/raum-umwelt/staedtische-projekte/realisierte-projekte/tiefbauamt/_jcr_content/Par/stsg_accordion_list/AccordionListPar/stsg_accordion/AccordionPar/downloadlist/DownloadListPar/download.ocFile/201549_Stadt_SG_Bahnhofbrosch_low.pdf), page 23). OpenStreetMap has a drinking fountain made of a stone block there ([node](https://www.openstreetmap.org/node/9946768625), [park](https://www.openstreetmap.org/way/635407881)). | Lawn with a path and trees, no fountain, no benches, no figure |
 | Kornhausplatz, in front of the station | x -440, z 145 | Lämmlerbrunnen (the textile sculpture), seats under groups of trees, outdoor restaurants, floor of large natural stone slabs (same brochure, page 25) | Fountain, trees and benches are drawn already |
-| Leonhardspärkli | x -657, z 378 | Round fountain with the almost life-size figure «Mädchen mit Krug» by Wilhelm Meier, 1927 ([Wikipedia](https://de.wikipedia.org/wiki/Brunnen_im_Leonhardspärkli_(St._Gallen))) | About 24 trees in the map data. No fountain and no benches of its own found in the code. |
+| Leonhardspärkli | x -657, z 378 | Round fountain with the almost life-size figure «Mädchen mit Krug» by Wilhelm Meier, 1927 ([Wikipedia](https://de.wikipedia.org/wiki/Brunnen_im_Leonhardspärkli_(St._Gallen))) | About 24 trees in the map data. No fountain. Benches only along the paths further out. |
 
 No source was found for a real ice cream parlour at any of the three places. The ice cream in the game is invented.
 
@@ -1495,13 +1500,66 @@ No source was found for a real ice cream parlour at any of the three places. The
 
 Reused, not built again: the ice cream and its sale from the Milchhüsli at Drei Weieren, the fountain sound of the game's sounds, the fountain, trees and benches that Kornhausplatz has already, and, once they are merged, the new figures (PR [97](https://github.com/brandadrian/oryn-ai-portal/pull/97)), benches (PR [94](https://github.com/brandadrian/oryn-ai-portal/pull/94)), grass and trees (PR [98](https://github.com/brandadrian/oryn-ai-portal/pull/98)) and kiosk (PR [102](https://github.com/brandadrian/oryn-ai-portal/pull/102)).
 
-Open questions, each with a proposal:
+Open questions, each answered with the proposal:
 
 1. Ice cream at all three places or only at one? Proposal: at all three, the same small stand each time.
 2. Name of the stand? Proposal: «Glace am Brunne».
 3. Which place is the sample? Proposal: Bahnhofpärkli, because a park with a fountain at the station fits it best.
 
-Sample first: one place complete with fountain, water sound, benches, people and ice cream stand. The other two are built after Adrian has confirmed the look.
+Sample first: one place complete with fountain, water sound, benches, people and ice cream stand. Adrian then asked to build everything, so the other two followed at once, and Adrian still gets pictures of all three.
+
+### <a id="proposed-fr-128"></a>FR-128 Restaurants with guests outside
+
+Status: **Confirmed** by Adrian on 2 January 2027. Adrian liked the sample on the same day: «gartenbeiz mache überall in dem stil das ist cool». Built at all places below, see [plan-026](plan/plan-026-beer-gardens.md). Speed, memory and sound are not tested yet.
+
+Why: Adrian asked on 2 January 2027 for the gardens of Gasthof Schwanen, Splügen and Wirtschaft zur alten Post, with sunshades, guests and the sound of a restaurant (clinking, talking, laughing), and for the restaurants at US-Mex and Blumenbergplatz. His measure: «einfach dezent belebter». Only 2027 ([NFR-013](#nfr-013)).
+
+What existed before: café tables at several places of the old town, among them four in front of US-Mex, all without guests. The terrace sound of [FR-108](#proposed-fr-108-lively) plays at 13 places, at none of the three gardens. People who stand in front of bars with a glass are part of FR-111 and are not repeated here.
+
+| 1 | Every place of the first table below has tables, chairs or benches and sunshades outside, on the side where they are in reality. Trees or a pergola only where a photo or Adrian confirms them. | Picture per place, Adrian compares |
+| 2 | On a PC about a third of the tables are taken, with two to four guests each. They sit, talk and have drinks. On a phone about half as many guests. | Count per place |
+| 3 | The guests are the new people of [FR-089](#proposed-fr-089). They look different from each other and do not all move at the same time. | Adrian looks |
+| 4 | Talking, clinking glasses and now and then a laugh are heard, quietly and only nearby: not louder than the terraces of today, silent beyond 28 m. It gets quieter with fewer visible guests. No word can be understood. No new recording. | Unit test of the level, Adrian listens |
+| 5 | The way to the door, the pavement and the carriageway stay free, and the player can walk past. | Walk to each door |
+| 6 | The name of a restaurant is plain text. No logo is copied, no photo without a free licence is in the repository ([NFR-005](#nfr-005)). | Review |
+| 7 | «Beer garden» is one building block. Another restaurant is one entry in the content: place, direction, tables. The sunshade colour and the share of taken tables are the same for all ([NFR-009](#nfr-009), [NFR-014](#nfr-014)). | Add one entry |
+| 8 | The speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). If not, the number of guests goes down first. | `tools/test.sh speed` and `memory` |
+| 9 | Nothing of it appears in 1910. | Test of the years |
+
+Point 2 replaces point 12 of FR-111 («more than half of their tables»), also for the tables that are already in the game. Decided by Adrian on 2 January 2027: «ein drittel der tische besetzt ja».
+
+#### Places
+
+Asked for by Adrian. The numbers of tables are assumptions.
+
+| Place | Address | Outside according to | In the game today | Tables |
+|---|---|---|---|---:|
+| Gasthof Schwanen | Webergasse 23 | [Cvent](https://www.cvent.com/venues/st-gallen/hotel/schwanen-hotel-restaurant/venue-fc8a3b53-9fe6-424d-8ee4-fa5f99775bb6): 80 seats outside. [Closed since October 2023](https://stgallen24.ch/articles/334610-der-schwanen-soll-zu-neuem-leben-erwachen), future open (August 2025) | House and name | 12 |
+| Restaurant Splügen | St. Georgen-Strasse 4 | [Own website](https://www.xn--restaurantsplgen-vzb.ch/about): summer garden | House. The garden lies at the car park, on the side away from the abbey (Adrian, 2 January 2027) | 8 |
+| Wirtschaft zur alten Post | Gallusstrasse 4 | [MySwitzerland](https://www.myswitzerland.com/de-de/erlebnisse/essen-trinken/restaurant/wirtschaft-zur-alten-post/): terrace, street café in summer | House | 6 |
+| US-Mex | Bohl 4 | [Restaurant Guru](https://restaurantguru.com/US-Mex-Saint-Gallen): outdoor seating | House, name, 4 tables | 4, as today |
+| Restaurant at Blumenbergplatz 6 | Blumenbergplatz 6 | [Speisekarte.menu](https://speisekarte.menu/restaurants/st-gallen/blumenberg): seats outside on the square, under the name Blumenberg. [Lunchgate](https://www.lunchgate.ch/restaurant/paparazzo-bar/) and the map data name Paparazzo Bar there | House | 4 |
+
+Proposed in addition, built after the places above. The numbers of tables are assumptions.
+
+| Place | Outside according to | Tables |
+|---|---|---:|
+| Restaurant Marktplatz, Neugasse 2 | [MySwitzerland](https://www.myswitzerland.com/de-ch/erlebnisse/essen-trinken/restaurant/restaurant-marktplatz/): garden terrace on two floors. One floor is built | 5 |
+| Drahtseilbähnli, St. Georgen-Strasse 3 | [Falstaff](https://www.falstaff.com/en/listings/outdoor-dining-area-restaurants-in-st-gallen), [Restaurant Guru](https://de.restaurantguru.com/outdoor-Saint-Gallen-m9640) | 4 |
+| Genuss Manufaktur Neubad, Bankgasse 6 | [Falstaff](https://www.falstaff.com/en/listings/outdoor-dining-area-restaurants-in-st-gallen) | 3 |
+| Hans im Glück, Osteria San Gallo, Stars and Stripes, Burgermeister at Spisertor | [Restaurant Guru](https://de.restaurantguru.com/outdoor-Saint-Gallen-m9640), from reviews | 4, 1, 4, 4. At Osteria San Gallo the street leaves no more room |
+
+The café tables that were in the game before have the same look and guests now: Bärenplatz, Starbucks and Kölbener with 3 tables each, Gallusstrasse, Blumenmarkt, Bierfalken, Café Olé and Blum Kaffee with 2 each. The group in Marktgasse stood inside a house and is gone. The terraces at Seeger, südbar, Neugasse, Roter Platz and Neumarkt keep their own look ([FR-056](#fr-056)) and have guests now.
+
+No source for seats outside was found for the Meeting Point at Blumenbergplatz 9, so it is left out.
+
+Sample first: Wirtschaft zur alten Post, because its side to the street is known. The rest followed after Adrian had confirmed the look.
+
+#### Open questions for FR-128
+
+| # | Question | Proposal |
+| 1 | Schwanen is closed in reality. Show it open with guests? | Yes |
+| 2 | On which side of the house is the garden of Schwanen? No plan or free photo was found that shows it. A newspaper places the house [at Gallusplatz](https://www.businessclassost.ch/article/228156-wqlbmhch). | On the side of Gallusplatz. Built like this, still an assumption |
 
 ## Assumptions and open issues
 

@@ -1,11 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { GRASS_CELL_M, GrassCells } from '../../src/domain/nature/grass-cells';
-import { isGreen, readGreenMap } from '../../src/domain/nature/green-map';
+import { isGreen, isOpenLand, readGreenMap } from '../../src/domain/nature/green-map';
 
 describe('where grass grows', () => {
   const MEADOW = [66, 109, 30, 255];
   const ASPHALT = [106, 104, 101, 255];
   const map = readGreenMap([...MEADOW, ...ASPHALT, ...ASPHALT, ...MEADOW], 2, { x0: 10, z0: 20, scale: 0.5 });
+
+  it('tells open land from lawns', () => {
+    const place = { x0: 0, z0: 0, scale: 1 };
+    const mixed = readGreenMap([...MEADOW, 57, 112, 26, 255, ...ASPHALT], 3, place, [66, 109, 30]);
+    expect([0, 1, 2].map((x) => isOpenLand(mixed, x + 0.5, 0.5))).toEqual([true, false, false]);
+    expect([0, 1, 2].map((x) => isGreen(mixed, x + 0.5, 0.5))).toEqual([true, true, false]);
+  });
 
   it('finds the green squares', () => {
     expect(isGreen(map, 11, 21)).toBe(true);

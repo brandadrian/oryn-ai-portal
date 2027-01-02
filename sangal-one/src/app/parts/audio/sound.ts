@@ -8,6 +8,7 @@ import { PlaceMusic } from '../../../audio/place-music';
 import { GameSounds } from '../../../audio/game-sounds';
 import { RecordedSounds, type AmbienceWorld } from '../../../audio/recorded-sounds';
 import { echoAmount, type Ground, type Place } from '../../../domain/audio/ambience';
+import { gardenMiddle } from '../../../domain/people/beer-garden';
 import { Mixer } from '../../../audio/mixer';
 import { playBurst, playTone } from '../../../audio/play-notes';
 import type { SoundWorld, TrafficVehicle as HeardVehicle } from '../../../audio/sound-world';
@@ -187,6 +188,7 @@ const ambience: AmbienceWorld = {
   trains: () => parts.railway.passingTrains(),
   fountains: () => fountains,
   sausageStands: () => placesOf(content.mustard.stands),
+  beerGardens: () => content.beerGardens.gardens.map(gardenMiddle),
   people: () => parts.people.people.filter(({ group }) => group.visible).map(({ group }) => group.position),
   walkers: () =>
     parts.people.people

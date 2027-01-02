@@ -6,23 +6,25 @@ import {
   drawMeasuredFurniture,
   drawPavilion,
   drawShoppingStreet,
-  readCafeTable,
 } from '../../../world/city/furniture/old-town-furniture';
 import {
   createBasin,
   createUmbrella,
   drawBench,
-  drawCafeTable,
   drawFountain,
   drawPlanter,
 } from '../../../world/city/furniture/street-furniture';
 import { addOldTownMeshes } from '../../../world/city/old-town-meshes';
 import { plantOldTownTrees } from '../../../world/city/trees';
+import { gardenTables } from '../../../domain/people/beer-garden';
 import { content, measured } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
 import { drawOldTownSigns } from './signs';
 import { drawOldTownThings } from './street-things';
+
+/** The chairs stay outside of it, otherwise their guests count as built over */
+const TABLE_ROOM_M = 0.5;
 
 /** Body of all umbrellas */
 export let umbrella: BufferGeometry;
@@ -39,16 +41,17 @@ export function setup(): void {
   for (const { at, scale } of furniture.fountains) drawFountain(batch, basin, at, scale);
   for (const place of furniture.benches) drawBench(batch, place);
   plantOldTownTrees(scene, measured.trees, parts.trees.leafMat, tools, parts.facades.byDistance);
-  for (const table of furniture.cafeTables) drawCafeTable(batch, tools, umbrella, readCafeTable(table));
   for (const place of furniture.planters) drawPlanter(batch, tools, place);
   const [glass] = tools.kit.materials.shopWindows;
   if (glass) drawPavilion(batch, glass, furniture.pavilion);
   for (const place of furniture.bicycles) drawBicycle(batch, cube, place);
-  drawShoppingStreet(batch, tools, umbrella, furniture.shoppingStreet);
+  drawShoppingStreet(batch, tools, furniture.shoppingStreet);
   drawMeasuredFurniture(batch, tools, basin, measured, {
     isHouse: parts.terrain.footprint,
     large: furniture.fountains,
   });
+  for (const table of content.beerGardens.gardens.flatMap(gardenTables))
+    tools.addObstacle(table, TABLE_ROOM_M);
   parts.market.marketFurniture();
   drawOldTownSigns(scene, tools);
   drawOldTownThings(scene, tools);

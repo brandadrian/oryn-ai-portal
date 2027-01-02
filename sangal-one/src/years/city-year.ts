@@ -1,3 +1,4 @@
+import type { BeerGardensContent } from '../content/schemas/beer-gardens';
 import type { StreetMusiciansContent } from '../content/schemas/street-musicians';
 import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
@@ -116,6 +117,8 @@ export interface YearContent {
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
   people?: PeopleContent;
+  /** Restaurants with tables and guests outside */
+  beerGardens?: BeerGardensContent;
   streetPeople?: StreetPeopleContent;
   /** Musicians who play in the street, with their tunes */
   streetMusicians?: StreetMusiciansContent;

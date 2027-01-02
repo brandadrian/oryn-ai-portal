@@ -130,6 +130,7 @@ const createBody = (): TrainBody =>
     seatPeople: (model) => {
       parts.seated.seatPeople(model);
     },
+    mayLoad: () => !parts.start.starting,
   });
 
 const createSounds = (): RailSounds =>

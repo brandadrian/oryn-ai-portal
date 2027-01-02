@@ -1,4 +1,5 @@
 import { Color } from 'three';
+import { seatsAround } from '../../../../domain/people/beer-garden';
 import type { GrabenWork } from './work';
 
 const STEEL = 0x2c3134;
@@ -32,6 +33,7 @@ export function drawTable(
       shapes.chair,
     );
   }
+  tools.addServedTable({ x, z, seats: seatsAround([x, z], angle, chairs, reach) });
   tools.addObstacle({ x, z }, 0.45);
   if (chairs > 1) batch.box([x + 0.1, 0.81, z - 0.06], [0.07, 0.1, 0.07], 0xf3ece0, 0, shapes.thin);
 }

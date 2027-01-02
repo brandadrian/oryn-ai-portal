@@ -15,6 +15,7 @@
     }
   },
   "usual": "lawn",
+  "edgeOfTown": { "look": "meadow", "mostHouses": 4 },
   "areas": [
     {
       "name": "Liegewiese am Mannenweier, Westende",

@@ -139,7 +139,7 @@ export class NearFigures {
     const pose = person.sits
       ? sitPose(seconds, number)
       : poseAt(figure.phase, figure.walking, seconds, number);
-    if (person.holdsGlass) holdGlass(pose);
+    if (person.holdsGlass) holdGlass(pose, person.sits);
     if ((person.scare ?? 0) > 0.5) raiseArms(pose);
     return pose;
   }

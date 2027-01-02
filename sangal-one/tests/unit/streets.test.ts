@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { roundCorners, splitLine } from '../../src/domain/city/smooth-line';
-import { buildStreetStrips, type StreetWay } from '../../src/domain/city/street-strips';
+import { buildFlushStreets, buildStreetStrips, type StreetWay } from '../../src/domain/city/street-strips';
 
 const corner = [
   { x: 0, z: 0 },
@@ -90,5 +90,18 @@ describe('streets with kerbs', () => {
   it('gives paths no kerbs and leaves out places with their own ground', () => {
     expect(buildStreetStrips([street(corner, 'footway')], flat).has(KERB)).toBe(false);
     expect(buildStreetStrips([street(corner)], { ...flat, isLeftOut: () => true }).size).toBe(0);
+  });
+});
+
+describe('streets of the old town', () => {
+  const along = { line: [{ x: 0, z: 0 }, { x: 40, z: 0 }], half: 3 }; // prettier-ignore
+  const across = { line: [{ x: 20, z: -20 }, { x: 20, z: 20 }], half: 4 }; // prettier-ignore
+
+  it('have a row of stones at the edge, but none on a crossing street', () => {
+    const { asphalt, kerb } = buildFlushStreets([along, across]);
+    expect(asphalt.length).toBeGreaterThan(0);
+    const stones = cornersOf(kerb);
+    expect(stones.some(([x, z]) => x < 10 && Math.abs(z - 3) < 0.01)).toBe(true);
+    expect(stones.filter(([x, z]) => Math.abs(x - 20) < 3.9 && Math.abs(z) < 19)).toEqual([]);
   });
 });

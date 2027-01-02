@@ -1,7 +1,8 @@
 // The figure of the player as a loaded model. It follows the joints of the simple figure, which stay in the
 // group unseen, so that walking, punching, kicking and greeting move both the same way (FR-125)
 import { Group, Mesh, Quaternion, Vector3, type Object3D } from 'three';
-import { follow, restingJoint, type Joint } from '../model-person';
+import { follow, moveAlong, restingJoint, type Joint } from '../model-person';
+import { IdlePose, type Idling } from './idle-pose';
 import type { PlayerLimbs } from './limbs';
 import { SKULL_EYES } from './player-figure';
 
@@ -10,6 +11,9 @@ const ELBOW = -0.2;
 /** Where the shoulder of the simple figure rests, a punch moves it forward from here. */
 const ARM_REST_Z = -0.005;
 const SIDEWAYS = new Vector3(1, 0, 0);
+const TO_THE_FRONT = new Vector3(0, 0, 1);
+/** Below this turn a joint of the simple figure counts as resting. */
+const STILL = 0.02;
 /** The face of the model is a little fuller than the simple head, without this the toothpick sinks in. */
 const FORWARD = 0.006;
 
@@ -87,6 +91,11 @@ const bendSideways = (joint: Joint, angle: number): void => {
   follow(joint, rotation.setFromAxisAngle(SIDEWAYS, angle));
 };
 
+const isStill = ({ limbs: { hip, knee, arm } }: Side): boolean =>
+  arm.scale.y === 1 &&
+  Math.abs(arm.position.z - ARM_REST_Z) < STILL &&
+  [hip, knee, arm].every(({ rotation: { x, z } }) => Math.abs(x) < STILL && Math.abs(z) < STILL);
+
 /** Puts hair, glasses and the like on the head of the model. Call before the model stands anywhere. */
 function wear(model: Object3D, features: Group, eyes: Eyes): void {
   const size = eyes.x / SKULL_EYES.x;
@@ -102,6 +111,7 @@ export function createModelFigure(
   figure: FollowedFigure,
   features: Group,
   eyes: Eyes,
+  idling?: Idling,
 ): Object3D {
   const head = restingJoint(model, 'head');
   const sides = figure.limbs.map((limbs): Side => {
@@ -119,6 +129,7 @@ export function createModelFigure(
       reach: reachOf(model, side),
     };
   });
+  const idle = idling && new IdlePose(model, idling);
   wear(model, features, eyes);
   model.traverse((object) => {
     // The crowd batch leaves pieces with this mark alone
@@ -143,8 +154,9 @@ export function createModelFigure(
       } else hold(side);
       // A punch pushes the whole arm forward
       arm.bone.position.copy(shoulder);
-      arm.bone.position.z += limbs.arm.position.z - ARM_REST_Z;
+      moveAlong(arm, TO_THE_FRONT, limbs.arm.position.z - ARM_REST_Z);
     }
+    idle?.apply(sides.every(isStill));
   };
 
   // Posed just before it is drawn, whoever moved the joints before

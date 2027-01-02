@@ -225,3 +225,36 @@ export function buildStreetStrips(streets: readonly StreetWay[], world: StripWor
   }
   return builder.strips;
 }
+
+export interface PavedStreet {
+  line: readonly Point[];
+  half: number;
+}
+
+/** The old town has streets without sidewalks: asphalt with a flush row of stones along its edges */
+const FLUSH = { width: 0.22, lift: 0.03, step: 2.5, widest: 2 };
+
+/** Corners of the triangles of all streets of the old town, heights are above the ground */
+export function buildFlushStreets(streets: readonly PavedStreet[]): { asphalt: number[]; kerb: number[] } {
+  const builder = new StripBuilder({ heightAt: () => 0, isLeftOut: () => false });
+  const ways = streets
+    .filter(({ line }) => line.length > 1)
+    .map(({ line, half }): Way => {
+      const points = splitLine(roundCorners(line), FLUSH.step);
+      return { kind: '', half, color: 'asphalt', isOneWay: true, points, sides: sidesOf(points) };
+    });
+  for (const way of ways) {
+    drawLanes(builder, way, way.half * WIDTH_LIFT, FLUSH.widest);
+    const isHidden = hiddenAlong(way, ways);
+    for (const side of [-1, 1])
+      for (let i = 0; i < way.points.length - 1; i++)
+        builder.piece(
+          way,
+          i,
+          'kerb',
+          [side * way.half, FLUSH.lift, side * (way.half + FLUSH.width), FLUSH.lift],
+          isHidden,
+        );
+  }
+  return { asphalt: builder.strips.get('asphalt') ?? [], kerb: builder.strips.get('kerb') ?? [] };
+}

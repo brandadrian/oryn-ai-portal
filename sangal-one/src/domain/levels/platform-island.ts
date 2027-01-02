@@ -5,12 +5,12 @@ export interface PlatformIsland {
   /** Across the tracks: both edges */
   near: number;
   far: number;
-  /** Strip in the middle, as wide as the widest stairs */
+  /** Strip in the middle that holds all stairs */
   middle: readonly [from: number, to: number];
   /** Absolute height of the top along the tracks */
   profile: readonly (readonly [along: number, top: number])[];
-  /** Openings of the stairs in the middle strip */
-  gaps: readonly (readonly [from: number, to: number])[];
+  /** Openings of the stairs in the middle strip: along the tracks, then across them */
+  gaps: readonly (readonly [from: number, to: number, near: number, far: number])[];
 }
 
 type Profile = PlatformIsland['profile'];
@@ -50,8 +50,21 @@ export function islandSlabs(
     const to = ends[i] ?? last;
     return to > from ? [cut(profile, from, to)] : [];
   });
-  return [
-    ...halves,
-    ...pieces.map((piece) => ({ foot: low, level: low, edge: high, profile: level(piece), isInside: true })),
-  ];
+  const inside = (piece: Profile, from: number, to: number): PlatformSlab => ({
+    foot: from,
+    level: from,
+    edge: to,
+    profile: level(piece),
+    isInside: true,
+  });
+  // The stairs are narrower than the strip, beside them it goes on
+  const beside = sorted.flatMap(([from, to, start, end]) =>
+    (
+      [
+        [low, start],
+        [end, high],
+      ] as const
+    ).flatMap(([one, other]) => (other > one ? [inside(cut(profile, from, to), one, other)] : [])),
+  );
+  return [...halves, ...pieces.map((piece) => inside(piece, low, high)), ...beside];
 }

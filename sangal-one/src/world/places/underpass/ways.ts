@@ -12,6 +12,9 @@ import { drawWall } from './walls';
 
 const SIDES: readonly Side[] = [-1, 1];
 const HANDRAIL_COLOR = 0x9aa3a6;
+const HANDRAIL_TOP_COLOR = 0xc3cacc;
+const HANDRAIL_HALF_M = 0.022;
+const HOLDER_COLOR = 0x6a7276;
 const MAX_SIGN_HALF_WIDTH = 1.5;
 
 export function drawWay(site: Site, way: Way): void {
@@ -61,6 +64,16 @@ function drawHandrails({ shapes }: Site, { strip }: Way, side: Side): void {
       const bottom: Range = [start + height, end + height];
       const top: Range = [bottom[0] + 0.05, bottom[1] + 0.05];
       shapes.plain(HANDRAIL_COLOR, ...sideFace(strip.frame, along, across, bottom, top));
+      shapes.plain(
+        HANDRAIL_TOP_COLOR,
+        ...crossingFace(strip.frame, along, [across - HANDRAIL_HALF_M, across + HANDRAIL_HALF_M], top),
+      );
+      // Holder on the wall
+      const wall = side * strip.halfWidth;
+      shapes.plain(
+        HOLDER_COLOR,
+        ...crossingFace(strip.frame, [along[0], along[0] + 0.05], [across, wall], [bottom[0], bottom[0]]),
+      );
     }
   }
 }

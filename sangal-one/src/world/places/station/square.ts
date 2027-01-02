@@ -1,6 +1,7 @@
 import type { Position } from '../../../shared/geometry';
-import { drawBusRoof } from './bus-roof';
+import { drawBusStop } from './bus-roof';
 import { drawFountain } from './fountain';
+import { drawSquareThings, drawTreePits } from './square-things';
 import type { DrawStationPart } from './station-look';
 import type { StationSite } from './station-site';
 
@@ -14,17 +15,7 @@ const MASTS: Place[] = [
   [-21, -35],
   [56, -36.5],
 ];
-const TREES: Place[] = [
-  [10, -49],
-  [20, -50],
-  [30, -51],
-  [38, -53],
-  [46, -50],
-  [24, -58],
-  [34, -60],
-];
 const WIRE = 0x2b2f31;
-const BENCH = 0x8d6840;
 
 const lifted = (site: StationSite, [along, across, y]: Position): Position =>
   site.grid.position(along, across, y + 0.05);
@@ -78,29 +69,15 @@ function drawGuideLines(site: StationSite): void {
         site.box([13.8 + offset, across + 1, 0.035], [0.09, 0.03, 2], 0xf1efe8);
 }
 
-/** Trees in troughs, benches and slim light steles on the light square */
-function drawSteles(site: StationSite): void {
-  for (const [along, across] of TREES) {
-    const [x, z] = site.grid.spot(along, across);
-    if (!site.isMine(x, z)) continue;
-    site.box([along + 2, across, 0.46], [1.9, 0.08, 0.55], BENCH);
-    site.box([along + 2, across - 0.3, 0.75], [1.9, 0.45, 0.07], BENCH);
-    for (const leg of [-0.8, 0.8]) site.box([along + 2 + leg, across, 0.22], [0.08, 0.44, 0.5], 0x4a5054);
-    site.part('stCyl', [x, site.groundAt(x, z) + 4, z], [0.24, 8, 0.24], 0, 0x8f979a);
-    site.part('stCyl', [x, site.groundAt(x, z) + 8.1, z], [0.26, 0.5, 0.26], 0, 0xf6eed6);
-    site.addObstacle(x, z, 0.25);
-  }
-}
-
-/** Station square: bus stops, trolley wires, guide lines, steles and the textile fountain */
+/** Station square: bus stops, trolley wires, guide lines, lamps, benches and the textile fountain */
 export const drawSquare: DrawStationPart = (site, look) => {
-  drawBusRoof(site, look, { from: -29, to: 3.6, across: -23 });
-  drawBusRoof(site, look, { from: 25.4, to: 52, across: -23 });
-  drawBusRoof(site, look, { from: -19, to: 2.6, across: -37.6, side: -1 });
-  drawBusRoof(site, look, { from: 27, to: 53, across: -38.4, side: -1 });
+  look.place.busStops.forEach((stop, number) => {
+    drawBusStop(site, look, stop, number);
+  });
   drawMasts(site);
   drawWires(site);
   drawGuideLines(site);
-  drawSteles(site);
+  drawSquareThings(site, look);
+  drawTreePits(site, look);
   drawFountain(site, look);
 };

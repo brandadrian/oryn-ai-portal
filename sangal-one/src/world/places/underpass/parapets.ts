@@ -1,4 +1,4 @@
-// Low walls with glass around the openings in the ground
+// Low walls with railings or glass around the openings in the ground
 import { stripHeightAt } from '../../../domain/levels/level-map';
 import { groundBeside, type Way } from '../../../domain/underpass/layout';
 import { pictureArea } from '../../building-kit/face-batch';
@@ -9,13 +9,30 @@ const WALL_COLOR = 0xdedad0;
 const CAP_COLOR = 0xc4bfb3;
 const RAIL_COLOR = 0xaab2b4;
 const RAIL_SIDE_COLOR = 0x7d868a;
+const BAR_COLOR = 0x59626a;
 const POST_COLOR = 0x8c9598;
 const POST_RADIUS = 0.022;
+
+/** Space between two bars of a railing */
+const BAR_DISTANCE_M = 0.2;
+const BAR_M = 0.028;
 
 /** Left or right of the way */
 export type Side = -1 | 1;
 
 const raise = ([start, end]: Range, by: number): Range => [start + by, end + by];
+
+/** Stairs to the platforms have bars, the wide stairs to the square have glass */
+const hasBars = ({ content }: Way): boolean => content.kind !== 'mainStairs';
+
+/** Places of the bars in a piece between two posts */
+const barsIn = ([start, end]: Range): Range[] => {
+  const count = Math.max(1, Math.round((end - start) / BAR_DISTANCE_M));
+  return Array.from({ length: count }, (_, bar): Range => {
+    const middle = start + ((end - start) * (bar + 0.5)) / count;
+    return [middle - BAR_M / 2, middle + BAR_M / 2];
+  });
+};
 
 export function drawSideParapet({ faces, materials, shapes }: Site, way: Way, side: Side): void {
   const { frame, length, halfWidth } = way.strip;
@@ -32,8 +49,11 @@ export function drawSideParapet({ faces, materials, shapes }: Site, way: Way, si
     for (const offset of [-0.08, 0.08])
       faces.add(materials.wall, sides(offset, -0.5, 0.14), WALL_COLOR, pictureArea(0, 0, 0.5, 0.2));
     shapes.plain(CAP_COLOR, ...caps(0.08, 0.14));
-    const glassAlong: Range = [start + 0.04, end - 0.04];
-    faces.add(materials.glass, sideFace(frame, glassAlong, across, raise(ground, 0.16), raise(ground, 1)));
+    const inner: Range = [start + 0.04, end - 0.04];
+    if (hasBars(way))
+      for (const bar of barsIn(inner))
+        shapes.plain(BAR_COLOR, ...sideFace(frame, bar, across, raise(ground, 0.14), raise(ground, 1)));
+    else faces.add(materials.glass, sideFace(frame, inner, across, raise(ground, 0.16), raise(ground, 1)));
     shapes.plain(RAIL_COLOR, ...caps(0.035, 1.02));
     for (const offset of [-0.03, 0.03]) shapes.plain(RAIL_SIDE_COLOR, ...sides(offset, 0.98, 1.02));
     shapes.post(frame.at(start + 0.02, across, ground[0]), 1, POST_RADIUS, POST_COLOR);
@@ -58,7 +78,10 @@ export function drawFrontParapet({ content, faces, materials, shapes }: Site, wa
 
   const middle = openFrom - 0.08;
   const railHeight = top + 0.88;
-  faces.add(materials.glass, frontFace(frame, middle, inner, [top, railHeight]));
+  if (hasBars(way))
+    for (const bar of barsIn(inner))
+      shapes.plain(BAR_COLOR, ...frontFace(frame, middle, bar, [top, railHeight]));
+  else faces.add(materials.glass, frontFace(frame, middle, inner, [top, railHeight]));
   const postDistance = halfWidth / Math.round(halfWidth / 1.2);
   for (let across = -halfWidth; across <= halfWidth + 0.01; across += postDistance)
     shapes.post(frame.at(middle, across, top), 0.88, POST_RADIUS, POST_COLOR);

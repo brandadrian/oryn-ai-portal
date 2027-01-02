@@ -67,6 +67,8 @@ export const station = z.strictObject({
     posterTitle: text,
     timetable: text,
     ticketMachine: text,
+    /** Info stele on the square: its title and places around it */
+    stele: z.strictObject({ title: text, places: z.array(text).length(4) }),
     /** What goes into the four parts of a bin */
     bins: z.tuple([text, text, text, text]),
     departures: z.array(z.strictObject({ line: text, time: text, to: text })),
@@ -114,11 +116,26 @@ export const station = z.strictObject({
       middle: pair,
       guides: z.array(z.number()),
       profile: z.array(pair).min(2),
-      gaps: z.array(pair),
+      gaps: z.array(z.tuple([z.number(), z.number(), z.number(), z.number()])),
     }),
   ),
   /** Signals beside the tracks; they face this direction along them */
   signals: z.array(z.strictObject({ at: pair, faces: z.union([z.literal(-1), z.literal(1)]) })),
+  /** Bus stops with their glass roofs along the tracks; people wait on this side across them */
+  busStops: z.array(
+    z.strictObject({
+      from: z.number(),
+      to: z.number(),
+      across: z.number(),
+      side: z.union([z.literal(-1), z.literal(1)]),
+      letter: z.string().regex(/^[A-F]$/),
+      lines: z.array(z.strictObject({ line: text, to: text, color })).length(3),
+    }),
+  ),
+  /** What stands on the square; turned around it looks away from the tracks */
+  squareThings: z.array(
+    z.strictObject({ kind: z.enum(['bench', 'litter', 'lamp', 'stele']), at: pair, ...turned }),
+  ),
   /** What stands or hangs on the raised platforms: along and across the tracks */
   platformThings: z.array(platformThing),
   /** Strips where people wait, with their number on a PC and on a phone */

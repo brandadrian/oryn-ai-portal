@@ -88,7 +88,7 @@ export function createStationMaterials(tools: PlaceTools, place: StationContent)
     ...stone,
     ...glass,
     ...signs,
-    ...createPlatformMaterials(place.labels),
+    ...createPlatformMaterials(place),
     binaryClock,
     stock,
     oak,

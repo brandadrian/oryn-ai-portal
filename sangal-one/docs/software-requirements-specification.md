@@ -855,15 +855,15 @@ Why: Adrian asked on 2 January 2027 whether 50 pictures per second are noticeabl
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 1 | Next to the picture quality, the settings offer «Bilder pro Sekunde» with 30, 40, 50, 60 and «Unbegrenzt». | Browser test |
-| 2 | The default is «Unbegrenzt»: as today, one picture for each refresh of the screen. | Unit test |
+| 1 | Next to the picture quality, the settings offer «Bilder pro Sekunde» with 30, 40, 50 and 60. 60 is the most (Adrian, 2 January 2027). | Browser test |
+| 2 | The default is 60. A former choice «Unbegrenzt» becomes 60. | Unit test |
 | 3 | A change works at once, without reloading, and is kept after a restart. | Unit test, browser test |
 | 4 | A switch next to it shows the measured pictures per second in the game, off by default. | Browser test |
 | 5 | With a limit, the average rate is at most 1 picture per second off the chosen one, if the screen and the device are fast enough. A screen refreshing at 60 Hz cannot space 40 or 50 pictures evenly, the settings say so in one line. | Unit test, Adrian tries it |
 | 6 | Walking, driving, traffic and the camera are equally fast at every step. | Unit test |
-| 7 | A limit does not lower the picture size of the level «niedrig» ([FR-040](#fr-040)). | Unit test |
+| 7 | A limit below 60 does not lower the picture size of the level «niedrig» ([FR-040](#fr-040)). | Unit test |
 | 8 | Available on PC and phone, in both years. | Browser test |
-| 9 | The speed tests for [NFR-001](#nfr-001) run without a limit. | `tools/test.sh speed` |
+| 9 | The speed tests for [NFR-001](#nfr-001) run with the default of 60. | `tools/test.sh speed` |
 
 Found in the code: movement and traffic are computed from the elapsed time. One exception: in a bus or train the view swings back to straight ahead by a fixed step per picture, so it would do so more slowly at 30. This is fixed as part of point 6.
 

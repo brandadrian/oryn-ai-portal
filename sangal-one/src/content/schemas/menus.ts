@@ -8,7 +8,6 @@ const settings = z.strictObject({
   qualityNote: text,
   frameRateTitle: text,
   frameRateNote: text,
-  frameRateUnlimited: text,
   frameRateShow: text,
   volumeTitle: text,
   volumes: z.strictObject({ all: text, sfx: text, radio: text }),

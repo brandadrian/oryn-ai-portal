@@ -778,7 +778,7 @@ Not part of this: taking part in the match. The training at Espenmoos ([FR-070](
 
 ### <a id="proposed-fr-083"></a>FR-083 OpenAir St. Gallen in detail
 
-Status: **Proposed**. Nothing is built. Adrian asked on 2 January 2027 to have the event fully specified from what can be found online. Facts and links: [openair.md](assets/sources/openair.md).
+Status: **Confirmed** by Adrian on 2 January 2027. Nothing is built. Adrian asked on 2 January 2027 to have the event fully specified from what can be found online. Facts and links: [openair.md](assets/sources/openair.md).
 
 The festival lies on the flat meadow inside the bend of the Sitter near Bruggen. According to the map data it is inside the measured area, about 3.8 km west of Marktplatz, around x -3800, z 1200. The ground there is nearly flat and rises to the west. This has not been tried in the game.
 
@@ -797,24 +797,24 @@ flowchart TB
 |---:|---|---|
 | 1 | The event exists in 2027 only ([NFR-013](#nfr-013)). It uses the real ground, river, paths, bridge and farm houses of the place. | Test of the years, walk |
 | 2 | The places stand as on the festival's site plan of 2026: main entrance in the west, Sitterbühne at the river near the bridge, Sternenbühne north of it, Intro on the river bank, Plaza on the rise opposite the Sitterbühne, Campo in the south-west, Day Dance at the southern tip. | Compare a view from above with the plan |
-| 3 | Sitterbühne and Sternenbühne are large roofed stages with light, two screens and figures playing. The Intro is a tent, Campo and Plaza are small open stages, Day Dance is a dance floor with a DJ. | Visit all six |
+| 3 | The stages carry their real names, without logos. Sitterbühne and Sternenbühne are large roofed stages with light, two screens and figures playing. The Intro is a tent, Campo and Plaza are small open stages, Day Dance is a dance floor with a DJ. | Visit all six |
 | 4 | At least 600 tents stand on the meadows and up to the edge of the forest, in many colours, with pavilions, tarps, camp chairs and fire places. Paths between them stay free. A phone may show fewer. | Walk through, count of the content |
 | 5 | Camp life can be seen: sausages over a fire, home-made bars, people playing Jass, people lying on straw, someone washing in the Sitter. | Walk through |
 | 6 | At least eight food and drink stands with own invented names: sausage, cheese, burger, pizza from a three-wheeler, Asian, Mexican, bar, milk bar. | Read all signs |
 | 7 | Also there: info stand, Sanität, toilets, showers, deposit stand, merch tent, lockers and a raised wheelchair platform at both large stages. | Find each |
-| 8 | Paths at the entrance, before the stages and between the tents are muddy with puddles and straw. Footsteps sound wet there. Most figures wear rubber boots, rain jackets or ponchos, and all wear a wristband. | Walk, Adrian looks and listens |
+| 8 | Paths at the entrance, before the stages and between the tents are muddy with puddles and straw. The mud is there in any weather. Footsteps sound wet there. Most figures wear rubber boots, rain jackets or ponchos, and all wear a wristband. | Walk, Adrian looks and listens |
 | 9 | A large crowd stands before a playing stage and moves to the music, others walk between the places ([FR-062](#fr-062)). At least 150 figures are seen before the Sitterbühne, fewer on a phone. | Count, speed test |
 | 10 | Invented bands play music generated in the game ([FR-067](#fr-067)). The two large stages take turns, the screens show the name of the band. Music gets louder near a stage and is heard faintly on the whole meadow. No name belongs to a real band, which is checked by a web search. | Adrian listens, search per name |
 | 11 | Sponsor places are neutral («Bank-Lounge», «Festivalshop»). No logo, no real person, no photo or recording of the real festival is used. | Review of all signs and files |
 | 12 | While the event is active no car, bus or scooter drives on the festival ground. Without the event the meadow and its roads are as before ([FR-061](#fr-061)). | Drive to the edge, normal day |
-| 13 | When the event is chosen, the start screen offers «Haupteingang OpenAir» as start place, and the large map marks the ground. | Start there |
+| 13 | When the event is chosen, the start screen offers «Haupteingang OpenAir» as start place, and the large map marks the ground. The ground can also be reached on foot over the bridge across the Sitter. | Start there, walk over the bridge |
 | 14 | A phone keeps the same frame rate as at Marktplatz on a normal day, with an allowance of 10 % ([NFR-002](#nfr-002)). | Measurement |
 
 Sample first: one corner before the Sitterbühne with the stage, ten tents, one food stand, ten figures and a muddy path. The rest is built after Adrian has confirmed the look.
 
 ### <a id="proposed-fr-083-mission"></a>FR-076 Mission «Uf a s OpenAir» in detail
 
-Status: **Proposed**.
+Status: **Confirmed** by Adrian on 2 January 2027.
 
 | # | Requirement | Checked by |
 |---:|---|---|

@@ -14,6 +14,7 @@ if(!group.visible)continue
 for(let c of group.children)if(c.userData.detail)c.visible=D<16
 group.position.set(px,ground(px,pz)+.026*Math.abs(cos(step))+(p.hop||0),pz)
 group.rotation.set(0,p.scare>.2?p.face:atan2(U-X,V-Z)+(t>1?PI:0),0)
+if(p.out){stagger(p);step=p.stride||0}
 let swing=p.waits?.12:1,up=p.scare>.5?-2.5:0
 for(let {hip,knee,arm,s} of limbs){
 hip.rotation.x=.42*swing*s*sin(step)-.09;knee.rotation.x=.51*swing*Math.max(0,s*cos(step));arm.rotation.x=-.34*swing*s*sin(step)-.12+up

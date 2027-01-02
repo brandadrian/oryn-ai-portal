@@ -144,7 +144,7 @@ window.secondRide=()=>{if(passenger){busInside=!busInside;pitch=busInside?-.1:-.
 window.busHelp=()=>passenger?'<strong>E</strong>　Aussteigen　　<strong>F</strong>　'+(busInside?'Ansicht von aussen':'Ansicht von vorne'):nearBus()?'<strong>E</strong>　Mitfahren　　<strong>F</strong>　Selber fahren':''
 window.busButtons=(e,f)=>{let near=nearBus(),on=!!(passenger||near);f.style.display=on?'block':'none';if(passenger)f.textContent='An­sicht';else if(near){e.textContent='Mit­fahren';f.textContent='Selber fahren'}}
 // Kleine Anzeige: als Fahrgast und neben einem Bus
-setInterval(()=>{let ve=passenger||nearBus();root.toggle('riding',!!passenger);box.hidden=!ve||!big.hidden||sources.open;if(box.hidden)return
+setInterval(()=>{let ve=passenger||nearBus();root.toggle('riding',!!passenger);box.hidden=!ve||!big.hidden;if(box.hidden)return
 let b=ve.line;if(!b){show('',ve.type.name,'Dienstfahrt, kein Halt');return}
 let h=b.wait>0&&b.served||nextStop(ve);show(b.ref,b.dest,ve.off?'Hält zum Aussteigen':b.astray?'Umleitung':!h?'Endstation':b.wait>0&&b.served?'Haltestelle '+h.name:'Nächster Halt: '+h.name,b.L.colour)},250)
 window.busLines=lines;window.forceLine=setLine

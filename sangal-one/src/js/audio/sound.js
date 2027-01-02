@@ -1,5 +1,11 @@
 // SANGAL ONE · Klang: Motor, Hupe, Stadt, Schritte und Glocken, alles mit WebAudio erzeugt (keine Tondateien)
+// Lautstärke 0 bis 100, 70 ist normal laut
+const volume={all:70,sfx:70,radio:70}
+try{Object.assign(volume,JSON.parse(localStorage.getItem('sangal.laut')||'{}'))}catch{}
+const loudness=k=>(volume[k]/70)**1.6
+function setVolume(k,n){volume[k]=n;localStorage.setItem('sangal.laut',JSON.stringify(volume));if(audio){let t=audio.currentTime;master.gain.setTargetAtTime(masterBase*loudness('all'),t,.05);sfxBus.gain.setTargetAtTime(loudness('sfx'),t,.05)}}
 const phone=document.documentElement.classList.contains('touch')
+const masterBase=phone?1.5:.8
 let audio=null,soundOn=localStorage.getItem('sangal.ton')!=='aus',master,sfxBus,radioBus,echo,hiss,engine=null,others=null,bellNext=0,birdNext=0,stepMark=0
 const soundButton=document.createElement('button');soundButton.id='soundTrigger';document.body.append(soundButton)
 function soundLabel(){soundButton.textContent=(soundOn?'Ton an':'Ton aus')+(document.documentElement.classList.contains('touch')?'':'　N')}soundLabel()
@@ -10,8 +16,8 @@ if(audio){if(audio.state!='running'&&!document.hidden)audio.resume();return}
 let A=window.AudioContext||window.webkitAudioContext;if(!A)return
 // iPhone: als Medienton abspielen, sonst bleibt das Spiel bei umgelegtem Stummschalter still
 if(navigator.audioSession)navigator.audioSession.type='playback'
-audio=new A;audio.resume();master=audio.createGain();let limit=audio.createDynamicsCompressor();limit.threshold.value=-12;limit.ratio.value=6;master.gain.value=phone?1.5:.8;master.connect(limit);limit.connect(audio.destination)
-sfxBus=gainNode(1,master);radioBus=gainNode(0,master)
+audio=new A;audio.resume();master=audio.createGain();let limit=audio.createDynamicsCompressor();limit.threshold.value=-12;limit.ratio.value=6;master.gain.value=masterBase*loudness('all');master.connect(limit);limit.connect(audio.destination)
+sfxBus=gainNode(loudness('sfx'),master);radioBus=gainNode(0,master)
 // Zwei Sekunden Rauschen und ein Hall aus abklingendem Rauschen
 let n=audio.sampleRate*2,soft=0;hiss=audio.createBuffer(1,n,audio.sampleRate);let h=hiss.getChannelData(0);for(let i=0;i<n;i++)h[i]=Math.random()*2-1
 let tail=audio.createBuffer(2,audio.sampleRate*1.8|0,audio.sampleRate);for(let c=0;c<2;c++){let d=tail.getChannelData(c);for(let i=0;i<d.length;i++){soft+=(Math.random()*2-1-soft)*.35;d[i]=soft*(1-i/d.length)**2.6}}
@@ -49,7 +55,7 @@ function chirp(){let t=audio.currentTime,f=2600+Math.random()*1700,n=2+Math.floo
 // Zehnmal je Sekunde die Klänge dem Spiel anpassen
 function soundTick(){
 if(!audio)return
-let still=archive.open||!big.hidden||sources.open,at=audio.currentTime
+let still=archive.open||starting||settings.open||!big.hidden,at=audio.currentTime
 if(audio.state!='running')return
 if(ride&&!still)setEngine(engine,ride.type,v,key('KeyW','ArrowUp','KeyS','ArrowDown')?1:0,1);else hush(engine)
 tyreHum.g.gain.setTargetAtTime(ride&&!still?Math.min(.06,Math.max(0,Math.abs(slide)-1.6)*.03):0,at,.06);roadHum.g.gain.setTargetAtTime(ride&&!still?Math.min(.03,Math.abs(v)*.002):0,at,.1)

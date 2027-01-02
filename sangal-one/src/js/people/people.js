@@ -26,7 +26,7 @@ let g=person.group
 if(!g.visible)continue
 g.updateMatrixWorld(true)
 g.traverse(o=>{
-if(!o.isMesh||o.material===blob||o.material===portraitMat)return
+if(!o.isMesh||o.userData.own||o.material===blob||o.material===portraitMat)return
 if(!crowdMeshes.has(o.geometry)){
 let m=new T.InstancedMesh(o.geometry,mat(null),(people.length+1)*27);m.count=0;m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;S.add(m);crowdMeshes.set(o.geometry,m)}
 let m=crowdMeshes.get(o.geometry)

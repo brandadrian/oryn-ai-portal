@@ -1,18 +1,18 @@
 // SANGAL ONE · Infobutton mit allen Tastenkürzeln, auf dem Handy mit den Knöpfen
 const info=document.createElement('dialog'),infoTrigger=document.createElement('button');info.id='info'
 {let touch=document.documentElement.classList.contains('touch'),parts=touch?[
-['Zu Fuss',[['Joystick','gehen'],['Wischen','umschauen'],['Hüpfen','hüpfen'],['Sprint','ein- und ausschalten'],['Einsteigen','erscheint neben einem Fahrzeug']]],
+['Zu Fuss',[['Joystick','gehen'],['Wischen','umschauen'],['Hüpfen','hüpfen'],['Sprint','ein- und ausschalten'],['Einsteigen','erscheint neben einem Fahrzeug'],['Boxen','nur mit Saba']]],
 ['Im Fahrzeug',[['Joystick','Gas, Rückwärts und Lenken'],['Bremsen','bremsen'],['Hupe','hupen'],['Radio','Sender wechseln'],['Aussteigen','aussteigen']]],
 ['Im Bus',[['Mitfahren','einsteigen, der Bus fährt seine Linie'],['Ansicht','von aussen oder von vorne'],['Aussteigen','der Bus hält an'],['Selber fahren','ans Steuer']]],
-['Überall',[['Kleine Karte','grosse Karte öffnen, Ort antippen und hinspringen'],['Hotspots','bekannte Orte'],['Ton','ein- und ausschalten']]]]:[
-['Zu Fuss',[['W A S D','gehen und drehen, auch Pfeiltasten'],['Maus ziehen','umschauen'],['Shift','sprinten'],['Leertaste','hüpfen'],['E','in ein Fahrzeug einsteigen']]],
+['Überall',[['Kleine Karte','grosse Karte öffnen, Ort antippen und hinspringen'],['Hotspots','bekannte Orte'],['Ton','ein- und ausschalten'],['Zahnrad','Einstellungen, Startort und Figur']]]]:[
+['Zu Fuss',[['W A S D','gehen und drehen, auch Pfeiltasten'],['Maus ziehen','umschauen'],['Shift','sprinten'],['Leertaste','hüpfen'],['E','in ein Fahrzeug einsteigen'],['B','boxen, nur mit Saba']]],
 ['Im Fahrzeug',[['W A S D','Gas, Rückwärts und Lenken'],['Leertaste','bremsen'],['H','hupen'],['T','Radiosender wechseln'],['E','aussteigen']]],
 ['Im Bus',[['E','mitfahren, der Bus fährt seine Linie'],['F','daneben: selber fahren'],['F','unterwegs: Ansicht von aussen oder vorne'],['E','aussteigen, der Bus hält an']]],
-['Überall',[['M','grosse Karte, Ort anklicken und hinspringen'],['L','Hotspots'],['1 – 9','Altstadttour'],['N','Ton ein und aus'],['R','neu starten'],['I','diese Übersicht']]]]
-info.innerHTML='<button id=closeInfo>Schliessen'+(touch?'':'　I')+'</button><h2>Steuerung und Bild</h2><article id=levels><h3>Bildqualität</h3>'+Object.entries(LEVELS).map(([n,l])=>'<button data-level='+n+(n==LEVEL?' class=on aria-pressed=true':' aria-pressed=false')+'>'+l.name+'</button>').join('')+'<p>Gut zeigt alle Details in voller Auflösung. Mittel und Niedrig laufen flüssiger. Das Spiel lädt kurz neu, du bleibst am gleichen Ort.</p></article>'+'<div>'+parts.map(([n,l])=>'<article><h3>'+n+'</h3><dl>'+l.map(([k,t])=>'<dt>'+k+'</dt><dd>'+t+'</dd>').join('')+'</dl></article>').join('')+'</div>'
-infoTrigger.id='infoTrigger';infoTrigger.textContent='i';infoTrigger.title='Steuerung und Bildqualität';infoTrigger.setAttribute('aria-label','Steuerung und Bildqualität anzeigen')
+['Überall',[['M','grosse Karte, Ort anklicken und hinspringen'],['L','Hotspots'],['1 – 9','Altstadttour'],['N','Ton ein und aus'],['O','Einstellungen'],['R','Startort und Figur wählen'],['I','diese Übersicht']]]]
+info.innerHTML='<button id=closeInfo>Schliessen'+(touch?'':'　I')+'</button><h2>Steuerung</h2>'+'<div>'+parts.map(([n,l])=>'<article><h3>'+n+'</h3><dl>'+l.map(([k,t])=>'<dt>'+k+'</dt><dd>'+t+'</dd>').join('')+'</dl></article>').join('')+'</div><article id=credits><h3>Nachweise</h3><p>Strassen und Orte: © <a href="https://www.openstreetmap.org/copyright" target=_blank rel=noopener>OpenStreetMap-Mitwirkende</a>, ODbL. Gelände, Gebäudeformen und Baumstandorte: © swisstopo. Laternen und Brunnen: Stadt St.Gallen, CC BY.</p><p>Oberflächen und Himmel: Poly Haven, CC0 (Leafy Grass, Patterned Cobblestone, Cobblestone Square, Roof Tiles 14, Kloofendal 48d Partly Cloudy PureSky).</p><p>Die Fassaden sind im Spiel gebaut und frei nach der Stadt gestaltet. Bäume, Marktware und Gesichter der Passanten sind KI-generierte Bilder. Musik, Stimmen und Geräusche entstehen im Spiel.</p></article>'
+infoTrigger.id='infoTrigger';infoTrigger.textContent='i';infoTrigger.title='Steuerung und Nachweise';infoTrigger.setAttribute('aria-label','Steuerung und Nachweise anzeigen')
 document.body.append(info,infoTrigger)}
-function showInfo(){if(info.open){info.close();return}if(archive.open)return;big.hidden=true;sources.open=false;keys={};info.showModal()}
+function showInfo(){if(info.open){info.close();return}if(archive.open||settings.open||starting)return;big.hidden=true;keys={};info.showModal()}
 infoTrigger.onclick=()=>{infoTrigger.blur();showInfo()};closeInfo.onclick=()=>info.close()
-info.onclick=e=>{if(e.target===info)info.close();else if(e.target.dataset.level)chooseLevel(e.target.dataset.level)}
+info.onclick=e=>{if(e.target===info)info.close()}
 info.onclose=()=>keys={}

@@ -40,7 +40,7 @@ let echo2=null
 // Musik ein kleines Stück vorausplanen; läuft nur im Fahrzeug
 function radioTick(still){
 let on=ride&&radioAt&&!still,now=audio.currentTime
-radioBus.gain.setTargetAtTime(on?.5:0,now,on?.15:.08)
+radioBus.gain.setTargetAtTime(on?.5*loudness('radio'):0,now,on?.15:.08)
 if(!on){radioNext=0;if(radioLive){let old=radioLive;radioLive=null;setTimeout(()=>{old.disconnect();old.send.disconnect()},400)}return}
 let st=STATIONS[radioAt-1],len=60/st.bpm/(st.bar?2:4)
 if(!radioLive){

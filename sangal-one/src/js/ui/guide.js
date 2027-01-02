@@ -5,8 +5,8 @@ document.body.append(archive)
 let trigger=document.createElement('button');trigger.id='guideTrigger';trigger.textContent=document.documentElement.classList.contains('touch')?'Hotspots':'Hotspots　L';document.body.append(trigger)
 function guide(){
 if(archive.open){archive.close();return}
-if(info.open)return
-big.hidden=true;sources.open=false;keys={};archive.showModal()
+if(info.open||settings.open||starting)return
+big.hidden=true;keys={};archive.showModal()
 }
 trigger.onclick=guide;exitGuide.onclick=guide
 archive.onclose=()=>keys={}

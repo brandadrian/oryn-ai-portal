@@ -35,4 +35,4 @@ let room=yaw=>{let d=0;while(d<16&&!solid(x+sin(yaw)*d,z-cos(yaw)*d))d+=.5;retur
 if(room(a)<27){let from=a,best=room(a);for(let i=1;i<16;i++){let yaw=from+i*PI/8,r=room(yaw);if(r>best){best=r;a=yaw}}}
 }
 // Die Minikarte öffnet die grosse Karte
-map.onclick=()=>{if(!archive.open){sources.open=false;big.hidden=false;keys={};lastUI=-999}}
+map.onclick=()=>{if(!archive.open){big.hidden=false;keys={};lastUI=-999}}

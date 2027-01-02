@@ -1,22 +1,36 @@
 ---
 name: spec-driven-development
-description: "Use when building a new feature, app or larger change: write a spec, make an execution plan with parallel packages, build in stages, test each against the requirements. Not for small fixes."
+description: "Use when building a new feature, app or larger change: write a spec, record decisions, make an execution plan with parallel packages, build in stages, test each requirement. Not for small fixes."
 ---
 
 # Spec-driven development
 
-The flow is: spec, execution plan, implementation, test. Write all documents in English. Talk to the user briefly and in their language. If something is unclear, ask instead of guessing.
+The flow is: spec and decisions, execution plan, implementation, test. Write all documents in English. Talk to the user briefly and in their language. If something is unclear, ask instead of guessing.
 
 ## 1. Write the spec
 
-Put it in the project folder:
+Follow the documentation guideline at https://github.com/brandadrian/software-documentation/tree/main/system-documentation. Read it before you create the files, because it holds the current templates.
 
-- `docs/requirements/software-requirements-specification.md`: what the system must do. Each requirement has a fixed ID (`FR-001`, `NFR-001`), can be checked on its own, and is rated Shall, Should or Could. Also state what is out of scope.
-- `docs/architecture/software-architecture-specification.md`: how it is built.
-- Write test case documents and ADRs only if the user asks for them.
-- Sources and images of the documents go into `docs/assets/`. Code lives in `src`, divided by domain.
+Put the documents in the project folder:
+
+- `docs/README.md`: short overview with a context diagram and links to the other documents.
+- `docs/software-requirements-specification.md`: what the system must do. Each requirement has a fixed ID (`FR-001`, `NFR-001`), can be checked on its own, and is rated Shall, Should or Could. Also state what is out of scope.
+- `docs/software-architecture-specification.md`: how it is built, with containers and runtime flow (C4 level 2). Components are documented next to their code.
+- `docs/adr/`: one file per significant decision, see below.
+- `docs/assets/`: sources and images of the documents.
+- `docs/plan/` and `docs/ideas/`: additions to the guideline, see below.
+- Write test case documents only if the user asks for them. Test results go into the plan.
 
 New ideas go into the requirements first and into the code second. Ideas without a date go into `docs/ideas/` and are not built. Check the license of third-party data, images and names, and record the source.
+
+### Record decisions as ADRs
+
+- Name: `docs/adr/NNNN-short-title.md` with the next zero-padded number.
+- Sections: Status (Proposed, Accepted or Deprecated), Date, Author, Context, Decision, Consequences (Positive, Known cost or risk, Follow-up).
+- Use verified facts only, and name the alternatives briefly in Context.
+- Add a row to the index in `docs/adr/README.md`.
+- When a decision is replaced, set the old ADR to Deprecated and link the new one.
+- Write one for choices of technology, structure, data sources and licences. Small choices without alternatives need none.
 
 ## 2. Write the execution plan
 
@@ -56,6 +70,7 @@ A package for a simple model must make sense on its own: goal, files, interface,
 
 ## 3. Implement
 
+- Write clean code from the start: clear names, small functions with one task, no duplicates, no magic numbers, no dead code. Keep data, logic and UI apart, and divide `src` by domain. Content such as texts, colours and lists belongs in data files with named fields.
 - Work on independent packages in parallel. Build shared building blocks first, and let one agent do the merging.
 - Match the number of agents to the available memory and usage limit. Cap large data jobs so that the machine does not run out of memory.
 - Work on a branch, commit regularly, and open one pull request per stage. Merge only when the user agrees.

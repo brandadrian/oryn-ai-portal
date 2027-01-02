@@ -3,7 +3,7 @@
   "places": [
     {
       "name": "Marktplatz",
-      "turn": 42,
+      "turn": 25,
       "text": "Rondelle und Vadian. Wurst-Trudi grilliert, Pipo wartet auf die Rega."
     },
     {
@@ -16,7 +16,7 @@
       "turn": -40,
       "text": "Die HSG auf dem Rosenberg, mit Studis, Sales Guy und Jakob."
     },
-    { "name": "Olma", "turn": -30, "text": "Die grossen Messehallen. Scooter stehen bereit." },
+    { "name": "Olma", "turn": -65, "text": "Die grossen Messehallen. Scooter stehen bereit." },
     { "name": "Drei Weieren", "turn": 0, "text": "Drei Weiher mit Badehäusern, hoch über der Stadt." },
     {
       "name": "Stadion",

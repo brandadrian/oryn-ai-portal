@@ -1585,13 +1585,15 @@ Sample first: one short piece of the street with everything above, shown as a pi
 
 Not part of this: leaves, grass and ground of the whole city ([FR-104](#proposed-fr-104), [FR-106](#proposed-fr-106)), facades of the other streets (FR-134), vehicles ([FR-087](#proposed-fr-087)), interiors ([FR-118](#proposed-fr-118)) and the side streets beyond the first house.
 
-#### Open questions for FR-139
+#### Decisions for FR-139
 
-| # | Question | Proposal |
+Confirmed by Adrian on 2 January 2027.
+
+| # | Question | Decision |
 |---:|---|---|
-| 1 | Is the railway bridge at Güterbahnhofstrasse the right end? | Yes, it is the only bridge over the street in the map data |
+| 1 | Where does the section end? | At the railway bridge at Güterbahnhofstrasse, the only bridge over the street in the map data |
 | 2 | Which piece is the sample? | From Teufener Strasse to Geltenwilenstrasse, about 200 m |
-| 3 | Are there own photos of the facades? Free photos of this street have not been searched for yet. | A few phone photos from the pavement. Without them, details that no source shows stay simple and are listed |
+| 3 | What about the facades? | A few own phone photos from the pavement. Without them, details that no source shows stay simple and are listed |
 
 Sources: [swisstopo SWISSIMAGE](https://www.swisstopo.admin.ch/de/orthobilder-swissimage-10-cm), OpenStreetMap and the survey data already in the game. Aerial photo and street photos are compared before building and listed in the plan.
 

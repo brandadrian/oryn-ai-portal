@@ -17,6 +17,7 @@ import { multergasse } from './multergasse';
 import { mustard } from './mustard';
 import { neumarkt } from './neumarkt';
 import { oldTownFurniture } from './old-town-furniture';
+import { oldTownHouses } from './old-town-houses';
 import { oldTownLandmarks } from './old-town-landmarks';
 import { oldTownPaving } from './old-town-paving';
 import { oldTownShops } from './old-town-shops';
@@ -39,6 +40,8 @@ import { waters } from './waters';
 
 export const schemas = {
   'campus-people': campusPeople,
+  'east-lanes': oldTownHouses,
+  'market-square': oldTownHouses,
   'old-town-furniture': oldTownFurniture,
   'old-town-landmarks': oldTownLandmarks,
   'old-town-paving': oldTownPaving,
@@ -46,6 +49,7 @@ export const schemas = {
   'road-traffic': roadTraffic,
   'road-vehicles': roadVehicles,
   'street-people': streetPeople,
+  'west-lanes': oldTownHouses,
   abbey,
   blumenbergplatz,
   bridges,

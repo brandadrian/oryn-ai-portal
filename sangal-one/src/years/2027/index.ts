@@ -32,6 +32,9 @@ import scooters from '../../content/2027/scooters.json';
 import spisergasse from '../../content/2027/spisergasse.json';
 import streetPeople from '../../content/2027/street-people.json';
 import talk from '../../content/2027/talk.json';
+import westLanes from '../../content/2027/west-lanes.json';
+import eastLanes from '../../content/2027/east-lanes.json';
+import marketSquare from '../../content/2027/market-square.json';
 import underpasses from '../../content/2027/underpasses.json';
 import voices from '../../content/2027/voices.json';
 import waters from '../../content/2027/waters.json';
@@ -76,6 +79,9 @@ export const year: CityYear = {
     roadTraffic,
     roadVehicles,
     talk,
+    westLanes,
+    eastLanes,
+    marketSquare,
     underpasses,
     voices,
     waters,

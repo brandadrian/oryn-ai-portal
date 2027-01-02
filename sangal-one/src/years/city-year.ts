@@ -27,6 +27,7 @@ import type { AbbeyContent } from '../content/schemas/abbey';
 import type { GrabenContent } from '../content/schemas/graben';
 import type { StreetPeopleContent } from '../content/schemas/street-people';
 import type { PeopleContent } from '../content/schemas/people';
+import type { OldTownHousesContent } from '../content/schemas/old-town-houses';
 import type { PhoneContent } from '../content/schemas/phone';
 import type { RailContent } from '../content/schemas/rail';
 import type { BusesContent } from '../content/schemas/buses';
@@ -81,6 +82,10 @@ export interface YearContent {
   people?: PeopleContent;
   streetPeople?: StreetPeopleContent;
   talk?: TalkContent;
+  /** Houses described by hand in the lanes west and east of the Marktgasse and around the market square */
+  westLanes?: OldTownHousesContent;
+  eastLanes?: OldTownHousesContent;
+  marketSquare?: OldTownHousesContent;
   phone?: PhoneContent;
   rail?: RailContent;
   buses?: BusesContent;

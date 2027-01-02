@@ -1,6 +1,22 @@
 import { z } from 'zod';
 import { text, color, pair } from './basics';
 
+const goods = z.enum([
+  'books',
+  'clothes',
+  'coffee',
+  'cosmetics',
+  'empty',
+  'eyewear',
+  'gifts',
+  'jewellery',
+  'outdoor',
+  'pastry',
+  'phones',
+  'shoes',
+  'sports',
+]);
+
 export const multergasse = z.strictObject({
   source: text,
   axis: z.array(pair),
@@ -33,7 +49,7 @@ export const multergasse = z.strictObject({
       letterHeight: z.number(),
       color: color,
       textColor: color,
-      font: text,
+      font: z.enum(['sans', 'script', 'serif']),
     }),
   ),
   props: z.array(
@@ -56,7 +72,7 @@ export const multergasse = z.strictObject({
       frameColor: color,
       plinthHeight: z.number(),
       bayWidth: z.number(),
-      doorBay: z.unknown(),
+      doorBay: z.union([z.int().min(0), z.array(z.int().min(0))]).optional(),
       shops: z.array(
         z.strictObject({
           name: text,
@@ -64,21 +80,7 @@ export const multergasse = z.strictObject({
           signColor: color,
           textColor: color,
           font: z.enum(['sans', 'script', 'serif']),
-          goods: z.enum([
-            'books',
-            'clothes',
-            'coffee',
-            'cosmetics',
-            'empty',
-            'eyewear',
-            'gifts',
-            'jewellery',
-            'outdoor',
-            'pastry',
-            'phones',
-            'shoes',
-            'sports',
-          ]),
+          goods,
           hangingSign: z
             .strictObject({
               text: text,
@@ -101,13 +103,13 @@ export const multergasse = z.strictObject({
           sign: text,
           signColor: color,
           textColor: color,
-          font: text,
-          goods: text,
+          font: z.enum(['sans', 'script', 'serif']),
+          goods,
           hangingSign: z.strictObject({
             text: text,
             color: color,
             textColor: color,
-            font: text,
+            font: z.enum(['sans', 'script', 'serif']),
             width: z.number(),
             height: z.number(),
           }),

@@ -6,8 +6,8 @@ Requirement: [FR-119](../software-requirements-specification.md#proposed-fr-119)
 |---:|---|---:|---|
 | 1 | Sample: the Tibits house at Bahnhofplatz 1a | 1 | Built and chosen |
 | 2 | Kantonalbank headquarters and the name at the branch in Multergasse | 2 | Built, waits for pictures |
-| 3 | Raiffeisen houses at the Red Square | 3 | Next |
-| 4 | Neumarkt 1 to 5 | 4 | Planned |
+| 3 | Raiffeisen houses at the Red Square | 3 | Built, waits for pictures |
+| 4 | Neumarkt 1 to 5 | 4 | Next |
 
 Photos are only looked at, see the [list](../assets/sources/photo-references.md).
 
@@ -21,6 +21,12 @@ Hand-built fronts on the surveyed corners, `src/world/places/kantonalbank/` with
 
 Left out: the bank's logo, the sculpture on the square, and the names of tenants. The staircases between the wings are not visible in any photo and stay plain.
 
+## Stage 3: Raiffeisen
+
+Hand-built fronts in `src/world/places/lounge/`, in place of the measured walls: the grey metal house with the two-storey entrance under the building, the concrete grid with brass frames and coloured fields, and Raiffeisenplatz 8 with flat clinker bricks, five floors of windows that change their rhythm, glass set back at the square, perforated bricks and box windows at the stairs. The high building has deeper ribs and a dark ground floor. The name stands at every entrance as plain text.
+
+Left out: the bank's logo. The house of the seventies does not belong to Raiffeisen and stays as it is.
+
 ## Test results
 
 | Stage | Check | Result |
@@ -30,3 +36,5 @@ Left out: the bank's logo, the sculpture on the square, and the names of tenants
 | 1 | `tools/test.sh speed` and `memory` before and after | Not run yet, needs the Linux PC |
 | 2 | `npm run check` with `tests/unit/kantonalbank.test.ts` | Passed on 2 January 2027. About 10,600 triangles, 2,450 more only close by |
 | 2 | Pictures next to photos, speed and memory | Not run yet, needs the Linux PC |
+| 3 | `npm run check` with `tests/unit/raiffeisen.test.ts` | Passed on 2 January 2027. About 33,600 triangles instead of 46,500 before, 29,700 more only close by |
+| 3 | Pictures next to photos, speed and memory | Not run yet, needs the Linux PC |

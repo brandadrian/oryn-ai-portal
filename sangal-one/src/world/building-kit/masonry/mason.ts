@@ -24,7 +24,7 @@ export interface Opening {
 
 type Spots = readonly [WallSpot, WallSpot, WallSpot, WallSpot];
 
-/** The picture of the stone shows this many metres */
+/** Metres that the picture of the stone shows, unless the front says something else */
 const PICTURE_M = 4;
 
 const isInside = (value: number, [from, to]: Span): boolean => value > from && value < to;
@@ -40,16 +40,18 @@ export class Mason {
   readonly batch: CityBatch;
   readonly surface: WallSurface;
   readonly #material: Material;
+  readonly #pictureWidth: number;
 
-  constructor(batch: CityBatch, surface: WallSurface, material: Material) {
+  constructor(batch: CityBatch, surface: WallSurface, material: Material, pictureWidth = PICTURE_M) {
     this.batch = batch;
     this.surface = surface;
     this.#material = material;
+    this.#pictureWidth = pictureWidth;
   }
 
   /** The same front with another material or for other details */
   with(material: Material, batch = this.batch): Mason {
-    return new Mason(batch, this.surface, material);
+    return new Mason(batch, this.surface, material, this.#pictureWidth);
   }
 
   /** Any face, its corners in order. The picture follows the wall, or the depth where a face stands across it. */
@@ -58,7 +60,7 @@ export class Mason {
     const isAcross = Math.abs(first[0] - third[0]) < 1e-6;
     const isLevel = spots.every(([, up]) => up === first[1]);
     const pictureOf = ([along, up, out]: WallSpot) =>
-      [(isAcross ? out : along) / PICTURE_M, (isLevel ? out : up) / PICTURE_M] as const;
+      [(isAcross ? out : along) / this.#pictureWidth, (isLevel ? out : up) / this.#pictureWidth] as const;
     const [, second, , fourth] = spots;
     this.#add(spots, [pictureOf(first), pictureOf(second), pictureOf(third), pictureOf(fourth)]);
   }

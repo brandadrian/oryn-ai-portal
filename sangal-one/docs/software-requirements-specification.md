@@ -993,7 +993,7 @@ Licences read on 2 January 2027 from the Freesound pages. Nobody has listened to
 
 ### <a id="proposed-fr-109"></a>FR-109 Ride the Mühleggbahn
 
-Status: **Confirmed** by Adrian on 2 January 2027. The sample, the ride up, is being built in [plan-015](plan/plan-015-muehleggbahn.md). 2027 only.
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work and state in [plan-015](plan/plan-015-muehleggbahn.md). 2027 only.
 
 Why: Adrian asked on 2 January 2027 to be able to ride the funicular, with a kiosk at the top in St. Georgen.
 

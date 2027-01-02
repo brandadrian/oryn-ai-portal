@@ -123,9 +123,6 @@ function drawFront(station: Station): void {
   for (const along3 of [1.9, 2.85]) F.box([along3, atY + 1.95, 0.08], [0.24, 0.3, 0.02], 0xf4f4f0);
   const name = site.labels.getClear(signs.station, '#e9ebea', { h: 96, size: 0.86, style: 'normal' });
   drawPicture(station, name, [2.56, 4.32], [TRANSOM + 0.11, TRANSOM + 0.43], 0.09);
-  F.box([3.45, EAVE - 0.52, 0.1], [0.95, 0.27, 0.1], 0x0d0f0e);
-  const board = site.labels.get(signs.departures, '#0d0f0e', '#58e05a');
-  drawPicture(station, board, [3, 3.9], [EAVE - 0.63, EAVE - 0.41], 0.16);
   F.box([1.55, EAVE - 0.75, -0.2], [0.4, 0.26, 0.3], 0xd9dcd9);
 }
 

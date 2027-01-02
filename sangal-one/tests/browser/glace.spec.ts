@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import content from '../../src/content/2027/dreiweieren.json' with { type: 'json' };
+import muehlegg from '../../src/content/2027/muehlegg.json' with { type: 'json' };
 import { test } from './game-page';
 
 const { at, turn, question, flavours, sellerLine } = content.kiosk;
@@ -45,4 +46,18 @@ test('the player starts without a Glace in the hand', async ({ game }) => {
   await game.begin();
   await game.page.waitForTimeout(1000);
   expect(await game.page.evaluate(drawnGlace)).toEqual([]);
+});
+
+test('buy a nut croissant at Kiosk Georg in St. Georgen (FR-109)', async ({ game }) => {
+  const { guest, question: offerText, goods, sellerLine: thanks } = muehlegg.kiosk;
+  const [x = 0, z = 0] = guest;
+  await game.begin();
+  await game.jumpTo({ x, z });
+  const offer = game.page.getByRole('group', { name: offerText });
+  await expect(offer).toBeVisible({ timeout: LOAD_MS });
+  for (const { text } of goods) await expect(offer.getByRole('button', { name: text })).toBeVisible();
+  await offer.getByRole('button', { name: goods[2]?.text }).click();
+  await expect(offer).toBeHidden();
+  await expect(game.page.getByText(thanks)).toBeVisible();
+  expect(await game.page.evaluate(drawnGlace)).toEqual([true]);
 });

@@ -2,6 +2,7 @@
 import { parts } from '../parts';
 import { SoundControls } from '../../audio/sound-controls';
 import { SoundMemory } from '../../audio/sound-memory';
+import { FunicularSound } from '../../../audio/funicular-sound';
 import { Organ } from '../../../audio/organ';
 import { PlaceMusic } from '../../../audio/place-music';
 import { GameSounds } from '../../../audio/game-sounds';
@@ -101,6 +102,10 @@ export function sfxHorn(vehicle: TrafficVehicle): void {
 
 export function sfxDoor(): void {
   sounds.door();
+}
+
+export function sfxFunicularDoor(level: number): void {
+  sounds.funicularDoor(level);
 }
 
 export function sfxBump(speed: number): void {
@@ -205,6 +210,8 @@ export function setup(): void {
     sounds: new RecordedSounds(content.sounds, ambience),
     music: new PlaceMusic(content.sounds.music, content.radio.stations, () => game.a),
     organ: new Organ(content.sounds.organ),
+    funicular: new FunicularSound(),
+    funicularMotion: () => parts.funicular.motion(),
     echo: () => echoAmount(parts.decks.isPlayerBelow(), wallsAround()),
   });
   controls = new SoundControls(mixer, memory, content.sounds.texts, {

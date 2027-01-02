@@ -106,6 +106,22 @@ test('the funicular takes the player from the old town to St. Georgen (FR-109)',
   expect(top.x).toBeCloseTo(188.9, 0);
 });
 
+test('the funicular comes when it is called and takes the player back down (FR-109)', async ({ game }) => {
+  test.setTimeout(240_000);
+  await game.begin();
+  await game.jumpTo({ x: 188.9, z: 557.6 });
+  const help = game.page.locator('#help');
+  await expect(help).toContainText('Mühleggbahn rufen');
+  await game.page.keyboard.press('KeyE');
+  await expect(help).toContainText('Die Bahn kommt in');
+  await expect(help).toContainText('Mühleggbahn nach Altstadt', { timeout: 60_000 });
+  await game.page.keyboard.press('KeyE');
+  await game.page.waitForFunction(() => (window as unknown as FunicularWindow).z < 257, null, {
+    timeout: 180_000,
+  });
+  expect(await game.page.evaluate(() => (window as unknown as FunicularWindow).x)).toBeCloseTo(40, 0);
+});
+
 test('the board at Bohl lists three departures and a listed bus really comes', async ({
   sharedGame: game,
 }) => {

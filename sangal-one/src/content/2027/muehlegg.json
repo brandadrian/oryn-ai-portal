@@ -36,12 +36,26 @@
     [42.5, 273.2]
   ],
   "ride": {
-    "seconds": 45,
-    "doorSeconds": 2.5,
-    "rampSeconds": 5,
-    "board": [42, 258],
-    "reach": 8,
-    "exit": [188.9, 557.6, 2.87],
+    "times": {
+      "ride": { "seconds": 45, "doorSeconds": 2.5, "rampSeconds": 5 },
+      "call": { "seconds": 12, "doorSeconds": 1.5, "rampSeconds": 3 }
+    },
+    "stations": {
+      "valley": {
+        "name": "Altstadt",
+        "board": [42, 258],
+        "reach": 8,
+        "exit": [40, 256, -0.9],
+        "display": [45.77, 9.28, 259.57, -2.5558]
+      },
+      "top": {
+        "name": "St. Georgen",
+        "board": [188.9, 557.6],
+        "reach": 4.5,
+        "exit": [188.9, 557.6, 2.87],
+        "display": [188.49, 80.6, 555.82, 0.2665]
+      }
+    },
     "way": [
       [66.23, 10.77, 283.69],
       [75.25, 13.72, 293.0],
@@ -49,14 +63,32 @@
     ],
     "arrival": [0.263, 0.965],
     "texts": {
-      "board": "Nach St. Georgen. Die Türen schliessen.",
-      "offer": "<strong>E</strong>　Mühleggbahn nach St. Georgen",
+      "board": "Richtung {to}. Die Türen schliessen.",
+      "offer": "<strong>E</strong>　Mühleggbahn nach {to}",
+      "call": "<strong>E</strong>　Mühleggbahn rufen",
+      "called": "Die Bahn kommt.",
+      "coming": "Die Bahn kommt in {seconds} s",
       "riding": "<strong>F</strong>　{view}",
-      "wait": "Die Bahn hält erst oben.",
-      "arrived": "St. Georgen",
+      "wait": "Aussteigen kannst du an der Endstation.",
       "viewInside": "Blick aus der Kabine",
-      "viewOutside": "Bahn von aussen"
+      "viewOutside": "Bahn von aussen",
+      "displayReady": "bereit",
+      "displayAway": "E = rufen",
+      "displayComing": "kommt {seconds} s",
+      "displayLeaving": "fährt"
     }
+  },
+  "kiosk": {
+    "question": "Was dörfs si?",
+    "goods": [
+      { "key": "J", "text": "Kafi", "kind": "coffee", "color": "#4a2e1f" },
+      { "key": "K", "text": "Glace", "kind": "glace", "color": "#f3e2a8" },
+      { "key": "L", "text": "Nussgipfel", "kind": "croissant", "color": "#c98a45" }
+    ],
+    "sellerLine": "Gern gscheh, en schöne Tag z Sanggeorge!",
+    "guest": [195.38, 553.9],
+    "seller": [196.38, 552.64],
+    "turn": 0.2665
   },
   "labels": {
     "hall": "Bangor",

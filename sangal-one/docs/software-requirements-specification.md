@@ -167,10 +167,10 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
 | <a id="fr-106"></a>FR-106 | Natural grass | Lawns and meadows look natural, with blades, flowers and patches near the player. Checks: [detail](#proposed-fr-106). | Could | S-01 | UC-01 |
 | <a id="fr-109"></a>FR-109 | Ride the Mühleggbahn | In 2027 the player rides the funicular from the old town to St. Georgen and back and visits the kiosk at the upper station. Checks: [detail](#proposed-fr-109). | Should | S-01 | UC-01, UC-05 |
-
 | <a id="fr-108"></a>FR-108 | Murmur, Drei Weieren and organ | Where people stand, a quiet murmur is heard. At Drei Weieren there are music from loudspeakers, splashing and far laughter. Near St. Laurenzen an organ is heard. Checks: [detail](#proposed-fr-108). | Could | S-01 | UC-01 |
-
 | <a id="fr-114"></a>FR-114 | Logo of the game | The game has its own logo: on the start screen, on the loading screens, as browser and app icon and in the README. Checks: [detail](#proposed-fr-114). | Could | S-01 | UC-01 |
+| <a id="fr-115"></a>FR-115 | Grabenhalle alive outside | The Grabenhalle looks like the real one, there are always many people in front of it and muffled music is heard. Checks in [detail](#proposed-fr-115). | Should | S-01 | UC-01, UC-05 |
+| <a id="fr-118"></a>FR-118 | Walk into buildings | Later: a list of buildings the player can walk into, see [list](#proposed-fr-118). | Could | S-01 | UC-05 |
 
 ## Non Functional Requirements
 
@@ -232,7 +232,7 @@ Why: buses, people and other details should look better and be easy to add. Toda
 | 4 | People near the player have joints and walk smoothly, with differences in clothes, hair and height. Far away the simple figure stays. | Picture, Adrian plays |
 | 5 | Until a model is loaded, or if it is missing, the present shape is shown. The start is not slower ([NFR-003](#nfr-003)) and all model and picture files together are at most 8 MB. | Browser test with a removed file, size of the folder |
 | 6 | Each quality level has its own values: picture size, number of detailed figures and vehicles, reflections. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
-| 7 | Every picture and model is an own photo, self-made or CC0, and listed with its source. Models of animals and plants ([FR-104](#proposed-fr-104)) may also be CC BY, with the author named in the info menu. No recognisable face or real number plate. Logos only as drawn by the game. | Review of the change against the list ([NFR-005](#nfr-005)) |
+| 7 | Every picture and model is an own photo, self-made or CC0, and listed with its source. No recognisable face or real number plate. Logos only as drawn by the game. | Review of the change against the list ([NFR-005](#nfr-005)) |
 | 8 | Models and pictures belong to one year. 2027 never uses a file of 1910 and the other way round ([NFR-013](#nfr-013)). | Test of the years |
 
 #### Additions: light first, then people
@@ -402,7 +402,7 @@ Why: Adrian described the figures on 2 January 2027, see [characters.md](charact
 
 ### <a id="proposed-fr-064"></a>FR-064 OLMA (detail)
 
-Status: **Confirmed** by Adrian on 2 January 2027. Not built. It applies while the event «OLMA» is chosen ([FR-060](#fr-060)) and refines [FR-064](#fr-064), [FR-045](#fr-045) and the sounds of [FR-067](#fr-067). Facts, sources and measured space: [olma.md](assets/sources/olma.md). 2027 only ([NFR-013](#nfr-013)).
+Status: **Proposed**, waits for Adrian's confirmation. Not built. It applies while the event «OLMA» is chosen ([FR-060](#fr-060)) and refines [FR-064](#fr-064), [FR-045](#fr-045) and the sounds of [FR-067](#fr-067). Facts, sources and measured space: [olma.md](assets/sources/olma.md). 2027 only ([NFR-013](#nfr-013)).
 
 Why: Adrian wants the Olma fully specified before it is built. Decided by Adrian on 2 January 2027: Halle 4, 5 and the Kantonalbank Halle can be entered, with food to try in the latter, and it looks like autumn.
 
@@ -431,7 +431,7 @@ Not part of this: buying tickets, exhibitors, the opening ceremony, a guest cant
 
 ### <a id="proposed-fr-077"></a>FR-077 Mission «Söilirenne» (detail)
 
-Status: **Confirmed** by Adrian on 2 January 2027. Not built. The race itself runs also without the mission. Facts: [olma.md](assets/sources/olma.md#pig-race).
+Status: **Proposed**, waits for Adrian's confirmation. Not built. The race itself runs also without the mission. Facts: [olma.md](assets/sources/olma.md#pig-race).
 
 | # | Requirement | Checked by |
 |---:|---|---|
@@ -455,19 +455,6 @@ Why: Adrian named the four seasons as a possible wish on 2 January 2027.
 | 2 | Spring: blossoms and light green. Summer: as today. Autumn: coloured and fallen leaves, low sun, light haze. Winter: bare trees, snow on ground and roofs, pale light. | One picture per season at the same place |
 | 3 | While the OLMA is chosen it is autumn. After it ends, the chosen season is back. | Browser test |
 | 4 | The speed and memory goals hold in every season ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | Measurement |
-
-### <a id="proposed-fr-107"></a>FR-107 Mission «Uf a d Olma» (detail)
-
-Status: **Confirmed** by Adrian on 2 January 2027. Not built. Decided by Adrian on 2 January 2027: a mission leads to the OLMA, in addition to the choice in the menus ([FR-060](#fr-060)). It needs the OLMA ([FR-064](#proposed-fr-064)), the phone ([FR-069](#fr-069)) and the missions ([FR-071](#fr-071)).
-
-| # | Requirement | Checked by |
-|---:|---|---|
-| 1 | While no event is chosen, an invented friend calls and asks the player to come to the OLMA. The player accepts or declines. A declined mission stays under «Aufträge». | Browser test |
-| 2 | Accepting switches the event to OLMA, with its autumn look, without reloading the page. The settings show OLMA. | Browser test |
-| 3 | The signpost leads to the south-west entrance. The friend waits there. | Browser test |
-| 4 | Together they taste at 3 stalls of the Kantonalbank Halle and eat a bratwurst without mustard. The mission is then done. | Browser test on PC and phone |
-| 5 | The OLMA stays on after the mission. The player ends it in the settings. | Browser test |
-| 6 | Afterwards the friend points to the pig race ([FR-077](#proposed-fr-077)). | Browser test |
 
 ### <a id="proposed-fr-084"></a>FR-084 The man with the dog
 
@@ -746,7 +733,7 @@ Not measured: a real phone and Adrian's Windows PC. A test with an emulated phon
 
 ### <a id="proposed-fr-097"></a>FR-097 Start screen tells who and where
 
-Status: **Confirmed** by Adrian on 2 January 2027. Built on 2 January 2027, not yet in the preview.
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet, it waits until the conversion of [plan-005](plan/plan-005-code-structure.md) is done.
 
 Why: Adrian wants the figures to be described more personally, who they are and not how they look, and a few words for every start place about what is there and what is special. Today the figure texts mostly describe looks. A place card shows the short hint of the hotspot (for example «FC St. Gallen, Winkeln»), and phones show only the name.
 
@@ -776,14 +763,6 @@ Texts, in German as in the game. The names stay.
 | 6 | The texts belong to 2027 ([NFR-013](#nfr-013)). | `tools/test.sh years` |
 | 7 | All existing descriptions of places (old town, stadium, squares, hotspot list, map, short description on the place cards) stay unchanged. The new texts are only added on the start screen. | Review: `hotspots.json` unchanged |
 
-Test results of 2 January 2027:
-
-| Points | Result |
-|---|---|
-| 1, 2, 5, 6, 7 | Fulfilled: content check, unit tests, `hotspots.json` unchanged |
-| 3, 4 | Fulfilled in a browser without graphics card: texts on PC and phone, pictures of phone portrait and landscape checked. On the phone the screen scrolls, the text and «Los gehts» stay in sight |
-| Picture comparison | Open, to be done on Adrian's PC. The start screen looks different on purpose |
-
 Not part of this: a match with spectators at the stadium. Today the players are standing figures and the stands are empty, the match day is [FR-063](#fr-063).
 
 
@@ -808,7 +787,7 @@ Not part of this: taking part in the match. The training at Espenmoos ([FR-070](
 
 ### <a id="proposed-fr-083"></a>FR-083 OpenAir St. Gallen in detail
 
-Status: **Confirmed** by Adrian on 2 January 2027. Nothing is built. Adrian asked on 2 January 2027 to have the event fully specified from what can be found online. Facts and links: [openair.md](assets/sources/openair.md).
+Status: **Proposed**. Nothing is built. Adrian asked on 2 January 2027 to have the event fully specified from what can be found online. Facts and links: [openair.md](assets/sources/openair.md).
 
 The festival lies on the flat meadow inside the bend of the Sitter near Bruggen. According to the map data it is inside the measured area, about 3.8 km west of Marktplatz, around x -3800, z 1200. The ground there is nearly flat and rises to the west. This has not been tried in the game.
 
@@ -827,24 +806,24 @@ flowchart TB
 |---:|---|---|
 | 1 | The event exists in 2027 only ([NFR-013](#nfr-013)). It uses the real ground, river, paths, bridge and farm houses of the place. | Test of the years, walk |
 | 2 | The places stand as on the festival's site plan of 2026: main entrance in the west, Sitterbühne at the river near the bridge, Sternenbühne north of it, Intro on the river bank, Plaza on the rise opposite the Sitterbühne, Campo in the south-west, Day Dance at the southern tip. | Compare a view from above with the plan |
-| 3 | The stages carry their real names, without logos. Sitterbühne and Sternenbühne are large roofed stages with light, two screens and figures playing. The Intro is a tent, Campo and Plaza are small open stages, Day Dance is a dance floor with a DJ. | Visit all six |
+| 3 | Sitterbühne and Sternenbühne are large roofed stages with light, two screens and figures playing. The Intro is a tent, Campo and Plaza are small open stages, Day Dance is a dance floor with a DJ. | Visit all six |
 | 4 | At least 600 tents stand on the meadows and up to the edge of the forest, in many colours, with pavilions, tarps, camp chairs and fire places. Paths between them stay free. A phone may show fewer. | Walk through, count of the content |
 | 5 | Camp life can be seen: sausages over a fire, home-made bars, people playing Jass, people lying on straw, someone washing in the Sitter. | Walk through |
 | 6 | At least eight food and drink stands with own invented names: sausage, cheese, burger, pizza from a three-wheeler, Asian, Mexican, bar, milk bar. | Read all signs |
 | 7 | Also there: info stand, Sanität, toilets, showers, deposit stand, merch tent, lockers and a raised wheelchair platform at both large stages. | Find each |
-| 8 | Paths at the entrance, before the stages and between the tents are muddy with puddles and straw. The mud is there in any weather. Footsteps sound wet there. Most figures wear rubber boots, rain jackets or ponchos, and all wear a wristband. | Walk, Adrian looks and listens |
+| 8 | Paths at the entrance, before the stages and between the tents are muddy with puddles and straw. Footsteps sound wet there. Most figures wear rubber boots, rain jackets or ponchos, and all wear a wristband. | Walk, Adrian looks and listens |
 | 9 | A large crowd stands before a playing stage and moves to the music, others walk between the places ([FR-062](#fr-062)). At least 150 figures are seen before the Sitterbühne, fewer on a phone. | Count, speed test |
 | 10 | Invented bands play music generated in the game ([FR-067](#fr-067)). The two large stages take turns, the screens show the name of the band. Music gets louder near a stage and is heard faintly on the whole meadow. No name belongs to a real band, which is checked by a web search. | Adrian listens, search per name |
 | 11 | Sponsor places are neutral («Bank-Lounge», «Festivalshop»). No logo, no real person, no photo or recording of the real festival is used. | Review of all signs and files |
 | 12 | While the event is active no car, bus or scooter drives on the festival ground. Without the event the meadow and its roads are as before ([FR-061](#fr-061)). | Drive to the edge, normal day |
-| 13 | When the event is chosen, the start screen offers «Haupteingang OpenAir» as start place, and the large map marks the ground. The ground can also be reached on foot over the bridge across the Sitter. | Start there, walk over the bridge |
+| 13 | When the event is chosen, the start screen offers «Haupteingang OpenAir» as start place, and the large map marks the ground. | Start there |
 | 14 | A phone keeps the same frame rate as at Marktplatz on a normal day, with an allowance of 10 % ([NFR-002](#nfr-002)). | Measurement |
 
 Sample first: one corner before the Sitterbühne with the stage, ten tents, one food stand, ten figures and a muddy path. The rest is built after Adrian has confirmed the look.
 
 ### <a id="proposed-fr-083-mission"></a>FR-076 Mission «Uf a s OpenAir» in detail
 
-Status: **Confirmed** by Adrian on 2 January 2027.
+Status: **Proposed**.
 
 | # | Requirement | Checked by |
 |---:|---|---|
@@ -861,15 +840,15 @@ Why: Adrian asked on 2 January 2027 whether 50 pictures per second are noticeabl
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 1 | Next to the picture quality, the settings offer «Bilder pro Sekunde» with 30, 40, 50 and 60. 60 is the most (Adrian, 2 January 2027). | Browser test |
-| 2 | The default is 60. A former choice «Unbegrenzt» becomes 60. | Unit test |
+| 1 | Next to the picture quality, the settings offer «Bilder pro Sekunde» with 30, 40, 50, 60 and «Unbegrenzt». | Browser test |
+| 2 | The default is «Unbegrenzt»: as today, one picture for each refresh of the screen. | Unit test |
 | 3 | A change works at once, without reloading, and is kept after a restart. | Unit test, browser test |
 | 4 | A switch next to it shows the measured pictures per second in the game, off by default. | Browser test |
 | 5 | With a limit, the average rate is at most 1 picture per second off the chosen one, if the screen and the device are fast enough. A screen refreshing at 60 Hz cannot space 40 or 50 pictures evenly, the settings say so in one line. | Unit test, Adrian tries it |
 | 6 | Walking, driving, traffic and the camera are equally fast at every step. | Unit test |
-| 7 | A limit below 60 does not lower the picture size of the level «niedrig» ([FR-040](#fr-040)). | Unit test |
+| 7 | A limit does not lower the picture size of the level «niedrig» ([FR-040](#fr-040)). | Unit test |
 | 8 | Available on PC and phone, in both years. | Browser test |
-| 9 | The speed tests for [NFR-001](#nfr-001) run with the default of 60. | `tools/test.sh speed` |
+| 9 | The speed tests for [NFR-001](#nfr-001) run without a limit. | `tools/test.sh speed` |
 
 Found in the code: movement and traffic are computed from the elapsed time. One exception: in a bus or train the view swings back to straight ahead by a fixed step per picture, so it would do so more slowly at 30. This is fixed as part of point 6.
 
@@ -1046,6 +1025,47 @@ Status: **Confirmed** by Adrian on 2 January 2027: draft A, two towers, in the d
 | 4 | The mark alone is the browser icon and the icon on the home screen of a phone. It can be told apart at 16 px. | Open the game, save it to the home screen |
 | 5 | The README of the game shows the logo, readable on light and dark ground. | Look at GitHub in both themes |
 | 6 | The logo appears without a wait and without a further font, all files together are at most 20 KB, apart from the PNG app icon. | Size check |
+
+### <a id="proposed-fr-115"></a>FR-115 Grabenhalle alive outside
+
+Status: **Confirmed** by Adrian on 2 January 2027. Sample built, not yet seen by Adrian. 2027 only ([NFR-013](#nfr-013)). It adds to [FR-043](#fr-043). Sources: [interiors.md](assets/sources/interiors.md#grabenhalle-unterer-graben-17).
+
+Why: Adrian, 2 January 2027: something is always going on at the Grabenhalle. Everything outside is finished first; going inside comes later ([FR-118](#proposed-fr-118)).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The outside matches real photos: red building, annexes, poster walls, entrance, forecourt. Differences to today's model are listed with their photo and fixed. Photos are a model only, except CC0 or CC BY. Posters and logo stay invented. | Pictures next to the photos, Adrian compares |
+| 2 | At any time at least 60 people are in front of the hall on a PC at high quality and 25 on a phone (quality low): standing in groups, sitting, a few walking. The numbers are content. | Count, Adrian looks |
+| 3 | They follow [FR-111](#fr-111): not on a carriageway. A murmur follows the visible people ([FR-108](#fr-108)). The way to the door stays free. | Look, walk to the door |
+| 4 | Muffled music, made in the game, is heard near the hall and gets clearer at the door (FR-096 point 6, [pull request 65](https://github.com/brandadrian/oryn-ai-portal/pull/65)). It follows the volume settings. No real song or band. | Walk to the door |
+| 5 | A PC keeps 60 frames per second, the phone goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` |
+| 6 | The existing texts of the place stay. | Review |
+
+Sample first: the entrance front with ten people. The rest after Adrian has confirmed the look.
+
+Order of work and test results: [plan-013](plan/plan-013-grabenhalle.md).
+
+### <a id="proposed-fr-118"></a>FR-118 Walk into buildings (list for later)
+
+Status: **Later**. Adrian, 2 January 2027: the outside is finished first. Nothing is worked out further until then. Each line becomes its own requirement before it is built. Effort: S small, M medium, L large. Sources for the first three: [interiors.md](assets/sources/interiors.md); the others are not researched. All rooms should share the room solution of [plan-007](plan/plan-007-hsg-audimax.md). The university is planned on its own ([FR-073](#proposed-fr-073)).
+
+| Priority | Building | Inside: see and do | In the game today | Effort | Rights and notes |
+|---:|---|---|---|:---:|---|
+| 1 | Grabenhalle | Foyer, hall 18 x 12 m with stage, bar, gallery, invented band with own music, audience | Outside | M | No real bands, posters or logos |
+| 2 | McDonald's, Markt am Bohl 9 | Counter, order kiosks, tables, order something small and eat it, no money | Outside | M | Name as text; no copied advertising, packaging or figures |
+| 3 | Cathedral | Nave, rotunda, choir grille, ceiling paintings, confessionals, organs, quiet visitors | Outside | L | Building is old; newer altar and lamps neutral, respectful |
+| 4 | Stiftsbibliothek | Baroque hall with gallery and book cases, felt slippers, globe, mummy case | Place in the abbey, outside | L | Building is old; exhibits neutral, mummy respectful |
+| 5 | St. Laurenzen tower | Climb the stairs, view over the old town | Church outside, city already there | S | Check public access |
+| 6 | Textilmuseum | Embroidery, old machines, sample books | Place | M | Invented patterns, no protected designs |
+| 7 | Kulturmuseum (former Historisches und Völkerkundemuseum) | Halls, town model, objects from the world | Place | M | Neutral exhibits, no copies of sacred objects |
+| 8 | Lokremise | Round hall, cinema, bar, art | Place | M | No real works of art or films |
+| 9 | Tonhalle | Concert hall, orchestra plays public domain music | Outside | M | Own recording made in the game |
+| 10 | Theater | Foyer, auditorium, rehearsal on stage | Outside | L | Modern building: keep simple, no real productions |
+| 11 | Kunstmuseum | Rooms with invented pictures | Outside | M | No real works |
+| 12 | Naturmuseum | Animals, relief of the region, dinosaur | Not checked | M | Own models |
+| 13 | Bibliothek Hauptpost | Shelves, reading seats | Not checked | S | No real book covers |
+| 14 | Botanischer Garten | Tropical house, beds (mostly outdoors) | Not checked | M | Goes with FR-104 |
+| 15 | Wildpark Peter und Paul | Ibex, deer, view (outdoors) | Not checked | M | Goes with FR-104 |
 
 ## Assumptions and open issues
 

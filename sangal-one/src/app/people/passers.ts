@@ -1,5 +1,6 @@
 import type { Group, Scene } from 'three';
 import { passerLook, passerWalk } from '../../domain/people/passer-look';
+import type { StandingSpot } from '../../domain/people/standing-groups';
 import type { Random } from '../../shared/random';
 import { addBlobShadow, createPasser } from '../../world/people/passer';
 import type { PasserShapes } from '../../world/people/passer-shapes';
@@ -49,6 +50,21 @@ export function spawnPasser(
   } as unknown as CityPasser;
   people.push(passer);
   return passer;
+}
+
+/** Puts people into the scene who stand in one place, such as visitors before a hall. */
+export function spawnStanding(
+  shapes: PasserShapes,
+  scene: Scene,
+  people: CityPasser[],
+  spots: readonly StandingSpot[],
+  random: Random,
+): void {
+  for (const { x, z, heading } of spots) {
+    // A path of one metre in the direction of view, for those who run away or step aside
+    const path = { x, z, u: x + Math.sin(heading), v: z + Math.cos(heading) };
+    spawnPasser(shapes, scene, people, path, random).heading = heading;
+  }
 }
 
 /**

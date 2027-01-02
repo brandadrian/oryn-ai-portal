@@ -152,7 +152,7 @@
   "music": [
     {
       "name": "Grabenhalle",
-      "place": [-217, -300],
+      "place": [-206.9, -312.6],
       "station": 4,
       "from": "door"
     },

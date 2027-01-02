@@ -24,6 +24,8 @@ export const grabenhalle = z.strictObject({
   bicycleObstacles: z.array(z.tuple([z.number(), z.number(), z.number()])),
   collectionPoint: z.array(z.strictObject({ at: pair, color })),
   parkingMeter: pair,
+  /** Groups of people who stand in front of the entrance */
+  visitors: z.array(z.strictObject({ at: pair, count: z.int().positive() })),
 });
 
 export type GrabenhalleContent = z.infer<typeof grabenhalle>;

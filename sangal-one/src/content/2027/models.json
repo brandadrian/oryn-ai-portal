@@ -15,6 +15,10 @@
     {
       "id": "woman-bob",
       "file": "assets/models/2027/people/woman-bob.glb"
+    },
+    {
+      "id": "car-hatch",
+      "file": "assets/models/2027/car/hatch.glb"
     }
   ],
   "looks": [
@@ -57,6 +61,11 @@
       "id": "woman-bob-blue",
       "model": "woman-bob",
       "picture": "assets/models/2027/people/woman-bob-blue.webp"
+    },
+    {
+      "id": "car-hatch",
+      "model": "car-hatch",
+      "picture": "assets/models/2027/car/hatch.webp"
     }
   ]
 }

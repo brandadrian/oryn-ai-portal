@@ -40,3 +40,7 @@ Call it only when the model is needed, never during the start.
 
 Blender as a Python package, no window needed: `pip install bpy==5.3.1 numpy pillow` with Python 3.13.
 Each kind has its own script. `build_people.py` describes its call at the top.
+
+## Sample car (FR-122)
+
+`car.py` makes `car/hatch.glb` and its picture. The meshes named `paint` take the colour of the car, all others the picture; `src/world/vehicles/car-model.ts` uses the names. The number plates are added by the game. For now only the own car uses it.

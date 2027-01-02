@@ -1,10 +1,23 @@
+import controls from '../../content/2027/controls.json';
+import credits from '../../content/2027/credits.json';
+import hotspots from '../../content/2027/hotspots.json';
+import start from '../../content/2027/start.json';
+import menus from '../../content/shared/menus.json';
+import sounds from '../../content/2027/sounds.json';
+import radio from '../../content/2027/radio.json';
+import football from '../../content/2027/football.json';
 import multergasse from '../../content/2027/multergasse.json';
 import mustard from '../../content/2027/mustard.json';
 import neumarkt from '../../content/2027/neumarkt.json';
+import oldTownShops from '../../content/2027/old-town-shops.json';
+import people from '../../content/2027/people.json';
 import phone from '../../content/2027/phone.json';
+import buses from '../../content/2027/buses.json';
+import rail from '../../content/2027/rail.json';
 import roadTraffic from '../../content/2027/road-traffic.json';
 import roadVehicles from '../../content/2027/road-vehicles.json';
 import scooters from '../../content/2027/scooters.json';
+import spisergasse from '../../content/2027/spisergasse.json';
 import underpasses from '../../content/2027/underpasses.json';
 import voices from '../../content/2027/voices.json';
 import { setupAll } from '../../legacy/setup-all.js';
@@ -14,13 +27,26 @@ export const year: CityYear = {
   dataFolder: 'data/2027/',
   // The build checks every file against its schema, which is stricter than the types of the JSON import
   content: {
+    controls,
+    credits,
+    hotspots,
+    menus,
+    start,
+    football,
+    buses,
     multergasse,
     mustard,
     neumarkt,
     phone,
+    radio,
+    scooters,
+    sounds,
+    oldTownShops,
+    spisergasse,
+    people,
+    rail,
     roadTraffic,
     roadVehicles,
-    scooters,
     underpasses,
     voices,
   } as unknown as YearContent,

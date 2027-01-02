@@ -131,7 +131,7 @@ Decisions made on the way:
 | FR-057 | The same, arrive through the hotspot | Not tested yet |
 | FR-058 | Arrive through the hotspot, listen to all lines, check the sources of the quotes | Not tested yet |
 | FR-059 | Recognise the recordings again with speech recognition | Not tested yet |
-| FR-068 | `tools/test.sh trudi`: she tells her story at both stands, sells without mustard, runs after whoever wants mustard, gives up and goes back. Order by click and touch | Passed, PC and phone view |
+| FR-068 | `tools/test.sh trudi`: she asks at both stands, sells without mustard, runs after whoever wants mustard, gives up and goes back. Order by click and touch | Passed, PC and phone view |
 
 ## Stage 5: Merge and test
 

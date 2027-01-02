@@ -8,10 +8,14 @@ export const game = {
   busButtons: undefined,
   insideCamera: undefined,
   ground: undefined,
-  bins: undefined,
-  groups: undefined,
-  batches: undefined,
-  kitCell: undefined,
+  // What is drawn now is collected here, see world/building-kit/city-batch.ts
+  batch: undefined,
+  get groups() {
+    return game.batch?.faces;
+  },
+  get batches() {
+    return game.batch?.boxes;
+  },
   districtSolid: undefined,
   districtGround: undefined,
   walkLast: undefined,

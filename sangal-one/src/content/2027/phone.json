@@ -161,16 +161,11 @@
         },
         {
           "say": "Mit Senf, bitte.",
-          "answer": "Und do isch es ganz still worde … SENF?! Blib stoh!",
+          "answer": "Kulturbanaus, du! Sicher nöd mit Senf!",
           "comes": true,
           "visit": {
-            "arrival": "So! Wo isch de Senf?!",
-            "chat": [
-              "Schäm di!",
-              "D Bratwurscht isch heilig!",
-              "Gib de Senf here!",
-              "Und d Moral vo de Gschicht: Uf d Wurscht ghört Senf nicht!"
-            ],
+            "arrival": "Kulturbanaus, du! Sicher nöd mit Senf!",
+            "chat": ["Kulturbanaus, du! Sicher nöd mit Senf!"],
             "farewell": "Nögscht Mol ohni Senf, versproche?",
             "staySeconds": 28,
             "speed": 4.4,

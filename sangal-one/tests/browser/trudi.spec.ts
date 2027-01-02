@@ -27,7 +27,7 @@ const bubbleWith = (game: GamePage, sentences: readonly string[]) =>
     .filter({ hasText: new RegExp(sentences.map((text) => text.replace(/[.?]/g, '\\$&')).join('|')) });
 
 for (const [index, { name, butcher }] of stands.entries()) {
-  test(`${name} tells her story at the stand of ${butcher}`, async ({ sharedGame: game }, { outputDir }) => {
+  test(`${name} asks at the stand of ${butcher}`, async ({ sharedGame: game }, { outputDir }) => {
     await goToCounter(game, index);
     await expect(bubbleWith(game, lines.calling)).toBeVisible({ timeout: 8000 });
     await game.page.screenshot({ path: `${outputDir}/../trudi-stand-${index}.png` });

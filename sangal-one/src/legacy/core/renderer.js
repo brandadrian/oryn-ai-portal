@@ -1,6 +1,9 @@
 // SANGAL ONE · Szene, Kamera, Licht, Hilfsfunktionen und Grundmaterialien
 import { loadPicture } from '../../world/rendering/picture-loader';
 import { addGrain, paintTexture } from '../../world/rendering/canvas-texture';
+import { createSurface } from '../../world/rendering/materials';
+import { addMesh } from '../../world/rendering/meshes';
+import { CityBatch } from '../../world/building-kit/city-batch';
 import { CITY_SEED, createRandom } from '../../shared/random';
 import * as T from 'three';
 import { game } from './state.js';
@@ -34,15 +37,9 @@ export const pick = (a) => a[Math.floor(rand() * a.length)];
 // keepCanvas: for pictures that are painted again later
 export const tex = (w, h, fn, keepCanvas = false) => paintTexture(w, h, fn, { keepCanvas });
 export const grain = (g, k) => addGrain(g, k, rand);
-export function mat(map, color = 0xffffff) {
-  return new T.MeshStandardMaterial({ map, color, side: T.DoubleSide });
-}
+export const mat = (map, color) => createSurface(map, color);
 export function mesh(geo, m, x = 0, y = 0, z = 0, parent = S) {
-  let o = new T.Mesh(geo, m);
-  o.position.set(x, y, z);
-  parent.add(o);
-  o.castShadow = o.receiveShadow = true;
-  return o;
+  return addMesh(parent, geo, m, [x, y, z]);
 }
 export function picture(n) {
   let t = loadPicture(images[n], {
@@ -53,38 +50,12 @@ export function picture(n) {
   t.anisotropy = DETAIL.sharp;
   return t;
 }
-export function tri(m, a, b, c, u = [0, 0, 1, 0, 1, 1]) {
-  if (!game.groups.has(m)) game.groups.set(m, [[], []]);
-  let [v, t] = game.groups.get(m);
-  v.push(...a, ...b, ...c);
-  t.push(...u);
-}
-export function quad(m, a, b, c, d, w, h) {
-  tri(m, a, b, c, [0, 0, w, 0, w, h]);
-  tri(m, a, c, d, [0, 0, w, h, 0, h]);
-}
-export function fill(p, y, m) {
-  for (let t of T.ShapeUtils.triangulateShape(
-    p.map(([x, z]) => new T.Vector2(x, z)),
-    [],
-  )) {
-    let q = t.map((i) => p[i]);
-    tri(
-      m,
-      ...q.map(([x, z]) => [x, y, z]),
-      q.flat().map((v) => v / 5),
-    );
-  }
-}
-export function box(x, y, z, w, h, d, color, a = 0, geo = cube) {
-  if (!game.batches.has(geo)) game.batches.set(geo, []);
-  let o = new T.Object3D();
-  o.position.set(x, y, z);
-  o.rotation.y = a;
-  o.scale.set(w, h, d);
-  o.updateMatrix();
-  game.batches.get(geo).push([o.matrix, color]);
-}
+// Former names for world/building-kit/city-batch.ts
+export const tri = (m, a, b, c, uvs) => game.batch.triangle(m, [a, b, c], uvs);
+export const quad = (m, a, b, c, d, w, h) => game.batch.quad(m, [a, b, c, d], w, h);
+export const fill = (p, y, m) => game.batch.area(m, p, y);
+export const box = (x, y, z, w, h, d, color, a = 0, geo = cube) =>
+  game.batch.box([x, y, z], [w, h, d], color, a, geo);
 export function setup() {
   S = new T.Scene();
   C = new T.PerspectiveCamera(70, 1, 0.14, 1050);
@@ -208,9 +179,8 @@ export function setup() {
   abbeyPaving.normalMap.repeat.set(94, 40);
   roof.map = picture('roof_tiles_14');
   roof.color.set(0xdf9c7a);
-  game.groups = new Map();
   cube = new T.BoxGeometry();
-  game.batches = new Map();
+  game.batch = new CityBatch(cube);
   signs = [
     'CAFÉ',
     'BOUTIQUE',

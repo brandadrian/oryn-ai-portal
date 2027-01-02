@@ -1,0 +1,85 @@
+import type { SoundsContent } from '../content/schemas/sounds';
+import { playBump, playDoor, playFootstep, playHorn } from '../domain/audio/effects';
+import { forVehicle, type VehicleSound } from '../domain/audio/engine-sound';
+import { nearness } from '../domain/audio/loudness';
+import { distanceBetween, type Point } from '../shared/geometry';
+import { CityAmbience } from './city-ambience';
+import type { Mixer } from './mixer';
+import type { SoundWorld } from './sound-world';
+import type { Studio } from './studio';
+import { VehicleSounds } from './vehicle-sounds';
+
+const HORN_RANGE = 70;
+/** A vehicle that scrapes along a wall reports a bump in every frame. */
+const BUMP_PAUSE_MS = 350;
+
+/** Sounds of the city, the vehicles and the player. All of them are made in the browser. */
+export class GameSounds {
+  #mixer: Mixer;
+  #content: SoundsContent;
+  #world: SoundWorld;
+  #running: { vehicles: VehicleSounds; city: CityAmbience } | null = null;
+  #lastBump = 0;
+  #lastStep = 0;
+
+  constructor(mixer: Mixer, content: SoundsContent, world: SoundWorld) {
+    this.#mixer = mixer;
+    this.#content = content;
+    this.#world = world;
+    mixer.whenStarted((studio) => {
+      const { isSmallSpeaker } = mixer;
+      const city = new CityAmbience(studio, content.churchBells, isSmallSpeaker);
+      this.#running = { vehicles: new VehicleSounds(studio, content.gears, isSmallSpeaker), city };
+    });
+  }
+
+  /** `isOwn`: the vehicle of the player. */
+  horn(vehicle: VehicleSound, place: Point, isOwn: boolean): void {
+    const studio = this.#mixer.playing;
+    if (!studio) return;
+    if (vehicle.hasOwnSounds) {
+      this.#world.ringOwnBell();
+      return;
+    }
+    const near = isOwn ? 'own' : nearness(distanceBetween(place, this.#world.listener()), HORN_RANGE);
+    playHorn(studio.effects, forVehicle(this.#content.horns, vehicle.kind), studio.now, near);
+  }
+
+  door(): void {
+    const studio = this.#mixer.playing;
+    if (studio) playDoor(studio.effects, studio.now);
+  }
+
+  bump(speed: number): void {
+    const studio = this.#mixer.playing;
+    const time = performance.now();
+    if (!studio || time - this.#lastBump < BUMP_PAUSE_MS) return;
+    this.#lastBump = time;
+    playBump(studio.effects, speed, studio.now);
+  }
+
+  /** Several times per second while the sound is running. */
+  update(): void {
+    const { studio } = this.#mixer;
+    if (!studio || !this.#running) return;
+    const { vehicles, city } = this.#running;
+    const isPaused = this.#world.isPaused();
+    const listener = this.#world.listener();
+    const ride = this.#world.ride();
+    this.#world.humOwnSounds(!isPaused && Boolean(ride?.vehicle.hasOwnSounds));
+    vehicles.updateOwn(isPaused ? null : ride);
+    vehicles.updateTraffic(isPaused ? [] : this.#world.traffic(), listener, ride !== null);
+    if (isPaused) return;
+    if (!ride) this.#updateSteps(studio);
+    city.update(listener);
+  }
+
+  #updateSteps({ effects, now, random }: Studio): void {
+    const { stride, swing, isInAir } = this.#world.walk();
+    if (isInAir || swing <= 0.2) return;
+    const step = Math.floor(stride / Math.PI);
+    if (step === this.#lastStep) return;
+    this.#lastStep = step;
+    playFootstep(effects, swing, now, random);
+  }
+}

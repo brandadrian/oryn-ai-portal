@@ -56,6 +56,8 @@ New uses are added at the top. «Not measured» means that nobody wrote the numb
 
 | Date | Task | Items | Duration | Right at first try | Rework | Conclusion |
 |---|---|---:|---|---|---|---|
+| 2 January 2027 | Table cases for six functions of the sound | 60 | 17.5 s in one request | 55 of 55 used ones right | 5 dropped as repeated or of little use. Two planted mistakes were not noticed by its cases, closed by hand | Yes for rows, the choice of cases still needs a check |
+| 2 January 2027 | Lines for the football training in standard German | 23 | 9 s | Form 23 of 23 | About 13 used as a basis, all reworded into dialect, 10 dropped | Little gain for so few lines |
 | 2 January 2027 | Unit test cases for levels and random numbers of the underpass ([plan-005](plan/plan-005-code-structure.md)), rows of input and expected value after a pattern | 40 | 25 s in two requests | Expected values 40 of 40 | Two names of cases, one of them misleading. A script turned the rows into code | Yes, for rows of cases. Pattern and planted mistakes come from Claude |
 | 2 January 2027 | First JSON of the follow-up missions of [plan-006](plan/plan-006-missions.md) | 7 | 54 s, 6 to 12 s each | Form, order of steps and references 7 of 7. Texts 0 of 7 | Not done, drafts are not used: in all 7 the figure Jakob from the example speaks for the player, and the dialect has to be written again | Good to test a schema, not for the final texts |
 | 2 January 2027 | Shop fronts of the Multergasse | not measured | about 30 % less per front | not measured | not measured | Pays off from about 12 similar pieces |

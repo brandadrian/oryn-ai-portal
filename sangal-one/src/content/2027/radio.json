@@ -1,0 +1,303 @@
+{
+  "key": "KeyT",
+  "texts": {
+    "on": "Radio",
+    "off": "Radio aus"
+  },
+  "stations": [
+    {
+      "name": "Welle Bratwurst",
+      "mood": "Sommer-House",
+      "style": "house",
+      "bpm": 120,
+      "volume": 1.5,
+      "stepsPerBar": 16,
+      "stepsPerBeat": 4,
+      "melody": {
+        "density": 0.55,
+        "root": 60,
+        "scale": [0, 2, 4, 7, 9]
+      },
+      "chords": [
+        [53, 57, 60, 64],
+        [55, 59, 62, 64],
+        [57, 60, 64, 67],
+        [52, 55, 60, 64]
+      ]
+    },
+    {
+      "name": "Stickerei FM",
+      "mood": "Lo-Fi zum Cruisen",
+      "style": "lofi",
+      "bpm": 76,
+      "stepsPerBar": 16,
+      "stepsPerBeat": 4,
+      "swing": 0.3,
+      "melody": {
+        "density": 0.42,
+        "root": 60,
+        "scale": [0, 3, 5, 7, 10]
+      },
+      "chords": [
+        [56, 60, 63, 67],
+        [55, 58, 62, 65],
+        [53, 56, 60, 63],
+        [58, 62, 65, 68]
+      ]
+    },
+    {
+      "name": "Alpstein Takt",
+      "mood": "Ländler vom Säntis",
+      "style": "laendler",
+      "bpm": 176,
+      "volume": 2,
+      "stepsPerBar": 6,
+      "stepsPerBeat": 2,
+      "melody": {
+        "density": 0.95,
+        "root": 67,
+        "scale": [0, 2, 4, 5, 7, 9, 11]
+      },
+      "chords": [
+        [55, 59, 62],
+        [50, 54, 57],
+        [48, 52, 55]
+      ],
+      "form": [0, 0, 1, 0, 2, 0, 1, 0]
+    },
+    {
+      "name": "Nebelmeer Nacht",
+      "mood": "Synthesizer und Nebel",
+      "style": "synthwave",
+      "bpm": 96,
+      "volume": 1.9,
+      "stepsPerBar": 16,
+      "stepsPerBeat": 4,
+      "melody": {
+        "density": 0.3,
+        "root": 57,
+        "scale": [0, 3, 5, 7, 10]
+      },
+      "chords": [
+        [57, 60, 64, 71],
+        [53, 57, 60, 64],
+        [48, 55, 60, 64],
+        [55, 59, 62, 69]
+      ]
+    },
+    {
+      "name": "Olma Orkestar",
+      "mood": "Blechgewitter im Siebenachtel",
+      "style": "brass",
+      "bpm": 200,
+      "volume": 1.25,
+      "stepsPerBar": 14,
+      "stepsPerBeat": 4,
+      "song": {
+        "scale": [2, 3, 6, 7, 9, 10, 0],
+        "order": ["A", "A", "B", "B", "C", "C"],
+        "chords": {
+          "d": {
+            "root": 2,
+            "steps": [0, 4, 7]
+          },
+          "eb": {
+            "root": 3,
+            "steps": [0, 4, 7]
+          },
+          "gm": {
+            "root": 7,
+            "steps": [0, 3, 7]
+          },
+          "am": {
+            "root": 9,
+            "steps": [0, 3, 7]
+          }
+        },
+        "sections": {
+          "A": {
+            "chords": "d d eb d d gm am d",
+            "bars": [
+              "d5/2 d5 eb5 f#5/2 g5/2 a5/3 g5 f#5 eb5",
+              "d5/2 eb5 d5 c5/2 d5/2 eb5/2 d5/2 r/2",
+              "C:g5 f#5 g5 a5 bb5/2 a5 g5 f#5/2 g5/2 a5/2",
+              "C:a5/2 g5 f#5 eb5/2 d5/2 d5/6",
+              "d5/2 d5 eb5 f#5/2 g5/2 a5/2 bb5/2 a5/2",
+              "bb5/2 a5 g5 a5/2 bb5/2 c6/3 bb5 a5 g5",
+              "C:a5 g5 f#5 eb5 d5 eb5 f#5 g5 a5/2 g5/2 f#5/2",
+              "C:d5/2 eb5 d5 f#5/2 eb5 d5 d5/4 r/2"
+            ],
+            "repeat": {
+              "1": "d5/2 eb5 d5 c5 d5 eb5 d5 c5/2 d5/2 r/2",
+              "3": "C:a5/2 g5 f#5 eb5 d5 eb5 f#5 g5 a5 g5 f#5 d5/2",
+              "7": "C:d5 eb5 f#5 g5 a5 g5 f#5 eb5 d5/2 d5/2 d5/2"
+            }
+          },
+          "B": {
+            "chords": "gm gm d d gm eb d d",
+            "bars": [
+              "g5/4 bb5/2 a5 g5 c6/6",
+              "bb5/2 a5 g5 f#5/2 g5 a5 bb5/2 a5/2 g5/2",
+              "C:a5/2 f#5 a5 d6/2 c6/2 bb5/2 a5/2 g5/2",
+              "C:f#5/2 g5 a5 bb5/2 a5/2 a5/6",
+              "g5 a5 bb5 c6 d6/2 c6 bb5 a5/2 bb5/2 c6/2",
+              "bb5/2 g5 bb5 eb6/2 d6/2 c6/2 bb5/2 g5/2",
+              "C:a5/2 f#5 g5 a5/2 c6/2 bb5 a5 g5 f#5 g5 a5",
+              "C:a5/2 g5 f#5 eb5/2 d5/2 d5/4 r/2"
+            ],
+            "repeat": {
+              "0": "g5/2 g5 a5 bb5/2 a5 g5 c6/2 bb5/2 a5/2",
+              "2": "C:a5/2 f#5 a5 d6 c6 bb5 a5 bb5 a5 g5 f#5 g5 a5",
+              "6": "C:a5/2 f#5 g5 a5 bb5 c6 d6 c6 bb5 a5 g5 f#5 g5"
+            }
+          },
+          "C": {
+            "chords": "d d eb eb d gm am d",
+            "bars": [
+              "C:d5 eb5 f#5 g5 a5 g5 f#5 eb5 d5/2 eb5/2 f#5/2",
+              "C:g5 f#5 eb5 d5 eb5 f#5 g5 a5 bb5/2 a5/2 g5/2",
+              "bb5/2 bb5 c6 d6/2 c6 bb5 eb6/2 d6/2 c6/2",
+              "bb5/2 g5 bb5 g5/2 eb5/2 g5/2 bb5/2 g5/2",
+              "C:a5 g5 f#5 eb5 d5 eb5 f#5 a5 d6/2 c6/2 a5/2",
+              "C:bb5 a5 g5 a5 bb5 c6 d6 c6 bb5/2 a5/2 g5/2",
+              "a5/2 c6 a5 c6/2 a5/2 g5/2 f#5/2 eb5/2",
+              "f#5/2 eb5 d5 d5/2 d5/2 d5/4 r/2"
+            ],
+            "repeat": {
+              "0": "C:d5 eb5 f#5 g5 a5 bb5 a5 g5 f#5/2 eb5/2 d5/2",
+              "4": "C:a5 g5 f#5 eb5 d5 eb5 f#5 a5 d6 c6 bb5 a5 g5 a5",
+              "7": "d5 eb5 d5 c5 d5/2 eb5/2 d5/2 d5/2 d5/2"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Biberli-Kapelle",
+      "mood": "Polka mit Zuckerguss",
+      "style": "polka",
+      "bpm": 126,
+      "volume": 1.35,
+      "stepsPerBar": 8,
+      "stepsPerBeat": 4,
+      "song": {
+        "scale": [5, 7, 9, 10, 0, 2, 4, 3],
+        "order": ["I", "A", "A", "B", "B", "T", "T", "U", "U", "A"],
+        "chords": {
+          "f": {
+            "root": 5,
+            "steps": [0, 4, 7]
+          },
+          "f7": {
+            "root": 5,
+            "steps": [0, 4, 7, 10]
+          },
+          "c7": {
+            "root": 0,
+            "steps": [0, 4, 7, 10]
+          },
+          "bb": {
+            "root": 10,
+            "steps": [0, 4, 7]
+          },
+          "dm": {
+            "root": 2,
+            "steps": [0, 3, 7]
+          },
+          "gm": {
+            "root": 7,
+            "steps": [0, 3, 7]
+          },
+          "eb": {
+            "root": 3,
+            "steps": [0, 4, 7]
+          }
+        },
+        "sections": {
+          "I": {
+            "chords": "c7 c7 c7 c7",
+            "bars": ["r/8", "g4/2 c5 e5 g5/2 r/2", "bb5/2 g5/2 e5/2 c5/2", "c5 d5 e5 f5 g5 a5 bb5 c6"]
+          },
+          "A": {
+            "chords": "f c7 f c7 f bb c7 f",
+            "bars": [
+              "f5/2 a4 c5 f5/2 c5/2",
+              "e5/2 c5 bb4 c5/2 e5/2",
+              "f5/2 a4 c5 f5/2 a5/2",
+              "g4 c5 e5 g5 g5/4",
+              "a5/2 f5 a5 c6/2 a5/2",
+              "bb5/2 d5 f5 bb5/2 f5/2",
+              "a5 g5 f5 e5 d5 e5 f5 g5",
+              "c5/2 a4 c5 f5/2 r/2"
+            ],
+            "repeat": {
+              "1": "e5 c5 bb4 c5 e5 g5 e5 c5",
+              "3": "g4 c5 e5 g5 bb5 g5 e5 c5",
+              "6": "a5 g5 f5 e5 d5 c5 bb4 c5",
+              "7": "c5/2 a4 c5 f5/2 f5/2"
+            }
+          },
+          "B": {
+            "chords": "f dm gm c7 f dm c7 f",
+            "bars": [
+              "a5/2 a5 g5 f5/2 a5/2",
+              "d6/2 c6 bb5 a5/2 f5/2",
+              "bb5/2 a5 g5 bb5/2 d6/2",
+              "c6/2 bb5 g5 e5/2 c5/2",
+              "f5/2 a5 c6 a5/2 f5/2",
+              "d5/2 f5 a5 d6/2 a5/2",
+              "g5 bb5 g5 e5 c5/2 e5/2",
+              "f5/2 a5 g5 f5/4"
+            ],
+            "repeat": {
+              "0": "a5 a5 g5 f5 a5 c6 a5 f5",
+              "2": "bb5 a5 g5 bb5 d6 bb5 g5 bb5",
+              "7": "f5/2 a5 g5 f5/2 f5/2"
+            }
+          },
+          "T": {
+            "chords": "bb bb f7 f7 bb eb f7 bb",
+            "bars": [
+              "d5/2 f5 bb5 d6/2 bb5/2",
+              "c6/2 bb5 a5 bb5/2 f5/2",
+              "a5/2 c6 a5 f5/2 a5/2",
+              "g5/2 a5 g5 f5/4",
+              "bb5/2 d6 c6 bb5/2 a5/2",
+              "g5/2 bb5 g5 eb5/2 g5/2",
+              "a5 bb5 c6 a5 f5/2 a5/2",
+              "f5/2 d5 c5 bb4/4"
+            ],
+            "repeat": {
+              "0": "f5/2 d5/2 bb4/2 f5/2",
+              "1": "d6/2 c6/2 bb5/2 a5/2",
+              "2": "a5/2 c6/2 a5/2 g5/2",
+              "3": "bb5/2 a5/2 g5/2 f5/2",
+              "4": "f5/3 d5 bb4/2 d5/2",
+              "5": "bb4/2 c5/2 d5/2 eb5/2",
+              "6": "f5/2 a5/2 c6/2 bb5/2",
+              "7": "d6/2 c6/2 bb5/2 bb5/2"
+            }
+          },
+          "U": {
+            "chords": "bb gm c7 f7 bb gm f7 bb",
+            "bars": [
+              "bb5/2 bb5 a5 bb5/2 d6/2",
+              "d6/2 c6 bb5 g5/2 bb5/2",
+              "e5 g5 c6 bb5 g5/2 e5/2",
+              "a5/2 c6 a5 f5/4",
+              "d6/2 c6 bb5 a5/2 bb5/2",
+              "g5/2 bb5 d6 bb5/2 g5/2",
+              "a5 bb5 a5 g5 f5/2 a5/2",
+              "bb5/2 d5 f5 bb5/4"
+            ],
+            "repeat": {
+              "1": "d6 c6 bb5 a5 g5 a5 bb5 d6",
+              "3": "a5/2 c6 a5 f5/2 r/2",
+              "7": "bb5/2 d5 f5 bb5/2 bb5/2"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

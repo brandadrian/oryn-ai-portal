@@ -57,7 +57,7 @@ New states are shown at `/vorschau/` before they go live. The simplified first c
 
 Individual houses are described in `city/old-town/houses.js`, `houses-east.js`, `houses-west.js` and `market-houses.js`: colour, windows, oriel, shop names, `face` for the main side. The key is the OSM building id. All other houses get a random but stable style with their real shop names from `data/2027/houses.json`.
 
-All sounds and the four radio stations are generated in the browser (`audio/sound.js`, `audio/radio.js`), only the voices of the figures are prepared files. Traffic finds its lanes from the OSM streets and the free space at start (`traffic/traffic.js`).
+All sounds and the six radio stations are generated in the browser (`src/audio/`, rules and songs in `src/domain/audio/` and `src/content/2027/radio.json`), only the voices of the figures are prepared files. Traffic finds its lanes from the OSM streets and the free space at start (`traffic/traffic.js`).
 
 To rebuild the measured data:
 

@@ -1,22 +1,48 @@
 // Shape of the content files. The build checks every file against its schema, the types are derived from it
+import { buses } from './buses';
+import { controls } from './controls';
+import { credits } from './credits';
+import { football } from './football';
+import { hotspots } from './hotspots';
+import { menus } from './menus';
 import { multergasse } from './multergasse';
 import { mustard } from './mustard';
 import { neumarkt } from './neumarkt';
+import { oldTownShops } from './old-town-shops';
+import { people } from './people';
 import { roadTraffic } from './road-traffic';
 import { roadVehicles } from './road-vehicles';
 import { scooters } from './scooters';
 import { phone } from './phone';
+import { radio } from './radio';
+import { rail } from './rail';
+import { sounds } from './sounds';
+import { start } from './start';
+import { streetHouses } from './houses';
 import { underpasses } from './underpasses';
 import { voices } from './voices';
 
 export const schemas = {
+  'old-town-shops': oldTownShops,
+  buses,
+  controls,
+  credits,
+  football,
+  hotspots,
+  menus,
   multergasse,
   mustard,
   neumarkt,
+  people,
   phone,
+  radio,
+  rail,
+  scooters,
+  sounds,
+  spisergasse: streetHouses,
+  start,
   'road-traffic': roadTraffic,
   'road-vehicles': roadVehicles,
-  scooters,
   underpasses,
   voices,
 };

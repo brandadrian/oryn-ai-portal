@@ -66,8 +66,8 @@ import * as m64 from './people/campus-people.js';
 import * as m65 from './traffic/helicopter.js';
 import * as m66 from './ui/camera.js';
 import * as m67 from './ui/travel.js';
-import * as m68 from './ui/citymap.js';
-import * as m69 from './ui/hotspots.js';
+import * as m68 from './ui/hotspots.js';
+import * as m69 from './ui/citymap.js';
 import * as m70 from './ui/guide.js';
 import * as m71 from './ui/search.js';
 import * as m72 from './ui/info.js';
@@ -78,6 +78,7 @@ import * as m76 from './ui/input.js';
 import * as m77 from './core/quality/quality.js';
 import * as m78 from './core/loop.js';
 import * as m79 from './people/called-people.js';
+import * as m80 from './people/football-training.js';
 
 // The former order of the scripts
 const MODULES = [
@@ -161,6 +162,7 @@ const MODULES = [
   m77,
   m78,
   m79,
+  m80,
 ];
 
 export function setupAll() {

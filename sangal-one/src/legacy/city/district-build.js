@@ -1,6 +1,8 @@
 // SANGAL ONE · Quartiere zeichnen: Boden mit gemalten Strassen, Häuser fern mit Fenstertextur und nah mit dem Fassaden-Baukasten, Bäume, Horizont
 import { loadPicture } from '../../world/rendering/picture-loader';
 import { releaseCanvasAfterUpload } from '../../world/rendering/canvas-memory';
+import { addBatchTo } from '../../world/building-kit/batch-meshes';
+import { CityBatch } from '../../world/building-kit/city-batch';
 import * as T from 'three';
 import { game } from '../core/state.js';
 import { VIEW, districts, tileHeight } from './districts.js';
@@ -12,6 +14,7 @@ import {
   S,
   atan2,
   cos,
+  cube,
   floor,
   grain,
   hypot,
@@ -354,52 +357,16 @@ export function districtStyle(h) {
 }
 // Bauteile (put, quad, tri, box), die fn zeichnet, in einer eigenen Gruppe sammeln statt in der Altstadt
 export function collect(name, fn) {
-  let keep = [game.bins, game.groups, game.batches],
-    group = new T.Group();
+  const former = game.batch;
+  const batch = new CityBatch(cube, name);
+  const group = new T.Group();
   group.matrixAutoUpdate = false;
-  game.bins = new Map();
-  game.groups = new Map();
-  game.batches = new Map();
-  game.kitCell = name;
+  game.batch = batch;
   try {
-    fn(group);
-    for (let [k, list] of game.bins) {
-      let kind = k.split('|')[0],
-        [geo, m] = KIT[kind],
-        o = new T.InstancedMesh(geo, m, list.length / 2),
-        c = new T.Color();
-      for (let n = 0; n < list.length; n += 2) {
-        o.setMatrixAt(n / 2, list[n]);
-        o.setColorAt(n / 2, c.set(list[n + 1]));
-      }
-      o.computeBoundingSphere();
-      o.matrixAutoUpdate = false;
-      o.receiveShadow = true;
-      o.castShadow = kind == 'part';
-      group.add(o);
-    }
-    for (let [geo, list] of game.batches) {
-      let o = new T.InstancedMesh(geo, boxMat, list.length),
-        c = new T.Color();
-      list.forEach(([m, color], n) => {
-        m.elements[13] += game.ground(m.elements[12], m.elements[14]);
-        o.setMatrixAt(n, m);
-        o.setColorAt(n, c.set(color));
-      });
-      o.computeBoundingSphere();
-      o.castShadow = o.receiveShadow = true;
-      group.add(o);
-    }
-    for (let [m, [v, u]] of game.groups) {
-      let g = new T.BufferGeometry();
-      g.setAttribute('position', new T.Float32BufferAttribute(v, 3));
-      g.setAttribute('uv', new T.Float32BufferAttribute(u, 2));
-      g.computeVertexNormals();
-      mesh(g, m, 0, 0, 0, group);
-    }
+    fn(group, batch);
+    addBatchTo(group, batch, { parts: KIT, boxMaterial: boxMat, groundAt: game.ground });
   } finally {
-    [game.bins, game.groups, game.batches] = keep;
-    game.kitCell = '';
+    game.batch = former;
   }
   return group;
 }
@@ -567,7 +534,8 @@ export function buildTile(t) {
   t.floor = groundMesh(t);
   houseMeshes(t);
   plantTile(t);
-  for (let f of landmarksOf.get(t.key) || []) t.group.add(collect(t.key + '/hand', (g) => f(t, g)));
+  for (let f of landmarksOf.get(t.key) || [])
+    t.group.add(collect(t.key + '/hand', (g, batch) => f(t, g, batch)));
   for (let f of tileHooks) f(t, 1);
 }
 export const landmarksOf = new Map();

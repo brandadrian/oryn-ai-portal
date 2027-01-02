@@ -2,7 +2,7 @@
 
 Status: **In progress**. Adrian approved the rebuild with TypeScript on 2 January 2027. Stages 1 to 3 are done and live. It replaces stage 6 of that plan and comes before [plan-004](plan-004-events.md).
 
-Requirements: [NFR-009](../software-requirements-specification.md#nfr-009), [NFR-010](../software-requirements-specification.md#nfr-010), [NFR-011](../software-requirements-specification.md#nfr-011), [NFR-013](../software-requirements-specification.md#nfr-013).
+Requirements: [NFR-009](../software-requirements-specification.md#nfr-009), [NFR-010](../software-requirements-specification.md#nfr-010), [NFR-011](../software-requirements-specification.md#nfr-011), [NFR-013](../software-requirements-specification.md#nfr-013), [NFR-014](../software-requirements-specification.md#nfr-014).
 
 ## Why
 
@@ -81,7 +81,7 @@ The game keeps running after every stage and looks the same. Every stage is its 
 | **3 Modules** (done) | Every script becomes a module with imports and exports, the list in `boot.js` and all globals disappear. Code stays JavaScript | The linter finds no undefined names. Circular imports are only left inside `src/legacy/` and disappear with it |
 | **4 One place as a model** (done) | Station underpass completely in the new form: JSON, types, small functions, tests | It passes all checks and looks the same. Adrian can look at it, the work goes on meanwhile |
 | **5 Domain by domain** | The former scripts become the module of the year 2027 ([ADR 0020](../adr/0020-one-module-per-year.md)). `shared`, `domain`, `world`, `people`, `traffic`, `audio`, `ui` to strict TypeScript, content to JSON. Independent folders in parallel. Glimmer 1.5 converts lists to JSON, the compiler and a script check them | No JavaScript left in `src/`, dependency rules active, also between the years |
-| **6 Finish** | Architecture document, README and preview script updated, old files removed | All checks run with one command |
+| **6 Finish** | Architecture document, README and preview script updated, old files removed. Guides for new things in `docs/guides/` and templates for requirement, decision and plan (see below) | All checks run with one command, Glimmer 1.5 has added something new with the guide alone |
 
 **Tests belong to every part:** whoever converts or builds a part adds its unit tests and, where it can be seen or played, a browser test. Glimmer 1.5 writes similar cases after a pattern, Claude writes the frame and checks that a planted mistake makes the tests fail ([findings](../glimmer-findings.md)).
 
@@ -98,17 +98,32 @@ Every part owns its former scripts and works in its own copy. Fixed between the 
 | Part | Former scripts | New folders | After | State |
 |---|---|---|---|---|
 | Underpass | `city/decks.js` (underpasses) | `domain/levels`, `domain/underpass`, `world/building-kit`, `world/places/underpass` | | Done |
-| Sound | `audio/*` | `audio` | | In progress |
-| Menus and controls | `ui/*` | `ui`, `app` | | In progress |
-| Rail and bus | `traffic/railway*.js`, `bus-*.js` | `domain/transit`, `world/vehicles`, `content/2027` | | In progress |
-| Road traffic | `traffic/vehicles.js`, `traffic.js`, `district-life.js`, `scooters.js` | `domain/traffic`, `world/vehicles` | | In progress |
-| People | `people/*` | `domain/people`, `domain/chase`, `world/people` | | In progress |
-| City kit | `core/*`, `city/*.js`, `old-town/houses.js` | `world/rendering`, `world/building-kit`, `world/city`, `domain/city` | | In progress |
-| Old town, west and market | `old-town/market*.js`, `multergasse.js`, `houses-*.js` | `world/places/old-town` | City kit | Planned |
-| Old town, east and abbey | `old-town/graben.js`, `abbey.js`, `oldtown-details.js` | `world/places/old-town` | City kit | Planned |
-| Places in the valley | `places/station.js`, `neumarkt.js`, `blumenbergplatz.js`, `grabenhalle.js`, `lounge.js`, `centre.js` | `world/places` | City kit | Planned |
-| Places around the city | `places/south.js`, `stadium.js`, `muehlegg.js`, `university.js`, `churches.js`, `places.js`, `hospital.js`, `olma.js`, `espenmoos.js`, `city-park.js` | `world/places` | City kit | Planned |
+| Sound | `audio/*` | `domain/audio`, `audio`, `app/audio` | | Done |
+| Menus and controls | `ui/*` | `ui`, `app` | | Done |
+| Rail and bus | `traffic/railway*.js`, `bus-*.js` | `domain/transit`, `world/vehicles`, `content/2027` | | First half done, rest in progress |
+| Road traffic | `traffic/vehicles.js`, `traffic.js`, `district-life.js`, `scooters.js` | `domain/traffic`, `world/vehicles` | | In the cloud, to compare |
+| People | `people/*` | `domain/people`, `domain/chase`, `world/people` | | First half done, rest in progress |
+| City kit | `core/*`, `city/*.js`, `old-town/houses.js` | `world/rendering`, `world/building-kit`, `world/city`, `domain/city` | | First half done, rest in progress |
+| Old town, west and market | `old-town/market*.js`, `multergasse.js`, `houses-*.js` | `world/places/old-town` | City kit | In the cloud |
+| Old town, east and abbey | `old-town/graben.js`, `abbey.js`, `oldtown-details.js` | `world/places/old-town` | City kit | In the cloud |
+| Places in the valley | `places/station.js`, `neumarkt.js`, `blumenbergplatz.js`, `grabenhalle.js`, `lounge.js`, `centre.js` | `world/places` | City kit | In the cloud |
+| Places around the city | `places/south.js`, `stadium.js`, `muehlegg.js`, `university.js`, `churches.js`, `places.js`, `hospital.js`, `olma.js`, `espenmoos.js`, `city-park.js` | `world/places` | City kit | In the cloud |
 | Start of the game | `setup-all.js`, adapters | `app`, `years/2027` | all | Planned |
+
+### Guides for new things (stage 6)
+
+Adrian and Claude define and prepare, a local model builds. So a finished specification contains everything that is needed to build: the texts word for word, all values, the file, the name of the entry and the expected result of the check. What is not in it is not guessed but asked.
+
+| Guide | Kind of work | Files |
+|---|---|---|
+| Shop, sign | One entry of content | `content/2027/*.json` |
+| Sentence, voice | One entry and one line for the voice | `content/2027/*.json`, `tools/build_voices.py` |
+| Phone contact | One entry, known figure | `content/2027/phone.json` |
+| Stand, hotspot, start place | One entry with a position | `content/2027/*.json` |
+| Vehicle type | One entry, one drawing function after an example | `content/2027/`, `world/vehicles/` |
+| Place | One folder after the model of the underpass | `content/2027/`, `world/places/` |
+
+Each guide fits on one page: which files, one complete example, allowed values, the check. `tools/node.sh npm run check` names file, entry and reason in plain words when something is wrong. At the end Glimmer 1.5 adds one new thing of each of the first four kinds with guide and specification only. The result goes into the [findings](../glimmer-findings.md), what fails improves the guide.
 
 **When to test:** while a part is being converted, compiler, linter, folder rules and build are enough. When it is finished, its requirements are checked once with the tests that belong to it. All browser tests and the check of the public address run before the live version changes. Two copies can be tested at the same time with `GAME_PORT=4176 tools/test.sh …`.
 
@@ -139,3 +154,6 @@ Rough guess: one working day of Claude, including tests. Writing the roughly 860
 | NFR-013 | `tools/test.sh years`: only the files of 2027 are loaded and nothing of another year. `npm run layers` and the linter stop imports between years and questions about the year. The comparison with the scene of 1910 comes with that year | Passed, PC and phone view |
 | NFR-011 | `tools/test.sh memory`: two tours with eight jumps | Phone 576 MB at the start, at most 728 MB (before the correction 1,098 and 1,337 MB). Adrian tested on an iPhone 15 Pro: better |
 | NFR-011 | `tools/test.sh session`: interruption while playing, during a jump and after losing the graphics card | Passed |
+| NFR-014 | Glimmer 1.5 adds a shop, a sentence, a contact and a stand from a finished specification and the guide, without help | Not tested yet, stage 6 |
+| FR-070 | `tools/test.sh football`: both greet, pass to the player, shot with result, both marked as a parody. Unit tests for ball, keeper, passer and aim | Passed on PC and emulated phone. Nobody has played it by hand yet |
+| NFR-009 | Old and new sound rendered and compared sample by sample: walking, driving, all six stations | Largest difference 1.5e-5, in one helper 4.7e-4 for 2 ms |

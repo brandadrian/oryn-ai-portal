@@ -20,6 +20,8 @@ import { people } from './people.js';
 import { hit } from './player.js';
 import { streetPeople } from './street-people.js';
 
+/** What new features need from the former scripts. */
+export let gameWorld;
 export let playerPhone;
 
 const VOICE_RANGE = 40;
@@ -83,7 +85,7 @@ const homes = {
 
 export function setup() {
   const { shapes, plainFace, kit } = streetPeople;
-  const world = {
+  gameWorld = {
     kit: {
       parts: kit.parts,
       body: kit.body,
@@ -122,5 +124,5 @@ export function setup() {
     cameraDistance: (x, z) => hypot(x - C.position.x, z - C.position.z),
   };
   const hasKeyboard = !document.documentElement.classList.contains('touch');
-  playerPhone = new PhoneFeature(content.phone, world, hasKeyboard);
+  playerPhone = new PhoneFeature(content.phone, gameWorld, hasKeyboard);
 }

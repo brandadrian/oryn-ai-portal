@@ -1,3 +1,5 @@
+import type { Mixer } from '../../src/audio/mixer';
+import type { Radio } from '../../src/audio/radio';
 import type { Object3D, PerspectiveCamera, WebGLRenderer } from 'three';
 
 /** Names that the test build puts on window, see src/expose-for-tests.js. Only what the tests use. */
@@ -33,8 +35,22 @@ declare global {
       readonly chaser: { x: number; z: number; state: string } | null;
       readonly stands: readonly { name: string; butcher: string; counter: { x: number; z: number } }[];
     };
+    readonly footballTraining: {
+      readonly isActive: boolean;
+      readonly training: {
+        readonly step: string;
+        readonly tally: Record<'shot' | 'goal' | 'save' | 'miss' | 'passToPlayer', number>;
+        readonly keeper: { place: { x: number; z: number }; dive: object | null; stretch: number };
+        readonly passer: { place: { x: number; z: number } };
+      };
+      readonly frame: { toWorld: (place: { x: number; z: number }) => { x: number; z: number } };
+    };
+    readonly mixer: Mixer;
+    readonly radio: Radio;
+    sayVoice: (id: string, x: number, z: number, range: number) => Promise<number>;
     readonly lastUI: number;
     readonly starting: boolean;
+    readonly archive: HTMLDialogElement;
     beginGame: () => void;
     jumpTo: (x: number, z: number, then?: () => void) => void;
     toggleRide: () => void;

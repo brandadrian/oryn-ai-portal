@@ -1804,6 +1804,63 @@ Sample first: the row of houses on the north side of Marktplatz, from number 24 
 
 Order of work and test results: [plan-032](plan/plan-032-facades.md).
 
+### <a id="proposed-fr-140"></a>FR-140 Real dialect recordings
+
+Status: **Proposed**. Waits for Adrian's confirmation and for the speaker's consent. Nothing is built and no recording is in the repository.
+
+Why: Adrian sent 47 short recordings in St. Gallen dialect on 2 January 2027, and the raw version they were cut from, and asked what can be made of them. Real voices make the city more alive than generated ones.
+
+**What is known:** the assignment below follows **only the file names**. Claude cannot listen to recordings, so the exact wording, the tone and the voice (man, woman, age) are open.
+
+| Measured | Result |
+|---|---|
+| Length | 47 clips of 0.8 to 2.7 s, 65 s together |
+| Format | WAV, 48 kHz, 16 bit, mono, 6.3 MB. As MP3 like the other voices about 0.35 MB |
+| Loudness | -17.8 to -21.6 LUFS, peaks at most -1.3 dB: even, nothing overdriven. `11_hoi_wie_gohts` and `47_jetzt_langets` are the quietest |
+| Edges | At most 0.15 s of silence, every clip starts and ends quietly, none looks cut off |
+| Raw version | 2 minutes. All clips come from it, it holds no further sentence |
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | No recording is pushed before the speaker agrees that the voice is public: in the game and in this public repository, where a file stays in the history even after it is deleted. The consent is noted in [QUELLEN.md](assets/sources/QUELLEN.md) without the speaker's name, unless the speaker wants to be named. The raw version never goes into the repository. | Review before the first push |
+| 2 | The recordings are used as in the table below. A speech bubble shows the sentence exactly as it is spoken. | Unit test that every line has its file, Adrian listens |
+| 3 | [Walti](characters.md#walti) speaks with the real voice only, never mixed with his generated one. Sentences without a recording are dropped for him, except «Sowieso ohni!», which stays as a speech bubble without sound until it is recorded. | Unit test, Adrian listens |
+| 4 | Pipo and Wurst-Trudi keep their voices. The parodies never get this voice. | Unit test of the voices per figure |
+| 5 | All recordings are one voice. Two figures with it never speak within earshot of each other, so passers-by stay silent within 30 m of Walti and of the spectator. Only figures that fit the voice use it. | Unit test |
+| 6 | Passers-by speak only close to the player (8 m), at most once every 40 seconds, and no sentence comes again before the others of its group were used. | Unit test |
+| 7 | An invented spectator stands at the edge of the pitch at Espenmoos ([FR-070](#fr-070)) and comments the shots. He never talks over Barnetta or Zellweger and blocks no way. | Unit test, picture |
+| 8 | The files have the format and the loudness of the other voices, follow the volume settings ([FR-054](#fr-054)) and are loaded only when they are needed. | Unit test, measurement |
+| 9 | Only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)). | Unit test |
+
+| Who | When | Recordings |
+|---|---|---|
+| Walti, Marktplatz | The player comes near | 01, 10 `hets_no_wuerscht` |
+| Walti | The player stays near | 14 `lust_uf_e_worscht`, 19 `nimm_au_eini` |
+| Walti | The player bought a sausage without mustard | 22 `en_guete`, 23 `loh_ders_schmecke` |
+| Passers-by | The player comes near | 02, 07 `hoi_mitenand`, 11 `hoi_wie_gohts`, 18 `sali` |
+| Passers-by | The player walks on | 12 `schoene_tag`, 13 `wieder_vorbii` |
+| Passers-by | The player stands in front of them for a while | 25 `hae_wa_luegsch`, 04, 09 `du_luegsch_gaell`, 30 `jetzt_stuunsch`, 27 `jo_jo` |
+| Passers-by | Horn or near miss ([FR-024](#fr-024)) | 29 `du_bisch_mer_no_eine`, 42 `noed_scho_wieder`, 43 `da_gits_doch_noed`, 44 `so_en_saich`, 45 `also_wuerkli`, 47 `jetzt_langets` |
+| Spectator, Espenmoos | The player starts, or waits long before the shot | 05, 06 `hopp_san_galle`, 34 `jetzt_aber_los`, 35 `chom_chom` |
+| Spectator | Goal | 36 `goal`, 37 `sensationell`, 38 `unglaublich`, 39 `so_mue_da_sii`, 33 `jo_genau_so`, 26 `anders_erwartet`, 28 `noed_denkt` |
+| Spectator | Miss, post or save | 46 `knapp_gsi`, 40 `no_ainisch`, 31 `schneller_sii` |
+| Later: sellers at OLMA and on match day ([FR-063](#fr-063), [FR-064](#proposed-fr-064)) | With these events | 03, 08 `woetsch_e_worscht`, 20 `frisch_vom_grill`, 21 `doerfs_meh_sii`, 24 `chunsch_wieder` |
+| Not used yet, the meaning is unclear | | 15 `alli_gaesse`, 16 `wie_du_das_machsch`, 17 `funktioniert_gliich`, 32 `mit_senf`, 41 `mer_schaffed_da` |
+
+Changes to other requirements, only once this one is confirmed: [FR-059](#fr-059) and [FR-102](#proposed-fr-102) point 6 ask for generated voices, and [FR-067](#fr-067) excludes recordings at events. All three then allow recordings whose speaker agreed. Real chants and recordings from others stay excluded.
+
+The market crier and the chestnut seller of [FR-137](#proposed-fr-137) stay postponed, no file name fits them.
+
+**Open questions for Adrian**
+
+| # | Question | Proposal |
+|---:|---|---|
+| 1 | Whose voice is it, and does this person agree that it is public in the game and in the repository? | Nothing is pushed before the yes |
+| 2 | Does Walti get the real voice, while Pipo and Trudi keep theirs? | Yes |
+| 3 | What exactly is said in 15, 16, 17, 32 and 41, and who should say it? | Leave them out at first |
+
+Order of work: after previews 5 and 6. The plan follows after the confirmation.
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |

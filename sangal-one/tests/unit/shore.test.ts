@@ -5,6 +5,7 @@ import { signedAreaOf, type Ring } from '../../src/domain/city/ring';
 import { bendShore } from '../../src/domain/city/water';
 import { createRandomFor } from '../../src/shared/random';
 import { MeshLambertMaterial } from 'three';
+import { createBark } from '../../src/world/city/bark';
 import { createShorePlants, createShoreTrees, crownRadiusOf } from '../../src/world/nature/shore-trees';
 
 const SQUARE: Ring = [
@@ -59,10 +60,15 @@ describe('plants at the shore', () => {
     const kinds = Object.values(content.treeKinds);
     const trees = kinds.map((kind, i) => ({ x: i * 9, z: 0, ground: 100, height: 20, radius: 5.5, kind }));
     const random = createRandomFor(1);
-    const plants = createShorePlants(new MeshLambertMaterial(), 200, random);
+    const plants = createShorePlants(
+      { leaves: new MeshLambertMaterial(), bark: createBark({ value: 1 }) },
+      200,
+      random,
+    );
     const meshes = createShoreTrees(trees, plants, random);
     expect(meshes).toHaveLength(3);
-    expect(meshes.at(-1)?.count).toBe(trees.length);
+    // The bush has no trunk
+    expect(meshes.at(-1)?.count).toBe(trees.length - 1);
     expect(createShoreTrees([], plants, random)).toHaveLength(0);
     // The leaf material counts six corners for each card
     for (const crown of Object.values(plants.crowns))

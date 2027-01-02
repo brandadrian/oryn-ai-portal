@@ -7,7 +7,7 @@ const corner = [
   { x: 20, z: 0 },
   { x: 20, z: 20 },
 ];
-const flat = { heightAt: () => 0, isLeftOut: () => false };
+const flat = { heightAt: () => 0, isLeftOut: () => false, isCovered: () => false };
 const street = (line: StreetWay['line'], kind = 'residential'): StreetWay => ({
   kind,
   isOneWay: false,
@@ -103,5 +103,18 @@ describe('streets of the old town', () => {
     const stones = cornersOf(kerb);
     expect(stones.some(([x, z]) => x < 10 && Math.abs(z - 3) < 0.01)).toBe(true);
     expect(stones.filter(([x, z]) => Math.abs(x - 20) < 3.9 && Math.abs(z) < 19)).toEqual([]);
+  });
+});
+
+describe('streets and painted squares', () => {
+  it('ends at a square that is painted over it', () => {
+    const along = street([
+      { x: 0, z: 0 },
+      { x: 40, z: 0 },
+    ]);
+    const strips = buildStreetStrips([along], { ...flat, isCovered: (x) => x > 20.3 });
+    const ends = [...strips.values()].flatMap(cornersOf).map(([x]) => x);
+    expect(Math.max(...ends)).toBeGreaterThan(20.2);
+    expect(Math.max(...ends)).toBeLessThan(20.31);
   });
 });

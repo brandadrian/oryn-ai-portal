@@ -17,3 +17,5 @@ Where the measured outline of a pond is too simple, `bentShores` in `waters.json
 Grass and flowers of the meadows are set for the whole city in `src/content/2027/grass.json`.
 
 Ducks are the only animal so far; another animal needs a figure in `src/world/nature/`.
+
+Diving boards, walls and decks in the water, ropes with floats, slides and playgrounds are entries under `ponds` in `src/content/2027/south.json`.

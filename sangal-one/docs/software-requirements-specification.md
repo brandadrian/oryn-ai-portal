@@ -178,6 +178,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-127"></a>FR-127 | Simple touch controls | On a phone the joystick, at most three buttons and one menu button are enough, and nothing covers the figure. Checks: [detail](#proposed-fr-127). | Should | S-01 | UC-01 to UC-07 |
 | <a id="fr-130"></a>FR-130 | Station as in reality | In 2027 the platforms, the Bahnhofplatz and the buildings around the station look close to the real ones, also from a few metres away. Checks: [detail](#proposed-fr-130). | Should | S-01 | UC-01 |
 | <a id="fr-131"></a>FR-131 | Hotspots as in reality | In 2027 the best known places of the city centre get the details that make them recognisable from nearby. Checks: [detail](#proposed-fr-131). | Should | S-01 | UC-01 |
+| <a id="fr-139"></a>FR-139 | Oberstrasse in detail | In 2027 the Oberstrasse between Teufener Strasse and the railway bridge at Güterbahnhofstrasse looks close to the real street, also from a few metres away. Checks: [detail](#proposed-fr-139). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -1555,6 +1556,44 @@ Sample first: Wirtschaft zur alten Post, because its side to the street is known
 | # | Question | Proposal |
 | 1 | Schwanen is closed in reality. Show it open with guests? | Yes |
 | 2 | On which side of the house is the garden of Schwanen? No plan or free photo was found that shows it. A newspaper places the house [at Gallusplatz](https://www.businessclassost.ch/article/228156-wqlbmhch). | On the side of Gallusplatz. Built like this, still an assumption |
+
+### <a id="proposed-fr-139"></a>FR-139 Oberstrasse in detail
+
+Status: **Proposed** on 2 January 2027, waits for confirmation. Order of work will be in plan-037. Only 2027 ([NFR-013](#nfr-013)).
+
+Section: from the junction with Teufener Strasse to the railway bridge over the Oberstrasse at Güterbahnhofstrasse and Grünhaldenstrasse. In the map data of the game it is the only bridge that crosses the Oberstrasse. About 900 m, with 72 buildings within 30 m of the street, 33 of them within 12 m.
+
+What is there today: generated facades, grey uneven areas beside the street where forecourts, walls or gardens should be, house entrances without a path or steps, and a strip of grass between kerb and pavement that has to be checked against the aerial photo.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Every house facing the street has its real number of floors, window axes, roof shape, colour, balconies and oriels, as far as a photo or the survey data shows them. | List of the houses with their source, picture next to the photo |
+| 2 | Every entrance on the street side is at its real place and can be reached: with a path, steps, landing and railing where they exist. | Walk to each entrance, list |
+| 3 | The grey uneven areas are gone. Forecourts, retaining walls, gardens, hedges, fences and parking spaces are where the aerial photo shows them. | Aerial photo next to the view from above |
+| 4 | Pavements, kerbs, lowered kerbs, traffic islands and strips of grass have their real position and width. The strip of grass between kerb and pavement stays only where it exists. | Aerial photo next to the view from above |
+| 5 | Road markings as in reality: centre and edge lines, cycle lanes, pedestrian crossings, stop lines and bus stops. | Aerial photo next to the view from above |
+| 6 | The bus stops Geltenwilenstrasse and Ruckhalde have platform edge, shelter or bench and sign as in reality. Lines 7 and 8 stop there as before. | Picture, ride with line 7 |
+| 7 | Overhead wires with masts and holders, street lamps, traffic lights and signs stand where they exist. If a source is missing, the part is left out and listed as open. | List with sources, picture |
+| 8 | Trees on the street stand at their real places, with a crown that fits their height. | Aerial photo next to the view from above |
+| 9 | The railway bridge has its real abutments, girder, railing and clearance. Buses pass below it, trains above it. | Picture from both sides, drive through |
+| 10 | No names of residents, no door bell labels and no real number plates. Names of shops and restaurants are allowed ([ADR-0015](adr/0015-real-names-of-shops-and-brands.md)). | Review |
+| 11 | Photos from the web are only looked at. The repository holds only free (CC0, CC BY with credit) or own pictures. | Review of the sources list |
+| 12 | People walk on pavements and crossings, not on the street. | Watch for 2 minutes |
+| 13 | The phone gets no new textures. Limits: 850 MB memory and 1200 draw calls on the phone, 1800 on PC, 1.8 million triangles on the phone, 3.5 million on PC. | `tools/test.sh speed` and `memory` before and after |
+
+Sample first: one short piece of the street with everything above, shown as a picture before and after. The rest follows after it is approved.
+
+Not part of this: leaves, grass and ground of the whole city ([FR-104](#proposed-fr-104), [FR-106](#proposed-fr-106)), facades of the other streets (FR-134), vehicles ([FR-087](#proposed-fr-087)), interiors ([FR-118](#proposed-fr-118)) and the side streets beyond the first house.
+
+#### Open questions for FR-139
+
+| # | Question | Proposal |
+|---:|---|---|
+| 1 | Is the railway bridge at Güterbahnhofstrasse the right end? | Yes, it is the only bridge over the street in the map data |
+| 2 | Which piece is the sample? | From Teufener Strasse to Geltenwilenstrasse, about 200 m |
+| 3 | Are there own photos of the facades? Free photos of this street have not been searched for yet. | A few phone photos from the pavement. Without them, details that no source shows stay simple and are listed |
+
+Sources: [swisstopo SWISSIMAGE](https://www.swisstopo.admin.ch/de/orthobilder-swissimage-10-cm), OpenStreetMap and the survey data already in the game. Aerial photo and street photos are compared before building and listed in the plan.
 
 ## Assumptions and open issues
 

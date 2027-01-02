@@ -1,16 +1,10 @@
-<<<<<<< HEAD
-import { centre } from './centre';
-import { football } from './football';
-import { grabenhalle } from './grabenhalle';
-import { radio } from './radio';
-import { sounds } from './sounds';
-=======
->>>>>>> origin/plan-005-code-structure
 // Shape of the content files. The build checks every file against its schema, the types are derived from it
 import { buses } from './buses';
+import { centre } from './centre';
 import { controls } from './controls';
 import { credits } from './credits';
 import { football } from './football';
+import { grabenhalle } from './grabenhalle';
 import { hotspots } from './hotspots';
 import { menus } from './menus';
 import { multergasse } from './multergasse';
@@ -32,21 +26,17 @@ import { underpasses } from './underpasses';
 import { voices } from './voices';
 
 export const schemas = {
-<<<<<<< HEAD
-  centre,
-  football,
-  grabenhalle,
-=======
   'old-town-shops': oldTownShops,
   'road-traffic': roadTraffic,
   'road-vehicles': roadVehicles,
   buses,
+  centre,
   controls,
   credits,
   football,
+  grabenhalle,
   hotspots,
   menus,
->>>>>>> origin/plan-005-code-structure
   multergasse,
   mustard,
   neumarkt,

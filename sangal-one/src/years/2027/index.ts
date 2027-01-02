@@ -30,19 +30,15 @@ export const year: CityYear = {
   dataFolder: 'data/2027/',
   // The build checks every file against its schema, which is stricter than the types of the JSON import
   content: {
-<<<<<<< HEAD
-    centre,
-    football,
-    grabenhalle,
-=======
     controls,
     credits,
     hotspots,
     menus,
     start,
+    centre,
     football,
+    grabenhalle,
     buses,
->>>>>>> origin/plan-005-code-structure
     multergasse,
     mustard,
     neumarkt,

@@ -33,6 +33,8 @@ Files are below `src/js/events/`.
 
 One stall and a few figures of the first event, before the event and the others are built. Adrian confirms the look in the preview ([rule](README.md#sample-first)).
 
+**Olma:** its sample is one bratwurst stall with five visitors between the halls (4B1). The layout and the facts are in [olma.md](../assets/sources/olma.md).
+
 ## Stages
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
@@ -41,7 +43,9 @@ One stall and a few figures of the first event, before the event and the others 
 | [FR-060](../software-requirements-specification.md#fr-060), [FR-061](../software-requirements-specification.md#fr-061) | **2** `events.js`: choose, load and remove an event | Opus | Menu texts | Planned |
 | [FR-062](../software-requirements-specification.md#fr-062) | **3** `crowds.js`: many simple figures on paths and in circles | Opus: speed | Figures per path from an exact description | Planned |
 | [FR-063](../software-requirements-specification.md#fr-063), [FR-067](../software-requirements-specification.md#fr-067) | **4A** `match-day.js` | Opus: stadium, chants | Lines, positions of stands | Planned |
-| [FR-064](../software-requirements-specification.md#fr-064), [FR-067](../software-requirements-specification.md#fr-067) | **4B** `olma.js` | Opus: animals, rides, piglet race | Names of stalls, positions | Planned |
+| [FR-064](../software-requirements-specification.md#proposed-fr-064), [FR-045](../software-requirements-specification.md#fr-045) | **4B1** Olma sample: one bratwurst stall with seller and five visitors between the halls | Opus | Lines of the seller | Planned |
+| [FR-064](../software-requirements-specification.md#proposed-fr-064) | **4B2** Arena, halls, stalls, fun fair, visitors, parade | Opus: arena, halls, rides | Names of stalls, positions | Planned |
+| [FR-077](../software-requirements-specification.md#proposed-fr-077), [FR-067](../software-requirements-specification.md#fr-067) | **4B3** Animals, pig race, sounds | Opus: race, animals | Names of piglets, lines of the announcer | Planned |
 | [FR-065](../software-requirements-specification.md#fr-065), [FR-067](../software-requirements-specification.md#fr-067) | **4C** `kinderfest.js` | Opus: parade | Order of the parade | Planned |
 | [FR-066](../software-requirements-specification.md#fr-066), [FR-067](../software-requirements-specification.md#fr-067) | **4D** `aufgetischt.js` | Opus: performers | Lines, positions of the circles | Planned |
 | [FR-083](../software-requirements-specification.md#fr-083), [FR-067](../software-requirements-specification.md#fr-067) | **4E** `openair.js`: stage, tents, food stands, crowd, muddy paths | Opus: place, music, crowd | Names of invented bands, lines, positions of the tents | Planned |
@@ -55,7 +59,8 @@ One stall and a few figures of the first event, before the event and the others 
 | FR-61 | Start and end each event, compare number of objects, memory and frame rate with a normal day | Not tested yet |
 | FR-62 | Walk through the crowd, drive a bus towards it | Not tested yet |
 | FR-63 | Walk with the fans from Bahnhof Winkeln to the stadium | Not tested yet |
-| FR-64 | Walk over the grounds, watch a piglet race | Not tested yet |
+| FR-64 | Checks 1 to 12 of the [detail](../software-requirements-specification.md#proposed-fr-064) | Not tested yet |
+| FR-77 | Checks 1 to 7 of the [detail](../software-requirements-specification.md#proposed-fr-077) | Not tested yet |
 | FR-65 | Watch the whole parade pass | Not tested yet |
 | FR-66 | Visit each circle | Not tested yet |
 | FR-83 | Walk from the entrance to the stage and through the tents, check all names and signs for real bands and logos | Not tested yet |

@@ -35,15 +35,27 @@ export function engineBands(speed: number, topSpeed: number): EngineBands {
   return { idle: 1 - moving, slow: moving * (1 - quick), fast: moving * quick, rate: 0.85 + share * 0.35 };
 }
 
-/** How many people make the murmur as loud as it gets */
-const FULL_CROWD = 4;
-export const MURMUR_RANGE = 14;
+/** This many people close by make the murmur as loud as it gets */
+const FULL_CROWD = 15;
+export const MURMUR_RANGE = 20;
 
-/** Murmur grows with the number and closeness of figures, without figures there is none. */
+/** Murmur grows with the number of figures, without figures there is none. Within half the range each counts fully. */
 export const murmurLevel = (listener: Point, people: Iterable<Point>): number => {
-  let sum = 0;
-  for (const person of people) sum += nearness(distanceBetween(person, listener), MURMUR_RANGE);
-  return Math.min(1, sum / FULL_CROWD);
+  let count = 0;
+  for (const person of people)
+    count += Math.min(1, Math.max(0, 2 * (1 - distanceBetween(person, listener) / MURMUR_RANGE)));
+  // The root makes a few people audible, many are still louder
+  return Math.min(1, Math.sqrt(count / FULL_CROWD));
+};
+
+const STEPS_RANGE = 15;
+const STEPS_FROM = 5;
+
+/** Seconds until the next step of a crowd, shorter with more walkers; null if there are too few. */
+export const crowdStepPause = (listener: Point, walkers: Iterable<Point>): number | null => {
+  let count = 0;
+  for (const walker of walkers) if (distanceBetween(walker, listener) < STEPS_RANGE) count++;
+  return count < STEPS_FROM ? null : Math.max(0.12, 1.6 / count);
 };
 
 export type Ground = 'paving' | 'gravel' | 'grass';

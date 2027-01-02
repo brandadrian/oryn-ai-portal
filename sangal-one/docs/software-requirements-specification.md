@@ -881,7 +881,7 @@ The game is always a summer day, so no switch for season or time of day is neede
 
 #### <a id="proposed-fr-108-lively"></a>FR-108 addition: lively places
 
-Status: **Proposed**. Nothing of it is built.
+Status: **Confirmed** by Adrian on 2 January 2027. Built, checked by unit tests, not heard yet.
 
 Why: Adrian asked on 2 January 2027: «generell etwas lebendiger auch mit sound von sprechenden oder laufenden menschen wenn es viele hat», «und vor bars sind leute am reden und gläser klirren», «z.B am marktplatz oder süd bar seeger etc».
 

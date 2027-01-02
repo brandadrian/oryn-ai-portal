@@ -6,6 +6,7 @@ import {
   engineBands,
   loopPart,
   murmurLevel,
+  crowdStepPause,
   placeLevel,
   toDrop,
 } from '../../src/domain/audio/ambience';
@@ -77,6 +78,7 @@ describe('murmur and organ (FR-108)', () => {
     expect(one).toBeGreaterThan(0);
     expect(murmurLevel(me, Array(3).fill({ x: 2, z: 0 }))).toBeGreaterThan(one);
     expect(murmurLevel(me, Array(30).fill({ x: 1, z: 0 }))).toBe(1);
+    expect(murmurLevel(me, Array(15).fill({ x: 9, z: 0 }))).toBe(1);
   });
 
   it('is clearly heard when walking past St. Laurenzen, not far away (FR-108)', () => {
@@ -84,6 +86,14 @@ describe('murmur and organ (FR-108)', () => {
     expect(organLevel(organ, { x: -2, z: 8 }).level).toBe(1);
     expect(organLevel(organ, { x: 17, z: -22 }).level).toBeGreaterThan(0.4);
     expect(organLevel(organ, { x: 100, z: -2 }).level).toBe(0);
+  });
+
+  it('has steps only with 5 walkers or more, faster with more (FR-108)', () => {
+    const me = { x: 0, z: 0 };
+    expect(crowdStepPause(me, Array(4).fill(me))).toBeNull();
+    expect(crowdStepPause(me, Array(9).fill({ x: 30, z: 0 }))).toBeNull();
+    const five = crowdStepPause(me, Array(5).fill(me)) ?? 0;
+    expect(five).toBeGreaterThan(crowdStepPause(me, Array(10).fill(me)) ?? 0);
   });
 
   it('plays the organ piece within the range of a keyboard (FR-108)', () => {

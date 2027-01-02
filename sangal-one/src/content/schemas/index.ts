@@ -9,14 +9,17 @@ import { churches } from './churches';
 import { controls } from './controls';
 import { credits } from './credits';
 import { daylight } from './daylight';
+import { dreiweieren } from './dreiweieren';
 import { espenmoos } from './espenmoos';
 import { football } from './football';
 import { graben } from './graben';
 import { grabenhalle } from './grabenhalle';
 import { hotspots } from './hotspots';
 import { landmarks } from './landmarks';
+import { loading } from './loading';
 import { lounge } from './lounge';
 import { menus } from './menus';
+import { missions } from './missions';
 import { models } from './models';
 import { muehlegg } from './muehlegg';
 import { multergasse } from './multergasse';
@@ -70,14 +73,17 @@ export const schemas = {
   controls,
   credits,
   daylight,
+  dreiweieren,
   espenmoos,
   football,
   graben,
   grabenhalle,
   hotspots,
   landmarks,
+  loading,
   lounge,
   menus,
+  missions,
   models,
   muehlegg,
   multergasse,

@@ -40,7 +40,7 @@ Each year is its own module ([ADR 0020](adr/0020-one-module-per-year.md), [NFR-0
 | [Ueli](#ueli) | Player character | Everywhere | FR-049 |
 | [Pipo](#pipo) | Rega spotter, phone contact | Marktplatz, station, Kantonsspital | FR-052, FR-069, FR-075, FR-080 |
 | [Wurst-Trudi](#wurst-trudi) | Bratwurst seller, phone contact | Stands at station and Marktplatz | FR-068, FR-069 |
-| [Walti](#walti) | Regular at the sausage stand, proposed | Marktplatz | FR-102 |
+| [Walti](#walti) | Regular at the sausage stand | Marktplatz | FR-102 |
 | [Köbi](#koebi) | Street musician | Bärenplatz | FR-113 |
 | [Mirko](#mirko) | Street musician | Marktplatz, Vadian | FR-123 |
 | [The man with the «Stutz»](#the-man-with-the-stutz) | Passer-by | City centre | FR-053 |
@@ -242,7 +242,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 ## Walti
 
-**Role:** **Proposed**, not in the game yet. An invented regular at Wurst-Trudi's stand who is always hungry.
+**Role:** An invented regular at Wurst-Trudi's stand who is always hungry.
 
 **Looks**
 - About 1.72 m, round, with a comfortable belly.
@@ -262,7 +262,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 | The player comes near, once per visit | Asks «Hets no Würst?», Trudi answers ([FR-102](software-requirements-specification.md#proposed-fr-102)). |
 | The player stays near | Now and then says another line and rubs his hands. |
 
-**Voice and way of speaking:** a warm, rather deep male voice, slow and contented. Own synthesised voice.
+**Voice and way of speaking:** a warm, rather deep male voice, slow and contented. **Open:** own synthesised voice, not recorded yet.
 
 **Typical lines:** «Hets no Würst?», «Sowieso ohni!», «Mmh, das schmöckt bis an Bahnhof!», «Nume no eini. Oder zwei.», «Uf e gueti Wurst wart i au füf Minute.»
 
@@ -274,7 +274,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** is the butt of a joke about his body or his appetite, orders mustard, is pushy, follows the player.
 
-**Requirements:** [FR-102](software-requirements-specification.md#fr-102).
+**Requirements:** [FR-102](software-requirements-specification.md#fr-102). Built in `src/domain/people/hungry-guest.ts` and `src/world/people/hungry-guest.ts`, content in `src/content/2027/mustard.json`.
 
 ## <a id="koebi"></a>Köbi
 

@@ -43,5 +43,7 @@ export default tseslint.config(
     },
   },
   { files: ['**/*.cjs', 'tests/browser/*.mjs'], languageOptions: { globals: globals.node } },
+  // Runs in Node and hands functions to the page
+  { files: ['tools/*.mjs'], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
   prettier,
 );

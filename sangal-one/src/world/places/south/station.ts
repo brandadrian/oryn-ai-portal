@@ -24,7 +24,7 @@ export interface Station {
   signs: SouthContent['signs'];
 }
 
-/** Base, floor, the room with the stairs and the waiting car */
+/** Base, floor, the room with the stairs. The car of the funicular moves, see muehlegg/ride/ */
 function drawInside({ site, F }: Station): void {
   const { rough, brick } = site.materials;
   F.box([8, atY - 0.55, -2.6], [27, 1.1, 7.5], 0x8a8780);
@@ -48,9 +48,6 @@ function drawInside({ site, F }: Station): void {
       5,
     );
   F.box([2.3, atY + 1.9, -5.4], [3.4, 3.8, 0.2], 0x131516);
-  F.box([2.3, atY + 1.2, -4.9], [2.2, 2, 0.8], 0xd8401f);
-  F.box([2.3, atY + 1.5, -4.45], [1.9, 1.1, 0.06], 0x26343a);
-  F.box([2.3, atY + 2.35, -4.9], [2.3, 0.3, 0.9], 0x555b5e);
   for (let i = 0; i < 7; i++) F.box([5.6, atY + 0.1 + i * 0.2, -3 - i * 0.3], [1.8, 0.2, 0.32], 0xa5a196);
   for (let i = 0; i < 3; i++) F.box([1.2 + i * 2.2, atY + 3.5, -2.4], [1.3, 0.05, 0.16], 0xfff3d0);
 }

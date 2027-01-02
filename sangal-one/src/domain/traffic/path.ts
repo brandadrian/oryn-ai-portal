@@ -160,3 +160,53 @@ export function enterTraffic(vehicle: TrafficVehicle, open: boolean, world: Traf
   }
   return false;
 }
+
+/** What a chosen place must fulfil. The lowest value wins, `keep` is called for the winner */
+export interface PlaceWish {
+  /** Farthest from the player in metres */
+  reach: number;
+  score: (x: number, z: number, heading: number) => { value: number; keep: () => void } | null;
+  /** Before the path ahead is planned, for example to set the line */
+  onPlace: () => void;
+}
+
+/** A place in the middle of a lane, hidden and free */
+function lanePlace(vehicle: TrafficVehicle, world: TrafficWorld, seg: Segment, reach: number) {
+  const along = vehicle.type;
+  if (!seg.lane || !(seg.ok & along.bit) || seg.len < along.hl * 2 + 6) return null;
+  const dist = seg.len / 2;
+  const share = pointOnPath([seg], dist + along.wb / 2);
+  const other = pointOnPath([seg], dist - along.wb / 2);
+  const x = (share.x + other.x) / 2;
+  const z = (share.z + other.z) / 2;
+  const away = Math.hypot(x - world.player.x, z - world.player.z);
+  if (away < world.ring[0] || away > reach) return null;
+  const heading = Math.atan2(share.x - other.x, -(share.z - other.z));
+  const isTaken = world.fleet.some(
+    (car) => car !== vehicle && Math.hypot(car.x - x, car.z - z) < 9 + along.hl + car.type.hl,
+  );
+  return isTaken || isCarSeen(world.isSeen, x, z, heading, along.hl)
+    ? null
+    : { s: seg, d: dist, x, z, a: heading };
+}
+
+/** Puts a vehicle on the best lane for a wish; false if there is none */
+export function placeOnLane(vehicle: TrafficVehicle, world: TrafficWorld, wish: PlaceWish): boolean {
+  let best: { place: NonNullable<ReturnType<typeof lanePlace>>; value: number; keep: () => void } | null =
+    null;
+  for (const seg of world.segs) {
+    const place = lanePlace(vehicle, world, seg, wish.reach);
+    const score = place && wish.score(place.x, place.z, place.a);
+    if (place && score && (!best || score.value < best.value)) best = { place, ...score };
+  }
+  if (!best) return false;
+  const { place } = best;
+  best.keep();
+  releaseTraffic(vehicle);
+  vehicle.ai = newAi([place.s], place.d, 1);
+  vehicle.v = Math.min(4, place.s.lim);
+  Object.assign(vehicle, { x: place.x, z: place.z, a: place.a, left: 0 });
+  wish.onPlace();
+  extendPath(vehicle, world);
+  return true;
+}

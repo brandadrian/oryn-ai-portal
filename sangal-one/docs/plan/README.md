@@ -9,14 +9,18 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-003](plan-003-city-details.md) | More detail in the city, scooters, quality levels, folder structure | In progress |
 | [plan-004](plan-004-events.md) | Events: match day, OLMA, Kinderfest, Aufgetischt, OpenAir | Planned |
 | [plan-005](plan-005-code-structure.md) | Modules, TypeScript, clear folders and dependency rules | In progress, stages 1 to 5 done and live |
-| [plan-006](plan-006-missions.md) | Missions on the phone, first the management seminar at the university | Draft, waits for Adrian's approval |
+| [plan-006](plan-006-missions.md) | Missions on the phone | Training at Espenmoos built, the others are a draft |
 | [plan-007](plan-007-hsg-audimax.md) | HSG as real as possible: hall, foyer and Audimax, mission «Management-Seminar» there | Confirmed, starts after plan-010 and plan-009 |
 | [plan-008](plan-008-passages.md) | Walk through the passages of the old town and the abbey district | Confirmed, starts after plan-007 |
 | [plan-009](plan-009-vehicles.md) | Buses and trains as in reality | Confirmed, starts with the MAN bus after the sample square of plan-010 |
 | [plan-010](plan-010-models-and-pictures.md) | Nicer buses, people and details with pictures and models | Confirmed, starts after the conversion, the training, the phone and the faster load |
 | [plan-011](plan-011-ambient-sounds.md) | Natural ambient sounds from recordings | Confirmed, starts after the conversion and once the recordings are there |
+| [plan-016](plan-016-grabenhalle.md) | Grabenhalle alive outside | Sample built, Adrian looks at it |
 | [plan-012](plan-012-frame-rate.md) | Limit and show the pictures per second | Done, Adrian tries it on a real screen |
 | [plan-013](plan-013-street-musician.md) | Street musician at Bärenplatz | Built, waits for Adrian to see and hear it |
+| [plan-015](plan-015-muehleggbahn.md) | Ride the Mühleggbahn to St. Georgen | Sample built, waits for the look |
+| [plan-014](plan-014-logo.md) | Logo of the game | Implemented, look in the running game open |
+| [plan-017](plan-017-displays.md) | Departure boards, one style for the screen, posters | In progress |
 
 **Order of work** (Adrian, 2 January 2027): plan-005, then the training at Espenmoos ([FR-070](../software-requirements-specification.md#proposed-fr-070), [FR-082](../software-requirements-specification.md#proposed-fr-082)), the phone at the bottom right and the faster first load ([FR-095](../software-requirements-specification.md#proposed-fr-095)), then light and people with the Marktplatz as the sample, buses and trains, and after that the HSG.
 

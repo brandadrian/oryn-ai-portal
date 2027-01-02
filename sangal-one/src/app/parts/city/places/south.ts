@@ -49,7 +49,7 @@ function addLandmarks(): void {
 
 export function setup(): void {
   const city = { water, quarterHouses: parts.districtBuild.QUARTER_HOUSES, randomFor: createRandomFor };
-  south = new South(parts.placeTools.placeTools(), city, content.south);
+  south = new South(parts.placeTools.placeTools(), city, content.south, content.dreiweieren.kiosk);
   south.changeHouses();
   addHooks();
   addLandmarks();

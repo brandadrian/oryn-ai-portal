@@ -9,14 +9,18 @@ const FOLDER = 'src/content';
 const PUBLIC = 'public';
 
 /** Every shape and picture that models.json names has to be there, and every look needs a known shape. */
-function findMissingModels(file: string, { models, looks }: ModelsContent): string[] {
+function findMissingModels(file: string, { models, looks, people }: ModelsContent): string[] {
   const missing = [...models.map(({ file: shape }) => shape), ...looks.map(({ picture }) => picture)]
     .filter((path) => !existsSync(join(PUBLIC, path)))
     .map((path) => `${file}: ${path} is not in ${PUBLIC}/`);
   const unknown = looks
     .filter(({ model }) => !models.some(({ id }) => id === model))
     .map(({ id, model }) => `${file}: look ${id} names the unknown model ${model}`);
-  return [...missing, ...unknown];
+  const unnamed = Object.values(people?.looks ?? {})
+    .flat()
+    .filter((wanted) => !looks.some(({ id }) => id === wanted))
+    .map((wanted) => `${file}: people names the unknown look ${wanted}`);
+  return [...missing, ...unknown, ...unnamed];
 }
 
 /**

@@ -1,5 +1,5 @@
 import type { SoundsContent } from '../content/schemas/sounds';
-import { playBump, playDoor, playFootstep, playHorn } from '../domain/audio/effects';
+import { HORN_BLASTS, playBump, playDoor, playFootstep, playHorn } from '../domain/audio/effects';
 import { forVehicle, type VehicleSound } from '../domain/audio/engine-sound';
 import { nearness } from '../domain/audio/loudness';
 import { distanceBetween, type Point } from '../shared/geometry';
@@ -42,7 +42,8 @@ export class GameSounds {
       return;
     }
     const near = isOwn ? 'own' : nearness(distanceBetween(place, this.#world.listener()), HORN_RANGE);
-    playHorn(studio.effects, forVehicle(this.#content.horns, vehicle.kind), studio.now, near);
+    const chord = forVehicle(this.#content.horns, vehicle.kind);
+    playHorn(studio.effects, chord, studio.now, near, forVehicle(HORN_BLASTS, vehicle.kind));
   }
 
   door(): void {

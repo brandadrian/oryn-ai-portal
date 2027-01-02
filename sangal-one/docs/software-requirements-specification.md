@@ -942,7 +942,7 @@ Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow
 
 ### <a id="proposed-fr-121"></a>FR-121 Buses and cars honk
 
-Status: **Proposed**. Nothing is built.
+Status: **Confirmed** by Adrian on 2 January 2027. Built, checked by unit tests, not heard yet.
 
 Why: Adrian asked on 2 January 2027: «achja busse und autos hupen wenn man davor steht».
 
@@ -951,7 +951,7 @@ Today (read in the code, not tried): a bus or car in traffic stops before the pl
 | # | Requirement | Checked by |
 |---:|---|---|
 | 1 | A bus or car that stands because the player or their vehicle is less than 4 m in front of it honks after 2 s. | Unit test |
-| 2 | While the player stays there, it honks again every 4 to 6 s. | Unit test |
+| 2 | While the player stays there, it honks again every 4 to 6 s. Where there is room, it drives around after 3.5 s instead. | Unit test |
 | 3 | A car honks twice, short. A bus honks once, long (1 s) and low. The van sounds between them. | Unit test, Adrian listens |
 | 4 | The horn is clearly heard over the city, comes from the place of the vehicle and follows the volume «city». | Adrian listens |
 | 5 | No honking at a normal halt at a bus stop when nobody stands in front. | Unit test |

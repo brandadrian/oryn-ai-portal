@@ -10,6 +10,8 @@ import type { CentreContent } from '../content/schemas/centre';
 import type { FootballContent } from '../content/schemas/football';
 import type { GrabenhalleContent } from '../content/schemas/grabenhalle';
 import type { LoungeContent } from '../content/schemas/lounge';
+import type { BridgesContent } from '../content/schemas/bridges';
+import type { OldTownFurnitureContent } from '../content/schemas/old-town-furniture';
 import type { MultergasseContent } from '../content/schemas/multergasse';
 import type { TalkContent } from '../content/schemas/talk';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
@@ -26,6 +28,7 @@ import type { BusesContent } from '../content/schemas/buses';
 import type { RoadTrafficContent } from '../content/schemas/road-traffic';
 import type { RoadVehiclesContent } from '../content/schemas/road-vehicles';
 import type { ScootersContent } from '../content/schemas/scooters';
+import type { WatersContent } from '../content/schemas/waters';
 
 /**
  * Everything that makes up one year of the city. What a year does not list does not exist in it,
@@ -61,6 +64,8 @@ export interface YearContent {
   neumarkt?: NeumarktContent;
   blumenbergplatz?: BlumenbergplatzContent;
   station?: StationContent;
+  bridges?: BridgesContent;
+  oldTownFurniture?: OldTownFurnitureContent;
   oldTownShops?: OldTownShopsContent;
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
@@ -71,4 +76,5 @@ export interface YearContent {
   buses?: BusesContent;
   roadTraffic?: RoadTrafficContent;
   roadVehicles?: RoadVehiclesContent;
+  waters?: WatersContent;
 }

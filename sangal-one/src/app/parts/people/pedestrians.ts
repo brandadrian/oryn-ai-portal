@@ -17,7 +17,7 @@ export function setup(): void {
   walker = new PedestrianWalker(parts.people.people, {
     player: () => ({ x: game.x, z: game.z, isDriving: game.drive }),
     camera: () => (parts.renderer.C as Camera).position,
-    groundAt: (x, z) => game.ground(x, z),
+    groundAt: (x, z) => parts.decks.walkerHeight(x, z),
     isBuiltOver: (x, z) =>
       parts.terrain.footprint(x, z) ||
       parts.trees.collisions.some(

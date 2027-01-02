@@ -49,7 +49,7 @@ function createNearFigures(): NearFigures | null {
   const most = parts.levels.DETAIL.nearPeople;
   return new NearFigures(people, { most, looks }, blob, {
     player: () => game,
-    groundAt: (x, z) => game.ground(x, z),
+    groundAt: (x, z) => parts.decks.walkerHeight(x, z),
     createModel: (look) => gameModels().create(look),
   });
 }
@@ -77,7 +77,8 @@ const LONGEST_STREET_PIECE_M = 400;
 function createPlaces(scene: Parameters<typeof spawnGroups>[1]): PlaceCrowds {
   let streets: Carriageway[] | null = null;
   const { places: list, passerGroups } = content.people;
-  const settings = { places: list, passerGroups, level: parts.levels.DETAIL.name.toLowerCase() };
+  const waiting = parts.station.peopleOnPlatforms();
+  const settings = { places: list, waiting, passerGroups, level: parts.levels.DETAIL.name.toLowerCase() };
   return new PlaceCrowds(scene, shapes, people, settings, {
     player: () => game,
     isKnown: ({ x, z, radius }) => parts.districtLife.isAreaLoaded(x, z, radius),
@@ -85,7 +86,7 @@ function createPlaces(scene: Parameters<typeof spawnGroups>[1]): PlaceCrowds {
       streets ??= carriageways(data, content.roadTraffic.oldTown, content.buses.lines);
       return freeAround(streets, place);
     },
-    groundAt: (x, z) => game.ground(x, z),
+    groundAt: (x, z) => parts.decks.walkerHeight(x, z),
   });
 }
 

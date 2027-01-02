@@ -21,6 +21,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-015](plan-015-muehleggbahn.md) | Ride the Mühleggbahn to St. Georgen | Sample built, waits for the look |
 | [plan-014](plan-014-logo.md) | Logo of the game | Implemented, look in the running game open |
 | [plan-017](plan-017-displays.md) | Departure boards, one style for the screen, posters | In progress |
+| [plan-028](plan-028-station.md) | Station as in reality, then the hotspots | Platform 1 built as the sample, Adrian looks at it |
 | [plan-022](plan-022-lively-places.md) | People off the streets, lively places | In progress |
 | [plan-018](plan-018-continue-after-reload.md) | Go on at the last place after a reload | Built, browser tests open |
 

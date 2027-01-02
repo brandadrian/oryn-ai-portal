@@ -1307,7 +1307,7 @@ Why: Adrian asked on 2 January 2027 that the last position is kept in the browse
 
 ### <a id="proposed-fr-130"></a>FR-130 Station as in reality
 
-Status: **Proposed**, waits for Adrian.
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-028](plan/plan-028-station.md).
 
 Why: Adrian asked on 2 January 2027 to make everything around the station more realistic, with photos as reference. Only 2027 ([NFR-013](#nfr-013)). Extends [FR-050](#fr-050).
 
@@ -1337,19 +1337,15 @@ For all parts:
 
 Sample first: platform 1 with parts 1, 2, 5 and 6. The rest is built after Adrian has confirmed its look.
 
-Not part of this, because it has its own requirement or thread: trains ([FR-088](#proposed-fr-088)), real times on the boards ([FR-105](#proposed-fr-105)), people who walk (FR-111), the small park with fountain and ice cream (FR-129), signposts (FR-126), beer gardens (FR-128). The station hall from inside is on the list of [FR-118](#proposed-fr-118), see question 1.
-
-| # | Open question | Proposal |
-|---:|---|---|
-| 1 | Should the player be able to walk into the station hall (red tiles, white arches, wooden doors)? | Not now. First everything outside, then the hall as an own step. |
+Not part of this, because it has its own requirement or thread: trains ([FR-088](#proposed-fr-088)), real times on the boards ([FR-105](#proposed-fr-105)), people who walk (FR-111), the small park with fountain and ice cream (FR-129), signposts (FR-126), beer gardens (FR-128). The station hall from inside is on the list of [FR-118](#proposed-fr-118) and comes later, as Adrian decided on 2 January 2027.
 
 Sources: photos of Wikimedia Commons, section «Railway station, Hauptpost, Rathaus» in [photo-references.md](assets/sources/photo-references.md).
 
 ### <a id="proposed-fr-131"></a>FR-131 Hotspots as in reality
 
-Status: **Proposed**, waits for Adrian. Built after [FR-130](#proposed-fr-130).
+Status: **Confirmed** by Adrian on 2 January 2027. Built after [FR-130](#proposed-fr-130).
 
-Why: Adrian asked on 2 January 2027 to make the hotspots of the city as realistic as possible, with details. Only 2027 ([NFR-013](#nfr-013)). Extends [FR-033](#fr-033). Seven places, in this order:
+Why: Adrian asked on 2 January 2027 to make the hotspots of the city as realistic as possible, with details. Only 2027 ([NFR-013](#nfr-013)). Extends [FR-033](#fr-033). Six places, in this order:
 
 | # | Place | Requirement | Checked by |
 |---:|---|---|---|
@@ -1359,25 +1355,22 @@ Why: Adrian asked on 2 January 2027 to make the hotspots of the city as realisti
 | 4 | Broderbrunnen | Figures with real body shapes, bronze with green and dark patches, shield with ornaments, water that runs and ripples in the basin. | Picture from 5 m, Adrian looks at the water |
 | 5 | Klosterplatz and Karlstor | Rubble stone, relief and small barred windows at the Karlstor. Window depth and ornaments at the cathedral front, edges between lawn and path. | Picture per building |
 | 6 | Blumenbergplatz | Worn road markings, kerbs, masts and traffic lights with real shapes, window depth at the large houses. | Picture from the crossing |
-| 7 | Stadtpark | Gravel paths with edges, old trees with thick trunks and roots, flower beds, pergola, the small white pavilion with columns, aviaries with birds. | Picture from the path |
 
 For all places:
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 8 | Each place is compared with at least three photos before it is built. What is already good stays as it is. | List in the plan |
-| 9 | Each place is one pull request with pictures before and after. | Review |
-| 10 | Points 11 to 14 of [FR-130](#proposed-fr-130) apply here too. | As there |
+| 7 | Each place is compared with at least three photos before it is built. What is already good stays as it is. | List in the plan |
+| 8 | Each place is one pull request with pictures before and after. | Review |
+| 9 | Points 11 to 14 of [FR-130](#proposed-fr-130) apply here too. | As there |
 
 Sample first: the Waaghaus and the stop roof at Marktplatz Bohl.
 
-Not compared in detail yet: Klosterplatz, Blumenbergplatz and the aviaries. Their points can change after step 8, then Adrian is told.
+Not compared in detail yet: Klosterplatz and Blumenbergplatz. Their points can change after step 7, then Adrian is told.
 
-Not part of this: Drei Weieren ([FR-110](#proposed-fr-110)), Neumarkt and the banks (FR-119), Roter Platz, kerbs and grounds of the whole city ([FR-089](#proposed-fr-089)), guests outside restaurants (FR-128).
+Not part of this: the Stadtpark, which moved to FR-136 (museum quarter to OLMA), Drei Weieren ([FR-110](#proposed-fr-110)), Neumarkt and the banks (FR-119), Roter Platz, kerbs and grounds of the whole city ([FR-089](#proposed-fr-089)), guests outside restaurants (FR-128).
 
-| # | Open question | Proposal |
-|---:|---|---|
-| 1 | Is the order right, and is a place missing? | Order as in the table, more places later. |
+Decision of Adrian on 2 January 2027: the order is right, more places come later.
 
 Sources: photos of Wikimedia Commons, section «Hotspots for FR-131» in [photo-references.md](assets/sources/photo-references.md).
 

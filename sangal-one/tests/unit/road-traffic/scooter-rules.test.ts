@@ -1,6 +1,6 @@
 // Rules of the rental scooters without the game: where one may stand, how a group is parked, help and sounds
 import { describe, expect, test, vi } from 'vitest';
-import scooters from '../../../src/content/2027/scooters.json';
+import scootersJson from '../../../src/content/2027/scooters.json';
 import { ScooterSounds, type ScooterMixer } from '../../../src/audio/scooter-sounds';
 import {
   canStandAt,
@@ -11,8 +11,10 @@ import {
 } from '../../../src/domain/traffic/scooter-ground';
 import { parkGroup, type ParkingWorld, type ScooterPlace } from '../../../src/domain/traffic/scooter-parking';
 import { createRandom } from '../../../src/shared/random';
+import { schemas } from '../../../src/content/schemas';
 import { scooterHelp } from '../../../src/ui/scooter-help';
 
+const scooters = schemas.scooters.parse(scootersJson);
 const footway: Way = { x1: 0, z1: -50, x2: 0, z2: 50, kind: 'footway', halfWidth: 0.95 };
 const street: Way = { x1: 6, z1: -50, x2: 6, z2: 50, kind: 'residential', halfWidth: 2.7 };
 

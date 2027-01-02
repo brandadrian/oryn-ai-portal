@@ -1,6 +1,6 @@
 // Rules of the road traffic without the game: vehicle rectangles, street lines, free space and the content files
 import { describe, expect, test } from 'vitest';
-import roadVehicles from '../../../src/content/2027/road-vehicles.json';
+import roadVehiclesJson from '../../../src/content/2027/road-vehicles.json';
 import { schemas } from '../../../src/content/schemas';
 import { lineGap } from '../../../src/domain/traffic/district-ground';
 import { fillGaps, gapIn, type GapGrid } from '../../../src/domain/traffic/gap-field';
@@ -8,8 +8,9 @@ import { heading, lengthOf, resample, turned } from '../../../src/domain/traffic
 import { beyond, createVehicleTypes, rectDistance, rectsMeet } from '../../../src/domain/traffic/vehicle';
 import { plateText } from '../../../src/world/vehicles/number-plates';
 
+const roadVehicles = schemas['road-vehicles'].parse(roadVehiclesJson);
 const small = { hl: 2, hw: 1 };
-const placed = (x: number, z: number, a = 0) => ({ x, z, a, type: small });
+const placed = (x: number, z: number, angle = 0) => ({ x, z, a: angle, type: small });
 
 describe('vehicle rectangle', () => {
   test('distance from the front, the corner and the inside', () => {
@@ -41,21 +42,20 @@ describe('vehicle types from the content', () => {
     const types = createVehicleTypes(roadVehicles.types);
     expect(types.klein).toMatchObject({ key: 'klein', hl: 1.8, hw: 0.83 });
     expect(types.gelenk?.key).toBe('bus');
-    expect(types.gelenk?.hl).toBe((roadVehicles.types.gelenk.front ?? 0) / 2);
+    expect(types.gelenk?.hl).toBe((roadVehicles.types.gelenk?.front ?? 0) / 2);
   });
 
   test('a new vehicle type is one more entry in road-vehicles.json', () => {
-    const content = {
-      ...roadVehicles,
-      types: { ...roadVehicles.types, lieferwagen: { ...roadVehicles.types.van, name: 'Lieferwagen' } },
-    };
-    expect(schemas['road-vehicles'].safeParse(content).success).toBe(true);
-    expect(createVehicleTypes(content.types).lieferwagen?.key).toBe('lieferwagen');
+    const lieferwagen = { ...roadVehiclesJson.types.van, name: 'Lieferwagen' };
+    const content = { ...roadVehiclesJson, types: { ...roadVehiclesJson.types, lieferwagen } };
+    const parsed = schemas['road-vehicles'].parse(content);
+    expect(createVehicleTypes(parsed.types).lieferwagen?.key).toBe('lieferwagen');
   });
 
   test('a mistake in a vehicle type names the field', () => {
-    const { wid: _, ...withoutWidth } = roadVehicles.types.klein;
-    const content = { ...roadVehicles, types: { ...roadVehicles.types, klein: withoutWidth } };
+    const withoutWidth: Partial<typeof roadVehiclesJson.types.klein> = { ...roadVehiclesJson.types.klein };
+    delete withoutWidth.wid;
+    const content = { ...roadVehiclesJson, types: { ...roadVehiclesJson.types, klein: withoutWidth } };
     const result = schemas['road-vehicles'].safeParse(content);
     expect(result.success).toBe(false);
     expect(result.error?.issues[0]?.path).toEqual(['types', 'klein', 'wid']);

@@ -15,8 +15,9 @@ export const NICHE = {
 };
 const RELIEF: Span = [4.2, 5.95];
 const RELIEF_DEPTH_M = 0.3;
-const FLOOR = 0.36;
-const STEP = { up: 0.2, front: -0.12, back: -0.5 };
+/** The square rises towards the tower, the steps end above it */
+const FLOOR = 0.58;
+const STEP = { up: 0.42, front: -0.12, back: -0.5 };
 /** The door stands further in, where the round hall is narrower */
 const DOOR = { half: 1.75, top: 3.45, head: 2.75 };
 const LAMP = 0xfff0cf;

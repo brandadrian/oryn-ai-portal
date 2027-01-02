@@ -92,7 +92,9 @@ function drawDome(
     [0.16, 1],
     [0.06, 1.5],
   ] as const)
-    main.part('part', [x, y + height / 2, z + width / 2], [width, height, width], 0, colors.metal);
+    // Boxes have no back, and the top is seen from all sides
+    for (const turn of [0, Math.PI])
+      main.part('part', [x, y + height / 2, z], [width, height, width], turn, colors.metal);
 }
 
 /** Drum above the roof: ring, three oval windows, cornice, attic with slits and the dome */

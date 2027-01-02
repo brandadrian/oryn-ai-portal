@@ -82,6 +82,19 @@ describe('the front', () => {
     expect(Math.min(...faces.filter((_, i) => i % 3 === 2))).toBe(-0.5);
   });
 
+  it('places boxes by their front', () => {
+    const batch = new CityBatch(new BoxGeometry());
+    new Mason(batch, new FlatSurface({ x: 0, z: 0 }, { x: 10, z: 0 }, 0), stone).part(
+      'part',
+      [5, 1, 1.1],
+      [0.1, 0.95, 0.95],
+      0,
+    );
+    const [board] = [...batch.parts.values()].flatMap(({ copies }) => copies.map(([pose]) => pose));
+    // From 0.15 to 1.1 metres before the wall
+    expect(board?.elements[14]).toBeCloseTo(0.625);
+  });
+
   it('runs to the right as seen from the street', () => {
     const east = new RoundSurface({ centre: { x: 0, z: 0 }, radius: 5, facing: Math.PI / 2, sweep: 2 }, 1);
     const [x, y, z] = east.at(0, 2, 1);

@@ -215,6 +215,6 @@ Confirmed by Adrian on 2 January 2027 (FR-119, written on the branch `docs/fr-11
 
 | Test | How | Result |
 |---|---|---|
-| FR-119 1, 5, 6 | `npm run check` with `tests/unit/tibits.test.ts`: windows, lettering, position, triangles | Passed on 2 January 2027, 832 tests. 13,845 triangles, 8,524 more only close by |
+| FR-119 1, 5, 6 | `npm run check` with `tests/unit/tibits.test.ts`: windows, lettering, position, triangles | Passed on 2 January 2027, 833 tests. 13,881 triangles, 8,524 more only close by |
 | FR-119 1 | Pictures of both versions from the same three places, next to photos | Not tested yet |
 | FR-119 6 | Speed and memory on PC and phone | Not tested yet |

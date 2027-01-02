@@ -188,6 +188,8 @@ export class Mason {
 
   /** Part of the facade kit, flat on the front. `out` is the face of a box. */
   part(kind: string, [along, up, out]: WallSpot, size: Size, color: number): void {
-    this.batch.part(kind, this.surface.at(along, up, out), size, this.surface.turnAt(along), color);
+    // Boxes are placed by their middle, panes have no thickness
+    const middle = kind === 'part' || kind === 'trim' ? out - size[2] / 2 : out;
+    this.batch.part(kind, this.surface.at(along, up, middle), size, this.surface.turnAt(along), color);
   }
 }

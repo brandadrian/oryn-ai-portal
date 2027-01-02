@@ -9,6 +9,7 @@
   { "name": "blumenberg", "x": -250, "z": -206, "angle": -0.62, "pitch": -0.02 },
   { "name": "grabenhalle", "x": -203, "z": -298, "angle": -0.75, "pitch": -0.02 },
   { "name": "tibits", "x": -418, "z": 160, "angle": -2.11, "pitch": 0.12 },
+  { "name": "kantonalbank", "x": -422, "z": 170, "angle": 1.96, "pitch": 0.1 },
   { "name": "bahnhof", "x": -488, "z": 120, "angle": -1.64, "pitch": 0.05 },
   { "name": "kloster", "x": 20, "z": 110, "angle": 1.2, "pitch": 0.1 },
   { "name": "spisergasse", "x": 38, "z": -40, "angle": 1.9, "pitch": 0.05 },

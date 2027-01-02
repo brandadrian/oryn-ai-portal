@@ -839,3 +839,13 @@ Only looked at for shape and colour, no photo is part of the repository. The rig
 | [Restaurant Tibits](https://thisismysaintgallen.com/restaurant-tibits/) | Clarissa Schwarz | All rights reserved |
 | [Tibits St. Gallen](https://www.happycow.net/reviews/tibits-st-gallen-114055) | HappyCow | All rights reserved |
 | [Essen in der Bankschalterhalle](https://www.saiten.ch/essen-in-der-bankschalterhalle/), history of the building | Saiten | All rights reserved |
+
+## Kantonalbank, headquarters
+
+Only looked at for shape and colour, no photo is part of the repository. The rights stay with the named pages. No photo of the branch in Multergasse was found.
+
+| Photo or page | Author | Licence |
+|---|---|---|
+| [Hauptsitz St.Galler Kantonalbank](https://www.rlc.ch/de/referenzen/hauptsitz-st-galler-kantonalbank-st-gallen-263), ground floor at night, plan and section | RLC Architekten | All rights reserved |
+| Headquarters by day, entrance and lettering, in the press pictures on [sgkb.ch](https://www.sgkb.ch/) | St.Galler Kantonalbank | All rights reserved |
+| Headquarters with Bahnhofstrasse, on [fuw.ch](https://www.fuw.ch/) and [leaderdigital.ch](https://www.leaderdigital.ch/) | Finanz und Wirtschaft, Leader | All rights reserved |

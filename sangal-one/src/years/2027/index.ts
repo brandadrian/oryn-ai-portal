@@ -49,6 +49,7 @@ import westLanes from '../../content/2027/west-lanes.json';
 import eastLanes from '../../content/2027/east-lanes.json';
 import marketSquare from '../../content/2027/market-square.json';
 import tibits from '../../content/2027/tibits.json';
+import kantonalbank from '../../content/2027/kantonalbank.json';
 import underpasses from '../../content/2027/underpasses.json';
 import voices from '../../content/2027/voices.json';
 import waters from '../../content/2027/waters.json';
@@ -85,6 +86,7 @@ export const year: CityYear = {
     blumenbergplatz,
     station,
     tibits,
+    kantonalbank,
     bridges,
     oldTownFurniture,
     phone,

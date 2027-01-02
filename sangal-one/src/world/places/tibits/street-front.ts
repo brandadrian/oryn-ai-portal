@@ -1,10 +1,10 @@
 import type { TibitsFront } from '../../../content/schemas/tibits';
 import { drawDormer } from './dormer';
 import type { HouseDrawing } from './house-drawing';
-import { Mason, type Opening } from './mason';
+import { Mason, type Opening } from '../../building-kit/masonry/mason';
 import { drawPilaster } from './pilaster';
 import { BAND, BAND_TOP, EAVE, GROUND, PILASTER_TOP, PLINTH_TOP, SECOND_FLOOR } from './storeys';
-import { FlatSurface, type Span } from './wall-surface';
+import { FlatSurface, type Span } from '../../building-kit/masonry/wall-surface';
 import {
   drawHallWindow,
   drawWindowGroup,

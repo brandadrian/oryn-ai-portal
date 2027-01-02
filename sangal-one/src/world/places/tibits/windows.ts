@@ -1,7 +1,7 @@
 import type { HouseDrawing } from './house-drawing';
-import type { Mason, Opening } from './mason';
+import type { Mason, Opening } from '../../building-kit/masonry/mason';
 import { FIRST_FLOOR, HALL, HALL_WINDOW, LOW_WINDOW, SECOND_FLOOR } from './storeys';
-import type { Span } from './wall-surface';
+import type { Span } from '../../building-kit/masonry/wall-surface';
 
 /** Tall narrow windows side by side and above each other, with stone between them */
 export interface WindowGroup {

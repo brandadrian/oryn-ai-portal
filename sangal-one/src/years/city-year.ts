@@ -22,6 +22,7 @@ import type { OldTownFurnitureContent } from '../content/schemas/old-town-furnit
 import type { MultergasseContent } from '../content/schemas/multergasse';
 import type { TalkContent } from '../content/schemas/talk';
 import type { TibitsContent } from '../content/schemas/tibits';
+import type { KantonalbankContent } from '../content/schemas/kantonalbank';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
@@ -94,6 +95,7 @@ export interface YearContent {
   station?: StationContent;
   /** Former bank at the station square */
   tibits?: TibitsContent;
+  kantonalbank?: KantonalbankContent;
   bridges?: BridgesContent;
   oldTownFurniture?: OldTownFurnitureContent;
   oldTownShops?: OldTownShopsContent;

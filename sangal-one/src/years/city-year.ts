@@ -5,6 +5,7 @@ import type { MenusContent } from '../content/schemas/menus';
 import type { StartContent } from '../content/schemas/start';
 import type { SoundsContent } from '../content/schemas/sounds';
 import type { SouthContent } from '../content/schemas/south';
+import type { StadiumContent } from '../content/schemas/stadium';
 import type { RadioContent } from '../content/schemas/radio';
 import type { CentreContent } from '../content/schemas/centre';
 import type { FootballContent } from '../content/schemas/football';
@@ -48,6 +49,7 @@ export interface YearContent {
   mustard?: MustardContent;
   sounds?: SoundsContent;
   south?: SouthContent;
+  stadium?: StadiumContent;
   radio?: RadioContent;
   football?: FootballContent;
   grabenhalle?: GrabenhalleContent;

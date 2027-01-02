@@ -20,6 +20,7 @@ import { roadVehicles } from './road-vehicles';
 import { scooters } from './scooters';
 import { sounds } from './sounds';
 import { south } from './south';
+import { stadium } from './stadium';
 import { start } from './start';
 import { streetHouses } from './houses';
 import { talk } from './talk';
@@ -48,6 +49,7 @@ export const schemas = {
   scooters,
   sounds,
   south,
+  stadium,
   spisergasse: streetHouses,
   start,
   talk,

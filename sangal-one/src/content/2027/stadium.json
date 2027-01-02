@@ -1,0 +1,29 @@
+{
+  "source": "Football ground in St. Gallen Winkeln; the advertising is invented",
+  "seatLetters": { "south": "ST. GALLEN", "ends": "1879" },
+  "boards": [
+    ["SANGAL ONE", "#ffffff", "#0b7a3e"],
+    ["ST. GALLEN", "#0b7a3e", "#ffffff"],
+    ["GALLUSSTADT", "#f0c32c", "#1d2326"],
+    ["GRÜEN-WIISS", "#ffffff", "#b3202c"],
+    ["OSTSCHWEIZ", "#b3202c", "#ffffff"],
+    ["SEIT 1879", "#1d3f73", "#ffffff"],
+    ["HOPP SANGAL", "#f0c32c", "#0b5a2e"],
+    ["BODENSEE", "#ffffff", "#1d3f73"]
+  ],
+  "pylonShops": [
+    ["MÖBEL", "#1f4fa0", "#f0c32c"],
+    ["MARKT", "#e0701f", "#ffffff"],
+    ["SPORT", "#ffffff", "#b3202c"],
+    ["MODE", "#22282b", "#ffffff"],
+    ["BUECH", "#ffffff", "#22282b"],
+    ["CAFÉ", "#6b3d2a", "#ffffff"],
+    ["OPTIK", "#ffffff", "#1f4fa0"],
+    ["BLUEME", "#3f7a3a", "#ffffff"],
+    ["KINO", "#b3202c", "#ffffff"],
+    ["BANK", "#ffffff", "#22282b"]
+  ],
+  "pylonTitle": ["Shopping", "Arena"],
+  "signs": { "gate": "ST. GALLEN", "shop": "SHOPPING ARENA", "roof": "ST. GALLEN" },
+  "screen": { "club": "SANGAL ONE", "city": "ST. GALLEN", "score": "2 : 1", "minute": "78'" }
+}

@@ -1,6 +1,6 @@
 # Interiors (FR-115, FR-118)
 
-Looked up on 2 January 2027. Texts only: no photo has been viewed yet. No picture was copied.
+Looked up on 2 January 2027. No picture was copied. The floor plan of the Grabenhalle was viewed; the website has no photo of the outside.
 
 ## Grabenhalle, Unterer Graben 17
 
@@ -11,9 +11,9 @@ Looked up on 2 January 2027. Texts only: no photo has been viewed yet. No pictur
 | Red building at the edge of the old town | [SRF](https://www.srf.ch/news/schweiz/laut-politisch-alternativ-grabenhalle-st-gallen-40-jahre-bewegte-kultur-geschichte) | good |
 | Hall 18 x 12 m, standard stage 8 x 5 x 0.8 m, gallery for 60 to 110 seats, foyer with cloakroom and toilets between main entrance and hall, dressing room behind the stage, fixed PA and lights, bar | [grabenhalle.ch, technology](https://www.grabenhalle.ch/infrastruktur-technik/), [rental sheet](http://www.grabenhalle.ch/wp-content/uploads/2016/09/grabenhalle_mietbedienung_.pdf) | good |
 | Height 5 m, up to 450 standing | [eventlokale.ch](https://www.eventlokale.ch/site/_eventlokale/1/Schweiz/1166/grabenhalle.html) | one directory |
-| Entrance hall about 51 m², mobile stage | [floor plan](https://www.grabenhalle.ch/wp-content/uploads/2025/08/Grundriss_Grabenhalle.pdf) | poor, read by machine |
+| Floor plan of July 2005: hall 214 m² (18.75 m long), entrance hall 51 m² in an annex at one end with the main door, toilets and a serving room ("Office") in a side wing with a counter towards the hall, mobile stage at the other end, dressing room and props behind it, a middle door and cellar stairs on the long side with bicycle stands | [floor plan](https://www.grabenhalle.ch/wp-content/uploads/2025/08/Grundriss_Grabenhalle.pdf) | good, may have changed since 2005 |
 
-Unknown: position of bar and gallery, colours, floor and walls inside. The floor plan and the [seating plan](https://www.grabenhalle.ch/wp-content/uploads/2025/08/Sitzplan_Grabenhalle_Tribuene.pdf) have to be looked at.
+Unknown: position of the gallery, colours, floor and walls inside. The [seating plan](https://www.grabenhalle.ch/wp-content/uploads/2025/08/Sitzplan_Grabenhalle_Tribuene.pdf) has to be looked at.
 
 ## McDonald's, Markt am Bohl 9
 

@@ -10,6 +10,17 @@ export interface BusyPlace {
   sitting: number;
   /** Circles that stay empty, such as the way to a door */
   clear?: readonly { x: number; z: number; radius: number }[] | undefined;
+  /** Benches with a fixed place; without them they are put up where there is room */
+  benches?: readonly Bench[] | undefined;
+}
+
+/** `turn` is the direction of view in degrees: 0 looks to +z, 90 to +x */
+export interface Bench {
+  x: number;
+  z: number;
+  turn: number;
+  /** Another place draws it, only its people are added here */
+  isBuilt?: boolean | undefined;
 }
 
 export interface Seated {
@@ -79,18 +90,20 @@ export function planCrowd(
     return null;
   };
 
-  while (plan.sitting.length < count.sitting) {
+  if (place.benches) {
+    const benches = place.benches.map(fixedBench);
+    plan.benches.push(...benches.filter((_, index) => !place.benches?.[index]?.isBuilt));
+    taken.push(...benches);
+    plan.sitting.push(...seatsInTurn(benches).slice(0, count.sitting));
+  }
+  while (!place.benches && plan.sitting.length < count.sitting) {
     const bench = find(() => benchAt(spot(), random() * 2 * Math.PI, isOpen, isFree));
     if (!bench) break;
     taken.push(bench);
     plan.benches.push(bench);
     for (const side of [-1, 1]) {
       if (plan.sitting.length >= count.sitting) break;
-      plan.sitting.push({
-        x: bench.x + Math.cos(bench.angle) * side * SEAT_M,
-        z: bench.z - Math.sin(bench.angle) * side * SEAT_M,
-        angle: bench.angle,
-      });
+      plan.sitting.push(seatOf(bench, side));
     }
   }
   while (plan.standing.length < count.standing) {
@@ -107,6 +120,20 @@ export function planCrowd(
     plan.walks.push(walk);
   }
   return plan;
+}
+
+const fixedBench = ({ x, z, turn }: Bench): Seated => ({ x, z, angle: (turn * Math.PI) / 180 });
+
+const seatOf = ({ x, z, angle }: Seated, side: number): Seated => ({
+  x: x + Math.cos(angle) * side * SEAT_M,
+  z: z - Math.sin(angle) * side * SEAT_M,
+  angle,
+});
+
+/** One seat on every bench before the second ones. The last bench always stays empty. */
+function seatsInTurn(benches: readonly Seated[]): Seated[] {
+  const used = benches.slice(0, -1);
+  return [-1, 1].flatMap((side) => used.map((bench) => seatOf(bench, side)));
 }
 
 /** A bench with room for its two seats and the legs in front of them */

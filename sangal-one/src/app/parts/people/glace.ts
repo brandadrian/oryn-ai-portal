@@ -1,5 +1,7 @@
-// Something to eat or drink from a kiosk: Milchhüsli (FR-110) and Kiosk Georg in St. Georgen (FR-109).
+// Something to eat or drink from a kiosk: Milchhüsli (FR-110), Kiosk Georg in St. Georgen (FR-109) and the
+// stands in the parks at the station (FR-129).
 // Rules: src/domain/people/glace.ts, figures: src/world/people/glace-props.ts
+import { radians, standPlaces } from '../../../domain/city/stand-places';
 import { isInWater } from '../../../domain/city/water';
 import { COUNTER_REACH_M, Glace } from '../../../domain/people/glace';
 import { readingSeconds } from '../../../domain/phone/phone-call';
@@ -17,6 +19,7 @@ const SELLER_FRONT_M = 1;
 const SELLERS = {
   milk: { apron: 0x3f7a34, hair: 0x6b4330, coat: 0xf2f2ee },
   georg: { apron: 0x2f5d8a, hair: 0x2e2622, coat: 0xe8d9b8 },
+  park: { apron: 0xc8505a, hair: 0x3a2a20, coat: 0xf7f2e6 },
 } satisfies Record<string, SellerLook>;
 
 /** One counter with its seller */
@@ -59,6 +62,17 @@ function milkHouse(): Counter {
 function kioskGeorg(): Counter {
   const { guest, seller, ...kiosk } = content.muehlegg.kiosk;
   return { ...kiosk, guest: pointOf(guest), seller: pointOf(seller), lift: 0, look: SELLERS.georg };
+}
+
+function parkStands(): Counter[] {
+  const { parks, stand } = content.stationParks;
+  return parks.map(({ stand: { at, turn } }) => ({
+    ...stand,
+    ...standPlaces(at, radians(turn)),
+    lift: 0,
+    turn: radians(turn),
+    look: SELLERS.park,
+  }));
 }
 
 function isInPond(x: number, z: number): boolean {
@@ -114,7 +128,7 @@ function raiseArm(held: Held): void {
 
 export function setup(): void {
   const { kit } = parts.streetPeople.streetPeople;
-  const counters = [milkHouse(), kioskGeorg()];
+  const counters = [milkHouse(), kioskGeorg(), ...parkStands()];
   const held = createHeldGoods(
     { parts: kit.parts, shapes: { ...kit.shapes, ball: kit.shapes.round } },
     counters.flatMap(({ goods }) => goods),

@@ -158,7 +158,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-096"></a>FR-096 | More ambient sounds | Footsteps that fit the ground, echo in narrow places and typical sounds of St. Gallen add to [FR-094](#proposed-fr-094). Checks: [detail](#proposed-fr-096). | Could | S-01 | UC-01 |
 | <a id="fr-095"></a>FR-095 | Fast first load | At the first visit a loading screen is visible at once and the player can walk sooner, on PC and phone. Checks: [detail](#proposed-fr-095). | Should | S-02 | UC-01 |
 | <a id="fr-097"></a>FR-097 | Start screen tells who and where | The start screen says who each figure is instead of how it looks, and what there is at each start place. Checks: [detail](#proposed-fr-097). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
-| <a id="fr-098"></a>FR-098 | Running match at the stadium | On a match day a game of FC St. Gallen runs in the stadium in front of full stands. Extends FR-063. Checks: [detail](#proposed-fr-098). | Should | S-01 | UC-09 |
+| <a id="fr-098"></a>FR-098 | Running match at the stadium | Whoever goes to the stadium finds a running game of FC St. Gallen in front of full stands. Checks: [detail](#proposed-fr-098). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -695,18 +695,18 @@ Not part of this: a match with spectators at the stadium. Today the players are 
 
 Status: **Proposed** on 2 January 2027, waiting for Adrian's confirmation. Nothing is built before that.
 
-Why: Adrian wants fans on the stands and a running match of FC St. Gallen. [FR-063](#fr-063) already asks for the way of the fans, full stands, food stands and invented chants, but not for a match on the pitch. Today 22 standing figures are on the pitch and the stands are empty. [FR-044](#fr-044) covers only the building and its surroundings.
+Why: Adrian wants fans on the stands and a running match of FC St. Gallen, always, not only on a chosen match day (Adrian on 2 January 2027). Still open, proposed: only the stadium first and the march of the fans later (FR-063), and an invented opponent (point 7). [FR-063](#fr-063) already asks for the way of the fans, full stands, food stands and invented chants, but not for a match on the pitch. Today 22 standing figures are on the pitch and the stands are empty. [FR-044](#fr-044) covers only the building and its surroundings.
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 1 | The match runs when the event «Matchtag» is chosen ([FR-060](#fr-060)). | Browser test |
+| 1 | There is no choice to make: whenever the player comes to the stadium, a match is running. | Browser test |
 | 2 | Two teams of eleven move and pass the ball, the goalkeepers stay at their goals, now and then there is a shot and a goal. | Browser test, Adrian watches it |
 | 3 | The video walls show the real score and minute of this match. A match lasts about 5 minutes, then the next one starts. | Unit test, browser test |
 | 4 | The stands are full ([FR-063](#fr-063)). The fans jump and cheer at a goal of FC St. Gallen. | Browser test, picture |
 | 5 | Sounds of the crowd are generated in the game and follow the volume setting ([FR-067](#fr-067)). | Adrian listens |
 | 6 | The player can get into the stadium and watch. The pitch is closed during the match. | Browser test |
 | 7 | No real player is copied: no names, no faces. The opponent is an invented club. | Content check |
-| 8 | A normal day looks and runs as before ([FR-061](#fr-061)). On a match day the speed goals still hold on PC and phone ([NFR-001](#nfr-001)). | Measurement |
+| 8 | Players and spectators are loaded and computed only near the stadium. The rest of the city runs as fast as before, and the speed goals still hold at the stadium on PC and phone ([NFR-001](#nfr-001)). | Measurement, browser test |
 
 Not part of this: taking part in the match. The training at Espenmoos ([FR-070](#fr-070), [FR-082](#fr-082)) stays as it is.
 

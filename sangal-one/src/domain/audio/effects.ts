@@ -21,6 +21,26 @@ export function playHorn(
   }
 }
 
+/** Two glasses touch: short high tones that ring out. */
+export function playClink(instrument: Instrument, volume: number, at: number, random: Random): void {
+  const hertz = 2300 + random() * 900;
+  for (const [after, share] of [
+    [0, 1],
+    [0.07, 0.7],
+  ] as const)
+    for (const [partial, part] of [
+      [1, 1],
+      [2.4, 0.5],
+    ] as const)
+      instrument.tone({
+        wave: 'sine',
+        hertz: hertz * partial,
+        at: at + after,
+        seconds: 0.25,
+        volume: volume * share * part,
+      });
+}
+
 export function playDoor(instrument: Instrument, at: number): void {
   instrument.burst({ filter: 'lowpass', hertz: 420, at, seconds: 0.12, volume: 0.3 });
   instrument.tone({ wave: 'sine', hertz: 110, glideTo: 55, at, seconds: 0.1, volume: 0.25 });

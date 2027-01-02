@@ -975,6 +975,25 @@ What exists: [FR-094](#proposed-fr-094) plays a crowd at fixed places of the old
 
 The game is always a summer day, so no switch for season or time of day is needed.
 
+#### <a id="proposed-fr-108-lively"></a>FR-108 addition: lively places
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built, checked by unit tests, not heard yet.
+
+Why: Adrian asked on 2 January 2027: «generell etwas lebendiger auch mit sound von sprechenden oder laufenden menschen wenn es viele hat», «und vor bars sind leute am reden und gläser klirren», «z.B am marktplatz oder süd bar seeger etc».
+
+What exists: the murmur follows the visible walkers, is quiet and already loudest with 4 people close by. Steps are heard only from the player. One recorded terrace plays at südbar.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 8 | The murmur grows with the number of people up to about 15 within 20 m and is clearly heard over the city. This counts walking, standing and seated people, also those of [FR-111](#fr-062). | Unit test of the level, Adrian listens |
+| 9 | Where 5 or more people walk within 15 m, their steps are heard, more steps with more people. A single passer-by stays silent. | Unit test, Adrian listens |
+| 10 | In front of bars and restaurants with outdoor tables, among them at Marktplatz, südbar and Café Seeger, people talk and glasses clink now and then. | Walk to each place |
+| 11 | All of it follows the volume «city» and stays within 40 MB of decoded memory. No new download: recordings already there, the clinking is generated. | Measurement, check of the source list |
+
+The game knows no time of day (always a summer day), so there is no «more in the evening».
+
+Adrian's wish on 2 January 2027 («es soll einfach leiser werde je weniger menschen zu sehen sind»): murmur, old town crowd, terraces and glasses follow the people nearby, softly. Without people about 5 % of the full level is left. The full levels stay.
+
 #### Recordings
 
 Licences read on 2 January 2027 from the Freesound pages. Nobody has listened to them.

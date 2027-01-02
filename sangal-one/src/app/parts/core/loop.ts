@@ -2,7 +2,9 @@
 import type { Object3D } from 'three';
 import type { TourStop } from '../../../domain/people/player-rules';
 import { pageCanvas, pageElement } from '../../../ui/page-elements';
+import { createFrameCounter } from '../../../ui/settings/frame-counter';
 import { GameLoop } from '../../loop/game-loop';
+import { FrameLimiter, FrameMeter, FrameRate, MOST_FRAMES } from '../../quality/frame-rate';
 import {
   describeExploring,
   describeTour,
@@ -17,6 +19,10 @@ import { game } from './state';
 /** Milliseconds that have passed in the city */
 export let cityTime: number;
 let loop: GameLoop;
+export const frameRate = new FrameRate(() => localStorage);
+const limiter = new FrameLimiter();
+const meter = new FrameMeter();
+const counter = createFrameCounter();
 
 export function step(now: number): void {
   loop.step(now);
@@ -142,6 +148,15 @@ function draw(dt: number, now: number): void {
   parts.quality.shadowTurn(now);
   const { R: renderer, S: scene, C: camera } = parts.renderer;
   renderer.render(scene, camera);
+  const rate = meter.count(now);
+  counter.show(frameRate.isShown, rate);
+}
+
+const isDue = (now: number): boolean => limiter.isDue(now, frameRate.limit);
+
+/** A lower limit makes the pictures slow on purpose, the quality must not answer to that. */
+function measure(gap: number): void {
+  if (frameRate.limit === MOST_FRAMES) parts.quality.qualityStep(gap);
 }
 
 function isPaused(): boolean {
@@ -156,7 +171,7 @@ export function setup(): void {
   game.lastUI = -999;
   cityTime = 0;
   loop = new GameLoop(
-    { isPaused, isMapOpen: parts.menuHost.isMapOpen, measure: parts.quality.qualityStep, advance, draw },
+    { isDue, isPaused, isMapOpen: parts.menuHost.isMapOpen, measure, advance, draw },
     performance.now(),
   );
   loop.start();

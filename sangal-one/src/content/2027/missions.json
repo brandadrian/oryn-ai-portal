@@ -38,9 +38,8 @@
           "hint": "Mach drü Goal",
           "place": "espenmoos",
           "game": "football",
-          "tries": 5,
           "goal": 3,
-          "score": "{hits} Tore, {tries} von {of} Zuspiel"
+          "score": "{hits} von {goal} Goal"
         }
       ],
       "completion": "Drü Goal! Probetraining bestande, du bisch debii!"

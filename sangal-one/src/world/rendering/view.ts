@@ -1,14 +1,18 @@
 // Renderer, camera and light of the whole game
 import {
+  ACESFilmicToneMapping,
   DirectionalLight,
   FogExp2,
   HemisphereLight,
+  NoToneMapping,
   PCFShadowMap,
   PCFSoftShadowMap,
   PerspectiveCamera,
   WebGLRenderer,
   type Scene,
 } from 'three';
+import type { Light } from '../../content/schemas/daylight';
+import { createSkyReflection } from './daylight';
 
 export interface ShadowDetail {
   soft: boolean;
@@ -19,12 +23,12 @@ export interface ShadowDetail {
 
 /** Shadows are drawn up to this distance from the player */
 const SHADOW_REACH_M = 100;
-const HAZE_COLOR = 0xe7e3dc;
-const HAZE_DENSITY = 0.0021;
 
 /** Shadows are only drawn again when `shadowMap.needsUpdate` is set. */
-export function createRenderer({ soft }: ShadowDetail): WebGLRenderer {
+export function createRenderer({ soft }: ShadowDetail, light: Light): WebGLRenderer {
   const renderer = new WebGLRenderer({ antialias: true });
+  renderer.toneMapping = light.isFilmic ? ACESFilmicToneMapping : NoToneMapping;
+  renderer.toneMappingExposure = light.exposure;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = soft ? PCFSoftShadowMap : PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -44,11 +48,17 @@ export function fitCamera(camera: PerspectiveCamera): void {
   camera.updateProjectionMatrix();
 }
 
-/** Haze, light of the sky and sun. Returns the sun, it moves with the player. */
-export function addLights(scene: Scene, { shadow, bias }: ShadowDetail): DirectionalLight {
-  scene.fog = new FogExp2(HAZE_COLOR, HAZE_DENSITY);
-  scene.add(new HemisphereLight(0xe3ecff, 0xeadcc6, 1.65));
-  const sun = new DirectionalLight(0xfff0de, 2.42);
+/** Haze, light of the sky, reflections and sun. Returns the sun, it moves with the player. */
+export function addLights(
+  renderer: WebGLRenderer,
+  scene: Scene,
+  { shadow, bias }: ShadowDetail,
+  light: Light,
+): DirectionalLight {
+  scene.fog = new FogExp2(light.haze.color, light.haze.density);
+  scene.add(new HemisphereLight(light.sky.top, light.sky.ground, light.sky.strength));
+  if (light.mirrored) scene.environment = createSkyReflection(renderer, light.mirrored);
+  const sun = new DirectionalLight(light.sun.color, light.sun.strength);
   scene.add(sun, sun.target);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(shadow);

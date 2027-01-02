@@ -30,7 +30,7 @@ test('in a train the keys are for the train', () => {
   controls.askOff();
   controls.rideAlong(1);
   controls.secondRide();
-  controls.insideCamera();
+  controls.insideCamera(0.02);
   expect(calls).toEqual(['train.askOff', 'train.toggleView', 'train.placeView']);
 });
 
@@ -39,7 +39,7 @@ test('in a bus everything goes on to the bus', () => {
   controls.askOff();
   controls.rideAlong(1);
   controls.secondRide();
-  controls.insideCamera();
+  controls.insideCamera(0.02);
   expect(calls).toEqual(['bus.askOff', 'bus.rideAlong', 'bus.secondRide', 'bus.insideCamera']);
 });
 

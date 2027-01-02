@@ -14,17 +14,15 @@ test('asks once per visit, only on foot', () => {
   expect(invitation.state).toBe('asked');
 });
 
-test('ends more than 25 metres away or in a vehicle', () => {
+test('does not ask again in the same visit after the end, except for the mission', () => {
   const invitation = new Invitation();
-  const join = () => {
-    invitation.update(10, true);
-    invitation.answer(true);
-  };
-  join();
-  expect(invitation.update(24, true)).toBe(false);
-  expect(invitation.update(26, true)).toBe(true);
-  expect(invitation.state).toBe('apart');
-  join();
-  expect(invitation.update(5, false)).toBe(true);
-  expect(invitation.state).toBe('apart');
+  invitation.update(10, true);
+  invitation.answer(true);
+  expect(invitation.update(12, true)).toBe(false);
+  invitation.end();
+  expect(invitation.update(12, true)).toBe(false);
+  expect(invitation.state).toBe('declined');
+  invitation.renew();
+  expect(invitation.update(12, true)).toBe(true);
+  expect(invitation.state).toBe('asked');
 });

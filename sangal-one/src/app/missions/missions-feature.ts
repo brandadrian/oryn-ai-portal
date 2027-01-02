@@ -25,10 +25,9 @@ export interface MissionGameLink {
   join: () => void;
   /** True while the running mission waits for somebody to play. */
   isWanted: () => boolean;
-  countTry: () => void;
   /** Returns the last sentence if the mission is done with this hit. */
   countHit: () => string | null;
-  /** Walking away ends the round, the mission stays open. */
+  /** Nobody plays any more, the mission stays open. */
   leave: () => void;
 }
 
@@ -66,9 +65,6 @@ export class MissionsFeature {
         log.arrive(this.#world.player());
       },
       isWanted: () => !this.#played && log.isAt(game),
-      countTry: () => {
-        log.countTry(game);
-      },
       countHit: () => log.countHit(game)?.completion ?? null,
       leave: () => {
         this.#played = null;

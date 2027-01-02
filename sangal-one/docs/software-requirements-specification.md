@@ -1201,7 +1201,7 @@ Findings for point 1: according to the map data, about 15 of the 105 walkers in 
 
 #### <a id="proposed-fr-111-places"></a>FR-111 addition: busy places
 
-Status: **Confirmed** by Adrian on 2 January 2027 (both tables). Order of work in [plan-018](plan/plan-018-lively-places.md). Adrian said on 2 January 2027 that Multergasse, the station, Marktplatz, Bohl, restaurants and the Drei Weieren always have many people.
+Status: **Confirmed** by Adrian on 2 January 2027 (both tables). Order of work in [plan-022](plan/plan-022-lively-places.md). Adrian said on 2 January 2027 that Multergasse, the station, Marktplatz, Bohl, restaurants and the Drei Weieren always have many people.
 
 | # | Requirement | Checked by |
 |---:|---|---|

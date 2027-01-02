@@ -147,7 +147,7 @@
     }
   },
   "players": {
-    "saba": { "look": "saba-player", "eyes": { "x": 0.0323, "y": 1.642, "z": 0.1436 } },
-    "ueli": { "look": "ueli-player", "eyes": { "x": 0.0315, "y": 1.764, "z": 0.1402 } }
+    "saba": { "look": "saba-player", "eyes": { "x": 0.0323, "y": 1.651, "z": 0.1436 } },
+    "ueli": { "look": "ueli-player", "eyes": { "x": 0.0315, "y": 1.7724, "z": 0.1402 } }
   }
 }

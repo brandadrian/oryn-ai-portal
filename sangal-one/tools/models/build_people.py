@@ -22,7 +22,7 @@ from PIL import Image
 
 from people_kit import (BODY, EYES, HAIR, HIDDEN, KEPT_BONES, SHIRT, SHOES, SKIN, TRIM, TROUSERS, colour, noise,
                         rotation_between)
-from player_figures import (PLAYER_LOOKS, PLAYERS, close_legs, fill_trunk, hang_forearms, paint_edelweiss,
+from player_figures import (PLAYER_LOOKS, PLAYERS, fill_trunk, hang_forearms, paint_edelweiss,
                             paint_outfit, scale_body, shirt_collar, straight_trousers, thicken_limbs)
 
 DATA, OUT = Path(sys.argv[1]), Path(sys.argv[2])
@@ -31,7 +31,8 @@ ONLY = sys.argv[3:]
 TRIANGLES = 11500
 PICTURE_PX = 1024
 METRES_PER_UNIT = 0.1
-ARM_FROM_VERTICAL = math.radians(9)
+ARM_FROM_VERTICAL = math.radians(4.5)
+LEG_FROM_VERTICAL = math.radians(1)
 PARENTS = {
     'pelvis': None, 'spine_01': 'pelvis', 'spine_02': 'spine_01', 'spine_03': 'spine_02',
     'neck_01': 'spine_03', 'head': 'neck_01',
@@ -79,7 +80,8 @@ FIGURES = {
 LOOKS = {
     'man': {
         'navy': dict(brow=0.0185, skin='#c99478', hair='#3a2a1f', shirt='#2c3e55', trousers='#4b5566', shoes='#2b2724'),
-        'olive': dict(brow=0.0205, skin='#9a6a4f', hair='#1d1713', shirt='#6d6f4c', trousers='#2f2e31', shoes='#5a4636'),
+        'olive': dict(brow=0.0205, skin='#9a6a4f', hair='#1d1713', shirt='#6d6f4c', trousers='#2f2e31',
+                      shoes='#5a4636'),
     },
     'man-older': {
         'grey': dict(brow=0.021, skin='#c7927a', hair='#a9a6a0', shirt='#6a6b6e', trousers='#3b3f47', shoes='#332b26'),
@@ -188,6 +190,23 @@ def lower_arms(positions, weights, skeleton, from_vertical=ARM_FROM_VERTICAL):
     return result
 
 
+def close_legs(positions, weights, skeleton, from_vertical=LEG_FROM_VERTICAL):
+    """The base body stands with its legs apart."""
+    result = positions.copy()
+    chain = ('thigh', 'calf', 'foot')
+    for side, sign in [('l', 1), ('r', -1)]:
+        hip, ankle = skeleton[f'thigh_{side}'][0].copy(), skeleton[f'foot_{side}'][0]
+        across, down = ankle[0] - hip[0], hip[2] - ankle[2]
+        angle = math.atan2(sign * across, down) - from_vertical
+        sin, cos = math.sin(sign * angle), math.cos(angle)
+        turn = np.array([[cos, 0, sin], [0, 1, 0], [-sin, 0, cos]])
+        share = weights[:, [KEPT_BONES.index(f'{bone}_{side}') for bone in chain]].sum(axis=1, keepdims=True)
+        result += share * ((positions - hip) @ turn.T + hip - positions)
+        for bone in chain:
+            skeleton[f'{bone}_{side}'] = tuple(turn @ (point - hip) + hip for point in skeleton[f'{bone}_{side}'])
+    return result
+
+
 def smooth_step(t):
     t = np.clip(t, 0, 1)
     return t * t * (3 - 2 * t)
@@ -231,6 +250,7 @@ class Cut:
         self.collar_drop = figure.get('collar_drop', 0)
         self.neck_width = figure.get('neck', NECK_M)
         self.waist = skeleton['spine_01'][0][2] + 0.03 + figure.get('waist', 0)
+        self.loose_hem = 'height' not in figure  # the shirts of the players end at the belt
         self.shoes = skeleton['foot_l'][0][2] + figure.get('hem', 0.035)
         elbow, shoulder = skeleton['lowerarm_l'][0][2], skeleton['upperarm_l'][0][2]
         sleeve = shoulder + figure.get('cuff', 0.5) * (elbow - shoulder)
@@ -243,7 +263,7 @@ class Cut:
     def zones(self, points, known):
         y, z = points[:, 1], points[:, 2]
         zone = np.full(len(points), SHIRT)
-        zone[z < self.waist] = TROUSERS
+        zone[z < self.waist - (0.02 if self.loose_hem else 0)] = TROUSERS  # hidden below the hem
         zone[z < self.shoes] = SHOES
         zone[(z > self.collar(y)) & ((np.abs(points[:, 0]) < self.neck_width) | (z > self.neck[2] + 0.06))] = SKIN
         arm = known[:, ARM] > 0.5
@@ -262,6 +282,9 @@ class Cut:
         arm = known[:, ARM] > 0.5
         edge = np.where(arm, z - self.cuff, self.collar(y) - z)
         result[shirt] *= 0.3 + 0.7 * smooth_step(edge[shirt] / EDGE_M)
+        # Loose above the hem
+        loose = shirt & ~arm & self.loose_hem
+        result[loose] += 0.009 * (1 - smooth_step((z[loose] - self.waist) / 0.1))
         hair = zone == HAIR
         result[hair] = volume * smooth_step(known[hair, ABOVE_HAIRLINE] / 0.032)
         # Cut shorter towards the nape
@@ -358,7 +381,11 @@ def hair_fall(surface, eyes, length, volume):
             # Hair ends on the shoulders, it does not spread over them
             widest = 0.09 + 0.085 * smooth_step((90 - abs(turn[column] - 180)) / 90)
             reach[row, column] = min(found, widest)
-    smooth = reach.copy()
+    # The ears stay below the hair: every place reaches as far as its neighbours
+    wide = np.pad(reach, 1, mode='edge')
+    peak = np.max([wide[1 + i:rows + 1 + i, 1 + k:columns + 1 + k] for i in (-1, 0, 1) for k in (-1, 0, 1)], axis=0)
+    at_ears = smooth_step((eye + 0.03 - heights) / 0.02) * smooth_step((heights - eye + 0.08) / 0.02)
+    smooth = reach + at_ears[:, None] * (peak - reach)
     for _ in range(3):
         smooth[:, 1:-1] = (smooth[:, :-2] + 2 * smooth[:, 1:-1] + smooth[:, 2:]) / 4
     outer = smooth + 0.004
@@ -477,11 +504,11 @@ def assemble(figure):
     positions = morph(base, figure['gender'], figure['age'], figure['face'], figure.get('weight', 0.0))
     body = groups['body']
     eyes = groups['helper-l-eye'] + groups['helper-r-eye']
-    ground = positions[sorted({v for face, _ in body for v in face}), 2].min()
-    positions[:, 2] -= ground
     is_player = 'height' in figure
     if is_player:
-        positions = scale_body(positions, sorted({v for face, _ in body for v in face}), figure)
+        used = sorted({v for face, _ in body for v in face})
+        positions[:, 2] -= positions[used, 2].min()
+        positions = scale_body(positions, used, figure)
     skeleton = read_skeleton(positions, groups)
     weights = read_weights(len(positions))
     for side in 'lr':  # the eyes belong to the helpers and have no weights of their own
@@ -495,7 +522,11 @@ def assemble(figure):
         positions = hang_forearms(positions, weights, skeleton, math.radians(figure['forearms']))
         positions = straight_trousers(positions, weights, skeleton, 1.35)
     else:
+        positions = close_legs(positions, weights, skeleton)
         positions = lower_arms(positions, weights, skeleton)
+    ground = positions[sorted({v for face, _ in body for v in face}), 2].min()
+    positions[:, 2] -= ground
+    skeleton = {bone: tuple(point - [0, 0, ground] for point in ends) for bone, ends in skeleton.items()}
     eye_centres = eye_middles(positions, groups)
     known = know_places(positions, weights, figure, eye_centres)
     cut = Cut(figure, skeleton, eye_centres)
@@ -535,14 +566,19 @@ def assemble(figure):
         high, thick = (0.03, 0.006) if figure['sleeves'] == 'long' else (0.016, 0.007)
         if is_player:  # turned up, so they stand out from the sleeve
             high, thick = 0.042, 0.011
-        pieces.append((*band(surface, at, lambda y: cut.cuff, high, thick, 18), [], TRIM if is_player else SHIRT, 'near'))
-    neck_way = skeleton['neck_01'][1] - skeleton['neck_01'][0]
-    collar_middle = skeleton['neck_01'][0] + neck_way * 0.1
+        edge = TRIM if is_player else SHIRT
+        pieces.append((*band(surface, at, lambda y: cut.cuff, high, thick, 18), [], edge, 'arm'))
     if is_player:
         on_figure = sorted({v for face in faces[:on_body] for v in face})
-        pieces.append((*shirt_collar(positions[on_figure], skeleton, known[on_figure, ARM], cut.collar), [], TRIM, 'near'))
+        collar = shirt_collar(positions[on_figure], skeleton, known[on_figure, ARM], cut.collar)
+        pieces.append((*collar, [], TRIM, 'torso'))
     else:
-        pieces.append((*band(surface, collar_middle, cut.collar, 0.022, 0.008), [], SHIRT, 'near'))
+        neck_way = skeleton['neck_01'][1] - skeleton['neck_01'][0]
+        collar_middle = skeleton['neck_01'][0] + neck_way * 0.1
+        pieces.append((*band(surface, collar_middle, cut.collar, 0.022, 0.008), [], SHIRT, 'torso'))
+        # The sweater ends in a loose edge over the trousers
+        hip = np.array([0, skeleton['spine_01'][0][1], cut.waist])
+        pieces.append((*band(surface, hip, lambda y: cut.waist - 0.008, 0.05, 0.01, 36), [], SHIRT, 'torso'))
     if figure['hair'] != 'short':
         pieces.append((*hair_fall(surface, eye_centres, figure['hair'], figure['volume']), HAIR, None))
 
@@ -552,9 +588,10 @@ def assemble(figure):
         corner = free_square(uvs, faces_uv, size)
         first_vertex, first_uv = len(positions), len(uvs)
         own = np.zeros((len(points), len(KEPT_BONES)))
-        if bone == 'near':  # moves like the body below it
+        if bone in ('arm', 'torso'):  # moves like the arm or the body below it
+            below = body_points[(known[body_points, ARM] > 0.5) == (bone == 'arm')]
             for i, point in enumerate(points):
-                own[i] = weights[body_points[np.argmin(((positions[body_points] - point) ** 2).sum(axis=1))]]
+                own[i] = weights[below[np.argmin(((positions[below] - point) ** 2).sum(axis=1))]]
         elif bone:
             own[:, KEPT_BONES.index(bone)] = 1
         else:  # long hair hangs from the head onto the shoulders
@@ -607,21 +644,15 @@ def paint_pixels(points, normals, zones, known, look, body):
     shade += cloth * (0.04 * noise(points, 38) + 0.04 * noise(points, 190))
 
     waist = cut.waist
-    torso = known[:, ARM] < 0.5
     if 'edelweiss' in look:
         paint_edelweiss(rgb, points, zones == SHIRT, skeleton)
-    belt = cloth & torso & (np.abs(z - waist) < 0.01)
-    if 'belt' not in look:
-        rgb[belt] = colour('#25211f')
-    hem = (zones == SHIRT) & torso & (z < waist + 0.045) & (z > waist + 0.034)
-    shade[hem] *= 0.8
     # Trousers: seam in the middle and between the legs
     seam = (zones == TROUSERS) & (np.abs(x) < 0.004) & (y < 0) & (z > waist - 0.2)
     shade[seam] *= 0.7
     sole = (zones == SHOES) & (z < 0.022)
     rgb[sole] = colour(look.get('sole', '#b9b3a8'))
     if 'belt' in look:
-        paint_outfit(rgb, points, zones, look, skeleton, waist, torso)
+        paint_outfit(rgb, points, zones, look, skeleton, waist, known[:, ARM] < 0.5)
 
     hair = zones == HAIR
     eye = eye_centres[0][2]
@@ -655,7 +686,8 @@ def paint_pixels(points, normals, zones, known, look, body):
         # Brows: thin, arched, tapering outwards. They do not drop towards the nose, which would look grim
         along = (across + 0.016) / 0.042
         arch = middle[2] + look.get('brow', 0.0195) + 0.0055 * np.sin((0.3 + 0.62 * np.clip(along, 0, 1)) * math.pi)
-        half = look.get('brow_half', 0.0034) * np.sqrt(np.clip(along * 3, 0, 1)) * (1 - 0.75 * np.clip(along, 0, 1) ** 1.5)
+        half = look.get('brow_half', 0.0034) * np.sqrt(np.clip(along * 3, 0, 1))
+        half = half * (1 - 0.75 * np.clip(along, 0, 1) ** 1.5)
         soft = np.clip((half - np.abs(z - arch)) / 0.0012 + 0.5, 0, 1) * ((along > 0) & (along < 1)) * face
         share = (0.7 * soft * (1 + 0.25 * noise(points, 900)))[:, None]
         rgb = (1 - share) * rgb + share * 0.8 * colour(look.get('brow_hair', look['hair']))

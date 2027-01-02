@@ -40,7 +40,7 @@ export function addUeliFeatures(head: PartTaker, shapes: FigureShapes, shiny: Ma
 export function addUeliModelFeatures(head: PartTaker, shapes: FigureShapes, shiny: Material): void {
   for (const side of [-1, 1]) addHalfMoustache(head, shapes.ball, side);
   // Closes the gap under the nose
-  head.add(shapes.ball, MOUSTACHE_TONES[0] ?? 0, [0, -0.047, 0.128], [0.03, 0.02, 0.024]);
+  head.add(shapes.ball, MOUSTACHE_TONES[0] ?? 0, [0, -0.049, 0.137], [0.03, 0.02, 0.024]);
   addGlasses(head, shapes, shiny);
 }
 

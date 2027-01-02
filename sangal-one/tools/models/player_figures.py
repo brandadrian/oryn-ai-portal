@@ -71,23 +71,6 @@ def thicken_limbs(positions, weights, skeleton, factors):
     return result
 
 
-def close_legs(positions, weights, skeleton, from_vertical):
-    """The base body stands with its legs apart."""
-    result = positions.copy()
-    chain = ('thigh', 'calf', 'foot')
-    for side, sign in [('l', 1), ('r', -1)]:
-        hip, ankle = skeleton[f'thigh_{side}'][0].copy(), skeleton[f'foot_{side}'][0]
-        across, down = ankle[0] - hip[0], hip[2] - ankle[2]
-        angle = math.atan2(sign * across, down) - from_vertical
-        sin, cos = math.sin(sign * angle), math.cos(angle)
-        turn = np.array([[cos, 0, sin], [0, 1, 0], [-sin, 0, cos]])
-        share = weights[:, [KEPT_BONES.index(f'{bone}_{side}') for bone in chain]].sum(axis=1, keepdims=True)
-        result += share * ((positions - hip) @ turn.T + hip - positions)
-        for bone in chain:
-            skeleton[f'{bone}_{side}'] = tuple(turn @ (point - hip) + hip for point in skeleton[f'{bone}_{side}'])
-    return result
-
-
 def hang_forearms(positions, weights, skeleton, from_vertical):
     """Relaxed arms: below the elbow they hang almost straight down."""
     result = positions.copy()

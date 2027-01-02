@@ -1804,9 +1804,9 @@ Sample first: the row of houses on the north side of Marktplatz, from number 24 
 
 Order of work and test results: [plan-032](plan/plan-032-facades.md).
 
-### <a id="proposed-fr-140"></a>FR-140 Real dialect recordings
+### <a id="proposed-fr-141"></a>FR-141 Real dialect recordings
 
-Status: **Proposed**. Waits for Adrian's confirmation and for the speaker's consent. Nothing is built and no recording is in the repository.
+Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. The speaker agreed on the same day that the voice is public. Not built yet, and no recording is in the repository. Order of work and tests: [plan-038](plan/plan-038-dialect-recordings.md).
 
 Why: Adrian sent 47 short recordings in St. Gallen dialect on 2 January 2027, and the raw version they were cut from, and asked what can be made of them. He added that the sentences are to be spread at random and in different pitches. Real voices make the city more alive than generated ones.
 
@@ -1822,7 +1822,7 @@ Why: Adrian sent 47 short recordings in St. Gallen dialect on 2 January 2027, an
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 1 | No recording is pushed before the speaker agrees that the voice is public, also in a changed pitch: in the game and in this public repository, where a file stays in the history even after it is deleted. The consent is noted in [QUELLEN.md](assets/sources/QUELLEN.md) without the speaker's name, unless the speaker wants to be named. The raw version never goes into the repository. | Review before the first push |
+| 1 | No recording is pushed before the speaker agrees that the voice is public, also in a changed pitch: in the game and in this public repository, where a file stays in the history even after it is deleted. The consent is noted in [QUELLEN.md](assets/sources/QUELLEN.md) without the speaker's name, unless the speaker wants to be named. Only the clips that the game uses go into the repository, without metadata, and never the raw version. | Review before the first push |
 | 2 | The recordings are used as in the table below. A speech bubble shows the sentence exactly as it is spoken. | Unit test that every line has its file, Adrian listens |
 | 3 | [Walti](characters.md#walti) speaks with the real voice only, never mixed with his generated one. Sentences without a recording are dropped for him, except «Sowieso ohni!», which stays as a speech bubble without sound until it is recorded. | Unit test, Adrian listens |
 | 4 | Pipo and Wurst-Trudi keep their voices. The parodies never get this voice. | Unit test of the voices per figure |
@@ -1848,19 +1848,19 @@ Why: Adrian sent 47 short recordings in St. Gallen dialect on 2 January 2027, an
 | Later: sellers at OLMA and on match day ([FR-063](#fr-063), [FR-064](#proposed-fr-064)) | With these events | 03, 08 `woetsch_e_worscht`, 20 `frisch_vom_grill`, 21 `doerfs_meh_sii`, 24 `chunsch_wieder` |
 | Not used yet, the meaning is unclear | | 15 `alli_gaesse`, 16 `wie_du_das_machsch`, 17 `funktioniert_gliich`, 32 `mit_senf`, 41 `mer_schaffed_da` |
 
-Changes to other requirements, only once this one is confirmed: [FR-059](#fr-059) and [FR-102](#proposed-fr-102) point 6 ask for generated voices, and [FR-067](#fr-067) excludes recordings at events. All three then allow recordings whose speaker agreed. Real chants and recordings from others stay excluded.
+Changes to other requirements, made together with the code: [FR-059](#fr-059) and [FR-102](#proposed-fr-102) point 6 ask for generated voices, and [FR-067](#fr-067) excludes recordings at events. All three then allow recordings whose speaker agreed. Real chants and recordings from others stay excluded.
 
 The market crier and the chestnut seller of [FR-137](#proposed-fr-137) stay postponed, no file name fits them.
 
-**Open questions for Adrian**
+**Decided on 2 January 2027**
 
-| # | Question | Proposal |
+| # | Question | Decision |
 |---:|---|---|
-| 1 | Whose voice is it, and does this person agree that it is public in the game and in the repository? | Nothing is pushed before the yes |
+| 1 | May the voice be public in the game and in the repository? | Yes, the speaker agreed |
 | 2 | Does Walti get the real voice, while Pipo and Trudi keep theirs? | Yes |
-| 3 | What exactly is said in 15, 16, 17, 32 and 41, and who should say it? | Leave them out at first |
+| 3 | What about 15, 16, 17, 32 and 41, whose meaning is unclear? | Left out at first |
 
-Order of work: after previews 5 and 6. The plan follows after the confirmation.
+Order of work: after preview 6.
 
 ## Assumptions and open issues
 

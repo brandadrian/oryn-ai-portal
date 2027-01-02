@@ -38,6 +38,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-036](plan-036-olma-grounds.md) | Olma grounds on a normal day | Sample in progress |
 | [plan-033](plan-033-museum-quarter.md) | Museum quarter from the Kantonsschule to the Olma as in reality | Sample built, not yet seen by Adrian |
 | [plan-036](plan-036-olma-grounds.md) | Olma grounds on a normal day | Sample built, not yet seen by Adrian |
+| [plan-038](plan-038-dialect-recordings.md) | Real dialect recordings for Walti, passers-by and a spectator | Confirmed, starts after preview 6 |
 | [plan-031](plan-031-haus-des-doeners.md) | Haus des Döners to walk into | Sample built, Adrian has not seen it yet |
 | [plan-021](plan-021-signs.md) | Signposts with directions and street names | Sample built, waits for Adrian |
 | [plan-032](plan-032-facades.md) | Plaster, stains, shutters, flower boxes and lit windows | Built for the city, Adrian looks at it |

@@ -9,6 +9,7 @@ import type { StreetHousesContent } from '../content/schemas/houses';
 import type { OldTownShopsContent } from '../content/schemas/old-town-shops';
 import type { PhoneContent } from '../content/schemas/phone';
 import type { ScootersContent } from '../content/schemas/scooters';
+import type { ChurchesContent } from '../content/schemas/churches';
 
 /**
  * Everything that makes up one year of the city. What a year does not list does not exist in it,
@@ -36,4 +37,5 @@ export interface YearContent {
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
   phone?: PhoneContent;
+  churches?: ChurchesContent;
 }

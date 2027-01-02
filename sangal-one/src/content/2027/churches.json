@@ -1,0 +1,31 @@
+{
+  "source": "Churches outside the old town. Walls and roofs come from the survey, colours, windows, towers and tile patterns are set by hand",
+  "houseLooks": [
+    {
+      "house": "89585097",
+      "note": "St. Leonhard: yellowish sandstone",
+      "wall": "#d8c8a6",
+      "roof": "#7a4a36"
+    },
+    { "house": "89528712", "note": "Linsebühl: light limestone", "wall": "#d9d4c6", "roof": "#55595a" },
+    {
+      "house": "309756288",
+      "note": "St. Otmar: light grey sandstone, red tiles",
+      "wall": "#dad7cd",
+      "roof": "#a9503a"
+    },
+    {
+      "house": "308387984",
+      "note": "Christuskirche: brick, slate roof",
+      "wall": "#f0ede4",
+      "roof": "#63686c"
+    },
+    { "house": "125286545", "note": "St. Fiden", "wall": "#e8dfc9" }
+  ],
+  "churches": [
+    { "name": "St. Leonhard", "house": "89585097", "at": { "x": -901, "z": 471 } },
+    { "name": "Linsebühl", "house": "89528712", "at": { "x": 723, "z": -268 } },
+    { "name": "St. Otmar", "house": "309756288", "at": { "x": -1297, "z": 838 } },
+    { "name": "Christuskirche", "house": "308387984", "at": { "x": -560, "z": -212 } }
+  ]
+}

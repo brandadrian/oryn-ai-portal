@@ -21,6 +21,10 @@ import type { BlumenbergplatzContent } from '../content/schemas/blumenbergplatz'
 import type { StationContent } from '../content/schemas/station';
 import type { StreetHousesContent } from '../content/schemas/houses';
 import type { OldTownShopsContent } from '../content/schemas/old-town-shops';
+import type { OldTownLandmarksContent } from '../content/schemas/old-town-landmarks';
+import type { OldTownPavingContent } from '../content/schemas/old-town-paving';
+import type { AbbeyContent } from '../content/schemas/abbey';
+import type { GrabenContent } from '../content/schemas/graben';
 import type { PeopleContent } from '../content/schemas/people';
 import type { PhoneContent } from '../content/schemas/phone';
 import type { RailContent } from '../content/schemas/rail';
@@ -67,6 +71,10 @@ export interface YearContent {
   bridges?: BridgesContent;
   oldTownFurniture?: OldTownFurnitureContent;
   oldTownShops?: OldTownShopsContent;
+  oldTownLandmarks?: OldTownLandmarksContent;
+  oldTownPaving?: OldTownPavingContent;
+  abbey?: AbbeyContent;
+  graben?: GrabenContent;
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
   people?: PeopleContent;

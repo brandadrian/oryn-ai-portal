@@ -1,4 +1,5 @@
 // Shape of the content files. The build checks every file against its schema, the types are derived from it
+import { abbey } from './abbey';
 import { blumenbergplatz } from './blumenbergplatz';
 import { bridges } from './bridges';
 import { buses } from './buses';
@@ -7,6 +8,7 @@ import { centre } from './centre';
 import { controls } from './controls';
 import { credits } from './credits';
 import { football } from './football';
+import { graben } from './graben';
 import { grabenhalle } from './grabenhalle';
 import { hotspots } from './hotspots';
 import { lounge } from './lounge';
@@ -15,6 +17,8 @@ import { multergasse } from './multergasse';
 import { mustard } from './mustard';
 import { neumarkt } from './neumarkt';
 import { oldTownFurniture } from './old-town-furniture';
+import { oldTownLandmarks } from './old-town-landmarks';
+import { oldTownPaving } from './old-town-paving';
 import { oldTownShops } from './old-town-shops';
 import { people } from './people';
 import { phone } from './phone';
@@ -35,9 +39,12 @@ import { waters } from './waters';
 export const schemas = {
   'campus-people': campusPeople,
   'old-town-furniture': oldTownFurniture,
+  'old-town-landmarks': oldTownLandmarks,
+  'old-town-paving': oldTownPaving,
   'old-town-shops': oldTownShops,
   'road-traffic': roadTraffic,
   'road-vehicles': roadVehicles,
+  abbey,
   blumenbergplatz,
   bridges,
   buses,
@@ -45,6 +52,7 @@ export const schemas = {
   controls,
   credits,
   football,
+  graben,
   grabenhalle,
   hotspots,
   lounge,

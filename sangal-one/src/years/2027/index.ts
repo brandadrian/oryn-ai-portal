@@ -18,6 +18,10 @@ import neumarkt from '../../content/2027/neumarkt.json';
 import blumenbergplatz from '../../content/2027/blumenbergplatz.json';
 import station from '../../content/2027/station.json';
 import oldTownShops from '../../content/2027/old-town-shops.json';
+import oldTownLandmarks from '../../content/2027/old-town-landmarks.json';
+import oldTownPaving from '../../content/2027/old-town-paving.json';
+import abbey from '../../content/2027/abbey.json';
+import graben from '../../content/2027/graben.json';
 import people from '../../content/2027/people.json';
 import phone from '../../content/2027/phone.json';
 import buses from '../../content/2027/buses.json';
@@ -60,6 +64,10 @@ export const year: CityYear = {
     scooters,
     sounds,
     oldTownShops,
+    oldTownLandmarks,
+    oldTownPaving,
+    abbey,
+    graben,
     spisergasse,
     people,
     rail,

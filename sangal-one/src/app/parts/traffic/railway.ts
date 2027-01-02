@@ -77,6 +77,10 @@ const districts = (): DistrictMap => parts.districts.districts;
 const camera = (): PerspectiveCamera => parts.renderer.C;
 const groundAt = (x: number, z: number): number => game.ground(x, z);
 
+let passing: { x: number; z: number; speed: number }[] = [];
+/** Places of the trains near the player, without the one the player sits in */
+export const passingTrains = (): typeof passing => passing;
+
 export const onRails = (x: number, z: number): boolean => net.isOnRails(x, z);
 
 /** One step of all trains */
@@ -91,6 +95,9 @@ export function railwayStep(dt: number): void {
     return [{ speed, isRidden: game.passenger?.rail === model, cars }];
   });
   sounds.update(heard, performance.now());
+  passing = heard.flatMap(({ isRidden, speed, cars }) =>
+    isRidden ? [] : cars.filter(({ hidden }) => !hidden).map(({ x, z }) => ({ x, z, speed })),
+  );
 }
 
 /** For the road traffic: does a train come soon on the track at (x, z)? Who stands on it already drives away */

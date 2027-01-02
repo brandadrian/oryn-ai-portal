@@ -166,6 +166,8 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
 | <a id="fr-106"></a>FR-106 | Natural grass | Lawns and meadows look natural, with blades, flowers and patches near the player. Checks: [detail](#proposed-fr-106). | Could | S-01 | UC-01 |
 
+| <a id="fr-108"></a>FR-108 | Murmur, Drei Weieren and organ | Where people stand, a quiet murmur is heard. At Drei Weieren there are music from loudspeakers, splashing and far laughter. Near St. Laurenzen an organ is heard. Checks: [detail](#proposed-fr-108). | Could | S-01 | UC-01 |
+
 ## Non Functional Requirements
 
 | ID | Name | Description | Weight | Stakeholder |
@@ -938,6 +940,42 @@ Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked o
 | 6 | 2027 only ([NFR-013](#nfr-013)). Pictures are self-made or CC0 and listed ([NFR-005](#nfr-005)). | Test of the years, review |
 
 Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
+
+### <a id="proposed-fr-108"></a>FR-108 Murmur, Drei Weieren and organ
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built, tests in [plan-011](plan/plan-011-ambient-sounds.md).
+
+Why: Adrian asked on 2 January 2027 for quiet conversations in the city where there are people, and at the ponds for background music from loudspeakers and splashing people, and organ music when passing the church of St. Laurenzen. Only 2027.
+
+What exists: [FR-094](#proposed-fr-094) plays a crowd at fixed places of the old town, whether figures stand there or not. [FR-093](#proposed-fr-093) covers the splashes of the own swimming only. This requirement adds the other people and does not change these.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | A quiet murmur is heard where figures really stand or walk. It grows with their number and closeness. Without figures there is none. | Walk to a busy and to an empty street, unit test of the level |
+| 2 | No word can be understood, or it sounds Swiss German. | Adrian listens |
+| 3 | At Drei Weieren quiet music comes from loudspeakers on the lawns. It has a direction and gets quieter with distance. The music is made in the game like the radio, with a calm style. | Walk around the ponds |
+| 4 | At the water people are heard splashing, and now and then laughter from further away. | Walk to all three ponds |
+| 5 | It follows the volume «city», stays far quieter than the other sounds ([FR-026](#fr-026)) and stays within the limits of [FR-094](#proposed-fr-094): 40 MB of memory, loaded after the start, only CC0, CC BY or own. | Measurement, check of the source list |
+| 6 | At St. Laurenzen an organ is heard within a few metres, muffled through the walls and clearest at the portal. It fades in and out slowly. | Walk around the church |
+| 7 | The organ plays a public domain piece, for example by Bach, made in the game. A recording would need CC0 or CC BY for the performance too. | Adrian listens, check of the source list |
+
+The game is always a summer day, so no switch for season or time of day is needed.
+
+#### Recordings
+
+Licences read on 2 January 2027 from the Freesound pages. Nobody has listened to them.
+
+| For | Recording | Licence | Length | State |
+|---|---|---|---:|---|
+| Murmur | [Talking in a theatre foyer](https://freesound.org/people/trezz77/sounds/546676/), trezz77 | CC0 | 1:03 | In the game |
+| Murmur, second | [Small crowd in a room](https://freesound.org/people/Breviceps/sounds/457043/), Breviceps | CC0 | 0:16 | In the game |
+| Splashing | [Splashing in a lake](https://freesound.org/people/vero.marengere/sounds/524524/), vero.marengere | CC0 | 0:15 | In the game |
+| Swimming | [Jumping into a lake and swimming](https://freesound.org/people/lurpsis/sounds/444015/), lurpsis | CC0 | 0:42 | In the game |
+| Swimming, second | [Swimming and paddling](https://freesound.org/people/tbsounddesigns/sounds/530158/), tbsounddesigns | CC0 | 0:17 | In the game |
+| Laughter | [Women laughing outdoors](https://freesound.org/people/Martina_Leitschuh/sounds/582757/), Martina_Leitschuh | CC BY 4.0 | 0:02 | In the game, credit in the game |
+| Music | none | own | | Made in the game |
+| Organ | none needed, Bach is made in the game | own | | Made in the game |
+| Organ, only if the made one does not convince | [Organ chords, no known piece](https://freesound.org/people/Beetlemuse/sounds/527206/), Beetlemuse | CC0 | 0:43 | Optional |
 
 ## Assumptions and open issues
 

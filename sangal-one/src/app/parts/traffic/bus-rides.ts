@@ -55,7 +55,7 @@ const say = (text: string): void => {
   parts.vehicles.say(text);
 };
 const chime = (): void => {
-  parts.sound.sfxDoor();
+  parts.sound.sfxBusDoor();
 };
 
 const createFitter = (): BusFitter =>

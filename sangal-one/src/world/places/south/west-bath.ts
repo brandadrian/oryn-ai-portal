@@ -1,6 +1,6 @@
 import { BLUE, CONCRETE, RED, drawBathHouse } from './bath-house';
 import type { BathPictures } from './bath-pictures';
-import type { HandPlace } from './hand-place';
+import type { HandPlace, Local } from './hand-place';
 import { drawMeasuredShape, onlyRoof } from './measured-shape';
 import { placeAt, type SouthSite } from './site';
 
@@ -18,35 +18,79 @@ const HEAD_WIDTH = 5.4;
 const HEAD_LENGTH = 4;
 const HEAD_TOP = 109.7;
 
-/** Base under the gallery and wide bathing jetty with a slanted edge, railing, ladder and life ring */
-function drawJetty(site: SouthSite, place: HandPlace): void {
-  const { materials } = site;
-  const [y, near, far] = [DECK_Y, DECK_NEAR, DECK_FAR];
-  place.wall(materials.rough, [14, -14], [WATER - 0.4, FLOOR - 0.3], -2.1, 3);
+/** Panels of boards side by side: both ends and the edge to the water, which steps back to the east */
+const DECK_PANELS: readonly Local[] = [
+  [-10.5, -5, DECK_FAR],
+  [-4.96, 0.6, -6.6],
+  [0.64, 6.4, -6],
+  [6.44, 12.4, -5.5],
+];
+/** Railings at the edge, in the same way */
+const RAILS: readonly Local[] = [
+  [-10, -5.6, DECK_FAR],
+  [-4.4, -2.9, -6.6],
+  [1.4, 6, -6],
+  [7, 12, -5.5],
+];
+/** Steps into the water between two railings */
+const STEPS_AT = -1.2;
+
+/** Boards along the jetty on two bearers, with posts in the water */
+function drawPanel({ materials }: SouthSite, place: HandPlace, [from, to, edge]: Local): void {
+  const y = DECK_Y;
+  const deep = DECK_NEAR - edge;
   place.quad(
     materials.deck,
     [
-      [11, y, far + 1.8],
-      [-9, y, far],
-      [-12, y, near],
-      [13, y, near],
+      [from, y, edge],
+      [from, y, DECK_NEAR],
+      [to, y, DECK_NEAR],
+      [to, y, edge],
     ],
-    9,
-    2.2,
+    deep / 2.2,
+    (to - from) / 2.2,
   );
-  place.beam([11, y - 0.12, far + 1.8], [-9, y - 0.12, far], [0.24, 0.12], 0x756d5f);
-  for (let along = -8; along <= 11; along += 3.1)
-    place.box([along, y - 0.8, far + 1 + (along + 8) * 0.09], [0.2, 1.4, 0.2], POST_WOOD);
-  const middle = place.at(1, 0, (near + far) / 2 + 0.3);
+  const [middle, length] = [(from + to) / 2, to - from];
+  place.box([middle, y - 0.09, edge + 0.04], [length, 0.16, 0.08], 0x756d5f);
+  place.box([from + 0.04, y - 0.09, (edge + DECK_NEAR) / 2], [0.08, 0.16, deep], 0x756d5f);
+  for (const along of [from + 0.4, to - 0.4])
+    for (const back of [edge + 0.5, DECK_NEAR - 0.9])
+      place.box([along, y - 0.85, back], [0.2, 1.5, 0.2], POST_WOOD);
+}
+
+/** Wooden steps with two steel handrails that lead into the water */
+function drawBathingSteps(place: HandPlace): void {
+  const edge = -6.6;
+  for (let step = 0; step < 4; step++)
+    place.box([STEPS_AT, DECK_Y - 0.2 - step * 0.22, edge - 0.18 - step * 0.3], [1.3, 0.06, 0.3], 0x7d4a36);
+  for (const side of [-0.72, 0.72]) {
+    place.box([STEPS_AT + side, DECK_Y + 0.5, edge + 0.1], [0.07, 1, 0.07], RAILING);
+    place.beam(
+      [STEPS_AT + side, DECK_Y + 1, edge + 0.1],
+      [STEPS_AT + side, WATER - 0.1, edge - 1.7],
+      [0.06, 0.06],
+      0xa9adad,
+    );
+  }
+}
+
+/** Base under the gallery and wide bathing jetty with a slanted edge, railing, ladder and life ring */
+function drawJetty(site: SouthSite, place: HandPlace): void {
+  const { materials } = site;
+  const y = DECK_Y;
+  place.wall(materials.rough, [14, -14], [WATER - 0.4, FLOOR - 0.3], -2.1, 3);
+  for (const [from, to, edge] of DECK_PANELS) drawPanel(site, place, [from, to, edge]);
+  const middle = place.at(1, 0, -4.2);
   site.water.addDeck(site.tile, [middle[0], middle[2]], [11.6, 2.1], place.turn, y);
-  for (const along2 of [-9, -6, -3, 2, 5, 8])
-    place.box([along2, y + 0.5, far + 0.12 + (along2 + 9) * 0.09], [0.08, 1, 0.08], RAILING);
-  place.beam([-9, y + 1, far + 0.12], [-3, y + 1, far + 0.66], [0.06, 0.06], RAILING);
-  place.beam([2, y + 1, far + 1.11], [8, y + 1, far + 1.65], [0.06, 0.06], RAILING);
-  place.box([-3.1, y + 1.3, far + 0.66], [0.06, 2, 0.06], 0xdfe3e3);
-  place.part('ring', [-3.1, y + 0.9, far + 0.5], [0.6, 0.35, 1], 0xe34b3d, Math.PI);
-  place.box([-3.1, y + 2, far + 0.6], [0.5, 0.4, 0.04], 0x2b62a8);
-  for (const sign of [-1, 1]) place.box([-1 + sign * 0.35, y - 0.1, far + 0.5], [0.05, 2.2, 0.05], 0xb9bdbd);
+  for (const [from, to, edge] of RAILS) {
+    for (const along of [from, (from + to) / 2, to])
+      place.box([along, y + 0.5, edge + 0.1], [0.08, 1, 0.08], RAILING);
+    place.beam([from, y + 1, edge + 0.1], [to, y + 1, edge + 0.1], [0.06, 0.06], RAILING);
+  }
+  place.box([-3.1, y + 1.3, -6.5], [0.06, 2, 0.06], 0xdfe3e3);
+  place.part('ring', [-3.1, y + 0.9, -6.62], [0.6, 0.35, 1], 0xe34b3d, Math.PI);
+  place.box([-3.1, y + 2, -6.56], [0.5, 0.4, 0.04], 0x2b62a8);
+  drawBathingSteps(place);
 }
 
 /** Long side of a head building with its gable, s is -1 to the water and 1 to the land */
@@ -197,7 +241,11 @@ function drawBoat(place: HandPlace): void {
 
 /** South-western changing house of 1899, the community bath: gallery over the jetty, two head buildings */
 export function drawWestBath(site: SouthSite, pictures: BathPictures, firstAid: string): void {
-  drawMeasuredShape(site.batch, site.tile, { id: HOUSE, pick: onlyRoof(site.materials.tile), metres: 2.6 });
+  drawMeasuredShape(site.batch, site.tile, {
+    id: HOUSE,
+    pick: onlyRoof(site.materials.tileAged),
+    metres: 2.6,
+  });
   const place = drawBathHouse(site, {
     f: FLOOR,
     e: EAVE,

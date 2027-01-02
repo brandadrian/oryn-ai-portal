@@ -5,16 +5,21 @@ import {
   type WebGLProgramParametersWithUniforms,
 } from 'three';
 
-const SHEEN = 'vec3(0.62,0.72,0.78)';
+const SHEEN = 'vec3(0.55,0.66,0.66)';
+/** Gusts ripple some parts of the pond, the others lie still as a mirror */
 const WAVES = `#include <normal_fragment_maps>
 vec2 q=vW.xz;float tm=waterTime;
+float gust=smoothstep(-.5,1.3,sin(q.x*.061+tm*.05+sin(q.y*.083)*1.7)+sin(q.y*.097-tm*.04+q.x*.034)*.8);
 vec2 wd=vec2(sin(q.x*.9+tm*.8+sin(q.y*.5+tm*.5)*1.3)+sin(q.y*1.7-tm*1.1+q.x*.3)*.6,cos(q.y*.8-tm*.7+sin(q.x*.6)*1.2)+cos(q.x*1.9+tm*.9)*.6);
-wd+=vec2(sin(q.x*4.3+q.y*2.1+tm*1.9),cos(q.y*5.1-q.x*1.7-tm*1.6))*.35;
+vec2 fine=vec2(sin(q.x*4.3+q.y*2.1+tm*1.9)+sin(q.x*7.1-q.y*3.7+tm*2.6)*.6,cos(q.y*5.1-q.x*1.7-tm*1.6)+cos(q.y*8.3+q.x*2.9-tm*2.9)*.6);
+fine*=1./(1.+dot(fwidth(q),fwidth(q))*9.);
+wd=wd*(.25+.75*gust)+fine*(.12+.5*gust);
 normal=normalize(normal+(viewMatrix*vec4(wd.x,0.,wd.y,0.)).xyz*.035);`;
+/** The reflection below shines through, more when seen flat. Each ripple covers or opens it a little, which breaks it up */
 const GLOSS = `#include <opaque_fragment>
 float fr=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),2.2),rip=(wd.x+wd.y)*.5;
-gl_FragColor.rgb+=${SHEEN}*(.02+.1*fr)*smoothstep(.7,1.9,rip);
-gl_FragColor.a=clamp(.8-.42*fr+.05*rip,.3,.86);`;
+gl_FragColor.rgb+=${SHEEN}*(.015+.1*fr)*smoothstep(.6,1.8,rip);
+gl_FragColor.a=clamp(.9-.46*fr+.13*rip,.4,.95);`;
 
 function addWaves(shader: WebGLProgramParametersWithUniforms, time: IUniform<number>): void {
   shader.uniforms.waterTime = time;
@@ -34,8 +39,9 @@ function addWaves(shader: WebGLProgramParametersWithUniforms, time: IUniform<num
 /** Dark green with gentle waves. The reflection below shines through. */
 export function createWaterMaterial(time: IUniform<number>): MeshStandardMaterial {
   const material = new MeshStandardMaterial({
-    color: 0x223022,
-    roughness: 0.22,
+    color: 0x14240d,
+    roughness: 0.12,
+    envMapIntensity: 0.35,
     metalness: 0,
     transparent: true,
   });

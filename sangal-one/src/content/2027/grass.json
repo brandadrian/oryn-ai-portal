@@ -15,5 +15,48 @@
     }
   },
   "usual": "lawn",
-  "areas": [{ "name": "Steg am Mannenweier", "at": [615, 472], "radius": 75, "look": "meadow" }]
+  "areas": [
+    {
+      "name": "Liegewiese am Mannenweier, Westende",
+      "at": [575, 503],
+      "radius": 14,
+      "look": "lawn"
+    },
+    {
+      "name": "Liegewiese beim Milchhüsli",
+      "at": [695, 433],
+      "radius": 20,
+      "look": "lawn"
+    },
+    {
+      "name": "Liegewiese am Frauenweier",
+      "at": [990, 215],
+      "radius": 45,
+      "look": "lawn"
+    },
+    {
+      "name": "Steg am Mannenweier",
+      "at": [615, 472],
+      "radius": 75,
+      "look": "meadow"
+    },
+    {
+      "name": "Hang nördlich des Mannenweiers",
+      "at": [585, 385],
+      "radius": 75,
+      "look": "meadow"
+    },
+    {
+      "name": "Damm am Buebenweier",
+      "at": [922, 310],
+      "radius": 30,
+      "look": "meadow"
+    },
+    {
+      "name": "Hang nördlich des Buebenweiers",
+      "at": [780, 255],
+      "radius": 55,
+      "look": "meadow"
+    }
+  ]
 }

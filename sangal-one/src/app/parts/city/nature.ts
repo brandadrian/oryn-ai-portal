@@ -1,25 +1,26 @@
-// Plants and animals of the areas in content/2027/dreiweieren.json (FR-104), drawn by world/nature
+// Plants and animals of the areas in content/2027/dreiweieren.json (FR-104, FR-106, FR-110), drawn by world/nature
 import type { Object3D } from 'three';
-import type { NatureArea } from '../../../content/schemas/dreiweieren';
+import type { NatureArea, TreeKind } from '../../../content/schemas/dreiweieren';
 import { distanceToRing } from '../../../domain/city/ring';
-import { isInWater } from '../../../domain/city/water';
+import { isInWater, type Shore } from '../../../domain/city/water';
 import { createDucks, moveDuck, type Duck, type Pond } from '../../../domain/nature/ducks';
 import { createRandomFor, type Random } from '../../../shared/random';
-import type { Tree } from '../../../world/city/trees';
 import type { TileView } from '../../../world/city/district/tile-view';
+import { createDuck, createLilies, createReeds } from '../../../world/nature/nature-view';
 import {
-  createBushes,
-  createDuck,
-  createReeds,
-  createTrees,
-  type Ground,
-} from '../../../world/nature/nature-view';
+  createShorePlants,
+  createShoreTrees,
+  type ShorePlants,
+  type ShoreTree,
+} from '../../../world/nature/shore-trees';
 import { content } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
 
 /** Plants and animals appear this near to the player */
 const ACTIVE_M = 220;
+/** From the middle of a tile to its corner */
+const NEIGHBOUR_M = 142;
 
 const isNear = (area: NatureArea, x: number, z: number, more = 0): boolean =>
   Math.hypot(x - area.at[0], z - area.at[1]) < area.radius + more;
@@ -29,30 +30,95 @@ const tileAt = (x: number, z: number): TileView | undefined => {
   return tile && 'group' in tile ? tile : undefined;
 };
 
-/** Measured trees that get the look of their area, by tile. They are taken out of the usual ones. */
-const taken = new Map<string, Tree[][]>();
+/** Trees below this height get the look of the small ones */
+const SMALL_TREE_M = 9;
+/** Between two bushes of a thicket */
+const THICKET_STEP_M = 1.5;
+/** Between two clumps of reed */
+const REED_STEP_M = 1.3;
+/** Cards with leaves of one tree */
+const LEAVES = { full: 420, small: 210 };
+
+/** Plants of each tile. The measured trees among them are taken out of the usual ones. */
+const taken = new Map<string, ShoreTree[]>();
+
+const kindOf = (name: string): TreeKind => {
+  const kind = content.dreiweieren.treeKinds[name];
+  if (!kind) throw new Error(`Unknown kind of tree: ${name}`);
+  return kind;
+};
+
+const shoreDistance = ({ water = [] }: TileView, x: number, z: number): number =>
+  Math.min(Infinity, ...water.map(({ outer }) => distanceToRing(outer, x, z)));
 
 function takeTrees(tile: TileView, area: NatureArea): void {
-  const inArea = tile.trees.filter(([x, z]) => isNear(area, tile.cx + x / 100, tile.cz + z / 100));
-  if (!inArea.length) return;
-  tile.trees = tile.trees.filter((tree) => !inArea.includes(tree));
-  const kinds = area.trees.map((): Tree[] => []);
-  inArea.forEach(([east, south, height, radius], i) => {
+  const { shoreReach } = content.dreiweieren;
+  const own = taken.get(tile.key) ?? [];
+  tile.trees = tile.trees.filter(([east, south, heightCm, radiusCm]) => {
     const [x, z] = [tile.cx + east / 100, tile.cz + south / 100];
-    const tree = { x, z, ground: 0, height: height / 100, radius: radius / 100 };
-    kinds[i % kinds.length]?.push(tree);
+    if (!isNear(area, x, z) || shoreDistance(tile, x, z) > shoreReach) return true;
+    const height = heightCm / 100;
+    // The place decides, so that a tree has the same look at every start
+    const name = area.trees[Math.abs(Math.round(x * 7 + z * 13)) % area.trees.length] ?? area.smallTree;
+    const kind = kindOf(height < SMALL_TREE_M ? area.smallTree : name);
+    own.push({ x, z, ground: 0, height, radius: radiusCm / 100, kind });
+    return false;
   });
-  taken.set(tile.key, kinds);
+  taken.set(tile.key, own);
 }
 
-function plantTrees(tile: TileView, group: Object3D, area: NatureArea): void {
+type Place = readonly [x: number, z: number];
+
+/** Places on the shore of a tile near the line between two places, about `step` metres apart */
+function alongShore(tile: TileView, from: Place, to: Place, step: number, random: Random): Shore[] {
+  const half = parts.districts.districts.tile / 2;
+  const count = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / step);
+  return Array.from({ length: count }, (_, i) => {
+    const share = (i + random()) / count;
+    const [x, z] = [from[0] + (to[0] - from[0]) * share, from[1] + (to[1] - from[1]) * share];
+    const isOwn = Math.abs(x - tile.cx) <= half && Math.abs(z - tile.cz) <= half;
+    return isOwn ? parts.water.waterShore(tile, x, z, 12) : null;
+  }).filter((shore) => shore !== null);
+}
+
+/** Bushes that follow the shore. Each tile plants those at its own part of the shore */
+function growThickets(tile: TileView, area: NatureArea, random: Random): ShoreTree[] {
+  const kind = kindOf('shrub');
+  return area.thickets.flatMap(({ from, to, height: [lowest, highest] }) =>
+    alongShore(tile, from, to, THICKET_STEP_M, random).flatMap((shore) => {
+      const height = lowest + random() ** 1.6 * (highest - lowest);
+      const back = 0.7 + random() * 1.8;
+      const at = { x: shore.x - shore.nx * back, z: shore.z - shore.nz * back };
+      if (parts.terrain.footprint(at.x, at.z)) return [];
+      return [{ ...at, ground: 0, height, radius: height * 0.5, kind }];
+    }),
+  );
+}
+
+function plantShore(tile: TileView, group: Object3D, area: NatureArea, plants: ShorePlants): void {
   const random = createRandomFor(tile.i * 31 + tile.j * 7 + 8800);
-  taken.get(tile.key)?.forEach((trees, i) => {
-    const kind = content.dreiweieren.treeKinds[area.trees[i] ?? ''];
-    if (!kind || !trees.length) return;
-    const standing = trees.map((tree) => ({ ...tree, ground: game.ground(tree.x, tree.z) }));
-    group.add(...createTrees(standing, kind, parts.trees.leafMat, random));
+  const trees = [...(taken.get(tile.key) ?? []), ...growThickets(tile, area, random)];
+  const standing = trees.map((tree) => ({ ...tree, ground: game.ground(tree.x, tree.z) }));
+  taken.delete(tile.key);
+  if (standing.length) group.add(...createShoreTrees(standing, plants, random));
+  const reeds = area.reeds.flatMap(({ from, to }) =>
+    alongShore(tile, from, to, REED_STEP_M, random).map(({ x, z, nx, nz, level }) => ({
+      x: x + nx * 0.35,
+      y: level,
+      z: z + nz * 0.35,
+    })),
+  );
+  if (reeds.length) group.add(createReeds(reeds, random));
+  const lilies = area.lilies.flatMap(({ at, radius, count }) => {
+    const water = tile.water?.find((deep) => isInWater(deep, ...at));
+    if (!water) return [];
+    const spots = Array.from({ length: count }, () => {
+      const [angle, distance] = [random() * 7, Math.sqrt(random()) * radius];
+      return { x: at[0] + Math.cos(angle) * distance, y: water.level, z: at[1] + Math.sin(angle) * distance };
+    });
+    return spots.filter(({ x, z }) => isInWater(water, x, z));
   });
+  if (lilies.length) group.add(createLilies(lilies, random));
 }
 
 /** The ducks of an area, half of them on a phone */
@@ -73,21 +139,12 @@ function createFlocks(area: NatureArea, isSmall: boolean, random: Random) {
   });
 }
 
-/** Bushes, reeds, ducks and blades of one area, created when the player comes near for the first time */
+/** Ducks of one area, created when the player comes near for the first time */
 function createLife(area: NatureArea, isSmall: boolean) {
   const [ax, az] = area.at;
   const home = tileAt(ax, az);
   if (!home) return null;
   const random = createRandomFor(4711);
-  const { S: scene } = parts.renderer;
-  const onGround = ([x, z]: readonly [number, number]): Ground => ({ x, y: game.ground(x, z), z });
-  scene.add(createBushes(area.bushes.at.map(onGround), area.bushes.color, random));
-  const shores = area.reeds.flatMap(([x, z]) => {
-    const tile = tileAt(x, z);
-    const shore = tile && parts.water.waterShore(tile, x, z, 40);
-    return shore ? [{ x: shore.x, y: shore.level, z: shore.z }] : [];
-  });
-  if (shores.length) scene.add(createReeds(shores, random));
 
   const flocks = createFlocks(area, isSmall, random);
 
@@ -109,9 +166,17 @@ export function setup(): void {
   const isSmall = parts.levels.LEVEL === 'niedrig' || !parts.menuHost.hasKeyboard();
   const living = areas.map((): ((seconds: number) => void) | null => null);
 
+  let plants: ShorePlants | undefined;
+  const plantsOnce = (): ShorePlants =>
+    (plants ??= createShorePlants(
+      parts.trees.leafMat,
+      isSmall ? LEAVES.small : LEAVES.full,
+      createRandomFor(4712),
+    ));
+
   for (const area of areas) {
     tileHooks.push((tile, phase) => {
-      if (!phase && isNear(area, tile.cx, tile.cz, 150)) takeTrees(tile, area);
+      if (!phase && isNear(area, tile.cx, tile.cz, NEIGHBOUR_M)) takeTrees(tile, area);
     });
     const [x, z] = area.at;
     const keys = [-1, 0, 1].flatMap((i) =>
@@ -119,7 +184,7 @@ export function setup(): void {
     );
     for (const key of new Set(keys))
       landmark(key, (tile, group) => {
-        plantTrees(tile, group, area);
+        plantShore(tile, group, area, plantsOnce());
       });
   }
 

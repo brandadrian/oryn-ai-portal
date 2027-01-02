@@ -1009,7 +1009,7 @@ Adrian added on the same day that the hotspots of St. Gallen should be livelier 
 | Grabenhalle (evening events) | only following walkers | 15 | 7 | Stand in groups; FR-115 takes precedence |
 | University (HSG) | only following walkers | 25 | 10 | Walk between buildings, sit on steps, talk |
 
-"Today" counts the fixed walks within 35 m. All numbers of this table are assumptions. The stadium and Olma have crowds of their own with their events.
+On the phone, the Neumarkt stays as today until its draw calls are within the limit; 14 is switched on after that. "Today" counts the fixed walks within 35 m. All numbers of this table are assumptions. The stadium and Olma have crowds of their own with their events.
 
 | # | Requirement | Checked by |
 |---:|---|---|

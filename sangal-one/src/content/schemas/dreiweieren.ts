@@ -31,13 +31,6 @@ const area = z.strictObject({
   /** Reeds stand on the shore nearest to these places */
   reeds: z.array(pair),
   animals: z.array(animal),
-  meadow: z.strictObject({
-    /** Greens of the patches and blades */
-    greens: z.array(color).min(2),
-    flowers: z.array(color),
-    /** Height of the blades in metres */
-    height: z.number().positive(),
-  }),
 });
 
 export const dreiweieren = z.strictObject({

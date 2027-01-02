@@ -40,12 +40,7 @@
         [655, 445],
         [662, 440]
       ],
-      "animals": [{ "kind": "duck", "count": 6, "at": [622, 450], "radius": 12 }],
-      "meadow": {
-        "greens": ["#3f7320", "#4f8726", "#5c8e2e", "#6a9636"],
-        "flowers": ["#f4f1e6", "#e7c93c"],
-        "height": 0.28
-      }
+      "animals": [{ "kind": "duck", "count": 6, "at": [622, 450], "radius": 12 }]
     }
   ]
 }

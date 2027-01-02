@@ -43,6 +43,7 @@ export interface Parts {
   lounge: typeof import('./city/places/lounge');
   espenmoos: typeof import('./city/places/espenmoos');
   university: typeof import('./city/places/university');
+  grass: typeof import('./city/grass');
   people: typeof import('./people/people');
   player: typeof import('./people/player');
   pedestrians: typeof import('./people/pedestrians');

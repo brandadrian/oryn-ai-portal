@@ -2,6 +2,7 @@ import type { StreetMusiciansContent } from '../content/schemas/street-musicians
 import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
+import type { DistrictStreetsContent } from '../content/schemas/district-streets';
 import type { DaylightContent } from '../content/schemas/daylight';
 import type { DreiweierenContent } from '../content/schemas/dreiweieren';
 import type { HotspotsContent } from '../content/schemas/hotspots';
@@ -35,6 +36,7 @@ import type { OldTownShopsContent } from '../content/schemas/old-town-shops';
 import type { OldTownLandmarksContent } from '../content/schemas/old-town-landmarks';
 import type { OldTownPavingContent } from '../content/schemas/old-town-paving';
 import type { AbbeyContent } from '../content/schemas/abbey';
+import type { GrassContent } from '../content/schemas/grass';
 import type { GrabenContent } from '../content/schemas/graben';
 import type { StreetPeopleContent } from '../content/schemas/street-people';
 import type { PeopleContent } from '../content/schemas/people';
@@ -108,6 +110,7 @@ export interface YearContent {
   oldTownPaving?: OldTownPavingContent;
   abbey?: AbbeyContent;
   graben?: GrabenContent;
+  grass?: GrassContent;
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
   people?: PeopleContent;
@@ -123,6 +126,7 @@ export interface YearContent {
   posters?: PostersContent;
   missions?: MissionsContent;
   rail?: RailContent;
+  districtStreets?: DistrictStreetsContent;
   buses?: BusesContent;
   roadTraffic?: RoadTrafficContent;
   roadVehicles?: RoadVehiclesContent;

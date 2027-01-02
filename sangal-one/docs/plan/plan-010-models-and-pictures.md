@@ -36,6 +36,8 @@ Stage 1 (new light and people on the Marktplatz) and stage 2 (MAN standard bus).
 | 2 Bus sample | FR-089 1, FR-087 | MAN standard bus, connected in `src/app/parts/traffic/vehicles.ts` | Opus: shape | None | 2-4 h | Planned |
 | 3 Surfaces | FR-089 11 | Grain of asphalt and slabs, leaf crowns, glass and paint: `world/rendering/`, trees | Opus: performance | None | 2-4 h | Planned |
 | 4 Small things | FR-089 12 | Wires, masts, stop signs, kerbs, rails, positions from content files, first on the sample square | Sonnet: described parts | Entries for signs | 3-5 h | Sample on Marktplatz and Bohl, waits for Adrian |
+| 3 Surfaces | FR-089 11, 13 | Grain of asphalt and slabs, leaf crowns: `world/city/`. Streets with kerbs and rounded bends near the player: `domain/city/street-strips.ts`, places with their own ground in `content/2027/district-streets.json`. Richer grass with blades nearby (FR-106), parked cars in bays, stone walls. Glass and paint are not part of it | Opus: performance | None | 2-4 h | Sample in preview, waiting for Adrian |
+| 4 Small things | FR-089 12 | Wires, masts, stop signs, kerbs, rails, positions from content files, first on the sample square | Sonnet: described parts | Entries for signs | 3-5 h | Planned |
 | 5 People everywhere | FR-089 4, 10 | All near figures, far figures stay in `crowd-batch.ts` | Opus: performance | Looks as entries | 2-4 h | Planned |
 | 6 Buses | FR-087 | Trolleybuses and PostAuto, replaces `world/vehicles/bus-*.ts` | Opus: joints | Entries for further looks | 3-5 h | In review: four kinds built as models and connected, with the MAN sample. Station scenery buses not converted. Speed and memory not measured on a real device |
 | 7 Trains | FR-088 | `world/vehicles/train-*.ts`, `world/places/station/rolling-stock.ts` | Opus: four shapes | None | 4-6 h | Planned |
@@ -67,3 +69,5 @@ Per bus type: left side, right side, front and back, straight on, from far with 
 One entry in `src/content/<year>/street-things.json`: `kind` (`bench`, `litter-bin`, `bollard`, `post-box`, `stop-sign`), `at` (metres east and south), `turn` (radians) and `from`. No program code is needed ([NFR-014](../software-requirements-specification.md#nfr-014)). All things that look the same are one instanced mesh.
 
 Open before the whole city: a tool that writes the entries from the map data, and one mesh per district tile instead of one for the whole city.
+| FR-089 11, 12 | Pictures from close and far next to own photos | Point 11: pictures before and after made on 2 January 2027 (software graphics), Adrian compares. Point 12: not tested yet |
+| FR-089 13 | `tools/test.sh speed` and `memory` after each stage | Stage 3: types, lint, unit tests and build pass. Draw calls and triangles stay within the limits at the pictured places. Frame rate and memory not tested yet |

@@ -1,5 +1,5 @@
 // Furniture of the streets, and then everything that was collected is put onto the ground. See world/city/furniture/
-import type { BufferGeometry } from 'three';
+import { MeshStandardMaterial, type BufferGeometry } from 'three';
 import { drawBicycle } from '../../../world/city/furniture/bicycle';
 import {
   drawBanner,
@@ -53,5 +53,9 @@ export function setup(): void {
   drawOldTownSigns(scene, tools);
   drawOldTownThings(scene, tools);
   parts.facades.buildFacades();
-  addOldTownMeshes(scene, batch, game.ground, [street, grass, abbeyPaving]);
+  addOldTownMeshes(scene, batch, game.ground, [street, grass, abbeyPaving], (material, positions) => {
+    // The paving of the abbey lies below its lawns
+    if (material !== abbeyPaving) parts.grass.rememberFlatPart({ positions, isMeadow: material === grass });
+    if (material instanceof MeshStandardMaterial) parts.districtBuild.withGrit(material);
+  });
 }

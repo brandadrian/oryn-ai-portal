@@ -1,6 +1,7 @@
 import campusPeople from '../../content/2027/campus-people.json';
 import controls from '../../content/2027/controls.json';
 import credits from '../../content/2027/credits.json';
+import districtStreets from '../../content/2027/district-streets.json';
 import daylight from '../../content/2027/daylight.json';
 import hotspots from '../../content/2027/hotspots.json';
 import start from '../../content/2027/start.json';
@@ -37,6 +38,7 @@ import oldTownShops from '../../content/2027/old-town-shops.json';
 import oldTownLandmarks from '../../content/2027/old-town-landmarks.json';
 import oldTownPaving from '../../content/2027/old-town-paving.json';
 import abbey from '../../content/2027/abbey.json';
+import grass from '../../content/2027/grass.json';
 import graben from '../../content/2027/graben.json';
 import people from '../../content/2027/people.json';
 import phone from '../../content/2027/phone.json';
@@ -69,6 +71,7 @@ export const year: CityYear = {
     controls,
     credits,
     daylight,
+    districtStreets,
     loading,
     hotspots,
     menus,
@@ -111,6 +114,7 @@ export const year: CityYear = {
     oldTownPaving,
     abbey,
     graben,
+    grass,
     spisergasse,
     streetPeople,
     streetMusicians,

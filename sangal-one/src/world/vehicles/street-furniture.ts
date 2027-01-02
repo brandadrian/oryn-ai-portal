@@ -56,6 +56,18 @@ function addInstances(
   return mesh;
 }
 
+const BAY = { width: 2, length: 5.4, lift: 0.125, color: 0x6c6a67 };
+const BAY_MATERIAL = new THREE.MeshStandardMaterial({
+  color: BAY.color,
+  roughness: 0.95,
+  polygonOffset: true,
+  polygonOffsetFactor: -2,
+  polygonOffsetUnits: -2,
+});
+
+const createBay = (): THREE.BufferGeometry =>
+  new THREE.PlaneGeometry(BAY.width, BAY.length).rotateX(-Math.PI / 2).translate(0, BAY.lift, 0);
+
 function drawCars(
   group: THREE.Group,
   place: THREE.Object3D,
@@ -64,6 +76,8 @@ function drawCars(
   y: (x: number, z: number) => number,
 ): void {
   const mesh = addInstances(group, look.car(), look.carMaterial, furniture.cars.length);
+  // Asphalt under each car, tilted like the car, over kerb and sidewalk
+  const bays = addInstances(group, createBay(), BAY_MATERIAL, furniture.cars.length);
   const color = new THREE.Color();
   const len = look.carType.wb / 2;
   const width = look.carType.hw * 0.85;
@@ -82,7 +96,10 @@ function drawCars(
     place.updateMatrix();
     mesh.setMatrixAt(i, place.matrix);
     mesh.setColorAt(i, color.set(look.paints[paint] ?? 0));
+    bays.setMatrixAt(i, place.matrix);
   });
+  bays.castShadow = false;
+  bays.computeBoundingSphere();
   mesh.computeBoundingSphere();
 }
 

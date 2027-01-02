@@ -36,27 +36,78 @@
     [42.5, 273.2]
   ],
   "ride": {
-    "seconds": 45,
-    "doorSeconds": 2.5,
-    "rampSeconds": 5,
-    "board": [42, 258],
-    "reach": 8,
-    "exit": [188.9, 557.6, 2.87],
+    "times": {
+      "ride": { "seconds": 45, "doorSeconds": 2.5, "rampSeconds": 5 },
+      "call": { "seconds": 12, "doorSeconds": 1.5, "rampSeconds": 3 }
+    },
+    "stations": {
+      "valley": {
+        "name": "Altstadt",
+        "board": [63.76, 281.1],
+        "reach": 3,
+        "exit": [63.56, 280.87, -0.73],
+        "display": [45.77, 9.28, 259.57, -2.5558]
+      },
+      "top": {
+        "name": "St. Georgen",
+        "board": [188.63, 554.6],
+        "reach": 3,
+        "exit": [189.19, 554.4, 2.87],
+        "display": [188.49, 80.6, 555.82, 0.2665]
+      }
+    },
     "way": [
       [66.23, 10.77, 283.69],
       [75.25, 13.72, 293.0],
-      [186.56, 77.2, 553.1]
+      [186.13, 76.58, 551.55]
     ],
     "arrival": [0.263, 0.965],
     "texts": {
-      "board": "Nach St. Georgen. Die Türen schliessen.",
-      "offer": "<strong>E</strong>　Mühleggbahn nach St. Georgen",
+      "board": "Richtung {to}. Die Türen schliessen.",
+      "offer": "<strong>E</strong>　Mühleggbahn nach {to}",
+      "call": "<strong>E</strong>　Mühleggbahn rufen",
+      "called": "Die Bahn kommt.",
+      "coming": "Die Bahn kommt in {seconds} s",
       "riding": "<strong>F</strong>　{view}",
-      "wait": "Die Bahn hält erst oben.",
-      "arrived": "St. Georgen",
+      "wait": "Aussteigen kannst du an der Endstation.",
       "viewInside": "Blick aus der Kabine",
-      "viewOutside": "Bahn von aussen"
+      "viewOutside": "Bahn von aussen",
+      "displayReady": "bereit",
+      "displayAway": "E = rufen",
+      "displayComing": "kommt {seconds} s",
+      "displayLeaving": "fährt"
     }
+  },
+  "walkways": {
+    "name": "Mühleggbahn",
+    "floors": [
+      { "from": [45.74, 6.3, 259.28], "to": [46.24, 6.3, 260.03], "halfWidth": 0.6 },
+      { "from": [46.28, 6.3, 259.66], "to": [51.72, 6.3, 267.85], "halfWidth": 1.45 },
+      { "from": [51.65, 6.3, 267.48], "to": [52.37, 6.3, 268.56], "halfWidth": 0.75 },
+      { "from": [52.15, 6.3, 268.23], "to": [63.29, 10.16, 280.58], "halfWidth": 1.05 },
+      { "from": [63.29, 10.16, 280.58], "to": [64.36, 10.16, 281.76], "halfWidth": 1.05 },
+      { "from": [188.71, 77.17, 556.71], "to": [188.33, 77.17, 555.31], "halfWidth": 0.9 },
+      { "from": [185.07, 77.17, 555.63], "to": [191.29, 77.17, 553.93], "halfWidth": 0.85 },
+      { "from": [189.72, 77.17, 553.68], "to": [189.38, 77.17, 552.43], "halfWidth": 1.45 }
+    ],
+    "openings": [
+      { "from": [46.37, 259.46], "to": [52.07, 268.04], "halfWidth": 1.89 },
+      { "from": [52.15, 268.23], "to": [60.57, 277.56], "halfWidth": 1.15 },
+      { "from": [188.45, 555.79], "to": [186.92, 550.2], "halfWidth": 3.5 },
+      { "from": [188.7, 556.66], "to": [188.41, 555.6], "halfWidth": 1 }
+    ]
+  },
+  "kiosk": {
+    "question": "Was dörfs si?",
+    "goods": [
+      { "key": "J", "text": "Kafi", "kind": "coffee", "color": "#4a2e1f" },
+      { "key": "K", "text": "Glace", "kind": "glace", "color": "#f3e2a8" },
+      { "key": "L", "text": "Nussgipfel", "kind": "croissant", "color": "#c98a45" }
+    ],
+    "sellerLine": "Gern gscheh, en schöne Tag z Sanggeorge!",
+    "guest": [195.38, 553.9],
+    "seller": [196.38, 552.64],
+    "turn": 0.2665
   },
   "labels": {
     "hall": "Bangor",

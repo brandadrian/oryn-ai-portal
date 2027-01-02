@@ -2,6 +2,9 @@
 import * as THREE from 'three';
 import type { Furniture } from '../../domain/traffic/street-furniture';
 
+/** Name of the mesh with the plain parked cars, for the models that stand in for them nearby */
+export const PARKED_CARS = 'parked-cars';
+
 const LAMP_PARTS = [
   [2.3, 0.11, 4.6, 0x3a3f42],
   [0.3, 0.2, 0.6, 0x3a3f42],
@@ -118,6 +121,11 @@ export function drawFurniture(
     });
     mesh.computeBoundingSphere();
   }
-  if (furniture.cars.length) drawCars(group, place, furniture, look, y);
+  if (furniture.cars.length) {
+    const at = group.children.length;
+    drawCars(group, place, furniture, look, y);
+    const cars = group.children[at];
+    if (cars) cars.name = PARKED_CARS;
+  }
   return group;
 }

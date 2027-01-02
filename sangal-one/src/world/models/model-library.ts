@@ -42,6 +42,8 @@ export class ModelLibrary {
   #files: ModelFiles;
   #shapes = new Map<string, Promise<Object3D>>();
   #looks = new Map<string, Promise<Object3D | null>>();
+  /** One texture for each picture, also if several looks use it */
+  #textures = new Map<string, Promise<Texture>>();
   #glass: Material | null = null;
 
   constructor(content: ModelsContent, settings: PictureSettings, files: ModelFiles = browserFiles) {
@@ -71,8 +73,8 @@ export class ModelLibrary {
     const look = this.#content.looks.find(({ id }) => id === lookId);
     const model = this.#content.models.find(({ id }) => id === look?.model);
     if (!look || !model) throw new Error(`There is no entry for ${lookId}`);
-    const [shape, image] = await Promise.all([this.#shape(model.file), this.#files.picture(look.picture)]);
-    const painted = new MeshStandardMaterial({ map: this.#texture(image), roughness: ROUGHNESS });
+    const [shape, map] = await Promise.all([this.#shape(model.file), this.#picture(look.picture)]);
+    const painted = new MeshStandardMaterial({ map, roughness: ROUGHNESS });
     const original = clone(shape);
     original.traverse((object) => {
       if (!(object instanceof Mesh)) return;
@@ -88,6 +90,15 @@ export class ModelLibrary {
       this.#shapes.set(url, shape);
     }
     return shape;
+  }
+
+  #picture(url: string): Promise<Texture> {
+    let texture = this.#textures.get(url);
+    if (!texture) {
+      texture = this.#files.picture(url).then((image) => this.#texture(image));
+      this.#textures.set(url, texture);
+    }
+    return texture;
   }
 
   #texture(image: HTMLImageElement): Texture {

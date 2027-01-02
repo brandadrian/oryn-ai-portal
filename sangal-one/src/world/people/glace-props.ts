@@ -18,6 +18,8 @@ export function createGlace(kit: Pick<FigureKit, 'parts' | 'shapes'>, colors: re
     group.add(scoop);
     return scoop;
   });
+  // The crowd batch would draw it without its colours and even when it is hidden
+  group.traverse((part) => (part.userData.own = true));
   // In the left hand, upright while the arm is bent
   group.position.set(0, -0.57, 0.08);
   group.rotation.x = 1.2;

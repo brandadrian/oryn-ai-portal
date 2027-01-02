@@ -32,3 +32,17 @@ test('fetch a Glace at the Milchhüsli and eat it', async ({ game }) => {
   await expect(offer).toBeHidden();
   await expect(offer).toBeVisible({ timeout: EATEN_MS });
 });
+
+/** Everything of the Glace is drawn with the arm of the player, it must not stay behind in the crowd */
+const drawnGlace = (): boolean[] => {
+  const arm = (
+    window.hero as unknown as { limbs: { arm: { children: { type: string; visible: boolean }[] } }[] }
+  ).limbs[1]?.arm;
+  return (arm?.children ?? []).filter(({ type }) => type === 'Group').map(({ visible }) => visible);
+};
+
+test('the player starts without a Glace in the hand', async ({ game }) => {
+  await game.begin();
+  await game.page.waitForTimeout(1000);
+  expect(await game.page.evaluate(drawnGlace)).toEqual([]);
+});

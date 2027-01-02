@@ -25,8 +25,8 @@ export class Glace {
     this.#left = EATING_SECONDS;
   }
 
-  /** Water or a vehicle end the Glace at once */
+  /** Water or a vehicle end the Glace at once. The first picture of the game can lie before its clock, `seconds` is negative then */
   update(seconds: number, { isDriving, isInWater }: Omit<GlaceEater, 'distanceToCounter'>): void {
-    this.#left = isDriving || isInWater ? 0 : Math.max(0, this.#left - seconds);
+    this.#left = isDriving || isInWater ? 0 : Math.max(0, this.#left - Math.max(0, seconds));
   }
 }

@@ -15,17 +15,6 @@ The only trains that run in the game are those of the Appenzeller Bahn. The SBB,
 
 Buses only exist near the player, so a board would often list none. Therefore each line has a timetable (`headwaySeconds` in `buses.json`), and shortly before a departure a spare bus is put on its line out of sight. The board says «jetzt» only for a bus that stands at the stop or pulls in. If there is no spare bus or no hidden place, the departure drops off the board 20 seconds after it was due. This is weaker than point A2 of FR-105.
 
-## Tests of the sample
-
-| Test | How | Result |
-|---|---|---|
-| FR-105 A2, A3 logic | Unit tests `departures` | Passed |
-| Whole check | `npm run check` (types, lint, format, layers, 830 tests, build) | Passed |
-| FR-105 A1, A3, A5 look | Pictures at Marktplatz Bohl and at the station, PC size, software rendering | Boards show live rows, Adrian compares the look |
-| FR-105 A2 against the arriving bus | Adrian waits at a stop | Not tested yet |
-| FR-105 A2, a listed bus arrives | `transit.spec` on the Mac, commit 3c5a2bb | Passed on PC and phone. «jetzt» without a bus was seen and fixed afterwards, to be run again |
-| Phone, frame rate, memory, the other browser tests | `tools/test.sh` needs Docker with a graphics card | Not tested yet |
-
 ## Tests of part C, sample
 
 One column and the two panels of the stop at Marktplatz Bohl, with three invented posters. The posters are content (`posters.json`), a new one follows the [guide](../guides/poster.md).
@@ -36,3 +25,14 @@ One column and the two panels of the stop at Marktplatz Bohl, with three invente
 | FR-105 C3 | Unit tests `posters`: a new poster and a new column are accepted as content, mistakes are named | Passed |
 | FR-105 C1 look | Pictures of the column and the stop, PC size, software rendering | Adrian looks at the sample |
 | FR-105 C4 frame rate and memory | Groups `speed` and `memory` on the Mac and the PC | Not tested yet |
+
+## Tests of the sample
+
+| Test | How | Result |
+|---|---|---|
+| FR-105 A2, A3 logic | Unit tests `departures` | Passed |
+| Whole check | `npm run check` (types, lint, format, layers, 830 tests, build) | Passed |
+| FR-105 A1, A3, A5 look | Pictures at Marktplatz Bohl and at the station, PC size, software rendering | Boards show live rows, Adrian compares the look |
+| FR-105 A2 against the arriving bus | Adrian waits at a stop | Not tested yet |
+| FR-105 A2, a listed bus arrives | `transit.spec` on the Mac, commit 3c5a2bb | Passed on PC and phone. «jetzt» without a bus was seen and fixed afterwards, to be run again |
+| Phone, frame rate, memory, the other browser tests | `tools/test.sh` needs Docker with a graphics card | Not tested yet |

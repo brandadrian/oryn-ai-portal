@@ -75,6 +75,38 @@ Order of work: [plan-003](../plan/plan-003-city-details.md).
 
 **Quality levels:** `core/quality/` defines all values of the three levels, for example viewing distances, shadows, resolution and number of pedestrians. All other files read them from there and do not ask themselves whether the device is a phone. The switch belongs to `ui/`. A new level takes effect after a short reload at the same place, because textures and shadows are created at the start.
 
+## Code rules
+
+Decided by Adrian on 2 January 2027 ([NFR-009](../requirements/software-requirements-specification.md#nfr-009)). They apply to all new code. Existing code follows in stage 6 of [plan-003](../plan/plan-003-city-details.md#stage-6-clean-code).
+
+**Three layers.** Each layer only knows the ones to its left:
+
+| | Data | Logic | User interface |
+|---|---|---|---|
+| Holds | Shops, signs, colours, lines, sizes, positions, timetables, sources | Rules, movement, loading, sound, drawing of the 3D world | Menus, buttons, bubbles, map, keys and touch |
+| Place | `src/data/`, JSON with named fields | `src/js/` by domain | `src/js/ui/`, `src/css/` |
+| Does not contain | Functions | Texts, colours of a single shop, HTML | Rules of the game |
+
+```json
+{
+  "name": "Brezelkönig",
+  "signColor": "#f4efe4",
+  "textColor": "#a8232e",
+  "interior": "bakery"
+}
+```
+
+**Clean code**
+- Names are English words that say what something is: `distanceToPlayer`, not `D`. Short names only for `x`, `y`, `z` and loop counters. Comments are English too and explain why, not what.
+- A function has one task and fits on a screen. A file has one subject.
+- Numbers with a meaning are named constants with their unit, for example `WALK_SPEED_MPS`, or belong to the data.
+- Nothing is written twice. Shared helpers exist once: figures, questions to the player, bubbles, distance to the player.
+- No dead code, no commented code, no unused files.
+- One statement per line, formatted by one tool with the same settings for all files.
+- Each file shares as few names as possible with the others.
+
+**Checks:** syntax check of all scripts, comparison of pictures before and after a change, a script that compares converted data with the original. The local model gets the same rules in its description.
+
 ## Principles
 
 - **One coordinate system:** All data uses LV95, shifted to a common origin. The player therefore stays at the same place when switching the era.

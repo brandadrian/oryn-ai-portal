@@ -158,16 +158,23 @@ function honkAt(step: Step, other: Blocking): void {
   if (!isPlayer && !other.isPerson) return;
   const [after, pause, spread] = isPlayer ? PLAYER_HONK : PASSER_HONK;
   if (ai.stuck > after && ai.honk < 0 && other.free < 4) {
-    ai.honk = pause + world.random() * spread;
+    // A cyclist rings only once until it is on its way again
+    ai.honk = ve.type.pedals ? Infinity : pause + world.random() * spread;
     world.honk(ve);
   }
 }
 
+/** On its way again: the patience comes back, and a cyclist may ring anew */
+function unstick({ ve, ai, dt }: Step): void {
+  ai.stuck = Math.max(0, ai.stuck - dt * 3);
+  if (ve.v > 1 && ai.honk === Infinity) ai.honk = 0;
+}
+
 /** Honks when somebody stands in the way for long; returns true if the vehicle was put elsewhere */
 function honkOrGiveUp(step: Step, other: Blocking): boolean {
-  const { ve, ai, world, dt } = step;
+  const { ve, ai, world } = step;
   if (ve.v < 0.3) honkAt(step, other);
-  else ai.stuck = Math.max(0, ai.stuck - dt * 3);
+  else unstick(step);
   const hidden = () =>
     !isCarSeen(world.isSeen, ve.x, ve.z, ve.a, ve.type.hl) ||
     (ai.stuck > 24 && Math.hypot(ve.x - world.player.x, ve.z - world.player.z) > 40);
@@ -278,7 +285,7 @@ function createStep(ve: TrafficVehicle, ai: Ai, dt: number, world: TrafficWorld)
     dt,
     brake,
     reach: Math.min(AHEAD - type.hl, ((ve.v * ve.v) / 2 / brake) * 1.5 + 6),
-    want: 9 * ai.cruise,
+    want: (type.cruise ?? 9) * ai.cruise,
   };
 }
 

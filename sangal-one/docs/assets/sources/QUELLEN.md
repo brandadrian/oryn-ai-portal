@@ -172,8 +172,6 @@ Shape and picture in `public/assets/models/2027/car/` are made by our own script
 
 Shapes and picture in `public/assets/models/2027/train/` are made by our own script `tools/models/trains.py`: SBB FV-Dosto, Thurbo GTW, SOB Traverso and the Stadler Tango of the Appenzeller Bahnen. Photos on Wikimedia Commons served only to compare shape and colours. Names are written, no logo file is used.
 
-Shapes and picture in `public/assets/models/2027/train/` are made by our own script `tools/models/trains.py`: SBB FV-Dosto, Thurbo GTW and SOB Traverso. Photos on Wikimedia Commons served only to compare shape and colours. Names are written, no logo file is used.
-
 ## Small things on the streets (FR-089 12, 2027)
 
 `src/content/2027/street-things.json`. Fetched on 2 January 2027 from Overture Maps, release 2026-12-16.0, theme `base/infrastructure`, which holds the entries of OpenStreetMap (© OpenStreetMap contributors, ODbL).

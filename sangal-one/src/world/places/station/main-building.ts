@@ -1,9 +1,11 @@
 import type { Position } from '../../../shared/geometry';
 import { COLUMNS, STONE, columnTurn, drawAxes, sweep, type PathPoint } from './main-building-axes';
 import { drawCorners, drawWestWing, dressSides } from './main-building-wings';
+import { drawRoughStones } from './rough-stones';
 import type { DrawStationPart, StationLook } from './station-look';
 import type { StationSite } from './station-site';
 import { drawShell, wallsOf } from './survey-shell';
+import { WallPlane } from './wall-plane';
 
 const SPIRES: [number, number][] = [
   [-534, 127.8],
@@ -58,6 +60,22 @@ function drawRoofs(site: StationSite, { materials }: StationLook, id: string): v
   });
 }
 
+/** Front and sides of the base of a column: along and out of their two ends, from left to right */
+const PEDESTAL_SIDES = [
+  [
+    [-1.3, 2.5],
+    [1.3, 2.5],
+  ],
+  [
+    [1.3, 2.5],
+    [1.3, 0.1],
+  ],
+  [
+    [-1.3, 0.1],
+    [-1.3, 2.5],
+  ],
+] as const;
+
 /** Seven bundled columns of the middle part */
 function drawColumns(site: StationSite): void {
   COLUMNS.forEach(([x, z], i) => {
@@ -70,6 +88,16 @@ function drawColumns(site: StationSite): void {
     site.part('stCyl', at(0, 10.7, 0.5), [1.6, 16.4, 1.6], 0, STONE);
     for (const side of [-1, 1]) site.part('stCyl', at(side * 0.92, 10.7, 0.22), [0.95, 16.4, 0.95], 0, STONE);
     site.part('part', at(0, 1.1, 1.25), [2.6, 3, 2.5], turn, 0xa39a86);
+    for (const [[from, fromOut], [to, toOut]] of PEDESTAL_SIDES) {
+      const [[startX, , startZ], [endX, , endZ]] = [at(from, 0, fromOut), at(to, 0, toOut)];
+      drawRoughStones(new WallPlane(site, [startX, startZ, endX, endZ]), {
+        bottom: 0.1,
+        top: 2.5,
+        rows: 5,
+        color: 0xada38f,
+        out: 0,
+      });
+    }
     site.part('part', at(0, 2.7, 1.35), [2.75, 0.25, 2.6], turn, STONE);
     site.part('part', at(0, 17.6, 1.12), [0.42, 0.9, 0.4], turn, 0xb5a88c);
   });

@@ -54,9 +54,13 @@ function paintReflections(context: Context, fill: Fill, random: Random): void {
   }
 }
 
-/** Town hall: dark grid of glass that mirrors the sky and the Rosenberg */
+/**
+ * Town hall: dark grid of glass that mirrors the sky and the Rosenberg. Half as fine as it is drawn:
+ * close by, the joints are bodies, and the smaller picture saves 2 MB.
+ */
 const paintTowerGlass = (random: Random): Texture =>
-  paintTexture(512, 1024, (context, fill) => {
+  paintTexture(256, 512, (context, fill) => {
+    context.scale(0.5, 0.5);
     const gradient = context.createLinearGradient(0, 0, 0, 1024);
     SKY.forEach(([color, at]) => {
       gradient.addColorStop(at, color);
@@ -150,14 +154,14 @@ export interface GlassMaterials {
 export function createGlassMaterials(random: Random): GlassMaterials {
   const darkPodium = new MeshStandardMaterial({
     side: DoubleSide,
-    roughness: 0.25,
-    metalness: 0.1,
+    roughness: 0.12,
+    metalness: 0.25,
     map: paintPodium(random),
   });
   const towerGlass = new MeshStandardMaterial({
     side: DoubleSide,
-    roughness: 0.22,
-    metalness: 0.1,
+    roughness: 0.08,
+    metalness: 0.35,
     map: paintTowerGlass(random),
   });
   const collegeGrid = createSurface(paintCollegeGrid(random));

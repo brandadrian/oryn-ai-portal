@@ -27,6 +27,8 @@ export interface Opening {
 const GLAZING = 0xf3f1ea;
 const ARCH_GLAZING = 0xf0ede4;
 const NO_REACH = -9;
+/** Depth of the part `ring` */
+const RING_DEPTH = 0.16;
 
 /**
  * Plane of a wall: along to the right, y absolute, out away from the house.
@@ -36,15 +38,23 @@ export class WallPlane {
   readonly site: StationSite;
   readonly length: number;
   readonly turn: number;
+  /** How far the frames of stone stand in front of the glass */
+  readonly reveal: number;
   readonly #middleX: number;
   readonly #middleZ: number;
   readonly #cos: number;
   readonly #sin: number;
   readonly #solid: readonly StationWall[] | undefined;
 
-  constructor(site: StationSite, [x, z, toX, toZ]: readonly number[], solid?: readonly StationWall[]) {
+  constructor(
+    site: StationSite,
+    [x, z, toX, toZ]: readonly number[],
+    solid?: readonly StationWall[],
+    reveal = 0,
+  ) {
     const [fromX = 0, fromZ = 0, endX = 0, endZ = 0] = [x, z, toX, toZ];
     this.site = site;
+    this.reveal = reveal;
     this.length = Math.hypot(endX - fromX, endZ - fromZ);
     this.turn = Math.atan2(fromZ - endZ, endX - fromX);
     this.#cos = Math.cos(this.turn);
@@ -131,17 +141,23 @@ export class WallPlane {
   ): void {
     const { along, y, width, height } = opening;
     const depth = out ?? this.#openingDepth(opening);
+    const middle = depth + this.reveal / 2;
     this.add(
       this.site.random() < 0.4 ? 'curtain' : 'pane',
       [along, y, depth + 0.02],
       [width, height, 1],
       0xdde3e6,
     );
-    this.add('part', [along, y + height / 2 + 0.11, depth], [width + 0.36, 0.2, 0.14], stone);
-    this.add('part', [along, y - height / 2 - 0.09, depth], [width + 0.4, 0.16, 0.26], stone);
+    this.add('part', [along, y + height / 2 + 0.11, middle], [width + 0.36, 0.2, 0.14 + this.reveal], stone);
+    this.add('part', [along, y - height / 2 - 0.09, middle], [width + 0.4, 0.16, 0.26 + this.reveal], stone);
     this.site.later(() => {
       for (const side of [-1, 1])
-        this.add('trim', [along + side * (width / 2 + 0.09), y, depth], [0.18, height, 0.14], stone);
+        this.add(
+          'trim',
+          [along + side * (width / 2 + 0.09), y, middle],
+          [0.18, height, 0.14 + this.reveal],
+          stone,
+        );
       for (let i = 0; i <= bars; i++)
         this.add(
           'trim',
@@ -160,7 +176,12 @@ export class WallPlane {
     const depth = out ?? this.#openingDepth(opening);
     this.add('arch', [along, y, depth + 0.02], [width, height / 1.9, 1], 0xcfd6da);
     this.site.later(() => {
-      this.add('ring', [along, y, depth - 0.02], [width * 1.02, height / 1.88, 1], stone);
+      this.add(
+        'ring',
+        [along, y, depth - 0.02],
+        [width * 1.02, height / 1.88, 1 + this.reveal / RING_DEPTH],
+        stone,
+      );
       for (let i = -1; i < 2; i++)
         this.add(
           'trim',

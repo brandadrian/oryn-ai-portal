@@ -11,8 +11,8 @@ export interface ShellLook {
   roof: Material | ((corners: Corners, isLevel: boolean) => Material);
   /** For level roofs when roof is one material */
   flat: Material;
-  /** Place in the picture of a wall corner: along the wall and height */
-  wallPicture?: (along: number, y: number, corners: Corners) => [number, number];
+  /** Place in the picture of a corner of a wall: its distance along the wall and its height, or the corner itself */
+  wallPicture?: (along: number, y: number, corners: Corners, corner: Position) => [number, number];
 }
 
 const FIFTIETHS = 50;
@@ -56,7 +56,7 @@ function drawTriangle(site: StationSite, look: ShellLook, corners: Corners, isRo
   const wallPicture = look.wallPicture ?? ((along: number, y: number) => [along / 4, y / 4]);
   const uvs = corners.flatMap(([x, y, z]) => {
     const along = x * ux + z * uz;
-    if (!isRoof) return wallPicture(along, y, corners);
+    if (!isRoof) return wallPicture(along, y, corners, [x, y, z]);
     return [along / 2.4, isLevel ? (x * uz - z * ux) / 2.4 : y / 2];
   });
   site.triangle(material, corners, uvs);

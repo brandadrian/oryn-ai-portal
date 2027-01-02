@@ -156,7 +156,8 @@ function draw(dt: number, now: number): void {
   parts.reactions.placeBubbles();
   parts.quality.shadowTurn(now);
   const { R: renderer, S: scene, C: camera } = parts.renderer;
-  renderer.render(scene, camera);
+  // Without the graphics card nothing can be drawn, the page loads again in a moment: app/browser-session.ts
+  if (!renderer.getContext().isContextLost()) renderer.render(scene, camera);
   const rate = meter.count(now);
   counter.show(frameRate.isShown, rate);
 }

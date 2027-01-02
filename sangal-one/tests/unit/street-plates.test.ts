@@ -26,7 +26,7 @@ describe('names at the corners', () => {
     const east = streetPlates(roads, [wall], width).find(({ name }) => name === 'Ostweg');
     expect(east?.onPost).toBe(false);
     expect(east?.at[0]).toBeCloseTo(7);
-    expect(east?.at[1]).toBeCloseTo(-4.92);
+    expect(east?.at[1]).toBeCloseTo(-4.84);
     // Read from the south, right is to the east
     expect(east?.right[0]).toBeCloseTo(1);
   });

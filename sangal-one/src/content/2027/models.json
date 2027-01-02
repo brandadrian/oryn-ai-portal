@@ -15,6 +15,10 @@
     {
       "id": "woman-bob",
       "file": "assets/models/2027/people/woman-bob.glb"
+    },
+    {
+      "id": "bus-man",
+      "file": "assets/models/2027/bus/man.glb"
     }
   ],
   "looks": [
@@ -57,6 +61,11 @@
       "id": "woman-bob-blue",
       "model": "woman-bob",
       "picture": "assets/models/2027/people/woman-bob-blue.webp"
+    },
+    {
+      "id": "bus-man-vbsg",
+      "model": "bus-man",
+      "picture": "assets/models/2027/bus/man.webp"
     }
   ],
   "people": {

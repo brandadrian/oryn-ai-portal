@@ -43,8 +43,6 @@ const contact = z.strictObject({
   visit,
 });
 
-const job = z.strictObject({ id: text, title: text, from: text, description: text });
-
 export const phone = z.strictObject({
   labels: z.strictObject({
     open: text,
@@ -60,7 +58,6 @@ export const phone = z.strictObject({
     noSignal: text,
   }),
   contacts: z.array(contact).min(1).max(9),
-  jobs: z.array(job),
 });
 
 export type PhoneContent = z.infer<typeof phone>;

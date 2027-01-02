@@ -25,6 +25,11 @@ Stage 1 (new light and people on the Marktplatz) and stage 2 (MAN standard bus).
 
 | Stage | Spec | Package and files | Claude | Glimmer 1.5 | Time (estimate) | Status |
 |---|---|---|---|---|---|---|
+| 1 Sample square | FR-089 1, 5, 7, 8 | **1A** Loader and catalogue: `world/models/`, `content/2027/models.json`, its schema | Opus: structure | None | 1-2 h | Planned |
+| 1 Sample square | FR-089 3, 6, 9 | **1B** Light and colours: `src/app/parts/core/renderer.ts`, `src/app/quality/levels.ts` | Opus: changes every surface | None | 1-2 h | Planned |
+| 1 Sample square | FR-089 4, 10 | **1C** A few new people on one square (Marktplatz): `tools/models/`, `public/assets/models/2027/`, `world/people/` | Opus: skeleton and performance | None | 4-6 h | Planned |
+| 2 Bus sample | FR-089 1, FR-087 | MAN standard bus, connected in `src/app/parts/traffic/vehicles.ts` | Opus: shape | None | 2-4 h | In review: model, glass, interior, wheels and doors built. Speed and memory not measured on a real device |
+
 | 1 Sample square | FR-089 1, 5, 7, 8 | **1A** Loader and catalogue: `world/models/`, `content/2027/models.json`, its schema | Opus: structure | None | 1-2 h | Done, waits for Adrian's look |
 | 1 Sample square | FR-089 3, 6, 9 | **1B** Light and colours: `content/2027/daylight.json`, `world/rendering/daylight.ts` | Opus: changes every surface | None | 1-2 h | Done, waits for Adrian's look |
 | 1 Sample square | FR-089 4, 10 | **1C** A few new people on one square (Marktplatz): `tools/models/`, `public/assets/models/2027/`, `world/people/` | Opus: skeleton and performance | None | 4-6 h | Done, waits for Adrian's look |

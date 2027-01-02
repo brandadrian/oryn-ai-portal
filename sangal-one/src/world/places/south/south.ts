@@ -1,4 +1,5 @@
 import type { Object3D } from 'three';
+import type { KioskContent } from '../../../content/schemas/dreiweieren';
 import type { SouthContent } from '../../../content/schemas/south';
 import { colorNumber } from '../../building-kit/wall-frame';
 import type { CityBatch } from '../../building-kit/city-batch';
@@ -15,7 +16,8 @@ import { placeAt, type SouthSite } from './site';
 import type { QuarterHouses, RandomFor, SouthTile, SouthWater } from './south-tile';
 import { drawStation } from './station';
 import { createStationMaterials, type StationMaterials } from './station-materials';
-import { drawMilkHouse, drawStoreHouse } from './store-house';
+import { drawMilkHouse } from './milk-house';
+import { drawStoreHouse } from './store-house';
 import {
   createAsphalt,
   createPaver,
@@ -56,6 +58,7 @@ export class South {
     tools: PlaceTools,
     private readonly city: SouthCity,
     private readonly content: SouthContent,
+    private readonly kiosk: KioskContent,
   ) {
     const { random } = tools;
     [this.materials, this.boards, this.flatTiles] = createSouthMaterials(random);
@@ -123,8 +126,7 @@ export class South {
       drawEastBath(site, signs.changingRooms);
       drawWalks(site, BATH_LEVEL_M);
       drawStoreHouse(site, this.#bathPictures);
-      const [shopWindow] = site.tools.kit.materials.shopWindows;
-      if (shopWindow) drawMilkHouse(site, shopWindow);
+      drawMilkHouse(site, this.kiosk);
     }
     if (key === '5,4') drawWalks(site, BATH_LEVEL_M);
     if (key === '7,3') drawWomenBath(site, signs.womenBath);

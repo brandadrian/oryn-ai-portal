@@ -23,6 +23,8 @@ export interface Passer extends PathWalker, Bystander {
   /** Runs away after a punch */
   out?: Escape | null;
   stride?: number;
+  /** Set for someone who stands at (X, Z) instead of walking, looking this way */
+  heading?: number;
 }
 
 export interface PedestrianWorld {
@@ -39,6 +41,16 @@ export interface PedestrianWorld {
 interface Spot {
   x: number;
   z: number;
+}
+
+function poseLimbs(person: Passer, step: number, scared: number): void {
+  if (person.sits) sitLimbs(person.limbs);
+  else {
+    // Who stands in a group or waits only moves a little
+    const isStanding = person.waits === true || (person.heading !== undefined && !person.out);
+    swingLimbs(person.limbs, step, isStanding ? 0.12 : 1, scared > 0.5);
+  }
+  if (person.holdsGlass) holdUp(person.limbs);
 }
 
 /** Lets all passers-by walk their paths, make room for the player and step aside for vehicles. */
@@ -58,8 +70,9 @@ export class PedestrianWalker {
   }
 
   #walkOne(person: Passer, now: number, seconds: number): void {
-    turnAround(person, now);
-    const path = pathPosition(person, now);
+    const isStanding = person.heading !== undefined;
+    if (!isStanding) turnAround(person, now);
+    const path = isStanding ? { x: person.X, z: person.Z, step: 0, phase: 0 } : pathPosition(person, now);
     const spot = this.#spotAround(person, path, seconds);
     const distance = spot.near;
     person.group.visible = this.#isShown(person, spot, distance);
@@ -105,16 +118,15 @@ export class PedestrianWalker {
         (person.sits ? SIT_DROP : 0),
       spot.z,
     );
-    const along = Math.atan2(person.U - person.X, person.V - person.Z) + (path.phase > 1 ? Math.PI : 0);
+    const along =
+      person.heading ?? Math.atan2(person.U - person.X, person.V - person.Z) + (path.phase > 1 ? Math.PI : 0);
     group.rotation.set(0, scared > 0.2 ? (person.face ?? 0) : along, 0);
     let { step } = path;
     if (person.out) {
       this.#world.stagger(person);
       step = person.stride ?? 0;
     }
-    if (person.sits) sitLimbs(person.limbs);
-    else swingLimbs(person.limbs, step, person.waits ? 0.12 : 1, scared > 0.5);
-    if (person.holdsGlass) holdUp(person.limbs);
+    poseLimbs(person, step, scared);
   }
 
   #isShown(person: Passer, spot: Spot, distance: number): boolean {

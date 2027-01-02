@@ -20,7 +20,21 @@
       "Oberflächen und Himmel: Poly Haven, CC0 (Leafy Grass, Patterned Cobblestone, Cobblestone Square, Roof Tiles 14, Kloofendal 48d Partly Cloudy PureSky)."
     ],
     [
-      "Die Fassaden sind im Spiel gebaut und frei nach der Stadt gestaltet. Bäume, Marktware und Gesichter der Passanten sind KI-generierte Bilder. Musik und Geräusche entstehen im Spiel. Die Stimmen sind computererzeugt mit Piper und frei lizenzierten Sprachmodellen (Thorsten-Voice und Kerstin, CC0; LJ Speech, gemeinfrei)."
+      "Die Fassaden sind im Spiel gebaut und frei nach der Stadt gestaltet. Bäume, Marktware und Gesichter der Passanten sind KI-generierte Bilder. Die Musik entsteht im Spiel, Geräusche teils im Spiel, teils aus Aufnahmen. Die Stimmen sind computererzeugt mit Piper und frei lizenzierten Sprachmodellen (Thorsten-Voice und Kerstin, CC0; LJ Speech, gemeinfrei)."
+    ],
+    [
+      "Aufnahmen von freesound.org, geschnitten und im Pegel angepasst. ",
+      {
+        "text": "«Football match cheering»",
+        "url": "https://freesound.org/people/Dan_AudioFile/sounds/654085/"
+      },
+      " von Dan_AudioFile, ",
+      { "text": "«crowd terrasse»", "url": "https://freesound.org/people/JFBSAUVE/sounds/19773/" },
+      " von JFBSAUVE und ",
+      { "text": "«Women laughing»", "url": "https://freesound.org/people/Martina_Leitschuh/sounds/582757/" },
+      " von Martina_Leitschuh, alle ",
+      { "text": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/" },
+      ". Die übrigen Aufnahmen sind CC0."
     ],
     [
       "Beat Breu, den man anrufen kann, ist eine freundliche Parodie auf den Radrennfahrer. Seine Sätze sind erfunden, seine Stimme ist nicht nachgeahmt."

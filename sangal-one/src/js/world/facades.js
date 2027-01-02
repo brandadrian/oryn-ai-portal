@@ -3,7 +3,7 @@ const PLASTER=['#e9dcc0','#f1e9d8','#dcc9a6','#d8a98b','#e6c58d','#bccabd','#e3c
 const SHUTTERS=[0x3f5b49,0x2f4a3f,0x6f2f2a,0x6d6a5c,0x4c6070,0x7a5a3c]
 const STONE=[0xcfc2a6,0xbfb296,0xd9d0bb,0xb8ab92]
 // Ladenfronten mit Namen: Gebäude und Seite -> [Name, Schildfarbe, Schrift]
-const SHOP_SIGNS={'311107303:2':['Bäckerei Kuhn','#7d1f26','#fff3dc'],'404569227:1':['Confiserie Roggwiller','#2c2a27','#e7cf9a'],'311107328:7':['Orell Füssli','#8e1d24','#ffffff'],'311107322:1':['ONLY','#1c1c1e','#ffffff'],'311107322:3':['ONLY','#1c1c1e','#ffffff'],'310025499:2':['Läderach','#3b2417','#ecd9b0'],'396666851:2':['Praliné Scherrer','#5b2b3a','#f4dfc7'],'311107310:3':['Starbucks','#0f4a38','#ffffff'],'311107333:2':['H&M','#f3eee6','#b3202c'],'404569192:1':['Sprüngli','#20344f','#f3e6c4'],'404569179:1':['Bucherer','#12382f','#e6d3a0'],'404569178:2':['Dosenbach','#c8102e','#ffffff'],'311107327:1':['Blue Tomato','#16222e','#58b6e8'],'404569224:1':['Rituals','#e9e1d2','#3a332c'],'kebap':['Stadt Kebap','#093f38','#7ce1c4'],'309961308:4':['McDonald’s','#2a2c2a','#ffcd38'],'310025500:1':['Coop City','#e8590c','#ffffff'],'404569239:2':['Rösslitor Bücher','#26323d','#f1e6cf'],'729386769:3':['Falken Drogerie','#20503a','#f6ecd2']}
+const SHOP_SIGNS={'311107303:2':['Bäckerei Kuhn','#7d1f26','#fff3dc'],'404569227:1':['Confiserie Roggwiller','#2c2a27','#e7cf9a'],'311107328:7':['Orell Füssli','#8e1d24','#ffffff'],'311107322:1':['ONLY','#1c1c1e','#ffffff'],'311107322:3':['ONLY','#1c1c1e','#ffffff'],'310025499:2':['Läderach','#3b2417','#ecd9b0'],'396666851:2':['Praliné Scherrer','#5b2b3a','#f4dfc7'],'311107310:3':['Starbucks','#0f4a38','#ffffff'],'311107333:2':['H&M','#f3eee6','#b3202c'],'404569192:1':['Sprüngli','#20344f','#f3e6c4'],'404569179:1':['Bucherer','#12382f','#e6d3a0'],'404569178:2':['Dosenbach','#c8102e','#ffffff'],'311107327:1':['Blue Tomato','#16222e','#58b6e8'],'404569224:1':['Rituals','#e9e1d2','#3a332c'],'310025500:1':['Coop City','#e8590c','#ffffff'],'404569239:2':['Rösslitor Bücher','#26323d','#f1e6cf'],'729386769:3':['Falken Drogerie','#20503a','#f6ecd2']}
 const TRADES=[['Apotheke','#1f7a45'],['Mode','#54402f'],['Sport','#c99a2b'],['Papeterie','#31506b'],['Optik','#2b3b46'],['Blumen','#4b6b3a'],['Uhren','#33302c'],['Café','#6b3d2a'],['Schuhe','#73323a'],['Textil','#8a6a4a'],['Bücher','#2f4858'],['Spielwaren','#a33b2b'],['Käse','#8b6b1f'],['Coiffeur','#3f3a4f'],['Haushalt','#4a5a5a'],['Stickerei','#7c5a6b']]
 function plasterTex(k,stone){return tex(256,256,(g,f)=>{f(0,0,256,256,'#f4f4f4')
 for(let i=0;i<70;i++){let X=rand()*256,Y=rand()*256,r=18+rand()*50,l=g.createRadialGradient(X,Y,0,X,Y,r);l.addColorStop(0,rand()<.5?'#ffffff30':'#9a938818');l.addColorStop(1,'#ffffff00');f(X-r,Y-r,2*r,2*r,l)}
@@ -14,12 +14,16 @@ const plaster=PLASTER.map(c=>placed(plasterTex(16),c)),stoneWall=placed(plasterT
 const glassTex=curtain=>tex(64,128,(g,f)=>{let l=g.createLinearGradient(0,0,26,128);l.addColorStop(0,'#8fa6b5');l.addColorStop(.34,'#4d5f6c');l.addColorStop(.36,'#33424d');l.addColorStop(1,'#1d262d');f(0,0,64,128,l)
 if(curtain){f(0,0,15,128,'#d9d4c7aa');f(49,0,15,128,'#d9d4c7aa');f(0,0,64,17,'#d9d4c788')}})
 const paneMat=new T.MeshStandardMaterial({map:glassTex(false),roughness:.28}),curtainMat=new T.MeshStandardMaterial({map:glassTex(true),roughness:.35})
-const shopGlasses=[0,1,2,0,1,2,1].map(v=>{let m=mat(tex(256,256,(g,f)=>{let l=g.createLinearGradient(0,0,0,256);l.addColorStop(0,['#6e6250','#5d6467','#6b5a4a'][v]);l.addColorStop(1,['#39352d','#2c3236','#352b26'][v]);f(0,0,256,256,l)
+// Auslagen: 0 Regale, 1 Kleider, 2 Backwaren, 3 Gaststube, 4 Feines, 5 Salon und Büro
+const shopGlasses=[0,1,2,3,4,5].map(v=>{let m=mat(tex(256,256,(g,f)=>{let l=g.createLinearGradient(0,0,0,256);l.addColorStop(0,['#6e6250','#5d6467','#6b5a4a','#4a3a2c','#6a675e','#8a8d88'][v]);l.addColorStop(1,['#39352d','#2c3236','#352b26','#241c17','#3a3833','#55595a'][v]);f(0,0,256,256,l)
 for(let i=0;i<4;i++){let X=32+i*64,r=g.createRadialGradient(X,20,2,X,20,60);r.addColorStop(0,'#ffe2a4cc');r.addColorStop(1,'#ffe2a400');f(X-60,0,120,90,r)}
 let cols=['#8b5a48','#5d7080','#b59b6a','#70805e','#8d4a4a','#c9bca2']
 if(v==0)for(let y of [120,172,224]){f(8,y,240,4,'#2a241d');for(let i=0;i<11;i++){let h=14+rand()*24;f(14+i*21,y-h,15,h,cols[Math.floor(rand()*6)]+'bb')}}
 if(v==1)for(let i=0;i<3;i++){let X=44+i*84,c=cols[Math.floor(rand()*6)];g.fillStyle='#d8cdbb';g.beginPath();g.arc(X,92,10,0,7);g.fill();g.fillStyle=c;g.beginPath();g.moveTo(X-22,110);g.lineTo(X+22,110);g.lineTo(X+15,160);g.lineTo(X+24,206);g.lineTo(X-24,206);g.lineTo(X-15,160);g.fill();f(X-2,206,4,28,'#22201d')}
 if(v==2){f(14,178,228,58,'#4a3a2c');for(let i=0;i<9;i++){g.fillStyle=cols[i%6]+'cc';g.beginPath();g.arc(28+i*25,170,10,PI,0);g.fill()}for(let i=0;i<3;i++)f(24+i*76,60,58,44,'#ece2cd55')}
+if(v==3){f(0,150,256,86,'#2e211a');for(let i=0;i<4;i++){let X=34+i*63;f(X-1,0,2,58,'#17110d');g.fillStyle='#e9b765';g.beginPath();g.arc(X,66,13,PI,0);g.fill();f(X-20,182,40,5,'#8b6238');f(X-2,187,4,46,'#5a3f27');for(let s of [-26,20])f(X+s,164,6,68,'#4b2f20');f(X-6,170,3,12,'#dfe6e4aa');f(X+5,170,3,12,'#dfe6e4aa')}for(let i=0;i<22;i++)f(8+i*11,112-rand()*16,6,22,cols[i%6]+'88');f(4,134,248,4,'#6b4a2c')}
+if(v==4)for(let i=0;i<4;i++){let X=34+i*63,h=[46,70,38,58][i];f(X-22,236-h,44,h,'#d9d2c4');f(X-25,232-h,50,5,'#f1ece0');g.fillStyle=cols[Math.floor(rand()*6)];g.beginPath();g.arc(X-9,222-h,8,0,7);g.fill();f(X+3,214-h,13,17,cols[(i+2)%6]);g.strokeStyle='#dcb765';g.lineWidth=2;g.beginPath();g.arc(X,120,11,0,7);g.stroke()}
+if(v==5){for(let i=0;i<3;i++){let X=42+i*84;f(X-24,62,48,82,'#c9d3d4');f(X-20,66,40,74,'#9fb0b3');f(X-26,148,52,5,'#e9e6de');f(X-13,176,26,26,'#2d2f31');f(X-3,202,6,30,'#77797a')}g.fillStyle='#4f7a4a';for(let i=0;i<9;i++){g.beginPath();g.ellipse(238+10*sin(i*2),190-i*6,11,5,i,0,7);g.fill()}f(230,200,18,34,'#b9b2a4')}
 f(0,236,256,20,'#2b2621');g.fillStyle='#ffffff16';g.beginPath();g.moveTo(40,0);g.lineTo(120,0);g.lineTo(40,256);g.lineTo(-40,256);g.fill()}));m.roughness=.35;m.userData.placed=true;return m}),shopGlass=shopGlasses[0]
 // Bauteile mit sichtbaren Seiten, Farbe je Teil: [x,y,z,w,h,d,Farbe,nur vorne]
 function partGeo(parts){let pos=[],nor=[],col=[],uv=[]
@@ -84,7 +88,8 @@ let y0=side.base||0;H-=y0
 let lift=side.bare?.04:0,pt=(m,y,d=0)=>[(x+u)/2+m*cos(rot)+(d+lift)*sin(rot),y0+y,(z+v)/2-m*sin(rot)+(d+lift)*cos(rot)]
 let add=(kind,m,y,d,w,h,t,c,tilt)=>{let [X,Y,Z]=pt(m,y,d);put(kind,X,Y,Z,rot,w,h,t,c,tilt)}
 let wallQuad=(M,L,R,b,t,d=0)=>side.bare&&M!==stoneWall&&M!==st.base||quad(M,pt(L,b,d),pt(R,b,d),pt(R,t,d),pt(L,t,d),(R-L)/3,(t-b)/3)
-if(side.party||l<1.5){wallQuad(st.wall,-l/2,l/2,0,H);return}
+if(side.party||l<1.5&&(side.raised||H<6)){wallQuad(st.wall,-l/2,l/2,0,H);return}
+if(l<1.5)return cornerPiece(l,side.corner?side.corner.eave-y0:H,st,side,canShop,add,pt,wallQuad)
 let sign=SHOP_SIGNS[key],shop=!side.raised&&canShop&&(sign||side.street&&st.shop&&l>(st.own?2.6:4.2)),gh=side.raised?.2:shop?Math.min(4.3,H*.4):Math.min(3.5,H*.36)
 if(sign)gh=Math.min(4.6,H*.42)
 let n=st.floors||Math.max(1,Math.round((H-gh)/3.15)),fh=(H-gh-.35)/n
@@ -99,12 +104,12 @@ let dim=.72+r()*.28,g=new T.Color(dim,dim,dim).getHex();add(r()<.45?'curtain':'p
 if(st.hood&&shut)add('hood',m,y+Hh/2+.13,0,W,1,1,st.stone)
 if(st.shutter&&shut&&step>W*2.05)for(let s of [-1,1])for(let k of ['shutter','shutterFar'])add(k,m+s*(W*.62+W*.26),y,.025,W*.5,Hh*1.02,1,st.shutter)}
 // Erker und Balkone nur an Strassen
-let bay=st.own?-1:side.street&&l>6.5&&H>9&&st.kind!='plain'&&r()<(st.kind=='city'?.12:.34)?Math.floor(cols/2):-1
+let bay=st.own||measured?-1:side.street&&l>6.5&&H>9&&st.kind!='plain'&&r()<(st.kind=='city'?.12:.34)?Math.floor(cols/2):-1
 let balcony=!st.own&&side.street&&bay<0&&st.kind=='city'&&l>7&&r()<.6
 for(let i=0;i<n;i++)for(let j=0;j<cols;j++){
 let m=(j+.5)*step-l/2,y=gh+.15+fh*(i+.5)
 if(j==bay&&i<Math.min(n,3))continue
-if(side.main&&st.oriel&&i>=(st.oriel.from||0)&&i<(st.oriel.from||0)+st.oriel.floors&&Math.abs(m-st.oriel.at*l)<(st.oriel.W+Math.min((w*.86+.12)*(st.group||1),step*.8))/2-.1)continue
+if(side.main&&st.oriel&&(st.own||l>6&&n>1)&&i>=(st.oriel.from||0)&&i<(st.oriel.from||0)+st.oriel.floors&&Math.abs(m-st.oriel.at*l)<(st.oriel.W+Math.min((w*.86+.12)*(st.group||1),step*.8))/2-.1)continue
 window(m,y,w,h)
 if(balcony&&(j==Math.floor(cols/2)||cols>5&&j==1)&&i<n-1){
 add('part',m,y-h/2-.2,.5,w*1.9,.14,1,st.stone);add('part',m,y-h/2+.82,.95,w*1.9,.06,.06,0x24262a)
@@ -119,10 +124,13 @@ add('part',m,t+.3,.43,W*.86,.36,.84,0x4b6b62);add('part',m,t+.58,.34,W*.55,.26,.
 for(let i=0;i<k;i++){let y=b+(i+.52)*(t-b)/k
 for(let s of [-1,1]){window(m+s*W*.24,y,W*.34,h*.92,.93,false)
 let [X,Y,Z]=pt(m+s*(W/2+.012),y,.45);put('pane',X,Y,Z,rot+s*PI/2,.5,h*.9,1,0xd0d0d0);put('frame',X,Y,Z,rot+s*PI/2,.5,h*.9,1,st.stone)}}}
-if(side.main&&st.oriel)oriel(st.oriel,st.oriel.at*l,gh,fh,Math.min(H-gh,99),h,add,pt,rot)
+let bow=side.main&&st.oriel&&(st.own||l>6&&n>1)
+if(bow&&!st.own)st.oriel.floors=Math.min(st.oriel.floors,n-1)
+if(bow)oriel(st.oriel,st.oriel.at*l,gh,fh,Math.min(H-gh,99),h,add,pt,rot)
 if(side.main&&st.band)for(let i=0;i<n;i++)add('part',0,gh+.15+fh*(i+.5)-h/2-.16,.05,l,.12,.12,st.stone)
-if(side.main&&st.dormers)for(let i=0;i<st.dormers;i++){let m=(i+.5)*l/st.dormers-l/2;add('part',m,H+1.05,-.7,1.35,1.5,2.2,st.dormerColor||0x6b5148);window(m,H+1.1,.85,1.05,-.68,false);add('hip',m,H+1.78,-2.4,1.5,.7,1.45,0x6a4536)}
-if(side.main&&st.lamp)wallLamp(st.lamp*l,gh+1.3,add)
+let attic=st.own?side.main&&st.dormers:st.attic&&side.tiled&&side.street&&!side.raised&&side.ridge-side.base-H<.8&&l>5?Math.floor(l/4.2):0
+for(let i=0;i<attic;i++){let m=(i+.5)*l/attic-l/2;add('part',m,H+1.05,-.7,1.35,1.5,2.2,st.dormerColor||0x6b5148);window(m,H+1.1,.85,1.05,-.68,false);add('hip',m,H+1.78,-2.4,1.5,.7,1.45,0x6a4536)}
+if(side.main&&st.lamp&&l>4)wallLamp(st.lamp*l,gh+1.3,add)
 if(st.kind=='timber'){
 for(let i=0;i<=n;i++)add('part',0,gh+.05+i*fh,.04,l,.2,.1,st.beam)
 for(let j=0;j<=cols;j++)add('part',Math.max(-l/2+.1,Math.min(l/2-.1,j*step-l/2)),(gh+H)/2,.035,.17,H-gh,.09,st.beam)
@@ -133,7 +141,7 @@ if(st.kind=='city'){for(let s of [-1,1])for(let q=0;q<(H-gh)/.62;q++)add('trim',
 add('part',0,H-.14,.1,l+.1,.3,.26,st.kind=='timber'?st.beam:st.stone);if(!side.bare)add('part',0,H+.02,.26,l+.3,.12,.6,0x5a4c40)
 if(side.ridge-y0-H>2.6&&l>4)window(0,H+(side.ridge-y0-H)*.36,Math.min(w,.9),Math.min(h,1.3),.04,false)
 if(side.main&&st.plate){let [X,Y,Z]=pt(-l/2+.7,gh+.7,.75);put('part',...pt(-l/2+.7,gh+1.1,.6),rot,.04,.04,1.2,0x26282a)
-for(let s of [-1,1]){let m=signMat(st.plate,'#20282c','#e8c66a'),q=(a,b)=>pt(-l/2+.7+s*.02,gh+.7+b*.17,.65+a*.55*s);quad(m,q(-1,-1),q(1,-1),q(1,1),q(-1,1),1,1)}}
+for(let s of [-1,1]){let m=signMat(st.plate,'#20282c','#e8c66a'),q=(a,b)=>pt(-l/2+.7+s*.02,gh+.7+b*.17,.65-a*.55*s);quad(m,q(-1,-1),q(1,-1),q(1,1),q(-1,1),1,1)}}
 if(shop)shopWindow(l,gh,st,sign,add,pt,wallQuad,side)
 else if(!side.raised){
 add('part',0,.1,.04,l,1,.1,0x9d9484)
@@ -141,6 +149,15 @@ let door=side.street||r()<.4?Math.floor(r()*cols):-1
 for(let j=0;j<cols;j++){let m=(j+.5)*step-l/2
 if(j==door){add('part',m,1.25,.02,1.3,2.5,.12,st.stone);add('part',m,1.16,.06,1.02,2.28,.1,of([0x4a3323,0x31463c,0x59332a,0x3c4650]));add('pane',m,2.02,.12,.7,.42,1,0xffffff)}
 else window(m,gh*.56,w,Math.min(h,gh*.44),.04,false)}}}
+// Schmales Stück einer runden Hausecke: führt Ladenfront, Bänder und Fensterreihen weiter
+function cornerPiece(l,H,st,side,canShop,add,pt,wallQuad){
+let shop=canShop&&side.street&&st.shop,gh=shop?Math.min(4.3,H*.4):Math.min(3.5,H*.36),n=st.floors||Math.max(1,Math.round((H-gh)/3.15)),fh=(H-gh-.35)/n,h=Math.min(st.h,fh*.66),W=l+.06,part=(y,d,b,t,c)=>add('part',0,y,d/2,W,b,d,c)
+if(shop){let bg=new T.Color(side.street&&st.shops?st.signColor||'#34383a':'#4a4a44').getHex();quad(shopGlasses[windowKind(st,0)],pt(-l/2,.5,.03),pt(l/2,.5,.03),pt(l/2,gh-.98,.03),pt(-l/2,gh-.98,.03),l/3.2,1);part(.1,.14,1,0,st.stone);part(gh-.98,.11,.09,0,0x36423c);part(gh-.55,.25,.62,0,bg);part(gh-.2,.4,.12,0,st.stone);if(l>.7)add('part',l/2,(gh-.48)/2,.06,.07,gh-1.4,.12,0x36423c)}
+else part(.1,.1,1,0,0x9d9484)
+if(side.corner?side.corner.window:l>.62)for(let i=0;i<n;i++){let y=gh+.15+fh*(i+.5),w=Math.min(st.w,Math.max(.72,l*.72));add('pane',0,y,.09,w,h,1,0xd4d8da);for(let k of ['frame','frameFar'])add(k,0,y,.065,w,h,1,st.stone);add('sash',0,y,.065,w,h,1,st.sash||0xffffff)}
+part(gh+.02,.16,.24,0,st.stone);part(H-.14,.23,.3,0,st.kind=='timber'?st.beam:st.stone)}
+// Auslage passend zum Laden, sonst zufällig
+function windowKind(st,i){let k=measured?.names.kinds?.[st.shops?.[i]];return k??Math.floor(st.r()*3)}
 // Gemalte und geschnitzte Felder an Erkern (eigene Zeichnungen)
 function motif(name,bg,ink,gold='#d9ac45'){let k=name+bg+ink;return motif[k]||=placed(tex(256,96,(g,f)=>{f(0,0,256,96,bg);g.strokeStyle=gold;g.lineWidth=4;g.strokeRect(5,5,246,86)
 let curl=(X,Y,s,w=1)=>{g.strokeStyle=ink;g.lineWidth=7;g.beginPath();for(let i=0;i<34;i++){let a=i*.3,r=(34-i)*.95*w;g.lineTo(X+s*(r*cos(a)-20),Y+r*sin(a))}g.stroke();g.fillStyle=ink;for(let i=0;i<6;i++){let a=i*1.1;g.beginPath();g.ellipse(X+s*(34*w*cos(a)-20),Y+32*w*sin(a),12,5,a*s,0,7);g.fill()}}
@@ -185,9 +202,9 @@ let {r,of}=st,bays=Math.max(1,Math.round(l/3.3)),step=l/bays,pier=of(STONE),trad
 if(st.own)pier=st.stone
 wallQuad(st.base||stoneWall,-l/2,l/2,0,gh)
 for(let j=0;j<=bays;j++)add('part',Math.max(-l/2+.24,Math.min(l/2-.24,j*step-l/2)),gh/2-.4,.1,j%bays?.42:.48,gh,.24,pier)
-let view=of(shopGlasses),door=Math.floor(r()*bays),top=gh-.98,frame=of([0x2b2a28,0x4b3a2b,0x36423c,0x5b5348])
+let one=of([0,1,2]),views=own?own.map((_,i)=>windowKind(st,i)):[one],door=Math.floor(r()*bays),top=gh-.98,frame=of([0x2b2a28,0x4b3a2b,0x36423c,0x5b5348])
 for(let j=0;j<bays;j++){let m=(j+.5)*step-l/2,W=step-.5,low=j==door?.06:.5
-quad(view,pt(m-W/2,low,.03),pt(m+W/2,low,.03),pt(m+W/2,top,.03),pt(m-W/2,top,.03),Math.max(.5,W/3.2),1)
+quad(shopGlasses[views[Math.floor(j*views.length/bays)]],pt(m-W/2,low,.03),pt(m+W/2,low,.03),pt(m+W/2,top,.03),pt(m-W/2,top,.03),Math.max(.5,W/3.2),1)
 if(low>.1)add('part',m,.05,.07,W,.9,.14,pier)
 add('part',m,top,.06,W,.09,.1,frame);add('part',m,low+.03,.06,W,.06,.1,frame)
 for(let q of j==door?[-.5,-.17,.17,.5]:[-.5,0,.5])add('part',m+q*W,(low+top)/2,.06,.07,top-low,.1,frame)
@@ -195,9 +212,9 @@ if(j==door)add('part',m+.1*W,1.1,.12,.04,.5,.05,0xcbb886)}
 // Schildband und Schriftzüge
 add('part',0,gh-.55,.14,l-.1,.62,.22,new T.Color(bg).getHex());add('part',0,gh-.2,.2,l+.06,.12,.4,pier)
 let W=Math.min(l*.8,sign?5.2:3.2),y=gh-.55,m=signMat(sign?sign[0]:trade[0],bg,sign?.[2])
-if(own)side.main&&own.forEach((t,i)=>{let k=own.length,c=(i+.5)*l/k-l/2,W=Math.min(l/k*.86,4.4);quad(signMat(t,bg,st.signText),pt(c-W/2,y-.28,.256),pt(c+W/2,y-.28,.256),pt(c+W/2,y+.28,.256),pt(c-W/2,y+.28,.256),1,1)})
+if(own)(side.main||l>5)&&(side.main||st.own?own:own.slice(0,1)).forEach((t,i)=>{let k=side.main||st.own?own.length:1,c=(i+.5)*l/k-l/2,W=Math.min(l/k*.86,4.4);quad(signMat(t,bg,st.signText),pt(c-W/2,y-.28,.256),pt(c+W/2,y-.28,.256),pt(c+W/2,y+.28,.256),pt(c-W/2,y+.28,.256),1,1)})
 else quad(m,pt(-W/2,y-.28,.256),pt(W/2,y-.28,.256),pt(W/2,y+.28,.256),pt(-W/2,y+.28,.256),1,1)
-if(own){if(st.awning){let c=st.awning,e=shopAwnings[c]||=placed(null,c);quad(e,pt(-l/2+.3,gh-1,1.5),pt(l/2-.3,gh-1,1.5),pt(l/2-.3,gh-.24,.3),pt(-l/2+.3,gh-.24,.3),1,1);quad(e,pt(l/2-.3,gh-1.01,1.5),pt(-l/2+.3,gh-1.01,1.5),pt(-l/2+.3,gh-.25,.3),pt(l/2-.3,gh-.25,.3),1,1);if(side.main){let k=own.length,ink=new T.Color(c).getHSL({}).l>.45?'#3a3630':'#f2e9d2';own.forEach((t,i)=>{let a=-l/2+.3+i*(l-.6)/k,b=a+(l-.6)/k,w=Math.min(b-a,3.4),q=(b-a-w)/2;quad(signMat(t,'#'+new T.Color(c).getHexString(),ink),pt(a+q,gh-1.28,1.52),pt(b-q,gh-1.28,1.52),pt(b-q,gh-.98,1.52),pt(a+q,gh-.98,1.52),1,1)})}
+if(own){if(st.awning!=null){let c=st.awning,e=shopAwnings[c]||=placed(null,c);quad(e,pt(-l/2+.3,gh-1,1.5),pt(l/2-.3,gh-1,1.5),pt(l/2-.3,gh-.24,.3),pt(-l/2+.3,gh-.24,.3),1,1);quad(e,pt(l/2-.3,gh-1.01,1.5),pt(-l/2+.3,gh-1.01,1.5),pt(-l/2+.3,gh-.25,.3),pt(l/2-.3,gh-.25,.3),1,1);if(side.main){let k=own.length,ink=new T.Color(c).getHSL({}).l>.45?'#3a3630':'#f2e9d2';own.forEach((t,i)=>{let a=-l/2+.3+i*(l-.6)/k,b=a+(l-.6)/k,w=Math.min(b-a,3.4),q=(b-a-w)/2;quad(signMat(t,'#'+new T.Color(c).getHexString(),ink),pt(a+q,gh-1.28,1.52),pt(b-q,gh-1.28,1.52),pt(b-q,gh-.98,1.52),pt(a+q,gh-.98,1.52),1,1)})}
 add('part',0,gh-1.13,1.5,l-.6,.3,.03,c)}}
 else if(r()<.4){let c=of([0x8a2f33,0x2f5d4b,0xd9c8a0,0x3b5470]),e=shopAwnings[c]||=placed(null,c)
 for(let j=0;j<bays;j++)if(j!=door||bays<2){let m=(j+.5)*step-l/2,W=step*.46;quad(e,pt(m-W,top-.35,1.15),pt(m+W,top-.35,1.15),pt(m+W,top+.12,.2),pt(m-W,top+.12,.2),1,1);add('part',m,top-.43,1.14,W*2,.17,.03,c)}}

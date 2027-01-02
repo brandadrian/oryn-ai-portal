@@ -35,9 +35,9 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 ## Scope
 
 **In scope**
-- Old town with abbey district, Marktplatz and Bohl in the eras 2027 and 1910. The railway station and further districts may follow later.
+- Old town with abbey district, Marktplatz and Bohl in the eras 2027 and 1910. For 2027 also the city from St. Fiden to Winkeln, after the old town.
 - Free exploration on foot and by vehicle, on PC and phone.
-- Lively streets and simple delivery missions.
+- Lively streets. Simple delivery missions come later.
 
 **Out of scope**
 - Punching, weapons and other violence.
@@ -53,7 +53,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 - UC-04 Switch the era
 - UC-05 Visit a place or shop
 - UC-06 View the sources
-- UC-07 Complete a delivery
+- UC-07 Complete a delivery (later)
 
 ## Functional Requirements
 
@@ -74,11 +74,11 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | FR-013 | No punching | The game contains no punching and no dodging. Pedestrians do not attack. | Shall | S-01 | UC-01 |
 | FR-014 | Touch controls | All functions required by a "Shall" can also be used without a keyboard. On phones the joystick is on the right and the buttons are on the left. | Shall | S-01 | UC-01 to UC-07 |
 | FR-015 | Show sources | The game shows the sources and licences of the images and data used. | Shall | S-04 | UC-06 |
-| FR-016 | Visit shops | The player can enter selected shops. | Should | S-01 | UC-05 |
+| FR-016 | Visit shops | The player can enter selected shops. The two restaurants of the first version were removed at Adrian's request on 1 January 2027, because the city should look realistic. | Could | S-01 | UC-05 |
 | FR-017 | Era-appropriate streets | Pedestrians and vehicles match the selected era. | Shall | S-01 | UC-01 |
 | FR-018 | Place information | At important places the player briefly learns what they see and what is documented or approximated. | Should | S-02 | UC-05 |
 | FR-019 | Experience embroidery | In 1910 the player can see an embroidery workshop from the inside. | Should | S-01 | UC-05 |
-| FR-020 | Delivery missions | The player can accept a delivery, sees the destination on the map and in the city, and receives money on arrival within the time limit. | Shall | S-01 | UC-07 |
+| FR-020 | Delivery missions | The player can accept a delivery, sees the destination on the map and in the city, and receives money on arrival within the time limit. Postponed, not part of plan-001. | Could | S-01 | UC-07 |
 | FR-021 | View from behind | On foot and in the vehicle, the player sees the character or vehicle from behind. Buildings do not block the view. | Shall | S-01 | UC-01, UC-02 |
 | FR-022 | Vehicle types | There are at least three vehicle types that drive noticeably differently, for example small car, van and bus. | Shall | S-01 | UC-02 |
 | FR-023 | Traffic | Vehicles drive along the streets and brake for obstacles, pedestrians and other vehicles. | Shall | S-01 | UC-01, UC-02 |
@@ -111,7 +111,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | A-01 | 1910 is the best year for the heyday of embroidery, based on exports and available photos. | FR-010, FR-012 | S-01 | Assumption, reasons in [plan-002](plan/plan-002-st-gallen-1910.md) |
 | A-02 | The game is developed further in the folder `sangal-one`, not in a new repository. | NFR-007 | S-01 | Assumption, derived from the request to rename its `html` folder to `src` |
 | A-03 | The map of 1899 is close enough to 1910 if the map of 1911 cannot be used. | FR-010, FR-012 | S-03 | Assumption, checked in the test area |
-| O-01 | How large is the playable area? | FR-010 | S-01 | Decided on 1 January 2027: old town first, around 660 x 680 m |
-| O-02 | Should missions be included from the start? | FR-020 | S-01 | Decided on 1 January 2027: yes, one simple type (delivery) in plan-001 |
+| O-01 | How large is the playable area? | FR-010 | S-01 | Decided on 1 January 2027: old town first, around 660 x 680 m. Extended by Adrian on the same day: afterwards from St. Fiden to Winkeln including Rosenberg, around 8.3 x 4.7 km, see stages 7 to 9 in [plan-001](plan/plan-001-st-gallen-2027.md) |
+| O-02 | Should missions be included from the start? | FR-020 | S-01 | Decided by Adrian on 1 January 2027: not for now. Delivery missions come later. A draft is kept in the branch `delivery-missions-draft` |
 | O-03 | Should real brand names and logos stay in the public game? Proposal: replace them with invented names. | FR-016, NFR-005 | S-01 | Open |
 | O-04 | Usage rights for the city map of 1911. | FR-010 | S-03 | Open |

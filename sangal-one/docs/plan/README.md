@@ -4,7 +4,7 @@ A plan describes the order of work for one larger step. What the game must do is
 
 | Plan | Goal | Status |
 |---|---|---|
-| [plan-001](plan-001-st-gallen-2027.md) | St. Gallen as it is today, in 2027 | In progress, stages 1 and 2 implemented, stage 3 waits for approval |
+| [plan-001](plan-001-st-gallen-2027.md) | St. Gallen as it is today, in 2027 | In progress, stages 1 to 3 done, stages 4 and 5 implemented and in review |
 | [plan-002](plan-002-st-gallen-1910.md) | St. Gallen in 1910, at the peak of the embroidery industry | Draft, starts after plan-001 |
 
 Ideas that are not planned yet are collected in [Ideas for later](ideas.md).
@@ -16,3 +16,15 @@ Ideas that are not planned yet are collected in [Ideas for later](ideas.md).
 3. One stage is implemented at a time, only with the requirements it names.
 4. Each requirement is checked in the running game before the stage is reported as done.
 5. When all stages are done, the plan is set to **Done**. Requirements and architecture stay up to date.
+
+## Which Claude model for which work
+
+The simpler model is enough for clear routine work and uses less of the usage limit. The stronger one pays off where a mistake causes a lot of rework. Each plan names the suitable model per stage.
+
+| Model | Suitable for |
+|---|---|
+| **Opus** | Terrain and building data, driving and traffic, landmarks modelled by hand, merging parallel work, performance, finding difficult errors |
+| **Sonnet** | Single houses and streets with the finished facade kit, shops and signs, delivery missions, simple controls, collecting sources, documentation |
+| **Haiku** | Small, clearly described edits such as texts, colours and lists |
+
+These are recommendations from the work so far, not measured comparisons. The newest version of each model is the right choice.

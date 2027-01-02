@@ -1,3 +1,5 @@
 material/
 tools/.venv/
 __pycache__/
+src/vorschau/
+src/data/2027/tiles/

@@ -1,0 +1,52 @@
+# Districts around the old town
+
+How the city from St. Fiden to Winkeln is stored, loaded and drawn, and how to add to it. The old town itself is built by `measured.js` and its neighbours and is not touched by this.
+
+## Files
+
+| File | Content |
+|---|---|
+| `tools/fetch_city.sh`, `tools/build_city.py` | Download the raw data and write the tiles. The tiles are not in Git, run both scripts to create them (a few minutes, limit the memory to 5 GB with `systemd-run --user --scope -p MemoryMax=5G`) |
+| `src/js/world/districts.js` | Loading and forgetting tiles, height, obstacles, street names |
+| `src/js/world/district-build.js` | Drawing a tile: ground, houses, trees, horizon |
+| `src/js/game/citymap.js` | Large map with zoom, jumping into a district |
+| `src/js/districts/*.js` | One file per hand-built place |
+
+## Coordinates
+
+Game coordinates in metres: x to the east, z to the **south**, y up. Height 0 is Marktplatz. An angle `a` looks along `(sin a, -cos a)`, so 0 is north and π/2 is east. A tile is 200 x 200 m. Tile `i,j` starts at `x = -345 + 200 i`, `z = -415 + 200 j`.
+
+## Format of a tile
+
+`src/data/2027/tiles/t{i}_{j}.tile`, little endian: length of the JSON part (uint32), JSON padded with spaces to a multiple of 4, 41 x 41 terrain heights (int16, centimetres, 5 m grid), then the triangles of all houses (int16, 2 cm steps, x and z relative to the centre of the tile, y absolute).
+
+All numbers in the JSON are **whole centimetres relative to the centre of the tile**, heights are absolute centimetres.
+
+| Key | Content |
+|---|---|
+| `houses` | `id` (OpenStreetMap way), `s` kind, `r` and `w` number of roof and wall triangles, `p` walls `[x1,z1,x2,z2,base,eaves,ridge,flags]` (1 faces a street, 2 raised), `f` footprints, `n` name, `shops` |
+| `over` | Footprints of old-town houses that reach into the tile |
+| `roads` | `[name, type, bridge, one-way, points]` |
+| `rails`, `streams` | `[bridge, points]`, `[width, points]` |
+| `areas` | `[kind, rings]`, painted in this order |
+| `trees` | `[x, z, height, crown radius]` |
+
+Kinds of houses: `town` (tall, sloped roof), `villa`, `block` (flat, tall), `modern` (flat, low), `hall` (industry, shops, large buildings), `farm`, `church`, `small` (garages and sheds, no windows).
+
+`index.json` lists the tiles, the area and the districts. `far.bin` is the terrain on a 40 m grid for the horizon. `map_all.webp` (2 m per pixel) and `map_{a}_{b}.webp` (1000 x 1000 m, 1 m per pixel) are the map.
+
+## Adding things
+
+**One house:** add an entry to `QUARTER_HOUSES` in a file below `src/js/districts/`: `QUARTER_HOUSES['12345'] = {wall: 0xe8dcc0, roof: 0x8a5a48, shutter: 0x3f5b49, floors: 3, shops: ['Name']}`. `hide: true` leaves the house out, so that a hand-built one can replace it. Its footprint stays an obstacle.
+
+**A hand-built place:** `landmark('i,j', (t, group) => { ... })`. It runs every time the tile is loaded. Everything drawn inside with the shared helpers ends up in the tile and is removed with it:
+
+- `put(kind, x, y, z, rot, width, height, depth, colour)`: part of the facade kit, `y` is absolute. Kinds: `part` (box, the origin is the centre of its front), `pane`, `frame`, `sash`, `shutter`, `hood`, `arch`, `ring`, `hip` and others, see `KIT` in `facades.js`.
+- `box(x, y, z, width, height, depth, colour, angle, geometry)`: `y` is the height of the centre **above the ground**.
+- `quad(material, a, b, c, d, u, v)`, `tri(...)`: surfaces with absolute heights.
+- `mesh(geometry, material, x, y, z, group)`: anything else. Pass `group`.
+- `ground(x, z)` gives the height. Obstacles: `t.trunks.push([x, z, radius])` for circles, `t.solids.push([x0, x1, z0, z1, [x1, z1, x2, z2, ...]])` for polygons.
+
+New files must be listed in `boot.js` after `district-build.js`. Use own names only inside `{ ... }`, all scripts share one scope.
+
+**Test address:** `?stadt=echt#x,z,angle` starts at a place.

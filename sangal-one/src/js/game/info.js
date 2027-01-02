@@ -1,0 +1,16 @@
+// SANGAL ONE · Infobutton mit allen Tastenkürzeln, auf dem Handy mit den Knöpfen
+const info=document.createElement('dialog'),infoTrigger=document.createElement('button');info.id='info'
+{let touch=document.documentElement.classList.contains('touch'),parts=touch?[
+['Zu Fuss',[['Joystick','gehen'],['Wischen','umschauen'],['Hüpfen','hüpfen'],['Sprint','ein- und ausschalten'],['Einsteigen','erscheint neben einem Fahrzeug']]],
+['Im Fahrzeug',[['Joystick','Gas, Rückwärts und Lenken'],['Bremsen','bremsen'],['Hupe','hupen'],['Radio','Sender wechseln'],['Aussteigen','aussteigen']]],
+['Überall',[['Kleine Karte','grosse Karte öffnen, Ort antippen und hinspringen'],['Hotspots','bekannte Orte'],['Ton','ein- und ausschalten']]]]:[
+['Zu Fuss',[['W A S D','gehen und drehen, auch Pfeiltasten'],['Maus ziehen','umschauen'],['Shift','sprinten'],['Leertaste','hüpfen'],['E','in ein Fahrzeug einsteigen']]],
+['Im Fahrzeug',[['W A S D','Gas, Rückwärts und Lenken'],['Leertaste','bremsen'],['H','hupen'],['T','Radiosender wechseln'],['E','aussteigen']]],
+['Überall',[['M','grosse Karte, Ort anklicken und hinspringen'],['L','Hotspots'],['1 – 9','Altstadttour'],['N','Ton ein und aus'],['R','neu starten'],['I','diese Übersicht']]]]
+info.innerHTML='<button id=closeInfo>Schliessen'+(touch?'':'　I')+'</button><h2>Steuerung</h2><div>'+parts.map(([n,l])=>'<article><h3>'+n+'</h3><dl>'+l.map(([k,t])=>'<dt>'+k+'</dt><dd>'+t+'</dd>').join('')+'</dl></article>').join('')+'</div>'
+infoTrigger.id='infoTrigger';infoTrigger.textContent='i';infoTrigger.title='Steuerung';infoTrigger.setAttribute('aria-label','Steuerung anzeigen')
+document.body.append(info,infoTrigger)}
+function showInfo(){if(info.open){info.close();return}if(archive.open)return;big.hidden=true;sources.open=false;keys={};info.showModal()}
+infoTrigger.onclick=()=>{infoTrigger.blur();showInfo()};closeInfo.onclick=()=>info.close()
+info.onclick=e=>{if(e.target===info)info.close()}
+info.onclose=()=>keys={}

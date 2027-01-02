@@ -32,7 +32,7 @@ const HOUSES={
 '404547798':{color:0x9ca78a,stone:0xb0b2aa,sash:0x7a2f2a,axis:2.9,shops:['Atelier Distel'],signColor:'#4b5553', // 4 zum Disteli
  oriel:{at:.12,W:2.7,floors:3,body:0xa5a9a6,trim:0xb4b7b3,accent:0x9a3a34,panel:['blumen','#f0eee4','#4f7a44'],roof:'flach'}},
 '404547809':{color:0xdba284,stone:0x9a9c98,axis:2.2,hood:true,shops:['Dampfelix'],awning:0xe2ded2,lamp:.46}, // 6
-'404547800':{color:0xcbb9ac,stone:0x9c9a95,axis:2.6,shops:['Haus Nr. 8'],awning:0xbdb9ae, // 8
+'404547800':{color:0xcbb9ac,stone:0x9c9a95,axis:2.6,shops:[''],awning:0xbdb9ae, // 8
  oriel:{at:.1,W:2,floors:2,wins:2,body:0x8d9da8,trim:0x9aaab4,panel:['feld','#8d9da8','#2f74b5'],roof:'walm',roofColor:SLATE}},
 '404547806':{color:0xdcd3c0,stone:0xa39f92,axis:2.6,group:2,shops:['Alja Stoffe','Mercerie'],awning:0xd6d0c0,lamp:-.46, // 10
  oriel:{at:.15,W:2.1,floors:2,wins:2,body:0xc9bda4,trim:0xd6cbb3,panel:['feld','#c9bda4','#b3a68a'],roof:'balkon'}},

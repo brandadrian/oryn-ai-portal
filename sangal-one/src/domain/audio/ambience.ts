@@ -35,15 +35,37 @@ export function engineBands(speed: number, topSpeed: number): EngineBands {
   return { idle: 1 - moving, slow: moving * (1 - quick), fast: moving * quick, rate: 0.85 + share * 0.35 };
 }
 
-/** How many people make the murmur as loud as it gets */
-const FULL_CROWD = 4;
-export const MURMUR_RANGE = 14;
+/** This many people close by make the murmur as loud as it gets */
+const FULL_CROWD = 15;
+export const MURMUR_RANGE = 20;
 
-/** Murmur grows with the number and closeness of figures, without figures there is none. */
+/** Murmur grows with the number of figures, without figures there is none. Within half the range each counts fully. */
 export const murmurLevel = (listener: Point, people: Iterable<Point>): number => {
-  let sum = 0;
-  for (const person of people) sum += nearness(distanceBetween(person, listener), MURMUR_RANGE);
-  return Math.min(1, sum / FULL_CROWD);
+  let count = 0;
+  for (const person of people)
+    count += Math.min(1, Math.max(0, 2 * (1 - distanceBetween(person, listener) / MURMUR_RANGE)));
+  // The root makes a few people audible, many are still louder
+  return Math.min(1, Math.sqrt(count / FULL_CROWD));
+};
+
+/** What is left of voices and glasses when nobody is around */
+const EMPTY_SHARE = 0.05;
+/** Share of the way to the new level per update, so nothing jumps */
+const CROWD_EASE = 0.15;
+
+/** The sounds of people follow the people around, softly: `crowd` so far, `now` from `murmurLevel`. */
+export const easedCrowd = (crowd: number, now: number): number => crowd + (now - crowd) * CROWD_EASE;
+
+export const peopleShare = (crowd: number): number => EMPTY_SHARE + (1 - EMPTY_SHARE) * crowd;
+
+const STEPS_RANGE = 15;
+const STEPS_FROM = 5;
+
+/** Seconds until the next step of a crowd, shorter with more walkers; null if there are too few. */
+export const crowdStepPause = (listener: Point, walkers: Iterable<Point>): number | null => {
+  let count = 0;
+  for (const walker of walkers) if (distanceBetween(walker, listener) < STEPS_RANGE) count++;
+  return count < STEPS_FROM ? null : Math.max(0.12, 1.6 / count);
 };
 
 export type Ground = 'paving' | 'gravel' | 'grass';

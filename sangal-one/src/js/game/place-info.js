@@ -14,6 +14,6 @@ if(!best)return
 seen.set(best,t);now=best;card.innerHTML='<b></b><p></p>';card.firstChild.textContent=best[0];card.lastChild.textContent=best[3];card.hidden=false;hide=t+SHOWN;next=t+SHOWN+4},600)
 // Bekannte Orte der ganzen Stadt stehen in der Liste zuoberst: [Name, Gegend, Standort, Blickziel]
 let nav=archive.querySelector('nav'),first=nav.firstChild,n=nav.children.length
-for(let p of [['Hauptbahnhof','Bahnhofplatz',-505,95,-560,140],['Roter Platz','Bleicheli',-300,262,-301,290],['Mühleggbahn','Talstation',38,254,48,262],['Drei Weieren','Mannenweier',640,395,614,436],['St. Georgen','Dorfzentrum',440,935,408,922],['Stadion','FC St. Gallen, Winkeln',-5250,1850,-5417,1788],['Espenmoos','Altes Stadion',1500,-1475,1455,-1500],['Universität','Rosenberg',-175,-700,-178,-805],['Olma','Messegelände',600,-745,641,-800],['Tonhalle und Theater','Museumstrasse',190,-318,217,-350]])spot(...p)
+for(let p of [['Hauptbahnhof','Bahnhofplatz',-488,120,-562,125],['Roter Platz','Bleicheli',-300,262,-301,290],['Mühleggbahn','Talstation',38,254,48,262],['Drei Weieren','Mannenweier',640,395,614,436],['St. Georgen','Dorfzentrum',368,908,392,904],['Stadion','FC St. Gallen, Winkeln',-5320,1890,-5372,1810],['Espenmoos','Altes Stadion',1500,-1475,1455,-1500],['Universität','Rosenberg',-175,-700,-178,-805],['Olma','Messegelände',600,-745,641,-800],['Tonhalle und Theater','Museumstrasse',190,-318,217,-350]])spot(...p)
 for(let b of [...nav.children].slice(n))nav.insertBefore(b,first)
 }

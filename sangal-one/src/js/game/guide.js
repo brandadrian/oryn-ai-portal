@@ -17,7 +17,7 @@ b.innerHTML=name+'<small>'+area+'</small>';guideStops.push({name,X,Z,tx,tz})
 b.onclick=()=>{archive.close();exploring=true;drive=false;v=0;keys={};jumpTo(X,Z,()=>{a=atan2(tx-x,z-tz);pitch=.108;lastUI=-999})}
 archive.querySelector('nav').append(b)}
 // Bekannte Orte zuerst: [Name, Gegend, Standort, Blickziel]
-for(let p of [['Kathedrale','Stiftsbezirk',60,112,81,62],['Klosterplatz','Stiftsbezirk',85,88,40,120],['Karlstor','Stiftsbezirk',132,98,146,104],['Spisergasse','Erkerhäuser',38,-40,80,-26],['Bärenplatz','Altstadt',-36,-49,-30,-90],['Multergasse','Einkaufsgasse',-114,22,-60,-20],['Marktplatz','Altstadt',-151,-153,-100,-180],['Waaghaus und Bohl','Bohl',-33,-214,20,-212],['Goliathgasse','Nördliche Altstadt',-66,-230,-100,-222],['Blumenbergplatz','Nördliche Altstadt',-245,-203,-200,-222]])spot(...p)
+for(let p of [['Kathedrale','Stiftsbezirk',...(typeof measured!='undefined'&&measured?[92,98,40,128]:[60,112,81,62])],['Klosterplatz','Stiftsbezirk',85,88,40,120],['Karlstor','Stiftsbezirk',132,98,146,104],['Spisergasse','Erkerhäuser',38,-40,80,-26],['Bärenplatz','Altstadt',-36,-49,-30,-90],['Multergasse','Einkaufsgasse',-114,22,-60,-20],['Marktplatz','Altstadt',-151,-153,-100,-180],['Waaghaus und Bohl','Bohl',-33,-214,20,-212],['Goliathgasse','Nördliche Altstadt',-66,-230,-100,-222],['Blumenbergplatz','Nördliche Altstadt',-245,-203,-200,-222]])spot(...p)
 spot('Coop City','Bohl',-7,-200,-5,-191)
 spot('Rondelle','Marktplatz',-84,-167,-81,-182)
 spot('Läderach','Marktplatz',-65,-178,-56,-179)

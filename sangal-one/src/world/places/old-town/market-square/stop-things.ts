@@ -1,18 +1,8 @@
 import type { MeshStandardMaterial } from 'three';
 import type { Position } from '../../../../shared/geometry';
-import { paintTexture } from '../../../rendering/canvas-texture';
-import { createPlacedSurface } from '../../../rendering/materials';
+import { createLiveBoard } from '../../../transit/live-board';
 import type { MarketSite } from './market-site';
 
-const LINES = [
-  ['1', 'Stephanshorn', "2'"],
-  ['2', 'Guggeilen', "4'"],
-  ['3', 'Heiligkreuz', "5'"],
-  ['4', 'Wolfganghof', "7'"],
-  ['5', 'Rotmonten', "8'"],
-  ['21', 'Trogen', "9'"],
-  ['21', 'Appenzell', "12'"],
-] as const;
 const SIGNS = [
   [4.6, -209.3, Math.PI / 2],
   [-43.5, -208.2, Math.PI / 2],
@@ -24,24 +14,6 @@ const MACHINES = [
   [-40.6, -205.4],
   [-2.6, -206.6],
 ] as const;
-
-const createBoard = (): MeshStandardMaterial =>
-  createPlacedSurface(
-    paintTexture(512, 384, (context, fill) => {
-      fill(0, 0, 512, 384, '#141b2b');
-      fill(0, 318, 512, 66, '#b0213c');
-      context.fillStyle = '#fff';
-      context.font = 'bold 44px Arial';
-      context.fillText('Marktplatz Bohl', 20, 366);
-      context.font = '30px Arial';
-      LINES.forEach(([line, place, minutes], i) => {
-        context.fillStyle = '#ffd36a';
-        context.fillText(line, 20, 42 + i * 41);
-        context.fillText(place, 90, 42 + i * 41);
-        context.fillText(minutes, 440, 42 + i * 41);
-      });
-    }),
-  );
 
 function drawSignPost(
   site: MarketSite,
@@ -131,7 +103,7 @@ function drawMachines(site: MarketSite): void {
 
 /** Displays and ticket machines at the stop. The litter bins are in street-things.json */
 export function drawStopThings(site: MarketSite): void {
-  const board = createBoard();
+  const board = createLiveBoard('Marktplatz Bohl', { bus: 'Marktplatz Bohl', train: 'Marktplatz' }).material;
   for (const sign of SIGNS) drawSignPost(site, board, sign);
   drawMachines(site);
 }

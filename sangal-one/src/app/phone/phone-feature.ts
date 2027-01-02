@@ -1,6 +1,7 @@
 import { PhoneSounds } from '../../audio/phone-sounds';
 import type { Contact, PhoneContent } from '../../content/schemas/phone';
 import { PhoneCall, type CallStep, type Obstacle } from '../../domain/phone/phone-call';
+import type { JobBook } from '../../ui/phone/jobs-view';
 import { PhoneScreen } from '../../ui/phone/phone-screen';
 import { Cyclist } from '../../world/people/cyclist';
 import type { VisitorFigure } from '../../world/people/figure-kit';
@@ -26,7 +27,7 @@ export class PhoneFeature {
   #announcedLines = 0;
   #secondsToRing = 0;
 
-  constructor(content: PhoneContent, world: GameWorld, hasKeyboard: boolean) {
+  constructor(content: PhoneContent, world: GameWorld, jobs: JobBook, hasKeyboard: boolean) {
     this.#content = content;
     this.#world = world;
     this.#sounds = new PhoneSounds(world.audioOutput);
@@ -44,6 +45,7 @@ export class PhoneFeature {
           this.#call?.hangUp();
         },
         isVisiting: (index) => this.#isVisiting(content.contacts[index]),
+        jobs,
       },
       hasKeyboard ? PHONE_KEY.label : '',
     );

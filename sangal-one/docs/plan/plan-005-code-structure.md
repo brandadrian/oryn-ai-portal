@@ -172,8 +172,8 @@ Confirmed by Adrian on 2 January 2027: [change of FR-069](../software-requiremen
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
-| [FR-069](../software-requirements-specification.md#proposed-fr-069-bottom-right) | Pocket and slide-in in `phone.css`, arrow up in `phone-keys.ts`, walking and driving without arrow keys in `src/app/parts/core/loop.ts`, `src/app/parts/traffic/scooters.ts` and `src/app/parts/audio/sound.ts`, texts in `controls.json`, `tests/browser/phone.spec.ts` | Sonnet, small and clearly described | None | Planned |
+| [FR-069](../software-requirements-specification.md#proposed-fr-069-bottom-right) | Pocket and slide-in in `phone.css`, arrow up in `phone-keys.ts`, walking and driving without arrow keys in `src/app/parts/core/loop.ts`, `src/app/parts/traffic/scooters.ts` and `src/app/parts/audio/sound.ts`, texts in `controls.json`, `tests/browser/phone.spec.ts` | Sonnet, small and clearly described | None | Done |
 
 | Test | How | Result |
 |---|---|---|
-| FR-069 change, points 1 to 7 | `tools/test.sh phone` on PC and emulated phone, pictures upright and sideways | Not tested yet |
+| FR-069 change, points 1 to 7 | `phone.spec` on PC 1280x720 and 1000 wide and on an emulated phone, sideways and upright, in a cloud browser without graphics card; unit test of the key overview | Fulfilled. Real phone and full browser run still open |

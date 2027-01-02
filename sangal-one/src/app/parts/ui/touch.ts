@@ -15,10 +15,11 @@ export function setup(): void {
   document.documentElement.classList.add('touch');
   createTouchControls(pageElement('tc'), content.menus.touch, {
     isDriving: () => game.drive,
-    isNearVehicle: () => Boolean(parts.vehicles.nearVehicle()),
+    isNearVehicle: () => parts.funicular.isNear() || Boolean(parts.vehicles.nearVehicle()),
     isMapOpen: parts.menuHost.isMapOpen,
     labelRideButtons: (enterButton, secondButton) => {
       game.busButtons(enterButton, secondButton);
+      if (parts.funicular.riding) secondButton.style.display = 'block';
     },
     onWalk: (direction) => {
       touchMove = direction;

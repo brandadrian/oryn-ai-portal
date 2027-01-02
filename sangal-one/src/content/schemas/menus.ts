@@ -22,6 +22,7 @@ export const menus = z.strictObject({
   close: text,
   start: z.strictObject({ whoTitle: text, whereTitle: text, begin: text }),
   settings,
+  loading: z.strictObject({ failed: text, retry: text, back: text, anyway: text }),
   info: z.strictObject({ title: text, creditsTitle: text, trigger: text, description: text }),
   guide: z.strictObject({ title: text, note: text, search: text, nothingFound: text }),
   map: z.strictObject({ touchHelp: text, mouseHelp: text, loading: text, failed: text }),

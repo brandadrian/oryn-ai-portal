@@ -9,6 +9,8 @@ export interface ChoiceOption<Id extends string> {
 
 export interface ChoiceSettings<Id extends string> {
   label: string;
+  /** Writes the question above the answers. */
+  isLabelShown?: boolean;
   options: readonly ChoiceOption<Id>[];
   onPick: (id: Id) => void;
 }
@@ -17,12 +19,14 @@ export interface ChoiceSettings<Id extends string> {
 export class ChoiceQuestion<Id extends string> {
   readonly #box: HTMLDivElement;
   readonly #settings: ChoiceSettings<Id>;
+  readonly #label = element('strong', {});
 
   constructor(settings: ChoiceSettings<Id>) {
     this.#settings = settings;
     this.#box = element('div', { className: 'questionButtons', hidden: true });
     this.#box.setAttribute('role', 'group');
-    this.#box.setAttribute('aria-label', settings.label);
+    this.label = settings.label;
+    if (settings.isLabelShown) this.#box.append(this.#label);
     this.#box.append(...settings.options.map((option) => this.#createButton(option)));
     document.body.append(this.#box);
     // While the question is open its keys belong to it alone
@@ -33,6 +37,11 @@ export class ChoiceQuestion<Id extends string> {
       },
       true,
     );
+  }
+
+  set label(text: string) {
+    this.#box.setAttribute('aria-label', text);
+    this.#label.textContent = text;
   }
 
   get open(): boolean {

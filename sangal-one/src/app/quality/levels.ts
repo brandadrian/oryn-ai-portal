@@ -34,6 +34,8 @@ export interface QualityLevel {
   /** Widest picture that is loaded, and size of the signs */
   picture: number;
   signs: number;
+  /** People near the player with a skeleton */
+  nearPeople: number;
   /** Widest picture of a model */
   modelPicture: number;
   /** Large painted pictures */
@@ -65,6 +67,7 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
     ground: 1536,
     mirror: 45,
     picture: 8192,
+    nearPeople: 12,
     modelPicture: 2048,
     signs: 1,
     big: true,
@@ -92,6 +95,7 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
     ground: 1024,
     mirror: 25,
     picture: 8192,
+    nearPeople: 6,
     modelPicture: 1024,
     signs: 1,
     big: true,
@@ -119,6 +123,7 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
     ground: 1024,
     mirror: 14,
     picture: 2200,
+    nearPeople: 0,
     modelPicture: 1024,
     signs: 0.6,
     big: false,

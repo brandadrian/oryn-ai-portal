@@ -7,17 +7,20 @@ import start from '../../content/2027/start.json';
 import menus from '../../content/shared/menus.json';
 import models from '../../content/2027/models.json';
 import sounds from '../../content/2027/sounds.json';
+import dreiweieren from '../../content/2027/dreiweieren.json';
 import south from '../../content/2027/south.json';
 import stadium from '../../content/2027/stadium.json';
 import radio from '../../content/2027/radio.json';
 import centre from '../../content/2027/centre.json';
 import churches from '../../content/2027/churches.json';
 import university from '../../content/2027/university.json';
+import missions from '../../content/2027/missions.json';
 import muehlegg from '../../content/2027/muehlegg.json';
 import landmarks from '../../content/2027/landmarks.json';
 import espenmoos from '../../content/2027/espenmoos.json';
 import football from '../../content/2027/football.json';
 import grabenhalle from '../../content/2027/grabenhalle.json';
+import loading from '../../content/2027/loading.json';
 import lounge from '../../content/2027/lounge.json';
 import bridges from '../../content/2027/bridges.json';
 import type { StreetThingsContent } from '../../content/schemas/street-things';
@@ -41,6 +44,7 @@ import roadTraffic from '../../content/2027/road-traffic.json';
 import roadVehicles from '../../content/2027/road-vehicles.json';
 import scooters from '../../content/2027/scooters.json';
 import spisergasse from '../../content/2027/spisergasse.json';
+import streetMusicians from '../../content/2027/street-musicians.json';
 import streetPeople from '../../content/2027/street-people.json';
 import talk from '../../content/2027/talk.json';
 import westLanes from '../../content/2027/west-lanes.json';
@@ -60,6 +64,7 @@ export const year: CityYear = {
     controls,
     credits,
     daylight,
+    loading,
     hotspots,
     menus,
     models,
@@ -67,6 +72,7 @@ export const year: CityYear = {
     centre,
     churches,
     university,
+    missions,
     muehlegg,
     landmarks,
     espenmoos,
@@ -88,6 +94,7 @@ export const year: CityYear = {
     scooters,
     sounds,
     south,
+    dreiweieren,
     stadium,
     oldTownShops,
     oldTownLandmarks,
@@ -96,6 +103,7 @@ export const year: CityYear = {
     graben,
     spisergasse,
     streetPeople,
+    streetMusicians,
     people,
     rail,
     roadTraffic,

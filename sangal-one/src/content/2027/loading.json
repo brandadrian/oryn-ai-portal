@@ -1,0 +1,22 @@
+{
+  "sayings": [
+    "Nöd jufle, d Stadt stoht scho lang.",
+    "Sekunde no, mir wüsched no de Broderbrunne.",
+    "E Brotwurscht isst mer ohni Senf. Isch doch klar.",
+    "De Pipo suecht no sini Kamera.",
+    "D Wurst-Trudi heizt de Grill ii.",
+    "Mir stelled no schnell d Hüüser hii.",
+    "Z St. Galle goots immer e chli duruuf.",
+    "Zieh d Jagge aa, es luftet.",
+    "Guet Ding will Wiil. Und Wiil isch nöd wiit.",
+    "Grad sim mer so wiit, hesch no en Biber?"
+  ],
+  "pictures": {
+    "Marktplatz": "assets/images/places/2027/marktplatz.webp",
+    "Bahnhof": "assets/images/places/2027/bahnhof.webp",
+    "Universität": "assets/images/places/2027/universitaet.webp",
+    "Olma": "assets/images/places/2027/olma.webp",
+    "Drei Weieren": "assets/images/places/2027/drei-weieren.webp",
+    "Stadion": "assets/images/places/2027/stadion.webp"
+  }
+}

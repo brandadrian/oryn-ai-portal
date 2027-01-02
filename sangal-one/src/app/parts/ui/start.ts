@@ -13,6 +13,7 @@ import { parts } from '../parts';
 /** Is the start screen open? */
 export let starting: boolean;
 let screen: StartScreen;
+let chosenPlace: string | undefined;
 
 export function showStart(): void {
   screen.show();
@@ -30,8 +31,9 @@ const host: StartScreenHost = {
   chooseCharacter(id) {
     parts.characters.chooseCharacter(toCharacterId(id));
   },
-  travelTo({ x, z }, onArrival) {
-    parts.travel.jumpTo(x, z, onArrival);
+  travelTo({ name, x, z }, onArrival) {
+    chosenPlace = name;
+    parts.travel.jumpToPlace(x, z, onArrival);
   },
   lookAt({ lookX, lookZ }) {
     game.a = viewTowards(game, { x: lookX, z: lookZ });
@@ -46,7 +48,9 @@ const host: StartScreenHost = {
   onToggle(isOpen) {
     starting = isOpen;
     game.keys = {};
-    if (!isOpen) game.lastUI = -999;
+    if (isOpen) return;
+    game.lastUI = -999;
+    parts.loading.coverStart(chosenPlace);
   },
 };
 

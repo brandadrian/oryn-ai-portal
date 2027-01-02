@@ -30,6 +30,7 @@ flowchart LR
 The project is spec-driven: a requirement comes first, then the plan, the implementation and a test for each requirement. See [how we work](plan/README.md#how-we-work).
 
 - [Requirements](software-requirements-specification.md): what the game must do.
+- [Characters](characters.md): who the figures are, how they look, sound and behave, per year. New figures follow the [guide](guides/adding-a-character.md).
 - [Architecture](software-architecture-specification.md): how the game is built, with [decisions](adr/README.md) and [districts](districts.md).
 - [Plans](plan/README.md): order of work, packages and test results.
 - [Ideas](ideas/README.md): wishes without a plan.

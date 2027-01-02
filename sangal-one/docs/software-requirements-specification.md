@@ -166,6 +166,28 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="nfr-013"></a>NFR-013 | Years kept apart | In 2027 nothing of 1910 exists and in 1910 nothing of 2027: no phone, scooter, car, radio, shop, person, hotspot or start place of the other year. Every year is its own module with its own content, the program never asks for the year. An automatic test per year reports anything that belongs to the other one. | Shall | S-01, S-03 |
 | <a id="nfr-014"></a>NFR-014 | New things easy to add | A shop, sentence, phone contact, stand, vehicle or place can be added by following one short guide per kind: exact files, one complete example, the allowed values. Adrian and Claude write the finished specification with all texts and values, a small local model such as Glimmer 1.5 only builds it. One command checks the result and says in plain words what is wrong and in which file. Requirements, decisions and plans have templates. | Shall | S-03 |
 
+## <a id="characters"></a>Characters
+
+The figures of the game are described in [characters.md](characters.md), an appendix to this document and binding like it. A profile says who a figure is and how it looks, sounds and behaves. What happens in the game stays in the requirement. Each year has its own cast ([ADR 0020](adr/0020-one-module-per-year.md)). New figures follow the [guide for new characters](guides/adding-a-character.md).
+
+| Figure | Role | Year | Requirements | Profile |
+|---|---|---|---|---|
+| Saba | Player character | 2027 | FR-049, FR-013 | [Saba](characters.md#saba) |
+| Ueli | Player character | 2027 | FR-049 | [Ueli](characters.md#ueli) |
+| Pipo | Rega spotter, phone contact | 2027 | FR-052, FR-069, FR-075, FR-080 | [Pipo](characters.md#pipo) |
+| Wurst-Trudi | Bratwurst seller, phone contact | 2027 | FR-068, FR-069 | [Wurst-Trudi](characters.md#wurst-trudi) |
+| The man with the «Stutz» | Passer-by | 2027 | FR-053 | [Profile](characters.md#the-man-with-the-stutz) |
+| The man with the dog | Homeless man, proposed | 2027 | [FR-084](#proposed-fr-084) | [Profile](characters.md#the-man-with-the-dog) |
+| Sales guy | Parody, phone contact | 2027 | FR-058, FR-069, FR-074 | [Sales guy](characters.md#sales-guy) |
+| Jakob | Boaster | 2027 | FR-058, FR-074 | [Jakob](characters.md#jakob) |
+| Lecturer | Parody | 2027 | FR-058, FR-074 | [Lecturer](characters.md#lecturer) |
+| Business students | Background figures | 2027 | FR-058 | [Profile](characters.md#business-students) |
+| Students from Germany | Background figures, planned | 2027 | FR-074 | [Profile](characters.md#students-from-germany) |
+| Beat Breu | Parody, phone contact | 2027 | FR-069 | [Beat Breu](characters.md#beat-breu) |
+| Tranquillo Barnetta | Parody | 2027 | FR-070, FR-082 | [Barnetta](characters.md#tranquillo-barnetta) |
+| Marc Zellweger | Parody | 2027 | FR-070, FR-082 | [Zellweger](characters.md#marc-zellweger) |
+| none yet | | 1910 | | |
+
 ## Proposed changes
 
 Status: **Proposed**. Nothing here is built before Adrian has confirmed it. After that the text moves into the table above.
@@ -217,6 +239,34 @@ Why: the first mission in the phone, and the pattern for all others. It replaces
 
 The other missions of [plan-006](plan/plan-006-missions.md) are not part of this.
 
+### <a id="proposed-characters"></a>Character changes
+
+Why: Adrian described the figures on 2 January 2027, see [characters.md](characters.md). Where the game differs from his description, the change is listed here.
+
+| # | Figure | Requirement | Change | Checked by |
+|---:|---|---|---|---|
+| 1 | Saba | FR-049 | The «Prcc» becomes a deep, throaty grumble with a closed mouth and lips that flutter slightly at the end, 0.5 to 1 s long, in several variants (short, long, annoyed), never the same one twice in a row. Adrian sends a recording as a model, it goes into the repository only with his permission. | Listening, unit test of the order |
+| 2 | Ueli | FR-049 | Ueli is tall and slim, about 1.88 m, with a high voice. | Picture next to Saba, listening |
+| 3 | Ueli | FR-049 | Now and then he looks at his watch and says «Scho Viertel ab, gäll!» or a similar line. | Browser test |
+| 4 | Pipo | FR-052 | Pipo also stands at the Rega landing place of Kantonsspital. | Browser test at the three places |
+| 5 | Sales guy | FR-058 | He becomes a friendly parody of a finance influencer who sells ETFs, with the rules of the parodies: marked «Parodie», plain face, a voice that is not the model's, invented lines, no name, no link, no real fund or provider. | Info menu, picture |
+| 6 | Sales guy | FR-069 | «i fünf Minute» becomes «i füf Minute». | Content check |
+| 7 | Jakob | FR-058 | His boasts fall apart in the picture: the watch has stopped, the briefcase springs open with only a sandwich inside, his yacht is a pedalo. Afterwards he says «Das isch … geplant gsi.» | Browser test |
+| 8 | Lecturer | FR-058 | She speaks English with a clear Swiss German accent, in a generated voice that is recognisably not her own. No voice clone, no clip, only the documented sentences. «Neutral voice» in FR-058 then means: recognisably not her voice. | Listening |
+| 9 | Beat Breu | FR-069 | Now and then he rides through the city on his bike, also without a call. | Browser test |
+| 10 | Marc Zellweger | FR-070 | He has long hair. The face stays the plain one. | Picture |
+
+### <a id="proposed-fr-084"></a>FR-084 The man with the dog
+
+Why: Adrian wants a friendly homeless man who asks for five francs, as a figure of his own next to the man with the «Stutz» ([FR-053](#fr-053)). His profile is in [characters.md](characters.md#the-man-with-the-dog).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | An older man with a dog appears mainly at the station and at Marktplatz. | Browser test |
+| 2 | Whoever comes near is asked «Hoi, hettsch mer vilicht füf Stutz?» with the answers «Ja» and «Nein», once per visit. | Browser test |
+| 3 | After «Ja» he beams, the dog wags its tail and he gives a tip about the city. After «Nein» he says «Kei Problem, en schöne Tag!». | Browser test |
+| 4 | He is never pushy, does not follow the player and is never the butt of a joke. | Review of the lines |
+
 ### Open questions
 
 | # | Question | Proposal |
@@ -237,3 +287,5 @@ The other missions of [plan-006](plan/plan-006-missions.md) are not part of this
 | O-02 | Should missions be included from the start? | FR-020 | S-01 | Decided by Adrian on 1 January 2027: not for now. Delivery missions come later. A draft is kept in the branch `delivery-missions-draft`. Other missions follow in [plan-006](plan/plan-006-missions.md) |
 | O-03 | Should real brand names and logos stay in the public game? Proposal: replace them with invented names. | FR-016, NFR-005 | S-01 | Decided by Adrian on 2 January 2027: real names stay, the game is only for himself. The address and the repository are public, a password was offered |
 | O-04 | Usage rights for the city map of 1911. | FR-010 | S-03 | Open |
+| O-05 | Adrian sends a recording of Saba's grumble as a model. May it be stored in the public repository? | FR-049 | S-01 | Open |
+| O-06 | How do the students from Germany look? | FR-074 | S-01 | Open, before they are built |

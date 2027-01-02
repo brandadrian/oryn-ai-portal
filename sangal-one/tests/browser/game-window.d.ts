@@ -22,6 +22,8 @@ declare global {
     people: { group?: Object3D; out?: { t: number } | null }[];
     chooseCharacter: (name: string) => void;
     fleet: { group?: Object3D }[];
+    /** Material of the soft shadows */
+    blob: unknown;
     readonly playerPhone: {
       readonly screen: { toggle: (isOpen?: boolean) => void; readonly isOpen: boolean };
       readonly callStep: string | null;

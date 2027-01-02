@@ -38,12 +38,13 @@ function pieceMaker(shapes: PasserShapes): PieceMaker {
 function addHead(shapes: PasserShapes, piece: PieceMaker, group: Group, look: PasserLook): void {
   const { hair, skin, style } = look;
   const add = (at: Triple, size: Triple, color: number) => piece(group, at, size, color);
-  add([0, 1.59, 0.017], [0.202, 0.286, 0.221], skin);
+  piece(group, [0, 1.59, 0.017], [0.202, 0.286, 0.221], skin, shapes.round);
   const face = new Mesh(shapes.faces[style], shapes.portrait);
-  face.position.set(0, 1.589, 0.022);
+  face.position.set(0, 1.59, 0.018);
   group.add(face);
   face.castShadow = face.receiveShadow = true;
-  face.scale.set(0.207, 0.288, 0.229);
+  // Just over the head, so that it does not stand off like a mask
+  face.scale.set(0.204, 0.288, 0.223);
   face.castShadow = false;
   face.userData.detail = true;
   add([0, 1.698, -0.005], [0.224, 0.128, 0.245], hair);
@@ -91,7 +92,7 @@ function addSide(
   piece(knee, [0, -0.39, 0.055], [0.142, 0.134, 0.28], hasGlasses ? 0xf7efe3 : 0x302d27);
   piece(knee, [0, -0.44, 0.055], [0.145, 0.043, 0.295], SHOE_SOLE);
   piece(arm, [0, -0.108, 0], [0.117, 0.268, 0.175], coat, shapes.sleeves);
-  piece(arm, [0, -0.026, 0], [0.124, 0.138, 0.16], coat);
+  piece(arm, [0, -0.026, 0], [0.124, 0.138, 0.16], coat, shapes.round);
   piece(arm, [0, -0.392, 0], [0.105, 0.36, 0.117], skin, shapes.trousers);
   piece(arm, [0, -0.598, 0.025], [0.09, 0.163, 0.119], skin);
   return { hip, knee, arm, s: side };
@@ -110,9 +111,18 @@ export function createPasser(shapes: PasserShapes, look: PasserLook): PasserFigu
   return { group, limbs };
 }
 
+const shadowPlanes = new Map<string, PlaneGeometry>();
+
+function shadowPlane(width: number, depth: number): PlaneGeometry {
+  const key = `${width} ${depth}`;
+  let plane = shadowPlanes.get(key);
+  if (!plane) shadowPlanes.set(key, (plane = new PlaneGeometry(width, depth)));
+  return plane;
+}
+
 /** The soft round shadow under a person or a car. */
 export function addBlobShadow(shapes: PasserShapes, parent: Object3D, width: number, depth: number): void {
-  const mesh = new Mesh(new PlaneGeometry(width, depth), shapes.blob);
+  const mesh = new Mesh(shadowPlane(width, depth), shapes.blob);
   mesh.position.set(0, 0.052, 0);
   parent.add(mesh);
   mesh.castShadow = mesh.receiveShadow = true;

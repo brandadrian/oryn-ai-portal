@@ -10,7 +10,7 @@ export interface Stock {
   roof: MeshStandardMaterial;
 }
 
-export type StockKind = 'intercity' | 'regional' | 'mountain' | 'bus';
+export type StockKind = 'intercity' | 'copper' | 'regional' | 'mountain' | 'bus';
 
 function paintCarWindows(context: Context, fill: Fill): void {
   for (let i = 0; i < 13; i++) {
@@ -102,11 +102,17 @@ export function createRollingStock(): Record<StockKind, Stock> {
     nose: createCarNose('#f1f1ee', '#c3202a'),
     roof: createSurface(null, 0x9b9fa2),
   };
-  const regional: Stock = {
+  const copper: Stock = {
     slope: 1,
     side: createCarSide(['#b8743a', '#1b1e21', '#d63a26', '#c9cccb']),
     nose: createCarNose('#b8743a', '#d63a26'),
     roof: createSurface(null, 0xa86c3c),
+  };
+  const regional: Stock = {
+    slope: 1,
+    side: createCarSide(['#f1f1ee', '#1b1e21', '', '#a070b8']),
+    nose: createCarNose('#f1f1ee', '#2a2e31'),
+    roof: createSurface(null, 0xa9adb0),
   };
   const mountain: Stock = {
     slope: 0.7,
@@ -120,5 +126,5 @@ export function createRollingStock(): Record<StockKind, Stock> {
     roof: createSurface(null, 0xe4e5e3),
     side: createBusSide(),
   };
-  return { intercity, regional, mountain, bus };
+  return { intercity, copper, regional, mountain, bus };
 }

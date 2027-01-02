@@ -1,6 +1,6 @@
 import type { HouseDrawing } from './house-drawing';
-import type { Mason } from './mason';
-import type { Span } from './wall-surface';
+import type { Mason } from '../../building-kit/masonry/mason';
+import type { Span } from '../../building-kit/masonry/wall-surface';
 
 const OUT_M = 0.12;
 const FLUTE_DEPTH_M = 0.08;

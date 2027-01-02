@@ -3,26 +3,186 @@
   "buildings": [
     {
       "houseId": "107576100",
-      "podiumTop": 8.79
+      "podiumTop": 8.79,
+      "facade": "pale"
     },
     {
       "houseId": "4087332",
-      "podiumTop": 11.52
+      "podiumTop": 11.52,
+      "facade": "blue",
+      "corrections": [
+        {
+          "from": [-396.2, 259.1],
+          "to": [-427.7, 277.7],
+          "walls": [
+            [-396.2, 259.1, -400.2, 261.6],
+            [-401.6, 259.15, -429.25, 275.2]
+          ]
+        },
+        {
+          "from": [-387.5, 279.4],
+          "to": [-392.5, 270.9],
+          "walls": [
+            [-387.5, 279.4, -392.5, 270.95],
+            [-392.5, 270.95, -390.1, 269.55]
+          ]
+        }
+      ]
     }
   ],
-  "facade": {
-    "panelColor": "#35525b",
-    "lineColor": "#dfe5e5",
-    "windowColor": "#5f7f92",
-    "groundFloorColor": "#26343a",
-    "frameColor": "#14191c",
-    "roofColor": "#8b8d8a",
-    "roofBoxColor": "#565c5f",
-    "shopHeight": 3.6,
-    "segmentLength": 9,
-    "bayWidth": 2.7,
-    "canopyReach": 1.3
+  "facades": {
+    "pale": {
+      "panelColor": "#bccdc9",
+      "lineColor": "#8fa09e",
+      "postColor": "#c6d4d6",
+      "postWidth": 0.46,
+      "hasFins": false,
+      "glassColor": "#8fa3ae",
+      "groundFloorColor": "#2b3233",
+      "frameColor": "#3a4344",
+      "roofColor": "#8b8d8a",
+      "roofBoxColor": "#a3aaab",
+      "floors": 7,
+      "axis": 1.6,
+      "shopHeight": 3.6,
+      "segmentLength": 9,
+      "bayWidth": 2.7,
+      "canopyReach": 1.3
+    },
+    "blue": {
+      "panelColor": "#2c4650",
+      "lineColor": "#dfe5e5",
+      "postColor": "#22343b",
+      "postWidth": 0.2,
+      "hasFins": true,
+      "glassColor": "#a9c0d2",
+      "groundFloorColor": "#26343a",
+      "frameColor": "#14191c",
+      "roofColor": "#8b8d8a",
+      "roofBoxColor": "#565c5f",
+      "floors": 7,
+      "axis": 1.6,
+      "shopHeight": 3.6,
+      "segmentLength": 9,
+      "bayWidth": 2.7,
+      "canopyReach": 1.3
+    }
   },
+  "roofTurn": 0.5236,
+  "roofDetails": [
+    {
+      "type": "skylight",
+      "x": -480.7,
+      "z": 246.4,
+      "height": 8.79,
+      "width": 3,
+      "depth": 1.6
+    },
+    {
+      "type": "skylight",
+      "x": -496.3,
+      "z": 255.4,
+      "height": 8.79,
+      "width": 3,
+      "depth": 1.6
+    },
+    {
+      "type": "skylight",
+      "x": -511.9,
+      "z": 264.4,
+      "height": 8.79,
+      "width": 3,
+      "depth": 1.6
+    },
+    {
+      "type": "skylight",
+      "x": -527.5,
+      "z": 273.4,
+      "height": 8.79,
+      "width": 3,
+      "depth": 1.6
+    },
+    {
+      "type": "ventilation",
+      "x": -488.5,
+      "z": 250.9,
+      "height": 8.79,
+      "width": 2,
+      "depth": 1.4
+    },
+    {
+      "type": "ventilation",
+      "x": -519.7,
+      "z": 268.9,
+      "height": 8.79,
+      "width": 2,
+      "depth": 1.4
+    },
+    {
+      "type": "ventilation",
+      "x": -536.1,
+      "z": 278.4,
+      "height": 8.79,
+      "width": 2,
+      "depth": 1.4
+    },
+    {
+      "type": "plants",
+      "x": -449.6,
+      "z": 327.5,
+      "height": 11.52,
+      "width": 14,
+      "depth": 5
+    },
+    {
+      "type": "ventilation",
+      "x": -436.0,
+      "z": 319.0,
+      "height": 11.52,
+      "width": 2.2,
+      "depth": 1.5
+    },
+    {
+      "type": "skylight",
+      "x": -438.8,
+      "z": 324.1,
+      "height": 11.52,
+      "width": 2,
+      "depth": 1.4
+    },
+    {
+      "type": "skylight",
+      "x": -400.0,
+      "z": 266.5,
+      "height": 11.52,
+      "width": 2,
+      "depth": 1.4
+    },
+    {
+      "type": "skylight",
+      "x": -405.2,
+      "z": 269.5,
+      "height": 11.52,
+      "width": 2,
+      "depth": 1.4
+    },
+    {
+      "type": "ventilation",
+      "x": -416.5,
+      "z": 276.0,
+      "height": 11.52,
+      "width": 2.2,
+      "depth": 1.5
+    },
+    {
+      "type": "plants",
+      "x": -410.8,
+      "z": 272.7,
+      "height": 11.52,
+      "width": 6,
+      "depth": 3.4
+    }
+  ],
   "shops": [
     {
       "name": "Migros",
@@ -112,7 +272,8 @@
       "signColor": "#26343a",
       "textColor": "#ffffff",
       "font": "sans",
-      "goods": "gifts"
+      "goods": "gifts",
+      "isEntrance": true
     },
     {
       "name": "Nahrin",
@@ -172,7 +333,8 @@
       "signColor": "#26343a",
       "textColor": "#ffffff",
       "font": "sans",
-      "goods": "clothes"
+      "goods": "clothes",
+      "isEntrance": true
     },
     {
       "name": "Angela Bruderer",
@@ -252,7 +414,8 @@
       "signColor": "#26343a",
       "textColor": "#ffffff",
       "font": "sans",
-      "goods": "books"
+      "goods": "books",
+      "isEntrance": true
     },
     {
       "name": "k kiosk N3",
@@ -332,7 +495,8 @@
       "signColor": "#26343a",
       "textColor": "#ffffff",
       "font": "sans",
-      "goods": "gifts"
+      "goods": "gifts",
+      "isEntrance": true
     },
     {
       "name": "Chicorée",
@@ -352,7 +516,8 @@
       "signColor": "#26343a",
       "textColor": "#ffffff",
       "font": "sans",
-      "goods": "shoes"
+      "goods": "shoes",
+      "isEntrance": true
     },
     {
       "name": "Denner",
@@ -824,7 +989,7 @@
       "height": 7.9,
       "width": 6,
       "letterHeight": 1.35,
-      "color": "#ffffff",
+      "color": "#2b3032",
       "font": "sans"
     },
     {

@@ -5,6 +5,7 @@ import { drawBeam, type HandPlace } from './hand-place';
 import { drawMeasuredShape, onlyRoof } from './measured-shape';
 import { placeAt, type SouthSite } from './site';
 import type { StationMaterials } from './station-materials';
+import { drawCarPit, PIT } from './car-pit';
 import { drawGutters } from './station-gutters';
 import { drawStrip } from './village';
 
@@ -15,6 +16,8 @@ const FRA = 0x3c4347;
 const height = 6.84;
 const EAVE = 81.12;
 const TRANSOM = atY + 2.95;
+/** The bay of the front without glass */
+const ENTRANCE = [2.49, 4.37] as const;
 
 export interface Station {
   site: SouthSite;
@@ -27,14 +30,33 @@ export interface Station {
 /** Base, floor, the room with the stairs. The car of the funicular moves, see muehlegg/ride/ */
 function drawInside({ site, F }: Station): void {
   const { rough, brick } = site.materials;
-  F.box([8, atY - 0.55, -2.6], [27, 1.1, 7.5], 0x8a8780);
-  F.quad(createSurface(null, 0x77756f), [
-    [0, atY + 0.02, 0],
-    [height, atY + 0.02, 0],
-    [height, atY + 0.02, -6],
-    [0, atY + 0.02, -6],
-  ]);
-  F.wall(rough, [0, height], [atY, 84.2], -5.6);
+  const base = 0x8a8780;
+  F.box([8, atY - 0.55, (1.15 + PIT.front) / 2], [27, 1.1, 1.15 - PIT.front], base);
+  for (const [from, to] of [
+    [-5.5, PIT.left],
+    [PIT.right, 21.5],
+  ] as const)
+    F.box(
+      [(from + to) / 2, atY - 1.5, (PIT.front + PIT.back) / 2],
+      [to - from, 3, PIT.front - PIT.back],
+      base,
+    );
+  const floor = createSurface(null, 0x77756f);
+  for (const [from, to, near, far] of [
+    [0, height, 0, PIT.front],
+    [0, PIT.left, PIT.front, PIT.back],
+    [PIT.right, height, PIT.front, PIT.back],
+  ] as const)
+    F.quad(floor, [
+      [from, atY + 0.02, near],
+      [to, atY + 0.02, near],
+      [to, atY + 0.02, far],
+      [from, atY + 0.02, far],
+    ]);
+  F.wall(rough, [0, PIT.left], [atY, 84.2], PIT.back);
+  F.wall(rough, [PIT.right, height], [atY, 84.2], PIT.back);
+  F.wall(rough, [PIT.left, PIT.right], [PIT.top, 84.2], PIT.back);
+  drawCarPit(F, atY);
   for (const along of [0.05, height - 0.02])
     F.quad(
       brick,
@@ -47,7 +69,6 @@ function drawInside({ site, F }: Station): void {
       5.6,
       5,
     );
-  F.box([2.3, atY + 1.9, -5.4], [3.4, 3.8, 0.2], 0x131516);
   for (let i = 0; i < 7; i++) F.box([5.6, atY + 0.1 + i * 0.2, -3 - i * 0.3], [1.8, 0.2, 0.32], 0xa5a196);
   for (let i = 0; i < 3; i++) F.box([1.2 + i * 2.2, atY + 3.5, -2.4], [1.3, 0.05, 0.16], 0xfff3d0);
 }
@@ -107,25 +128,24 @@ function drawFront(station: Station): void {
   for (const along2 of [0.17, 2.33, 4.53, 6.66])
     F.box([along2, (atY + EAVE) / 2 - 0.1, 0.12], [0.32, EAVE - atY + 0.2, 0.46], CON);
   F.box([height / 2, EAVE - 0.16, 0], [height, 0.3, 0.3], FRA);
-  F.box([height / 2, atY + 0.06, 0], [height, 0.14, 0.14], FRA);
+  // No bar on the ground and no glass in the middle bay, this is the way in
+  for (const [from, to] of [
+    [0, ENTRANCE[0]],
+    [ENTRANCE[1], height],
+  ] as const)
+    F.box([(from + to) / 2, atY + 0.06, 0], [to - from, 0.14, 0.14], FRA);
   F.box([height / 2, TRANSOM, 0.04], [height, 0.17, 0.16], FRA);
   drawBay(station, [0.33, 2.17], 3, materials.glass);
-  drawBay(station, [2.49, 4.37], 3, materials.glass);
+  F.wall(materials.glass, ENTRANCE, [TRANSOM + 0.1, EAVE - 0.3], 0, 2);
+  for (const along of ENTRANCE) F.box([along, (atY + TRANSOM) / 2, 0.05], [0.08, TRANSOM - atY, 0.1], FRA);
   drawBay(station, [4.69, 6.5], 3, materials.frost);
-  for (const edges of [
-    [0.36, 2.14],
-    [2.52, 4.34],
-  ] as const)
-    for (const item of [1.28, 2.02])
-      drawPicture(station, materials.dash, edges, [atY + item, atY + item + 0.13], 0.07);
+  for (const item of [1.28, 2.02])
+    drawPicture(station, materials.dash, [0.36, 2.14], [atY + item, atY + item + 0.13], 0.07);
   F.box([0.62, atY + 1.9, 0.03], [0.42, 1.3, 0.02], 0x2b6d8f);
   F.box([0.62, atY + 2.1, 0.05], [0.34, 0.25, 0.02], 0xe7e4da);
-  for (const along3 of [1.9, 2.85]) F.box([along3, atY + 1.95, 0.08], [0.24, 0.3, 0.02], 0xf4f4f0);
+  F.box([1.9, atY + 1.95, 0.08], [0.24, 0.3, 0.02], 0xf4f4f0);
   const name = site.labels.getClear(signs.station, '#e9ebea', { h: 96, size: 0.86, style: 'normal' });
   drawPicture(station, name, [2.56, 4.32], [TRANSOM + 0.11, TRANSOM + 0.43], 0.09);
-  F.box([3.45, EAVE - 0.52, 0.1], [0.95, 0.27, 0.1], 0x0d0f0e);
-  const board = site.labels.get(signs.departures, '#0d0f0e', '#58e05a');
-  drawPicture(station, board, [3, 3.9], [EAVE - 0.63, EAVE - 0.41], 0.16);
   F.box([1.55, EAVE - 0.75, -0.2], [0.4, 0.26, 0.3], 0xd9dcd9);
 }
 
@@ -251,7 +271,10 @@ function drawBack({ site, F }: Station): void {
   drawBeam(batch, [190.2, 84.2, 549.2], [190.2, 85.1, 549.2], [0.05, 0.05], 0xb9bdbf);
   drawBeam(batch, [189.9, 84.8, 549.25], [190.5, 84.8, 549.1], [0.05, 0.05], 0xb9bdbf);
   for (let i = 0; i < 9; i++) {
-    const point3 = F.at(i * 2.4 - 1, 0, 0);
+    const along = i * 2.4 - 1;
+    // The hall is open
+    if (along > 0 && along < height) continue;
+    const point3 = F.at(along, 0, 0);
     tools.addObstacle({ x: point3[0], z: point3[2] - 1.2 }, 0.8);
   }
 }

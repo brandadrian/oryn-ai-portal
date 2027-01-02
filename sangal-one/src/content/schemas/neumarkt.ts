@@ -3,23 +3,63 @@ import { text, color, pair } from './basics';
 
 export const neumarkt = z.strictObject({
   source: text,
-  buildings: z.array(z.strictObject({ houseId: text, podiumTop: z.number() })),
-  facade: z.strictObject({
-    panelColor: color,
-    lineColor: color,
-    windowColor: color,
-    groundFloorColor: color,
-    frameColor: color,
-    roofColor: color,
-    roofBoxColor: color,
-    shopHeight: z.number(),
-    segmentLength: z.number(),
-    bayWidth: z.number(),
-    canopyReach: z.number(),
-  }),
+  buildings: z.array(
+    z.strictObject({
+      houseId: text,
+      podiumTop: z.number(),
+      facade: text,
+      /** Walls that the survey joined by mistake: which one, and what stands there instead */
+      corrections: z
+        .array(
+          z.strictObject({
+            from: pair,
+            to: pair,
+            walls: z.array(z.tuple([z.number(), z.number(), z.number(), z.number()])),
+          }),
+        )
+        .optional(),
+    }),
+  ),
+  /** Looks of the buildings by name */
+  facades: z.record(
+    text,
+    z.strictObject({
+      panelColor: color,
+      lineColor: color,
+      postColor: color,
+      postWidth: z.number(),
+      /** Light metal fins between the windows and lines on the panels */
+      hasFins: z.boolean(),
+      glassColor: color,
+      groundFloorColor: color,
+      frameColor: color,
+      roofColor: color,
+      roofBoxColor: color,
+      /** Number of floors above the shops and distance of their windows */
+      floors: z.int(),
+      axis: z.number(),
+      shopHeight: z.number(),
+      segmentLength: z.number(),
+      bayWidth: z.number(),
+      canopyReach: z.number(),
+    }),
+  ),
+  roofTurn: z.number(),
+  roofDetails: z.array(
+    z.strictObject({
+      type: z.enum(['plants', 'skylight', 'ventilation']),
+      x: z.number(),
+      z: z.number(),
+      height: z.number(),
+      width: z.number(),
+      depth: z.number(),
+    }),
+  ),
   shops: z.array(
     z.strictObject({
       name: text,
+      /** Main entrance of the centre with a portal */
+      isEntrance: z.literal(true).optional(),
       x: z.number(),
       z: z.number(),
       sign: text,

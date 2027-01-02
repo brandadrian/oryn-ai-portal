@@ -1,8 +1,7 @@
 import type { Position } from '../../../shared/geometry';
 import { drawBusRoof, type BusRoofLine } from './bus-roof';
 import { drawFountain } from './fountain';
-import { drawRailCar } from './rail-car';
-import type { DrawStationPart, StationLook } from './station-look';
+import type { DrawStationPart } from './station-look';
 import type { StationSite } from './station-site';
 
 type Place = [along: number, across: number];
@@ -46,10 +45,6 @@ const BUS_ROOFS: readonly BusRoofLine[] = [
   },
   { from: -19, to: 2.6, across: -37.6, side: -1, kerbs: [[-491, 152]] },
   { from: 27, to: 53, across: -38.4, side: -1, kerbs: [[-456, 114]] },
-];
-const BUSES: Place[] = [
-  [-24, -28.7],
-  [29, -28.7],
 ];
 const WIRE = 0x2b2f31;
 const BENCH = 0x8d6840;
@@ -120,35 +115,12 @@ function drawSteles(site: StationSite): void {
   }
 }
 
-/** Articulated buses at the kerbs */
-function drawBuses(site: StationSite, look: StationLook): void {
-  const { bus } = look.materials.stock;
-  for (const [along, across] of BUSES) {
-    drawRailCar(site, bus, [site.grid.spot(along, across), site.grid.spot(along + 8.7, across)], {
-      width: 2.5,
-      height: 3.2,
-      hasHead: false,
-      hasTail: true,
-    });
-    drawRailCar(site, bus, [site.grid.spot(along + 9.2, across), site.grid.spot(along + 18, across)], {
-      width: 2.5,
-      height: 3.2,
-      hasHead: true,
-      hasTail: false,
-    });
-    const [x, z] = site.grid.spot(along + 8.95, across);
-    if (site.isMine(x, z))
-      site.part('stBox', [x, site.groundAt(x, z) + 1.75, z], [0.8, 2.3, 2.2], site.grid.turn, 0x2c3033);
-  }
-}
-
-/** Station square: bus stops, trolley wires, guide lines, steles, buses and the textile fountain */
+/** Station square: bus stops, trolley wires, guide lines, steles and the textile fountain */
 export const drawSquare: DrawStationPart = (site, look) => {
   for (const roof of BUS_ROOFS) drawBusRoof(site, look, roof);
   drawMasts(site);
   drawWires(site);
   drawGuideLines(site);
   drawSteles(site);
-  drawBuses(site, look);
   drawFountain(site, look);
 };

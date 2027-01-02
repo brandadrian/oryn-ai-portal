@@ -83,21 +83,47 @@ const HOUSES_WEST={
 '311107329':{color:0xe6dfd0,stone:0x9f998a,shutter:0x394641,axis:2.5,group:2,shop:false,face:[-132.9,-24.2], // 12 mit zwei runden Ecktürmen
  oriel:{at:.06,W:1.7,floors:2,wins:2,depth:.7,body:0xe0d9ca,trim:0xaaa494,panel:['feld','#e0d9ca','#cfc8b8'],roof:'walm',roofColor:0x7d8a80}},
 '311107313':{color:0xd9d2c2,stone:0xa39c8c,axis:2.2,shops:['Papagei'],signColor:'#3d4a41'}, // 4
-// Multergasse
-'404569178':{kind:'city',color:0xcdb694,stone:0xbfa681,axis:1.9,group:2,dormers:4,dormerColor:0x7c4a38,shops:['Dosenbach','Metro Boutique'],signColor:'#c9b08a',signText:'#a02028',face:[-56.8,-24.2],bogen:[4,0xb99f78]}, // zur Laterne
-'404569226':{color:0xcdb694,stone:0xbfa681,axis:1.9,group:2,shops:['zur Laterne'],signColor:'#4b3f30',signText:'#e3b94a'}, // 3
-'404569224':{color:0xefe9d3,stone:0xc3c4bf,axis:2.3,hood:true,shops:['Rituals'],signColor:'#e9e1d2',signText:'#3a332c',face:[-70.9,-10.6], // 5 mit rotem Erker
- oriel:{at:-.38,W:2.5,floors:1,wins:3,body:0x7c2226,trim:0x8a2a2c,accent:0xb98a5a,panel:['ananas','#2c4a46','#4f8a68'],roof:'walm',roofColor:SLATE,console:0x2f6a55}},
-'404569182':{color:0xaebd92,stone:0xc2a262,axis:2.1,shops:['Baumgartner'],signColor:'#4a3322',signText:'#e6c46a',awning:0x5a3a22,face:[-76.6,-15.3], // 6
- oriel:{at:.3,W:2,floors:1,wins:2,body:0xb58a3c,trim:0xc09a4c,accent:0x7f5a24,panel:['feld','#a87c30','#d0aa5a'],roof:'walm',roofColor:0x5b4a34}},
-'404569220':{color:0xe3c0ae,stone:0xc9b9a6,axis:2.1,shops:['BONITA'],signColor:'#ece7df',signText:'#2b2b2b'}, // 4
-'404569180':{color:0xdfe0da,stone:0xaeb0a8,axis:2,shops:['Baettig'],signColor:'#2d3236'}, // 2
-'404569193':{kind:'city',color:0xd9cc98,stone:0xb0b3a8,axis:2.1,hood:true,shops:['Mobilezone'],signColor:'#4c4f50',signText:'#ef4038',face:[-144,54.2]}, // 31
-'396666870':{kind:'city',color:0xd2cfc0,stone:0xb0b0a6,axis:2,hood:true,shops:['Kybun'],signColor:'#2f4a4a',face:[-151.5,61.8]}, // 35
-'407226006':{color:0xe3d2a4,stone:0xd2be8a,axis:1.5,shops:['Lüthy'],signColor:'#e3d2a4',signText:'#c9302c',face:[-159,69.7]}, // 41
-'311107319':{kind:'city',color:0x8f8578,stone:0x6b645a,axis:1.8,shops:['Calzedonia'],signColor:'#1f2022'}, // 43
-'407226007':{color:0xcbc5b6,stone:0xa8a294,axis:2.2,shops:['Läckerli Huus'],signColor:'#dfe6ea',signText:'#1f3f6a',face:[-172.5,81.3]}, // 45
-'404569235':{kind:'city',color:0xc4ac90,stone:0xb49a7c,axis:2.1,hood:true,shops:['PKZ Women'],signColor:'#2a2420',awning:0xe9dfc8,face:[-152,50],bogen:[6,0xa98f72]}, // 28 Haus zur Waage
+'404569239':{color:0xcfd5d3,stone:0xb5b8b4,shutter:0x8b8a7c,axis:2.4,shop:false}, // corner of Marktgasse
+// Multergasse, south side from east to west. The shop fronts are in data/content/multergasse.json, hence shop:false
+'404569178':{kind:'city',color:0xd6b88e,stone:0xc4a477,axis:1.9,group:2,dormers:4,dormerColor:0x7c4a38,shop:false,face:[-56.8,-24.2]}, // 1, zur Laterne
+'404569226':{color:0xeee3cb,stone:0xd8d0c0,axis:3,shop:false,face:[-63.7,-17.6], // 3 with a red oriel
+ oriel:{at:0,W:2.5,floors:1,wins:3,body:0x7c2226,trim:0x8a2a2c,accent:0xb98a5a,panel:['ananas','#2c4a46','#4f8a68'],roof:'walm',roofColor:SLATE,console:0x6a1f22}},
+'404569224':{color:0xebe7df,stone:0xb9b9b3,axis:1.95,shop:false,face:[-70.9,-10.6]}, // 5
+'404569236':{color:0xe9e6dd,stone:0xb3b1a9,axis:1.9,hood:true,shop:false,face:[-78.6,-3.2]}, // 7, 9
+'404569179':{kind:'city',color:0xcac4b6,stone:0xb7b0a0,axis:2.05,h:2.1,shop:false,face:[-96.8,14.2]}, // 11 to 15
+'404569227':{color:0xe8bcb6,stone:0xf3efe8,axis:2.7,group:2,dormers:2,dormerColor:0xe0b0aa,shop:false,face:[-105.3,20.8]}, // 17
+'404569215':{color:0xeeebe3,stone:0xcfcbc0,axis:2.5,group:2,dormers:2,dormerColor:0xe6e2d8,shop:false,face:[-112.3,26.4]}, // 19
+'404569192':{color:0xc4bfb2,stone:0xaba598,sash:0x5f3d31,axis:2,shop:false,face:[-119.5,32.3], // 21 with a tall oriel tower
+ oriel:{at:.2,W:3,floors:4,wins:2,depth:1.2,body:0xb3aea2,trim:0xbeb9ad,accent:0x9d988c,panel:['feld','#b3aea2','#a29d91'],roof:'balkon',sash:0x5f3d31}},
+'404569228':{color:0xb9b696,stone:0xa7a488,axis:1.75,h:1.95,shop:false,face:[-126.4,38]}, // 27
+'404569218':{color:0xaba6b0,stone:0xe6e4e1,axis:1.9,shop:false,face:[-136.6,46.8]}, // 29
+'404569193':{kind:'city',color:0xc4c2ba,stone:0xaeaca3,axis:2.1,hood:true,h:1.9,shop:false,face:[-144,54.2]}, // 31, grey stone with red brick
+'396666870':{kind:'city',color:0xbdbbb2,stone:0xa8a69d,axis:2,hood:true,h:1.9,shop:false,face:[-151.5,61.8]}, // 35, grauer Stein mit gelbem Backstein
+'407226006':{kind:'plain',color:0xead7ac,stone:0xcfcbbf,axis:1.6,w:1.25,h:2,shop:false,face:[-159,69.7], // 41
+ oriel:{at:-.05,W:2.2,floors:1,wins:3,body:0xd4af4a,trim:0xdcb95a,panel:['feld','#d4af4a','#e6c874'],roof:'flach'}},
+'311107319':{kind:'city',color:0xb9b0a1,stone:0xa0978a,axis:1.9,group:2,shop:false}, // 43
+'407226007':{color:0xdcc4b1,stone:0xe7ded3,axis:2.2,shop:false,face:[-172.5,81.3]}, // 45
+'242696320':{color:0xb8ab92,stone:0xa4977f,sash:0x3c4a44,axis:2.9,group:2,h:1.9,band:true,shop:false,face:[-197.8,103.8]}, // 47 at the Multertor
+// Multergasse, north side
+'404569198':{kind:'plain',color:0xe0e1de,stone:0xb7bbbb,axis:3.5,group:3,w:1.15,h:1.75,shop:false,face:[-57.1,-33.6]}, // light house at Bärenplatz
+'404569180':{color:0x8e9196,stone:0xe4e4e0,axis:2,shop:false}, // 2
+'404569220':{color:0xd5938b,stone:0x9fab82,axis:2,shop:false, // 4, pink with a green oriel
+ oriel:{at:0,W:2.5,floors:1,wins:3,body:0x9fab82,trim:0xabb78f,accent:0x7f8d66,panel:['ranken','#9fab82','#c3cba8'],roof:'flach'}},
+'404569182':{color:0x8fb295,stone:0xc99c5a,axis:2.1,shop:false,face:[-76.6,-15.3], // 6
+ oriel:{at:.24,W:2,floors:1,wins:2,body:0xa98148,trim:0xb58d52,accent:0x6f4a24,panel:['feld','#b08a50','#d8bd84'],roof:'walm',roofColor:0x4f4638,console:0x8a4a22}},
+'404569197':{kind:'plain',color:0xb7afa6,stone:0x5f666a,sash:0x6d7478,axis:2.7,w:1.7,h:2,shop:false,face:[-85.4,-7.1]}, // 8, granite slabs
+'404569206':{kind:'city',color:0xb3b0a7,stone:0xa09d94,axis:2,shop:false,face:[-90.3,-2.3], // 10 with an oriel tower
+ oriel:{at:-.05,W:3,floors:3,wins:2,depth:1.15,body:0xa6a39a,trim:0xb1aea5,panel:['ranken','#a6a39a','#8b887f'],roof:'walm',roofColor:SLATE}},
+'404569233':{kind:'plain',color:0xbfbdb6,stone:0x8d8f8e,axis:2.5,w:1.6,h:1.9,shop:false,face:[-96.3,3.1]}, // 12
+'404569238':{kind:'plain',color:0xa9abaa,stone:0x3a3e42,sash:0x3a3e42,axis:2.9,group:2,w:1.5,h:2.2,shop:false,face:[-105.8,7.3]}, // 14
+'404569201':{kind:'city',color:0xb9b5ab,stone:0xa5a197,axis:2,shop:false}, // 16
+'407226008':{color:0xc5c2b9,stone:0xaba89e,axis:1.9,hood:true,shop:false,face:[-115.2,17.9]}, // 18
+'404569200':{color:0xdbd5c6,stone:0xb8b2a2,axis:1.8,shop:false,face:[-119.1,20.9]}, // 20
+'404569221':{kind:'city',color:0xb0ada3,stone:0x9c998f,axis:2,hood:true,shop:false,face:[-124.3,25.4], // 22 with oriel and balconies
+ oriel:{at:.28,W:2.5,floors:3,wins:2,body:0xa5a298,trim:0xb0ada3,panel:['ranken','#a5a298','#8a877d'],roof:'walm',roofColor:SLATE}},
+'404569177':{kind:'plain',color:0xecebe5,stone:0x3f4549,sash:0x555c60,axis:4.6,group:4,w:1.1,h:1.7,shop:false,face:[-133.5,33.2]}, // 24, window bands
+'4045691772':{color:0xd6746b,stone:0x9d9c98,sash:0xd9b65a,axis:2.4,group:2,shop:false,face:[-143.1,41.7]}, // 26, red house next to the Waage
+'404569235':{kind:'city',color:0xc4ac90,stone:0xb49a7c,axis:2.1,hood:true,shop:false,face:[-152,50]}, // 28 Haus zur Waage
 // Neugasse
 '404569190':{color:0xdcdcd2,stone:0xaaa998,axis:2.5,shops:['Hotelplan','Alpstein'],signColor:'#8b8a72',signText:'#ffffff'}, // 12
 '404569185':{color:0xc8ac80,stone:0xb09468,shutter:0x3a9a3c,axis:2,shops:['Schwyter'],signColor:'#4b3626'}, // 16
@@ -165,6 +191,7 @@ for(let [id,to,...at] of [
 ['242696308','2426963082',[-90.6,247.3],[-89.7,249.7]],
 ['242696306','2426963062',[-115.5,217]],
 ['315435927','3154359272',[-189,139]],
+['404569177','4045691772',[-143.1,41.7],[-140,39]],
 ['404569184','4045691842',[-174.9,-63],[-177.6,-58.3]],
 ['290512537','2905125372',[-183.5,-46.5],[-179.2,-48.8]],
 ['290512540','2905125402',[-188.1,-38.1]],

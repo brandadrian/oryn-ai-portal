@@ -776,3 +776,53 @@ Photos from Wikimedia Commons that were looked at for stages 4 and 9, to choose 
 | [Tango 4011 Marktplatz.jpg](https://commons.wikimedia.org/wiki/File:Tango_4011_Marktplatz.jpg) | Plutowiki | CC0 |
 | [Tango 4011 Waaghaus.jpg](https://commons.wikimedia.org/wiki/File:Tango_4011_Waaghaus.jpg) | Plutowiki | CC0 |
 | [Typenskizze AB ABe 8-12.jpg](https://commons.wikimedia.org/wiki/File:Typenskizze_AB_ABe_8-12.jpg) | Appenzeller Bahnen, Plutowiki | CC0 |
+
+## Multergasse and Neumarkt
+
+| Photo or page | Author | Licence |
+|---|---|---|
+| [Multergasse St. Gallen 2024-02-23 01.jpg](https://commons.wikimedia.org/wiki/File:Multergasse_St._Gallen_2024-02-23_01.jpg) | Leonhard Lenz | CC0 |
+| [Multergasse St. Gallen 2024-02-23 02.jpg](https://commons.wikimedia.org/wiki/File:Multergasse_St._Gallen_2024-02-23_02.jpg) | Leonhard Lenz | CC0 |
+| [Multergasse St. Gallen 2024-02-25 01.jpg](https://commons.wikimedia.org/wiki/File:Multergasse_St._Gallen_2024-02-25_01.jpg) | Leonhard Lenz | CC0 |
+| [20220810 Sankt Gallen 176.jpg](https://commons.wikimedia.org/wiki/File:20220810_Sankt_Gallen_176.jpg) | Jean Housen | CC BY-SA 4.0 |
+| [20220810 Sankt Gallen 177.jpg](https://commons.wikimedia.org/wiki/File:20220810_Sankt_Gallen_177.jpg) | Jean Housen | CC BY-SA 4.0 |
+| [20220810 Sankt Gallen 178.jpg](https://commons.wikimedia.org/wiki/File:20220810_Sankt_Gallen_178.jpg) | Jean Housen | CC BY-SA 4.0 |
+| [20220810 Sankt Gallen 179.jpg](https://commons.wikimedia.org/wiki/File:20220810_Sankt_Gallen_179.jpg) | Jean Housen | CC BY-SA 4.0 |
+| [20220810 Sankt Gallen 180.jpg](https://commons.wikimedia.org/wiki/File:20220810_Sankt_Gallen_180.jpg) | Jean Housen | CC BY-SA 4.0 |
+| [20220810 Sankt Gallen 181.jpg](https://commons.wikimedia.org/wiki/File:20220810_Sankt_Gallen_181.jpg) | Jean Housen | CC BY-SA 4.0 |
+| [20220810 Sankt Gallen 182.jpg](https://commons.wikimedia.org/wiki/File:20220810_Sankt_Gallen_182.jpg) | Jean Housen | CC BY-SA 4.0 |
+| [St.Gallen Multergasse 01.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Multergasse_01.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen Multergasse 02.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Multergasse_02.jpg) | albinfo | CC BY-SA 3.0 |
+| [Multergasse, SG, 2014.JPG](https://commons.wikimedia.org/wiki/File:Multergasse,_SG,_2014.JPG) | Bahnfrend | CC BY-SA 4.0 |
+| [Einkaufszentrum Neumarkt Kornhausstrasse-Vadianstrasse in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Einkaufszentrum_Neumarkt_Kornhausstrasse-Vadianstrasse_in_St._Gallen_%282026%29.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Bushaltestelle Bleicheli beim Einkaufszentrum Neumarkt in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Bushaltestelle_Bleicheli_beim_Einkaufszentrum_Neumarkt_in_St._Gallen_%282026%29.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Migros Restaurant St. Gallen Neumarkt 2024.jpg](https://commons.wikimedia.org/wiki/File:Migros_Restaurant_St._Gallen_Neumarkt_2024.jpg) | Sevku | CC BY-SA 4.0 |
+| [Kornhausstrasse St. Gallen 2024-02-25 01.jpg](https://commons.wikimedia.org/wiki/File:Kornhausstrasse_St._Gallen_2024-02-25_01.jpg) | Leonhard Lenz | CC0 |
+| [VBSG Hess Swisstrolley 3f Bus der Linie 5 in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:VBSG_Hess_Swisstrolley_3f_Bus_der_Linie_5_in_St._Gallen_%282026%29.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Wilhelm Meier (1880–1971) Bildhauer. Plastik, 1963. Vadian-Kornhausstrasse, St. Gallen (1).jpg](https://commons.wikimedia.org/wiki/File:Wilhelm_Meier_%281880%E2%80%931971%29_Bildhauer._Plastik,_1963._Vadian-Kornhausstrasse,_St._Gallen_%281%29.jpg) | EinDao | CC BY-SA 4.0 |
+| [Vadianstrasse St. Gallen 2024-02-25 01.jpg](https://commons.wikimedia.org/wiki/File:Vadianstrasse_St._Gallen_2024-02-25_01.jpg) | Leonhard Lenz | CC0 |
+| [Vadianstrasse St. Gallen 2024-02-25 02.jpg](https://commons.wikimedia.org/wiki/File:Vadianstrasse_St._Gallen_2024-02-25_02.jpg) | Leonhard Lenz | CC0 |
+| [Vadianplatz St. Gallen 2024-02-23 01.jpg](https://commons.wikimedia.org/wiki/File:Vadianplatz_St._Gallen_2024-02-23_01.jpg) | Leonhard Lenz | CC0 |
+| [Vadianplatz St. Gallen 2024-02-23 02.jpg](https://commons.wikimedia.org/wiki/File:Vadianplatz_St._Gallen_2024-02-23_02.jpg) | Leonhard Lenz | CC0 |
+| [Vadianplatz St. Gallen 2024-02-23 03.jpg](https://commons.wikimedia.org/wiki/File:Vadianplatz_St._Gallen_2024-02-23_03.jpg) | Leonhard Lenz | CC0 |
+| [Vadianplatz St. Gallen 2024-02-23 04.jpg](https://commons.wikimedia.org/wiki/File:Vadianplatz_St._Gallen_2024-02-23_04.jpg) | Leonhard Lenz | CC0 |
+| [Einkaufszentrum Neumarkt in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Einkaufszentrum_Neumarkt_in_St._Gallen_%282026%29.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Neumarkt 3 St. Gallen 2024-02-25 01.jpg](https://commons.wikimedia.org/wiki/File:Neumarkt_3_St._Gallen_2024-02-25_01.jpg) | Leonhard Lenz | CC0 |
+| [Neumarkt 3 St. Gallen 2024-02-25 02.jpg](https://commons.wikimedia.org/wiki/File:Neumarkt_3_St._Gallen_2024-02-25_02.jpg) | Leonhard Lenz | CC0 |
+| [Neumarkt 4 St. Gallen 2024-02-25 01.jpg](https://commons.wikimedia.org/wiki/File:Neumarkt_4_St._Gallen_2024-02-25_01.jpg) | Leonhard Lenz | CC0 |
+| [Neumarkt 4 St. Gallen 2024-02-25 02.jpg](https://commons.wikimedia.org/wiki/File:Neumarkt_4_St._Gallen_2024-02-25_02.jpg) | Leonhard Lenz | CC0 |
+| [Gutenbergstrasse St. Gallen 2024-02-23 01.jpg](https://commons.wikimedia.org/wiki/File:Gutenbergstrasse_St._Gallen_2024-02-23_01.jpg) | Leonhard Lenz | CC0 |
+| [St. Leonhard-Strasse St. Gallen 2024-02-23 01.jpg](https://commons.wikimedia.org/wiki/File:St._Leonhard-Strasse_St._Gallen_2024-02-23_01.jpg) | Leonhard Lenz | CC0 |
+| [Vadianstrasse St. Gallen 2024-02-23 01.jpg](https://commons.wikimedia.org/wiki/File:Vadianstrasse_St._Gallen_2024-02-23_01.jpg) | Leonhard Lenz | CC0 |
+| [Begegnungszone Vadianstrasse in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Begegnungszone_Vadianstrasse_in_St._Gallen_%282026%29.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [St. Leonhard-Str. 40 (Post) & 32 in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:St._Leonhard-Str._40_%28Post%29_%26_32_in_St._Gallen_%282026%29.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Fasnacht in Sankt Gallen, 2023 (1).jpg](https://commons.wikimedia.org/wiki/File:Fasnacht_in_Sankt_Gallen,_2023_%281%29.jpg) | Armineaghayan | CC BY-SA 4.0 |
+| [Fasnacht in Sankt Gallen 2023 (2).jpg](https://commons.wikimedia.org/wiki/File:Fasnacht_in_Sankt_Gallen_2023_%282%29.jpg) | Armineaghayan | CC BY-SA 4.0 |
+| [Fasnacht in Sankt Gallen 2023 (3).jpg](https://commons.wikimedia.org/wiki/File:Fasnacht_in_Sankt_Gallen_2023_%283%29.jpg) | Armineaghayan | CC BY-SA 4.0 |
+| [Fasnacht in Sankt Gallen, 2023 (4).jpg](https://commons.wikimedia.org/wiki/File:Fasnacht_in_Sankt_Gallen,_2023_%284%29.jpg) | Armineaghayan | CC BY-SA 4.0 |
+| [Grüningerplatz in Sankt Gallen.jpg](https://commons.wikimedia.org/wiki/File:Gr%C3%BCningerplatz_in_Sankt_Gallen.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Eingang Marktgasse - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Eingang_Marktgasse_-_panoramio.jpg) | Rene Nueesch | CC BY 3.0 |
+| [St Gallen, Switzerland - panoramio (18).jpg](https://commons.wikimedia.org/wiki/File:St_Gallen,_Switzerland_-_panoramio_%2818%29.jpg) | Tom Key | CC BY-SA 3.0 |
+| [St-Gallen Altstadt - Vieille-ville de St-Gall 07.jpg](https://commons.wikimedia.org/wiki/File:St-Gallen_Altstadt_-_Vieille-ville_de_St-Gall_07.jpg) | Pablodbds | CC0 |
+| [St.Gallen, Haus Zur Waage, Details. 2020-01-18 21-34-36.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen,_Haus_Zur_Waage,_Details._2020-01-18_21-34-36.jpg) | Shesmax | CC BY-SA 4.0 |
+| [St. Gallen. Multergasse. Zur Laterne. 2021-12-12 16-54-13.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen._Multergasse._Zur_Laterne._2021-12-12_16-54-13.jpg) | Shesmax | CC BY-SA 4.0 |

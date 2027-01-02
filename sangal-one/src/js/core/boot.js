@@ -15,8 +15,8 @@ const SCRIPTS=[
  "js/city/old-town/abbey.js",
  "js/city/old-town/market.js",
  "js/city/old-town/oldtown-details.js",
+ "js/city/shop-fronts.js",
  "js/city/old-town/multergasse.js",
- "js/city/places/neumarkt.js",
  "js/city/places/grabenhalle.js",
  "js/city/places/blumenbergplatz.js",
  "js/city/old-town/graben.js",
@@ -31,6 +31,7 @@ const SCRIPTS=[
  "js/city/places/muehlegg.js",
  "js/city/places/station.js",
  "js/city/places/centre.js",
+ "js/city/places/neumarkt.js",
  "js/city/places/stadium.js",
  "js/city/places/places.js",
  "js/city/places/churches.js",
@@ -79,7 +80,7 @@ const SCRIPTS=[
  "js/core/loop.js"
 ]
 // Content without logic: shops, signs, lines and positions. Each file in data/content/ becomes content.<name>
-const CONTENT_FILES=['mustard','voices','scooters']
+const CONTENT_FILES=['mustard','voices','scooters','multergasse','neumarkt']
 const content={}
 let data,measured
 const load=(u,as)=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status+' '+u);return r[as]()})

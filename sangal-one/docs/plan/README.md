@@ -14,7 +14,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-008](plan-008-passages.md) | Walk through the passages of the old town and the abbey district | Confirmed, starts after plan-007 |
 | [plan-009](plan-009-vehicles.md) | Buses and trains as in reality | Confirmed, starts after the conversion of rail and bus |
 | [plan-010](plan-010-models-and-pictures.md) | Nicer buses, people and details with pictures and models | Confirmed, starts after the conversion, the training and the HSG |
-| [plan-011](plan-011-ambient-sounds.md) | Natural ambient sounds from recordings | Draft, waits for Adrian's approval |
+| [plan-011](plan-011-ambient-sounds.md) | Natural ambient sounds from recordings | Confirmed, starts after the conversion and once the recordings are there |
 
 This folder only holds plans for the implementation. Ideas that are not planned yet are in [Ideas for later](../ideas/README.md).
 

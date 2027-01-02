@@ -1,6 +1,6 @@
 # Plan 011: Natural ambient sounds
 
-Status: **Draft**, waits for the confirmation of [FR-094](../software-requirements-specification.md#proposed-fr-094) and [ADR 0022](../adr/0022-recorded-ambient-sounds.md). Starts after the conversion of [plan-005](plan-005-code-structure.md).
+Status: **Confirmed** by Adrian on 2 January 2027 ([FR-094](../software-requirements-specification.md#proposed-fr-094), [ADR 0022](../adr/0022-recorded-ambient-sounds.md)). 2027 first. Starts after the conversion of [plan-005](plan-005-code-structure.md) and once Adrian's [downloads](../assets/sources/ambient-sounds.md#to-download) are there.
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|

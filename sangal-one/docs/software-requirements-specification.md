@@ -584,7 +584,7 @@ flowchart LR
 
 ### <a id="proposed-fr-094"></a>FR-094 Natural ambient sounds
 
-Status: **Proposed**, waits for Adrian.
+Status: **Confirmed** by Adrian on 2 January 2027, 2027 first, 1910 later. The recordings come from Adrian later ([O-06, O-07](#assumptions-and-open-issues)), until then the generated sounds stay.
 
 Why: Adrian asked on 2 January 2027 for more natural surroundings, cars too, with recordings from free sources. Candidates: [ambient-sounds.md](assets/sources/ambient-sounds.md). Decision: [ADR 0022](adr/0022-recorded-ambient-sounds.md). Once confirmed, the noises of [FR-067](#fr-067) may be recordings too, chants, songs and music stay generated.
 
@@ -614,3 +614,5 @@ Why: Adrian asked on 2 January 2027 for more natural surroundings, cars too, wit
 | O-04 | Usage rights for the city map of 1911. | FR-010 | S-03 | Open |
 | O-05 | Adrian sends a recording of Saba's grumble as a model. May it be stored in the public repository? | FR-049 | S-01 | Open |
 | O-06 | How do the students from Germany look? | FR-074 | S-01 | Open, before they are built |
+| O-06 | Download the chosen originals from Freesound (needs an account), see the [list](assets/sources/ambient-sounds.md#to-download). | FR-094 | S-01 | Open, Adrian does it later |
+| O-07 | Record the bells of the abbey and a VBSG bus with the phone. | FR-094 | S-01 | Open, Adrian does it later |

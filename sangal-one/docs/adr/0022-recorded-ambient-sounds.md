@@ -1,7 +1,7 @@
 # 0022 - Recorded ambient sounds
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2027-01-02

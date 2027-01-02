@@ -1,6 +1,6 @@
 # Ambient sounds: recordings, sources and licences
 
-Candidates for [FR-094](../../software-requirements-specification.md#proposed-fr-094). **Nothing is downloaded yet and nobody has listened to them.** Title, author, licence, length and size were read on 2 January 2027 from the Freesound page of each sound (some from a copy of the page a few weeks old). Sizes are those of the original files, the game only gets short cuts. The licence is what the uploader states, nobody can check that they made the recording.
+Candidates for [FR-094](../../software-requirements-specification.md#proposed-fr-094). **Nothing is downloaded yet and they have not been checked by ear.** Title, author, licence, length and size were read on 2 January 2027 from the Freesound page of each sound (some from a copy of the page a few weeks old). Sizes are those of the original files, the game only gets short cuts. The licence is what the uploader states, nobody can check that they made the recording.
 
 ## Rule
 
@@ -97,6 +97,25 @@ Candidates for [FR-094](../../software-requirements-specification.md#proposed-fr
 |---|---|---|---:|---:|
 | [Horse and carriage on cobblestones, street noise (check for modern sounds)](https://freesound.org/people/guynoland/sounds/549882/) | guynoland | CC0 | 1:08 | 0.55 MB |
 | [Two carriages pass, distant street noise (check for modern sounds)](https://freesound.org/people/dobroide/sounds/330674/) | dobroide | CC BY 4.0 | 0:43 | 14.3 MB |
+
+## To download
+
+All CC0, no credit needed. Log in at Freesound, download the original, do not rename it. Nothing goes into the repository before it is cut.
+
+| # | For | Link |
+|---:|---|---|
+| 1 | Car idles | [jpkweli](https://freesound.org/people/jpkweli/sounds/154758/) |
+| 2 | Car, inside, accelerates | [Kinoton](https://freesound.org/people/Kinoton/sounds/397115/) |
+| 3 | Car passes | [dankri2](https://freesound.org/people/dankri2/sounds/343424/) |
+| 4 | Bus, inside | [Ryding](https://freesound.org/people/Ryding/sounds/110129/) |
+| 5 | Bus doors | [Jedo](https://freesound.org/people/Jedo/sounds/396811/) |
+| 6 | Tram passes | [sinewave1kHz](https://freesound.org/people/sinewave1kHz/sounds/207769/) |
+| 7 | Footsteps | [Yuval](https://freesound.org/people/Yuval/sounds/205748/) |
+| 8 | City crowd | [ReflektWave](https://freesound.org/people/ReflektWave/sounds/884063/) |
+| 9 | Bells, until Adrian's own | [XPLOman](https://freesound.org/people/XPLOman/sounds/390120/) |
+| 10 | Birds | [WhisperingEarth](https://freesound.org/people/WhisperingEarth/sounds/798842/) |
+| 11 | Wind in trees | [alppdcjr12](https://freesound.org/people/alppdcjr12/sounds/662575/) |
+| 12 | Fountain | [jhumbucker](https://freesound.org/people/jhumbucker/sounds/193784/) |
 
 ## Gaps
 

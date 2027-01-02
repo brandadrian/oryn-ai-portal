@@ -7,6 +7,7 @@ Numbers per place are in `src/content/2027/people.json` under `places` (`pc`, `p
 | Spec | Package | Status |
 |---|---|---|
 | FR-111 1 to 4 | Street rule with test, fixed walks moved off the streets and bus lanes (one walk in the Goliathgasse removed) | Built |
+| FR-111 1, 2 | Stricter rule: nobody walks along a street or a track for more than 5 m, only straight across. One finder (`createStreetFinder`) answers for walks, busy places, strolls outside the old town, people who come to the player and visits. One walk beside the Marktplatz moved by 2 m | Built |
 | FR-111 5 to 9, 10, 11, 14 | Places as content (numbers PC and phone): walkers, groups, benches. Marktplatz, Bärenplatz, Multergasse first, then station and Bohl, then the rest | Built |
 | FR-111 15 | Groups in front of bars with clear glasses, beer and spritz | Built |
 | FR-089 | Heads seen from close: hair lies on the head, knitted collar and cuffs, friendlier faces; arms and legs hang closer, loose hem instead of a cut at the belt | Built |
@@ -18,6 +19,6 @@ Numbers per place are in `src/content/2027/people.json` under `places` (`pc`, `p
 
 | Test | How | Result |
 |---|---|---|
-| FR-111 1, 2 | `tests/unit/street-rule.test.ts` | Passed for the fixed walks and placed people in the old town; no walk of a busy place crosses a street |
+| FR-111 1, 2 | `tests/unit/street-rule.test.ts` | Passed for the whole city, 1226 tiles: fixed walks, busy places, waiting and seated guests, musicians, stands, more than 1000 random strolls outside the old town, and ways to the player. The test fails as soon as one of them runs along a carriageway |
 | FR-111 16, 17 | `tests/unit/street-rule.test.ts`, `tests/unit/near-people.test.ts`, count per lane in the browser | Passed. In the browser (cloud, PC level) 2 to 11 people within 35 m of each lane. Draw calls PC: Marktplatz 871 to 830 or fewer, Neumarkt 1260 to 1229; phone unchanged. Speed and memory not measured yet |
 | FR-111 3, 5 to 14 | Browser run on the Mac, speed and memory on the PC | Looked at in a few pictures only |

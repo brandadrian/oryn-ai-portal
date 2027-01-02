@@ -3,7 +3,7 @@
 The figures of build_people.py are bent into a seat, get fewer triangles and share one picture. Every figure is one
 mesh without a skeleton, because nobody sees them move behind the glass and one draw call then does for all.
 
-    python tools/models/seated_people.py [folder with the figures]
+    python tools/models/seated_people.py FOLDER    (figures of build_people.py with --plain)
 
 Origin: on the seat below the hips, looking to -z like the vehicles. Passengers have their hands in the lap,
 drivers reach for the wheel. The picture holds the first look of every figure in the upper half and the second one

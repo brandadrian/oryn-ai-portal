@@ -61,4 +61,4 @@ All files together may have 8 MB (FR-089); `tests/unit/model-files.test.ts` chec
 
 ## Seated people
 
-`seated_people.py` bends the figures of `build_people.py` into a seat and puts their pictures on one sheet. Run it again after the figures have changed. The vehicles hold no people, only empties: `driver` and `seat-0`, `seat-1` and so on, at the top of the cushion. `src/world/people/seated-people.ts` puts the people there.
+`seated_people.py` bends the figures of `build_people.py` into a seat and puts their pictures on one sheet. Run it again after the figures have changed, with unpacked ones: `build_people.py DATA /tmp/figures --plain`, then `seated_people.py /tmp/figures`. The vehicles hold no people, only empties: `driver` and `seat-0`, `seat-1` and so on, at the top of the cushion. `src/world/people/seated-people.ts` puts the people there.

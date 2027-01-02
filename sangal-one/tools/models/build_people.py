@@ -31,7 +31,9 @@ from player_figures import (PLAYER_LOOKS, PLAYERS, fill_trunk, hang_forearms, pa
 
 DATA, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 # Names after the two folders build only these figures
-ONLY = sys.argv[3:]
+ONLY = [name for name in sys.argv[3:] if name != '--plain']
+# Without packing: seated_people.py cannot read packed files
+IS_PLAIN = '--plain' in sys.argv
 TRIANGLES = 11500
 PICTURE_PX = 1024
 METRES_PER_UNIT = 0.1
@@ -701,8 +703,8 @@ def assemble(figure):
         pieces.append((*band(surface, at, lambda y: cut.cuff, high, thick, 18), [], edge, 'arm'))
     if is_player:
         on_figure = sorted({v for face in faces[:on_body] for v in face})
-        collar = shirt_collar(positions[on_figure], skeleton, known[on_figure, ARM], cut.collar)
-        pieces.append((*collar, [], TRIM, 'torso'))
+        points, places, sheet = shirt_collar(positions[on_figure], skeleton, known[on_figure, ARM], cut.collar)
+        pieces.append((points, sheet, sheet, places, [], TRIM, 'torso'))
     else:
         neck_way = skeleton['neck_01'][1] - skeleton['neck_01'][0]
         collar_middle = skeleton['neck_01'][0] + neck_way * 0.1
@@ -1048,7 +1050,8 @@ def main():
         body = assemble(figure)
         paint(name, body)
         triangles, height = export(name, **body)
-        pack(OUT / f'{name}.glb')
+        if not IS_PLAIN:
+            pack(OUT / f'{name}.glb')
         print(f'{name}: {triangles} triangles, {height:.2f} m')
         if name in PLAYERS:
             # Where the game puts glasses and hair, for models.json: glTF has y up and z to the front

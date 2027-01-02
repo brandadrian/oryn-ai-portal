@@ -1213,11 +1213,11 @@ All three parts: only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)).
 
 Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked on 2 January 2027 that people cross streets instead of walking on them, and for more people at Marktplatz, Bärenplatz, Multergasse and the lanes between. It adds to [FR-062](#fr-062).
 
-A street here is a carriageway on which vehicles drive.
+A street here is a carriageway on which vehicles drive, or a track. Walking less than 40 degrees to it for more than 5 m counts as walking along it, and a way across is at most 12 m long.
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 1 | People walk and stand only on pavements, squares, paths and in pedestrian zones, never along a street. | Test of all walks against the street surfaces |
+| 1 | People walk and stand only on pavements, squares, paths and in pedestrian zones, never along a street. | `street-rule.test.ts`: every walk and place of the whole city against the street surfaces |
 | 2 | They cross a street on a short straight way, at a zebra crossing if one is within 30 m, and never stand still on it. | Same test, and watching a crossing |
 | 3 | Cars and buses stop while someone crosses. | Watch a crossing |
 | 4 | Exceptions: parade and fan march on closed streets, and the player's figure. | Start the parade, walk onto a street |

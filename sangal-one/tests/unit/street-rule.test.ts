@@ -44,6 +44,10 @@ test('the whole city is known', () => {
   expect(isStreet(-190, -165)).toBe(true);
 });
 
+test('the walk of an older version on the carriageway beside the market is found', () => {
+  expect(keepsOffStreets({ fromX: -205, fromZ: -165, toX: -168, toZ: -164 }, streets)).toBe(false);
+});
+
 test('a way along a street breaks the rule, a short way across does not', () => {
   const street = [{ from: [0, 0] as const, to: [50, 0] as const, half: 4 }];
   expect(keepsOffStreets({ fromX: 5, fromZ: 1, toX: 40, toZ: 1 }, street)).toBe(false);

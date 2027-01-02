@@ -22,6 +22,7 @@ import { plantOldTownTrees } from '../../../world/city/trees';
 import { content, measured } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
+import { drawOldTownSigns } from './signs';
 
 /** Body of all umbrellas */
 export let umbrella: BufferGeometry;
@@ -52,6 +53,7 @@ export function setup(): void {
   const lines = content.buses.lines;
   const colorOf = (line: string) => lines.find(({ ref }) => ref === line)?.colour ?? '#c9ced4';
   scene.add(drawStreetThings(content.streetThings, tools, colorOf));
+  drawOldTownSigns(scene, tools);
   parts.facades.buildFacades();
   addOldTownMeshes(scene, batch, game.ground, [street, grass, abbeyPaving]);
 }

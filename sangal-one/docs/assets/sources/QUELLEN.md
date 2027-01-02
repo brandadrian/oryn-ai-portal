@@ -182,3 +182,11 @@ Shape and picture in `public/assets/models/2027/car/` are made by our own script
 | Stop signs: line numbers and colours | `buses.json` (OpenStreetMap) |
 
 The look of the things is our own, not copied from a photo or a logo.
+
+## Signs and names of streets (FR-126)
+
+Looked at on 2 January 2027, no picture is used in the game, all faces are drawn in the program.
+
+- Shape of the plates and place of Grüningerplatz: [category on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Gr%C3%BCningerplatz_(St._Gallen)), photos of the plate by Andreas Praefcke (CC BY 4.0) and a geotagged photo of the square.
+- Story on the explanation plate, in our own words: [Paul Grüninger Stiftung](https://www.paul-grueninger.ch/2021/04/30/grueningerplatz/).
+- Bridge of signs: destinations of the lanes on Rosenbergstrasse, © OpenStreetMap contributors (ODbL), read from Overture Maps 2026-12-16.0.

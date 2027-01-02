@@ -1,0 +1,1188 @@
+{
+  "source": "Places: posts as drawn before, junction after a photo, via from OpenStreetMap (ODbL) by tools/build_signs.py",
+  "destinations": {
+    "Kloster": [-40, 170],
+    "Bahnhof": [-495, 150],
+    "Spisergasse": [90, -25],
+    "Museen": [340, -360],
+    "Drei Weieren": [770, 342],
+    "Universität": [-163, -770],
+    "Stadion": [-5320, 1890],
+    "OpenAir": [-3382, 231]
+  },
+  "posts": [
+    {
+      "at": [-67.4, -176.6],
+      "boards": [
+        {
+          "to": "Bahnhof",
+          "via": [-114.4, -152.0]
+        },
+        {
+          "to": "Kloster",
+          "via": [-53.2, -140.0]
+        },
+        {
+          "to": "Spisergasse",
+          "via": [-53.2, -140.0]
+        },
+        {
+          "to": "Drei Weieren",
+          "via": [-35.2, -192.9]
+        },
+        {
+          "to": "Museen",
+          "via": [-35.2, -192.9]
+        },
+        {
+          "to": "Universität",
+          "via": [-75.3, -208.0]
+        },
+        {
+          "to": "Stadion",
+          "via": [-114.4, -152.0]
+        },
+        {
+          "to": "OpenAir",
+          "via": [-114.4, -152.0]
+        }
+      ]
+    },
+    {
+      "at": [-57.2, -196.4],
+      "boards": [
+        {
+          "to": "Bahnhof",
+          "via": [-87.0, -192.7]
+        },
+        {
+          "to": "Kloster",
+          "via": [-53.2, -140.0]
+        },
+        {
+          "to": "Spisergasse",
+          "via": [-53.2, -140.0]
+        },
+        {
+          "to": "Drei Weieren",
+          "via": [-20.7, -193.5]
+        },
+        {
+          "to": "Museen",
+          "via": [-20.8, -213.2]
+        },
+        {
+          "to": "Universität",
+          "via": [-84.4, -216.3]
+        }
+      ]
+    },
+    {
+      "at": [18.6, -199.8],
+      "boards": [
+        {
+          "to": "Bahnhof",
+          "via": [-20.7, -193.5]
+        },
+        {
+          "to": "Kloster",
+          "via": [21.0, -167.7]
+        },
+        {
+          "to": "Spisergasse",
+          "via": [21.0, -167.7]
+        },
+        {
+          "to": "Drei Weieren",
+          "via": [64.0, -179.5]
+        },
+        {
+          "to": "Museen",
+          "via": [64.0, -179.5]
+        },
+        {
+          "to": "Universität",
+          "via": [-20.7, -193.5]
+        }
+      ]
+    }
+  ],
+  "gantries": [
+    {
+      "at": [-1000, 312],
+      "heading": [-0.96, 0.28],
+      "panels": [
+        {
+          "kind": "main",
+          "lines": ["Altstätten", "Appenzell"],
+          "extra": ["Eidgenössische Gerichte", "Sporthalle Kreuzbleiche"]
+        },
+        {
+          "kind": "main",
+          "lines": ["Gossau", "Herisau"],
+          "route": "7"
+        },
+        {
+          "kind": "motorway",
+          "lines": []
+        }
+      ]
+    }
+  ],
+  "plates": [
+    {
+      "at": [-95, 79],
+      "text": "Grüningerplatz",
+      "note": {
+        "title": "Paul Grüninger",
+        "dates": "1891 – 1972",
+        "lines": [
+          "St. Galler Polizeikommandant.",
+          "Rettete 1938/39 viele Flüchtlinge",
+          "vor den Nationalsozialisten",
+          "und verlor dafür sein Amt.",
+          "1995 freigesprochen."
+        ]
+      }
+    },
+    {
+      "at": [-151.3, -171.8],
+      "text": "Marktplatz"
+    },
+    {
+      "at": [25, -228],
+      "text": "Bohl"
+    },
+    {
+      "at": [-82, -128],
+      "text": "Neugasse"
+    },
+    {
+      "at": [-40, -92],
+      "text": "Marktgasse"
+    },
+    {
+      "at": [-26, -300],
+      "text": "Goliathgasse"
+    },
+    {
+      "at": [45, -42],
+      "text": "Spisergasse"
+    },
+    {
+      "at": [-266.9, 48.9],
+      "text": "Adlergasse",
+      "auto": true
+    },
+    {
+      "at": [-319.4, 82.1],
+      "text": "Adlergasse",
+      "auto": true
+    },
+    {
+      "at": [-298.5, -90.0],
+      "text": "Aeusseres Hofgässlein",
+      "auto": true
+    },
+    {
+      "at": [-252.9, -39.5],
+      "text": "Am Pärkli",
+      "auto": true
+    },
+    {
+      "at": [-231.2, 12.6],
+      "text": "Am Pärkli",
+      "auto": true
+    },
+    {
+      "at": [-23.8, 239.1],
+      "text": "Auf dem Damm",
+      "auto": true
+    },
+    {
+      "at": [-67.9, 235.8],
+      "text": "Auf dem Damm",
+      "auto": true
+    },
+    {
+      "at": [-205.9, -270.2],
+      "text": "Augustinergasse",
+      "auto": true
+    },
+    {
+      "at": [-186.9, -170.3],
+      "text": "Augustinergasse",
+      "auto": true
+    },
+    {
+      "at": [-178.3, -309.7],
+      "text": "Augustinergasse",
+      "auto": true
+    },
+    {
+      "at": [-237.2, -157.7],
+      "text": "Bahnhofstrasse",
+      "auto": true
+    },
+    {
+      "at": [-344.1, -106.2],
+      "text": "Bahnhofstrasse",
+      "auto": true
+    },
+    {
+      "at": [-124.9, 105.2],
+      "text": "Bankgasse",
+      "auto": true
+    },
+    {
+      "at": [-89.2, 162.1],
+      "text": "Bankgasse",
+      "auto": true
+    },
+    {
+      "at": [-319.0, -345.5],
+      "text": "Bergstrasse",
+      "auto": true
+    },
+    {
+      "at": [-342.5, -64.9],
+      "text": "Bienengässlein",
+      "auto": true
+    },
+    {
+      "at": [-262.8, -254.3],
+      "text": "Blumenbergplatz",
+      "auto": true
+    },
+    {
+      "at": [-222.8, -328.3],
+      "text": "Blumenbergplatz",
+      "auto": true
+    },
+    {
+      "at": [-236.7, -185.8],
+      "text": "Blumenbergplatz",
+      "auto": true
+    },
+    {
+      "at": [-59.2, -211.7],
+      "text": "Bohl",
+      "auto": true
+    },
+    {
+      "at": [71.6, -201.2],
+      "text": "Bohl",
+      "auto": true
+    },
+    {
+      "at": [-284.3, -3.8],
+      "text": "Brunneggstrasse",
+      "auto": true
+    },
+    {
+      "at": [14.1, -208.2],
+      "text": "Brühlgasse",
+      "auto": true
+    },
+    {
+      "at": [24.3, -155.3],
+      "text": "Brühlgasse",
+      "auto": true
+    },
+    {
+      "at": [98.2, -93.2],
+      "text": "Brühlgasse",
+      "auto": true
+    },
+    {
+      "at": [131.4, -60.7],
+      "text": "Brühlgasse",
+      "auto": true
+    },
+    {
+      "at": [130.5, -7.0],
+      "text": "Brühlgasse",
+      "auto": true
+    },
+    {
+      "at": [173.3, -278.7],
+      "text": "Brühlweg",
+      "auto": true
+    },
+    {
+      "at": [83.1, -195.4],
+      "text": "Burggraben",
+      "auto": true
+    },
+    {
+      "at": [198.8, -18.5],
+      "text": "Burggraben",
+      "auto": true
+    },
+    {
+      "at": [220.0, 24.8],
+      "text": "Burggraben",
+      "auto": true
+    },
+    {
+      "at": [-40.5, -36.9],
+      "text": "Bärenplatz",
+      "auto": true
+    },
+    {
+      "at": [147.7, 104.4],
+      "text": "Durchgang Karlstor",
+      "auto": true
+    },
+    {
+      "at": [-172.9, -210.7],
+      "text": "Engelgasse",
+      "auto": true
+    },
+    {
+      "at": [-191.5, -270.8],
+      "text": "Engelgasse",
+      "auto": true
+    },
+    {
+      "at": [-154.2, -172.9],
+      "text": "Engelgasse",
+      "auto": true
+    },
+    {
+      "at": [-139.9, -29.3],
+      "text": "Feuergasse",
+      "auto": true
+    },
+    {
+      "at": [-49.0, -71.9],
+      "text": "Feuergasse",
+      "auto": true
+    },
+    {
+      "at": [-310.3, 250.1],
+      "text": "Frongartenstrasse",
+      "auto": true
+    },
+    {
+      "at": [-203.0, 186.8],
+      "text": "Frongartenstrasse",
+      "auto": true
+    },
+    {
+      "at": [-263.4, 221.2],
+      "text": "Frongartenstrasse",
+      "auto": true
+    },
+    {
+      "at": [-68.9, 238.6],
+      "text": "Gallusplatz",
+      "auto": true
+    },
+    {
+      "at": [-104.7, 217.6],
+      "text": "Gallusplatz",
+      "auto": true
+    },
+    {
+      "at": [-71.1, 185.7],
+      "text": "Gallusplatz",
+      "auto": true
+    },
+    {
+      "at": [-105.4, 227.2],
+      "text": "Gallusstrasse",
+      "auto": true
+    },
+    {
+      "at": [-82.0, 173.3],
+      "text": "Gallusstrasse",
+      "auto": true
+    },
+    {
+      "at": [-66.8, 120.4],
+      "text": "Gallusstrasse",
+      "auto": true
+    },
+    {
+      "at": [-45.7, 77.1],
+      "text": "Gallusstrasse",
+      "auto": true
+    },
+    {
+      "at": [-14.1, 44.7],
+      "text": "Gallusstrasse",
+      "auto": true
+    },
+    {
+      "at": [-63.0, 221.2],
+      "text": "Gallusstrasse",
+      "auto": true
+    },
+    {
+      "at": [139.2, -56.8],
+      "text": "Glockengasse",
+      "auto": true
+    },
+    {
+      "at": [-58.4, -271.5],
+      "text": "Goliathgasse",
+      "auto": true
+    },
+    {
+      "at": [-66.8, -218.1],
+      "text": "Goliathgasse",
+      "auto": true
+    },
+    {
+      "at": [6.7, -360.5],
+      "text": "Goliathgasse",
+      "auto": true
+    },
+    {
+      "at": [5.5, -259.7],
+      "text": "Hechtgasse",
+      "auto": true
+    },
+    {
+      "at": [-23.9, -226.5],
+      "text": "Hechtgasse",
+      "auto": true
+    },
+    {
+      "at": [36.9, -293.4],
+      "text": "Heidengässlein",
+      "auto": true
+    },
+    {
+      "at": [14.3, -307.4],
+      "text": "Hexengässlein",
+      "auto": true
+    },
+    {
+      "at": [-231.6, -133.9],
+      "text": "Hintere Bahnhofstrasse",
+      "auto": true
+    },
+    {
+      "at": [-283.0, -106.2],
+      "text": "Hintere Bahnhofstrasse",
+      "auto": true
+    },
+    {
+      "at": [-330.0, -80.9],
+      "text": "Hintere Bahnhofstrasse",
+      "auto": true
+    },
+    {
+      "at": [-213.6, -99.9],
+      "text": "Hintere Poststrasse",
+      "auto": true
+    },
+    {
+      "at": [-264.5, -72.3],
+      "text": "Hintere Poststrasse",
+      "auto": true
+    },
+    {
+      "at": [-311.2, -46.9],
+      "text": "Hintere Poststrasse",
+      "auto": true
+    },
+    {
+      "at": [-337.3, 93.8],
+      "text": "Hintere Schützengasse",
+      "auto": true
+    },
+    {
+      "at": [-173.4, -4.6],
+      "text": "Hinterlauben",
+      "auto": true
+    },
+    {
+      "at": [-65.5, -47.3],
+      "text": "Hinterlauben",
+      "auto": true
+    },
+    {
+      "at": [-184.3, -200.4],
+      "text": "Hirschengässlein",
+      "auto": true
+    },
+    {
+      "at": [-248.5, -116.9],
+      "text": "Inneres Hofgässlein",
+      "auto": true
+    },
+    {
+      "at": [-329.6, 144.3],
+      "text": "Kanzleigasse",
+      "auto": true
+    },
+    {
+      "at": [159.5, 112.0],
+      "text": "Karlstortreppe",
+      "auto": true
+    },
+    {
+      "at": [-4.9, -324.0],
+      "text": "Katharinengasse",
+      "auto": true
+    },
+    {
+      "at": [10.5, -286.7],
+      "text": "Katharinengasse",
+      "auto": true
+    },
+    {
+      "at": [13.7, -228.0],
+      "text": "Katharinengasse",
+      "auto": true
+    },
+    {
+      "at": [-110.8, -383.5],
+      "text": "Kirchgasse",
+      "auto": true
+    },
+    {
+      "at": [-90.3, -337.0],
+      "text": "Kirchgasse",
+      "auto": true
+    },
+    {
+      "at": [-144.9, -298.5],
+      "text": "Kirchgasse",
+      "auto": true
+    },
+    {
+      "at": [-38.9, 124.3],
+      "text": "Klosterhof",
+      "auto": true
+    },
+    {
+      "at": [16.7, 78.6],
+      "text": "Klosterhof",
+      "auto": true
+    },
+    {
+      "at": [67.0, 129.1],
+      "text": "Klosterhof",
+      "auto": true
+    },
+    {
+      "at": [-75.1, 180.4],
+      "text": "Klosterhof",
+      "auto": true
+    },
+    {
+      "at": [148.4, 43.3],
+      "text": "Klosterhof",
+      "auto": true
+    },
+    {
+      "at": [-299.0, -208.9],
+      "text": "Knottergässlein",
+      "auto": true
+    },
+    {
+      "at": [-324.7, -241.8],
+      "text": "Knottergässlein",
+      "auto": true
+    },
+    {
+      "at": [23.8, -20.1],
+      "text": "Kugelgasse",
+      "auto": true
+    },
+    {
+      "at": [32.0, -84.9],
+      "text": "Kugelgasse",
+      "auto": true
+    },
+    {
+      "at": [27.8, -141.7],
+      "text": "Kugelgasse",
+      "auto": true
+    },
+    {
+      "at": [33.5, 19.9],
+      "text": "Kugelgasse",
+      "auto": true
+    },
+    {
+      "at": [224.2, 0.9],
+      "text": "Lämmlisbrunnenstrasse",
+      "auto": true
+    },
+    {
+      "at": [40.3, -92.1],
+      "text": "Löwengasse",
+      "auto": true
+    },
+    {
+      "at": [95.7, -87.4],
+      "text": "Löwengasse",
+      "auto": true
+    },
+    {
+      "at": [-79.2, -339.9],
+      "text": "Magnihalden",
+      "auto": true
+    },
+    {
+      "at": [-60.4, -271.7],
+      "text": "Magnihalden",
+      "auto": true
+    },
+    {
+      "at": [3.2, -368.7],
+      "text": "Magnihalden",
+      "auto": true
+    },
+    {
+      "at": [-65.1, -204.2],
+      "text": "Marktgasse",
+      "auto": true
+    },
+    {
+      "at": [-52.5, -134.7],
+      "text": "Marktgasse",
+      "auto": true
+    },
+    {
+      "at": [-35.9, -46.8],
+      "text": "Marktgasse",
+      "auto": true
+    },
+    {
+      "at": [-23.2, -3.9],
+      "text": "Marktgasse",
+      "auto": true
+    },
+    {
+      "at": [-9.8, 35.5],
+      "text": "Marktgasse",
+      "auto": true
+    },
+    {
+      "at": [7.1, 74.3],
+      "text": "Marktgasse",
+      "auto": true
+    },
+    {
+      "at": [-207.5, -161.7],
+      "text": "Marktplatz",
+      "auto": true
+    },
+    {
+      "at": [-89.4, -203.7],
+      "text": "Marktplatz",
+      "auto": true
+    },
+    {
+      "at": [-179.1, -319.6],
+      "text": "Metzgergasse",
+      "auto": true
+    },
+    {
+      "at": [-83.2, -214.3],
+      "text": "Metzgergasse",
+      "auto": true
+    },
+    {
+      "at": [-273.5, -103.4],
+      "text": "Mittleres Hofgässlein",
+      "auto": true
+    },
+    {
+      "at": [164.0, 122.8],
+      "text": "Moosbruggstrasse",
+      "auto": true
+    },
+    {
+      "at": [43.1, 242.6],
+      "text": "Moosbruggstrasse",
+      "auto": true
+    },
+    {
+      "at": [208.9, 32.1],
+      "text": "Moosbruggstrasse",
+      "auto": true
+    },
+    {
+      "at": [-216.2, 87.6],
+      "text": "Multergasse",
+      "auto": true
+    },
+    {
+      "at": [-174.5, 73.7],
+      "text": "Multergasse",
+      "auto": true
+    },
+    {
+      "at": [-95.7, 8.6],
+      "text": "Multergasse",
+      "auto": true
+    },
+    {
+      "at": [-41.0, -38.4],
+      "text": "Multergasse",
+      "auto": true
+    },
+    {
+      "at": [83.7, -226.2],
+      "text": "Museumstrasse",
+      "auto": true
+    },
+    {
+      "at": [117.7, -249.8],
+      "text": "Museumstrasse",
+      "auto": true
+    },
+    {
+      "at": [174.7, -287.9],
+      "text": "Museumstrasse",
+      "auto": true
+    },
+    {
+      "at": [64.7, 253.8],
+      "text": "Mühlenstrasse",
+      "auto": true
+    },
+    {
+      "at": [-202.7, -351.8],
+      "text": "Müller-Friedberg-Strasse",
+      "auto": true
+    },
+    {
+      "at": [-168.8, -45.4],
+      "text": "Neugass-Durchbruch",
+      "auto": true
+    },
+    {
+      "at": [-165.2, -35.9],
+      "text": "Neugasse",
+      "auto": true
+    },
+    {
+      "at": [-182.7, 4.9],
+      "text": "Neugasse",
+      "auto": true
+    },
+    {
+      "at": [-172.7, 63.7],
+      "text": "Neugasse",
+      "auto": true
+    },
+    {
+      "at": [205.0, -22.2],
+      "text": "Obere Büschenstrasse",
+      "auto": true
+    },
+    {
+      "at": [-229.5, -152.1],
+      "text": "Oberer Graben",
+      "auto": true
+    },
+    {
+      "at": [-205.0, -96.7],
+      "text": "Oberer Graben",
+      "auto": true
+    },
+    {
+      "at": [-225.9, 22.6],
+      "text": "Oberer Graben",
+      "auto": true
+    },
+    {
+      "at": [-223.7, 79.0],
+      "text": "Oberer Graben",
+      "auto": true
+    },
+    {
+      "at": [-207.0, -55.3],
+      "text": "Oberer Graben",
+      "auto": true
+    },
+    {
+      "at": [-198.7, 177.4],
+      "text": "Oberer Graben",
+      "auto": true
+    },
+    {
+      "at": [-177.9, 246.7],
+      "text": "Oberer Graben",
+      "auto": true
+    },
+    {
+      "at": [-123.9, 214.5],
+      "text": "Paracelsusgässlein",
+      "auto": true
+    },
+    {
+      "at": [-286.7, -30.6],
+      "text": "Poststrasse",
+      "auto": true
+    },
+    {
+      "at": [-248.9, -49.2],
+      "text": "Poststrasse",
+      "auto": true
+    },
+    {
+      "at": [-206.4, -71.3],
+      "text": "Poststrasse",
+      "auto": true
+    },
+    {
+      "at": [-296.1, 234.7],
+      "text": "Raiffeisenplatz",
+      "auto": true
+    },
+    {
+      "at": [-323.8, 193.8],
+      "text": "Raiffeisenplatz",
+      "auto": true
+    },
+    {
+      "at": [-306.3, -346.5],
+      "text": "Redingstrasse",
+      "auto": true
+    },
+    {
+      "at": [85.5, -200.8],
+      "text": "Rorschacher Strasse",
+      "auto": true
+    },
+    {
+      "at": [-343.4, -115.1],
+      "text": "Rosenberg-Unterführung",
+      "auto": true
+    },
+    {
+      "at": [-289.1, -208.9],
+      "text": "Rosenbergstrasse",
+      "auto": true
+    },
+    {
+      "at": [-70.2, 110.8],
+      "text": "Rosengasse",
+      "auto": true
+    },
+    {
+      "at": [-96.1, 77.2],
+      "text": "Rosengasse",
+      "auto": true
+    },
+    {
+      "at": [40.6, -111.3],
+      "text": "Schattengässchen",
+      "auto": true
+    },
+    {
+      "at": [-226.2, -159.7],
+      "text": "Schibenertor",
+      "auto": true
+    },
+    {
+      "at": [-134.5, 101.2],
+      "text": "Schmiedgasse",
+      "auto": true
+    },
+    {
+      "at": [-26.7, 6.9],
+      "text": "Schmiedgasse",
+      "auto": true
+    },
+    {
+      "at": [-83.1, 49.7],
+      "text": "Schmiedgasse",
+      "auto": true
+    },
+    {
+      "at": [-156.6, 68.4],
+      "text": "Schmittengässlein",
+      "auto": true
+    },
+    {
+      "at": [-300.3, 237.7],
+      "text": "Schreinerstrasse",
+      "auto": true
+    },
+    {
+      "at": [-317.9, 198.0],
+      "text": "Schreinerstrasse",
+      "auto": true
+    },
+    {
+      "at": [7.7, 87.2],
+      "text": "Schutzengelweg",
+      "auto": true
+    },
+    {
+      "at": [-26.8, 120.6],
+      "text": "Schutzengelweg",
+      "auto": true
+    },
+    {
+      "at": [43.7, -308.3],
+      "text": "Schwertgasse",
+      "auto": true
+    },
+    {
+      "at": [42.3, -217.8],
+      "text": "Schwertgasse",
+      "auto": true
+    },
+    {
+      "at": [10.0, -367.1],
+      "text": "Schwertgasse",
+      "auto": true
+    },
+    {
+      "at": [110.5, 224.2],
+      "text": "Schäflisbergstrasse",
+      "auto": true
+    },
+    {
+      "at": [-339.3, 103.5],
+      "text": "Schützengasse",
+      "auto": true
+    },
+    {
+      "at": [-226.1, 191.0],
+      "text": "Seidenhofstrasse",
+      "auto": true
+    },
+    {
+      "at": [-243.5, 137.9],
+      "text": "Seidenhofstrasse",
+      "auto": true
+    },
+    {
+      "at": [-260.9, 211.2],
+      "text": "Sonnengartenstrasse",
+      "auto": true
+    },
+    {
+      "at": [-283.2, 170.4],
+      "text": "Sonnengartenstrasse",
+      "auto": true
+    },
+    {
+      "at": [-27.2, -40.5],
+      "text": "Spisergasse",
+      "auto": true
+    },
+    {
+      "at": [137.3, 0.8],
+      "text": "Spisergasse",
+      "auto": true
+    },
+    {
+      "at": [194.9, 12.9],
+      "text": "Spisergasse",
+      "auto": true
+    },
+    {
+      "at": [19.3, -146.5],
+      "text": "Spitalgasse",
+      "auto": true
+    },
+    {
+      "at": [-44.4, -129.4],
+      "text": "Spitalgasse",
+      "auto": true
+    },
+    {
+      "at": [-61.1, 234.2],
+      "text": "St. Georgen-Strasse",
+      "auto": true
+    },
+    {
+      "at": [38.9, 252.7],
+      "text": "St. Georgen-Strasse",
+      "auto": true
+    },
+    {
+      "at": [109.5, 219.5],
+      "text": "St. Georgen-Strasse",
+      "auto": true
+    },
+    {
+      "at": [-340.1, 143.5],
+      "text": "St. Leonhard-Strasse",
+      "auto": true
+    },
+    {
+      "at": [-237.4, 51.3],
+      "text": "St. Leonhard-Strasse",
+      "auto": true
+    },
+    {
+      "at": [15.5, 85.0],
+      "text": "Stiftsweg",
+      "auto": true
+    },
+    {
+      "at": [57.1, 128.0],
+      "text": "Stiftsweg",
+      "auto": true
+    },
+    {
+      "at": [64.1, -367.9],
+      "text": "Talhofstrasse",
+      "auto": true
+    },
+    {
+      "at": [-295.7, -367.1],
+      "text": "Tigerbergstrasse",
+      "auto": true
+    },
+    {
+      "at": [-232.8, -328.1],
+      "text": "Tigerbergstrasse",
+      "auto": true
+    },
+    {
+      "at": [-80.5, 38.9],
+      "text": "Toggenburggässlein",
+      "auto": true
+    },
+    {
+      "at": [54.0, -369.4],
+      "text": "Torstrasse",
+      "auto": true
+    },
+    {
+      "at": [77.1, -229.3],
+      "text": "Torstrasse",
+      "auto": true
+    },
+    {
+      "at": [17.1, -10.8],
+      "text": "Turmgasse",
+      "auto": true
+    },
+    {
+      "at": [65.7, -26.9],
+      "text": "Turmgasse",
+      "auto": true
+    },
+    {
+      "at": [73.7, -367.5],
+      "text": "Unterer Brühl",
+      "auto": true
+    },
+    {
+      "at": [111.1, -252.4],
+      "text": "Unterer Brühl",
+      "auto": true
+    },
+    {
+      "at": [-255.3, -240.0],
+      "text": "Unterer Graben",
+      "auto": true
+    },
+    {
+      "at": [-213.8, -168.1],
+      "text": "Unterer Graben",
+      "auto": true
+    },
+    {
+      "at": [-214.6, -265.0],
+      "text": "Unterer Graben",
+      "auto": true
+    },
+    {
+      "at": [-188.8, -319.9],
+      "text": "Unterer Graben",
+      "auto": true
+    },
+    {
+      "at": [-120.3, -384.5],
+      "text": "Unterer Graben",
+      "auto": true
+    },
+    {
+      "at": [-252.0, 136.0],
+      "text": "Vadianstrasse",
+      "auto": true
+    },
+    {
+      "at": [-292.0, 168.6],
+      "text": "Vadianstrasse",
+      "auto": true
+    },
+    {
+      "at": [-323.8, 193.8],
+      "text": "Vadianstrasse",
+      "auto": true
+    },
+    {
+      "at": [21.3, -192.3],
+      "text": "Waaghausweg",
+      "auto": true
+    },
+    {
+      "at": [-334.9, -104.4],
+      "text": "Waisenhausstrasse",
+      "auto": true
+    },
+    {
+      "at": [-301.7, -44.0],
+      "text": "Waisenhausstrasse",
+      "auto": true
+    },
+    {
+      "at": [-253.7, 57.3],
+      "text": "Waisenhausstrasse",
+      "auto": true
+    },
+    {
+      "at": [-276.1, -0.7],
+      "text": "Waisenhausstrasse",
+      "auto": true
+    },
+    {
+      "at": [-183.5, 89.0],
+      "text": "Webergasse",
+      "auto": true
+    },
+    {
+      "at": [-113.8, 216.7],
+      "text": "Webergasse",
+      "auto": true
+    },
+    {
+      "at": [-59.3, -311.1],
+      "text": "Wiboradatreppe",
+      "auto": true
+    },
+    {
+      "at": [-1.0, 39.8],
+      "text": "Zeughausgasse",
+      "auto": true
+    },
+    {
+      "at": [42.3, 24.9],
+      "text": "Zeughausgasse",
+      "auto": true
+    },
+    {
+      "at": [156.9, 38.3],
+      "text": "Zeughausgasse",
+      "auto": true
+    },
+    {
+      "at": [-270.0, -247.7],
+      "text": "Zwinglistrasse",
+      "auto": true
+    },
+    {
+      "at": [-334.6, -245.1],
+      "text": "Zwinglistrasse",
+      "auto": true
+    }
+  ]
+}

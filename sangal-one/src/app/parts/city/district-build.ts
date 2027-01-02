@@ -21,7 +21,6 @@ import { parts } from '../parts';
 
 export { ROAD_LOOKS as ROAD_STYLE, KINDS_WITH_SIDEWALK as SIDEWALK } from '../../../domain/city/road-kinds';
 export let boxMat: Material;
-let joinedMat: Material;
 export let treeBodies: TreeBodies;
 let grit: Texture;
 let view: DistrictView;
@@ -51,7 +50,6 @@ export function collect(name: string, draw: (group: Group, batch: CityBatch) => 
     addBatchTo(group, batch, {
       parts: parts.facades.cityKit.parts,
       boxMaterial: boxMat,
-      joinedMaterial: joinedMat,
       groundAt: game.ground,
     });
   } finally {
@@ -93,7 +91,6 @@ export function setup(): void {
   const materials = createDistrictMaterials(random, parts.facades.cityKit.plasters, roof.map);
   treeBodies = createTreeBodies();
   boxMat = materials.boxes;
-  joinedMat = materials.joinedBoxes;
   view = new DistrictView({
     scene,
     districts: parts.districts.districts,

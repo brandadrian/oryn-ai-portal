@@ -146,6 +146,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-081"></a>FR-081 | Mission «Ziitreis 1910» | The Textilmuseum misses a valuable embroidery. The player goes to 1910, follows clues at the same places in both eras and returns it in 2027. The story is marked as invented, facts about the embroidery age have a source. | Should | S-01 | UC-04, UC-10 |
 | <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player has to play five passes and score three goals. Direction and power are chosen with mouse or touch by aiming and holding. | Should | S-01 | UC-10 |
 | <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. | Should | S-01 | UC-09 |
+| <a id="fr-085"></a>FR-085 | Passages through houses | In the old town and the abbey district the player can walk through the small passages through and under houses, for example between Marktplatz and Neugasse and at the Klosterhof. Proposed, checks in [Changes in detail](#proposed-fr-085). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -273,6 +274,32 @@ Decided by Adrian on 2 January 2027 as proposed.
 | 1 | Should the way lead through the famous hall of the main building, as the real way does, or straight into the library building? | Both doors work, the signpost leads through the main building |
 | 2 | What stands at the places of the art works? | A plain placeholder without motif, for example a band of plain coloured tiles where Miró's frieze is, so that the wall is not empty |
 | 3 | Are the upper floors of the main building walkable? | No, only up to the first landing of the stair |
+
+### <a id="proposed-fr-085"></a>FR-085 Passages through houses
+
+Status: **Proposed**, waits for Adrian's confirmation. Built after [plan-005](plan/plan-005-code-structure.md), the training at Espenmoos and the HSG, see [plan-008](plan/plan-008-passages.md).
+
+Why: Adrian wants to walk through the small passages of the city, as people do in the real St. Gallen. The letters mean the passages of [passages.md](assets/sources/passages.md).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | On foot the player can walk through the passages A to I in both directions, from street to street or square. | Browser test per passage and direction |
+| 2 | The Karlstor (K) stays open. | Browser test |
+| 3 | Each end shows an opening in the facade with an arch or lintel. Inside there are floor, side walls and ceiling, nobody looks into an empty house. | Pictures of both ends and from inside |
+| 4 | A passage is at least 2.2 m wide and 2.8 m high in the game. Its side walls cannot be walked through and nobody gets stuck. | Browser test along both walls |
+| 5 | Vehicles and scooters cannot drive in. | Browser test |
+| 6 | Shop signs and shop windows of the houses stay. None is cut by an opening. | Picture comparison before and after |
+| 7 | Place, width, height and shape of every passage are content in one file, a new passage needs no program code ([NFR-014](#nfr-014)). | Unit test with an invented passage |
+
+Not part of this: underground passages, corridors inside shops, houses as rooms to enter.
+
+#### Open questions
+
+| # | Question | Proposal |
+|---:|---|---|
+| 1 | Are A to I and K the passages meant, or is one missing? | Take these. Adrian names or photographs a missing one |
+| 2 | On foot only? | Yes, no scooter and no car |
+| 3 | Shop corridors between Neugasse and Hinterlauben too? | No, they belong to shops |
 
 ## Assumptions and open issues
 

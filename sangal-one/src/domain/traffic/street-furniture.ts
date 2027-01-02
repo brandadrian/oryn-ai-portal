@@ -28,6 +28,10 @@ export interface Furniture {
   cars: ParkedCar[];
 }
 
+/** From the edge of the carriageway to the middle of a parked car */
+const CAR_FROM_EDGE_M = 0.95;
+const CAR_APART_M = 5.4;
+
 interface Road {
   name: string;
   kind: string;
@@ -98,6 +102,10 @@ function placeLamps(ctx: Context, road: Road): void {
 
 function isCarSpotFree(ctx: Context, road: Road, three: readonly [number, number, number][]): boolean {
   const { world, all, out } = ctx;
+  // A street may consist of several pieces, which each park their own cars
+  const [, middle] = three;
+  if (middle && out.cars.some(([x, z]) => Math.hypot(x - middle[0], z - middle[1]) < CAR_APART_M))
+    return false;
   return !three.some(
     ([across, speed]) =>
       world.gapAt(across, speed) < 0.95 ||
@@ -115,7 +123,8 @@ function isCarSpotFree(ctx: Context, road: Road, three: readonly [number, number
 /** Cars along one side of a residential street, in both directions */
 function placeCars(ctx: Context, road: Road): void {
   const { r: radius, out, world } = ctx;
-  const obj = (radius() < 0.5 ? 1 : -1) * 3.35;
+  // The whole car stands beyond the edge of the lane, in a bay
+  const obj = (radius() < 0.5 ? 1 : -1) * (road.w + CAR_FROM_EDGE_M);
   for (let side = 8; side < road.length - 8 && out.cars.length < world.cars; side += 6.3) {
     if (radius() > 0.5) continue;
     const [x, z, along] = spotAlong(road, side, obj);

@@ -151,6 +151,10 @@ Decisions made on the way:
 
 Moved to its own plan: [plan-005](plan-005-code-structure.md). Station, hospital, stadium with Olma and Drei Weieren are built after it, directly in the new structure.
 
+## Sample first
+
+Stage 7: one truck. Stage 8: the loading screen with one picture and one saying, before the other pictures and sayings are made. Adrian confirms the look in the preview ([rule](README.md#sample-first)).
+
 ## Stage 7: Schützengarten truck
 
 Comes after the conversion of [plan-005](plan-005-code-structure.md) and is built directly in the new structure. [FR-086](../software-requirements-specification.md#proposed-fr-086) is confirmed.

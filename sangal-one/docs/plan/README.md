@@ -36,9 +36,20 @@ flowchart LR
 5. Every requirement is tested in the running game, and the result is written into the plan. New parts bring [repeatable tests](../adr/0019-browser-tests-as-scripts.md) with them.
 6. When all stages are done, the plan is set to **Done**. Requirements and architecture stay up to date.
 
+## Sample first
+
+Every new part with a visible look starts in its plan with a **sample** step. This is a fixed rule.
+
+1. One single example is built, for example one square, one vehicle or one screen.
+2. It is shown in the preview (`tools/preview.sh`).
+3. Adrian confirms the look.
+4. Only then is the rest built.
+
+An example is [plan-010](plan-010-models-and-pictures.md), with a square and a bus as samples. Changes without a visible look need no sample.
+
 ## Format of a plan
 
-Each stage has a table with its packages and a table with its tests. [plan-003](plan-003-city-details.md) is the model for new plans.
+A plan that brings a new look names its sample first ([Sample first](#sample-first)). Each stage has a table with its packages and a table with its tests. [plan-003](plan-003-city-details.md) is the model for new plans.
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|

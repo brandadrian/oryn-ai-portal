@@ -12,6 +12,10 @@ Whoever knows the HSG recognises the hall with the concrete stair, the foyer of 
 
 Not part of this plan: the upper floors of the main building, the Aula, the library itself, copies of art works.
 
+## Sample first
+
+One part of the entrance hall with a column, the stair and one sign, before the rest of the hall, the foyer and the Audimax. Adrian confirms the look in the preview ([rule](README.md#sample-first)).
+
 ## Order
 
 ```mermaid

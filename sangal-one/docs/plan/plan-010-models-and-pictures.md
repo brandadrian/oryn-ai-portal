@@ -4,6 +4,10 @@ Status: **Confirmed** by Adrian on 2 January 2027, together with [FR-089](../sof
 
 Starts after the conversion of [plan-005](plan-005-code-structure.md), the mission «Probetraining im Espenmoos» and [plan-007](plan-007-hsg-audimax.md). It builds the shapes for [plan-009](https://github.com/brandadrian/oryn-ai-portal/pull/39), which is adjusted to this.
 
+## Sample first
+
+Stage 1 (new light and people on the Marktplatz) and stage 2 (MAN standard bus). Stage 3 starts with one surface of each kind on the Marktplatz, stage 4 with the small things there, stage 7 with one train. Adrian confirms the look in the preview ([rule](README.md#sample-first)).
+
 ## Pictures or real shape
 
 | Done with pictures | Needs real shape |

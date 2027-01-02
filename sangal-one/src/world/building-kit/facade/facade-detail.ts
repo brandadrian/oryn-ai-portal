@@ -38,6 +38,7 @@ export class FacadeDetail {
     for (const { kind, cell, copies } of batch.parts.values()) {
       const [body, material] = partOf(catalog, kind);
       const mesh = createCopies(body, material, copies);
+      mesh.name = kind;
       mesh.computeBoundingSphere();
       mesh.matrixAutoUpdate = false;
       mesh.castShadow = kind === 'part';

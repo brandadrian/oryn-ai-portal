@@ -1,0 +1,7 @@
+{
+  "source": "Places that draw their own ground, so that the streets with kerbs are left out there. In metres: west, east, north, south",
+  "ownGround": [
+    { "place": "Blumenbergplatz", "box": [-345, -170, -345, -135] },
+    { "place": "Station and station square", "box": [-650, -400, 60, 260] }
+  ]
+}

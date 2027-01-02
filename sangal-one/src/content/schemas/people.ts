@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { text } from './basics';
+import { pair, text } from './basics';
 
 const place = z.object({ x: z.number(), z: z.number() });
 
@@ -46,6 +46,8 @@ export const people = z.object({
         .array(place.extend({ turn: z.number(), isBuilt: z.boolean().optional() }))
         .min(2)
         .optional(),
+      /** Outline of a painted road that is wider than the lanes of the buses and cars. Nobody stands or sits on it */
+      road: z.array(pair).min(3).optional(),
     }),
   ),
   /** The one slow walker near the abbey square. */

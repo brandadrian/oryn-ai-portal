@@ -1,5 +1,6 @@
 // Who is at a busy place and where: walkers, groups that talk and people on benches (FR-111)
 import type { Random } from '../../shared/random';
+import { isInsideOutline } from './player-rules';
 
 export interface BusyPlace {
   x: number;
@@ -12,6 +13,8 @@ export interface BusyPlace {
   clear?: readonly { x: number; z: number; radius: number }[] | undefined;
   /** Benches with a fixed place; without them they are put up where there is room */
   benches?: readonly Bench[] | undefined;
+  /** Outline of a road that stays empty too, up to its kerb */
+  road?: readonly (readonly [x: number, z: number])[] | undefined;
 }
 
 /** `turn` is the direction of view in degrees: 0 looks to +z, 90 to +x */
@@ -72,7 +75,8 @@ export function planCrowd(
   isAllowed: IsFree,
   random: Random,
 ): CrowdPlan {
-  const isFree: IsFree = (x, z) => !isInClearing(place, x, z) && isAllowed(x, z);
+  const isFree: IsFree = (x, z) =>
+    !isInClearing(place, x, z) && !isInsideOutline(x, z, place.road ?? []) && isAllowed(x, z);
   const plan: CrowdPlan = { walks: [], standing: [], sitting: [], benches: [] };
   const taken: { x: number; z: number }[] = [];
   const spot = () => {

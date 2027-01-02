@@ -106,11 +106,32 @@ export class ScooterSounds {
     const { isPlaying, tone, burst, effects, context } = this.#mixer;
     if (!isPlaying()) return;
     const start = context().currentTime;
-    burst(effects(), { at: start, duration: 0.05, volume: 0.16, filter: 'bandpass', frequency: 1700, quality: 1.4 });
-    burst(effects(), { at: start + 0.07, duration: 0.04, volume: 0.1, filter: 'bandpass', frequency: 900, quality: 1.2 });
+    burst(effects(), {
+      at: start,
+      duration: 0.05,
+      volume: 0.16,
+      filter: 'bandpass',
+      frequency: 1700,
+      quality: 1.4,
+    });
+    burst(effects(), {
+      at: start + 0.07,
+      duration: 0.04,
+      volume: 0.1,
+      filter: 'bandpass',
+      frequency: 900,
+      quality: 1.2,
+    });
     const notes = isRented ? [880, 1320] : [1180, 790];
     notes.forEach((frequency, i) => {
-      tone(effects(), { wave: 'sine', frequency, at: start + 0.14 + i * 0.1, duration: 0.07, volume: 0.05, envelope: { r: 0.08 } });
+      tone(effects(), {
+        wave: 'sine',
+        frequency,
+        at: start + 0.14 + i * 0.1,
+        duration: 0.07,
+        volume: 0.05,
+        envelope: { r: 0.08 },
+      });
     });
   }
 

@@ -1,4 +1,4 @@
-/* eslint-disable id-length, max-params, max-lines-per-function, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unnecessary-type-assertion, @typescript-eslint/no-unnecessary-type-conversion -- stand-ins written like the former scripts they replace, removed with src/legacy */
+/* eslint-disable id-length, max-params, max-lines-per-function, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unnecessary-type-assertion, @typescript-eslint/no-unnecessary-type-conversion, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-never, max-lines -- stand-ins written like the former scripts they replace, removed with src/legacy */
 // Runs the former scripts of the road traffic in Node with the real city data and compares
 // geometry, street net and driving with the prints taken before the move to TypeScript.
 // WRITE_PRINTS=1 npx vitest run tests/unit/road-traffic takes new prints. Goes away with src/legacy (plan-005, stage 6).

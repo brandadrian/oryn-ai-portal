@@ -1,30 +1,13 @@
 // City buses, articulated buses and the post bus. Part 0 is the front part, then the parts behind the joints.
 // Colours and cross sections come from content/<year>/road-vehicles.json
 import type * as THREE from 'three';
-import type { BusLookContent, RoadVehiclesContent } from '../../content/schemas/road-vehicles';
 import type { VehicleType } from '../../domain/traffic/vehicle';
-import { createBodywork, type Bodywork, type Corner } from './bodywork';
+import { createBodywork } from './bodywork';
+import type { BusPart, BusStyle, BusType } from './bus-part';
 import { addFront } from './bus-front';
 import { AMBER, DARK, TAIL } from './car-body';
 
-export type BusLookName = 'hess' | 'man' | 'post';
-export type BusType = Pick<VehicleType, 'hl' | 'kind' | 'tails'>;
-
-export interface BusStyle {
-  look: BusLookContent;
-  name: BusLookName;
-  colors: RoadVehiclesContent['busColors'];
-}
-
-export interface BusPart {
-  b: Bodywork;
-  style: BusStyle;
-  hl: number;
-  part: number;
-  /** Start of the body: behind the front for the front part */
-  start: number;
-  quad: (angle: Corner, other: Corner, cell: Corner, dist: Corner, color: THREE.ColorRepresentation) => void;
-}
+export type { BusLookName, BusPart, BusStyle, BusType } from './bus-part';
 
 const WINDOW_TINTS = [0x25323a, 0x2e3c44, 0x202c33];
 

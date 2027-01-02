@@ -1,7 +1,7 @@
 // Front of a bus: the cross section rounded towards the front, windscreen, lights, wipers and mirrors
 import type * as THREE from 'three';
 import type { Corner } from './bodywork';
-import type { BusPart } from './bus-body';
+import type { BusPart } from './bus-part';
 import { AMBER, DARK, LAMP } from './car-body';
 
 /** Plan of the front from right to left: [share of the width, set back] */

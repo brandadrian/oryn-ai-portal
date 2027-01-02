@@ -1,18 +1,10 @@
 // Lanes of the streets outside the old town: one per direction, shortened at crossings, cut into segments
-import type { Chain, NetNode, NetWorld } from './district-net';
+import type { Chain, DistrictLane, NetNode, NetWorld } from './district-net-types';
+
+export type { DistrictLane } from './district-net-types';
 import { bendOf, fitting } from './district-curves';
 import { besideLine } from './lanes';
 import { createSegment, resample, smoothPath, type Coordinate, type Segment } from './segment';
-
-export interface DistrictLane {
-  p: Coordinate[];
-  c: Chain;
-  cut: [number, number];
-  from: NetNode;
-  to: NetNode;
-  first?: Segment;
-  last?: Segment;
-}
 
 /** The offsets to try: the middle of a one-way street, otherwise the right half */
 function offsetsFor(cell: Chain, want: number): number[] {

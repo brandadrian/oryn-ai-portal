@@ -15,7 +15,8 @@ export type ScooterNearby = 'riding' | 'beside' | 'none';
 
 /** Help line; null leaves it to the other vehicles */
 export function scooterHelp(texts: Texts, nearby: ScooterNearby): string | null {
-  if (nearby === 'riding') return `<strong>E</strong>${GAP}${texts.leave}${GAP}${GAP}<strong>H</strong>${GAP}${texts.ring}`;
+  if (nearby === 'riding')
+    return `<strong>E</strong>${GAP}${texts.leave}${GAP}${GAP}<strong>H</strong>${GAP}${texts.ring}`;
   return nearby === 'beside' ? `<strong>E</strong>${GAP}${texts.rent}` : null;
 }
 

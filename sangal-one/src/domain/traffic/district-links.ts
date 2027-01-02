@@ -1,7 +1,6 @@
 // Joins the street net outside to the lanes of the old town, and removes dead ends
 import { curveTo } from './district-curves';
-import type { DistrictLane } from './district-lanes';
-import type { NetNode, NetWorld } from './district-net';
+import type { DistrictLane, NetNode, NetWorld } from './district-net-types';
 import { FITS } from './vehicle';
 import { pointOf, type Coordinate, type Segment } from './segment';
 

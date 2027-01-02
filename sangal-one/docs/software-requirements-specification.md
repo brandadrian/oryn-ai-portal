@@ -76,7 +76,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-011"></a>FR-011 | Switch era | The player can switch the era and stays at the same place. FR-009 applies here too. | Shall | S-01 | UC-04 |
 | <a id="fr-012"></a>FR-012 | Key places 1910 | The embroidery exchange, Marktplatz, Hotel Hecht and the abbey district are recognisable in 1910. | Shall | S-01 | UC-05 |
 | <a id="fr-013"></a>FR-013 | No punching | The game contains no punching and no dodging, except for the character Saba (FR-049). Pedestrians do not attack. | Shall | S-01 | UC-01 |
-| <a id="fr-014"></a>FR-014 | Touch controls | All functions required by a "Shall" can also be used without a keyboard. On phones the joystick is on the right and the buttons are on the left. | Shall | S-01 | UC-01 to UC-07 |
+| <a id="fr-014"></a>FR-014 | Touch controls | All functions required by a "Shall" can also be used without a keyboard. On phones the joystick is on the right and the buttons are on the left, as few as possible ([FR-127](#proposed-fr-127)). | Shall | S-01 | UC-01 to UC-07 |
 | <a id="fr-015"></a>FR-015 | Show sources | The game shows the sources and licences of the images and data used. | Shall | S-04 | UC-06 |
 | <a id="fr-016"></a>FR-016 | Visit shops | The player can enter selected shops. The two restaurants of the first version were removed at Adrian's request on 1 January 2027, because the city should look realistic. | Could | S-01 | UC-05 |
 | <a id="fr-017"></a>FR-017 | Era-appropriate streets | Pedestrians and vehicles match the selected era. | Shall | S-01 | UC-01 |
@@ -111,7 +111,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-046"></a>FR-046 | Appenzeller Bahn | A train of the Appenzeller Bahnen in its current colours passes through the city every few minutes on its real track, from the station over Marktplatz and Spisertor, and stops at its stops. Traffic and pedestrians keep clear of it. | Shall | S-01 | UC-01, UC-02 |
 | <a id="fr-047"></a>FR-047 | Rega at the hospital | From time to time a Rega helicopter flies to Kantonsspital, lands there and leaves again. The rotor is only heard nearby. | Should | S-01 | UC-01 |
 | <a id="fr-048"></a>FR-048 | Choose the start | At the start the player chooses where to begin: Marktplatz (default), railway station, university, Olma, Drei Weieren or stadium. | Shall | S-01 | UC-01 |
-| <a id="fr-049"></a>FR-049 | Two characters | At the start the player chooses between Saba (stout, sometimes grumbles "prcc", also on request with the key P or a button on the phone, can punch pedestrians, who stagger or run away, without blood) and Ueli (a typical Swiss man). Both are drawn in the style of the game. | Shall | S-01 | UC-01 |
+| <a id="fr-049"></a>FR-049 | Two characters | At the start the player chooses between Saba (stout, sometimes grumbles "prcc", on a PC also on request with the key P, can punch pedestrians, who stagger or run away, without blood) and Ueli (a typical Swiss man). Both are drawn in the style of the game. | Shall | S-01 | UC-01 |
 | <a id="fr-050"></a>FR-050 | Squares and station | Blumenbergplatz and the railway station with its surroundings come as close to reality as possible, based on recent photos and map data. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-051"></a>FR-051 | Drei Weieren | The three ponds with bath houses, jetties, paths and surroundings are detailed. Details: [FR-110](#proposed-fr-110). | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-052"></a>FR-052 | Pipo | A cheerful, freely designed Rega spotter named Pipo stands at Marktplatz and at the station. When the player comes near he calls «Hoi mitänaaaand» with voice and speech bubble, and he cheers when the Rega flies. | Shall | S-01 | UC-01 |
@@ -172,6 +172,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-115"></a>FR-115 | Grabenhalle alive outside | The Grabenhalle looks like the real one, there are always many people in front of it and muffled music is heard. Checks in [detail](#proposed-fr-115). | Should | S-01 | UC-01, UC-05 |
 | <a id="fr-118"></a>FR-118 | Walk into buildings | Later: a list of buildings the player can walk into, see [list](#proposed-fr-118). | Could | S-01 | UC-05 |
 | <a id="fr-105"></a>FR-105 | Displays, signs and posters | In 2027 the departure boards show the buses and trains that really come in the game, map, tasks, hints and buttons look alike and are easy to read, and the city has invented posters. Three parts, each built on its own. Checks: [detail](#proposed-fr-105). | Should | S-01 | UC-01, UC-02 |
+| <a id="fr-127"></a>FR-127 | Simple touch controls | On a phone the joystick, at most three buttons and one menu button are enough, and nothing covers the figure. Checks: [detail](#proposed-fr-127). | Should | S-01 | UC-01 to UC-07 |
 
 ## Non Functional Requirements
 
@@ -1022,7 +1023,7 @@ Status: **Confirmed** by Adrian on 2 January 2027: draft A, two towers, in the d
 |---:|---|---|
 | 1 | The logo is a mark and the lettering «SANGAL ONE». It keeps the look of today: dark blue-green, white italic, «ONE» in light yellow-green. | Adrian compares |
 | 2 | It is self-drawn as SVG, the lettering as paths from a font with a free licence, both listed in the sources ([NFR-005](#nfr-005)). It uses no coat of arms and no logo of the city, the canton, a club or a company. | Review |
-| 3 | The logo is seen on the start screen, on the loading screen ([FR-092](#proposed-fr-092), [FR-095](#proposed-fr-095)) and at the top left in the game. | Browser test on PC and phone |
+| 3 | The logo is seen on the start screen, on the loading screen ([FR-092](#proposed-fr-092), [FR-095](#proposed-fr-095)) and at the top left in the game. On a phone not during the game, the map has that corner ([FR-127](#proposed-fr-127)). | Browser test on PC and phone |
 | 4 | The mark alone is the browser icon and the icon on the home screen of a phone. It can be told apart at 16 px. | Open the game, save it to the home screen |
 | 5 | The README of the game shows the logo, readable on light and dark ground. | Look at GitHub in both themes |
 | 6 | The logo appears without a wait and without a further font, all files together are at most 20 KB, apart from the PNG app icon. | Size check |
@@ -1146,6 +1147,28 @@ Sample: map, task box, one hint and the buttons, on PC and phone.
 Sample: one poster column and one bus stop on Marktplatz with three posters.
 
 All three parts: only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)).
+
+### <a id="proposed-fr-127"></a>FR-127 Simple touch controls
+
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-022](plan/plan-022-simple-touch.md). Changes [FR-014](#fr-014), [FR-049](#fr-049) and [FR-114](#proposed-fr-114).
+
+Why: Adrian finds the controls on the phone too complicated, with too many buttons. Today nine buttons are visible on foot with Saba. Five of them cover the figure, one is only called «E» and one «Prcc».
+
+![Sketch: today, on foot, beside a car, in the car, menu open](assets/images/touch-controls.svg)
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The joystick stays at the bottom right. Pulled a little the figure walks, pulled to the edge it runs, and the ring lights up. There is no sprint button. | Unit test, browser test |
+| 2 | One wide action button at the bottom left names what is possible right now, for example «Einsteigen», «Ausleihen», «Mitfahren» or «Aussteigen». Without anything to do it is not there. No button is called «E». | Browser test on foot, beside and in a vehicle |
+| 3 | Below it are two small buttons, always at the same two places: on foot «Hüpfen» and, with Saba, «Boxen», in a vehicle «Bremsen» and «Hupe». | Browser test |
+| 4 | A second way to ride («Selber fahren», «Ansicht») takes the place of «Boxen». So there are never more than three buttons at the bottom left. | Browser test beside a bus |
+| 5 | There is no button for «Prcc». Saba still grumbles on his own, on a PC also with the key P. | Browser test |
+| 6 | One menu button at the top right opens a short list: Hotspots, sound, settings, controls, and the radio in a vehicle that has one. A tap beside the list closes it. The city goes on meanwhile. | Browser test |
+| 7 | The small map is at the top left without the logo and without «St. Gallen CH». In a vehicle the speed stands below the map. | Picture |
+| 8 | Held upright and across, no button covers the figure, another button or a text. Every button is at least 44 x 44 px with text of at least 14 px. | The test compares the areas |
+| 9 | Looking around by swiping, the large map, the phone ([FR-069](#fr-069)) and shooting by a tap ([FR-070](#proposed-fr-070)) stay as they are. On a PC nothing changes. | Existing browser tests |
+
+Talking and buying need no action button: questions of people already appear with their own answers when the player walks up to them. The look comes from `hud.css` of [FR-105](#proposed-fr-105) part B.
 
 ## Assumptions and open issues
 

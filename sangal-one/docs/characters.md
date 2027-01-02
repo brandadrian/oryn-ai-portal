@@ -40,7 +40,12 @@ Each year is its own module ([ADR 0020](adr/0020-one-module-per-year.md), [NFR-0
 | [Ueli](#ueli) | Player character | Everywhere | FR-049 |
 | [Pipo](#pipo) | Rega spotter, phone contact | Marktplatz, station, Kantonsspital | FR-052, FR-069, FR-075, FR-080 |
 | [Wurst-Trudi](#wurst-trudi) | Bratwurst seller, phone contact | Stands at station and Marktplatz | FR-068, FR-069 |
+<<<<<<< HEAD
 | [Walti](#walti) | Regular at the sausage stand | Marktplatz | FR-102 |
+=======
+| [Walti](#walti) | Regular at the sausage stand, proposed | Marktplatz | FR-102 |
+| [Köbi](#koebi) | Street musician | Bärenplatz | FR-113 |
+>>>>>>> 5236f13d7441703ecbb3256f13d2de21142d1f57
 | [The man with the «Stutz»](#the-man-with-the-stutz) | Passer-by | City centre | FR-053 |
 | [The man with the dog](#the-man-with-the-dog) | Homeless man, planned | Station, Marktplatz | FR-084 |
 | [Sales guy](#sales-guy) | Parody, phone contact | University terrace | FR-058, FR-069, FR-074 |
@@ -273,6 +278,26 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 **Never:** is the butt of a joke about his body or his appetite, orders mustard, is pushy, follows the player.
 
 **Requirements:** [FR-102](software-requirements-specification.md#fr-102). Built in `src/domain/people/hungry-guest.ts` and `src/world/people/hungry-guest.ts`, content in `src/content/2027/mustard.json`.
+
+## <a id="koebi"></a>Köbi
+
+**Role:** An invented street musician.
+
+**Looks**
+- About 70, 1.74 m, slim, short white beard.
+- Dark green felt hat, white shirt with rolled-up sleeves, dark red waistcoat, grey trousers, black shoes.
+- A red-brown Schwyzerörgeli on his knees.
+- **Recognised by:** felt hat, waistcoat, Örgeli.
+
+**Nature and behaviour**
+- Calm and friendly, never asks for money.
+
+**Triggers and reactions**
+
+| Trigger | Line |
+|---|---|
+| Player stays near | «Hock ane, füf Minute Musig tued jedem guet.» |
+| Player stays until the end of a tune | «Merci fürs Zuelose!» |
 
 ---
 

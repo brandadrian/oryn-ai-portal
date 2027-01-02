@@ -42,6 +42,7 @@ import { stadium } from './stadium';
 import { start } from './start';
 import { station } from './station';
 import { streetHouses } from './houses';
+import { streetMusicians } from './street-musicians';
 import { streetPeople } from './street-people';
 import { talk } from './talk';
 import { underpasses } from './underpasses';
@@ -59,6 +60,7 @@ export const schemas = {
   'old-town-shops': oldTownShops,
   'road-traffic': roadTraffic,
   'road-vehicles': roadVehicles,
+  'street-musicians': streetMusicians,
   'street-people': streetPeople,
   'west-lanes': oldTownHouses,
   abbey,

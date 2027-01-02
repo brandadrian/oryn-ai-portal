@@ -61,6 +61,7 @@ export interface Parts {
   wurstTrudi: typeof import('./people/mustard/wurst-trudi');
   mustard: typeof import('./people/mustard/mustard');
   campusPeople: typeof import('./people/campus-people');
+  musicians: typeof import('./people/musicians');
   camera: typeof import('./ui/camera');
   travel: typeof import('./ui/travel');
   loading: typeof import('./ui/loading');

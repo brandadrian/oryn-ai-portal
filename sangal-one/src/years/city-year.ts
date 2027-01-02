@@ -1,3 +1,4 @@
+import type { StreetMusiciansContent } from '../content/schemas/street-musicians';
 import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
@@ -99,6 +100,8 @@ export interface YearContent {
   spisergasse?: StreetHousesContent;
   people?: PeopleContent;
   streetPeople?: StreetPeopleContent;
+  /** Musicians who play in the street, with their tunes */
+  streetMusicians?: StreetMusiciansContent;
   talk?: TalkContent;
   /** Houses described by hand in the lanes west and east of the Marktgasse and around the market square */
   westLanes?: OldTownHousesContent;

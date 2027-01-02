@@ -258,7 +258,11 @@
       }
     ],
     "ticketMachine": "Billette",
-    "bins": ["Abfall", "Papier", "Alu", "PET"]
+    "bins": ["Abfall", "Papier", "Alu", "PET"],
+    "stele": {
+      "title": "Bahnhofplatz",
+      "places": ["Bahnhof", "Altstadt", "Rathaus", "Hauptpost"]
+    }
   },
   "buildings": {
     "main": "100157121",
@@ -421,7 +425,7 @@
     {
       "near": 38.9,
       "far": 46.4,
-      "middle": [40.4, 43.85],
+      "middle": [40.3, 43.85],
       "profile": [
         [-205.0, 0.19],
         [-198.9, 0.25],
@@ -472,11 +476,11 @@
         [74.0, 0.28]
       ],
       "gaps": [
-        [-159.5, -152.9],
-        [-136.4, -128.6],
-        [-47.6, -25.7],
-        [-4.6, 4.1],
-        [22.9, 33.3]
+        [-159.35, -152.9, 41.32, 43.85],
+        [-136.4, -128.75, 41.17, 43.83],
+        [-47.45, -25.7, 40.67, 43.33],
+        [-4.45, 4.1, 40.47, 43.13],
+        [22.9, 33.15, 40.4, 43.03]
       ],
       "guides": [-160.3, -127.8, -48.4, -5.4, 34.1]
     },
@@ -525,8 +529,8 @@
         [42.0, 0.25]
       ],
       "gaps": [
-        [-136.2, -128.5],
-        [-37.3, -12.3]
+        [-136.2, -128.65, 55.87, 58.53],
+        [-37.15, -12.3, 55.57, 58.23]
       ],
       "guides": [-127.7, -38.1]
     },
@@ -568,8 +572,10 @@
         [0.0, 1.01]
       ],
       "gaps": [
-        [-135.3, -127.0],
-        [-37.3, -8.8]
+        [-135.3, -127.15, 71.02, 73.68],
+        [-37.15, -27.7, 70.454, 73.214],
+        [-27.7, -18.25, 70.32, 73.08],
+        [-18.25, -8.8, 70.187, 72.947]
       ],
       "guides": [-126.2, -38.1]
     }
@@ -604,6 +610,178 @@
       "faces": 1
     }
   ],
+  "busStops": [
+    {
+      "from": -29,
+      "to": 3.6,
+      "across": -23,
+      "side": 1,
+      "letter": "A",
+      "lines": [
+        {
+          "line": "1",
+          "to": "Stephanshorn",
+          "color": "#ffdd2b"
+        },
+        {
+          "line": "3",
+          "to": "Wittenbach Bahnhof",
+          "color": "#a6ce39"
+        },
+        {
+          "line": "5",
+          "to": "Rotmonten",
+          "color": "#1d90d0"
+        }
+      ]
+    },
+    {
+      "from": 25.4,
+      "to": 52,
+      "across": -23,
+      "side": 1,
+      "letter": "B",
+      "lines": [
+        {
+          "line": "7",
+          "to": "Neudorf",
+          "color": "#00a54f"
+        },
+        {
+          "line": "8",
+          "to": "Neudorf",
+          "color": "#c69e82"
+        },
+        {
+          "line": "9",
+          "to": "Neudorf",
+          "color": "#f68b29"
+        }
+      ]
+    },
+    {
+      "from": -19,
+      "to": 2.6,
+      "across": -37.6,
+      "side": -1,
+      "letter": "C",
+      "lines": [
+        {
+          "line": "1",
+          "to": "Winkeln",
+          "color": "#ffdd2b"
+        },
+        {
+          "line": "2",
+          "to": "Wolfganghof",
+          "color": "#ef59a1"
+        },
+        {
+          "line": "5",
+          "to": "Riethüsli",
+          "color": "#1d90d0"
+        }
+      ]
+    },
+    {
+      "from": 27,
+      "to": 53,
+      "across": -38.4,
+      "side": -1,
+      "letter": "D",
+      "lines": [
+        {
+          "line": "120",
+          "to": "Heiden Post",
+          "color": "#ffcc00"
+        },
+        {
+          "line": "200",
+          "to": "Arbon Bahnhof",
+          "color": "#ffcc00"
+        },
+        {
+          "line": "210",
+          "to": "Arbon Bahnhof",
+          "color": "#ffcc00"
+        }
+      ]
+    }
+  ],
+  "squareThings": [
+    {
+      "kind": "lamp",
+      "at": [10, -49]
+    },
+    {
+      "kind": "bench",
+      "at": [12.2, -49]
+    },
+    {
+      "kind": "lamp",
+      "at": [20, -50]
+    },
+    {
+      "kind": "bench",
+      "at": [22.2, -50]
+    },
+    {
+      "kind": "lamp",
+      "at": [30, -51]
+    },
+    {
+      "kind": "bench",
+      "at": [32.2, -51]
+    },
+    {
+      "kind": "lamp",
+      "at": [36, -51]
+    },
+    {
+      "kind": "bench",
+      "at": [38.2, -51]
+    },
+    {
+      "kind": "lamp",
+      "at": [46, -50]
+    },
+    {
+      "kind": "bench",
+      "at": [48.2, -50]
+    },
+    {
+      "kind": "lamp",
+      "at": [24, -58]
+    },
+    {
+      "kind": "bench",
+      "at": [26.2, -58]
+    },
+    {
+      "kind": "lamp",
+      "at": [34, -60]
+    },
+    {
+      "kind": "bench",
+      "at": [36.2, -60]
+    },
+    {
+      "kind": "litter",
+      "at": [8, -47.5]
+    },
+    {
+      "kind": "litter",
+      "at": [28.5, -49.5]
+    },
+    {
+      "kind": "litter",
+      "at": [43, -49]
+    },
+    {
+      "kind": "stele",
+      "at": [6.5, -45.5]
+    }
+  ],
   "trains": [
     {
       "from": -172,
@@ -612,14 +790,41 @@
       "width": 2.8,
       "height": 4.55,
       "cars": [
-        { "look": "train-dosto-head", "length": 25.1, "isTurned": true },
-        { "look": "train-dosto-mid", "length": 25.06, "hasPantograph": true },
-        { "look": "train-dosto-mid", "length": 25.06 },
-        { "look": "train-dosto-mid", "length": 25.06 },
-        { "look": "train-dosto-mid", "length": 25.06 },
-        { "look": "train-dosto-mid", "length": 25.06 },
-        { "look": "train-dosto-mid", "length": 25.06, "hasPantograph": true },
-        { "look": "train-dosto-head", "length": 25.1 }
+        {
+          "look": "train-dosto-head",
+          "length": 25.1,
+          "isTurned": true
+        },
+        {
+          "look": "train-dosto-mid",
+          "length": 25.06,
+          "hasPantograph": true
+        },
+        {
+          "look": "train-dosto-mid",
+          "length": 25.06
+        },
+        {
+          "look": "train-dosto-mid",
+          "length": 25.06
+        },
+        {
+          "look": "train-dosto-mid",
+          "length": 25.06
+        },
+        {
+          "look": "train-dosto-mid",
+          "length": 25.06
+        },
+        {
+          "look": "train-dosto-mid",
+          "length": 25.06,
+          "hasPantograph": true
+        },
+        {
+          "look": "train-dosto-head",
+          "length": 25.1
+        }
       ]
     },
     {
@@ -629,14 +834,41 @@
       "width": 2.82,
       "height": 4.05,
       "cars": [
-        { "look": "train-traverso-head", "length": 19.9, "isTurned": true },
-        { "look": "train-traverso-mid", "length": 18.4, "hasPantograph": true },
-        { "look": "train-traverso-mid", "length": 18.4 },
-        { "look": "train-traverso-mid", "length": 18.4 },
-        { "look": "train-traverso-mid", "length": 18.4 },
-        { "look": "train-traverso-mid", "length": 18.4 },
-        { "look": "train-traverso-mid", "length": 18.4, "hasPantograph": true },
-        { "look": "train-traverso-head", "length": 19.9 }
+        {
+          "look": "train-traverso-head",
+          "length": 19.9,
+          "isTurned": true
+        },
+        {
+          "look": "train-traverso-mid",
+          "length": 18.4,
+          "hasPantograph": true
+        },
+        {
+          "look": "train-traverso-mid",
+          "length": 18.4
+        },
+        {
+          "look": "train-traverso-mid",
+          "length": 18.4
+        },
+        {
+          "look": "train-traverso-mid",
+          "length": 18.4
+        },
+        {
+          "look": "train-traverso-mid",
+          "length": 18.4
+        },
+        {
+          "look": "train-traverso-mid",
+          "length": 18.4,
+          "hasPantograph": true
+        },
+        {
+          "look": "train-traverso-head",
+          "length": 19.9
+        }
       ]
     },
     {
@@ -646,16 +878,40 @@
       "width": 3.0,
       "height": 3.8,
       "cars": [
-        { "look": "train-gtw-head", "length": 17.45, "isTurned": true },
-        { "look": "train-gtw-mid", "length": 15.05 },
-        { "look": "train-gtw-drive", "length": 4.5, "hasPantograph": true },
-        { "look": "train-gtw-head", "length": 17.45 }
+        {
+          "look": "train-gtw-head",
+          "length": 17.45,
+          "isTurned": true
+        },
+        {
+          "look": "train-gtw-mid",
+          "length": 15.05
+        },
+        {
+          "look": "train-gtw-drive",
+          "length": 4.5,
+          "hasPantograph": true
+        },
+        {
+          "look": "train-gtw-head",
+          "length": 17.45
+        }
       ]
     }
   ],
   "buses": [
-    { "from": -24.35, "across": -28.7, "line": "5", "destination": "Rotmonten" },
-    { "from": 28.65, "across": -28.7, "line": "6", "destination": "Heiligkreuz" }
+    {
+      "from": -24.35,
+      "across": -28.7,
+      "line": "5",
+      "destination": "Rotmonten"
+    },
+    {
+      "from": 28.65,
+      "across": -28.7,
+      "line": "6",
+      "destination": "Heiligkreuz"
+    }
   ],
   "tiles": {
     "-1,2": {
@@ -2262,7 +2518,7 @@
     },
     {
       "kind": "sector",
-      "at": [-2, 42.1],
+      "at": [6, 42.1],
       "letter": "E"
     },
     {

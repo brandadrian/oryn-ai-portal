@@ -7,6 +7,8 @@ import { PICTURE_M, type Site } from './site';
 const STEP_HEIGHT_M = 0.165;
 /** Length of the level floor in front of the lowest step */
 const LANDING_M = 0.9;
+const EDGE_MARK = 0xe9e6dd;
+const ROUGH_STRIP = 0x6c675e;
 const YELLOW_MARK = 0xf0ce3c;
 const DARK_RUBBER = 0x1f2224;
 
@@ -61,7 +63,9 @@ function drawSteps(site: Site, way: Way, across: Range, isEscalator: boolean): v
     const stone = isUnderRoof(way, start) ? 0xaeaaa1 : 0xc2bdb2;
     addFlat(start, (step + 1) * depth, top, isEscalator ? 0x565b5e : stone);
     if (isEscalator) continue;
-    addFlat(start, start + 0.05, top + 0.006, 0x857f74);
+    // Light strip on every edge, with a rough dark one behind it
+    addFlat(start, start + 0.035, top + 0.006, EDGE_MARK);
+    addFlat(start + 0.05, start + 0.09, top + 0.006, ROUGH_STRIP);
     if (step === 0 || step === count - 1) addFlat(start, start + 0.12, top + 0.01, YELLOW_MARK);
   }
   const landing = crossingFace(frame, [-LANDING_M, 0], across, [startHeight + 0.004, startHeight + 0.004]);

@@ -112,7 +112,7 @@ const paintFrostedGlass = (): Texture =>
 
 const paintRoofGlass = (random: Random): Texture =>
   paintTexture(128, 128, (context, fill) => {
-    fill(0, 0, 128, 128, '#dbe3e1');
+    fill(0, 0, 128, 128, '#dbe7e0');
     addGrain(context, 8, random);
     fill(0, 0, 8, 128, '#b3bbbb');
     fill(64, 0, 4, 128, '#c3caca');
@@ -177,6 +177,9 @@ export function createGlassMaterials(random: Random): GlassMaterials {
     depthWrite: false,
   });
   const roofGlass = createSurface(paintRoofGlass(random));
+  // Milky glass lets the daylight through, seen from below too
+  roofGlass.emissive.set(0xcfe0d4);
+  roofGlass.emissiveIntensity = 0.25;
   const hallRoof = createSurface(paintHallRoof(random));
   return {
     darkPodium,

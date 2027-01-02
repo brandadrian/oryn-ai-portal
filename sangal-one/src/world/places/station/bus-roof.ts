@@ -1,46 +1,61 @@
 import type { Position } from '../../../shared/geometry';
+import type { StationContent } from '../../../content/schemas/station';
+import { signPart } from './platform-pictures';
+import { pictureFace } from './platform-slab-view';
 import type { StationLook } from './station-look';
 import type { StationSite } from './station-site';
 
-/** A bus roof along the tracks: from, to, across, and the side of the waiting people */
-export interface BusRoofLine {
-  from: number;
-  to: number;
-  across: number;
-  side?: number;
-}
+type BusStop = StationContent['busStops'][number];
 
 const HALF_WIDTH_M = 2.7;
-const BENCH = 0x8d6840;
+const BAY_M = 4;
+/** Pillars stand on the side of the waiting people */
+const PILLARS_M = 1.1;
+const RIBS_PER_BAY = 3;
+const FASCIA_M = 0.2;
+const WOOD = 0x8d6840;
+const PILLAR = 0xb9c0be;
+const WHITE_STEEL = 0xe3e7e4;
+const IRON = 0x4a5054;
+const DARK = 0x22282b;
+const BLUE = 0x1b4fa0;
+const KERB = 0xcfcabe;
+const DISPLAY = { width: 1.5, height: 0.85, below: 0.85 };
 
+/** Four metres of a roof */
 interface Bay {
   site: StationSite;
   look: StationLook;
-  line: Required<BusRoofLine>;
+  stop: BusStop;
+  /** Number of the stop in the content */
+  number: number;
   ground: number;
-  at: (along: number, share: number, lift: number) => Position;
+  start: number;
+  end: number;
+  /** On the roof: along the tracks, from -1 to 1 across it, and up */
+  at: (along: number, share: number, up: number) => Position;
 }
 
-function drawShelter({ site, look, line, ground }: Bay, middle: number): void {
-  const { across, side } = line;
-  const start = site.grid.spot(middle + 1, across + side * 1.1);
-  const end = site.grid.spot(middle + 5, across + side * 1.1);
-  site.quad(look.materials.clearGlass, [
-    [start[0], ground + 0.3, start[1]],
-    [end[0], ground + 0.3, end[1]],
-    [end[0], ground + 2.5, end[1]],
-    [start[0], ground + 2.5, start[1]],
-  ]);
-  site.box([middle + 3, across + side * 0.65, 0.48], [2.6, 0.08, 0.5], BENCH);
-  for (const leg of [-1, 1])
-    site.box([middle + 3 + leg, across + side * 0.65, 0.23], [0.1, 0.45, 0.4], 0x6d7477);
+/** Glass pane behind a bench of slats */
+function drawShelter({ site, look, stop, ground, start, end }: Bay): void {
+  const { across, side } = stop;
+  const at = (along: number, y: number): Position =>
+    site.grid.position(along, across + side * PILLARS_M, ground + y);
+  const [from, to] = [start + 0.3, end - 0.3];
+  site.quad(look.materials.clearGlass, [at(from, 0.25), at(to, 0.25), at(to, 2.5), at(from, 2.5)]);
+  for (const y of [0.22, 2.52]) site.rod(at(from, y), at(to, y), 0.06, PILLAR);
+  const middle = (start + end) / 2;
+  site.later(() => {
+    for (const out of [0.35, 0.49, 0.63, 0.77])
+      site.box([middle, across + side * out, 0.48], [3, 0.05, 0.11], WOOD);
+    for (const aside of [-1.2, 0, 1.2])
+      site.box([middle + aside, across + side * 0.56, 0.23], [0.07, 0.46, 0.5], IRON);
+  });
 }
 
-function drawDisplayAndPoster({ site, look, line, ground }: Bay, middle: number, index: number): void {
-  const { across, side } = line;
-  site.box([middle, across - side * 0.2, 3.3], [0.14, 0.42, 1.5], 0x22282b);
-  for (const face of [-1, 1])
-    site.box([middle + face * 0.08, across - side * 0.2, 3.3], [0.02, 0.26, 1.3], 0xffa02e);
+function drawPoster({ site, look, stop, ground, start, end }: Bay, index: number): void {
+  const { across, side } = stop;
+  const middle = (start + end) / 2 - 0.9;
   site.box([middle + 0.9, across + side * 1.1, 1.35], [1.25, 2, 0.14], 0x3b4347);
   for (const face of [-1, 1]) {
     const at = (along: number, y: number): Position => {
@@ -61,62 +76,102 @@ function drawDisplayAndPoster({ site, look, line, ground }: Bay, middle: number,
   }
 }
 
-function drawFurniture(bay: Bay, [start, end, index]: [number, number, number]): void {
-  const { site, line } = bay;
-  const middle = (start + end) / 2 - 1;
-  site.box([middle, line.across + line.side * 1.1, 2], [0.26, 4.1, 0.55], 0xaab1b3);
-  const [x, z] = site.grid.spot(middle, line.across + line.side * 1.1);
-  site.addObstacle(x, z, 0.5);
-  if (index % 4 === 2) drawShelter(bay, middle);
-  else drawDisplayAndPoster(bay, middle, index);
-}
-
-function drawSegment(bay: Bay, [start, end, index, count]: [number, number, number, number]): void {
-  const { site, look, at } = bay;
-  const { roofGlass, flatGrey } = look.materials;
-  site.quad(roofGlass, [at(start, -1, 0), at(end, -1, 0), at(end, 1, 0), at(start, 1, 0)], 2, 1);
-  site.quad(
-    roofGlass,
-    [at(start, -0.96, -0.3), at(end, -0.96, -0.3), at(end, 0.96, -0.3), at(start, 0.96, -0.3)],
-    2,
-    1,
+/** Dark display under the roof and the letter of the stop, both read along the street */
+function drawDisplay({ site, look, stop, number, start, at }: Bay): void {
+  const { platformSigns } = look.materials;
+  const { turn } = site.grid;
+  const along = start + 0.8;
+  const [displayAt, letterAt] = [0, stop.side * 0.75];
+  const facing = (
+    share: number,
+    size: readonly [number, number],
+    picture: readonly [number, number, number, number],
+  ) => {
+    const [half, tall] = [size[0] / 2 / HALF_WIDTH_M, size[1] / 2];
+    for (const face of [-1, 1]) {
+      const corner = (out: number, up: number): Position => {
+        const [x, , z] = at(along + face * 0.065, share + face * out * half, 0);
+        return [x, at(along, share, up * tall - DISPLAY.below)[1], z];
+      };
+      pictureFace(site, platformSigns, [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], picture);
+    }
+  };
+  site.part(
+    'stBox',
+    at(along, displayAt, -DISPLAY.below),
+    [0.12, DISPLAY.height + 0.06, DISPLAY.width + 0.06],
+    turn,
+    DARK,
   );
-  for (const share of [-1, 1])
-    site.quad(flatGrey, [
-      at(start, share, -0.32),
-      at(end, share, -0.32),
-      at(end, share, 0.04),
-      at(start, share, 0.04),
-    ]);
-  if (index === 0)
-    site.quad(flatGrey, [at(start, -1, -0.32), at(start, 1, -0.32), at(start, 1, 0.04), at(start, -1, 0.04)]);
-  if (index === count - 1)
-    site.quad(flatGrey, [at(end, -1, -0.32), at(end, 1, -0.32), at(end, 1, 0.04), at(end, -1, 0.04)]);
-  if (index % 2 === 0) drawFurniture(bay, [start, end, index]);
+  site.part('stBox', at(along, letterAt, -DISPLAY.below), [0.1, 0.56, 0.56], turn, BLUE);
+  site.later(() => {
+    facing(displayAt, [DISPLAY.width, DISPLAY.height], signPart.display(number));
+    facing(letterAt, [0.5, 0.5], signPart.sector(stop.letter));
+    for (const share of [-0.2, 0.2, letterAt])
+      site.rod(at(along, share, -0.1), at(along, share, 0.45 - DISPLAY.below), 0.04, IRON);
+  });
 }
 
-/** Glass roof of a bus stop, rising towards one end, with masts, shelters, displays and the kerb */
-export function drawBusRoof(
-  site: StationSite,
-  look: StationLook,
-  { from, to, across, side = 1 }: BusRoofLine,
-): void {
+function drawPillar({ site, stop, ground, start, at }: Bay): void {
+  const { across, side } = stop;
+  const height = at(start, (side * PILLARS_M) / HALF_WIDTH_M, -0.12)[1] - ground;
+  site.box([start, across + side * PILLARS_M, height / 2], [0.46, height, 0.26], PILLAR);
+  site.box([start, across + side * PILLARS_M, 0.06], [0.6, 0.12, 0.4], IRON);
+  const [x, z] = site.grid.spot(start, across + side * PILLARS_M);
+  site.addObstacle(x, z, 0.4);
+}
+
+/** Milky glass on white ribs, with a slim frame around it */
+function drawRoof({ site, look, stop, start, end, at }: Bay): void {
+  const { roofGlass, flatGrey } = look.materials;
+  const frame = (from: Position, to: Position): void => {
+    const low = ([x, y, z]: Position): Position => [x, y - FASCIA_M, z];
+    site.quad(flatGrey, [low(from), low(to), to, from]);
+  };
+  site.quad(roofGlass, [at(start, -1, 0), at(end, -1, 0), at(end, 1, 0), at(start, 1, 0)], 3, 1);
+  for (const share of [-1, 1]) frame(at(start, share, 0.03), at(end, share, 0.03));
+  if (start === stop.from) frame(at(start, -1, 0.03), at(start, 1, 0.03));
+  if (Math.abs(end - stop.to) < 0.01) frame(at(end, -1, 0.03), at(end, 1, 0.03));
+  const beam = (stop.side * PILLARS_M) / HALF_WIDTH_M;
+  site.rod(at(start, beam, -0.2), at(end, beam, -0.2), 0.22, WHITE_STEEL);
+  site.later(() => {
+    for (let rib = 0; rib < RIBS_PER_BAY; rib++) {
+      const along = start + ((end - start) * rib) / RIBS_PER_BAY;
+      site.rod(at(along, -0.98, -0.08), at(along, 0.98, -0.08), 0.11, WHITE_STEEL);
+    }
+  });
+}
+
+function drawBay(bay: Bay, index: number, count: number): void {
+  drawRoof(bay);
+  if (index > 0) drawPillar(bay);
+  if (index === 1 || index === count - 2) drawDisplay(bay);
+  if (index === 0 || index === count - 1) return;
+  if (index % 3 === 2) drawPoster(bay, index);
+  else drawShelter(bay);
+}
+
+/** Glass roof of a bus stop, rising towards one end, with pillars, benches, displays and the kerb */
+export function drawBusStop(site: StationSite, look: StationLook, stop: BusStop, number: number): void {
+  const { from, to, across, side } = stop;
   const rise = (along: number): number =>
     4.15 + 0.9 * Math.pow(Math.max(0, ((along - from) / (to - from)) * 2 - 1), 2);
-  const count = Math.round((to - from) / 4);
+  const count = Math.round((to - from) / BAY_M);
   for (let i = 0; i < count; i++) {
     const start = from + (i * (to - from)) / count;
     const end = from + ((i + 1) * (to - from)) / count;
     const [x, z] = site.grid.spot((start + end) / 2, across);
     if (!site.isMine(x, z)) continue;
     const ground = site.groundAt(x, z);
-    const at = (along: number, share: number, lift: number): Position => {
-      const [pointX, pointZ] = site.grid.spot(along, across + share * HALF_WIDTH_M);
-      return [pointX, ground + rise(along) + share * side * 0.3 + lift, pointZ];
-    };
-    drawSegment({ site, look, line: { from, to, across, side }, ground, at }, [start, end, i, count]);
+    const at = (along: number, share: number, up: number): Position =>
+      site.grid.position(
+        along,
+        across + share * HALF_WIDTH_M,
+        ground + rise(along) + share * side * 0.3 + up,
+      );
+    drawBay({ site, look, stop, number, ground, start, end, at }, i, count);
   }
   // Kerb of light concrete
   for (let along = from - 3; along < to + 3; along += 4)
-    for (const edge of [-1, 1]) site.box([along + 2, across + edge * 3.9, 0.06], [4, 0.2, 0.35], 0xcfcabe);
+    for (const edge of [-1, 1]) site.box([along + 2, across + edge * 3.9, 0.06], [4, 0.2, 0.35], KERB);
 }

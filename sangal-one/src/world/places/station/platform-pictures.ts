@@ -7,6 +7,9 @@ import { createSurface } from '../../rendering/materials';
 import { paintPosterInto } from './sign-pictures';
 
 type Labels = StationContent['labels'];
+type BusStop = StationContent['busStops'][number];
+/** What is written on the signs */
+export type SignTexts = Pick<StationContent, 'labels' | 'busStops'>;
 
 /** Part of a picture: left, bottom, right, top, from 0 to 1 */
 export type PicturePart = readonly [left: number, bottom: number, right: number, top: number];
@@ -150,6 +153,9 @@ const CELL_PX = 80;
 const MACHINE_PX = { width: 176, height: 320 };
 const BIN_PX = { left: 192, size: 72 };
 const POSTER_PX = { left: 192, top: 90, scale: 0.625 };
+/** Two times two displays of the bus stops, in the order of the content */
+const DISPLAY_PX = { left: 192, top: 250, width: 160, height: 91 };
+const STELE_PX = { top: 320, width: 176, height: 112 };
 const BIN_COLORS = ['#3b4145', '#2c62b8', '#8a8f93', '#d9a521'];
 
 const partOf = (left: number, top: number, width: number, height: number): PicturePart => [
@@ -159,12 +165,19 @@ const partOf = (left: number, top: number, width: number, height: number): Pictu
   1 - top / SIGNS_PX,
 ];
 
+const displayAt = (number: number): [left: number, top: number] => [
+  DISPLAY_PX.left + (number % 2) * DISPLAY_PX.width,
+  DISPLAY_PX.top + Math.floor(number / 2) * DISPLAY_PX.height,
+];
+
 /** Where each sign is in the picture of the signs */
 export const signPart = {
   sector: (letter: string): PicturePart =>
     partOf(Math.max(0, LETTERS.indexOf(letter)) * CELL_PX, SIGNS_PX - CELL_PX, CELL_PX, CELL_PX),
   machine: partOf(0, 0, MACHINE_PX.width, MACHINE_PX.height),
   poster: partOf(POSTER_PX.left, POSTER_PX.top, 512 * POSTER_PX.scale, 256 * POSTER_PX.scale),
+  display: (number: number): PicturePart => partOf(...displayAt(number), DISPLAY_PX.width, DISPLAY_PX.height),
+  stele: partOf(0, STELE_PX.top, STELE_PX.width, STELE_PX.height),
   bin: (number: number): PicturePart =>
     partOf(BIN_PX.left + number * BIN_PX.size, 0, BIN_PX.size, BIN_PX.size),
 };
@@ -194,7 +207,41 @@ function paintMachine(context: Context, fill: Fill, word: string): void {
   fill(0, height - 18, width, 18, '#6d7276');
 }
 
-const paintSigns = (labels: Labels): Texture =>
+/** Display of a bus stop: number of the line in its colour and where it goes */
+function paintDisplay(context: Context, fill: Fill, { lines }: BusStop, number: number): void {
+  const [left, top] = displayAt(number);
+  fill(left, top, DISPLAY_PX.width, DISPLAY_PX.height, '#14181b');
+  context.font = 'bold 15px Arial';
+  lines.forEach(({ line, to, color }, row) => {
+    const y = top + 7 + row * 27;
+    fill(left + 6, y, 32, 21, color);
+    context.fillStyle = '#fff';
+    context.textAlign = 'center';
+    context.strokeStyle = '#000';
+    context.lineWidth = 2.5;
+    context.strokeText(line, left + 22, y + 16, 28);
+    context.fillText(line, left + 22, y + 16, 28);
+    context.textAlign = 'left';
+    context.fillStyle = '#ffb33c';
+    context.fillText(to, left + 44, y + 16, 112);
+  });
+}
+
+function paintStele(context: Context, fill: Fill, { title, places }: Labels['stele']): void {
+  const { top, width, height } = STELE_PX;
+  fill(0, top, width, height, '#3a2325');
+  fill(0, top + 27, width, 2, '#e8e2d8');
+  context.fillStyle = '#fff';
+  context.textAlign = 'left';
+  context.font = 'bold 20px Arial';
+  context.fillText(title, 10, top + 21, width - 20);
+  context.font = '16px Arial';
+  places.forEach((place, row) => {
+    context.fillText(place, 10, top + 47 + row * 19, width - 20);
+  });
+}
+
+const paintSigns = ({ labels, busStops }: SignTexts): Texture =>
   paintTexture(SIGNS_PX, SIGNS_PX, (context, fill) => {
     fill(0, 0, SIGNS_PX, SIGNS_PX, '#1b4fa0');
     paintMachine(context, fill, labels.ticketMachine);
@@ -207,6 +254,11 @@ const paintSigns = (labels: Labels): Texture =>
       context.font = 'bold 17px Arial';
       context.fillText(word, left + BIN_PX.size / 2, 20, BIN_PX.size - 8);
     });
+    busStops.forEach((stop, number) => {
+      paintDisplay(context, fill, stop, number);
+    });
+    paintStele(context, fill, labels.stele);
+    context.textAlign = 'center';
     context.fillStyle = '#fff';
     context.font = 'bold 62px Arial';
     for (let i = 0; i < LETTERS.length; i++)
@@ -235,8 +287,8 @@ export interface PlatformMaterials {
 }
 
 /** With random numbers of their own, so that the rest of the city looks as before */
-export const createPlatformMaterials = (labels: Labels): PlatformMaterials => ({
+export const createPlatformMaterials = (texts: SignTexts): PlatformMaterials => ({
   platformGround: createSurface(paintGround(createRandomFor(SEED.ground))),
-  platformSigns: createSurface(paintSigns(labels)),
+  platformSigns: createSurface(paintSigns(texts)),
   roofBoards: createSurface(paintBoards(createRandomFor(SEED.boards))),
 });

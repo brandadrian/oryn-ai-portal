@@ -37,7 +37,7 @@ Decided on the way, open to change:
 
 | Spec | Package | Status |
 |---|---|---|
-| FR-130 1 | Platforms 2/3, 4/5 and 6/7 raised, with two edges, white ribs and guide lines. The middle stays open at the seven stairs and ramps. Content `islands` (`platform-island.ts`, `platform-slab-view.ts`) | Built |
+| FR-130 1 | Platforms 2/3, 4/5 and 6/7 raised, with two edges, white ribs and guide lines. The middle stays open at the nine stairs and ramps. Content `islands` (`platform-island.ts`, `platform-slab-view.ts`) | Built |
 | FR-130 2 | Roofs of 4/5 and 6/7 like the roof of platform 1, one drawing for all (`platform-roof.ts`, `platform-roofs.ts`) | Built |
 | FR-130 3 | Hall: glass lantern on the ridge, ceiling of boards, lattice in the arches (`train-hall.ts`) | Built |
 | FR-130 4 | Ballast, sleepers and rails that follow the ground (`track-bed.ts`), lattice masts (`lattice-mast.ts`), insulators (`overhead.ts`), seven signals as content `signals` (`signals.ts`) | Built |
@@ -62,9 +62,32 @@ Decided on the way, open to change:
 | FR-130 1 to 6 | Picture in the game | Not tested yet |
 | FR-130 12 | `tools/test.sh speed` and `memory` at the station. In the separate picture the drawn objects grew from 41 to 44 over all tiles | Not tested yet |
 
+## Stage 3: underpasses and Bahnhofplatz
+
+| Spec | Package | Status |
+|---|---|---|
+| FR-130 7 | Railings with bars around the stairs to the platforms, handrails with holders, a light strip on every step, tiles on the walls (`parapets.ts`, `ways.ts`, `stairs.ts`, `materials.ts` of the underpass). The signs and lamps existed already | Built |
+| FR-130 1, 7 | Stairs and ramps end at the height of the raised platforms. The platform closes up to the railing on both sides (content `gaps`, `top`, `edgeHeight`) | Built |
+| FR-130 8 | Bus stops: milky glass on white ribs, steel pillars, glass screens, benches, displays with real lines and a letter for each stop. Content `busStops` (`bus-roof.ts`) | Built |
+| FR-130 8 | Benches, bins, slim lamps, info stele and pits around the trees. Content `squareThings` (`square-things.ts`, `thing-place.ts`) | Built |
+
+Decided on the way, open to change:
+
+- No new pictures, because a phone has no memory left: displays and stele use free space in the picture of the platform signs. The shapes need 0.7 MB more, which the smaller signs of stage 2 cover.
+- The displays show lines and destinations of [buses.json](../../src/content/2027/buses.json) without times, because times belong to FR-105. Which lines stop where and the letters A to D are assumed.
+- The market stall at the entrance is left to the chestnut stand of FR-137, which has its place there.
+- The slab joints and kerbs of the square existed already and stay.
+
+| Test | How | Result |
+|---|---|---|
+| FR-130 7, 11 | `station-square.test.ts`: all nine ways end at the height of their platform, no gap beside the railings, no post in the stairs | Passed |
+| FR-130 8, 13 | `station-square.test.ts`: the lines exist with their colours, signs do not cover each other, things keep apart | Passed |
+| FR-130 7, 8 | Separate picture of the station with its underpasses, before and after | Looked at |
+| FR-130 7, 8 | Picture in the game, walk from the square to platform 1 | Not tested yet |
+| FR-130 12 | `tools/test.sh speed` and `memory`. In the separate picture the drawn objects grew from 50 to 51 | Not tested yet |
+
 ## Next stages
 
 | Stage | Parts of FR-130 | Status |
 |---|---|---|
-| 3 | Underpass and stairs with railings (7), Bahnhofplatz (8) | Planned |
 | 4 | Station building and Hauptpost (9), Rathaus and glass cube (10) | Planned |

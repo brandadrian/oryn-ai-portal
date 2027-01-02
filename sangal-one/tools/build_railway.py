@@ -1,4 +1,4 @@
-# Erzeugt src/legacy/traffic/railway-data.js: Mittellinien beider Gleise der Appenzeller Bahn mit Höhe, Art und Haltestellen.
+# Erzeugt src/app/parts/traffic/railway-data.js: Mittellinien beider Gleise der Appenzeller Bahn mit Höhe, Art und Haltestellen.
 # Quelle: OpenStreetMap (rail-2027.txt, Wege der Relationen S20 bis S22). Aufruf: python build_railway.py
 from common import *
 WAY={}
@@ -115,4 +115,4 @@ if __name__=='__main__':
         out.append('['+','.join(map(str,P[0]))+','+','.join(str(v) for r in D for v in r)+']');out.append(json.dumps(runs).replace(' ',''))
     js='// SANGAL ONE · Appenzeller Bahn: Gleis und Haltestellen, erzeugt von tools/build_railway.py aus OpenStreetMap (nicht von Hand ändern)\n// Je Richtung [x, z, y des ersten Punktes, danach Schritte] in Zentimetern; Arten ab Punkt: 0 Strasse, 1 eigenes Trassee, 2 Brücke, 3 Tunnel\n'
     js+='const RAIL_DATA={trogen:'+out[0]+',trogenKind:'+out[1]+',\nappenzell:'+out[2]+',appenzellKind:'+out[3]+',\n// Name, x, z der Zugmitte, Perron zwischen den Gleisen oder aussen, Art\nstops:'+json.dumps([[n,*c,o,t] for n,c,o,t in STOPS],ensure_ascii=False).replace(' ','').replace('St.Gallen','St. Gallen')+',\n// Übergänge von Strassen und Wegen auf dem eigenen Trassee\ncrossings:'+json.dumps(cross).replace(' ','')+'}\n'
-    open(W+'/src/legacy/traffic/railway-data.js','w').write(js);print(len(js),'Bytes')
+    open(W+'/src/app/parts/traffic/railway-data.js','w').write(js);print(len(js),'Bytes')

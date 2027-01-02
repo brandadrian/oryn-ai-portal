@@ -9,7 +9,7 @@ const layers = {
 };
 module.exports = {
   forbidden: [
-    { name: 'no-circular', severity: 'error', from: { pathNot: '^src/legacy/' }, to: { circular: true } },
+    { name: 'no-circular', severity: 'error', from: { pathNot: '^src/app/parts/' }, to: { circular: true } },
     ...Object.entries(layers).map(([layer, allowed]) => ({
       name: `${layer}-only-uses-allowed-folders`,
       severity: 'error',

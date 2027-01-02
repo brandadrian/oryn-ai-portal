@@ -45,7 +45,7 @@ import marketSquare from '../../content/2027/market-square.json';
 import underpasses from '../../content/2027/underpasses.json';
 import voices from '../../content/2027/voices.json';
 import waters from '../../content/2027/waters.json';
-import { setupAll } from '../../legacy/setup-all.js';
+import { setupAll } from '../../app/parts/setup-all';
 import type { CityYear, YearContent } from '../city-year';
 
 export const year: CityYear = {

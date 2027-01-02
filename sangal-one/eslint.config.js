@@ -28,7 +28,7 @@ export default tseslint.config(
   },
   {
     // Former scripts. They move to TypeScript folder by folder (docs/plan/plan-005-code-structure.md)
-    files: ['src/legacy/**/*.js', 'src/*.js'],
+    files: ['src/app/parts/**/*.js', 'src/*.js'],
     languageOptions: { globals: globals.browser },
     rules: {
       'no-unused-vars': 'off',

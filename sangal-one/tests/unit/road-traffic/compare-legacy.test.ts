@@ -11,8 +11,8 @@ import * as env from './environment';
 
 const PRINTS = 'tests/unit/road-traffic/prints.json';
 
-vi.mock('../../../src/legacy/core/state.js', async () => ({ game: (await import('./environment')).game }));
-vi.mock('../../../src/legacy/core/renderer.js', async () => {
+vi.mock('../../../src/app/parts/core/state', async () => ({ game: (await import('./environment')).game }));
+vi.mock('../../../src/app/parts/core/renderer', async () => {
   const e = await import('./environment');
   const Three = await import('three');
   return {
@@ -34,7 +34,7 @@ vi.mock('../../../src/legacy/core/renderer.js', async () => {
     },
   };
 });
-vi.mock('../../../src/legacy/people/people.js', async () => {
+vi.mock('../../../src/app/parts/people/people', async () => {
   const Three = await import('three');
   const hero = { group: new Three.Group(), limbs: [] };
   const people = Array.from({ length: 12 }, (_, i) => ({
@@ -49,7 +49,7 @@ vi.mock('../../../src/legacy/people/people.js', async () => {
   }));
   return { car: new Three.Group(), shadow: () => 0, people, hero, blob: new Three.MeshBasicMaterial() };
 });
-vi.mock('../../../src/legacy/traffic/bus-rides.js', () => ({
+vi.mock('../../../src/app/parts/traffic/bus-rides', () => ({
   fitBus: () => 0,
   foldBellows: () => 0,
   pullTails: () => 0,
@@ -58,7 +58,7 @@ vi.mock('../../../src/legacy/traffic/bus-rides.js', () => ({
   followLine: (_ve: unknown, o: unknown[]) => o[0],
   busLines: [],
 }));
-vi.mock('../../../src/legacy/city/decks.js', async () => {
+vi.mock('../../../src/app/parts/city/decks', async () => {
   const e = await import('./environment');
   return {
     sameHeight: () => true,
@@ -72,24 +72,24 @@ vi.mock('../../../src/legacy/city/decks.js', async () => {
     stripHeight: () => null,
   };
 });
-vi.mock('../../../src/legacy/city/districts.js', () => import('./environment'));
-vi.mock('../../../src/legacy/people/player.js', async () => {
+vi.mock('../../../src/app/parts/city/districts', () => import('./environment'));
+vi.mock('../../../src/app/parts/people/player', async () => {
   const e = await import('./environment');
   return { hit: e.isBlocked, solid: e.isBlocked, MONUMENTS: [[-40, -80, 1.5]] };
 });
-vi.mock('../../../src/legacy/city/trees.js', () => ({
+vi.mock('../../../src/app/parts/city/trees', () => ({
   collisions: [
     [-50, -70, 0.4],
     [-66, -52, 0.3],
     [20, 30, 0.5],
   ],
 }));
-vi.mock('../../../src/legacy/city/terrain.js', async () => ({
+vi.mock('../../../src/app/parts/city/terrain', async () => ({
   footprint: (await import('./environment')).isBlocked,
 }));
-vi.mock('../../../src/legacy/ui/input.js', async () => ({ key: (await import('./environment')).key }));
-vi.mock('../../../src/legacy/people/reactions.js', () => ({ clearPeople: () => true, honk: () => 0 }));
-vi.mock('../../../src/legacy/audio/sound.js', () => ({
+vi.mock('../../../src/app/parts/ui/input', async () => ({ key: (await import('./environment')).key }));
+vi.mock('../../../src/app/parts/people/reactions', () => ({ clearPeople: () => true, honk: () => 0 }));
+vi.mock('../../../src/app/parts/audio/sound', () => ({
   sfxBump: () => 0,
   sfxDoor: () => 0,
   audio: null,
@@ -100,7 +100,7 @@ vi.mock('../../../src/legacy/audio/sound.js', () => ({
   sfxBus: null,
   tone: () => 0,
 }));
-vi.mock('../../../src/legacy/core/loaded-data.js', async () => ({
+vi.mock('../../../src/app/parts/core/loaded-data', async () => ({
   data: (await import('./environment')).oldTown.buildings_roads,
   content: {
     scooters: (await import('../../../src/content/2027/scooters.json')).default,
@@ -108,13 +108,16 @@ vi.mock('../../../src/legacy/core/loaded-data.js', async () => ({
     roadVehicles: (await import('../../../src/content/2027/road-vehicles.json')).default,
   },
 }));
-vi.mock('../../../src/legacy/core/quality/levels.js', () => ({
+vi.mock('../../../src/app/parts/core/quality/levels', () => ({
   DETAIL: { big: true, crowd: 30, lights: [60, 170], build: 4, cars: 14 },
   LEVEL: 'gut',
 }));
-vi.mock('../../../src/legacy/traffic/railway.js', () => ({ railAhead: () => false, onRails: () => false }));
-vi.mock('../../../src/legacy/core/loop.js', () => ({ cityTime: 0 }));
-vi.mock('../../../src/legacy/core/shapes.js', async () => {
+vi.mock('../../../src/app/parts/traffic/railway', () => ({
+  railAhead: () => false,
+  onRails: () => false,
+}));
+vi.mock('../../../src/app/parts/core/loop', () => ({ cityTime: 0 }));
+vi.mock('../../../src/app/parts/core/shapes', async () => {
   const Three = await import('three');
   return {
     blocks: [],
@@ -122,14 +125,14 @@ vi.mock('../../../src/legacy/core/shapes.js', async () => {
     ball: new Three.SphereGeometry(0.5, 12, 8),
   };
 });
-vi.mock('../../../src/legacy/city/facades.js', () => ({
+vi.mock('../../../src/app/parts/city/facades', () => ({
   dice(n: number) {
     let s = (Math.abs(Math.round(+n)) % 2147483646) + 1;
     for (let i = 0; i < 4; i++) s = (s * 16807) % 2147483647;
     return () => (s = (s * 16807) % 2147483647) / 2147483647;
   },
 }));
-vi.mock('../../../src/legacy/city/district-build.js', () => ({
+vi.mock('../../../src/app/parts/city/district-build', () => ({
   ROAD_STYLE: {
     motorway: [11],
     trunk: [9],
@@ -148,14 +151,14 @@ vi.mock('../../../src/legacy/city/district-build.js', () => ({
   },
   SIDEWALK: new Set(['primary', 'secondary', 'tertiary', 'residential', 'unclassified']),
 }));
-vi.mock('../../../src/legacy/traffic/bus-data.js', () => ({
+vi.mock('../../../src/app/parts/traffic/bus-data', () => ({
   BUS_STOPS: [
     ['Marktplatz', -120, -150],
     ['Neudorf', 2167, -1426],
     ['Bahnhof', -60, 140],
   ],
 }));
-vi.mock('../../../src/legacy/ui/camera.js', async () => {
+vi.mock('../../../src/app/parts/ui/camera', async () => {
   const Three = await import('three');
   return { heroShadow: new Three.Object3D() };
 });
@@ -171,34 +174,36 @@ const check = (name: string, value: unknown) => {
   if (!process.env.WRITE_PRINTS) expect.soft(prints[name], name).toBe(saved[name]);
 };
 
-const { parts } = (await import('../../../src/legacy/parts.js')) as { parts: Record<string, unknown> };
+const { parts } = (await import('../../../src/app/parts/parts')) as unknown as {
+  parts: Record<string, unknown>;
+};
 Object.assign(parts, {
-  renderer: await import('../../../src/legacy/core/renderer.js'),
-  people: await import('../../../src/legacy/people/people.js'),
-  busRides: await import('../../../src/legacy/traffic/bus-rides.js'),
-  decks: await import('../../../src/legacy/city/decks.js'),
-  districts: await import('../../../src/legacy/city/districts.js'),
-  player: await import('../../../src/legacy/people/player.js'),
-  trees: await import('../../../src/legacy/city/trees.js'),
-  terrain: await import('../../../src/legacy/city/terrain.js'),
-  input: await import('../../../src/legacy/ui/input.js'),
-  reactions: await import('../../../src/legacy/people/reactions.js'),
-  sound: await import('../../../src/legacy/audio/sound.js'),
-  levels: await import('../../../src/legacy/core/quality/levels.js'),
-  railway: await import('../../../src/legacy/traffic/railway.js'),
-  loop: await import('../../../src/legacy/core/loop.js'),
-  shapes: await import('../../../src/legacy/core/shapes.js'),
-  facades: await import('../../../src/legacy/city/facades.js'),
-  districtBuild: await import('../../../src/legacy/city/district-build.js'),
-  busData: await import('../../../src/legacy/traffic/bus-data.js'),
-  camera: await import('../../../src/legacy/ui/camera.js'),
+  renderer: await import('../../../src/app/parts/core/renderer'),
+  people: await import('../../../src/app/parts/people/people'),
+  busRides: await import('../../../src/app/parts/traffic/bus-rides'),
+  decks: await import('../../../src/app/parts/city/decks'),
+  districts: await import('../../../src/app/parts/city/districts'),
+  player: await import('../../../src/app/parts/people/player'),
+  trees: await import('../../../src/app/parts/city/trees'),
+  terrain: await import('../../../src/app/parts/city/terrain'),
+  input: await import('../../../src/app/parts/ui/input'),
+  reactions: await import('../../../src/app/parts/people/reactions'),
+  sound: await import('../../../src/app/parts/audio/sound'),
+  levels: await import('../../../src/app/parts/core/quality/levels'),
+  railway: await import('../../../src/app/parts/traffic/railway'),
+  loop: await import('../../../src/app/parts/core/loop'),
+  shapes: await import('../../../src/app/parts/core/shapes'),
+  facades: await import('../../../src/app/parts/city/facades'),
+  districtBuild: await import('../../../src/app/parts/city/district-build'),
+  busData: await import('../../../src/app/parts/traffic/bus-data'),
+  camera: await import('../../../src/app/parts/ui/camera'),
 });
 // Loaded after the stand-ins, in the order of setup-all.js
-const vehicles = await import('../../../src/legacy/traffic/vehicles.js');
-const traffic = await import('../../../src/legacy/traffic/traffic.js');
-const districtLife = await import('../../../src/legacy/traffic/district-life.js');
-const scooters = await import('../../../src/legacy/traffic/scooters.js');
-const { people } = await import('../../../src/legacy/people/people.js');
+const vehicles = await import('../../../src/app/parts/traffic/vehicles');
+const traffic = await import('../../../src/app/parts/traffic/traffic');
+const districtLife = await import('../../../src/app/parts/traffic/district-life');
+const scooters = await import('../../../src/app/parts/traffic/scooters');
+const { people } = await import('../../../src/app/parts/people/people');
 Object.assign(parts, { vehicles, traffic, districtLife, scooters });
 
 interface Vehicle {

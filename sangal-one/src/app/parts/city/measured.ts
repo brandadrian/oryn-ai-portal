@@ -41,8 +41,9 @@ const plaster = (grain: number, color: number, hasJoints = false): MeshStandardM
 function paintKnownHouses(): void {
   for (const house of Object.values(parts.houses.HOUSES)) {
     house.isOwn = true;
-    // Some houses of the Blumenbergplatz have their brick already
-    house.wall ??= plaster(16, house.color);
+    // The pictures of plaster take turns, so one is taken even for houses that already have their brick
+    const wall = plaster(16, house.color);
+    house.wall ??= wall;
     house.base = plaster(20, house.baseColor ?? PLINTH_COLOR, true);
   }
 }

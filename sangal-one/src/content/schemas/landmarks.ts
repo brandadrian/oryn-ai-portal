@@ -12,6 +12,9 @@ const hall = z.strictObject({
   numbers: z.array(hallNumber).min(1),
 });
 
+/** Absolute place, x, height, z */
+const place = z.tuple([z.number(), z.number(), z.number()]);
+
 /** Distance along a wall or behind it, from and to, in metres */
 const span = pair;
 
@@ -45,6 +48,10 @@ const cultureMuseum = z.strictObject({
   /** Ends of the entrance front, the left one first */
   frontFrom: pair,
   frontTo: pair,
+  /** Start of the east side, which has columns too */
+  eastFrom: pair,
+  /** Dormers towards the courtyard: middle of their foot, and where they look */
+  dormers: z.array(z.strictObject({ spot: place, turn: z.number() })),
   columns: z.strictObject({
     count: z.number().int().min(2),
     stepM: z.number().positive(),
@@ -100,9 +107,6 @@ const youngTree = z.strictObject({
 });
 export type YoungTreeContent = z.infer<typeof youngTree>;
 
-/** Absolute place, x, height, z */
-const place = z.tuple([z.number(), z.number(), z.number()]);
-
 /** What lies on the measured roof of a hall, seen from above */
 const roof = z.strictObject({
   note: text,
@@ -152,6 +156,40 @@ const arena = z.strictObject({
 });
 export type ArenaContent = z.infer<typeof arena>;
 
+/** Low building of the former Voliere */
+const aviary = z.strictObject({
+  at: spot,
+  house: text,
+  baseM: z.number().positive(),
+  postM: z.number().positive(),
+  colors: z.strictObject({ wall: color, frame: color, edge: color }),
+});
+export type AviaryContent = z.infer<typeof aviary>;
+
+/** The same part of the kit at several places: x, height of its middle above the ground, z */
+const prop = z.strictObject({
+  note: text,
+  kind: z.enum(['part', 'laub', 'kugel', 'museumShaft']),
+  color,
+  size: z.tuple([z.number().positive(), z.number().positive(), z.number().positive()]),
+  turn: z.number(),
+  /** Radius that nobody can enter */
+  solidM: z.number().positive().optional(),
+  spots: z.array(place).min(1),
+});
+export type PropContent = z.infer<typeof prop>;
+
+/** Bench with a back, `turn` shows where one looks */
+const parkBench = z.strictObject({ ...spot.shape, turn: z.number() });
+export type ParkBenchContent = z.infer<typeof parkBench>;
+
+const footbridge = z.strictObject({
+  from: pair,
+  to: pair,
+  halfWidthM: z.number().positive(),
+  height: z.number(),
+});
+
 const lamp = z.strictObject({ ...spot.shape, heightM: z.number().positive(), turn: z.number(), color });
 export type LampContent = z.infer<typeof lamp>;
 
@@ -190,6 +228,11 @@ export const landmarks = z.strictObject({
   roofs: z.array(roof),
   arena,
   lamps: z.array(lamp),
+  aviary,
+  /** Things in the park and around the museums */
+  props: z.array(prop),
+  parkBenches: z.array(parkBench),
+  footbridges: z.array(footbridge),
   exhibitionHall,
   cultureMuseum,
   grounds: z.array(ground),

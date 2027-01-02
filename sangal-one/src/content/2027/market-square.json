@@ -30,6 +30,8 @@
       "windowWidth": 1.25,
       "windowHeight": 2.1,
       "hasHoods": true,
+      "hasBands": true,
+      "baseColor": "#cdc6b5",
       "kind": "city",
       "hasShop": false,
       "floors": 3

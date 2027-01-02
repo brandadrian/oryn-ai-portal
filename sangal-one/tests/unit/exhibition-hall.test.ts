@@ -56,19 +56,13 @@ describe('St.Galler Kantonalbank Halle', () => {
   });
 });
 
-describe('young trees at the Olma', () => {
+describe('young trees', () => {
   it('stand in exactly one tile each', () => {
-    const planted = [
-      [355, -715],
-      [355, -915],
-      [555, -715],
-      [555, -915],
-      [755, -715],
-      [555, -1115],
-      [755, -915],
-      [755, -1115],
-    ].map(([cx = 0, cz = 0]) => {
-      const tile = { cx, cz, trees: [], trunks: [] };
+    const keys = new Set(youngTrees.map(({ x, z }) => tileKeyAt(x, z)));
+    const planted = [...keys].map((key) => {
+      const [column = 0, row = 0] = key.split(',').map(Number);
+      const middle = { cx: -345 + column * 200 + HALF_TILE_M, cz: -415 + row * 200 + HALF_TILE_M };
+      const tile = { ...middle, trees: [], trunks: [] };
       plantYoungTrees(tile, youngTrees);
       return tile.trees.length;
     });

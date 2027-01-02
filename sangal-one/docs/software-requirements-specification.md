@@ -391,7 +391,7 @@ Why: Adrian described the figures on 2 January 2027, see [characters.md](charact
 
 Status: **Proposed**, waits for Adrian's confirmation. Not built. It applies while the event «OLMA» is chosen ([FR-060](#fr-060)) and refines [FR-064](#fr-064), [FR-045](#fr-045) and the sounds of [FR-067](#fr-067). Facts, sources and measured space: [olma.md](assets/sources/olma.md). 2027 only ([NFR-013](#nfr-013)).
 
-Why: Adrian wants the Olma fully specified before it is built.
+Why: Adrian wants the Olma fully specified before it is built. Decided by Adrian on 2 January 2027: Halle 4, 5 and the Kantonalbank Halle can be entered, with food to try in the latter, and it looks like autumn.
 
 ![Layout of the Olma in the game](assets/images/olma-layout.png)
 
@@ -400,19 +400,21 @@ Which building of the game is which hall is matched by eye against the official 
 | # | Requirement | Checked by |
 |---:|---|---|
 | 1 | The halls stand as in the plan above, each with its number on a sign. The building of the arena is replaced by an open oval with stands around sand. | Walk around, compare with the [site plan](assets/sources/olma.md#site) |
-| 2 | The player can walk into two halls: Halle 7 (animals) and Halle 4/5 (tasting). The others are seen from outside, with doors, signs and flags. | Walk into both |
+| 2 | The player can walk into Halle 4 and 5 (drinks), the St.Galler Kantonalbank Halle (food tasting) and Halle 7 (animals). The others are seen from outside, with doors, signs and flags. | Walk into each |
 | 3 | Halle 7: at least 6 cows, 2 calves, 4 pigs with piglets, 4 goats and 4 sheep in clean pens with straw, water and feed. Near an animal the player can stroke it or give a kid a bottle. No animal is hurt, chased or shown for slaughter. | Walk through, Adrian listens and looks |
-| 4 | Halle 4/5: at least 6 stalls with invented names, visitors with glasses, and a table of regulars. The player can taste cheese or apple juice. Nobody is shown drunk. | Walk through |
-| 5 | Outside between the halls (F2, F3) there are at least 12 stalls: bratwurst, cheese, Magenbrot, candyfloss, cider, vegetable peeler demonstrator and farm machines. All names are invented, no logo of an exhibitor is used. | Walk, content check |
-| 6 | The bratwurst stalls sell sausage with a Bürli and no mustard. Whoever asks for mustard gets an outraged answer from the seller and two bystanders. Nobody is chased or hurt. | Buy a sausage, ask for mustard |
-| 7 | The fun fair is at Spelteriniplatz: a Ferris wheel, a free-fall tower, a carousel, bumper cars, a shooting booth and a children's ride. All of them move. The player can ride the Ferris wheel and get off after one turn. | Walk there, ride |
-| 8 | Market stalls line the way from the fun fair along the street to the south-west entrance, at least 30 of them, and the way stays walkable. | Walk from Spelteriniplatz to the entrance |
-| 9 | Visitors walk on set paths and stand at stalls ([FR-062](#fr-062)): families with pushchairs, farmers in Edelweiss shirts, some in traditional costume, children with balloons. No real person is copied. | Look, content check |
-| 10 | A parade with invented groups (cows with bells, costume groups, a brass band, whip crackers, a large pig float) walks from Brühltor along Museumstrasse, Parkstrasse, Notkerstrasse and Sonnenstrasse to the grounds. It starts when the player comes near its way, and again at the earliest 5 minutes after it ends. | Watch it pass |
-| 11 | Sounds are generated in the game: murmur of the crowd, cowbells, pig grunts, rides, calls of stallholders with invented sentences. No real song or recording ([FR-067](#fr-067)). | Adrian listens |
-| 12 | A normal day is as fast as before ([FR-061](#fr-061)). During the event the speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | Measurement on PC and phone |
+| 4 | Halle 4 and 5: at least 6 stalls with invented names, visitors with glasses, and a table of regulars. The player can taste cheese or apple juice. Nobody is shown drunk. | Walk through |
+| 5 | Kantonalbank Halle: food stalls to try from, at least cheese, meat, milk and bread, and at least 8 stalls in all, with aisles, sellers and visitors. The player can taste at each one, and the seller says something about it. All names are invented. | Walk through, taste at each stall |
+| 6 | It looks like autumn during the Olma, which only takes place in autumn: coloured and fallen leaves on the trees and ground, a lower sun and light haze, visitors in jackets. With the event ended, the look of before is back. | Look, compare with a normal day |
+| 7 | Outside between the halls (F2, F3) there are at least 12 stalls: bratwurst, cheese, Magenbrot, candyfloss, cider, vegetable peeler demonstrator and farm machines. All names are invented, no logo of an exhibitor is used. | Walk, content check |
+| 8 | The bratwurst stalls sell sausage with a Bürli and no mustard. Whoever asks for mustard gets an outraged answer from the seller and two bystanders. Nobody is chased or hurt. | Buy a sausage, ask for mustard |
+| 9 | The fun fair is at Spelteriniplatz: a Ferris wheel, a free-fall tower, a carousel, bumper cars, a shooting booth and a children's ride. All of them move. The player can ride the Ferris wheel and get off after one turn. | Walk there, ride |
+| 10 | Market stalls line the way from the fun fair along the street to the south-west entrance, at least 30 of them, and the way stays walkable. | Walk from Spelteriniplatz to the entrance |
+| 11 | Visitors walk on set paths and stand at stalls ([FR-062](#fr-062)): families with pushchairs, farmers in Edelweiss shirts, some in traditional costume, children with balloons. No real person is copied. | Look, content check |
+| 12 | A parade with invented groups (cows with bells, costume groups, a brass band, whip crackers, a large pig float) walks from Brühltor along Museumstrasse, Parkstrasse, Notkerstrasse and Sonnenstrasse to the grounds. It starts when the player comes near its way, and again at the earliest 5 minutes after it ends. | Watch it pass |
+| 13 | Sounds are generated in the game: murmur of the crowd, cowbells, pig grunts, rides, calls of stallholders with invented sentences. No real song or recording ([FR-067](#fr-067)). | Adrian listens |
+| 14 | A normal day is as fast as before ([FR-061](#fr-061)). During the event the speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | Measurement on PC and phone |
 
-Not part of this: buying tickets, exhibitors, the opening ceremony, a guest canton with its own show, the rope park and the other halls inside.
+Not part of this: buying tickets, exhibitors, the opening ceremony, a guest canton with its own show, the rope park and the inside of the other halls.
 
 ### <a id="proposed-fr-077"></a>FR-077 Mission «Söilirenne» (detail)
 

@@ -1,0 +1,309 @@
+{
+  "heading": "ST. GALLEN　 /　 SOMMER",
+  "kindRanks": {
+    "Strasse": 2,
+    "Bushaltestelle": 3,
+    "Parkplatz": 3
+  },
+  "groups": [
+    {
+      "name": "Altstadt",
+      "places": [
+        {
+          "name": "Kathedrale",
+          "hint": "Stiftsbezirk, Unesco-Welterbe",
+          "x": 92,
+          "z": 98,
+          "lookX": 40,
+          "lookZ": 128,
+          "searchWords": "stiftskirche dom kloster"
+        },
+        {
+          "name": "Klosterplatz",
+          "hint": "Stiftsbezirk",
+          "x": 85,
+          "z": 88,
+          "lookX": 40,
+          "lookZ": 120
+        },
+        {
+          "name": "Stiftsbibliothek",
+          "hint": "Barocksaal mit alten Büchern",
+          "x": -12,
+          "z": 206,
+          "lookX": -42,
+          "lookZ": 193,
+          "searchWords": "bibliothek buecher"
+        },
+        {
+          "name": "Karlstor",
+          "hint": "Letztes Stadttor",
+          "x": 132,
+          "z": 98,
+          "lookX": 146,
+          "lookZ": 104
+        },
+        {
+          "name": "St. Laurenzen",
+          "hint": "Reformierte Stadtkirche",
+          "x": -26,
+          "z": -10,
+          "lookX": 4,
+          "lookZ": 16
+        },
+        {
+          "name": "Spisergasse",
+          "hint": "Häuser mit Erkern",
+          "x": 38,
+          "z": -40,
+          "lookX": 80,
+          "lookZ": -26
+        },
+        {
+          "name": "Multergasse",
+          "hint": "Einkaufsgasse",
+          "x": -114,
+          "z": 22,
+          "lookX": -60,
+          "lookZ": -20
+        },
+        {
+          "name": "Marktplatz",
+          "hint": "Markt, Rondelle, Vadian",
+          "x": -151,
+          "z": -153,
+          "lookX": -143,
+          "lookZ": -157.5,
+          "searchWords": "rondelle vadian scala kino rietmann"
+        },
+        {
+          "name": "Waaghaus und Bohl",
+          "hint": "Altes Handelshaus",
+          "x": -33,
+          "z": -214,
+          "lookX": 20,
+          "lookZ": -212,
+          "searchWords": "calatrava us-mex mcdonalds"
+        },
+        {
+          "name": "St. Mangen",
+          "hint": "Kirche und Park",
+          "x": -95,
+          "z": -330,
+          "lookX": -64,
+          "lookZ": -356
+        },
+        {
+          "name": "Oberer Graben",
+          "hint": "Seeger, südbar, News",
+          "x": -215,
+          "z": -150,
+          "lookX": -235,
+          "lookZ": -110,
+          "searchWords": "seeger suedbar sudbar news cafe tagblatt"
+        },
+        {
+          "name": "Roter Platz",
+          "hint": "Stadtlounge Bleicheli",
+          "x": -300,
+          "z": 262,
+          "lookX": -301,
+          "lookZ": 290,
+          "searchWords": "stadtlounge raiffeisen"
+        },
+        {
+          "name": "Broderbrunnen",
+          "hint": "Brunnen am Graben",
+          "x": -226,
+          "z": 80,
+          "lookX": -237,
+          "lookZ": 64
+        },
+        {
+          "name": "Blumenbergplatz",
+          "hint": "Palace, Unterer Graben",
+          "x": -245,
+          "z": -203,
+          "lookX": -200,
+          "lookZ": -222,
+          "searchWords": "palace"
+        }
+      ]
+    },
+    {
+      "name": "Aussicht und Grün",
+      "places": [
+        {
+          "name": "Drei Weieren",
+          "hint": "Baden über der Stadt",
+          "x": 598,
+          "z": 406,
+          "lookX": 594,
+          "lookZ": 466,
+          "searchWords": "weiher dreilinden baden mannenweier familienbad"
+        },
+        {
+          "name": "Mühleggbahn",
+          "hint": "Standseilbahn nach St. Georgen",
+          "x": 38,
+          "z": 254,
+          "lookX": 48,
+          "lookZ": 262
+        },
+        {
+          "name": "Stadtpark",
+          "hint": "Museen, Bäume, Volieren",
+          "x": 330,
+          "z": -300,
+          "lookX": 390,
+          "lookZ": -370
+        },
+        {
+          "name": "St. Georgen",
+          "hint": "Dorfzentrum",
+          "x": 368,
+          "z": 908,
+          "lookX": 392,
+          "lookZ": 904
+        },
+        {
+          "name": "Sitterviadukt",
+          "hint": "Höchste Bahnbrücke der Schweiz",
+          "x": -3972,
+          "z": 2551,
+          "lookX": -3928,
+          "lookZ": 2652
+        }
+      ]
+    },
+    {
+      "name": "Kultur",
+      "places": [
+        {
+          "name": "Theater und Tonhalle",
+          "hint": "Museumstrasse",
+          "x": 190,
+          "z": -318,
+          "lookX": 217,
+          "lookZ": -350,
+          "searchWords": "stadttheater konzert"
+        },
+        {
+          "name": "Kunstmuseum",
+          "hint": "Am Stadtpark",
+          "x": 330,
+          "z": -330,
+          "lookX": 346,
+          "lookZ": -366
+        },
+        {
+          "name": "Kulturmuseum",
+          "hint": "Am Stadtpark",
+          "x": 440,
+          "z": -430,
+          "lookX": 468,
+          "lookZ": -465
+        },
+        {
+          "name": "Textilmuseum",
+          "hint": "Stadt der Stickerei",
+          "x": -240,
+          "z": 150,
+          "lookX": -257,
+          "lookZ": 124
+        },
+        {
+          "name": "Lokremise",
+          "hint": "Kunst, Theater, Kino",
+          "x": -800,
+          "z": 290,
+          "lookX": -822,
+          "lookZ": 320
+        },
+        {
+          "name": "Grabenhalle",
+          "hint": "Konzerte seit 1984",
+          "x": -225,
+          "z": -285,
+          "lookX": -215,
+          "lookZ": -314,
+          "searchWords": "konzert club"
+        }
+      ]
+    },
+    {
+      "name": "Stadtleben",
+      "places": [
+        {
+          "name": "Bahnhof",
+          "hint": "Bahnhofplatz",
+          "x": -488,
+          "z": 120,
+          "lookX": -562,
+          "lookZ": 125,
+          "searchWords": "hauptbahnhof sbb"
+        },
+        {
+          "name": "Universität",
+          "hint": "HSG auf dem Rosenberg",
+          "x": -163.4,
+          "z": -774.8,
+          "lookX": -168.5,
+          "lookZ": -778.5,
+          "searchWords": "hsg uni square martullo jakob"
+        },
+        {
+          "name": "Olma",
+          "hint": "Messegelände",
+          "x": 480,
+          "z": -800,
+          "lookX": 440,
+          "lookZ": -822,
+          "searchWords": "messe offa"
+        },
+        {
+          "name": "Stadion",
+          "hint": "FC St. Gallen, Winkeln",
+          "x": -5320,
+          "z": 1890,
+          "lookX": -5372,
+          "lookZ": 1810,
+          "searchWords": "kybunpark kybun fcsg afg arena fussball"
+        },
+        {
+          "name": "Espenmoos",
+          "hint": "Altes Stadion",
+          "x": 1454,
+          "z": -1475,
+          "lookX": 1500,
+          "lookZ": -1478
+        },
+        {
+          "name": "Kantonsspital",
+          "hint": "Mit Landeplatz der Rega",
+          "x": 760,
+          "z": -560,
+          "lookX": 811,
+          "lookZ": -605,
+          "searchWords": "kssg spital rega helikopter"
+        },
+        {
+          "name": "Neumarkt",
+          "hint": "Einkaufszentrum",
+          "x": -474,
+          "z": 311,
+          "lookX": -454,
+          "lookZ": 309.6
+        },
+        {
+          "name": "Coop City",
+          "hint": "Am Bohl",
+          "x": -7,
+          "z": -200,
+          "lookX": -5,
+          "lookZ": -191
+        }
+      ]
+    }
+  ]
+}

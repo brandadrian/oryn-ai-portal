@@ -1,0 +1,318 @@
+{
+  "dialect": [
+    "Hoi, pass doch uuf!",
+    "Jo jo, i gang jo scho!",
+    "Sapperlott, isch da luut!",
+    "Häsch es pressant?",
+    "Nöd so jufle, gäll!",
+    "Do isch doch ka Autobahn!",
+    "Hopp Sanggalle!",
+    "Spinnsch eigentlich?",
+    "Uiuiui, mini Ohre!",
+    "Hüt scho e Bratwurscht gha?",
+    "Bisch im Seich dihei?",
+    "Gmüetli, gmüetli!",
+    "Jesses Gott!",
+    "Also nei, so öppis!"
+  ],
+  "localLines": [
+    {
+      "x": -560,
+      "z": 150,
+      "radius": 260,
+      "lines": [
+        "Sapperlott, scho wieder Verspötig!",
+        "Wart, min Zug fahrt!",
+        "Isch das de Zug uf Züri?",
+        "I wart do scho e Wiili.",
+        "Nöd so jufle, de Bus wartet scho!",
+        "Häsch du es Billett?"
+      ]
+    },
+    {
+      "x": -5035,
+      "z": 1799,
+      "radius": 420,
+      "lines": [
+        "Hopp Sanggalle!",
+        "Hüt gwünned mer, gäll!",
+        "Sapperlott, was en Schuss!",
+        "Grüen-wiss, e Läbe lang!",
+        "Chunsch au a de Match?",
+        "Zerscht e Bratwurscht, denn de Match."
+      ]
+    },
+    {
+      "x": 850,
+      "z": 340,
+      "radius": 420,
+      "lines": [
+        "Isch s Wasser scho warm?",
+        "Hüt isch perfekt zum Bade!",
+        "Sapperlott, isch da chalt!",
+        "Nomol eini, denn gömmer hei.",
+        "Nöd uf mis Badtuech stoh!",
+        "Do obe hät me di schönscht Ussicht."
+      ]
+    },
+    {
+      "x": 500,
+      "z": 900,
+      "radius": 380,
+      "lines": [
+        "Hoi, wie gohts im Dorf?",
+        "Do kennt mer sich no!",
+        "Mit em Bähnli isch mer schnell dunne.",
+        "Schö ruhig do obe, gäll?",
+        "Gosch au no uf Drei Weiere?"
+      ]
+    },
+    {
+      "x": -130,
+      "z": -860,
+      "radius": 330,
+      "lines": [
+        "I sött no lerne …",
+        "Häsch d Prüefig au scho gha?",
+        "I bruuch zerscht en Kafi.",
+        "Nöd so jufle, d Vorlesig fangt erst aa!",
+        "Vo do gseht mer di ganz Stadt."
+      ]
+    }
+  ],
+  "tourStops": [
+    {
+      "x": 85,
+      "z": 88,
+      "name": "Klosterplatz",
+      "tag": 2,
+      "angle": -2.18,
+      "pitch": 0.286
+    },
+    {
+      "x": -36,
+      "z": -49,
+      "name": "Bärenplatz",
+      "tag": 3,
+      "angle": -2.99,
+      "pitch": 0.116
+    },
+    {
+      "x": 38,
+      "z": -40,
+      "name": "Spisergasse",
+      "tag": 13,
+      "angle": 1.83,
+      "pitch": 0.16
+    },
+    {
+      "x": -114,
+      "z": 22,
+      "name": "Multergasse",
+      "tag": 15,
+      "angle": 1.61,
+      "pitch": 0.1
+    },
+    {
+      "x": -151,
+      "z": -153,
+      "name": "Marktplatz",
+      "tag": 17,
+      "angle": 1.06,
+      "pitch": 0.059
+    },
+    {
+      "x": -245,
+      "z": -203,
+      "name": "Blumenbergplatz",
+      "tag": 0,
+      "angle": 2.76,
+      "pitch": 0.09
+    },
+    {
+      "x": -66,
+      "z": -230,
+      "name": "Goliathgasse",
+      "tag": 16,
+      "angle": -1.27,
+      "pitch": 0.32
+    },
+    {
+      "x": -33,
+      "z": -214,
+      "name": "Bohl",
+      "tag": 17,
+      "angle": 1.59,
+      "pitch": 0.13
+    },
+    {
+      "x": 1,
+      "z": -208,
+      "name": "Waaghaus",
+      "tag": 10,
+      "angle": 1.87,
+      "pitch": 0.26
+    },
+    {
+      "x": 81,
+      "z": 81,
+      "name": "Stiftskirche",
+      "tag": 1,
+      "angle": -2.26,
+      "pitch": 0.3
+    }
+  ],
+  "monuments": [
+    {
+      "x": 46.81,
+      "z": 75.71,
+      "radius": 3
+    },
+    {
+      "x": -14.42,
+      "z": 94,
+      "radius": 1.6
+    }
+  ],
+  "passerGroups": [
+    {
+      "fromX": 23,
+      "fromZ": -42,
+      "toX": 55,
+      "toZ": -33,
+      "count": 5
+    },
+    {
+      "fromX": -145,
+      "fromZ": -155,
+      "toX": -95,
+      "toZ": -181,
+      "count": 8
+    },
+    {
+      "fromX": -125,
+      "fromZ": -167,
+      "toX": -102,
+      "toZ": -182,
+      "count": 4
+    },
+    {
+      "fromX": -164,
+      "fromZ": -159,
+      "toX": -53,
+      "toZ": -213,
+      "count": 8
+    },
+    {
+      "fromX": -64,
+      "fromZ": -194,
+      "toX": -6,
+      "toZ": -198,
+      "count": 5
+    },
+    {
+      "fromX": 78,
+      "fromZ": 94,
+      "toX": 41,
+      "toZ": 106,
+      "count": 4
+    },
+    {
+      "fromX": 40,
+      "fromZ": 106,
+      "toX": -42,
+      "toZ": 129,
+      "count": 6
+    },
+    {
+      "fromX": 8,
+      "fromZ": 78,
+      "toX": -7,
+      "toZ": 44,
+      "count": 3
+    },
+    {
+      "fromX": -9,
+      "fromZ": 39,
+      "toX": -20,
+      "toZ": 4,
+      "count": 3
+    },
+    {
+      "fromX": -22,
+      "fromZ": 1,
+      "toX": -34,
+      "toZ": -38,
+      "count": 5
+    },
+    {
+      "fromX": -36,
+      "fromZ": -40,
+      "toX": -88,
+      "toZ": 3,
+      "count": 6
+    },
+    {
+      "fromX": -91,
+      "fromZ": 5,
+      "toX": -162,
+      "toZ": 63,
+      "count": 7
+    },
+    {
+      "fromX": -33,
+      "fromZ": -40,
+      "toX": 22,
+      "toZ": -42,
+      "count": 5
+    },
+    {
+      "fromX": 24,
+      "fromZ": -42,
+      "toX": 72,
+      "toZ": -28,
+      "count": 4
+    },
+    {
+      "fromX": -37,
+      "fromZ": -46,
+      "toX": -51,
+      "toZ": -126,
+      "count": 9
+    },
+    {
+      "fromX": -64,
+      "fromZ": -181,
+      "toX": -133,
+      "toZ": -140,
+      "count": 6
+    },
+    {
+      "fromX": -60,
+      "fromZ": -201,
+      "toX": 9,
+      "toZ": -204,
+      "count": 9
+    },
+    {
+      "fromX": -66,
+      "fromZ": -230,
+      "toX": -60,
+      "toZ": -262,
+      "count": 4
+    },
+    {
+      "fromX": -205,
+      "fromZ": -165,
+      "toX": -168,
+      "toZ": -164,
+      "count": 4
+    }
+  ],
+  "slowPasser": {
+    "fromX": 78,
+    "fromZ": 92,
+    "toX": 70,
+    "toZ": 94
+  }
+}

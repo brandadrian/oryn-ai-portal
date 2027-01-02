@@ -66,6 +66,9 @@ The figure at the lectern of the university is a parody of Magdalena Martullo-Bl
 | «Can you tell me the seven thinking steps?» | Blick, both articles |
 | «Welcome to the management seminar!» | Title of the video according to Blick: https://www.blick.ch/wirtschaft/welcome-to-the-management-seminar-das-sind-die-seven-thinking-steps-von-martullo-blocher-id19112277.html |
 
+## References for the university inside
+The hall of the main building, the foyer of the library building and the Audimax: [hsg-interior.md](hsg-interior.md). Only looked at, nothing copied.
+
 ## References for the rest of the old town
 The photos looked at for the districts, buses, trains, the other streets, the cathedral, St. Laurenzen, Waaghaus, Karlstor, Marktplatz and Bohl are listed in [docs/photo-references.md](photo-references.md). They are not part of the game.
 

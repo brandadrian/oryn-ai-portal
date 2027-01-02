@@ -1,5 +1,6 @@
 // SANGAL ONE · Spielfiguren Saba und Ueli: eigene, feiner gebaute Körper mit denselben Gelenken wie die Passanten
 import * as T from 'three';
+import { content } from '../core/loaded-data.js';
 import { game } from '../core/state.js';
 import { LEVEL } from '../core/quality/levels.js';
 import { PI, S, atan2, cos, cube, hypot, mesh, sin, tex } from '../core/renderer.js';
@@ -738,17 +739,7 @@ export function setup() {
     } catch {}
     chooseCharacter(stored || 'saba');
     // Boxen: nur Saba, nur zu Fuss. Getroffene taumeln und rennen davon, niemand wird verletzt
-    const OUCH = [
-        'Aua! Spinnsch?!',
-        'Hey! Wa söll da?!',
-        'Uiii, i gang jo scho!',
-        'Hilfe, en Boxer!',
-        'Aua, mini Nase!',
-        'Sapperlott, da hett gsesse!',
-        'Also hallo?!',
-      ],
-      GRUMBLE = ['Prcc …', 'Prrrcc.', 'Prc, prc …', 'Hmpf. Prcc!'],
-      HELLO = ['Hoi zäme!', 'Grüezi!', 'Schöne Tag mitenand!', 'Isch das schö do, gäll!'];
+    const { ouch: OUCH, grumble: GRUMBLE, hello: HELLO } = content.talk.hero;
     const stars = new T.Group(),
       starShape = new T.Shape();
     for (let i = 0; i < 10; i++) {

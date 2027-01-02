@@ -99,15 +99,15 @@ Every part owns its former scripts and works in its own copy. Fixed between the 
 |---|---|---|---|---|
 | Underpass | `city/decks.js` (underpasses) | `domain/levels`, `domain/underpass`, `world/building-kit`, `world/places/underpass` | | Done |
 | Sound | `audio/*` | `domain/audio`, `audio`, `app/audio` | | Done |
-| Menus and controls | `ui/*` | `ui`, `app` | | In progress |
-| Rail and bus | `traffic/railway*.js`, `bus-*.js` | `domain/transit`, `world/vehicles`, `content/2027` | | In progress |
-| Road traffic | `traffic/vehicles.js`, `traffic.js`, `district-life.js`, `scooters.js` | `domain/traffic`, `world/vehicles` | | In the cloud, to compare |
-| People | `people/*` | `domain/people`, `domain/chase`, `world/people` | | In progress |
-| City kit | `core/*`, `city/*.js`, `old-town/houses.js` | `world/rendering`, `world/building-kit`, `world/city`, `domain/city` | | In progress |
-| Old town, west and market | `old-town/market*.js`, `multergasse.js`, `houses-*.js` | `world/places/old-town` | City kit | Planned |
-| Old town, east and abbey | `old-town/graben.js`, `abbey.js`, `oldtown-details.js` | `world/places/old-town` | City kit | Planned |
-| Places in the valley | `places/station.js`, `neumarkt.js`, `blumenbergplatz.js`, `grabenhalle.js`, `lounge.js`, `centre.js` | `world/places` | City kit | Planned |
-| Places around the city | `places/south.js`, `stadium.js`, `muehlegg.js`, `university.js`, `churches.js`, `places.js`, `hospital.js`, `olma.js`, `espenmoos.js`, `city-park.js` | `world/places` | City kit | Planned |
+| Menus and controls | `ui/*` | `ui`, `app` | | Done |
+| Rail and bus | `traffic/railway*.js`, `bus-*.js` | `domain/transit`, `world/vehicles`, `content/2027` | | First half done, rest in progress |
+| Road traffic | `traffic/vehicles.js`, `traffic.js`, `district-life.js`, `scooters.js` | `domain/traffic`, `world/vehicles` | | Done, built in the cloud |
+| People | `people/*` | `domain/people`, `domain/chase`, `world/people` | | First half done, rest in progress |
+| City kit | `core/*`, `city/*.js`, `old-town/houses.js` | `world/rendering`, `world/building-kit`, `world/city`, `domain/city` | | First half done, rest in progress |
+| Old town, west and market | `old-town/market*.js`, `multergasse.js`, `houses-*.js` | `world/places/old-town` | City kit | In the cloud |
+| Old town, east and abbey | `old-town/graben.js`, `abbey.js`, `oldtown-details.js` | `world/places/old-town` | City kit | In the cloud |
+| Places in the valley | `places/station.js`, `neumarkt.js`, `blumenbergplatz.js`, `grabenhalle.js`, `lounge.js`, `centre.js` | `world/places` | City kit | In the cloud |
+| Places around the city | `places/south.js`, `stadium.js`, `muehlegg.js`, `university.js`, `churches.js`, `places.js`, `hospital.js`, `olma.js`, `espenmoos.js`, `city-park.js` | `world/places` | City kit | In the cloud |
 | Start of the game | `setup-all.js`, adapters | `app`, `years/2027` | all | Planned |
 
 ### Guides for new things (stage 6)

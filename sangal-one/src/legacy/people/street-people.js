@@ -1,6 +1,16 @@
 // SANGAL ONE · Strassenfiguren: Pipo, der fröhliche Rega-Fan, und der Mann, der nach einem Stutz fragt
 // Beide sind eigene Figuren aus wenigen Netzen, darum laufen sie nicht durch batchCrowd. Ein Netz je Glied, Farben in den Ecken
 import * as T from 'three';
+import { VOICES, speak as speakVoice, utter as utterLine } from '../../audio/voice-synth';
+import {
+  angleBetween,
+  bend,
+  createBodyBuilder,
+  createPartShapes,
+  createPartsBuilder,
+  turnTo,
+} from '../../world/people/figure-builder';
+import { content } from '../core/loaded-data.js';
 import { game } from '../core/state.js';
 import { C, PI, S, atan2, cos, cube, hypot, mat, mesh, sin, tex } from '../core/renderer.js';
 import { faces, people, portraitMat, shadow, shirtGeo, sleeves, trousers } from './people.js';
@@ -20,157 +30,14 @@ import { cityTime } from '../core/loop.js';
 export let streetPeople;
 export function setup() {
   {
-    const cloth = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide }),
-      rod = new T.CylinderGeometry(0.5, 0.5, 1, 10),
-      round = new T.SphereGeometry(0.5, 14, 10);
-    // Sammelt Teile [Form, Farbe, Ort, Grösse, Drehung] und verschmilzt sie
-    function parts() {
-      let pos = [],
-        nor = [],
-        col = [],
-        c = new T.Color(),
-        m = new T.Matrix4(),
-        q = new T.Quaternion(),
-        up = new T.Vector3(0, 1, 0);
-      let put = (geo, color, p, s, rot) => {
-        let g = geo.index ? geo.toNonIndexed() : geo.clone();
-        m.compose(new T.Vector3(...p), rot, new T.Vector3(...s));
-        g.applyMatrix4(m);
-        pos.push(...g.attributes.position.array);
-        nor.push(...g.attributes.normal.array);
-        c.set(color);
-        for (let i = g.attributes.position.count; i--;) col.push(c.r, c.g, c.b);
-      };
-      let o = {
-        add(geo, color, x, y, z, w, h, d, rx = 0, ry = 0, rz = 0) {
-          put(geo, color, [x, y, z], [w, h, d], new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)));
-          return o;
-        },
-        // Stab von a nach b
-        bar(color, a, b, w, d = w, geo = rod) {
-          let u = new T.Vector3(...a),
-            v = new T.Vector3(...b).sub(u),
-            l = v.length();
-          put(
-            geo,
-            color,
-            u.addScaledVector(v, 0.5).toArray(),
-            [w, l, d],
-            q.setFromUnitVectors(up, v.normalize()),
-          );
-          return o;
-        },
-        mesh(parent, x = 0, y = 0, z = 0) {
-          let g = new T.BufferGeometry();
-          for (let [k, a] of [
-            ['position', pos],
-            ['normal', nor],
-            ['color', col],
-          ])
-            g.setAttribute(k, new T.Float32BufferAttribute(a, 3));
-          let e = mesh(g, cloth, x, y, z, parent);
-          e.castShadow = false;
-          return e;
-        },
-      };
-      return o;
-    }
-
-    // Menschliche Figur mit Kopf, Ellbogen und Knien. Masse wie bei person() in people.js
-    function body(k) {
-      let group = new T.Group(),
-        torso = parts(),
-        head = new T.Group(),
-        arms = [],
-        legs = [];
-      group.visible = false;
-      S.add(group);
-      torso
-        .add(shirtGeo, k.coat, 0, 0, 0, k.wide || 1.1, 1, 0.88)
-        .add(round, k.pants, 0, 0.887, 0, 0.33, 0.226, 0.245)
-        .add(rod, k.skin, 0, 1.45, 0, 0.118, 0.13, 0.13);
-      k.torso?.(torso);
-      torso.mesh(group);
-      head.position.set(0, 1.47, 0);
-      group.add(head);
-      let h = parts().add(round, k.skin, 0, 0.12, 0.017, 0.202, 0.286, 0.221);
-      for (let s of [-1, 1]) h.add(round, k.skin, s * 0.1, 0.102, 0.012, 0.035, 0.067, 0.04);
-      k.head(h);
-      h.mesh(head);
-      let face = mesh(k.face[0], k.face[1], 0, 0.119, 0.022, head);
-      face.scale.set(0.207, 0.288, 0.229);
-      face.castShadow = false;
-      for (let s of [-1, 1]) {
-        let arm = new T.Group(),
-          elbow = new T.Group(),
-          hip = new T.Group(),
-          knee = new T.Group();
-        group.add(arm, hip);
-        arm.add(elbow);
-        hip.add(knee);
-        arm.position.set(s * 0.218, 1.376, 0);
-        elbow.position.y = -0.27;
-        hip.position.set(s * 0.103, 0.9, 0);
-        knee.position.y = -0.42;
-        let a = parts()
-          .add(round, k.coat, 0, -0.02, 0, 0.127, 0.135, 0.16)
-          .add(sleeves, k.coat, 0, -0.14, 0, 0.122, 0.27, 0.155);
-        k.arm?.(a);
-        a.mesh(arm);
-        a = parts()
-          .add(round, k.coat, 0, 0, 0, 0.118, 0.12, 0.135)
-          .add(sleeves, k.coat, 0, -0.13, 0, 0.106, 0.25, 0.12);
-        k.fore?.(a);
-        a.add(round, k.skin, 0, -0.315, 0.01, 0.078, 0.135, 0.1)
-          .add(round, k.skin, -s * 0.035, -0.295, 0.035, 0.032, 0.085, 0.036)
-          .mesh(elbow);
-        parts().add(trousers, k.pants, 0, -0.195, 0, 0.2, 0.46, 0.222).mesh(hip);
-        parts()
-          .add(round, k.pants, 0, 0, 0, 0.156, 0.156, 0.158)
-          .add(trousers, k.pants, 0, -0.19, 0, 0.158, 0.438, 0.165)
-          .add(round, k.shoe, 0, -0.39, 0.055, 0.142, 0.134, 0.28)
-          .add(round, k.sole || 0xb6b5b2, 0, -0.44, 0.055, 0.145, 0.043, 0.295)
-          .mesh(knee);
-        arms.push({ arm, elbow, s });
-        legs.push({ hip, knee, s });
-      }
-      shadow(group, 1.27, 1.12);
-      // pose: je Arm [Schulter x,z, Ellbogen x,z], Kopf [nicken,drehen]
-      return {
-        group,
-        head,
-        arms,
-        legs,
-        pose: [
-          [0, 0.1, -0.2, 0],
-          [0, 0.1, -0.2, 0],
-          [0, 0],
-        ],
-        stand: {
-          group: {
-            position: group.position,
-            get visible() {
-              return group.visible;
-            },
-          },
-        },
-      };
-    }
-    function bend(f, goal, dt, rate = 9) {
-      let e = Math.min(1, dt * rate);
-      goal.forEach((g, i) => g.forEach((w, j) => (f.pose[i][j] += (w - f.pose[i][j]) * e)));
-      f.arms.forEach(({ arm, elbow, s }, i) => {
-        let [a, b, c, d] = f.pose[i];
-        arm.rotation.set(a, 0, s * b);
-        elbow.rotation.set(c, 0, s * d);
-      });
-      f.head.rotation.set(f.pose[2][0], f.pose[2][1], 0, 'YXZ');
-    }
-    const near = (d, e) => atan2(sin(e - d), cos(e - d));
-    function turnTo(f, yaw, dt, rate = 5) {
-      f.yaw += near(f.yaw, yaw) * Math.min(1, dt * rate);
-      f.group.rotation.y = f.yaw;
-    }
+    const { rod, round } = createPartShapes();
+    const parts = createPartsBuilder(rod);
+    const body = createBodyBuilder(
+      { shirt: shirtGeo, sleeves, trousers, addToScene: (object) => S.add(object), addShadow: shadow },
+      parts,
+      { rod, round },
+    );
+    const near = angleBetween;
     // Blase über dem Kopf: notfalls weicht ein Spruch der Passanten
     function talk(f, text, ms) {
       let b =
@@ -181,170 +48,16 @@ export function setup() {
       b.d.textContent = text;
     }
 
-    // ---- Stimmen: Sägezahn durch vier Formantfilter, dazu Rauschen für h, s, t ... ----
-    // Laut: [F1,F2,F3, Stärke der Stimme, Dauer, Rauschen in Hertz, Stärke des Rauschens]; Verschlusslaute beginnen mit einer Pause
-    const SOUNDS = {
-      a: [780, 1250, 2550, 1, 0.1],
-      e: [430, 2000, 2600, 0.9, 0.085],
-      E: [620, 1750, 2500, 0.95, 0.09],
-      i: [290, 2250, 3000, 0.85, 0.08],
-      o: [440, 820, 2500, 1, 0.1],
-      u: [320, 760, 2350, 0.9, 0.085],
-      y: [290, 1750, 2250, 0.85, 0.085],
-      O: [420, 1500, 2350, 0.9, 0.085],
-      x: [480, 1400, 2500, 0.7, 0.06],
-      m: [260, 950, 2200, 0.42, 0.07],
-      n: [270, 1550, 2550, 0.42, 0.065],
-      l: [340, 1250, 2700, 0.55, 0.06],
-      r: [430, 1250, 1750, 0.5, 0.055],
-      w: [300, 800, 2300, 0.4, 0.06],
-      h: [0, 0, 0, 0, 0.07, 1500, 0.5],
-      s: [0, 0, 0, 0, 0.09, 6200, 0.3],
-      S: [0, 0, 0, 0, 0.1, 2900, 0.42],
-      f: [0, 0, 0, 0, 0.08, 4800, 0.16],
-      c: [0, 0, 0, 0, 0.08, 1900, 0.34],
-      t: [0, 0, 0, 0, 0.075, 4200, 0.5, 1],
-      k: [0, 0, 0, 0, 0.075, 1900, 0.5, 1],
-      p: [0, 0, 0, 0, 0.075, 900, 0.5, 1],
-      b: [250, 800, 2200, 0.22, 0.055, 900, 0.12, 1],
-      d: [250, 1600, 2600, 0.22, 0.055, 3600, 0.2, 1],
-      g: [250, 1900, 2400, 0.22, 0.055, 1900, 0.2, 1],
+    // ---- Stimmen: see src/audio/voice-synth.ts ----
+    const voiceWorld = {
+      isPlaying: () => playing(),
+      context: () => audio,
+      gainNode: (volume) => gainNode(volume, sfxBus),
+      output: () => sfxBus,
+      listener: () => ({ x: game.x, z: game.z, angle: game.a }),
     };
-    // Spricht eine Zeile in Lautschrift: 'h o0 iii7 m i4': Laut, Länge durch Wiederholung, Halbtöne über dem Grundton. Gibt die Dauer zurück
-    function utter(ctx, to, at, line, o) {
-      let bus = ctx.createGain(),
-        last = ctx.createBiquadFilter(),
-        voice = ctx.createGain(),
-        osc = ctx.createOscillator(),
-        vib = ctx.createOscillator(),
-        depth = ctx.createGain(),
-        breath = ctx.createBufferSource(),
-        air = ctx.createGain(),
-        band = ctx.createBiquadFilter();
-      let noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate),
-        d = noise.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      bus.gain.value = o.vol;
-      last.type = 'lowpass';
-      last.frequency.value = o.soft || 7000;
-      last.connect(bus);
-      bus.connect(to);
-      osc.type = 'sawtooth';
-      osc.connect(voice);
-      vib.frequency.value = 5.6;
-      depth.gain.value = o.vib || 14;
-      vib.connect(depth);
-      depth.connect(osc.detune);
-      voice.gain.value = 0;
-      breath.buffer = noise;
-      breath.loop = true;
-      breath.connect(band);
-      band.type = 'bandpass';
-      band.Q.value = 1.4;
-      band.connect(air);
-      air.connect(last);
-      air.gain.value = 0;
-      let form = [1, -1.1, 0.85, -0.3].map((g, i) => {
-        let b = ctx.createBiquadFilter(),
-          a = ctx.createGain();
-        b.type = 'bandpass';
-        b.Q.value = [5, 9, 11, 11][i];
-        b.frequency.value = [500, 1400, 2500, 3600][i] * o.size;
-        a.gain.value = g;
-        voice.connect(b);
-        b.connect(a);
-        a.connect(last);
-        return b;
-      });
-      let t = at,
-        tone = 0,
-        list = line
-          .split(' ')
-          .filter(Boolean)
-          .map((w) => {
-            let m = /^([a-zA-Z_])\1*/.exec(w);
-            return [m[1], m[0].length, w.slice(m[0].length)];
-          });
-      osc.frequency.setValueAtTime(o.hz, at);
-      voice.gain.setValueAtTime(0, at);
-      air.gain.setValueAtTime(0, at);
-      list.forEach(([c, n, pitch], i) => {
-        if (c == '_') {
-          voice.gain.linearRampToValueAtTime(0, t + 0.03);
-          t += 0.09 * n * o.slow;
-          voice.gain.setValueAtTime(0, t);
-          return;
-        }
-        let p = SOUNDS[c],
-          len = (p[4] + (n - 1) * 0.075) * o.slow,
-          end = t + len,
-          move = Math.min(0.05, len * 0.6);
-        if (pitch !== '') tone = +pitch;
-        osc.frequency.linearRampToValueAtTime(o.hz * 2 ** (tone / 12), t + len * 0.7);
-        osc.frequency.setValueAtTime(o.hz * 2 ** (tone / 12), end);
-        if (p[3]) {
-          form.slice(0, 3).forEach((b, k) => {
-            b.frequency.linearRampToValueAtTime(p[k] * o.size, t + move);
-            b.frequency.setValueAtTime(p[k] * o.size, end);
-          });
-        }
-        // Vor dem nächsten Selbstlaut stehen die Filter schon richtig
-        else {
-          let q = list
-            .slice(i + 1)
-            .map((e) => SOUNDS[e[0]])
-            .find((e) => e && e[3]);
-          if (q) form.slice(0, 3).forEach((b, k) => b.frequency.linearRampToValueAtTime(q[k] * o.size, end));
-        }
-        voice.gain.linearRampToValueAtTime(p[3], t + Math.min(0.035, len / 2));
-        voice.gain.setValueAtTime(p[3], end - 0.012);
-        if (p[5]) {
-          let from = p[7] ? t + len * 0.55 : t,
-            peak = p[6];
-          band.frequency.setValueAtTime(p[5], from);
-          air.gain.setValueAtTime(0, from);
-          air.gain.linearRampToValueAtTime(peak, from + (p[7] ? 0.004 : 0.025));
-          air.gain.setValueAtTime(peak, end - (p[7] ? 0.012 : 0.02));
-          air.gain.linearRampToValueAtTime(0, end + 0.012);
-        }
-        t = end;
-      });
-      voice.gain.linearRampToValueAtTime(0, t + 0.07);
-      for (let n of [osc, vib, breath]) {
-        n.start(at);
-        n.stop(t + 0.15);
-      }
-      return t - at;
-    }
-    const VOICES = {
-      pipo: { hz: 196, size: 1.13, vol: 0.4, slow: 1.14, vib: 20 },
-      mann: { hz: 112, size: 0.97, vol: 0.48, slow: 0.95, vib: 5, soft: 1900 },
-    };
-    function voice(who, line, X, Z) {
-      if (!playing() || !line) return;
-      let l = hypot(X - game.x, Z - game.z),
-        vol = Math.max(0, 1 - l / 38) ** 1.6;
-      if (vol < 0.01) return;
-      let to = gainNode(vol, sfxBus),
-        pan = audio.createStereoPanner?.();
-      if (pan) {
-        to.disconnect();
-        to.connect(pan);
-        pan.connect(sfxBus);
-        pan.pan.value = Math.max(
-          -0.7,
-          Math.min(0.7, ((X - game.x) * cos(game.a) + (Z - game.z) * sin(game.a)) / (l + 2)),
-        );
-      }
-      let s = utter(audio, to, audio.currentTime + 0.03, line, VOICES[who]);
-      setTimeout(
-        () => {
-          to.disconnect();
-          pan?.disconnect();
-        },
-        s * 1000 + 500,
-      );
-    }
+    const utter = (ctx, to, at, line, look) => utterLine(ctx, to, at, line, look);
+    const voice = (who, line, X, Z) => speakVoice(voiceWorld, who, line, X, Z);
     function click(X, Z) {
       if (playing()) {
         let v = nearness(X, Z, 25),
@@ -589,27 +302,12 @@ export function setup() {
     }
 
     // Sprüche: [Text, Lautschrift, Haltung]
-    const HELLO = ['Hoi mitänaaaand!', 'h oo0 ii7 _ m i4 t E6 n aaaaa9 aaa12 n8 d'],
-      CHEER = ['D Rega! D Rega!', 'd r eee7 g aa4 _ d r eee11 g aaa7'];
-    const CHAT = [
-      ['Hüt fliegt si no!', 'h yy3 t _ f l i e7 k t s i4 n oo9', 'zeigen'],
-      [
-        'Lueg, d Rega! … Ah nei, e Taube.',
-        'l uu5 x g _ d r eee9 g aa5 __ aa2 n E e4 i _ e2 t aa5 u b e0',
-        'zeigen',
-      ],
-      ['Isch da nöd herrlich?', 'i2 S _ d a4 n OO5 d _ h E e7 r l i9 c', 'hüpfen'],
-      ['I ha scho drü Föteli gmacht!', 'i2 h aa4 S o4 _ d r yy7 _ f OO9 t e7 l i5 g m aa4 c t', 'foto'],
-      ['Rot und wiss, da isch mis!', 'r oo4 t _ u2 n t _ w iii7 s _ d aa5 _ i4 S m iii9 s', 'hüpfen'],
-      ['Losed emol … nei, no nüt.', 'l oo5 s e d _ e2 m oo7 l __ n E e4 i _ n oo2 n yy0 t', 'lauschen'],
-    ];
-    const WATCH = [
-      CHEER,
-      ['Lueg, d Rega!', 'l uu7 x g _ d r eeee12 g aa9'],
-      ['Juhuiii!', 'i3 uu5 h uu7 iiii14'],
-      ['So schön rot am Himmel!', 's oo5 _ S OO7 n _ r oo10 t _ a4 m _ h ii7 m e l4'],
-      ['Schöni Landig, gäll!', 'S OO5 n i7 _ l aa9 n d i7 g _ g EE12 l'],
-    ];
+    const spoken = content.talk.pipo;
+    const toPair = ({ text, sound }) => [text, sound];
+    const HELLO = toPair(spoken.hello),
+      CHEER = toPair(spoken.cheer);
+    const CHAT = spoken.chat.map(({ text, sound, gesture }) => [text, sound, gesture]);
+    const WATCH = [CHEER, ...spoken.watch.map(toPair)];
     const any = (l) => l[Math.floor(Math.random() * l.length)];
     function pipoSays(f, [text, line], ms = 2900) {
       talk(f, text, ms);

@@ -3,7 +3,7 @@
 import type { Mesh } from 'three';
 import type { RoadVehicle } from '../../traffic/road-vehicle';
 import { BusModel, type BusModelDetail } from '../../../world/vehicles/bus-model';
-import { gameModels } from '../core/game-models';
+import { gameModels } from '../../models/game-models';
 
 const KIND = 'bus';
 const LOOK = 'bus-man-vbsg';

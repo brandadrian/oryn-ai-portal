@@ -28,7 +28,7 @@ A new look of a known shape is a picture and one line in `looks`. The build chec
 ## Use in the game
 
 ```ts
-import { gameModels } from '../core/game-models'; // in a part below src/app/parts/
+import { gameModels } from '../models/game-models';
 
 const model = await gameModels().create('man-navy'); // null: keep the former shape
 if (model) group.add(model);

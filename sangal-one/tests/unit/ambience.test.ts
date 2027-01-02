@@ -9,7 +9,7 @@ import {
   placeLevel,
   toDrop,
 } from '../../src/domain/audio/ambience';
-import { hertzOf, PRELUDE_BARS } from '../../src/domain/audio/organ-piece';
+import { hertzOf, organLevel, PRELUDE_BARS } from '../../src/domain/audio/organ-piece';
 
 describe('recorded ambient sounds', () => {
   it('has every file that an entry names, together at most 6 MB (FR-094)', () => {
@@ -77,6 +77,13 @@ describe('murmur and organ (FR-108)', () => {
     expect(one).toBeGreaterThan(0);
     expect(murmurLevel(me, Array(3).fill({ x: 2, z: 0 }))).toBeGreaterThan(one);
     expect(murmurLevel(me, Array(30).fill({ x: 1, z: 0 }))).toBe(1);
+  });
+
+  it('is clearly heard when walking past St. Laurenzen, not far away (FR-108)', () => {
+    const organ = { place: [17, -2], portal: [-2, 8], range: 70 } as const;
+    expect(organLevel(organ, { x: -2, z: 8 }).level).toBe(1);
+    expect(organLevel(organ, { x: 17, z: -22 }).level).toBeGreaterThan(0.4);
+    expect(organLevel(organ, { x: 100, z: -2 }).level).toBe(0);
   });
 
   it('plays the organ piece within the range of a keyboard (FR-108)', () => {

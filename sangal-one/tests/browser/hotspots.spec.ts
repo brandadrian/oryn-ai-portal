@@ -1,14 +1,11 @@
 import { expect } from '@playwright/test';
-import { HOTSPOTS } from '../../src/legacy/ui/hotspots.js';
+import content from '../../src/content/2027/hotspots.json' with { type: 'json' };
 import { test } from './game-page';
 
 const MAX_DISTANCE_M = 25;
 const SETTLE_MS = 1000;
 
-type Hotspot = [name: string, hint: string, x: number, z: number, lookX: number, lookZ: number];
-const hotspots = Object.values(HOTSPOTS).flat() as Hotspot[];
-
-for (const [name, , x, z] of hotspots) {
+for (const { name, x, z } of content.groups.flatMap((group) => group.places)) {
   test(name, async ({ sharedGame: game }) => {
     await game.jumpTo({ x, z });
     await game.page.waitForTimeout(SETTLE_MS);

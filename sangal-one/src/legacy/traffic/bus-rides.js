@@ -2,7 +2,22 @@
 // Die Linien kommen aus bus-data.js; gefahren wird mit driveTraffic (traffic.js)
 import * as T from 'three';
 import { game } from '../core/state.js';
-import { BUS_LINES, BUS_STOPS } from './bus-data.js';
+import { content } from '../core/loaded-data.js';
+import { paintBusSigns } from '../../world/vehicles/bus-signs';
+import { createCards } from '../../world/vehicles/picture-cards';
+import {
+  createBusLines,
+  exitToFollow,
+  fittingLines,
+  nextLineStop,
+  spotOnLine,
+} from '../../domain/transit/bus-route';
+import {
+  JOINT as JOINT_GAP,
+  describeRide,
+  exitSpots,
+  pullTails as pullTailParts,
+} from '../../domain/transit/bus-riding';
 import { C, S, atan2, cos, hypot, sin, sky, tex } from '../core/renderer.js';
 import {
   BUS_LOOKS,
@@ -25,132 +40,42 @@ import { lastLook } from '../ui/input.js';
 import { leafClear } from '../city/trees.js';
 
 export let fitBus, pullTails, foldBellows, boardLine, followLine, busStops, busLines, forceLine;
-export const BUS_KINDS = {
-  doppel: ['1', '2', '3', '4'],
-  gelenk: ['1', '2', '5', '6', '7', '8'],
-  bus: ['7', '8', '9', '10', '11', '12'],
-  post: ['120', '121', '180', '200', '210', '242'],
-};
+export let BUS_KINDS;
 export function setup() {
+  BUS_KINDS = content.buses.kinds;
+  const texts = content.buses.texts,
+    said = (text, line) => text.replace('{ref}', line.ref).replace('{destination}', line.dest);
   game.passenger = null;
   game.busInside = false;
   {
-    // Linien entpacken: Weg x,z mit Strecke at, Haltestellen mit ihrer Stelle auf dem Weg
-    const lines = BUS_LINES.map(([ref, dest, colour, stops, d]) => {
-      let L = { ref, dest, colour, x: [d[0]], z: [d[1]], at: [0] };
-      for (let i = 2; i < d.length; i += 2) {
-        let n = L.x.length - 1;
-        L.x.push(L.x[n] + d[i]);
-        L.z.push(L.z[n] + d[i + 1]);
-        L.at.push(L.at[n] + hypot(d[i], d[i + 1]));
-      }
-      let from = 0;
-      L.stops = stops.map((k) => {
-        let [name, X, Z] = BUS_STOPS[k],
-          p = spotOn(L, X, Z, null, from, 1e5);
-        from = p.s;
-        return { name, x: X, z: Z, s: p.s };
-      });
-      return L;
-    });
+    // Die Linien liegen als Weg x,z mit Strecke at; Haltestellen haben ihre Stelle s auf dem Weg
+    const lines = createBusLines(content.buses).map((L) => ({
+      ...L,
+      dest: L.destination,
+      stops: L.stops.map((h) => ({ ...h, s: h.at })),
+    }));
     // Nächste Stelle der Linie zu (X,Z), auf Wunsch nur in Fahrtrichtung A und ab der Strecke from
     function spotOn(L, X, Z, A = null, from = -1, reach = 1e5) {
-      let best = { d: 1e9, s: 0 },
-        { x: u, z: w, at } = L,
-        s = A === null ? 0 : sin(A),
-        c = A === null ? 0 : cos(A);
-      for (let i = 1; i < u.length; i++) {
-        if (at[i] < from || at[i - 1] > from + reach) continue;
-        let a = u[i] - u[i - 1],
-          b = w[i] - w[i - 1],
-          l = at[i] - at[i - 1];
-        if (!l || (A !== null && a * s - b * c < l * 0.55)) continue;
-        let k = Math.max(0, Math.min(1, ((X - u[i - 1]) * a + (Z - w[i - 1]) * b) / (l * l))),
-          d = hypot(u[i - 1] + a * k - X, w[i - 1] + b * k - Z);
-        if (d < best.d) best = { d, s: at[i - 1] + l * k };
-      }
-      return best;
+      let p = spotOnLine(L, { x: X, z: Z, heading: A }, { from, reach });
+      return { d: p.gap, s: p.at };
     }
 
     // ---------- Anzeigen und Schriften ----------
     // Ein Bild je Bus: oben Linie und Ziel, darunter die Anschriften und die Kontrollschilder
     function paintSigns(ve) {
-      let c = ve.sign.map.image,
-        g = c.getContext('2d'),
-        f = (x, y, w, h, col) => {
-          g.fillStyle = col;
-          g.fillRect(x, y, w, h);
-        },
-        post = ve.type.kind == 'post',
-        led = post || ve.type.kind == 'bus' ? '#ffab3d' : '#f2f7ee',
-        L = ve.line;
-      g.clearRect(0, 0, 1024, 512);
-      g.textBaseline = 'middle';
-      g.textAlign = 'left';
-      f(0, 0, 1024, 126, '#0b0e10');
-      g.font = 'bold 92px Arial Narrow,Arial';
-      g.fillStyle = led;
-      let num = L ? L.ref : '',
-        text = L ? L.dest : post ? 'PostAuto' : 'Dienstfahrt',
-        u = num ? 40 + g.measureText(num).width + 34 : 24;
-      g.fillText(num, 26, 68);
-      g.font = 'bold 78px Arial Narrow,Arial';
-      g.fillText(text, u, 68, 752 - u);
-      g.textAlign = 'center';
-      g.font = 'bold 108px Arial Narrow,Arial';
-      g.fillText(num, 896, 68, 230);
-      g.textAlign = 'left';
-      let brand = (x, a, b) => {
-        g.font = '600 76px Arial Narrow,Arial';
-        if (post) {
-          g.fillStyle = a;
-          g.fillText('PostAuto', x + 8, 192, 480);
-          return;
-        }
-        g.fillStyle = a;
-        g.fillText('st.galler', x + 8, 192);
-        g.fillStyle = b;
-        g.fillText('bus', x + 8 + g.measureText('st.galler').width, 192);
-      };
-      brand(0, post ? '#fcc200' : '#26292b', '#dc232b');
-      brand(512, post ? '#1b2024' : '#f4f4f1', '#f4f4f1');
-      g.fillStyle = '#f4f4f1';
-      g.font = 'bold 92px Arial';
-      if (!post) g.fillText('VBSG', 8, 322);
-      g.fillStyle = '#3a3d40';
-      g.font = 'bold 60px Arial';
-      g.fillText(ve.number, 300, 322);
-      let i = ve.plate % PLATES;
-      g.drawImage(paintwork.map.image, (i % 2) * 512, (i >> 1) * 64, 512, 64, 0, 448, 512, 64);
+      let c = ve.sign.map.image;
+      paintBusSigns(c.getContext('2d'), {
+        kind: ve.type.kind,
+        line: ve.line && { ref: ve.line.ref, destination: ve.line.dest },
+        number: ve.number,
+        plate: ve.plate,
+        plateCount: PLATES,
+        plates: paintwork.map.image,
+      });
       ve.sign.map.needsUpdate = true;
     }
     // Kleine Tafeln über der Karosserie: [Ecken links unten, rechts unten, rechts oben, links oben, Ausschnitt im Bild]
-    function cards(list) {
-      let p = [],
-        u = [];
-      for (let [a, b, c, d, [l, t, r, o]] of list) {
-        l /= 1024;
-        r /= 1024;
-        t = 1 - t / 512;
-        o = 1 - o / 512;
-        for (let [q, s, e] of [
-          [a, l, o],
-          [b, r, o],
-          [c, r, t],
-          [a, l, o],
-          [c, r, t],
-          [d, l, t],
-        ]) {
-          p.push(...q);
-          u.push(s, e);
-        }
-      }
-      let g = new T.BufferGeometry();
-      g.setAttribute('position', new T.Float32BufferAttribute(p, 3));
-      g.setAttribute('uv', new T.Float32BufferAttribute(u, 2));
-      g.computeVertexNormals();
-      return g;
-    }
+    const cards = createCards;
     const DEST = [0, 0, 768, 126],
       NUMBER = [768, 0, 1024, 126],
       BRAND = [0, 130, 512, 254],
@@ -271,10 +196,14 @@ export function setup() {
           a: ve.a,
           v: 0,
           left: 1,
-          hx: 1e9,
-          hz: 0,
-          ax: 0,
-          az: 0,
+          hitchX: 1e9,
+          hitchZ: 0,
+          axleX: 0,
+          axleZ: 0,
+          axle,
+          get halfLength() {
+            return type.hl;
+          },
           get ai() {
             return ve.ai;
           },
@@ -285,33 +214,13 @@ export function setup() {
     };
 
     // ---------- Gelenke ----------
-    const JOINT = 0.65,
+    const JOINT = JOINT_GAP,
       FOLDS = 11,
       foldMat = new T.MeshStandardMaterial({ color: 0x84868a, roughness: 0.9 }),
       FOLD = new T.BoxGeometry(2.4, 2.72, 0.1);
     // Jeder Wagenteil wird an seinem Gelenk gezogen, die Achse läuft nach
-    pullTails = (ve) => {
-      let p = ve;
-      for (let q of ve.tails) {
-        let X = p.x - sin(p.a) * (p.type.hl + JOINT),
-          Z = p.z + cos(p.a) * (p.type.hl + JOINT),
-          { axle } = q.type;
-        if (hypot(X - q.hx, Z - q.hz) > 4) q.a = p.a;
-        else {
-          let A = atan2(X - q.ax, -(Z - q.az)),
-            b = atan2(sin(A - p.a), cos(A - p.a));
-          q.a = p.a + Math.max(-0.95, Math.min(0.95, b));
-        }
-        q.hx = X;
-        q.hz = Z;
-        q.ax = X - sin(q.a) * axle;
-        q.az = Z + cos(q.a) * axle;
-        q.x = X - sin(q.a) * (JOINT + q.type.hl);
-        q.z = Z + cos(q.a) * (JOINT + q.type.hl);
-        q.v = ve.v;
-        p = q;
-      }
-    };
+    pullTails = (ve) =>
+      pullTailParts({ x: ve.x, z: ve.z, a: ve.a, v: ve.v, halfLength: ve.type.hl }, ve.tails);
     const A = new T.Vector3(),
       B = new T.Vector3(),
       P = new T.Vector3(),
@@ -363,15 +272,10 @@ export function setup() {
     }
     // Eine Linie wählen, die hier in dieser Richtung fährt; sonst ist es die falsche Strasse für einen Bus
     boardLine = (ve, X, Z, A, any) => {
-      let fit = lines
-        .filter((L) => BUS_KINDS[ve.type.kind].includes(L.ref))
-        .map((L) => [L, spotOn(L, X, Z, A)])
-        .filter(([, p]) => p.d < 9);
-      if (!fit.length && ve.type.kind != 'post')
-        fit = lines
-          .filter((L) => !BUS_KINDS.post.includes(L.ref))
-          .map((L) => [L, spotOn(L, X, Z, A)])
-          .filter(([, p]) => p.d < 9);
+      let fit = fittingLines(lines, BUS_KINDS, ve.type.kind, { x: X, z: Z, heading: A }).map((f) => [
+        f.line,
+        { d: f.spot.gap, s: f.spot.at },
+      ]);
       if (!fit.length) {
         if (!any) return false;
         setLine(ve, null);
@@ -382,31 +286,11 @@ export function setup() {
       return true;
     };
     // An der Kreuzung der Linie folgen; wo das nicht geht, so nah wie möglich an ihr bleiben
-    followLine = (ve, o) => {
-      let best = null,
-        min = Infinity,
-        b = ve.line;
-      for (let s of o) {
-        let e = s.next || s,
-          i = e.n >> 1,
-          j = Math.min(e.n - 1, i + 1),
-          p = spotOn(b.L, e.x[i], e.z[i], atan2(e.x[j] - e.x[i], -(e.z[j] - e.z[i])), b.s - 30, 400),
-          d = p.d;
-        if (p.d > 500) {
-          let m = e.n - 1;
-          d = 60 + spotOn(b.L, e.x[m], e.z[m], null, b.s - 30, 600).d;
-        }
-        if (d < min) {
-          min = d;
-          best = s;
-        }
-      }
-      return best;
-    };
+    followLine = (ve, o) => exitToFollow(ve.line.L, ve.line.s, o);
     // Die nächste Haltestelle ab der Front des Busses
     const nextStop = (ve) => {
       let b = ve.line;
-      return b && b.L.stops.find((h) => h !== b.served && h.s > b.s + ve.type.hl - 9);
+      return b && nextLineStop(b.L, { at: b.s, served: b.served }, ve.type.hl);
     };
     // Steht der Bus auf einer Spur und nicht mitten auf einer Kreuzung?
     const onLane = (ve) => {
@@ -455,8 +339,7 @@ export function setup() {
         if (b.lost > 6 || b.L.at.at(-1) - b.s < hl + 6) {
           let was = b.L;
           if (boardLine(ve, ve.x, ve.z, ve.a, false) && ve.line.L !== was) {
-            if (ve === game.passenger)
-              say('Der Bus fährt weiter als Linie ' + ve.line.ref + ' nach ' + ve.line.dest);
+            if (ve === game.passenger) say(said(texts.continuesAs, ve.line));
             return;
           }
           // Fern der Linie: als Fahrgast heisst es Umleitung, sonst wird der Bus ausser Sicht neu eingesetzt (stuck, siehe traffic.js)
@@ -528,7 +411,7 @@ export function setup() {
       ve.off = false;
       ve.skip = 0;
       if (ve.line) ve.line.wait = Math.max(ve.line.wait, 1.5);
-      say(ve.line ? 'Linie ' + ve.line.ref + ' nach ' + ve.line.dest : 'Mitfahrt im ' + ve.type.name);
+      say(ve.line ? said(texts.ride, ve.line) : texts.rideIn.replace('{name}', ve.type.name));
       chime();
     };
     game.askOff = () => {
@@ -536,7 +419,7 @@ export function setup() {
       if (Math.abs(ve.v) < 0.3) getOff();
       else {
         ve.off = true;
-        say('Der Bus hält an');
+        say(texts.stops);
       }
     };
     // Aussteigen: durch die vordere oder mittlere Türe rechts, sonst wo Platz ist
@@ -544,18 +427,7 @@ export function setup() {
       let ve = game.passenger,
         b = ve.line,
         { hl, hw } = ve.type,
-        r = hw + 0.75,
-        spots = [
-          [hl - 1.55, r],
-          [hl - 5.6, r],
-          [hl - 3, r],
-          [-hl + 0.5, r],
-          [hl - 1.55, r + 0.9],
-          [hl - 5.6, r + 0.9],
-          [hl + 0.9, 0.6],
-          [hl - 1.55, -r],
-          [0, -r],
-        ];
+        spots = exitSpots(hl, hw);
       game.passenger = game.ride = null;
       game.drive = false;
       let ok = stepOut(spots);
@@ -566,7 +438,7 @@ export function setup() {
         game.drive = true;
         ve.off = true;
         ve.skip = 14;
-        say('Hier ist kein Platz, der Bus hält weiter vorne');
+        say(texts.noRoom);
         return;
       }
       if (b) b.wait = Math.max(b.wait, 3);
@@ -574,7 +446,7 @@ export function setup() {
       game.pitch = 0;
       game.busInside = false;
       game.keys = {};
-      say('Ausgestiegen');
+      say(texts.left);
       chime();
     }
     // Am Rand des Strassennetzes wendet der Bus und fährt die Linie zurück, möglichst auf der Strasse der Gegenrichtung
@@ -632,7 +504,7 @@ export function setup() {
       extendPath(ve);
       box.classList.add('turn');
       setTimeout(() => box.classList.remove('turn'), 900);
-      say('Der Bus wendet' + (ve.line ? ' · ' + ve.line.ref + ' nach ' + ve.line.dest : ''));
+      say(ve.line ? said(texts.turnsAs, ve.line) : texts.turns);
       return true;
     }
     game.rideAlong = (dt) => {
@@ -692,19 +564,18 @@ export function setup() {
     };
     game.busHelp = () =>
       game.passenger
-        ? '<strong>E</strong>　Aussteigen　　<strong>F</strong>　' +
-          (game.busInside ? 'Ansicht von aussen' : 'Ansicht von vorne')
+        ? texts.helpRiding.replace('{view}', game.busInside ? texts.helpOutside : texts.helpFront)
         : nearBus()
-          ? '<strong>E</strong>　Mitfahren　　<strong>F</strong>　Selber fahren'
+          ? texts.helpNear
           : '';
     game.busButtons = (e, f) => {
       let near = nearBus(),
         on = !!(game.passenger || near);
       f.style.display = on ? 'block' : 'none';
-      if (game.passenger) f.textContent = 'An­sicht';
+      if (game.passenger) f.textContent = texts.buttonLook;
       else if (near) {
-        e.textContent = 'Mit­fahren';
-        f.textContent = 'Selber fahren';
+        e.textContent = texts.buttonRide;
+        f.textContent = texts.buttonDrive;
       }
     };
     // Kleine Anzeige: als Fahrgast und neben einem Bus
@@ -713,26 +584,20 @@ export function setup() {
       root.toggle('riding', !!game.passenger);
       box.hidden = !ve || !document.getElementById('big').hidden;
       if (box.hidden) return;
-      let b = ve.line;
-      if (!b) {
-        show('', ve.type.name, 'Dienstfahrt, kein Halt');
-        return;
-      }
-      let h = (b.wait > 0 && b.served) || nextStop(ve);
-      show(
-        b.ref,
-        b.dest,
-        ve.off
-          ? 'Hält zum Aussteigen'
-          : b.astray
-            ? 'Umleitung'
-            : !h
-              ? 'Endstation'
-              : b.wait > 0 && b.served
-                ? 'Haltestelle ' + h.name
-                : 'Nächster Halt: ' + h.name,
-        b.L.colour,
-      );
+      let b = ve.line,
+        r = describeRide(
+          b && {
+            line: b.L,
+            ref: b.ref,
+            destination: b.dest,
+            wait: b.wait,
+            served: b.served,
+            astray: b.astray,
+          },
+          { name: ve.type.name, asksToGetOff: !!ve.off, nextStop: nextStop(ve) },
+          texts,
+        );
+      show(r.tag, r.goal, r.next, b?.L.colour);
     }, 250);
     busLines = lines;
     forceLine = setLine;

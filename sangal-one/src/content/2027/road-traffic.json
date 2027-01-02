@@ -1,0 +1,46 @@
+{
+  "source": "Former scripts traffic/traffic.js and traffic/district-life.js. Ways are OpenStreetMap ways, speeds in metres per second",
+  "oldTown": {
+    "edge": [-338, 217, -408, 247],
+    "oneWay": [28653911, 8079171, 137896221, 74284012, 74284014, 74284255, 28653791, 310025503],
+    "noTraffic": [8081627],
+    "streets": ["primary", "secondary", "tertiary", "residential"],
+    "livingStreetsBeyond": { "z": -160, "x": -190 },
+    "limits": { "living_street": 5, "residential": 6.6, "other": 9 }
+  },
+  "districts": {
+    "limits": {
+      "primary": 9,
+      "secondary": 9,
+      "tertiary": 9,
+      "unclassified": 7.5,
+      "residential": 7.5,
+      "primary_link": 7.5,
+      "secondary_link": 7.5,
+      "tertiary_link": 7.5
+    },
+    "busOnlyLimit": 6,
+    "major": ["primary", "secondary", "tertiary"],
+    "fastRoads": ["trunk", "motorway", "motorway_link", "trunk_link"],
+    "paths": ["footway", "path", "pedestrian", "living_street"]
+  },
+  "mix": {
+    "small": ["klein", "gelenk", "van", "klein", "klein", "bus", "klein"],
+    "big": [
+      "klein",
+      "gelenk",
+      "van",
+      "klein",
+      "klein",
+      "bus",
+      "klein",
+      "doppel",
+      "klein",
+      "van",
+      "klein",
+      "post",
+      "klein"
+    ]
+  },
+  "parkedCar": "klein"
+}

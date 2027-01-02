@@ -107,6 +107,13 @@ def main(folder: Path) -> None:
     ]:
         write(name, window(source(file), seconds, "steady"), loop=True)
     write("stadium", source("stadium-cheering"), loop=False)
+    # FR-108
+    write("murmur-foyer", window(source("murmur-foyer"), 20, "steady"), loop=True)
+    write("murmur-group", window(source("murmur-group"), 12, "steady"), loop=True)
+    write("splash-water", window(source("splash-water"), 5, "loudest"), loop=False)
+    write("splash-jump", window(source("splash-jump"), 5, "loudest"), loop=False)
+    write("swim", window(source("swim"), 6, "loudest"), loop=False)
+    write("laughter", source("laughter"), loop=False)
 
 
 if __name__ == "__main__":

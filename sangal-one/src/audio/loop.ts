@@ -18,7 +18,7 @@ export class Loop {
   }
 
   /** Several times per second. With volume 0 the playing ends. */
-  set(buffer: AudioBuffer, volume: number, rate = 1): void {
+  set(buffers: readonly AudioBuffer[], volume: number, rate = 1): void {
     const studio = this.#studio;
     studio.glide(this.#volume.gain, volume, 0.15);
     if (volume <= 0) {
@@ -31,6 +31,8 @@ export class Loop {
     }
     if (this.#next > studio.now + PLAN_AHEAD_SECONDS) return;
     const at = Math.max(this.#next, studio.now);
+    const buffer = buffers[Math.floor(studio.random() * buffers.length)];
+    if (!buffer) return;
     const { offset, seconds } = loopPart(buffer.duration, FADE_SECONDS, studio.random);
     const fade = Math.min(FADE_SECONDS, seconds / 3);
     const source = new AudioBufferSourceNode(studio.context, { buffer, playbackRate: rate });

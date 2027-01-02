@@ -1,7 +1,15 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import sounds from '../../src/content/2027/sounds.json';
-import { echoAmount, engineBands, loopPart, placeLevel, toDrop } from '../../src/domain/audio/ambience';
+import {
+  echoAmount,
+  engineBands,
+  loopPart,
+  murmurLevel,
+  placeLevel,
+  toDrop,
+} from '../../src/domain/audio/ambience';
+import { hertzOf, PRELUDE_BARS } from '../../src/domain/audio/organ-piece';
 
 describe('recorded ambient sounds', () => {
   it('has every file that an entry names, together at most 6 MB (FR-094)', () => {
@@ -57,5 +65,23 @@ describe('recorded ambient sounds', () => {
     expect(toDrop(held, 100, 3)).toEqual([]);
     expect(toDrop(held, 70, 3)).toEqual(['old']);
     expect(toDrop(held, 0, 3)).toEqual(['old', 'newer']);
+  });
+});
+
+describe('murmur and organ (FR-108)', () => {
+  it('murmurs only where figures are, more with more of them (FR-108)', () => {
+    const me = { x: 0, z: 0 };
+    expect(murmurLevel(me, [])).toBe(0);
+    expect(murmurLevel(me, [{ x: 40, z: 0 }])).toBe(0);
+    const one = murmurLevel(me, [{ x: 2, z: 0 }]);
+    expect(one).toBeGreaterThan(0);
+    expect(murmurLevel(me, Array(3).fill({ x: 2, z: 0 }))).toBeGreaterThan(one);
+    expect(murmurLevel(me, Array(30).fill({ x: 1, z: 0 }))).toBe(1);
+  });
+
+  it('plays the organ piece within the range of a keyboard (FR-108)', () => {
+    expect(hertzOf(69)).toBe(440);
+    for (const bar of PRELUDE_BARS)
+      expect([...bar]).toEqual([...bar].sort((first, second) => first - second));
   });
 });

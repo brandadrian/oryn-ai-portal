@@ -19,8 +19,17 @@ export const sounds = z.strictObject({
   /** Folder of the files, relative to the page */
   folder: text,
   recordings: z.record(text, recording),
-  /** Muffled music of a radio station behind a door */
-  doors: z.array(z.strictObject({ name: text, place, station: z.number().int().positive() })),
+  /** Music of a radio station: muffled behind a door, or from a loudspeaker in the open */
+  music: z.array(
+    z.strictObject({
+      name: text,
+      place,
+      station: z.number().int().positive(),
+      from: z.enum(['door', 'loudspeaker']),
+    }),
+  ),
+  /** An organ that is heard through the walls of a church, clearest at the portal */
+  organ: z.strictObject({ place, portal: place, range: z.number().positive() }),
   texts: z.strictObject({ on: text, off: text }),
   horns: z.object({ usual: z.array(hertz).min(1) }).catchall(z.array(hertz).min(1)),
   gears: z.object({ usual: z.number().int().positive() }).catchall(z.number().int().positive()),

@@ -35,6 +35,17 @@ export function engineBands(speed: number, topSpeed: number): EngineBands {
   return { idle: 1 - moving, slow: moving * (1 - quick), fast: moving * quick, rate: 0.85 + share * 0.35 };
 }
 
+/** How many people make the murmur as loud as it gets */
+const FULL_CROWD = 4;
+export const MURMUR_RANGE = 14;
+
+/** Murmur grows with the number and closeness of figures, without figures there is none. */
+export const murmurLevel = (listener: Point, people: Iterable<Point>): number => {
+  let sum = 0;
+  for (const person of people) sum += nearness(distanceBetween(person, listener), MURMUR_RANGE);
+  return Math.min(1, sum / FULL_CROWD);
+};
+
 export type Ground = 'paving' | 'gravel' | 'grass';
 
 /** How much a place echoes: in an underpass a lot, between close walls a little. */

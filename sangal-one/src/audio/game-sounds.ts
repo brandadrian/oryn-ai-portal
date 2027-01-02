@@ -4,7 +4,8 @@ import { forVehicle, type VehicleSound } from '../domain/audio/engine-sound';
 import { nearness } from '../domain/audio/loudness';
 import { distanceBetween, type Point } from '../shared/geometry';
 import { CityAmbience } from './city-ambience';
-import type { DoorMusic } from './door-music';
+import type { PlaceMusic } from './place-music';
+import type { Organ } from './organ';
 import type { Mixer } from './mixer';
 import type { RecordedSounds } from './recorded-sounds';
 import type { Ride, SoundWorld } from './sound-world';
@@ -17,7 +18,8 @@ const BUMP_PAUSE_MS = 350;
 
 export interface Recorded {
   sounds: RecordedSounds;
-  doors: DoorMusic;
+  music: PlaceMusic;
+  organ: Organ;
   /** How much the place of the player echoes */
   echo: () => number;
 }
@@ -84,7 +86,8 @@ export class GameSounds {
     const ride = this.#world.ride();
     this.#world.humOwnSounds(!isPaused && Boolean(ride?.vehicle.hasOwnSounds));
     const recorded = this.#recorded;
-    recorded?.doors.update(studio, isPaused ? null : listener);
+    recorded?.music.update(studio, isPaused ? null : listener);
+    recorded?.organ.update(studio, isPaused ? null : listener);
     if (isPaused) {
       this.#pause(vehicles, listener, ride !== null);
       return;

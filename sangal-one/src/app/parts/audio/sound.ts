@@ -2,7 +2,8 @@
 import { parts } from '../parts';
 import { SoundControls } from '../../audio/sound-controls';
 import { SoundMemory } from '../../audio/sound-memory';
-import { DoorMusic } from '../../../audio/door-music';
+import { Organ } from '../../../audio/organ';
+import { PlaceMusic } from '../../../audio/place-music';
 import { GameSounds } from '../../../audio/game-sounds';
 import { RecordedSounds, type AmbienceWorld } from '../../../audio/recorded-sounds';
 import { echoAmount, type Ground, type Place } from '../../../domain/audio/ambience';
@@ -178,6 +179,7 @@ const ambience: AmbienceWorld = {
   trains: () => parts.railway.passingTrains(),
   fountains: () => measured.fountains,
   sausageStands: () => placesOf(content.mustard.stands),
+  people: () => parts.people.people.filter(({ group }) => group.visible).map(({ group }) => group.position),
 };
 
 function update(): void {
@@ -201,7 +203,8 @@ export function setup(): void {
   });
   sounds = new GameSounds(mixer, content.sounds, world, {
     sounds: new RecordedSounds(content.sounds, ambience),
-    doors: new DoorMusic(content.sounds.doors, content.radio.stations),
+    music: new PlaceMusic(content.sounds.music, content.radio.stations, () => game.a),
+    organ: new Organ(content.sounds.organ),
     echo: () => echoAmount(parts.decks.isPlayerBelow(), wallsAround()),
   });
   controls = new SoundControls(mixer, memory, content.sounds.texts, {

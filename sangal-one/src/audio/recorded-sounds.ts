@@ -1,5 +1,5 @@
 import type { SoundsContent } from '../content/schemas/sounds';
-import { engineBands, placeLevel, type Ground, type Place } from '../domain/audio/ambience';
+import { engineBands, murmurLevel, placeLevel, type Ground, type Place } from '../domain/audio/ambience';
 import { nearness } from '../domain/audio/loudness';
 import { distanceBetween, type Point } from '../shared/geometry';
 import { Loop } from './loop';
@@ -16,6 +16,8 @@ export interface AmbienceWorld {
   trains: () => readonly (Point & { speed: number })[];
   fountains: () => readonly Place[];
   sausageStands: () => readonly Place[];
+  /** Figures that stand or walk in the city */
+  people: () => Iterable<Point>;
 }
 
 const SILENT = { idle: 0, slow: 0, fast: 0, rate: 1 };
@@ -26,8 +28,12 @@ const PASS_PAUSE = 10;
 const TRAIN_RANGE = 45;
 const TRAIN_SPEED = 2;
 const TRAIN_PAUSE = 14;
-/** Sounds with a place that are played now and then instead of without end */
-const NOW_AND_THEN = new Set(['stadium']);
+/** Sounds with a place that are played now and then instead of without end: shortest and longest pause */
+const NOW_AND_THEN: Record<string, readonly [number, number] | undefined> = {
+  stadium: [12, 30],
+  splash: [3, 10],
+  laughter: [9, 25],
+};
 
 /** The recordings: cars, bus, trains, steps and the sounds of places. */
 export class RecordedSounds {
@@ -65,10 +71,13 @@ export class RecordedSounds {
       const places = live[name] ?? recording.places;
       if (!places || !recording.range) continue;
       const level = placeLevel(listener, places, recording.range);
-      if (NOW_AND_THEN.has(name)) {
-        if (level > 0) this.#once(studio, name, level, 12 + studio.random() * 18);
+      const pause = NOW_AND_THEN[name];
+      if (pause) {
+        const [shortest, longest] = pause;
+        if (level > 0) this.#once(studio, name, level, shortest + studio.random() * (longest - shortest));
       } else this.#loop(studio, name, level);
     }
+    this.#loop(studio, 'murmur', murmurLevel(listener, this.#world.people()));
   }
 
   /** Own car: idle, slow and fast cross-fade. False until the wanted ones are there. */
@@ -143,8 +152,8 @@ export class RecordedSounds {
   #loop(studio: Studio, name: string, level: number, rate = 1, key = name): boolean {
     let loop = this.#loops.get(key);
     // A silent recording is not asked for, so it can be freed
-    const [buffer] = level > 0 ? (this.#recordings.get(name, studio.context, studio.now) ?? []) : [];
-    if (!buffer) {
+    const buffers = level > 0 ? this.#recordings.get(name, studio.context, studio.now) : null;
+    if (!buffers) {
       loop?.stop();
       this.#heard.delete(key);
       return false;
@@ -153,14 +162,15 @@ export class RecordedSounds {
       loop = new Loop(studio);
       this.#loops.set(key, loop);
     }
-    loop.set(buffer, this.#gain(name) * level, rate);
+    loop.set(buffers, this.#gain(name) * level, rate);
     this.#heard.add(key);
     return true;
   }
 
   /** A single sound, at most every `pause` seconds. False if its file is not there. */
   #once(studio: Studio, name: string, level: number, pause: number): boolean {
-    const [buffer] = this.#recordings.get(name, studio.context, studio.now) ?? [];
+    const buffers = this.#recordings.get(name, studio.context, studio.now);
+    const buffer = buffers?.[Math.floor(studio.random() * buffers.length)];
     if (!buffer) return false;
     if (studio.now < (this.#next.get(name) ?? 0)) return true;
     this.#next.set(name, studio.now + pause);

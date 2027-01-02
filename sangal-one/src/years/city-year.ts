@@ -7,6 +7,8 @@ import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
 import type { StreetHousesContent } from '../content/schemas/houses';
 import type { OldTownShopsContent } from '../content/schemas/old-town-shops';
+import type { OldTownLandmarksContent } from '../content/schemas/old-town-landmarks';
+import type { OldTownPavingContent } from '../content/schemas/old-town-paving';
 import type { PhoneContent } from '../content/schemas/phone';
 import type { ScootersContent } from '../content/schemas/scooters';
 
@@ -33,6 +35,8 @@ export interface YearContent {
   multergasse?: MultergasseContent;
   neumarkt?: NeumarktContent;
   oldTownShops?: OldTownShopsContent;
+  oldTownLandmarks?: OldTownLandmarksContent;
+  oldTownPaving?: OldTownPavingContent;
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
   phone?: PhoneContent;

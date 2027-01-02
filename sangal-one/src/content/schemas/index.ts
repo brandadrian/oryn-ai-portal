@@ -6,6 +6,8 @@ import { multergasse } from './multergasse';
 import { mustard } from './mustard';
 import { neumarkt } from './neumarkt';
 import { oldTownShops } from './old-town-shops';
+import { oldTownLandmarks } from './old-town-landmarks';
+import { oldTownPaving } from './old-town-paving';
 import { streetHouses } from './houses';
 import { scooters } from './scooters';
 import { phone } from './phone';
@@ -22,6 +24,8 @@ export const schemas = {
   scooters,
   sounds,
   'old-town-shops': oldTownShops,
+  'old-town-landmarks': oldTownLandmarks,
+  'old-town-paving': oldTownPaving,
   spisergasse: streetHouses,
   underpasses,
   voices,

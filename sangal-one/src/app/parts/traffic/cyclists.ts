@@ -49,7 +49,7 @@ function createRider(count: number): Cyclist {
   );
 }
 
-export function ride(fleet: readonly RoadVehicle[], seconds: number): void {
+export function moveCyclists(fleet: readonly RoadVehicle[], seconds: number): void {
   const camera = (parts.renderer.C as Camera).position;
   const sight = parts.levels.DETAIL.big ? SIGHT_DETAILED_M : SIGHT_SIMPLE_M;
   for (const vehicle of fleet) {

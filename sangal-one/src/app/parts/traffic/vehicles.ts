@@ -274,7 +274,7 @@ export function lifeStep(dt: number): void {
     plate: content.roadVehicles.ownCar.plate,
     paintwork,
   });
-  parts.cyclists.ride(fleet, dt);
+  parts.cyclists.moveCyclists(fleet, dt);
 }
 
 export function placeVehicle(vehicle: RoadVehicle): void {

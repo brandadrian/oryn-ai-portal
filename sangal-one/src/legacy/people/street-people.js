@@ -1,6 +1,7 @@
 // SANGAL ONE · Strassenfiguren: Pipo, der fröhliche Rega-Fan, und der Mann, der nach einem Stutz fragt
 // Beide sind eigene Figuren aus wenigen Netzen, darum laufen sie nicht durch batchCrowd. Ein Netz je Glied, Farben in den Ecken
 import * as T from 'three';
+import { VOICES, speak as speakVoice, utter as utterLine } from '../../audio/voice-synth';
 import {
   angleBetween,
   bend,
@@ -9,6 +10,7 @@ import {
   createPartsBuilder,
   turnTo,
 } from '../../world/people/figure-builder';
+import { content } from '../core/loaded-data.js';
 import { game } from '../core/state.js';
 import { C, PI, S, atan2, cos, cube, hypot, mat, mesh, sin, tex } from '../core/renderer.js';
 import { faces, people, portraitMat, shadow, shirtGeo, sleeves, trousers } from './people.js';
@@ -46,170 +48,16 @@ export function setup() {
       b.d.textContent = text;
     }
 
-    // ---- Stimmen: Sägezahn durch vier Formantfilter, dazu Rauschen für h, s, t ... ----
-    // Laut: [F1,F2,F3, Stärke der Stimme, Dauer, Rauschen in Hertz, Stärke des Rauschens]; Verschlusslaute beginnen mit einer Pause
-    const SOUNDS = {
-      a: [780, 1250, 2550, 1, 0.1],
-      e: [430, 2000, 2600, 0.9, 0.085],
-      E: [620, 1750, 2500, 0.95, 0.09],
-      i: [290, 2250, 3000, 0.85, 0.08],
-      o: [440, 820, 2500, 1, 0.1],
-      u: [320, 760, 2350, 0.9, 0.085],
-      y: [290, 1750, 2250, 0.85, 0.085],
-      O: [420, 1500, 2350, 0.9, 0.085],
-      x: [480, 1400, 2500, 0.7, 0.06],
-      m: [260, 950, 2200, 0.42, 0.07],
-      n: [270, 1550, 2550, 0.42, 0.065],
-      l: [340, 1250, 2700, 0.55, 0.06],
-      r: [430, 1250, 1750, 0.5, 0.055],
-      w: [300, 800, 2300, 0.4, 0.06],
-      h: [0, 0, 0, 0, 0.07, 1500, 0.5],
-      s: [0, 0, 0, 0, 0.09, 6200, 0.3],
-      S: [0, 0, 0, 0, 0.1, 2900, 0.42],
-      f: [0, 0, 0, 0, 0.08, 4800, 0.16],
-      c: [0, 0, 0, 0, 0.08, 1900, 0.34],
-      t: [0, 0, 0, 0, 0.075, 4200, 0.5, 1],
-      k: [0, 0, 0, 0, 0.075, 1900, 0.5, 1],
-      p: [0, 0, 0, 0, 0.075, 900, 0.5, 1],
-      b: [250, 800, 2200, 0.22, 0.055, 900, 0.12, 1],
-      d: [250, 1600, 2600, 0.22, 0.055, 3600, 0.2, 1],
-      g: [250, 1900, 2400, 0.22, 0.055, 1900, 0.2, 1],
+    // ---- Stimmen: see src/audio/voice-synth.ts ----
+    const voiceWorld = {
+      isPlaying: () => playing(),
+      context: () => audio,
+      gainNode: (volume) => gainNode(volume, sfxBus),
+      output: () => sfxBus,
+      listener: () => ({ x: game.x, z: game.z, angle: game.a }),
     };
-    // Spricht eine Zeile in Lautschrift: 'h o0 iii7 m i4': Laut, Länge durch Wiederholung, Halbtöne über dem Grundton. Gibt die Dauer zurück
-    function utter(ctx, to, at, line, o) {
-      let bus = ctx.createGain(),
-        last = ctx.createBiquadFilter(),
-        voice = ctx.createGain(),
-        osc = ctx.createOscillator(),
-        vib = ctx.createOscillator(),
-        depth = ctx.createGain(),
-        breath = ctx.createBufferSource(),
-        air = ctx.createGain(),
-        band = ctx.createBiquadFilter();
-      let noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate),
-        d = noise.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      bus.gain.value = o.vol;
-      last.type = 'lowpass';
-      last.frequency.value = o.soft || 7000;
-      last.connect(bus);
-      bus.connect(to);
-      osc.type = 'sawtooth';
-      osc.connect(voice);
-      vib.frequency.value = 5.6;
-      depth.gain.value = o.vib || 14;
-      vib.connect(depth);
-      depth.connect(osc.detune);
-      voice.gain.value = 0;
-      breath.buffer = noise;
-      breath.loop = true;
-      breath.connect(band);
-      band.type = 'bandpass';
-      band.Q.value = 1.4;
-      band.connect(air);
-      air.connect(last);
-      air.gain.value = 0;
-      let form = [1, -1.1, 0.85, -0.3].map((g, i) => {
-        let b = ctx.createBiquadFilter(),
-          a = ctx.createGain();
-        b.type = 'bandpass';
-        b.Q.value = [5, 9, 11, 11][i];
-        b.frequency.value = [500, 1400, 2500, 3600][i] * o.size;
-        a.gain.value = g;
-        voice.connect(b);
-        b.connect(a);
-        a.connect(last);
-        return b;
-      });
-      let t = at,
-        tone = 0,
-        list = line
-          .split(' ')
-          .filter(Boolean)
-          .map((w) => {
-            let m = /^([a-zA-Z_])\1*/.exec(w);
-            return [m[1], m[0].length, w.slice(m[0].length)];
-          });
-      osc.frequency.setValueAtTime(o.hz, at);
-      voice.gain.setValueAtTime(0, at);
-      air.gain.setValueAtTime(0, at);
-      list.forEach(([c, n, pitch], i) => {
-        if (c == '_') {
-          voice.gain.linearRampToValueAtTime(0, t + 0.03);
-          t += 0.09 * n * o.slow;
-          voice.gain.setValueAtTime(0, t);
-          return;
-        }
-        let p = SOUNDS[c],
-          len = (p[4] + (n - 1) * 0.075) * o.slow,
-          end = t + len,
-          move = Math.min(0.05, len * 0.6);
-        if (pitch !== '') tone = +pitch;
-        osc.frequency.linearRampToValueAtTime(o.hz * 2 ** (tone / 12), t + len * 0.7);
-        osc.frequency.setValueAtTime(o.hz * 2 ** (tone / 12), end);
-        if (p[3]) {
-          form.slice(0, 3).forEach((b, k) => {
-            b.frequency.linearRampToValueAtTime(p[k] * o.size, t + move);
-            b.frequency.setValueAtTime(p[k] * o.size, end);
-          });
-        }
-        // Vor dem nächsten Selbstlaut stehen die Filter schon richtig
-        else {
-          let q = list
-            .slice(i + 1)
-            .map((e) => SOUNDS[e[0]])
-            .find((e) => e && e[3]);
-          if (q) form.slice(0, 3).forEach((b, k) => b.frequency.linearRampToValueAtTime(q[k] * o.size, end));
-        }
-        voice.gain.linearRampToValueAtTime(p[3], t + Math.min(0.035, len / 2));
-        voice.gain.setValueAtTime(p[3], end - 0.012);
-        if (p[5]) {
-          let from = p[7] ? t + len * 0.55 : t,
-            peak = p[6];
-          band.frequency.setValueAtTime(p[5], from);
-          air.gain.setValueAtTime(0, from);
-          air.gain.linearRampToValueAtTime(peak, from + (p[7] ? 0.004 : 0.025));
-          air.gain.setValueAtTime(peak, end - (p[7] ? 0.012 : 0.02));
-          air.gain.linearRampToValueAtTime(0, end + 0.012);
-        }
-        t = end;
-      });
-      voice.gain.linearRampToValueAtTime(0, t + 0.07);
-      for (let n of [osc, vib, breath]) {
-        n.start(at);
-        n.stop(t + 0.15);
-      }
-      return t - at;
-    }
-    const VOICES = {
-      pipo: { hz: 196, size: 1.13, vol: 0.4, slow: 1.14, vib: 20 },
-      mann: { hz: 112, size: 0.97, vol: 0.48, slow: 0.95, vib: 5, soft: 1900 },
-    };
-    function voice(who, line, X, Z) {
-      if (!playing() || !line) return;
-      let l = hypot(X - game.x, Z - game.z),
-        vol = Math.max(0, 1 - l / 38) ** 1.6;
-      if (vol < 0.01) return;
-      let to = gainNode(vol, sfxBus),
-        pan = audio.createStereoPanner?.();
-      if (pan) {
-        to.disconnect();
-        to.connect(pan);
-        pan.connect(sfxBus);
-        pan.pan.value = Math.max(
-          -0.7,
-          Math.min(0.7, ((X - game.x) * cos(game.a) + (Z - game.z) * sin(game.a)) / (l + 2)),
-        );
-      }
-      let s = utter(audio, to, audio.currentTime + 0.03, line, VOICES[who]);
-      setTimeout(
-        () => {
-          to.disconnect();
-          pan?.disconnect();
-        },
-        s * 1000 + 500,
-      );
-    }
+    const utter = (ctx, to, at, line, look) => utterLine(ctx, to, at, line, look);
+    const voice = (who, line, X, Z) => speakVoice(voiceWorld, who, line, X, Z);
     function click(X, Z) {
       if (playing()) {
         let v = nearness(X, Z, 25),
@@ -454,27 +302,12 @@ export function setup() {
     }
 
     // Sprüche: [Text, Lautschrift, Haltung]
-    const HELLO = ['Hoi mitänaaaand!', 'h oo0 ii7 _ m i4 t E6 n aaaaa9 aaa12 n8 d'],
-      CHEER = ['D Rega! D Rega!', 'd r eee7 g aa4 _ d r eee11 g aaa7'];
-    const CHAT = [
-      ['Hüt fliegt si no!', 'h yy3 t _ f l i e7 k t s i4 n oo9', 'zeigen'],
-      [
-        'Lueg, d Rega! … Ah nei, e Taube.',
-        'l uu5 x g _ d r eee9 g aa5 __ aa2 n E e4 i _ e2 t aa5 u b e0',
-        'zeigen',
-      ],
-      ['Isch da nöd herrlich?', 'i2 S _ d a4 n OO5 d _ h E e7 r l i9 c', 'hüpfen'],
-      ['I ha scho drü Föteli gmacht!', 'i2 h aa4 S o4 _ d r yy7 _ f OO9 t e7 l i5 g m aa4 c t', 'foto'],
-      ['Rot und wiss, da isch mis!', 'r oo4 t _ u2 n t _ w iii7 s _ d aa5 _ i4 S m iii9 s', 'hüpfen'],
-      ['Losed emol … nei, no nüt.', 'l oo5 s e d _ e2 m oo7 l __ n E e4 i _ n oo2 n yy0 t', 'lauschen'],
-    ];
-    const WATCH = [
-      CHEER,
-      ['Lueg, d Rega!', 'l uu7 x g _ d r eeee12 g aa9'],
-      ['Juhuiii!', 'i3 uu5 h uu7 iiii14'],
-      ['So schön rot am Himmel!', 's oo5 _ S OO7 n _ r oo10 t _ a4 m _ h ii7 m e l4'],
-      ['Schöni Landig, gäll!', 'S OO5 n i7 _ l aa9 n d i7 g _ g EE12 l'],
-    ];
+    const spoken = content.talk.pipo;
+    const toPair = ({ text, sound }) => [text, sound];
+    const HELLO = toPair(spoken.hello),
+      CHEER = toPair(spoken.cheer);
+    const CHAT = spoken.chat.map(({ text, sound, gesture }) => [text, sound, gesture]);
+    const WATCH = [CHEER, ...spoken.watch.map(toPair)];
     const any = (l) => l[Math.floor(Math.random() * l.length)];
     function pipoSays(f, [text, line], ms = 2900) {
       talk(f, text, ms);

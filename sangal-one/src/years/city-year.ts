@@ -7,6 +7,7 @@ import type { SoundsContent } from '../content/schemas/sounds';
 import type { RadioContent } from '../content/schemas/radio';
 import type { FootballContent } from '../content/schemas/football';
 import type { MultergasseContent } from '../content/schemas/multergasse';
+import type { TalkContent } from '../content/schemas/talk';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
@@ -52,6 +53,7 @@ export interface YearContent {
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
   people?: PeopleContent;
+  talk?: TalkContent;
   phone?: PhoneContent;
   rail?: RailContent;
   buses?: BusesContent;

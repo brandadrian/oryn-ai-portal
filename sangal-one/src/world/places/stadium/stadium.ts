@@ -16,6 +16,8 @@ import { drawSquad, type SquadShapes } from './squad';
 import { drawStands } from './stands';
 import { drawEdgeLamps, drawStructure } from './structure';
 import { addTerraceLevels, addTerraceSolids, drawTerrace } from './terrace';
+import { addFootbridgeLevels } from './footbridge-plan';
+import { drawFootbridges } from './footbridges';
 import type { LevelMap } from '../../../domain/levels/level-map';
 import { drawFurnitureHall } from './furniture-hall';
 import { drawWestcenter } from './westcenter';
@@ -47,9 +49,10 @@ export class Stadium {
     private readonly content: StadiumContent,
   ) {}
 
-  /** Makes the terrace passable, once for the whole game */
+  /** Makes the terrace and the footbridges passable, once for the whole game */
   addLevels(levels: LevelMap): void {
     addTerraceLevels(levels, this.#plan);
+    addFootbridgeLevels(levels);
   }
 
   /** Called for every tile of the stadium */
@@ -85,6 +88,7 @@ export class Stadium {
     drawStands(bowl);
     drawStructure(bowl);
     drawTerrace(bowl);
+    drawFootbridges(bowl);
     const lamps = new ColoredFaces();
     drawEdgeLamps(bowl, lamps);
     drawFloods(bowl, lamps);

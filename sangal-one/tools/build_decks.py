@@ -23,6 +23,9 @@ def ground(x, z):
 WIDTH = dict(motorway=11, trunk=9, primary=8.4, secondary=7.6, tertiary=6.6, residential=5.4, unclassified=5, living_street=4.8, service=3.4, pedestrian=5, footway=1.9, path=1.3, track=2.6, cycleway=2.2, rail=3.4, steps=2)
 KINDS = list(WIDTH); WALKS = {'primary', 'secondary', 'tertiary', 'residential', 'unclassified'}
 SMALL = {'footway', 'path', 'cycleway', 'steps', 'track', 'service', 'pedestrian'}
+# Footbridges built by hand, by their first point: src/world/places/stadium/footbridge-plan.ts
+BY_HAND = [(-5506.7, 1696.9), (-5342.7, 1715.3), (-5366.4, 1866.3), (-5438.4, 1870.2)]
+by_hand = lambda q: any(math.hypot(x - a, z - b) < .5 for x, z in (q[0], q[-1]) for a, b in BY_HAND)
 bridges, others = [], []
 for e in json.load(open(A.osm))['elements']:
     t = e.get('tags', {})
@@ -34,7 +37,7 @@ for e in json.load(open(A.osm))['elements']:
     way = {'k': k, 'q': [tuple(map(float, p)) for p in q], 'n': t.get('name', ''), 'one': t.get('oneway') == 'yes', 'link': '_link' in t.get('highway', ''), 'cover': t.get('bridge') == 'covered' or 'edeckte' in t.get('name', ''), 'w': 6 if t.get('waterway') == 'river' else 1.5}
     if t.get('bridge') not in (None, 'no') and k in WIDTH:
         # The old town keeps its own ground; nothing outside the tiles
-        if k == 'steps' or all(-345 < x < 225 and -415 < z < 254 for x, z in way['q']) or any(ground(*p) is None for p in way['q']): continue
+        if k == 'steps' or all(-345 < x < 225 and -415 < z < 254 for x, z in way['q']) or any(ground(*p) is None for p in way['q']) or k == 'footway' and by_hand(way['q']): continue
         bridges.append(way)
     else: others.append(way)
 others = [w for w in others if any(ground(*p) is not None for p in w['q'])]

@@ -4,6 +4,7 @@ import type { Position } from '../../../shared/geometry';
 import type { LevelMap } from '../../../domain/levels/level-map';
 import { createStrip } from '../../../domain/levels/level-map';
 import type { Bowl } from './bowl';
+import { isAtFootbridge } from './footbridge-plan';
 import { addOutline, type StadiumTile } from './ground';
 import { point, toWorld, type Plan, type Spot } from './plan';
 import {
@@ -94,20 +95,22 @@ function drawDeck(bowl: Bowl, lines: { edge: Spot[]; glass: Spot[]; end: Spot[] 
   });
 }
 
+/** Railing in pieces of about 2.4 m. Where a footbridge begins it is open. */
 function drawRailing(bowl: Bowl, { from, to, length, inward }: EdgePiece): void {
   const inset = 0.25;
   const [first, second] = [moved(from, inward, inset), moved(to, inward, inset)];
-  for (const height of [RAIL_HEIGHT_M, RAIL_HEIGHT_M * 0.68])
-    bowl.bar(
-      point(...first, TERRACE_Y + height),
-      point(...second, TERRACE_Y + height),
-      [0.06, 0.06],
-      RAIL_COLOR,
-    );
   const count = Math.round(length / 2.4);
   for (let i = 0; i < count; i++) {
-    const at = between(first, second, i / count);
-    bowl.part(point(...at, TERRACE_Y + RAIL_HEIGHT_M / 2), [0.06, RAIL_HEIGHT_M, 0.06], RAIL_COLOR);
+    if (isAtFootbridge(...toWorld(...between(first, second, (i + 0.5) / count)))) continue;
+    const [start, end] = [between(first, second, i / count), between(first, second, (i + 1) / count)];
+    for (const height of [RAIL_HEIGHT_M, RAIL_HEIGHT_M * 0.68])
+      bowl.bar(
+        point(...start, TERRACE_Y + height),
+        point(...end, TERRACE_Y + height),
+        [0.06, 0.06],
+        RAIL_COLOR,
+      );
+    bowl.part(point(...start, TERRACE_Y + RAIL_HEIGHT_M / 2), [0.06, RAIL_HEIGHT_M, 0.06], RAIL_COLOR);
   }
 }
 

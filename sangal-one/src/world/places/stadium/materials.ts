@@ -34,6 +34,8 @@ export interface StadiumMaterials {
   roofShade: Material;
   pylon: Material;
   solar: Material;
+  /** Roof of glass that lets the sky through */
+  canopy: Material;
   hallNameBlue: Material;
   hallNameYellow: Material;
 }
@@ -103,6 +105,14 @@ export function createStadiumMaterials(
     map: field.paintNet(),
   });
   const screen = flat(field.paintScreen(content.screen));
+  const canopy = new MeshStandardMaterial({
+    transparent: true,
+    opacity: 0.35,
+    depthWrite: false,
+    vertexColors: true,
+    roughness: 0.15,
+    side: DoubleSide,
+  });
   const flatPictures = createFlatPictures(content);
   const south = createPlaceSurface(stand.paintSeatLetters(random, content.seatLetters.south), {
     roughness: 0.75,
@@ -110,5 +120,5 @@ export function createStadiumMaterials(
   const ends = createPlaceSurface(stand.paintSeatLetters(random, content.seatLetters.ends), {
     roughness: 0.75,
   });
-  return { ...surfaces, ...flatPictures, seats, south, ends, pitch, net, screen, solar };
+  return { ...surfaces, ...flatPictures, seats, south, ends, pitch, net, screen, solar, canopy };
 }

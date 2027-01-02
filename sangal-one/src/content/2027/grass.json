@@ -15,5 +15,6 @@
     }
   },
   "usual": "lawn",
+  "edgeOfTown": { "look": "meadow", "mostHouses": 4 },
   "areas": [{ "name": "Steg am Mannenweier", "at": [615, 472], "radius": 75, "look": "meadow" }]
 }

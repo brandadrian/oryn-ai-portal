@@ -23,6 +23,8 @@ export interface StripWorld {
   heightAt: (x: number, z: number) => number;
   /** Places that draw their own ground */
   isLeftOut: (x: number, z: number) => boolean;
+  /** Ground of a square that is painted over the streets */
+  isCovered: (x: number, z: number) => boolean;
 }
 
 /** Ways without cars: one flat strip without kerbs */
@@ -161,7 +163,9 @@ class StripBuilder {
       corner(to, toSide, right, rightLift),
       corner(from, fromSide, right, rightLift),
     ];
-    this.add(color, isHidden ? cutOff(corners, isHidden) : corners);
+    const isGone: IsHidden = (cornerX, cornerZ, offset) =>
+      this.world.isCovered(cornerX, cornerZ) || Boolean(isHidden?.(cornerX, cornerZ, offset));
+    this.add(color, cutOff(corners, isGone));
   }
 }
 
@@ -224,4 +228,40 @@ export function buildStreetStrips(streets: readonly StreetWay[], world: StripWor
     if (KINDS_WITH_CENTRE_LINE.has(way.kind) && !way.isOneWay) drawCentreLine(builder, way);
   }
   return builder.strips;
+}
+
+export interface PavedStreet {
+  line: readonly Point[];
+  half: number;
+}
+
+/**
+ * The old town has streets without sidewalks: asphalt with a flush row of stones along its edges. The pieces are
+ * just short enough that they are not divided again on the ground, see drape.ts.
+ */
+const FLUSH = { width: 0.22, lift: 0.03, step: 2.2, widest: 2 };
+
+/** Corners of the triangles of all streets of the old town, heights are above the ground */
+export function buildFlushStreets(streets: readonly PavedStreet[]): { asphalt: number[]; kerb: number[] } {
+  const builder = new StripBuilder({ heightAt: () => 0, isLeftOut: () => false, isCovered: () => false });
+  const ways = streets
+    .filter(({ line }) => line.length > 1)
+    .map(({ line, half }): Way => {
+      const points = splitLine(roundCorners(line), FLUSH.step);
+      return { kind: '', half, color: 'asphalt', isOneWay: true, points, sides: sidesOf(points) };
+    });
+  for (const way of ways) {
+    drawLanes(builder, way, way.half * WIDTH_LIFT, FLUSH.widest);
+    const isHidden = hiddenAlong(way, ways);
+    for (const side of [-1, 1])
+      for (let i = 0; i < way.points.length - 1; i++)
+        builder.piece(
+          way,
+          i,
+          'kerb',
+          [side * way.half, FLUSH.lift, side * (way.half + FLUSH.width), FLUSH.lift],
+          isHidden,
+        );
+  }
+  return { asphalt: builder.strips.get('asphalt') ?? [], kerb: builder.strips.get('kerb') ?? [] };
 }

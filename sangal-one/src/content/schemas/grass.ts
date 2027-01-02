@@ -15,12 +15,14 @@ export const grass = z
     source: text,
     looks: z.record(text, grassLook),
     usual: text,
+    /** Open land in a square of 200 m with so few houses, at the edge of the town */
+    edgeOfTown: z.object({ look: text, mostHouses: z.int().nonnegative() }),
     areas: z.array(z.object({ name: text, at: pair, radius: z.number().positive(), look: text })),
   })
   .refine(
-    ({ looks, usual, areas }) =>
-      [usual, ...areas.map(({ look }) => look)].every((name) => Object.hasOwn(looks, name)),
-    { path: ['looks'], error: 'usual or an area names a look that does not exist' },
+    ({ looks, usual, edgeOfTown, areas }) =>
+      [usual, edgeOfTown.look, ...areas.map(({ look }) => look)].every((name) => Object.hasOwn(looks, name)),
+    { path: ['looks'], error: 'usual, edgeOfTown or an area names a look that does not exist' },
   );
 
 export type GrassLook = z.infer<typeof grassLook>;

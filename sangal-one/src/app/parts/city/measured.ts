@@ -10,7 +10,13 @@ import {
 import type { HouseStyle } from '../../../world/building-kit/house-style';
 import { createOldTownStyle, type KnownHouses } from '../../../world/city/invented-style';
 import { drawOldTownHouses, type OldTownParts } from '../../../world/city/old-town-houses';
-import { createSetts, drawAbbeyPaving, drawSetts, drawStreets } from '../../../world/city/old-town-streets';
+import {
+  createKerb,
+  createSetts,
+  drawAbbeyPaving,
+  drawSetts,
+  drawStreets,
+} from '../../../world/city/old-town-streets';
 import { drawRoundOriel, ROUND_ORIEL_HOUSE } from '../../../world/city/round-oriel';
 import { createPlacedSurface } from '../../../world/rendering/materials';
 import { content, data, measured } from '../core/loaded-data';
@@ -93,7 +99,7 @@ export function setup(): void {
   const fronts = findFronts(measured.houses, HOUSES, linesOf(shoppingStreet.name));
   corner = findCorners(measured.houses);
   drawOldTownHouses(createHouseTools(fronts, corner, copper), measured.houses);
-  parts.shapes.roads.push(...drawStreets(game.batch, data, { grass, street }));
+  parts.shapes.roads.push(...drawStreets(game.batch, data, { grass, street, kerb: createKerb() }));
   drawAbbeyPaving(game.batch, abbeyPaving);
   drawSetts(game.batch, createSetts(random), shoppingStreet.line);
   const front = fronts.get(ROUND_ORIEL_HOUSE);

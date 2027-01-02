@@ -1,7 +1,8 @@
 // Blades of grass around the player (FR-106), see world/nature/grass-field.ts. Looks and areas: content/2027/grass.json
 import type { GrassLook } from '../../../content/schemas/grass';
 import { isInOldTown, OLD_TOWN } from '../../../domain/city/old-town-area';
-import { isGreen, type GreenMap } from '../../../domain/nature/green-map';
+import { isGreen, isOpenLand, type GreenMap } from '../../../domain/nature/green-map';
+import { MEADOW_COLOR } from '../../../world/city/district/ground-picture';
 import type { TileView } from '../../../world/city/district/tile-view';
 import { GrassField } from '../../../world/nature/grass-field';
 import { paintOldTownGreen, readGreen, type FlatPart } from '../../../world/nature/green-pictures';
@@ -21,7 +22,11 @@ const tileMaps = new WeakMap<TileView, GreenMap>();
 let isWaiting = false;
 let nearTiles: string | null = null;
 
+/** A phone shows only the picture of the ground */
+const hasBlades = (): boolean => Boolean(parts.levels.DETAIL.grass) && !parts.districts.SMALL_SCREEN;
+
 export function rememberFlatPart(part: FlatPart): void {
+  if (!hasBlades()) return;
   flatParts.push(part);
 }
 
@@ -30,11 +35,8 @@ function mapOfTile(tile: TileView): GreenMap {
   if (known) return known;
   const size = parts.districts.districts.tile;
   const picture = parts.districtBuild.paintGround(tile, TILE_PX);
-  const map = readGreen(picture.image as HTMLCanvasElement, {
-    x0: tile.cx - size / 2,
-    z0: tile.cz - size / 2,
-    scale: TILE_PX / size,
-  });
+  const place = { x0: tile.cx - size / 2, z0: tile.cz - size / 2, scale: TILE_PX / size };
+  const map = readGreen(picture.image as HTMLCanvasElement, place, MEADOW_COLOR);
   tileMaps.set(tile, map);
   return map;
 }
@@ -60,11 +62,18 @@ const isOwnGround = (x: number, z: number): boolean =>
     ({ box: [west, east, north, south] }) => x > west && x < east && z > north && z < south,
   );
 
+function isEdgeOfTown(x: number, z: number): boolean {
+  const tile = isInOldTown(x, z) ? null : parts.districts.districts.tileAt(x, z);
+  if (!tile || tile.houses.length > content.grass.edgeOfTown.mostHouses) return false;
+  return isOpenLand(mapOfTile(tile), x, z);
+}
+
 function lookAt(x: number, z: number): GrassLook {
-  const { looks, usual, areas } = content.grass;
+  const { looks, usual, edgeOfTown, areas } = content.grass;
   const area = areas.find(({ at, radius }) => Math.hypot(x - at[0], z - at[1]) < radius);
-  const look = looks[area?.look ?? usual];
-  if (!look) throw new Error(`There is no grass ${area?.look ?? usual}`);
+  const name = area?.look ?? (isEdgeOfTown(x, z) ? edgeOfTown.look : usual);
+  const look = looks[name];
+  if (!look) throw new Error(`There is no grass ${name}`);
   return look;
 }
 

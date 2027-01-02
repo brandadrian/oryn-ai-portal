@@ -1,10 +1,12 @@
 import type { Material, MeshStandardMaterial } from 'three';
 import { clipToOldTown, type GroundPoint } from '../../domain/city/old-town-area';
 import { oldTownHalfWidth } from '../../domain/city/road-kinds';
+import { roundCorners } from '../../domain/city/smooth-line';
+import { buildFlushStreets, type PavedStreet } from '../../domain/city/street-strips';
 import type { Random } from '../../shared/random';
 import type { CityBatch } from '../building-kit/city-batch';
 import { addGrain, paintTexture } from '../rendering/canvas-texture';
-import { createPlacedSurface } from '../rendering/materials';
+import { createPlacedSurface, createSurface } from '../rendering/materials';
 
 /** Number, line or outline, use of a building, kind of street, name. The rest of the entry is not used */
 export type MapLine = readonly [
@@ -18,6 +20,8 @@ export type MapLine = readonly [
 
 /** Ways without asphalt: the paving of the old town shows there */
 const PAVED_KINDS = ['pedestrian', 'footway', 'steps', 'path', 'cycleway', 'corridor', 'platform'];
+const KERB_COLOR = 0xb9b4aa;
+const METRES_PER_PICTURE = 6;
 const MEADOW_UP_M = 0.012;
 /** Service ways on the abbey square are paved */
 const ABBEY_SQUARE = { minX: -78, maxX: 96, minZ: 65, maxZ: 151 };
@@ -31,9 +35,10 @@ const isOnAbbeySquare = ([x, z]: GroundPoint): boolean =>
 export function drawStreets(
   batch: CityBatch,
   lines: readonly MapLine[],
-  { grass, street }: { grass: Material; street: Material },
+  { grass, street, kerb }: { grass: Material; street: Material; kerb: Material },
 ): [line: readonly GroundPoint[], name: string][] {
   const named: [readonly GroundPoint[], string][] = [];
+  const streets: PavedStreet[] = [];
   for (const [, points, building, kind, name] of lines) {
     if (points.every(isFarFrom) || building) continue;
     if (!kind) {
@@ -43,29 +48,32 @@ export function drawStreets(
     }
     if (name) named.push([points, name]);
     const isPaved = PAVED_KINDS.includes(kind) || (kind === 'service' && points.some(isOnAbbeySquare));
-    if (!isPaved) drawAsphalt(batch, street, clipToOldTown(points), oldTownHalfWidth(kind));
+    if (isPaved) continue;
+    const line = clipToOldTown(points).map(([x, z]) => ({ x, z }));
+    streets.push({ line, half: oldTownHalfWidth(kind) });
   }
+  const strips = buildFlushStreets(streets);
+  addTriangles(batch, street, strips.asphalt);
+  addTriangles(batch, kerb, strips.kerb);
   return named;
 }
 
-function drawAsphalt(batch: CityBatch, street: Material, line: readonly GroundPoint[], half: number): void {
-  for (const [index, [endX, endZ]] of line.entries()) {
-    const start = line[index - 1];
-    if (!start) continue;
-    const [x, z] = start;
-    const angle = Math.atan2(endZ - z, endX - x);
-    const [dx, dz] = [Math.sin(angle) * half, -Math.cos(angle) * half];
-    batch.quad(
-      street,
-      [
-        [x + dx, 0, z + dz],
-        [endX + dx, 0, endZ + dz],
-        [endX - dx, 0, endZ - dz],
-        [x - dx, 0, z - dz],
-      ],
-      Math.hypot(x - endX, endZ - z) / 4,
-    );
+function addTriangles(batch: CityBatch, material: Material, corners: readonly number[]): void {
+  const [positions, uvs] = batch.trianglesOf(material);
+  for (let i = 0; i < corners.length; i += 3) {
+    const [x = 0, y = 0, z = 0] = corners.slice(i, i + 3);
+    positions.push(x, y, z);
+    uvs.push(x / METRES_PER_PICTURE, z / METRES_PER_PICTURE);
   }
+}
+
+/** Row of light stones along the asphalt */
+export function createKerb(): MeshStandardMaterial {
+  const material = createSurface(null, KERB_COLOR);
+  material.userData = { ground: true };
+  material.polygonOffset = true;
+  material.polygonOffsetFactor = material.polygonOffsetUnits = -4;
+  return material;
 }
 
 export function drawAbbeyPaving(batch: CityBatch, paving: Material): void {
@@ -129,7 +137,8 @@ function edgesAlong(line: readonly GroundPoint[]): Edges[] {
 }
 
 /** Paves a street along its middle line, in short pieces so that it follows the ground. */
-export function drawSetts(batch: CityBatch, setts: Material, line: readonly GroundPoint[]): void {
+export function drawSetts(batch: CityBatch, setts: Material, corners: readonly GroundPoint[]): void {
+  const line = roundCorners(corners.map(([x, z]) => ({ x, z }))).map(({ x, z }): GroundPoint => [x, z]);
   const edges = edgesAlong(line);
   let along = 0;
   for (const [index, end] of line.entries()) {

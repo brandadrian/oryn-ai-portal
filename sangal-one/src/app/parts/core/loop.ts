@@ -62,9 +62,11 @@ function moveTraffic(dt: number): void {
 
 function moveFeatures(dt: number): void {
   const mustard: { mustard: Moving } = parts.mustard;
+  const missions: { missions?: Moving } = parts.missions;
   const phone: { playerPhone?: Moving } = parts.calledPeople;
   const football: { footballTraining?: Moving } = parts.footballTraining;
   mustard.mustard.update(dt);
+  missions.missions?.update(dt);
   phone.playerPhone?.update(dt);
   football.footballTraining?.update(dt);
 }

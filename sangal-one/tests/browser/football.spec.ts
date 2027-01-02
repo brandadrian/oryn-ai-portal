@@ -17,6 +17,14 @@ async function stand(game: GamePage, place: { x: number; z: number }, lookAt: { 
   );
 }
 
+const question = (game: GamePage) => game.page.getByRole('group', { name: 'Mitspielen?' });
+
+/** Walks away, so that the next visit begins with the question again. */
+async function leave(game: GamePage): Promise<void> {
+  await stand(game, { x: 0, z: 62 }, { x: 0, z: 90 });
+  await expect.poll(() => game.page.evaluate(() => window.footballTraining.invitation.state)).toBe('apart');
+}
+
 const tally = (game: GamePage) => game.page.evaluate(() => ({ ...window.footballTraining.training.tally }));
 
 test('the two practise in sight of the hotspot', async ({ sharedGame: game }, { outputDir, project }) => {
@@ -30,18 +38,50 @@ test('the two practise in sight of the hotspot', async ({ sharedGame: game }, { 
   game.expectNoErrors();
 });
 
-test('the player gets the ball and shoots at the goal', async ({ sharedGame: game }, {
+test('asks once per visit, after «Nein» nobody passes to the player', async ({ sharedGame: game }, {
   outputDir,
   project,
 }) => {
   await game.jumpTo(HOTSPOT);
-  await stand(game, { x: 3, z: 15.5 }, { x: -0.5, z: 0 });
-  await expect(game.page.locator('.bubble:visible').first()).toBeVisible({ timeout: 10_000 });
-  await game.page.screenshot({ path: `${outputDir}/../football-${project.name}-greeting.png` });
-  await expect.poll(async () => (await tally(game)).shot, { timeout: 30_000 }).toBeGreaterThan(0);
-  for (let i = 0; i < 5; i++) {
-    await game.page.screenshot({ path: `${outputDir}/../football-${project.name}-shot-${i}.png` });
-  }
+  await stand(game, { x: 6, z: 16 }, { x: 0, z: 0 });
+  await expect(question(game)).toBeVisible();
+  await expect(question(game)).toContainText('Mitspielen?');
+  await game.page.screenshot({ path: `${outputDir}/../football-${project.name}-question.png` });
+  await question(game).getByText('Nein').click();
+  await expect(question(game)).toBeHidden();
+  const before = await tally(game);
+  await game.page.waitForTimeout(8000);
+  expect((await tally(game)).passToPlayer).toBe(before.passToPlayer);
+  await expect(question(game)).toBeHidden();
+  await leave(game);
+  game.expectNoErrors();
+});
+
+test('after «Ja» one button is enough to shoot', async ({ sharedGame: game }, { outputDir, project }) => {
+  const isPhone = Boolean(project.use.hasTouch);
+  const button = game.page.locator('#shoot');
+  await game.jumpTo(HOTSPOT);
+  await stand(game, { x: 6, z: 16 }, { x: 0, z: 0 });
+  if (isPhone) await question(game).getByText('Ja').click();
+  else await game.page.keyboard.press('KeyJ');
+  await expect.poll(async () => (await tally(game)).passToPlayer, { timeout: 5000 }).toBeGreaterThan(0);
+  const before = await tally(game);
+  const distance = await game.page.evaluate(() => {
+    const { x, z } = window.footballTraining.frame.toWorld({ x: 0, z: 0 });
+    return Math.hypot(window.x - x, window.z - z);
+  });
+  expect(distance).toBeGreaterThan(12);
+  expect(distance).toBeLessThan(16);
+  await expect(button).toBeVisible({ timeout: 8000 });
+  await expect(game.page.locator('#tc .bS')).toBeHidden();
+  await expect(game.page.locator('#tc .stick')).toBeVisible({ visible: isPhone });
+  await game.page.screenshot({ path: `${outputDir}/../football-${project.name}-ball.png` });
+  await game.page.waitForTimeout(3000);
+  expect((await tally(game)).shot, 'the ball waits').toBe(before.shot);
+  if (isPhone) await button.tap();
+  else await game.page.keyboard.press('Space');
+  await expect(button).toBeHidden();
+  await game.page.screenshot({ path: `${outputDir}/../football-${project.name}-shot.png` });
   await expect
     .poll(
       async () => {
@@ -50,7 +90,11 @@ test('the player gets the ball and shoots at the goal', async ({ sharedGame: gam
       },
       { timeout: 10_000 },
     )
-    .toBeGreaterThan(0);
+    .toBe(before.goal + before.save + before.miss + 1);
+  await expect(button, 'the next pass comes').toBeVisible({ timeout: 15_000 });
+  await leave(game);
+  await expect(button).toBeHidden();
+  await expect(game.page.locator('#tc .bS')).toBeVisible({ visible: isPhone });
   game.expectNoErrors();
 });
 

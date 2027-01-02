@@ -74,6 +74,7 @@ export interface Parts {
   input: typeof import('./ui/input');
   quality: typeof import('./core/quality/quality');
   loop: typeof import('./core/loop');
+  missions: typeof import('./people/missions');
   calledPeople: typeof import('./people/called-people');
   footballTraining: typeof import('./people/football-training');
   eastPlaceTools: typeof import('./city/old-town/east-place-tools');

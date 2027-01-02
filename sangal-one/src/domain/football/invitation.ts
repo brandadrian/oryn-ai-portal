@@ -26,6 +26,11 @@ export class Invitation {
     return this.#state !== before;
   }
 
+  /** Asks again in the same visit, for somebody who has just taken on the mission. */
+  renew(): void {
+    if (this.#state === 'declined') this.#state = 'apart';
+  }
+
   answer(isPlaying: boolean): void {
     if (this.#state === 'asked') this.#state = isPlaying ? 'playing' : 'declined';
   }

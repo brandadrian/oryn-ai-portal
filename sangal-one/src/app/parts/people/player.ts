@@ -54,6 +54,8 @@ export function blocked(x: number, z: number): boolean {
 }
 
 function nextGoal(): { x: number; z: number } | null {
+  const { target } = parts.missions.missions;
+  if (target) return target;
   const stop = game.exploring ? undefined : targets[game.idx];
   return stop ? { x: stop[0], z: stop[1] } : null;
 }

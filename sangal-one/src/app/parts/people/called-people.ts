@@ -144,5 +144,10 @@ export function setup(): void {
       return Math.hypot(x - position.x, z - position.z);
     },
   };
-  playerPhone = new PhoneFeature(content.phone, gameWorld, parts.menuHost.hasKeyboard());
+  playerPhone = new PhoneFeature(
+    content.phone,
+    gameWorld,
+    parts.missions.missions.jobs,
+    parts.menuHost.hasKeyboard(),
+  );
 }

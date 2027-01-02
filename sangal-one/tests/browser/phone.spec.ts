@@ -132,13 +132,6 @@ test('the phone always looks out at the right edge and covers nothing', async ({
   game.expectNoErrors();
 });
 
-test('the list of jobs is still empty', async ({ sharedGame: game }) => {
-  await openContacts(game.page);
-  await game.page.locator('#phone .navigation button').first().click();
-  await game.page.locator('#phone .jobs-app').click();
-  await expect(game.page.locator('#phone .jobs')).toHaveText(phone.labels.noJobs);
-});
-
 test('the keys C, arrows, Enter and Backspace work the phone', async ({ sharedGame: game }, { project }) => {
   test.skip(Boolean(project.use.hasTouch), 'phones have no keys');
   await game.page.evaluate(() => {

@@ -74,6 +74,11 @@ export class MissionLog {
     return this.missions.find(({ steps }) => steps.some(plays)) ?? null;
   }
 
+  /** True while the current step is this game. */
+  isAt(game: string): boolean {
+    return this.#gameStep(game) !== null;
+  }
+
   start(id: string): void {
     this.#run(this.#find(id));
   }

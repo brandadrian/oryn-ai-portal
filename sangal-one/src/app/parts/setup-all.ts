@@ -71,6 +71,7 @@ import * as start from './ui/start';
 import * as input from './ui/input';
 import * as quality from './core/quality/quality';
 import * as loop from './core/loop';
+import * as missions from './people/missions';
 import * as calledPeople from './people/called-people';
 import * as footballTraining from './people/football-training';
 import * as eastPlaceTools from './city/old-town/east-place-tools';
@@ -150,6 +151,7 @@ const IN_ORDER = {
   input,
   quality,
   loop,
+  missions,
   calledPeople,
   footballTraining,
 };

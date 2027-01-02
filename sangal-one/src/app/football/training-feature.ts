@@ -103,6 +103,7 @@ export class FootballTraining {
 
   #invite(distance: number, isOnFoot: boolean): void {
     const wasPlaying = this.training.isPlaying;
+    if (this.#world.mission.isWanted()) this.invitation.renew();
     if (!this.invitation.update(distance, isOnFoot)) return;
     this.#question.open = this.invitation.state === 'asked';
     if (wasPlaying) this.#leave();
@@ -111,7 +112,10 @@ export class FootballTraining {
   #answer(isPlaying: boolean): void {
     this.invitation.answer(isPlaying);
     this.#question.open = false;
-    if (!isPlaying) return;
+    if (!isPlaying) {
+      this.#world.mission.leave();
+      return;
+    }
     const { player } = this.#content;
     const direction = Math.atan2(-player.x, -player.z) + this.frame.facing;
     this.#world.placePlayer(this.frame.toWorld(player), direction);

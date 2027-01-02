@@ -20,6 +20,10 @@ export function setup(): void {
     }),
     isLoaded: ({ x, z }) =>
       Boolean((parts.districts.districts as DistrictMap).tiles.get(parts.districts.tileKey(x, z))?.ground),
+    placePlayer: ({ x, z }, direction) => {
+      Object.assign(game, { x, z, a: Math.PI - direction, v: 0, keys: {}, lastUI: -999 });
+    },
+    mission: parts.missions.missions.linkOf('football'),
     showPlayerKick: (progress) => {
       poseKick(parts.people.hero.limbs[1], progress);
     },

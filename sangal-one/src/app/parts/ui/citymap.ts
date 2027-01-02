@@ -58,7 +58,11 @@ export function mapPieces(
 
 export function drawCityMap(canvas: HTMLCanvasElement): void {
   const car = game.drive ? null : { x: game.cx, z: game.cz };
-  map.draw(canvas, { player: { x: game.x, z: game.z, angle: game.a }, car });
+  map.draw(canvas, {
+    player: { x: game.x, z: game.z, angle: game.a },
+    car,
+    goal: parts.missions.missions.target,
+  });
 }
 
 function isFree(x: number, z: number): boolean {

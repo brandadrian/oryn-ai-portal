@@ -39,6 +39,7 @@ declare global {
     };
     readonly footballTraining: {
       readonly isActive: boolean;
+      readonly invitation: { readonly state: string };
       readonly training: {
         readonly step: string;
         readonly tally: Record<'shot' | 'goal' | 'save' | 'miss' | 'passToPlayer', number>;
@@ -46,6 +47,10 @@ declare global {
         readonly passer: { place: { x: number; z: number } };
       };
       readonly frame: { toWorld: (place: { x: number; z: number }) => { x: number; z: number } };
+    };
+    readonly missions: {
+      readonly target: { x: number; z: number } | null;
+      readonly log: { countHit: (game: string) => object | null };
     };
     readonly mixer: Mixer;
     readonly radio: Radio;

@@ -9,7 +9,7 @@ import { MissionMemory } from './mission-memory';
 
 /** What the missions need from the rest of the game. */
 export interface MissionsWorld {
-  kit: Pick<FigureKit, 'addToScene'>;
+  addToScene: FigureKit['addToScene'];
   /** `angle` 0 looks north, a quarter turn east. */
   player: () => Point & { angle: number };
   groundAt: (x: number, z: number) => number;
@@ -23,6 +23,8 @@ export interface MissionsWorld {
 export interface MissionGameLink {
   /** Somebody plays: this starts the mission, or goes on with it. */
   join: () => void;
+  /** True while the running mission waits for somebody to play. */
+  isWanted: () => boolean;
   countTry: () => void;
   /** Returns the last sentence if the mission is done with this hit. */
   countHit: () => string | null;
@@ -46,7 +48,7 @@ export class MissionsFeature {
       memory.keep(progress);
     });
     this.jobs = this.#createJobBook(content.labels);
-    world.kit.addToScene(this.#signpost.group);
+    world.addToScene(this.#signpost.group);
   }
 
   /** The mark for both maps, or null. */
@@ -63,6 +65,7 @@ export class MissionsFeature {
         this.#played = game;
         log.arrive(this.#world.player());
       },
+      isWanted: () => !this.#played && log.isAt(game),
       countTry: () => {
         log.countTry(game);
       },

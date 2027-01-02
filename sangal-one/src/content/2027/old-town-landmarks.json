@@ -1,5 +1,5 @@
 {
-  "source": "Moved without changes from the former script src/legacy/city/old-town/oldtown-details.js",
+  "source": "Moved without changes from the former script city/old-town/oldtown-details.js",
   "bearSquare": {
     "compassRose": { "x": -40.2, "z": -48.6, "radius": 6.2 },
     "bear": { "x": -45.3, "z": -44, "turn": -0.35 },

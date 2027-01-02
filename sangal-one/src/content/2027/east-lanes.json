@@ -1,5 +1,5 @@
 {
-  "source": "Moved from the former script src/legacy/city/old-town/houses-east.js, addresses from its comments",
+  "source": "Moved from the former script city/old-town/houses-east.js, addresses from its comments",
   "houses": {
     "131608041": {
       "address": "Zeughausgasse",

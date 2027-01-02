@@ -1,7 +1,7 @@
 # Sources and licences · SANGAL ONE
 
 Every image in the game is listed here with its source and licence. Only add new images once their licence is clear, and then list them here
-The facades are built from geometry in `src/legacy/city/facades.js` and use no photos.
+The facades are built from geometry in `src/world/building-kit/` and use no photos.
 
 ## Textures
 | File | Source | Author | Licence |
@@ -73,7 +73,7 @@ The hall of the main building, the foyer of the library building and the Audimax
 The photos looked at for the districts, buses, trains, the other streets, the cathedral, St. Laurenzen, Waaghaus, Karlstor, Marktplatz and Bohl are listed in [docs/photo-references.md](photo-references.md). They are not part of the game.
 
 ## References for Spisergasse
-These photos were only looked at to choose colours, oriels and windows in `src/legacy/city/old-town/houses.js`. They are not part of the game. House numbers and shop names come from OpenStreetMap, where nothing was known the name is invented. The oriel ornaments and the mural are own drawings.
+These photos were only looked at to choose colours, oriels and windows in `src/content/2027/spisergasse.json` and the files of the other lanes. They are not part of the game. House numbers and shop names come from OpenStreetMap, where nothing was known the name is invented. The oriel ornaments and the mural are own drawings.
 
 | Photo | Author | Licence |
 |---|---|---|

@@ -100,7 +100,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** speaks whole sentences, hurts anybody, punches from a vehicle.
 
-**Requirements:** [FR-049](software-requirements-specification.md#fr-049), [FR-013](software-requirements-specification.md#fr-013). Built in `src/legacy/people/characters.js`.
+**Requirements:** [FR-049](software-requirements-specification.md#fr-049), [FR-013](software-requirements-specification.md#fr-013). Built in `src/app/parts/people/characters.ts` and `src/world/people/`.
 
 ---
 
@@ -140,7 +140,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** punches, curses, jumps a queue.
 
-**Requirements:** [FR-049](software-requirements-specification.md#fr-049). Built in `src/legacy/people/characters.js`.
+**Requirements:** [FR-049](software-requirements-specification.md#fr-049). Built in `src/app/parts/people/characters.ts` and `src/world/people/`.
 
 ---
 
@@ -185,7 +185,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** flies himself, gossips about others, says anything against the Rega, is sad or annoyed.
 
-**Requirements:** [FR-052](software-requirements-specification.md#fr-052), [FR-069](software-requirements-specification.md#fr-069), [FR-075](software-requirements-specification.md#fr-075), [FR-080](software-requirements-specification.md#fr-080). Built in `src/legacy/people/street-people.js`, phone in `src/content/2027/phone.json`.
+**Requirements:** [FR-052](software-requirements-specification.md#fr-052), [FR-069](software-requirements-specification.md#fr-069), [FR-075](software-requirements-specification.md#fr-075), [FR-080](software-requirements-specification.md#fr-080). Built in `src/app/parts/people/street-people.ts` and `src/world/people/`, phone in `src/content/2027/phone.json`.
 
 ---
 
@@ -233,7 +233,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** sells mustard, really hits anybody (the handbag never touches), is unfriendly to customers without mustard, is named after a real person.
 
-**Requirements:** [FR-068](software-requirements-specification.md#fr-068), [FR-069](software-requirements-specification.md#fr-069). Built in `src/legacy/people/mustard/`, content in `src/content/2027/mustard.json`.
+**Requirements:** [FR-068](software-requirements-specification.md#fr-068), [FR-069](software-requirements-specification.md#fr-069). Built in `src/app/parts/people/mustard/` and `src/world/people/`, content in `src/content/2027/mustard.json`.
 
 ---
 
@@ -269,7 +269,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** asks twice in a row, insists, is rude, follows the player after the answer.
 
-**Requirements:** [FR-053](software-requirements-specification.md#fr-053). Built in `src/legacy/people/street-people.js`.
+**Requirements:** [FR-053](software-requirements-specification.md#fr-053). Built in `src/app/parts/people/street-people.ts` and `src/world/people/`.
 
 ---
 
@@ -348,7 +348,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** names a real fund, provider or company, gives real investment advice, uses the name, face, voice or catchphrases of his model.
 
-**Requirements:** [FR-058](software-requirements-specification.md#fr-058), [FR-069](software-requirements-specification.md#fr-069), [FR-074](software-requirements-specification.md#fr-074). Built in `src/legacy/people/campus-people.js`.
+**Requirements:** [FR-058](software-requirements-specification.md#fr-058), [FR-069](software-requirements-specification.md#fr-069), [FR-074](software-requirements-specification.md#fr-074). Built in `src/app/parts/people/campus-people.ts` and `src/world/people/`.
 
 ---
 
@@ -389,7 +389,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** is mean to others, names a real company, says how he earns his money, does business with the player, appears with a surname. No hint of debts or other people's money.
 
-**Requirements:** [FR-058](software-requirements-specification.md#fr-058), [FR-074](software-requirements-specification.md#fr-074). Built in `src/legacy/people/campus-people.js`.
+**Requirements:** [FR-058](software-requirements-specification.md#fr-058), [FR-074](software-requirements-specification.md#fr-074). Built in `src/app/parts/people/campus-people.ts` and `src/world/people/`.
 
 ---
 
@@ -433,7 +433,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** new invented sentences, politics, anything private, anything about her company or family, a copy of her real voice or face.
 
-**Requirements:** [FR-058](software-requirements-specification.md#fr-058), [FR-074](software-requirements-specification.md#fr-074). Built in `src/legacy/people/campus-people.js`.
+**Requirements:** [FR-058](software-requirements-specification.md#fr-058), [FR-074](software-requirements-specification.md#fr-074). Built in `src/app/parts/people/campus-people.ts` and `src/world/people/`.
 
 ---
 
@@ -459,7 +459,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** speak to the player from far away, have a real name or a real model.
 
-**Requirements:** [FR-058](software-requirements-specification.md#fr-058). Built in `src/legacy/people/campus-people.js`.
+**Requirements:** [FR-058](software-requirements-specification.md#fr-058). Built in `src/app/parts/people/campus-people.ts` and `src/world/people/`.
 
 ---
 

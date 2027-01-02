@@ -58,7 +58,7 @@ around = Surroundings(houses, [(i, p) for i, p, _ in osm], ground, X0, X1, Z0, Z
 around.foot.save(OUT + 'footprints.png', optimize=True); solid = around.solid; at = around.at
 
 signs = {}
-for key in re.findall(r"'(\d+:\d+)':\[", open('src/legacy/city/facades.js').read()):
+for key in re.findall(r'"(\d+:\d+)":', open('src/content/2027/old-town-shops.json').read()):
     i, j = key.split(':'); p = next((q for o, q, _ in osm if o == i), None)
     if p: a, b = p[int(j) - 1], p[int(j)]; signs[key] = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, a, b)
 walls, roof_tri, wall_tri = [], [], []

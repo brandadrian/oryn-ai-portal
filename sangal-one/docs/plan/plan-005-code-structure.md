@@ -1,6 +1,6 @@
 # Plan 005: Code structure
 
-Status: **In progress**. Adrian approved the rebuild with TypeScript on 2 January 2027. Stages 1 to 3 are done and live. It replaces stage 6 of that plan and comes before [plan-004](plan-004-events.md).
+Status: **In progress**. Adrian approved the rebuild with TypeScript on 2 January 2027. Stages 1 to 5 are done and live, stage 6 is left. It replaces stage 6 of that plan and comes before [plan-004](plan-004-events.md).
 
 Requirements: [NFR-009](../software-requirements-specification.md#nfr-009), [NFR-010](../software-requirements-specification.md#nfr-010), [NFR-011](../software-requirements-specification.md#nfr-011), [NFR-013](../software-requirements-specification.md#nfr-013), [NFR-014](../software-requirements-specification.md#nfr-014).
 
@@ -78,9 +78,9 @@ The game keeps running after every stage and looks the same. Every stage is its 
 |---|---|---|
 | **1 Safety net** (done) | Twenty fixed views as reference pictures, regression for PC and emulated phone, frame rates | Two runs of the old code give the same pictures |
 | **2 Tools** (done) | npm, Vite, TypeScript, linter, formatter, build in Docker, Three.js from npm. Format everything once | The built game looks like the old one |
-| **3 Modules** (done) | Every script becomes a module with imports and exports, the list in `boot.js` and all globals disappear. Code stays JavaScript | The linter finds no undefined names. Circular imports are only left inside `src/legacy/` and disappear with it |
+| **3 Modules** (done) | Every script becomes a module with imports and exports, the list in `boot.js` and all globals disappear. Code stays JavaScript | The linter finds no undefined names. No circular imports, except between types in `src/app/parts/` |
 | **4 One place as a model** (done) | Station underpass completely in the new form: JSON, types, small functions, tests | It passes all checks and looks the same. Adrian can look at it, the work goes on meanwhile |
-| **5 Domain by domain** | The former scripts become the module of the year 2027 ([ADR 0020](../adr/0020-one-module-per-year.md)). `shared`, `domain`, `world`, `people`, `traffic`, `audio`, `ui` to strict TypeScript, content to JSON. Independent folders in parallel. Glimmer 1.5 converts lists to JSON, the compiler and a script check them | No JavaScript left in `src/`, dependency rules active, also between the years |
+| **5 Domain by domain** (done) | The former scripts become the module of the year 2027 ([ADR 0020](../adr/0020-one-module-per-year.md)). `shared`, `domain`, `world`, `people`, `traffic`, `audio`, `ui` to strict TypeScript, content to JSON. Independent folders in parallel. Glimmer 1.5 converts lists to JSON, the compiler and a script check them | No JavaScript left in `src/`, dependency rules active, also between the years |
 | **6 Finish** | Architecture document, README and preview script updated, old files removed. Guides for new things in `docs/guides/` and templates for requirement, decision and plan (see below) | All checks run with one command, Glimmer 1.5 has added something new with the guide alone |
 
 **Tests belong to every part:** whoever converts or builds a part adds its unit tests and, where it can be seen or played, a browser test. Glimmer 1.5 writes similar cases after a pattern, Claude writes the frame and checks that a planted mistake makes the tests fail ([findings](../glimmer-findings.md)).
@@ -90,7 +90,7 @@ The game keeps running after every stage and looks the same. Every stage is its 
 Every part owns its former scripts and works in its own copy. Fixed between the parts:
 
 - A former script becomes a thin adapter. It keeps its exported names and `setup()`, builds the new code and hands in what that needs. So the other former scripts and the tests keep working until the last part is done.
-- New code never imports `src/legacy`. What it needs from the running game comes in through an interface, as in `app/phone/game-world.ts`. Random numbers come in as a function, the order of calls stays.
+- New code never imports the former scripts. What it needs from the running game comes in through an interface, as in `app/phone/game-world.ts`. Random numbers come in as a function, the order of calls stays.
 - Content of a year goes to `content/2027/` with a schema and is listed in `years/2027/index.ts` and `years/city-year.ts`.
 - `createX` returns something, `drawX` adds to a batch, `paintX` paints on a canvas, `isX` is true or false.
 - Before the change a fingerprint of the old geometry is taken (positions, colours, materials, order) and compared afterwards.
@@ -100,15 +100,17 @@ Every part owns its former scripts and works in its own copy. Fixed between the 
 | Underpass | `city/decks.js` (underpasses) | `domain/levels`, `domain/underpass`, `world/building-kit`, `world/places/underpass` | | Done |
 | Sound | `audio/*` | `domain/audio`, `audio`, `app/audio` | | Done |
 | Menus and controls | `ui/*` | `ui`, `app` | | Done |
-| Rail and bus | `traffic/railway*.js`, `bus-*.js` | `domain/transit`, `world/vehicles`, `content/2027` | | First half done, rest in progress |
+| Rail and bus | `traffic/railway*.js`, `bus-*.js` | `domain/transit`, `world/vehicles`, `content/2027` | | Done |
 | Road traffic | `traffic/vehicles.js`, `traffic.js`, `district-life.js`, `scooters.js` | `domain/traffic`, `world/vehicles` | | Done, built in the cloud |
-| People | `people/*` | `domain/people`, `domain/chase`, `world/people` | | First half done, rest in progress |
-| City kit | `core/*`, `city/*.js`, `old-town/houses.js` | `world/rendering`, `world/building-kit`, `world/city`, `domain/city` | | First half done, rest in progress |
+| People | `people/*` | `domain/people`, `domain/chase`, `world/people` | | Done |
+| City kit | `core/*`, `city/*.js`, `old-town/houses.js` | `world/rendering`, `world/building-kit`, `world/city`, `domain/city` | | Done |
 | Old town, west and market | `old-town/market*.js`, `multergasse.js`, `houses-*.js` | `world/places/old-town` | City kit | Done, built in the cloud |
-| Old town, east and abbey | `old-town/graben.js`, `abbey.js`, `oldtown-details.js` | `world/places/old-town` | City kit | In the cloud |
-| Places in the valley | `places/station.js`, `neumarkt.js`, `blumenbergplatz.js`, `grabenhalle.js`, `lounge.js`, `centre.js` | `world/places` | City kit | In the cloud |
-| Places around the city | `places/south.js`, `stadium.js`, `muehlegg.js`, `university.js`, `churches.js`, `places.js`, `hospital.js`, `olma.js`, `espenmoos.js`, `city-park.js` | `world/places` | City kit | In the cloud |
-| Start of the game | `setup-all.js`, adapters | `app`, `years/2027` | all | Planned |
+| Old town, east and abbey | `old-town/graben.js`, `abbey.js`, `oldtown-details.js` | `world/places/old-town` | City kit | Done, built in the cloud |
+| Places in the valley | `places/station.js`, `neumarkt.js`, `blumenbergplatz.js`, `grabenhalle.js`, `lounge.js`, `centre.js` | `world/places` | City kit | Done, built in the cloud |
+| Places around the city | `places/south.js`, `stadium.js`, `muehlegg.js`, `university.js`, `churches.js`, `places.js`, `hospital.js`, `olma.js`, `espenmoos.js`, `city-park.js` | `world/places` | City kit | Done, built in the cloud |
+| Start of the game | `setup-all.js`, adapters | `app`, `app/parts`, `years/2027` | all | Done |
+
+**How the parts meet:** `src/app/parts/parts.ts` lists all parts of the running game. No part imports another one. It reaches it with `parts.<name>` and only inside functions, because `setup-all.ts` fills the list first and then calls every `setup()` in a fixed order.
 
 ### Guides for new things (stage 6)
 
@@ -170,7 +172,7 @@ Confirmed by Adrian on 2 January 2027: [change of FR-069](../software-requiremen
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
-| [FR-069](../software-requirements-specification.md#proposed-fr-069-bottom-right) | Pocket and slide-in in `phone.css`, arrow up in `phone-keys.ts`, walking and driving without arrow keys in `legacy/core/loop.js`, `legacy/traffic/scooters.js` and `legacy/audio/sound.js`, texts in `controls.json`, `tests/browser/phone.spec.ts` | Sonnet, small and clearly described | None | Planned |
+| [FR-069](../software-requirements-specification.md#proposed-fr-069-bottom-right) | Pocket and slide-in in `phone.css`, arrow up in `phone-keys.ts`, walking and driving without arrow keys in `src/app/parts/core/loop.ts`, `src/app/parts/traffic/scooters.ts` and `src/app/parts/audio/sound.ts`, texts in `controls.json`, `tests/browser/phone.spec.ts` | Sonnet, small and clearly described | None | Planned |
 
 | Test | How | Result |
 |---|---|---|

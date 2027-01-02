@@ -25,7 +25,7 @@ Every value is marked:
 | G | Klosterhof → Moosbruggstrasse, through the south wing, wooden floor (OSM) | [1040039693](https://www.openstreetmap.org/way/1040039693), [107546082](https://www.openstreetmap.org/way/107546082) | 47.422788,9.377574 → 47.422708,9.377401 | 17 m | Blocked |
 | H | Klosterhof, short drive-through near Stiftsweg | [131608026](https://www.openstreetmap.org/way/131608026) | 47.423268,9.377824 → 47.423162,9.377865 | 12 m | Blocked |
 | I | Klosterhof, passage in the east wing | [131608027](https://www.openstreetmap.org/way/131608027) | 47.423774,9.378548 → 47.423711,9.378268 | 22 m | Blocked |
-| K | Karlstor, Klosterhof → Karlstortreppe | [1044480662](https://www.openstreetmap.org/way/1044480662) | 47.423597,9.378872 → 47.423528,9.379036 | 15 m | Open, cut out by hand in `src/legacy/city/old-town/market.js` |
+| K | Karlstor, Klosterhof → Karlstortreppe | [1044480662](https://www.openstreetmap.org/way/1044480662) | 47.423597,9.378872 → 47.423528,9.379036 | 15 m | Open, cut out by hand in `src/world/places/old-town/` |
 
 E and F are not tagged as passages in OSM. Only the game data shows that houses stand over or into these lanes.
 

@@ -26,9 +26,9 @@ Stage 1 (new light and people on the Marktplatz) and stage 2 (MAN standard bus).
 | Stage | Spec | Package and files | Claude | Glimmer 1.5 | Time (estimate) | Status |
 |---|---|---|---|---|---|---|
 | 1 Sample square | FR-089 1, 5, 7, 8 | **1A** Loader and catalogue: `world/models/`, `content/2027/models.json`, its schema | Opus: structure | None | 1-2 h | Planned |
-| 1 Sample square | FR-089 3, 6, 9 | **1B** Light and colours: `legacy/core/renderer.js`, `legacy/core/quality/levels.js` | Opus: changes every surface | None | 1-2 h | Planned |
+| 1 Sample square | FR-089 3, 6, 9 | **1B** Light and colours: `src/app/parts/core/renderer.ts`, `src/app/quality/levels.ts` | Opus: changes every surface | None | 1-2 h | Planned |
 | 1 Sample square | FR-089 4, 10 | **1C** A few new people on one square (Marktplatz): `tools/models/`, `public/assets/models/2027/`, `world/people/` | Opus: skeleton and performance | None | 4-6 h | Planned |
-| 2 Bus sample | FR-089 1, FR-087 | MAN standard bus, connected in `legacy/traffic/vehicles.js` | Opus: shape | None | 2-4 h | Planned |
+| 2 Bus sample | FR-089 1, FR-087 | MAN standard bus, connected in `src/app/parts/traffic/vehicles.ts` | Opus: shape | None | 2-4 h | Planned |
 | 3 Surfaces | FR-089 11 | Grain of asphalt and slabs, leaf crowns, glass and paint: `world/rendering/`, trees | Opus: performance | None | 2-4 h | Planned |
 | 4 Small things | FR-089 12 | Wires, masts, stop signs, kerbs, rails, positions from content files, first on the sample square | Sonnet: described parts | Entries for signs | 3-5 h | Planned |
 | 5 People everywhere | FR-089 4, 10 | All near figures, far figures stay in `crowd-batch.ts` | Opus: performance | Looks as entries | 2-4 h | Planned |

@@ -60,14 +60,14 @@ sangal-one/
 │   └── browser/         the running game on PC and phone
 ├── site/                the live version and the preview, built, not in Git
 └── src/
-    ├── main.js          entry point
-    ├── app/             start and connection of the parts
+    ├── main.ts          entry point
+    ├── app/             start, loop and connection of the parts (app/parts/)
     ├── content/         shops, signs, sentences as JSON, with a schema each
     ├── domain/          rules without Three.js and without the browser
     ├── world/           everything that is drawn with Three.js
     ├── audio/, ui/      sounds, menus and controls
-    ├── shared/          small helpers
-    └── legacy/          former scripts, move to the folders above step by step
+    ├── years/           what belongs to one year, see ADR 0020
+    └── shared/          small helpers
 ```
 
 Order of work: [plan-003](plan/plan-003-city-details.md).

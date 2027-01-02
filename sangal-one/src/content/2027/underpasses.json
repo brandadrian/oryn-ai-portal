@@ -1,5 +1,5 @@
 {
-  "source": "Moved without changes from the former script src/legacy/city/decks.js",
+  "source": "Moved without changes from the former script city/decks.js",
   "shopFronts": [
     { "name": "Brezelkönig", "signColor": "#f4efe4", "textColor": "#a8232e", "interior": "bakery" },
     { "name": "Starbucks", "signColor": "#0e5a3c", "textColor": "#ffffff", "interior": "cafe" },

@@ -139,8 +139,6 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-074"></a>FR-074 | Mission «Management-Seminar an der HSG» | After the training at Espenmoos. The player gets rid of the sales guy in front of the Audimax without signing anything and repairs the beamer. Then Martullo-Blocher, a marked parody, starts the seminar. The rules of FR-058 apply. Checks: [details](#proposed-fr-074). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-10 |
 | <a id="fr-075"></a>FR-075 | Mission «Bsuech bim Pipo» | The player visits Pipo and brings him his lost binoculars. | Should | S-01 | UC-10 |
 | <a id="fr-076"></a>FR-076 | Mission «Uf a s OpenAir» | The player goes to the OpenAir (FR-083) and finds the lost things of a tent neighbour. Checks: [detail](#proposed-fr-083-mission). | Should | S-01 | UC-09, UC-10 |
-| <a id="fr-077"></a>FR-077 | Mission «Söilirenne» | At the Olma (FR-064) the player cheers a piglet to the finish. There are no bets with money. | Should | S-01 | UC-09, UC-10 |
-| <a id="fr-076"></a>FR-076 | Mission «Uf a s OpenAir» | The player goes to the OpenAir (FR-083) and finds the lost things of a tent neighbour. | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-077"></a>FR-077 | Mission «Söilirenne» | At the Olma (FR-064) the player cheers a piglet to the finish. There are no bets with money. Checks: [detail](#proposed-fr-077). | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-078"></a>FR-078 | Swimming and mission «Bade i de Drei Weiere» | The player can swim in the ponds of Drei Weieren and get out at the jetties and the shore. Nobody can drown. In the mission the player swims a round. | Should | S-01 | UC-01, UC-10 |
 | <a id="fr-079"></a>FR-079 | Camera | The phone has a camera. The player takes photos with it and looks at the last ones. They stay on the device. | Should | S-01 | UC-01, UC-10 |
@@ -442,6 +440,7 @@ Why: Adrian wants a friendly homeless man who asks for five francs, as a figure 
 | 2 | Whoever comes near is asked «Hoi, hettsch mer vilicht füf Stutz?» with the answers «Ja» and «Nein», once per visit. | Browser test |
 | 3 | After «Ja» he beams, the dog wags its tail and he gives a tip about the city. After «Nein» he says «Kei Problem, en schöne Tag!». | Browser test |
 | 4 | He is never pushy, does not follow the player and is never the butt of a joke. | Review of the lines |
+
 ### <a id="proposed-fr-086"></a>FR-086 Schützengarten truck in the traffic
 
 Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of [plan-005](plan/plan-005-code-structure.md).
@@ -470,6 +469,7 @@ Adrian confirmed on 2 January 2027 as proposed.
 | 1 | How does a truck of today really look? No free photo of the current fleet was found, only that about 50 vehicles deliver every day. | White with dark lettering until there is a photo of one truck (point 4) |
 | 2 | How often should it come? | About every 3 minutes near the player, at most one in sight (point 5) |
 | 3 | Only driving, or also stopping at restaurants to unload? | Only driving for now, unloading is an idea for later |
+
 ### <a id="proposed-fr-085"></a>FR-085 Passages through houses
 
 Status: **Confirmed** by Adrian on 2 January 2027. Built after [plan-005](plan/plan-005-code-structure.md), the training at Espenmoos and the HSG, see [plan-008](plan/plan-008-passages.md).
@@ -497,6 +497,7 @@ Decided by Adrian on 2 January 2027 as proposed.
 | 1 | Are A to I and K the passages meant, or is one missing? | These. A missing one is added when Adrian names or photographs it |
 | 2 | On foot only? | Yes, no scooter and no car |
 | 3 | Shop corridors between Neugasse and Hinterlauben too? | No, they belong to shops |
+
 ### <a id="proposed-fr-087"></a>FR-087 Buses as in reality
 
 Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of rail and bus in [plan-005](plan/plan-005-code-structure.md), see [plan-009](plan/plan-009-vehicles.md).
@@ -537,13 +538,14 @@ Why: the trains should be as real as the buses. Today the Appenzeller Bahn alrea
 ### Decisions for FR-087 and FR-088
 
 Adrian confirmed on 2 January 2027: SBB, Thurbo and SOB all stand at the station. A few people sit in buses and trains on a PC, on a phone only the driver. Riding along has a seat view inside. A bus can only be boarded while it stands.
+
 ### <a id="proposed-fr-090"></a>FR-090 Rega flight with Pipo
 
 Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of [plan-005](plan/plan-005-code-structure.md): first the helicopter and free flight, then the mission.
 
 Why: Adrian wants to call the Rega, fly it himself and have Pipo on board.
 
-**Depends on**, none of it built yet: the helicopter of [FR-047](#fr-047) (model and rotor sound, `legacy/traffic/helicopter.js` is an empty stub), a landing place at Kantonsspital from [FR-043](#fr-043) (`hospital.js` is an empty stub, a plain marked pad is enough to start), and for point 11 the mission system ([FR-071](#fr-071), [FR-072](#fr-072), [NFR-012](#nfr-012)). It uses the phone of [FR-069](#fr-069), which exists. Pipo is described in [FR-052](#fr-052) and in his profile (pull request 32). The photo from the hospital roof stays [FR-080](#fr-080).
+**Depends on**, none of it built yet: the helicopter of [FR-047](#fr-047) (model and rotor sound, not started), a landing place at Kantonsspital from [FR-043](#fr-043) (not built yet, a plain marked pad is enough to start), and for point 11 the mission system ([FR-071](#fr-071), [FR-072](#fr-072), [NFR-012](#nfr-012)). It uses the phone of [FR-069](#fr-069), which exists. Pipo is described in [FR-052](#fr-052) and in his profile (pull request 32). The photo from the hospital roof stays [FR-080](#fr-080).
 
 ```mermaid
 flowchart LR
@@ -667,6 +669,7 @@ Why: Adrian downloaded more recordings on 2 January 2027. Candidates and licence
 | 8 | Pipo is heard singing two lanes away, with an own song and voice. | Come near Pipo |
 | 9 | Someone grumbles quietly when the player passes with mustard, at most once a minute. | Buy mustard and walk |
 | 10 | Rain on the car roof and the moods of morning, evening and night (birds, bar, crickets) come only once the game has rain and times of day. Today it has neither. | With that later requirement |
+
 ### <a id="proposed-fr-095"></a>FR-095 Fast first load
 
 Status: **Confirmed** by Adrian on 2 January 2027, with the change to FR-092 and the goals. Server settings are changed for the preview first, live only after Adrian's yes.
@@ -800,9 +803,10 @@ Status: **Proposed**.
 | 2 | Three things are searched in any order: a rubber boot stuck in the mud before the Sitterbühne, a sleeping bag drying on the bank of the Sitter, a tent peg borrowed at a fire place. | Play all orders |
 | 3 | A thing is found within 2 m, no swimming or skill is needed. The signpost shows the area, not the exact spot ([FR-072](#fr-072)). | Play the mission |
 | 4 | At the end the neighbour thanks the player and offers a sausage. The texts are invented. | Read all texts |
+
 ### <a id="proposed-fr-101"></a>FR-101 Frame rate control
 
-Status: **Proposed** on 2 January 2027, not yet confirmed.
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet.
 
 Why: Adrian asked on 2 January 2027 whether 50 pictures per second are noticeable and wants a control in the settings to try it.
 

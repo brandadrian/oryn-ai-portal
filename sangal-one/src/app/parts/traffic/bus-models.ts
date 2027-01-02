@@ -4,7 +4,7 @@ import type { Mesh } from 'three';
 import type { BusTail } from '../../../world/vehicles/bus-fit';
 import type { RoadVehicle } from '../../traffic/road-vehicle';
 import { BusModel, type BusModelDetail } from '../../../world/vehicles/bus-model';
-import { gameModels } from '../core/game-models';
+import { gameModels } from '../../models/game-models';
 
 /** The looks of the parts of each kind of bus, from the front */
 const LOOKS: Record<string, readonly string[] | undefined> = {

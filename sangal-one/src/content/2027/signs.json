@@ -131,7 +131,22 @@
   ],
   "plates": [
     {
-      "at": [-150, -172],
+      "at": [-95, 79],
+      "text": "Grüningerplatz",
+      "note": {
+        "title": "Paul Grüninger",
+        "dates": "1891 – 1972",
+        "lines": [
+          "St. Galler Polizeikommandant.",
+          "Rettete 1938/39 viele Flüchtlinge",
+          "vor den Nationalsozialisten",
+          "und verlor dafür sein Amt.",
+          "1995 freigesprochen."
+        ]
+      }
+    },
+    {
+      "at": [-151.3, -171.8],
       "text": "Marktplatz"
     },
     {

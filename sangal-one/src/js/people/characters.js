@@ -2,7 +2,7 @@
 const CHARACTERS={
 saba:{name:'Saba',text:'Kräftig, graue Locken, Zahnstocher im Mund. Brummelt ab und zu und kann boxen.'},
 ueli:{name:'Ueli',text:'Schnauz, goldene Brille, Edelweisshemd. Freundlich und immer pünktlich.'}}
-let character='saba',heroHead=null,punching=0,chooseCharacter,heroStep,punch,stagger,figureKit
+let character='saba',heroHead=null,punching=0,chooseCharacter,heroStep,punch,mutterNow,stagger,figureKit
 {
 const fine=LEVEL!='niedrig',paint=new T.MeshStandardMaterial({vertexColors:true,roughness:.78,side:T.DoubleSide}),shiny=new T.MeshStandardMaterial({vertexColors:true,roughness:.25,metalness:.55,side:T.DoubleSide})
 // Edelweisshemd: blauer Stoff mit feinen Streifen und Blüten
@@ -134,6 +134,17 @@ if(typeof playing=='function'&&playing()){let t=audio.currentTime;burst(sfxBus,t
 function mutter(){let now=typeof playing=='function'&&playing(),t=now&&audio.currentTime
 if(character=='saba'){speak(hero,GRUMBLE[Math.floor(Math.random()*GRUMBLE.length)]);if(now){for(let i=0;i<7;i++)tone(sfxBus,'sawtooth',92-i*2,t+.06+i*.033,.016,.1,{lp:620,r:.012});burst(sfxBus,t,.05,.12,'lowpass',500);burst(sfxBus,t+.31,.17,.09,'bandpass',4300,1.2)}}
 else speak(hero,HELLO[Math.floor(Math.random()*HELLO.length)])}
+// On request with the key P: Saba grumbles, Ueli greets. Not faster than one line per second
+const MUTTER_PAUSE_MS=900
+let lastMutter=-MUTTER_PAUSE_MS
+mutterNow=()=>{
+if(drive||starting||!big.hidden||archive.open||info.open||settings.open)return
+const now=performance.now()
+if(now-lastMutter<MUTTER_PAUSE_MS)return
+lastMutter=now
+nextMutter=Math.max(nextMutter,20)
+mutter()
+}
 // Jedes Bild nach moveHero
 heroStep=dt=>{
 if(heroHead)heroHead.rotation.set(.03*sin(cityTime*.0011)-(drive?0:Math.max(-.35,Math.min(.35,-pitch*.5))),.16*sin(cityTime*.00043)*sin(cityTime*.0017),0)
@@ -146,5 +157,9 @@ stars.visible=!!dizzy&&dizzy.out.t<1.7;if(stars.visible){let g=dizzy.group.posit
 if(!drive&&dt){nextMutter-=dt;if(nextMutter<0){nextMutter=50+Math.random()*80;mutter()}}}
 // Taumeln: nach dem Treffer kippt die Person nach hinten und fängt sich
 stagger=p=>{let t=p.out.t;if(t<.75)p.group.rotateX(-.42*sin(t/.75*PI)).rotateZ(.14*sin(t*17)*(1-t/.75))}
-addEventListener('keydown',e=>{if(e.code=='KeyB'&&!e.repeat)punch()})
+addEventListener('keydown',e=>{
+if(e.repeat)return
+if(e.code=='KeyB')punch()
+if(e.code=='KeyP')mutterNow()
+})
 }

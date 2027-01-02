@@ -12,7 +12,7 @@ Adrian
 ## Context
 The game has one player, no accounts and no shared state.
 
-The decision has been in use since the first version of the city and was recorded afterwards.
+Recorded afterwards on 2 January 2027.
 
 Alternatives:
 - **Query map services while playing:** Depends on other services, their limits and their availability.

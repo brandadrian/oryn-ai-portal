@@ -8,7 +8,7 @@ if(info.open)return
 keys[e.code]=1;if(e.repeat)return
 if(e.code=='Space'&&big.hidden)startHop()
 if(e.code=='Escape'){big.hidden=true}
-if(/^Digit[0-9]$/.test(e.code)){exploring=false;idx=(+e.code.at(-1)+9)%10;let t=targets[idx];x=t[0];z=t[1];a=t[4];pitch=t[5];drive=false;v=0;big.hidden=true;sources.open=false}
+if(/^Digit[0-9]$/.test(e.code)){exploring=false;idx=(+e.code.at(-1)+9)%10;let t=targets[idx];x=t[0];z=t[1];a=t[4];pitch=t[5];drive=false;v=0;big.hidden=true}
 if(e.code=='KeyM'){big.hidden=!big.hidden;mapView.x=x;mapView.z=z}
 if(e.code=='KeyR'&&!e.repeat){showStart();return}
 if(e.code=='KeyE'&&big.hidden)toggleRide()

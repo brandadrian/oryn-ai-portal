@@ -56,7 +56,12 @@ const SCRIPTS=[
  "js/audio/sound.js",
  "js/audio/radio.js",
  "js/audio/voices.js",
+ "js/ui/choice.js",
  "js/people/street-people.js",
+ "js/people/mustard/stand.js",
+ "js/people/mustard/chase.js",
+ "js/people/mustard/grandmother.js",
+ "js/people/mustard/mustard.js",
  "js/people/campus-people.js",
  "js/traffic/helicopter.js",
  "js/ui/camera.js",
@@ -74,7 +79,7 @@ const SCRIPTS=[
  "js/core/loop.js"
 ]
 // Content without logic: shops, signs, lines and positions. Each file in data/content/ becomes content.<name>
-const CONTENT_FILES=[]
+const CONTENT_FILES=['mustard']
 const content={}
 let data,measured
 const load=(u,as)=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status+' '+u);return r[as]()})

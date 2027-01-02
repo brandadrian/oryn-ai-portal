@@ -12,7 +12,7 @@ Adrian
 ## Context
 The city should be as close to the real one as possible and the game is public.
 
-The decision has been in use since the first version of the city and was recorded afterwards.
+Recorded afterwards on 2 January 2027.
 
 Alternatives:
 - **Model everything by hand:** Too much work for a whole city, and dimensions would be guesses.

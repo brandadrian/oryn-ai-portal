@@ -1,11 +1,11 @@
 // SANGAL ONE · Infobutton mit allen Tastenkürzeln, auf dem Handy mit den Knöpfen
 const info=document.createElement('dialog'),infoTrigger=document.createElement('button');info.id='info'
 {let touch=document.documentElement.classList.contains('touch'),parts=touch?[
-['Zu Fuss',[['Joystick','gehen'],['Wischen','umschauen'],['Hüpfen','hüpfen'],['Sprint','ein- und ausschalten'],['Einsteigen','erscheint neben einem Fahrzeug'],['Boxen','nur mit Saba']]],
+['Zu Fuss',[['Joystick','gehen'],['Wischen','umschauen'],['Hüpfen','hüpfen'],['Sprint','ein- und ausschalten'],['Einsteigen','erscheint neben einem Fahrzeug'],['Boxen','nur mit Saba'],['Prcc','Saba brummelt']]],
 ['Im Fahrzeug',[['Joystick','Gas, Rückwärts und Lenken'],['Bremsen','bremsen'],['Hupe','hupen'],['Radio','Sender wechseln'],['Aussteigen','aussteigen']]],
 ['Im Bus',[['Mitfahren','einsteigen, der Bus fährt seine Linie'],['Ansicht','von aussen oder von vorne'],['Aussteigen','der Bus hält an'],['Selber fahren','ans Steuer']]],
 ['Überall',[['Kleine Karte','grosse Karte öffnen, Ort antippen und hinspringen'],['Hotspots','bekannte Orte'],['Ton','ein- und ausschalten'],['Zahnrad','Einstellungen, Startort und Figur']]]]:[
-['Zu Fuss',[['W A S D','gehen und drehen, auch Pfeiltasten'],['Maus ziehen','umschauen'],['Shift','sprinten'],['Leertaste','hüpfen'],['E','in ein Fahrzeug einsteigen'],['B','boxen, nur mit Saba']]],
+['Zu Fuss',[['W A S D','gehen und drehen, auch Pfeiltasten'],['Maus ziehen','umschauen'],['Shift','sprinten'],['Leertaste','hüpfen'],['E','in ein Fahrzeug einsteigen'],['B','boxen, nur mit Saba'],['P','Saba brummelt «prcc», Ueli grüsst']]],
 ['Im Fahrzeug',[['W A S D','Gas, Rückwärts und Lenken'],['Leertaste','bremsen'],['H','hupen'],['T','Radiosender wechseln'],['E','aussteigen']]],
 ['Im Bus',[['E','mitfahren, der Bus fährt seine Linie'],['F','daneben: selber fahren'],['F','unterwegs: Ansicht von aussen oder vorne'],['E','aussteigen, der Bus hält an']]],
 ['Überall',[['M','grosse Karte, Ort anklicken und hinspringen'],['L','Hotspots'],['1 – 9','Altstadttour'],['N','Ton ein und aus'],['O','Einstellungen'],['R','Startort und Figur wählen'],['I','diese Übersicht']]]]

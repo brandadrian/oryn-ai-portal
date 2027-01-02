@@ -40,4 +40,5 @@ html.starting body>:not(#game,#start,script,#say){display:none!important}
 @media(max-width:480px){#settings label{grid-template-columns:1fr 34px}#settings label input{grid-row:2;grid-column:1/3}}
 /* Boxen: nur mit Saba zu Fuss */
 #tc .bP{display:none;left:164px;bottom:10px;width:60px;height:60px;font-size:12px}
-html.boxer:not(.driving) #tc .bP{display:block}
+#tc .bG{display:none;left:164px;bottom:80px;width:60px;height:60px;font-size:12px}
+html.boxer:not(.driving) #tc :is(.bP,.bG){display:block}

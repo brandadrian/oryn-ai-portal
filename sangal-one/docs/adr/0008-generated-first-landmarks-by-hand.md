@@ -12,7 +12,7 @@ Adrian
 ## Context
 The whole city can be visited, but only a few places are known well enough to be recognised.
 
-The decision has been in use since the first version of the city and was recorded afterwards.
+Recorded afterwards on 2 January 2027.
 
 Alternatives:
 - **Only generated:** Runs everywhere, but the city could be any city.

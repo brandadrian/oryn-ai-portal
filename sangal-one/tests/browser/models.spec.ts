@@ -13,7 +13,8 @@ const modelled = (page: Page) =>
 test('near people get a model after the start, none on the lowest level', async ({ page }, testInfo) => {
   const requested: string[] = [];
   page.on('request', (request) => {
-    if (request.url().endsWith('.glb')) requested.push(request.url());
+    // The figure of the player follows right after the first picture (FR-125)
+    if (/(?<!saba|ueli)\.glb$/.test(request.url())) requested.push(request.url());
   });
   const game = new GamePage(page);
   await game.open();
@@ -27,6 +28,20 @@ test('near people get a model after the start, none on the lowest level', async 
   game.expectNoErrors();
 });
 
+const wearsModel = (page: Page) => page.evaluate(() => Boolean(window.hero.group.getObjectByName('thigh_l')));
+
+test('the player is a model on every level, as Saba and as Ueli', async ({ page }) => {
+  const game = new GamePage(page);
+  await game.open();
+  for (const name of ['saba', 'ueli']) {
+    await page.evaluate((id) => {
+      window.chooseCharacter(id);
+    }, name);
+    await expect.poll(() => wearsModel(page), { timeout: LOAD_MS }).toBe(true);
+  }
+  game.expectNoErrors();
+});
+
 test('without the model files the simple figures stay', async ({ page }) => {
   await page.route('**/*.glb', (route) => route.abort());
   const game = new GamePage(page);
@@ -35,5 +50,6 @@ test('without the model files the simple figures stay', async ({ page }) => {
   await game.jumpTo(MARKTPLATZ);
   await page.waitForTimeout(3000);
   expect(await modelled(page)).toBe(0);
+  expect(await wearsModel(page)).toBe(false);
   expect(await page.evaluate(() => window.people.some(({ group }) => group?.visible))).toBe(true);
 });

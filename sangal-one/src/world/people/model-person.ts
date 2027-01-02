@@ -5,7 +5,7 @@ import type { LimbAngles, Pose } from '../../domain/people/gait';
 const SIDEWAYS = new Vector3(1, 0, 0);
 const UPWARDS = new Vector3(0, 1, 0);
 
-interface Joint {
+export interface Joint {
   bone: Object3D;
   rest: Quaternion;
   /** Turn of the parent when the model rests, seen from the model */
@@ -25,7 +25,12 @@ function bend({ bone, rest, parent }: Joint, axis: Vector3, angle: number): void
 }
 const turn = new Quaternion();
 
-function restingJoint(model: Object3D, name: string): Joint {
+/** Turns a bone by a rotation that is given for the whole figure, such as that of a joint of the simple figure. */
+export function follow({ bone, rest, parent }: Joint, rotation: Quaternion): void {
+  bone.quaternion.copy(turn.copy(parent).invert()).multiply(rotation).multiply(parent).multiply(rest);
+}
+
+export function restingJoint(model: Object3D, name: string): Joint {
   const bone = model.getObjectByName(name);
   if (!bone) throw new Error(`The model has no bone ${name}`);
   const parent = new Quaternion();

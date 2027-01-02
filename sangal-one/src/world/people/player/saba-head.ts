@@ -43,6 +43,14 @@ export function addSabaFeatures(head: PartTaker, shapes: FigureShapes): void {
   addCurls(head, shapes.isFine);
 }
 
+/** Curls and a toothpick for the modelled head, which has short hair and a mouth of its own. */
+export function addSabaModelFeatures(head: PartTaker, shapes: FigureShapes): void {
+  addCurls(head, shapes.isFine);
+  head.add(shapes.rod(0.0028, 0.0018, 0.095), 0xf0dcae, [-0.05, -0.068, 0.165], undefined, {
+    turn: [1.25, 0, 0.72],
+  });
+}
+
 /** Face and neck stay free. */
 const isBare = (x: number, y: number, z: number): boolean =>
   (z > 0.16 && y < 0.36 + z * 0.1) || (y < -0.3 && z > -0.25) || (Math.abs(x) > 0.75 && y < -0.1 && z > -0.2);

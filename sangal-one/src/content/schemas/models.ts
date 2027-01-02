@@ -23,6 +23,17 @@ export const models = z.object({
       looks: z.object({ man: lookIds, woman: lookIds }),
     })
     .optional(),
+  /** The figures of the player as models (FR-125). A year without them keeps the simple figures. */
+  players: z
+    .record(
+      z.string(),
+      z.object({
+        look: text,
+        /** Where the eyes of the model are: distance from the middle, height and depth in metres */
+        eyes: z.object({ x: z.number(), y: z.number(), z: z.number() }),
+      }),
+    )
+    .optional(),
 });
 
 export type ModelsContent = z.infer<typeof models>;

@@ -274,6 +274,48 @@ Decided by Adrian on 2 January 2027 as proposed.
 | 2 | What stands at the places of the art works? | A plain placeholder without motif, for example a band of plain coloured tiles where Miró's frieze is, so that the wall is not empty |
 | 3 | Are the upper floors of the main building walkable? | No, only up to the first landing of the stair |
 
+### <a id="proposed-fr-087"></a>FR-087 Buses as in reality
+
+Status: **Proposed** on 2 January 2027. Built after the conversion of rail and bus in [plan-005](plan/plan-005-code-structure.md), see [plan-009](plan/plan-009-vehicles.md).
+
+Why: the buses should look better and more real. Only 2027. Extends [FR-035](#fr-035) to [FR-037](#fr-037). The electric buses ordered for mid-2028 are not part of the game. Types and sources are in [vehicles-2027.md](assets/sources/vehicles-2027.md).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Articulated and double-articulated trolleybuses look like the Hess lighTram of today: rounded front and roof, one large curved windscreen, dark window band down low, red stripe, covered roof, LED head and tail lights. | Picture next to the photos, Adrian compares |
+| 2 | Their two current collectors stand up to the overhead wire, with red and white poles. | Picture |
+| 3 | The standard bus looks like the MAN Lion's City and the yellow bus like a PostAuto, each with its own front and lights. | Picture next to the photos |
+| 4 | All windows and door windows are see-through tinted glass with a light reflection. | Picture: the street behind can be seen through the bus |
+| 5 | Inside there are floor, ceiling with light, seats, handrails, the driver's place with a driver and a few passengers. No one of them sticks out of the bus. | Picture from outside on both sides |
+| 6 | Wheels have tyre, rim and wheel arch and turn while driving. Doors open at stops and show the inside. | Browser test, picture |
+| 7 | On a PC everything is shown near the player. On a phone and far away a simpler form is used without handrails and passengers. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
+| 8 | No foreign picture or logo file is added. Names are written by the game. | Review of the change |
+
+### <a id="proposed-fr-088"></a>FR-088 Appenzeller Bahn and trains at the station as in reality
+
+Status: **Proposed** on 2 January 2027. Built after FR-087 and the conversion of rail and station in [plan-005](plan/plan-005-code-structure.md).
+
+Why: the trains should be as real as the buses. Today the Appenzeller Bahn already has glass and simple seats, the two trains at the station are plain boxes with painted windows. Only 2027. Extends [FR-046](#fr-046) and [FR-050](#fr-050).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The Appenzeller Bahn looks like the Stadler Tango of today outside: front, windows, doors, roof, current collector, joints. | Picture next to photos, Adrian compares |
+| 2 | Inside it has seats, handrails, lights, a driver and a few passengers behind see-through glass. | Picture |
+| 3 | The long-distance train at the station is the double-deck SBB FV-Dosto of line IC1: white with red doors, two rows of windows, rounded head. | Picture next to photos |
+| 4 | The regional train is a Thurbo GTW with its short drive unit in the middle part. | Picture next to photos |
+| 5 | A copper-coloured SOB Traverso stands at a third track. | Picture next to the photo of the station hall |
+| 6 | All three have see-through windows with seats behind them, on both floors of the FV-Dosto. | Picture from the platform |
+| 7 | The trains at the station stay parked and cannot be walked through. | Browser test |
+| 8 | Performance and rights as in points 7 and 8 of [FR-087](#proposed-fr-087). | `tools/test.sh speed` and `memory`, review |
+
+### Open questions for FR-087 and FR-088
+
+| # | Question | Proposal |
+|---:|---|---|
+| 1 | Only the SBB train, or also Thurbo and SOB at the station? | All three, as in the real station |
+| 2 | Should people sit in the buses and trains? | Yes, a few on a PC, only the driver on a phone |
+| 3 | Should the player sit inside while riding along and look out through the windows? | Yes, in bus and Appenzeller Bahn, as a second view next to the outside view. It would be added as a point of both requirements |
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |

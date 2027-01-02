@@ -89,6 +89,7 @@ Spoken lines in `public/assets/voices/` are generated with Piper by `tools/build
 | Voice | Recordings | Licence |
 |---|---|---|
 | thorsten, thorsten_emotional, thorsten_low (Köbi and Mirko, from the [piper release v0.0.2](https://github.com/rhasspy/piper/releases/tag/v0.0.2)) | [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice) | CC0 |
+| thorsten (medium, Magenbrot crier and chestnut seller) and thorsten_emotional (Pipo's greeting), from piper-voices, [FR-137](../../software-requirements-specification.md#proposed-fr-137) | [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice), checked in the model cards on 2 January 2027 | CC0 |
 | kerstin | [dataset-voice-kerstin](https://github.com/rhasspy/dataset-voice-kerstin) | CC0 |
 | ljspeech | [LJ Speech](https://keithito.com/LJ-Speech-Dataset/) | Public domain |
 | Models | [piper-voices](https://huggingface.co/rhasspy/piper-voices) | MIT |

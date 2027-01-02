@@ -207,6 +207,8 @@ The figures of the game are described in [characters.md](characters.md), an appe
 | Pipo | Rega spotter, phone contact | 2027 | FR-052, FR-069, FR-075, FR-080 | [Pipo](characters.md#pipo) |
 | Wurst-Trudi | Bratwurst seller, phone contact | 2027 | FR-068, FR-069 | [Wurst-Trudi](characters.md#wurst-trudi) |
 | Walti | Regular at the sausage stand | 2027 | [FR-102](#fr-102) | [Profile](characters.md#walti) |
+| Magenbrot crier | Market crier | 2027 | [FR-137](#fr-137) | [Profile](characters.md#magenbrot-crier) |
+| Chestnut seller | Sells hot chestnuts | 2027 | [FR-137](#fr-137) | [Profile](characters.md#chestnut-seller) |
 | The man with the «Stutz» | Passer-by | 2027 | FR-053 | [Profile](characters.md#the-man-with-the-stutz) |
 | The man with the dog | Homeless man, planned | 2027 | [FR-084](#fr-084) | [Profile](characters.md#the-man-with-the-dog) |
 | Sales guy | Parody, phone contact | 2027 | FR-058, FR-069, FR-074 | [Sales guy](characters.md#sales-guy) |
@@ -1224,7 +1226,7 @@ Why: Adrian asked on 2 January 2027 that the last position is kept in the browse
 
 ### <a id="proposed-fr-137"></a>FR-137 Market crier, chestnut seller and Pipo's greeting
 
-Status: **Confirmed** by Adrian on 2 January 2027. Not built yet.
+Status: **Confirmed** by Adrian on 2 January 2027. Built in [plan-034](plan/plan-034-market-callers.md), checked by unit tests, not looked at or heard in the running game yet.
 
 Why: Adrian asked on 2 January 2027 for more life through voices: somebody who cries «Rohner Magebrot!» as on a market, hot chestnuts at the station, and a greeting of Pipo at the start. Only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)).
 

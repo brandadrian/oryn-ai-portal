@@ -41,6 +41,8 @@ Each year is its own module ([ADR 0020](adr/0020-one-module-per-year.md), [NFR-0
 | [Pipo](#pipo) | Rega spotter, phone contact | Marktplatz, station, Kantonsspital | FR-052, FR-069, FR-075, FR-080 |
 | [Wurst-Trudi](#wurst-trudi) | Bratwurst seller, phone contact | Stands at station and Marktplatz | FR-068, FR-069 |
 | [Walti](#walti) | Regular at the sausage stand | Marktplatz | FR-102 |
+| [Magenbrot crier](#magenbrot-crier) | Market crier | Marktplatz | FR-137 |
+| [Chestnut seller](#chestnut-seller) | Sells hot chestnuts | Bahnhofplatz | FR-137 |
 | [Köbi](#koebi) | Street musician | Bärenplatz | FR-113 |
 | [Mirko](#mirko) | Street musician | Marktplatz, Vadian | FR-123 |
 | [The man with the «Stutz»](#the-man-with-the-stutz) | Passer-by | City centre | FR-053 |
@@ -275,6 +277,59 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 **Never:** is the butt of a joke about his body or his appetite, orders mustard, is pushy, follows the player.
 
 **Requirements:** [FR-102](software-requirements-specification.md#fr-102). Built in `src/domain/people/hungry-guest.ts` and `src/world/people/hungry-guest.ts`, content in `src/content/2027/mustard.json`.
+
+## <a id="magenbrot-crier"></a>Magenbrot crier
+
+**Role:** Cries Magenbrot at a market stand. Invented, without a real model.
+
+**Looks**
+- Green pullover, cream apron, red cap, grey hair.
+- **Recognised by:** apron, red cap, one hand beside the mouth when calling.
+
+**Nature and behaviour:** stands behind the counter and calls now and then.
+
+**Triggers and reactions**
+
+| Trigger | Reaction |
+|---|---|
+| Player is near | «Rohner Magebrot!», in three intonations in turn, with pauses |
+
+**Voice and way of speaking:** drawn out as on a market, generated.
+
+**Places:** Marktplatz, stand with the plain words «Rohner Magenbrot».
+
+**Never:** says anything else, stands for somebody of the company, shows a copied logo.
+
+**Requirements:** [FR-137](software-requirements-specification.md#proposed-fr-137). Built in `src/content/2027/market-callers.json` and `src/world/people/market-caller.ts`.
+
+---
+
+## <a id="chestnut-seller"></a>Chestnut seller
+
+**Role:** Sells hot chestnuts. Invented, without a real model.
+
+**Looks**
+- Grey jacket, brown apron, dark cap, brown hair.
+- **Recognised by:** apron, the roasting drum with its pipe.
+
+**Nature and behaviour:** stands at the stall all year.
+
+**Triggers and reactions**
+
+| Trigger | Reaction |
+|---|---|
+| Player is near | «Heissi Maroni!», with pauses |
+| Player presses E or the button at the counter | A bag of chestnuts, eaten while walking |
+
+**Voice and way of speaking:** calm and loud, generated.
+
+**Places:** Bahnhofplatz, on the pavement at the main entrance.
+
+**Never:** stands on a platform.
+
+**Requirements:** [FR-137](software-requirements-specification.md#proposed-fr-137). Built in `src/content/2027/market-callers.json` and `src/world/people/market-caller.ts`.
+
+---
 
 ## <a id="koebi"></a>Köbi
 

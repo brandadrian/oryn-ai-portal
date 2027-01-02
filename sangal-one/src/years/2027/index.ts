@@ -4,6 +4,7 @@ import credits from '../../content/2027/credits.json';
 import daylight from '../../content/2027/daylight.json';
 import hotspots from '../../content/2027/hotspots.json';
 import start from '../../content/2027/start.json';
+import marketCallers from '../../content/2027/market-callers.json';
 import menus from '../../content/shared/menus.json';
 import models from '../../content/2027/models.json';
 import sounds from '../../content/2027/sounds.json';
@@ -83,6 +84,7 @@ export const year: CityYear = {
     buses,
     multergasse,
     mustard,
+    marketCallers,
     neumarkt,
     blumenbergplatz,
     station,

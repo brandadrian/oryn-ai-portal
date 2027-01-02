@@ -23,6 +23,7 @@ import { missions } from './missions';
 import { models } from './models';
 import { muehlegg } from './muehlegg';
 import { multergasse } from './multergasse';
+import { marketCallers } from './market-callers';
 import { mustard } from './mustard';
 import { neumarkt } from './neumarkt';
 import { oldTownFurniture } from './old-town-furniture';
@@ -90,6 +91,7 @@ export const schemas = {
   models,
   muehlegg,
   multergasse,
+  'market-callers': marketCallers,
   mustard,
   neumarkt,
   people,

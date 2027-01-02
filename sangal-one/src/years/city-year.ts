@@ -24,6 +24,7 @@ import type { MultergasseContent } from '../content/schemas/multergasse';
 import type { TalkContent } from '../content/schemas/talk';
 import type { TibitsContent } from '../content/schemas/tibits';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
+import type { MarketCallersContent } from '../content/schemas/market-callers';
 import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
 import type { BlumenbergplatzContent } from '../content/schemas/blumenbergplatz';
@@ -79,6 +80,7 @@ export interface YearContent {
   /** Shapes and pictures of vehicles and figures */
   models?: ModelsContent;
   mustard?: MustardContent;
+  marketCallers?: MarketCallersContent;
   sounds?: SoundsContent;
   south?: SouthContent;
   dreiweieren?: DreiweierenContent;

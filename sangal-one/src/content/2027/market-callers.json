@@ -1,0 +1,31 @@
+{
+  "magenbrot": {
+    "x": -112,
+    "z": -158,
+    "facing": -1.44,
+    "sign": "Rohner Magenbrot",
+    "range": 22,
+    "pause": [9, 16],
+    "calls": [
+      { "text": "Rohner Magebrot!", "voice": "magebrot_1" },
+      { "text": "Rohner Magebrot!", "voice": "magebrot_2" },
+      { "text": "Rohner Magebrot!", "voice": "magebrot_3" }
+    ]
+  },
+  "maroni": {
+    "x": -516.4,
+    "z": 135.5,
+    "facing": 0.87,
+    "sign": "Heissi Maroni",
+    "range": 18,
+    "pause": [10, 18],
+    "calls": [{ "text": "Heissi Maroni!", "voice": "maroni_1" }],
+    "question": { "label": "Heissi Maroni kaufe?", "key": "E", "text": "Tüte Maroni" }
+  },
+  "greeting": {
+    "text": "Hoi mitenand",
+    "voice": "pipo_mitenand",
+    "sound": "h o2 i _ m i3 t e n a2 n d",
+    "caption": "Pipo (Funk): «Hoi mitenand»"
+  }
+}

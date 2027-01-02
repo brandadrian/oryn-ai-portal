@@ -77,6 +77,8 @@ function moveFeatures(dt: number): void {
   const phone: { playerPhone?: Moving } = parts.calledPeople;
   const football: { footballTraining?: Moving } = parts.footballTraining;
   mustard.mustard.update(dt);
+  parts.marketCallers.updateMarketCallers(dt);
+  parts.pipoGreeting.updateGreeting(dt);
   missions.missions?.update(dt);
   phone.playerPhone?.update(dt);
   football.footballTraining?.update(dt);

@@ -1,0 +1,22 @@
+.radioCaption {
+  position: absolute;
+  left: 50%;
+  bottom: calc(22vh + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 6;
+  margin: 0;
+  padding: 9px 16px;
+  max-width: 88vw;
+  width: max-content;
+  background: #102022e6;
+  color: #fff;
+  border-radius: 18px;
+  font: 600 15px Arial;
+  text-align: center;
+  pointer-events: none;
+}
+@media (orientation: portrait) {
+  html.touch .radioCaption {
+    bottom: calc(320px + env(safe-area-inset-bottom));
+  }
+}

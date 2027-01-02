@@ -74,7 +74,6 @@ function drawEntrance(work: GrabenWork, plane: Plane, wall: MeshStandardMaterial
       frame: 0xd8cfbb,
       fields: 5,
       top: 0.55,
-      out: 0.1,
     });
   for (const along of [-5.75, -1.1, 1.1, 5.75])
     plane.part(

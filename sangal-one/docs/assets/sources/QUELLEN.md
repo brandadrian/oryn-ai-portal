@@ -111,3 +111,9 @@ These photos were only looked at to choose colours, oriels and windows in `src/c
 ## People models of 2027 (FR-089)
 
 Base body, shape changes, skeleton and skin weights: [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2), assets under [CC0](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md), commit 3527e72 of 1 January 2027. Clothes, hair, faces and pictures are made by `tools/models/build_people.py`. Looked at on 2 January 2027.
+
+Plants and animals ([FR-104](../software-requirements-specification.md#proposed-fr-104)): facts and proposed models in [flora-and-fauna.md](flora-and-fauna.md).
+
+## Drei Weieren (FR-110, FR-104, FR-106)
+
+Ducks, bushes, reeds, tufts of grass, the Milchhüsli, its seller and the Glace are made in the program, no model files. The Milchhüsli follows the photo by EtschPat (CC BY-SA 4.0), listed in [photo-references.md](photo-references.md); the photo itself is not used in the game.

@@ -1,6 +1,7 @@
 import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
+import type { DaylightContent } from '../content/schemas/daylight';
 import type { DreiweierenContent } from '../content/schemas/dreiweieren';
 import type { HotspotsContent } from '../content/schemas/hotspots';
 import type { MenusContent } from '../content/schemas/menus';
@@ -64,6 +65,8 @@ export interface YearContent {
   menus: MenusContent;
   controls: ControlsContent;
   credits: CreditsContent;
+  /** Sun, sky, haze and reflections */
+  daylight: DaylightContent;
   hotspots: HotspotsContent;
   start: StartContent;
   campusPeople?: CampusPeopleContent;

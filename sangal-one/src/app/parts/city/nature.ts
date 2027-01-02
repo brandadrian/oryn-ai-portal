@@ -42,6 +42,32 @@ const lawnsOf = ({ areas, cx, cz }: TileView): Ring[] =>
       : [],
   );
 
+/** Half the width of a path with its edge, no blade grows there */
+const PATH_M = 1.8;
+
+/** Whether a point lies on a way near the player */
+function pathTest(tiles: readonly TileView[]): (x: number, z: number) => boolean {
+  const segments = tiles.flatMap(({ roads, cx, cz }) =>
+    roads.flatMap(([, , , , line]) => {
+      const points: [number, number][] = [];
+      for (let i = 0; i < line.length; i += 2)
+        points.push([cx + (line[i] ?? 0) / 100, cz + (line[i + 1] ?? 0) / 100]);
+      return points.slice(1).flatMap((to, i) => {
+        const from = points[i] ?? to;
+        const middle = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2] as const;
+        const reach = GRASS_RADIUS_M + Math.hypot(to[0] - from[0], to[1] - from[1]) / 2;
+        return Math.hypot(middle[0] - game.x, middle[1] - game.z) < reach ? [[from, to] as const] : [];
+      });
+    }),
+  );
+  return (x, z) =>
+    segments.some(([[ax, az], [bx, bz]]) => {
+      const [dx, dz] = [bx - ax, bz - az];
+      const share = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
+      return Math.hypot(x - ax - share * dx, z - az - share * dz) < PATH_M;
+    });
+}
+
 const tileAt = (x: number, z: number): TileView | undefined => {
   const tile = parts.districts.districts.tileAt(x, z);
   return tile && 'group' in tile ? tile : undefined;
@@ -149,9 +175,12 @@ function createLife(area: NatureArea, isSmall: boolean) {
     const tiles = [...new Set(around.filter((tile) => tile !== undefined))];
     const lawns = tiles.flatMap(lawnsOf);
     const waters = tiles.flatMap((tile) => tile.water ?? []);
+    const isOnPath = pathTest(tiles);
     const heightAt = (x: number, z: number): number | null =>
       isNear(area, x, z) &&
       lawns.some((ring) => isInRing(ring, x, z)) &&
+      !isOnPath(x, z) &&
+      !parts.terrain.footprint(x, z) &&
       !waters.some((water) => isInWater(water, x, z))
         ? game.ground(x, z)
         : null;

@@ -75,7 +75,7 @@ export function setup(): void {
     {
       labels: menus.start,
       lead: start.lead,
-      places: start.places.map(findHotspot),
+      places: start.places.map(({ name, text }) => ({ ...findHotspot(name), text })),
       characters: Object.entries(start.characters).map(([id, { name, text }]) => ({ id, name, text })),
       credits: credits.short,
     },

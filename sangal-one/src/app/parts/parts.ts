@@ -46,6 +46,7 @@ export interface Parts {
   people: typeof import('./people/people');
   player: typeof import('./people/player');
   pedestrians: typeof import('./people/pedestrians');
+  seated: typeof import('./people/seated');
   characters: typeof import('./people/characters');
   vehicles: typeof import('./traffic/vehicles');
   traffic: typeof import('./traffic/traffic');

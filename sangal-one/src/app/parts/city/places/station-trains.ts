@@ -26,5 +26,6 @@ export async function dressTrains(plain: Group, cars: readonly StandingCar[]): P
   }
   plain.parent?.add(trains);
   plain.visible = false;
+  for (const car of trains.children) parts.seated.seatPeople(car);
   parts.renderer.R.shadowMap.needsUpdate = true;
 }

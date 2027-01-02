@@ -153,6 +153,7 @@ function draw(dt: number, now: number): void {
   parts.pedestrians.walk(cityTime);
   parts.people.dressNearPeople(cityTime, dt);
   parts.people.batchCrowd();
+  parts.seated.placeSeated();
   parts.reactions.placeBubbles();
   parts.quality.shadowTurn(now);
   const { R: renderer, S: scene, C: camera } = parts.renderer;

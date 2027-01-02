@@ -92,6 +92,8 @@ export interface TrainKit {
   driverAi: unknown;
   /** Loads the model of a look, null if a file is missing */
   loadModel?: (look: string) => Promise<Object3D | null>;
+  /** Puts people on the seats of a model that stands in its group */
+  seatPeople?: (model: Object3D) => void;
   /** Whether models may be fetched now, not before the game has started */
   mayLoad?: () => boolean;
 }

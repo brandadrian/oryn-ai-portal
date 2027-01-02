@@ -162,6 +162,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). | Should | S-01 | UC-01 |
 | <a id="fr-103"></a>FR-103 | Choose the season | Later, the player chooses spring, summer (default), autumn or winter in the settings. Checks: [detail](#proposed-fr-103). | Could | S-01 | UC-08 |
 | <a id="fr-102"></a>FR-102 | Hungry guest at the sausage stand | A friendly regular at Wurst-Trudi's stand on Marktplatz asks «Hets no Würst?» when the player comes near, and Trudi answers. Checks: [detail](#proposed-fr-102). | Could | S-01 | UC-01 |
+| <a id="fr-109"></a>FR-109 | Ride the Mühleggbahn | In 2027 the player rides the funicular from the old town to St. Georgen and back and visits the kiosk at the upper station. Checks: [detail](#proposed-fr-109). | Should | S-01 | UC-01, UC-05 |
 
 ## Non Functional Requirements
 
@@ -857,6 +858,29 @@ Why: Adrian asked on 2 January 2027 for one more figure: a somewhat fat man at t
 | 4 | Their lines never overlap, and Trudi's «Wötsch e Wurst?» to the player comes after this exchange. | Unit test, Adrian listens |
 | 5 | While the player stays near, he now and then says one of the other lines of his profile, at most once every 20 seconds. | Unit test |
 | 6 | He has his own generated voice, different from the other figures. The joke is never about his body. | Adrian listens, review of the lines |
+
+### <a id="proposed-fr-109"></a>FR-109 Ride the Mühleggbahn
+
+Status: **Proposed**. Nothing of this requirement is built. 2027 only.
+
+Why: Adrian asked on 2 January 2027 to be able to ride the funicular, with a kiosk at the top in St. Georgen.
+
+There already: the valley station with a short stretch of track, a car and the tunnel mouth, and the upper station with the kiosk as a painted front and a table. Both cars stand still, nobody can board, the kiosk does nothing. Facts, sources and the recordings needed: [muehleggbahn.md](assets/sources/muehleggbahn.md).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The player walks into the valley station and into the upper station in St. Georgen. Nothing blocks the way to the car. | Browser test, Adrian walks in |
+| 2 | Near the car a button and the key for getting into vehicles let the player board. The doors close and the car starts without a driver. | Browser test |
+| 3 | The ride shows the cabin from inside, and from outside as long as it is outside the tunnel. The view can be switched as in the train. Inside the tunnel, its walls and lamps pass by in the light of the car. | Adrian rides |
+| 4 | A ride takes about 45 seconds from closing to opening the doors (the real one about 90). At the other end the player gets out into the station and walks on. The way back works the same. | Unit test, browser test |
+| 5 | If the car is at the other station, a button calls it. It arrives within 15 seconds. A display shows that it is coming. | Unit test |
+| 6 | The car looks like the one of today: red, glazed on three sides, doors at both ends, no seats. | Picture beside a photo ([FR-035](#fr-035)) |
+| 7 | At the kiosk the player buys a coffee, an ice cream or a nut croissant. The figure holds it for a while, as with the mustard. Prices and texts are invented. | Browser test |
+| 8 | A friendly, invented person serves at the kiosk. No real member of the staff is shown. | Review of texts and figure |
+| 9 | Sounds for the ride, the doors, the signal and the arrival, from Adrian's recordings or, until then, from free ones. They load only near the stations. The rules of [FR-094](#proposed-fr-094) apply. | Adrian listens, test of the licence list |
+| 10 | Works on PC and phone. Frame rate and memory stay within [NFR-001](#nfr-001) and [NFR-002](#nfr-002). 1910 is unchanged ([NFR-013](#nfr-013)). | `tools/test.sh speed`, `memory`, `years` |
+
+Sample first: the ride from the valley station up with the cabin and the tunnel. The way back and the kiosk follow after Adrian has confirmed the look.
 
 ## Assumptions and open issues
 

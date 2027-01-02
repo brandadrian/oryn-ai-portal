@@ -193,7 +193,7 @@ Confirmed by Adrian on 2 January 2027 ([FR-095](../software-requirements-specifi
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
 | [FR-095](../software-requirements-specification.md#proposed-fr-095) 5 | **9A** Pictures as WebP, `public/assets/images/` and `src/legacy/core/assets.js` | Sonnet: clear and checkable | – | In progress |
-| [FR-095](../software-requirements-specification.md#proposed-fr-095) 6, 7 | **9B** Compression and cache rules in `nginx.conf` and `docker-compose.yml`, find out why the live server sends none. Publishing only with Adrian's yes | Sonnet: small, checked on the live address | – | In progress |
+| [FR-095](../software-requirements-specification.md#proposed-fr-095) 6, 7 | **9B** Compression and cache rules in `nginx.conf` and `docker-compose.yml`, find out why the live server sends none. Publishing only with Adrian's yes | Sonnet: small, checked on the live address | – | Done, live since 2 January 2027 with Adrian's yes |
 | [FR-095](../software-requirements-specification.md#proposed-fr-095) 1, 2 | **9C** Loading screen in `index.html`, progress of the start in `src/main.js` | Sonnet: small and clear | Sayings | In progress |
 | [FR-095](../software-requirements-specification.md#proposed-fr-095) 8, 9 | **9D** Near surroundings first, walkable places and textures later or in a worker | Opus: order of the start, performance | – | In progress |
 
@@ -201,7 +201,7 @@ Confirmed by Adrian on 2 January 2027 ([FR-095](../software-requirements-specifi
 
 | Test | How | Result |
 |---|---|---|
-| FR-095 | All checks of the requirement, start time before and after each package | Points 1, 2 and 5 built (pictures to be looked at by Adrian). 6 and 7 prepared for `/vorschau/` only, not tried with nginx. 8 built. 9: walkable places are found after the start, painted textures are unchanged because their random numbers also shape the city. Points 3, 4: not measured yet |
+| FR-095 | All checks of the requirement, start time before and after each package | Points 1, 2 and 5 built (pictures to be looked at by Adrian). 6 and 7 live since 2 January 2027: text is sent compressed, a first visit loads about 40 % less. 8 built. 9: walkable places are found after the start, painted textures are unchanged because their random numbers also shape the city. Points 3, 4: not measured yet |
 
 ## Stage 10: Sample Tibits
 

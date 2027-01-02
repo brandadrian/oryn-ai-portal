@@ -8,6 +8,8 @@ export interface BusyPlace {
   /** Share of the people that stand in groups and that sit */
   standing: number;
   sitting: number;
+  /** Circles that stay empty, such as the way to a door */
+  clear?: readonly { x: number; z: number; radius: number }[] | undefined;
 }
 
 export interface Seated {
@@ -50,12 +52,16 @@ export function crowdOf(
   return { walking: Math.max(0, total - standing - sitting - Math.round(there)), standing, sitting };
 }
 
+export const isInClearing = ({ clear = [] }: Pick<BusyPlace, 'clear'>, x: number, z: number): boolean =>
+  clear.some((circle) => Math.hypot(x - circle.x, z - circle.z) < circle.radius);
+
 export function planCrowd(
   place: BusyPlace,
   count: ReturnType<typeof crowdOf>,
-  isFree: IsFree,
+  isAllowed: IsFree,
   random: Random,
 ): CrowdPlan {
+  const isFree: IsFree = (x, z) => !isInClearing(place, x, z) && isAllowed(x, z);
   const plan: CrowdPlan = { walks: [], standing: [], sitting: [], benches: [] };
   const taken: { x: number; z: number }[] = [];
   const spot = () => {

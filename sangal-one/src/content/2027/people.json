@@ -304,6 +304,17 @@
   ],
   "places": [
     {
+      "name": "Grabenhalle",
+      "x": -212,
+      "z": -300,
+      "radius": 22,
+      "pc": 50,
+      "phone": 15,
+      "standing": 0.65,
+      "sitting": 0.15,
+      "clear": [{ "x": -205.3, "z": -311.5, "radius": 6 }]
+    },
+    {
       "name": "Marktplatz",
       "x": -151,
       "z": -153,

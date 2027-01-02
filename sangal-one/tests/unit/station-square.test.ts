@@ -95,7 +95,9 @@ describe('the bus stops', () => {
 it('the things on the square keep apart, and the benches and lamps stand on the light slabs', () => {
   const outline = place.plaza.flat();
   place.squareThings.forEach(({ kind, at }, i) => {
-    if (kind !== 'stele')
+    if (kind === 'stall')
+      expect(grid.isInOpening(...grid.spot(...at), 1.3), 'stall in the stairs').toBe(false);
+    else if (kind !== 'stele')
       expect(isInOutline(outline, ...grid.spot(...at)), `${kind} at ${at.join()}`).toBe(true);
     for (const other of place.squareThings.slice(i + 1))
       expect(Math.hypot(at[0] - other.at[0], at[1] - other.at[1])).toBeGreaterThan(1.2);

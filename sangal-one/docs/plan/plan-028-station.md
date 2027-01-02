@@ -75,7 +75,7 @@ Decided on the way, open to change:
 
 - No new pictures, because a phone has no memory left: displays and stele use free space in the picture of the platform signs. The shapes need 0.7 MB more, which the smaller signs of stage 2 cover.
 - The displays show lines and destinations of [buses.json](../../src/content/2027/buses.json) without times, because times belong to FR-105. Which lines stop where and the letters A to D are assumed.
-- The market stall at the entrance is left to the chestnut stand of FR-137, which has its place there.
+- The market stall at the entrance came with stage 4, as the chestnut stand of FR-137 was put off.
 - The slab joints and kerbs of the square existed already and stay.
 
 | Test | How | Result |
@@ -86,8 +86,26 @@ Decided on the way, open to change:
 | FR-130 7, 8 | Picture in the game, walk from the square to platform 1 | Not tested yet |
 | FR-130 12 | `tools/test.sh speed` and `memory`. In the separate picture the drawn objects grew from 50 to 51 | Not tested yet |
 
-## Next stages
+## Stage 4: station building, Hauptpost, Rathaus and glass cube
 
-| Stage | Parts of FR-130 | Status |
+| Spec | Package | Status |
 |---|---|---|
-| 4 | Station building and Hauptpost (9), Rathaus and glass cube (10) | Planned |
+| FR-130 9 | Oak doors with glass, a window above, brass handles and a frame (`portal-door.ts`). Lanterns beside the doors. Window frames stand 20 to 24 cm in front of the glass (`wall-plane.ts`) | Built |
+| FR-130 9 | Rough stones at the base with uneven depth, on the Hauptpost up to the first cornice (`rough-stones.ts`) | Built |
+| FR-130 9 | SBB CFF FFS as plain raised letters on the station building and on the cube (`raised-letters.ts`, content `labels.operator`) | Built |
+| FR-130 10 | Rathaus: mullions and floor bands on every joint of the glass, ledges and fins on the podium, more reflection, entrance with six glass doors, canopy and name (`town-hall.ts`) | Built |
+| FR-130 10 | Cube: 210 single panels of milky glass that lean over each other, open joints, clamps. Each mark of the binary clock fits one panel (`arrival-hall.ts`) | Built |
+| FR-130 8 | Wooden stall at the entrance, with a drum and chestnuts. FR-137 puts its seller there later. Content `squareThings` (`market-stall.ts`) | Built |
+
+Decided on the way, open to change:
+
+- No new pictures. The picture of the Rathaus tower is now half as fine, as the joints are bodies close by. That saves about 2 MB, the new shapes need about 0.3 MB.
+- The letters are made of straight strokes, without the SBB logo.
+- The places of the entrances of Rathaus (long side to the bus stops) and Hauptpost (second arch from each end of the main front) are assumed.
+
+| Test | How | Result |
+|---|---|---|
+| FR-130 9, 10 | `station-buildings.test.ts`: stones leave doors and windows free and do not overlap, every letter can be drawn, frames stand in front of the glass, the cube is closed by its panels | Passed |
+| FR-130 9, 10 | Separate picture from about 10 m, before and after | Looked at |
+| FR-130 9, 10 | Picture in the game | Not tested yet |
+| FR-130 12 | `tools/test.sh speed` and `memory`. In the separate picture the drawn objects grew from 88 to 96 over all tiles | Not tested yet |

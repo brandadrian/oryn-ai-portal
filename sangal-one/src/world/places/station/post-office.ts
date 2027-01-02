@@ -1,5 +1,6 @@
 import type { Position } from '../../../shared/geometry';
 import { dressWall, type DressLook } from './dress';
+import { drawPortalDoor, drawWallLantern, type DoorPlace } from './portal-door';
 import type { DrawStationPart, StationLook } from './station-look';
 import type { StationSite } from './station-site';
 import { drawShell, wallsOf } from './survey-shell';
@@ -7,7 +8,19 @@ import { WallPlane, type StationWall } from './wall-plane';
 
 const STONE = 0xa5a298;
 const PLINTH = 0x8f8c83;
-const LOOK: DressLook = { axis: 4.5, floor: 4.35, windowWidth: 0.85, group: 3, stone: STONE, plinth: PLINTH };
+const REVEAL = 0.24;
+const LOOK: DressLook = {
+  axis: 4.5,
+  floor: 4.35,
+  windowWidth: 0.85,
+  group: 3,
+  stone: STONE,
+  plinth: PLINTH,
+  reveal: REVEAL,
+  hasRoughFoot: true,
+};
+/** The second arch from each end of the main front is an entrance */
+const DOORS = [1, 5];
 /** Main front to the station square, with the arcade */
 const FRONT: StationWall = {
   x: -509.2,
@@ -42,7 +55,7 @@ const isOnFront = (wall: StationWall): boolean =>
 
 /** Low wing with arched windows */
 function drawLowWing(site: StationSite, wall: StationWall): void {
-  const plane = new WallPlane(site, [wall.x, wall.z, wall.toX, wall.toZ]);
+  const plane = new WallPlane(site, [wall.x, wall.z, wall.toX, wall.toZ], undefined, REVEAL);
   const count = Math.max(1, Math.round(wall.length / 4));
   const step = wall.length / count;
   if (wall.length > 5)
@@ -59,8 +72,17 @@ function drawLowWing(site: StationSite, wall: StationWall): void {
 const isSkipped = (wall: StationWall): boolean =>
   (isOnFront(wall) && wall.length > 5) || wall.length < 3.3 || wall.eave > 23.5 || wall.eave - wall.base < 3;
 
+/** Main front with the arcade, two of its arches are entrances with a lantern on each side */
+function drawFront(site: StationSite, look: StationLook, walls: StationWall[]): void {
+  const draw = (plane: WallPlane, door: DoorPlace): void => {
+    drawPortalDoor(plane, look, door);
+    for (const side of [-1, 1]) drawWallLantern(plane, [door.along + side * 2.75, 2.9, door.out + 0.1]);
+  };
+  const dress = { ...LOOK, groundFloor: 6.2, arch: 3.7, axis: 6.2, archOut: 0.2, doors: { at: DOORS, draw } };
+  dressWall(site, FRONT, dress, walls);
+}
+
 function drawWalls(site: StationSite, walls: StationWall[]): void {
-  dressWall(site, FRONT, { ...LOOK, groundFloor: 6.2, arch: 3.7, axis: 6.2, archOut: 0.2 }, walls);
   for (const wall of walls) {
     if (isSkipped(wall)) continue;
     if (wall.base < 1 && wall.eave > 18) dressWall(site, wall, { ...LOOK, groundFloor: 6.2, arch: 2.7 });
@@ -124,6 +146,7 @@ export const drawPostOffice: DrawStationPart = (site, look) => {
     flat: flatGrey,
   });
   const walls = wallsOf(site.tile, id);
+  drawFront(site, look, walls);
   drawWalls(site, walls);
   drawTower(site, look);
   drawDormers(site, walls);

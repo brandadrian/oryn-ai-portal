@@ -1,6 +1,7 @@
-// What stands on the light square: benches, bins, slim lamps, an info stele and the pits of the trees
+// What stands on the light square: benches, bins, slim lamps, an info stele, a stall and the pits of the trees
 import type { StationContent } from '../../../content/schemas/station';
 import { isInOutline } from '../../../shared/geometry';
+import { drawMarketStall } from './market-stall';
 import { signPart } from './platform-pictures';
 import { drawBench } from './platform-things';
 import type { StationLook } from './station-look';
@@ -17,10 +18,11 @@ const RUST = 0x8c2f2a;
 const SOIL = 0x4c3f33;
 const PIT_M = 1.5;
 /** What stands on the ground is in the way, with these radii */
-const OBSTACLE_M: Record<Kind, number> = { bench: 0.6, litter: 0.3, lamp: 0.25, stele: 0.45 };
+const OBSTACLE_M: Record<Kind, number> = { bench: 0.6, litter: 0.3, lamp: 0.25, stele: 0.45, stall: 1.15 };
 
 const DRAW: Record<Kind, (place: ThingPlace) => void> = {
   bench: drawBench,
+  stall: drawMarketStall,
   litter(place) {
     place.cylinder([0, 0.45, 0], [0.4, 0.8], STEEL);
     place.cylinder([0, 0.04, 0], [0.44, 0.08], DARK);

@@ -165,6 +165,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-113"></a>FR-113 | Street musician at Bärenplatz | An invented street musician plays Swiss folk tunes at Bärenplatz, passers-by listen, and he greets whoever stays. Checks: [detail](#proposed-fr-113). | Could | S-01 | UC-01 |
 | <a id="fr-121"></a>FR-121 | Buses and cars honk | A bus or car that has to wait because the player stands in front of it honks clearly. Checks: [detail](#proposed-fr-121). | Should | S-01 | UC-01 |
 | <a id="fr-123"></a>FR-123 | Balkan musician at the Vadian monument | A second invented street musician plays Balkan music on a clarinet in front of the Vadian monument. Checks: [detail](#proposed-fr-123). | Could | S-01 | UC-01 |
+| <a id="fr-129"></a>FR-129 | Small parks at the station | In 2027 Leonhardspärkli, Kornhausplatz and Bahnhofpärkli are quiet green places with a fountain, benches, people and ice cream. Checks: [detail](#proposed-fr-129). | Could | S-01 | UC-01 |
 | <a id="fr-107"></a>FR-107 | Mission «Uf a d Olma» | A phone call invites the player to the OLMA, and accepting it switches the event on. Checks: [detail](#proposed-fr-107). | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
 | <a id="fr-106"></a>FR-106 | Natural grass | Lawns and meadows look natural, with blades, flowers and patches near the player. Checks: [detail](#proposed-fr-106). | Could | S-01 | UC-01 |
@@ -1220,6 +1221,43 @@ Why: Adrian asked on 2 January 2027 that the last position is kept in the browse
 | 5 | If the saved place cannot be read or lies outside the city, the start screen is shown. If it is inside a house, for example after an update, the player stands at the nearest free place. | Unit test |
 | 6 | A place in the address has priority over the saved place. The start screen stays reachable from the game. | Browser test |
 | 7 | If the page is interrupted several times in a row, the start screen is shown, as today. | Unit test |
+
+### <a id="proposed-fr-129"></a>FR-129 Small parks at the station
+
+Status: **Proposed**, waits for Adrian's confirmation. Nothing is built. 2027 only ([NFR-013](#nfr-013)).
+
+Why: Adrian asked on 2 January 2027: «beim bahnhof hat es so einen park mit einem brunnen, dort ist immer so eine esdiele und leute die auf den bänken sitzen» (a park with a fountain at the station, with an ice cream parlour and people on the benches). Asked which place, Adrian answered «alle drei»: all three below.
+
+| Place | In the game about | In reality | In the game today |
+|---|---|---|---|
+| Bahnhofpärkli, beside the town hall at the start of Poststrasse | x -411, z 11 | Small gravel park with two rows of trees, high flower beds, many seats, a fountain and the bronze «Schreitende mit erhobenen Armen» by Wilhelm Meier ([city brochure on the station square](https://www.stadt.sg.ch/home/raum-umwelt/staedtische-projekte/realisierte-projekte/tiefbauamt/_jcr_content/Par/stsg_accordion_list/AccordionListPar/stsg_accordion/AccordionPar/downloadlist/DownloadListPar/download.ocFile/201549_Stadt_SG_Bahnhofbrosch_low.pdf), page 23). OpenStreetMap has a drinking fountain made of a stone block there ([node](https://www.openstreetmap.org/node/9946768625), [park](https://www.openstreetmap.org/way/635407881)). | Not checked |
+| Kornhausplatz, in front of the station | x -440, z 145 | Lämmlerbrunnen (the textile sculpture), seats under groups of trees, outdoor restaurants, floor of large natural stone slabs (same brochure, page 25) | Fountain, trees and benches are drawn already |
+| Leonhardspärkli | x -657, z 378 | Round fountain with the almost life-size figure «Mädchen mit Krug» by Wilhelm Meier, 1927 ([Wikipedia](https://de.wikipedia.org/wiki/Brunnen_im_Leonhardspärkli_(St._Gallen))) | About 24 trees in the map data. No fountain and no benches of its own found in the code. |
+
+No source was found for a real ice cream parlour at any of the three places. The ice cream in the game is invented.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Each of the three places has its fountain at the real spot and in the real shape, with moving water. The figure and the sculptures are simplified own shapes. | Pictures from street level next to photos, Adrian compares |
+| 2 | A quiet splashing is heard near each fountain, louder when closer, silent beyond 25 m. It follows the volume setting ([FR-067](#fr-067)). | Unit test, Adrian listens |
+| 3 | Trees, flower beds and ground are as in reality: lawn only where there is lawn, gravel in the Bahnhofpärkli, stone slabs on Kornhausplatz. | Compare with map and photos |
+| 4 | Each place has benches, and people sit on some of them: at least 4 sitting figures per place, never all benches taken. A phone may show fewer, but at least 2. People do not stand or sit inside each other or inside things. | Count, picture on PC and phone |
+| 5 | An ice cream stand with an invented name stands at each place. The player gets a glace there and sees it in the hand, as at the Milchhüsli. The name is plain text, no logo or brand is copied. | Buy one at each stand |
+| 6 | The places stay open to walk through. Stands and benches block no path, road, stop or entrance. Nothing is put beside the main entrance on Bahnhofplatz, where the chestnut stand of FR-137 belongs. | Walk through all three |
+| 7 | At these places a phone draws at most 1,200 objects per picture (draw calls), a PC at most 1,800, and the frame rate goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002)). | Measurement |
+| 8 | Pictures and sounds are made for the game or are CC0 or CC BY with their source listed ([NFR-005](#nfr-005)). | Review against the source list |
+| 9 | The places, stands, benches and people are content entries, not program code of their own for each place ([NFR-014](#nfr-014)). | Content check |
+| 10 | 1910 stays unchanged ([NFR-013](#nfr-013)). | Test of the years |
+
+Reused, not built again: the ice cream and its sale from the Milchhüsli at Drei Weieren, the fountain sound of the game's sounds, the fountain, trees and benches that Kornhausplatz has already, and, once they are merged, the new figures (PR [97](https://github.com/brandadrian/oryn-ai-portal/pull/97)), benches (PR [94](https://github.com/brandadrian/oryn-ai-portal/pull/94)), grass and trees (PR [98](https://github.com/brandadrian/oryn-ai-portal/pull/98)) and kiosk (PR [102](https://github.com/brandadrian/oryn-ai-portal/pull/102)).
+
+Open questions, each with a proposal:
+
+1. Ice cream at all three places or only at one? Proposal: at all three, the same small stand each time.
+2. Name of the stand? Proposal: «Glace am Brunne».
+3. Which place is the sample? Proposal: Bahnhofpärkli, because a park with a fountain at the station fits it best.
+
+Sample first: one place complete with fountain, water sound, benches, people and ice cream stand. The other two are built after Adrian has confirmed the look.
 
 ## Assumptions and open issues
 

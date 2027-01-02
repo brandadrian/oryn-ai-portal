@@ -893,7 +893,7 @@ Why: Adrian asked on 2 January 2027 for a street musician at Bärenplatz. Figure
 |---:|---|---|
 | 1 | Köbi, an invented musician, sits on a stool beside the bear on Bärenplatz, facing the square, with his open instrument case in front of him. He is always there, does not move away and does not block the way. Only in 2027, never in 1910 ([NFR-013](#nfr-013)). | Browser test of both years, picture |
 | 2 | He looks like the new people of [FR-089](#proposed-fr-089): joints, clothes of his profile, and his arms and fingers move with the Schwyzerörgeli while he plays and rest in the pauses. | Picture, Adrian compares |
-| 3 | He plays three tunes in turn, with a pause of about 10 seconds after each: «Vo Luzern uf Wäggis zue», «Min Vatter isch en Appezäller» and «Es Buurebüebli man i nid». | Unit test of the order, Adrian listens |
+| 3 | He plays different tunes in turn, with a pause of about 10 seconds after each, at first: «Es Burebüebli man i nid», «Vo Luzern uf Wäggis zue» and «Min Vatter isch en Appezäller». Further tunes are added in the content. | Unit test of the order, Adrian listens |
 | 4 | The music is made in the game from own notes. Tune and performance are public domain or own. A recording would need CC0 or CC BY for the performance too, never NonCommercial. Every tune is listed with its source ([NFR-005](#nfr-005)). | Review against the source list |
 | 5 | The music comes from his place: full within 5 m, quieter with distance, silent beyond 35 m, and it comes from the left or right as he stands. | Unit test of the level, Adrian walks around |
 | 6 | It follows the volumes «everything» and «city» ([FR-054](#fr-054)) and is silent when the sound is off. | Unit test |

@@ -1,0 +1,32 @@
+{
+  "short": [
+    "Karte: © ",
+    {
+      "text": "OpenStreetMap-Mitwirkende",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    ", ODbL. Gelände und Gebäude: © swisstopo. Stadt St.Gallen. Alle Nachweise im Infosymbol."
+  ],
+  "full": [
+    [
+      "Strassen und Orte: © ",
+      {
+        "text": "OpenStreetMap-Mitwirkende",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      ", ODbL. Gelände, Gebäudeformen und Baumstandorte: © swisstopo. Laternen und Brunnen: Stadt St.Gallen, CC BY. Standorte der Scooter: sharedmobility.ch, Bundesamt für Energie."
+    ],
+    [
+      "Oberflächen und Himmel: Poly Haven, CC0 (Leafy Grass, Patterned Cobblestone, Cobblestone Square, Roof Tiles 14, Kloofendal 48d Partly Cloudy PureSky)."
+    ],
+    [
+      "Die Fassaden sind im Spiel gebaut und frei nach der Stadt gestaltet. Bäume, Marktware und Gesichter der Passanten sind KI-generierte Bilder. Musik und Geräusche entstehen im Spiel. Die Stimmen sind computererzeugt mit Piper und frei lizenzierten Sprachmodellen (Thorsten-Voice und Kerstin, CC0; LJ Speech, gemeinfrei)."
+    ],
+    [
+      "Beat Breu, den man anrufen kann, ist eine freundliche Parodie auf den Radrennfahrer. Seine Sätze sind erfunden, seine Stimme ist nicht nachgeahmt."
+    ],
+    [
+      "Die Dame am Rednerpult der Universität ist eine freundliche Parodie auf Magdalena Martullo-Blocher; die Stimme ist computererzeugt und nicht ihre. Marc Zellweger und Tranquillo Barnetta beim Training im Espenmoos sind ebenfalls eine freundliche Parodie, mit erfundenen Sätzen und computererzeugten Stimmen. Alle anderen Figuren sind erfunden."
+    ]
+  ]
+}

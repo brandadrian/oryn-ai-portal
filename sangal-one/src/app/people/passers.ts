@@ -1,0 +1,64 @@
+import type { Group, Scene } from 'three';
+import { passerLook, passerWalk } from '../../domain/people/passer-look';
+import type { Random } from '../../shared/random';
+import { addBlobShadow, createPasser } from '../../world/people/passer';
+import type { PasserShapes } from '../../world/people/passer-shapes';
+import type { Passer } from './pedestrians';
+
+export interface SpawnPlace {
+  fromX: number;
+  fromZ: number;
+  toX: number;
+  toZ: number;
+  count: number;
+}
+
+/** Puts one passer-by into the scene and the list; the number in the list decides the look. */
+export function spawnPasser(
+  shapes: PasserShapes,
+  scene: Scene,
+  people: Passer[],
+  path: { x: number; z: number; u: number; v: number },
+  random: Random,
+): Passer {
+  const look = passerLook(people.length, random);
+  const { group, limbs } = createPasser(shapes, look);
+  scene.add(group);
+  addBlobShadow(shapes, group, 1.27, 1.12);
+  const walk = passerWalk(random);
+  group.scale.setScalar(walk.scale);
+  const passer = {
+    group: group as Group & Passer['group'],
+    limbs,
+    X: path.x,
+    Z: path.z,
+    U: path.u,
+    V: path.v,
+    offset: walk.offset,
+    speed: walk.speed,
+    L: Math.hypot(path.x - path.u, path.z - path.v),
+  } as unknown as Passer;
+  people.push(passer);
+  return passer;
+}
+
+/**
+ * The passers-by of the city: groups that walk between two points, each person a little beside the
+ * others. Draws two random numbers for the offset, then those of the look and the walk.
+ */
+export function spawnGroups(
+  shapes: PasserShapes,
+  scene: Scene,
+  people: Passer[],
+  groups: readonly SpawnPlace[],
+  random: Random,
+): void {
+  for (const place of groups) {
+    for (let i = 0; i < place.count; i++) {
+      const dx = random() * 3.8 - 1.9;
+      const dz = random() * 3.8 - 1.9;
+      const path = { x: place.fromX + dx, z: place.fromZ + dz, u: place.toX + dx, v: place.toZ + dz };
+      spawnPasser(shapes, scene, people, path, random);
+    }
+  }
+}

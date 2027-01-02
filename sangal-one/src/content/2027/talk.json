@@ -1,0 +1,75 @@
+{
+  "pipo": {
+    "hello": {
+      "text": "Hoi mitänaaaand!",
+      "sound": "h oo0 ii7 _ m i4 t E6 n aaaaa9 aaa12 n8 d"
+    },
+    "cheer": {
+      "text": "D Rega! D Rega!",
+      "sound": "d r eee7 g aa4 _ d r eee11 g aaa7"
+    },
+    "chat": [
+      {
+        "text": "Hüt fliegt si no!",
+        "sound": "h yy3 t _ f l i e7 k t s i4 n oo9",
+        "gesture": "zeigen"
+      },
+      {
+        "text": "Lueg, d Rega! … Ah nei, e Taube.",
+        "sound": "l uu5 x g _ d r eee9 g aa5 __ aa2 n E e4 i _ e2 t aa5 u b e0",
+        "gesture": "zeigen"
+      },
+      {
+        "text": "Isch da nöd herrlich?",
+        "sound": "i2 S _ d a4 n OO5 d _ h E e7 r l i9 c",
+        "gesture": "hüpfen"
+      },
+      {
+        "text": "I ha scho drü Föteli gmacht!",
+        "sound": "i2 h aa4 S o4 _ d r yy7 _ f OO9 t e7 l i5 g m aa4 c t",
+        "gesture": "foto"
+      },
+      {
+        "text": "Rot und wiss, da isch mis!",
+        "sound": "r oo4 t _ u2 n t _ w iii7 s _ d aa5 _ i4 S m iii9 s",
+        "gesture": "hüpfen"
+      },
+      {
+        "text": "Losed emol … nei, no nüt.",
+        "sound": "l oo5 s e d _ e2 m oo7 l __ n E e4 i _ n oo2 n yy0 t",
+        "gesture": "lauschen"
+      }
+    ],
+    "watch": [
+      {
+        "text": "Lueg, d Rega!",
+        "sound": "l uu7 x g _ d r eeee12 g aa9"
+      },
+      {
+        "text": "Juhuiii!",
+        "sound": "i3 uu5 h uu7 iiii14"
+      },
+      {
+        "text": "So schön rot am Himmel!",
+        "sound": "s oo5 _ S OO7 n _ r oo10 t _ a4 m _ h ii7 m e l4"
+      },
+      {
+        "text": "Schöni Landig, gäll!",
+        "sound": "S OO5 n i7 _ l aa9 n d i7 g _ g EE12 l"
+      }
+    ]
+  },
+  "hero": {
+    "ouch": [
+      "Aua! Spinnsch?!",
+      "Hey! Wa söll da?!",
+      "Uiii, i gang jo scho!",
+      "Hilfe, en Boxer!",
+      "Aua, mini Nase!",
+      "Sapperlott, da hett gsesse!",
+      "Also hallo?!"
+    ],
+    "grumble": ["Prcc …", "Prrrcc.", "Prc, prc …", "Hmpf. Prcc!"],
+    "hello": ["Hoi zäme!", "Grüezi!", "Schöne Tag mitenand!", "Isch das schö do, gäll!"]
+  }
+}

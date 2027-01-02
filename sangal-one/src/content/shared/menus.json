@@ -1,0 +1,45 @@
+{
+  "close": "Schliessen",
+  "start": {
+    "whoTitle": "Wer bist du?",
+    "whereTitle": "Wo geht es los?",
+    "begin": "Los gehts"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "description": "Einstellungen: Bildqualität und Lautstärke",
+    "qualityTitle": "Bildqualität",
+    "qualityNote": "Gut zeigt alle Details in voller Auflösung. Mittel und Niedrig laufen flüssiger. Das Spiel lädt kurz neu, du bleibst am gleichen Ort.",
+    "volumeTitle": "Lautstärke",
+    "volumes": { "all": "Gesamt", "sfx": "Stadt und Fahrzeuge", "radio": "Radio" },
+    "mute": "Ton ausschalten",
+    "unmute": "Ton einschalten",
+    "gameTitle": "Spiel",
+    "newStart": "Startort und Figur wählen"
+  },
+  "info": {
+    "title": "Steuerung",
+    "creditsTitle": "Nachweise",
+    "trigger": "Steuerung und Nachweise",
+    "description": "Steuerung und Nachweise anzeigen"
+  },
+  "guide": {
+    "title": "Hotspots",
+    "note": "Wähle einen Ort und du stehst davor.",
+    "search": "Ort, Laden oder Strasse suchen",
+    "nothingFound": "Nichts gefunden. Vielleicht ein kürzeres Wort?"
+  },
+  "map": {
+    "touchHelp": "Tippen: hinspringen   ·   Ziehen und zwei Finger: Karte bewegen",
+    "mouseHelp": "Klick: hinspringen   ·   Ziehen: verschieben   ·   Mausrad: zoomen   ·   M: zurück",
+    "loading": "Lade das Quartier …",
+    "failed": "Hier geht es gerade nicht. Bitte nochmals versuchen."
+  },
+  "touch": {
+    "enter": "Ein­steigen",
+    "leave": "Aus­steigen",
+    "enterKey": "E",
+    "brake": "Bremsen",
+    "hop": "Hüpfen"
+  }
+}

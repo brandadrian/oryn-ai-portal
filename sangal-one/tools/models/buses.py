@@ -18,6 +18,7 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).parent))
 import bus_layout as L  # noqa: E402
+from pack import pack  # noqa: E402
 from vehicle_mesh import seats as seat_places  # noqa: E402
 
 FOLDER = Path(__file__).resolve().parents[2] / "public/assets/models/2027/bus"
@@ -525,6 +526,7 @@ def build(name):
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=str(out), export_format="GLB", export_yup=True, export_materials="NONE",
                               export_normals=True)
+    pack(out)
     for root in roots[:2]:
         total = 0
         for obj in (o for o in root.children_recursive if o.type == "MESH"):

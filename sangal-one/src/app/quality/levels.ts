@@ -41,6 +41,10 @@ export interface QualityLevel {
   nearPeople: number;
   /** Widest picture of a model */
   modelPicture: number;
+  /** Widest picture of a bus or train, and of the people in it */
+  vehiclePicture: number;
+  /** Lettering and number plates of vehicles: share of the full size */
+  lettering: number;
   /** Large painted pictures */
   big: boolean;
   /** People and cars */
@@ -73,6 +77,8 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
     picture: 8192,
     nearPeople: 24,
     modelPicture: 2048,
+    vehiclePicture: 2048,
+    lettering: 1,
     signs: 1,
     big: true,
     crowd: 28,
@@ -102,6 +108,8 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
     picture: 8192,
     nearPeople: 12,
     modelPicture: 1024,
+    vehiclePicture: 1024,
+    lettering: 1,
     signs: 1,
     big: true,
     crowd: 20,
@@ -131,6 +139,8 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
     picture: 2200,
     nearPeople: 0,
     modelPicture: 1024,
+    vehiclePicture: 512,
+    lettering: 0.5,
     signs: 0.6,
     big: false,
     crowd: 14,

@@ -17,7 +17,8 @@ const LOOKS: Record<string, readonly string[] | undefined> = {
 /** The part that carries the current collectors */
 const POLES_ON: Record<string, number | undefined> = { gelenk: 0, doppel: 1 };
 /** The files are loaded when the first bus is this close */
-const LOAD_M = 150;
+const LOAD_DETAILED_M = 150;
+const LOAD_SIMPLE_M = 80;
 const DETAILED: BusModelDetail = { hasExtras: true, near: 70 };
 const SIMPLE: BusModelDetail = { hasExtras: false, near: 35 };
 const STANDS = 0.05;
@@ -51,6 +52,7 @@ const isAtStop = ({ line, v }: RoadVehicle): boolean =>
 
 export function updateBusModels(fleet: readonly BusPiece[], scene: BusScene): void {
   const { camera, seconds, isDetailed, ride } = scene;
+  const [detail, loadWithin] = isDetailed ? [DETAILED, LOAD_DETAILED_M] : [SIMPLE, LOAD_SIMPLE_M];
   for (const piece of fleet) {
     const { kind } = piece.type;
     const part = (piece.type as { part?: number }).part ?? 0;
@@ -58,9 +60,8 @@ export function updateBusModels(fleet: readonly BusPiece[], scene: BusScene): vo
     if (!look || !piece.group.visible) continue;
     const distance = Math.hypot(piece.x - camera.x, piece.z - camera.z);
     const model = models.get(piece);
-    if (model === undefined && distance < LOAD_M) {
+    if (model === undefined && distance < loadWithin) {
       models.set(piece, null);
-      const detail = isDetailed ? DETAILED : SIMPLE;
       void dress(piece, look, { ...detail, hasPoles: POLES_ON[kind] === part });
     }
     // A part behind a joint does what the first part does

@@ -12,6 +12,8 @@ export interface BusLettering {
   plateCount: number;
   /** The strip with all number plates, two columns of rows that are 64 pixels high */
   plates: CanvasImageSource;
+  /** Real width of that strip, if it is not painted in full size */
+  platesWidth?: number;
 }
 
 type Context = CanvasRenderingContext2D;
@@ -74,5 +76,7 @@ export function paintBusSigns(pen: Context, lettering: BusLettering): void {
   pen.font = 'bold 60px Arial';
   pen.fillText(lettering.number, 300, 322);
   const index = lettering.plate % lettering.plateCount;
-  pen.drawImage(lettering.plates, (index % 2) * 512, (index >> 1) * 64, 512, 64, 0, 448, 512, 64);
+  const share = (lettering.platesWidth ?? PICTURE_SIZE.width) / PICTURE_SIZE.width;
+  const [x, y, width, height] = [(index % 2) * 512, (index >> 1) * 64, 512, 64].map((one) => one * share);
+  pen.drawImage(lettering.plates, x ?? 0, y ?? 0, width ?? 0, height ?? 0, 0, 448, 512, 64);
 }

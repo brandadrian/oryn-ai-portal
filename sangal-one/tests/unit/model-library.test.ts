@@ -29,7 +29,7 @@ const materialsOf = (look: { children: unknown[] } | null) =>
 
 test('two looks of one shape load it once, and glass stays see-through', async () => {
   const source = files();
-  const library = new ModelLibrary(content, { maxWidth: 1024, sharp: 4 }, source);
+  const library = new ModelLibrary(content, { maxWidthOf: () => 1024, sharp: 4 }, source);
   const [red, again, blue] = await Promise.all(['red', 'red', 'blue'].map((id) => library.create(id)));
   expect(source.shape).toHaveBeenCalledTimes(1);
   expect(source.picture).toHaveBeenCalledTimes(2);
@@ -44,7 +44,7 @@ test('two looks of one shape load it once, and glass stays see-through', async (
 test('a missing file or an unknown look gives nothing, so that the former shape stays', async () => {
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
   const source = { ...files(), shape: () => Promise.reject(new Error('404')) };
-  const library = new ModelLibrary(content, { maxWidth: 1024, sharp: 4 }, source);
+  const library = new ModelLibrary(content, { maxWidthOf: () => 1024, sharp: 4 }, source);
   expect(await library.create('red')).toBeNull();
   expect(await library.create('green')).toBeNull();
   warn.mockRestore();

@@ -41,6 +41,10 @@ Call it only when the model is needed, never during the start.
 Blender as a Python package, no window needed: `pip install bpy==5.3.1 numpy pillow` with Python 3.13.
 Each kind has its own script. `build_people.py` describes its call at the top. Names after the two folders build only these figures, for example `saba ueli`. The figures of the player are listed under `players` in `models.json`, with the place of the eyes that the script prints. Their build and clothes are in `player_figures.py`; curls, glasses, moustache and toothpick are put on by the game.
 
+## Size of the files
+
+All files together may have 8 MB (FR-089); `tests/unit/model-files.test.ts` checks it. The scripts of the vehicles and of the seated people call `pack.py` after the export, which needs Node. It makes a file about a fifth as large; the game unpacks it while loading. Blender cannot open a packed file, so change the script and build again.
+
 ## Buses (FR-087)
 
 `buses.py` makes one GLB per bus or part of a bus in `bus/` (`man`, `post`, `hess-front`, `hess-mid`, `hess-tail`, `hess-end`), `bus_pictures.py` their pictures, both after `bus_layout.py`. Every surface takes its colour from the picture. The names of the parts are used by `src/world/vehicles/bus-model.ts`, which also gives glass, lacquer and lamps their own materials.

@@ -12,7 +12,7 @@ import {
   type BufferGeometry,
   type Material,
 } from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { deinterleaveGeometry, mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Position } from '../../shared/geometry';
 import { createFold, createFoldMaterial, FOLD_HEIGHT, FOLDS, sizeFold } from './bus-bellows';
 import { createBusCards } from './bus-cards';
@@ -86,7 +86,10 @@ function mergeForm(
   const pieces: Record<Surface, BufferGeometry[]> = { lacquer: [], glass: [], lamp: [] };
   const collect = (object: Object3D): void => {
     if (!(object instanceof Mesh) || (object.name === 'extras' && !hasExtras)) return;
-    const geometry = (object.geometry as BufferGeometry).clone().applyMatrix4(object.matrixWorld);
+    const geometry = (object.geometry as BufferGeometry).clone();
+    // Packed normals have a filling byte, and such attributes cannot be merged
+    deinterleaveGeometry(geometry);
+    geometry.applyMatrix4(object.matrixWorld);
     pieces[surfaceOf(object.name)].push(geometry);
   };
   root.traverse(collect);

@@ -18,6 +18,7 @@ import { BusFitter } from '../../../world/vehicles/bus-fit';
 import { content } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
+import { createSignTexture } from './vehicle-signs';
 
 export let busLines: RideLine[];
 let fitter: BusFitter;
@@ -68,10 +69,10 @@ const createFitter = (): BusFitter =>
     bodyCache: parts.vehicles.bodies,
     buildBody: (type, part) => parts.vehicles.busBody(type, part),
     paintwork: () => parts.vehicles.paintwork,
-    plates: () => parts.vehicles.paintwork.map?.image as CanvasImageSource,
+    plates: () => parts.vehicles.paintwork.map?.image as HTMLCanvasElement,
     plateCount: PLATE_COUNT,
     isHess: (type) => parts.vehicles.busLookName(type) === 'hess',
-    signTexture: () => parts.renderer.tex(1024, 512, () => undefined, true),
+    signTexture: createSignTexture,
     shadow: (parent, width, depth) => {
       parts.people.shadow(parent, width, depth);
     },

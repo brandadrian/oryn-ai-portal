@@ -15,9 +15,23 @@ For [FR-104](../../software-requirements-specification.md#proposed-fr-104). Read
 | Source | Result |
 |---|---|
 | swisssurface3D (already used) | Place, height and crown of the trees, no species |
-| [City map, layer Baumkataster](https://map.stadt.sg.ch/stadtplan/core/legends_php/Baumkataster.php) | The city keeps a register. Download and licence **not checked** |
-| [Open data of the city](https://daten.stadt.sg.ch/explore/) (already used for lamps and fountains, CC BY) | Whether it has a tree data set is **not checked** |
+| [Open data of the city](https://daten.stadt.sg.ch/explore/) | 151 data sets listed on 2 January 2027, **no tree data set** by id or search for «Baum» |
+| [City map, layer Baumkataster](https://map.stadt.sg.ch/stadtplan/core/legends_php/Baumkataster.php) | The city keeps a register, not offered as open data. Would need a request to the city |
 | OpenStreetMap, `natural=tree` with `species` or `genus` (ODbL) | Share of trees with a species **not checked** |
+
+The species per area are therefore an estimate, as confirmed by Adrian.
+
+## More material of the city
+
+| What | Use | Licence |
+|---|---|---|
+| [Orthophoto](https://daten.stadt.sg.ch/explore/dataset/orthofoto-2021-stadt-stgallen/), 5 cm per pixel, data set named 2021, description says flight of 14 June 2024 | Where lawns, paths and beds are, colours | CC BY |
+| `brunnenkataster` (110), `offentliche-beleuchtung-stadt-stgallen` (8673), partly used already | Fountains and lamps | CC BY |
+| `freiraume-stadt-stgallen` (580 areas), `basisplan` (pavements), `ortsbildinventar-nach-isos` | Parks, pavements, protected old town | CC BY |
+| `points-of-interest-` (1398), `weg-der-vielfalt-stadt-st-gallen` (86) | Names and places, stories | CC BY |
+| `hundekotbehalter` (249), `standorte-strassenreklamen-stadt-stgallen` (10, with pictures) | Small things on the street | CC BY, rights of the pictures not checked |
+| `stadtarchiv-stgallen` | Link to the archive catalogue with old photos and plans | CC BY-NC, rights per picture not checked |
+| Photos, plans and texts on stadt.sg.ch | Look only, **do not copy** without written consent | [Legal notice](https://www.stadt.sg.ch/f/impressum/rechtshinweise.html) |
 
 ## Proposed models
 

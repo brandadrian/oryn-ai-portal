@@ -161,6 +161,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-098"></a>FR-098 | Running match at the stadium | Whoever goes to the stadium finds a running game of FC St. Gallen in front of full stands. Checks: [detail](#proposed-fr-098). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
 | <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). | Should | S-01 | UC-01 |
 | <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
+| <a id="fr-106"></a>FR-106 | Natural grass | Lawns and meadows look natural, with blades, flowers and patches near the player. Checks: [detail](#proposed-fr-106). | Could | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -866,6 +867,21 @@ Decided by Adrian on 2 January 2027 as proposed.
 | 1 | Duck, sparrow, crow and squirrel were only found with the licence CC BY, but [FR-089](#proposed-fr-089), point 7, allows only CC0 or self-made. Allow CC BY with the author named in the info menu? | Yes, for models of animals and plants |
 | 2 | Is the jetty at Drei Weieren the right sample? | Yes |
 | 3 | If the city publishes no tree data with species, is the estimate per area enough? | Yes |
+
+### <a id="proposed-fr-106"></a>FR-106 Natural grass
+
+Status: **Proposed**. Nothing is built. Adrian asked on 2 January 2027 for more natural grass. Today meadows are one flat, evenly tinted picture. The other surfaces are covered by [FR-089](#proposed-fr-089), point 11.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | On a PC, single blades and a few flowers stand near the player (about 25 m) and move lightly in the wind. Farther away only the picture is seen, without a visible edge. | Walk over a meadow |
+| 2 | Meadows have several shades of green and patches instead of one even colour. | Pictures before and after, Adrian compares |
+| 3 | Lawns in parks such as the Stadtpark are short. Meadows at Drei Weieren and at the edge of the town are high. Which is which is content, not program code ([NFR-014](#nfr-014)). | Visit the places, change one entry |
+| 4 | A phone shows only the better picture of points 2 and 3, without blades. | Compare on the phone |
+| 5 | The speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` before and after |
+| 6 | 2027 only ([NFR-013](#nfr-013)). Pictures are self-made or CC0 and listed ([NFR-005](#nfr-005)). | Test of the years, review |
+
+Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
 
 ## Assumptions and open issues
 

@@ -5,6 +5,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import type { SignsContent } from '../../../content/schemas/signs';
 import { nearestWall, towards } from '../../../domain/city/signs';
 import type { PlaceTools } from '../../building-kit/place-tools';
+import type { Plate } from '../../../domain/city/street-plates';
 import { drawFaces, type Face, type Picture } from './atlas';
 import { lanePanel, namePlate, notePlate, signals, walkerBoard } from './pictures';
 
@@ -79,10 +80,67 @@ function addGantry(parts: Parts, gantry: SignsContent['gantries'][number], tools
 }
 
 const NOTE_WIDTH = 0.8;
+const POST_PLATE_UP = 2.5;
 
-function addPlate(parts: Parts, { at, text, note }: SignsContent['plates'][number], tools: SignTools): void {
-  const picture = namePlate(text);
-  const width = picture.width * PLATE.perPixel;
+/** Pixels of a name in the shared picture: enough to read it from a few steps */
+const SHARPNESS = 0.6;
+
+type Boards = Map<string, ReturnType<typeof nameBoard>>;
+
+/** One picture for every name, however often it hangs */
+function boardOf(boards: Boards, text: string): ReturnType<typeof nameBoard> {
+  const board = boards.get(text) ?? nameBoard(text);
+  boards.set(text, board);
+  return board;
+}
+
+function nameBoard(text: string): { picture: Picture; width: number } {
+  const full = namePlate(text);
+  const picture: Picture = {
+    width: Math.ceil(full.width * SHARPNESS),
+    height: Math.ceil(full.height * SHARPNESS),
+    paint: (context) => {
+      context.scale(SHARPNESS, SHARPNESS);
+      full.paint(context);
+    },
+  };
+  return { picture, width: widthOfPlate(text) };
+}
+
+export const widthOfPlate = (text: string): number => namePlate(text).width * PLATE.perPixel;
+
+/** Plates of the corners of a tile: one picture for every name */
+function addStreetPlates(parts: Parts, plates: readonly Plate[], tools: SignTools): void {
+  const boards: Boards = new Map();
+  for (const { name, at, right, onPost } of plates) {
+    const board = boardOf(boards, name);
+    const [x, z] = at;
+    const ground = tools.groundAt(x, z);
+    const up = onPost ? POST_PLATE_UP : PLATE.up;
+    const size: Face['size'] = [board.width, PLATE.height];
+    if (!onPost) {
+      parts.faces.push({ centre: [x, ground + up, z], right, size, picture: board.picture });
+      continue;
+    }
+    const tall = up + PLATE.height / 2;
+    parts.metal.push(new CylinderGeometry(0.035, 0.035, tall, 6).translate(x, ground + tall / 2, z));
+    tools.addObstacle({ x, z }, 0.08);
+    for (const side of [1, -1] as const) {
+      const [rx, rz] = [right[0] * side, right[1] * side];
+      // Just in front of the post, on the side from which it is read
+      const centre: Face['centre'] = [x - rz * 0.045, ground + up, z + rx * 0.045];
+      parts.faces.push({ centre, right: [rx, rz], size, picture: board.picture });
+    }
+  }
+}
+
+function addPlate(
+  parts: Parts,
+  { at, text, note }: SignsContent['plates'][number],
+  tools: SignTools,
+  boards: Boards,
+): void {
+  const { picture, width } = boardOf(boards, text);
   const wall = nearestWall(at, tools.isHouse, width);
   if (!wall) return;
   const {
@@ -110,11 +168,14 @@ function addPlate(parts: Parts, { at, text, note }: SignsContent['plates'][numbe
 export function drawSigns(
   { posts, gantries, plates }: Pick<SignsContent, 'posts' | 'gantries' | 'plates'>,
   tools: SignTools,
+  streetPlates: readonly Plate[] = [],
 ): Group {
   const parts: Parts = { metal: [], faces: [] };
   for (const post of posts) addPost(parts, post, tools);
   for (const gantry of gantries) addGantry(parts, gantry, tools);
-  for (const plate of plates) addPlate(parts, plate, tools);
+  const boards: Boards = new Map();
+  for (const plate of plates) addPlate(parts, plate, tools, boards);
+  addStreetPlates(parts, streetPlates, tools);
   const group = new Group();
   if (parts.metal.length) {
     const material = new MeshStandardMaterial({ color: 0x70777a, roughness: 0.5, metalness: 0.4 });

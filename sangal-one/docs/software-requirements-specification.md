@@ -187,6 +187,20 @@ Why: buses, people and other details should look better and be easy to add. Toda
 | 7 | Every picture and model is an own photo, self-made or CC0, and listed with its source. No recognisable face or real number plate. Logos only as drawn by the game. | Review of the change against the list ([NFR-005](#nfr-005)) |
 | 8 | Models and pictures belong to one year. 2027 never uses a file of 1910 and the other way round ([NFR-013](#nfr-013)). | Test of the years |
 
+#### Additions: light first, then people
+
+Status: points 9 to 13 are **Proposed** on 2 January 2027. The new order (light and people before the buses) is agreed by Adrian.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 9 | Light and colours: one clear sun with one direction of shadows, soft shadow edges on good and medium, calm and natural colours without burnt-out or pure black areas. | Pictures of the six places of the speed test before and after, Adrian compares |
+| 10 | People have real proportions (head about one seventh to one eighth of the height of an adult), folds in their clothes, a relaxed standing pose and natural walking without sliding feet. They are built on a free base body with a skeleton. | Picture from the front and the side, Adrian watches them walk |
+| 11 | Surfaces: asphalt and paving slabs have a fine grain, trees have crowns of real leaf shapes, glass and paint each reflect in their own way. | Pictures from close and far |
+| 12 | Small things on the squares, only where they exist in St. Gallen: overhead wires, masts, stop signs with readable line numbers and names, kerbs, rails. | Pictures next to own photos or the map data, Adrian compares |
+| 13 | Points 9 to 12 keep the limits of the speed test (at least 50 frames per second; at most 1800 draw calls and 3.5 million triangles on PC, 1200 and 1.8 million on the phone) and of [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` after each stage |
+
+The first sample is one square with the new light and a few new people. The MAN standard bus follows after it.
+
 Not part of this: gameplay, map, traffic rules, missions, and photos on the fronts of houses.
 
 ### Open questions for FR-089
@@ -197,7 +211,7 @@ Decided by Adrian on 2 January 2027 as proposed.
 |---:|---|---|
 | 1 | Does «mainly with pictures» mean: simple clean shapes, with the details painted on them as pictures? | Yes. Shape stays real where pictures cannot do it: outline, glass, interior, wheels, collectors, arms and legs |
 | 2 | Where do the pictures come from? | Own photos of Adrian for the buses, painted by a script where no photo exists, CC0 for people |
-| 3 | Should the first sample be the MAN standard bus with the new light? | Yes, one bus first, everything else only after Adrian likes it |
+| 3 | What is the first sample? | Changed on 2 January 2027: one square with new light and new people first, then the MAN standard bus. Everything else only after Adrian likes it |
 
 ### <a id="proposed-fr-069"></a>FR-069 Phone always in sight
 

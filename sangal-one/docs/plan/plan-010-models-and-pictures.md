@@ -1,6 +1,6 @@
 # plan-010: Nicer details with pictures and models
 
-Status: **Confirmed** by Adrian on 2 January 2027, together with [FR-089](../software-requirements-specification.md#proposed-fr-089) and [ADR 0021](../adr/0021-models-with-picture-textures.md).
+Status: **Confirmed** by Adrian on 2 January 2027, together with points 1 to 8 of [FR-089](../software-requirements-specification.md#proposed-fr-089) (points 9 to 13 are proposed) and [ADR 0021](../adr/0021-models-with-picture-textures.md).
 
 Starts after the conversion of [plan-005](plan-005-code-structure.md), the mission «Probetraining im Espenmoos» and [plan-007](plan-007-hsg-audimax.md). It builds the shapes for [plan-009](https://github.com/brandadrian/oryn-ai-portal/pull/39), which is adjusted to this.
 
@@ -10,7 +10,7 @@ Starts after the conversion of [plan-005](plan-005-code-structure.md), the missi
 |---|---|
 | Paint, red stripe, door lines, lettering, grilles, vents, roof covers, clothes, faces | Outline and rounded front, see-through glass, seats and handrails, wheels and wheel arches, current collectors, arms, legs, hair |
 
-## Budgets (estimates, to be measured on the sample)
+## Budgets (estimates, to be measured on the samples)
 
 | Thing | Near | Far | Picture |
 |---|---|---|---|
@@ -21,15 +21,18 @@ Starts after the conversion of [plan-005](plan-005-code-structure.md), the missi
 
 | Stage | Spec | Package and files | Claude | Glimmer 1.5 | Time (estimate) | Status |
 |---|---|---|---|---|---|---|
-| 1 Sample | FR-089 1, 5, 7, 8 | **1A** Loader and catalogue: `world/models/`, `content/2027/models.json`, its schema | Opus: structure | None | 1-2 h | Planned |
-| 1 Sample | FR-089 3, 6 | **1B** Light: sky reflections, tone mapping, values per level: `legacy/core/renderer.js`, `legacy/core/quality/levels.js` | Opus: changes every surface | None | 1-2 h | Planned |
-| 1 Sample | FR-089 1, FR-087 | **1C** MAN standard bus: `tools/models/`, `public/assets/models/2027/`, connected in `legacy/traffic/vehicles.js` | Opus: shape | None | 2-4 h | Planned |
-| 2 Buses | FR-087 | Trolleybuses and PostAuto, replaces `world/vehicles/bus-*.ts` | Opus: joints | Entries for further looks | 3-5 h | Planned |
-| 3 People | FR-089 4 | Near figures in `world/people/`, far figures stay in `crowd-batch.ts` | Opus: performance | Looks as entries | 4-6 h | Planned |
-| 4 Trains | FR-088 | `world/vehicles/train-*.ts`, `world/places/station/rolling-stock.ts` | Opus: four shapes | None | 4-6 h | Planned |
-| 5 Guide | FR-089 2 | `docs/guides/adding-a-model.md` with template and example, checks in `tools/content-check.ts` | Sonnet: described part | Tried with one new look | 1 h | Planned |
+| 1 Sample square | FR-089 1, 5, 7, 8 | **1A** Loader and catalogue: `world/models/`, `content/2027/models.json`, its schema | Opus: structure | None | 1-2 h | Planned |
+| 1 Sample square | FR-089 3, 6, 9 | **1B** Light and colours: `legacy/core/renderer.js`, `legacy/core/quality/levels.js` | Opus: changes every surface | None | 1-2 h | Planned |
+| 1 Sample square | FR-089 4, 10 | **1C** A few new people on one square (Marktplatz): `tools/models/`, `public/assets/models/2027/`, `world/people/` | Opus: skeleton and performance | None | 4-6 h | Planned |
+| 2 Bus sample | FR-089 1, FR-087 | MAN standard bus, connected in `legacy/traffic/vehicles.js` | Opus: shape | None | 2-4 h | Planned |
+| 3 Surfaces | FR-089 11 | Grain of asphalt and slabs, leaf crowns, glass and paint: `world/rendering/`, trees | Opus: performance | None | 2-4 h | Planned |
+| 4 Small things | FR-089 12 | Wires, masts, stop signs, kerbs, rails, positions from content files, first on the sample square | Sonnet: described parts | Entries for signs | 3-5 h | Planned |
+| 5 People everywhere | FR-089 4, 10 | All near figures, far figures stay in `crowd-batch.ts` | Opus: performance | Looks as entries | 2-4 h | Planned |
+| 6 Buses | FR-087 | Trolleybuses and PostAuto, replaces `world/vehicles/bus-*.ts` | Opus: joints | Entries for further looks | 3-5 h | Planned |
+| 7 Trains | FR-088 | `world/vehicles/train-*.ts`, `world/places/station/rolling-stock.ts` | Opus: four shapes | None | 4-6 h | Planned |
+| 8 Guide | FR-089 2 | `docs/guides/adding-a-model.md` with template and example, checks in `tools/content-check.ts` | Sonnet: described part | Tried with one new look | 1 h | Planned |
 
-Order: 1A before 1C. 1B can run beside them. After stage 1 Adrian compares and decides whether the rest follows.
+Order: 1A before 1C, 1B can run beside them. Every stage ends with the speed and memory test (FR-089 13). After stage 1 Adrian compares and decides whether the rest follows.
 
 ## Photos Adrian can take
 
@@ -45,3 +48,6 @@ Per bus type: left side, right side, front and back, straight on, from far with 
 | FR-089 5 | Remove a model file, measure the folder and the start | Not tested yet |
 | FR-089 6 | `tools/test.sh speed` and `memory` on PC and phone | Not tested yet |
 | FR-089 7, 8 | Review of the source list, `tools/test.sh years` | Not tested yet |
+| FR-089 9, 10 | Pictures of the sample square and of the six places, Adrian compares | Not tested yet |
+| FR-089 11, 12 | Pictures from close and far next to own photos | Not tested yet |
+| FR-089 13 | `tools/test.sh speed` and `memory` after each stage | Not tested yet |

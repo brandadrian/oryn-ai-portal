@@ -433,6 +433,10 @@
       ]
     }
   ],
+  "buses": [
+    { "from": -24.35, "across": -28.7, "line": "5", "destination": "Rotmonten" },
+    { "from": 28.65, "across": -28.7, "line": "6", "destination": "Heiligkreuz" }
+  ],
   "tiles": {
     "-1,2": {
       "centre": [-520, 130],

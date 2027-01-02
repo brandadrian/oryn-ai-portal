@@ -162,7 +162,7 @@ Rough guess: one working day of Claude, including tests. Writing the roughly 860
 
 ## Added wish: phone at the bottom right
 
-Starts only after Adrian has confirmed the [proposed change of FR-069](../software-requirements-specification.md#proposed-fr-069-bottom-right). Model: Sonnet, simple controls.
+Confirmed by Adrian on 2 January 2027: [change of FR-069](../software-requirements-specification.md#proposed-fr-069-bottom-right). Starts after the conversion. Model: Sonnet, simple controls.
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|

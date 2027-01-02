@@ -1,4 +1,4 @@
-# Plan 013: Grabenhalle alive outside
+# Plan 016: Grabenhalle alive outside
 
 Status: requirement [FR-115](../software-requirements-specification.md#proposed-fr-115) **Confirmed** by Adrian on 2 January 2027.
 

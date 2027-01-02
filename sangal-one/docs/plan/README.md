@@ -15,7 +15,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-009](plan-009-vehicles.md) | Buses and trains as in reality | Confirmed, starts with the MAN bus after the sample square of plan-010 |
 | [plan-010](plan-010-models-and-pictures.md) | Nicer buses, people and details with pictures and models | Confirmed, starts after the conversion, the training, the phone and the faster load |
 | [plan-011](plan-011-ambient-sounds.md) | Natural ambient sounds from recordings | Confirmed, starts after the conversion and once the recordings are there |
-| [plan-013](plan-013-grabenhalle.md) | Grabenhalle alive outside | Sample built, Adrian looks at it |
+| [plan-016](plan-016-grabenhalle.md) | Grabenhalle alive outside | Sample built, Adrian looks at it |
 | [plan-012](plan-012-frame-rate.md) | Limit and show the pictures per second | Done, Adrian tries it on a real screen |
 | [plan-013](plan-013-street-musician.md) | Street musician at Bärenplatz | Built, waits for Adrian to see and hear it |
 | [plan-015](plan-015-muehleggbahn.md) | Ride the Mühleggbahn to St. Georgen | Sample built, waits for the look |

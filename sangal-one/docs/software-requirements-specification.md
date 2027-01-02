@@ -1043,7 +1043,7 @@ Why: Adrian, 2 January 2027: something is always going on at the Grabenhalle. Ev
 
 Sample first: the entrance front with ten people. The rest after Adrian has confirmed the look.
 
-Order of work and test results: [plan-013](plan/plan-013-grabenhalle.md).
+Order of work and test results: [plan-016](plan/plan-016-grabenhalle.md).
 
 ### <a id="proposed-fr-118"></a>FR-118 Walk into buildings (list for later)
 

@@ -45,6 +45,7 @@ import { sounds } from './sounds';
 import { signs } from './signs';
 import { south } from './south';
 import { stadium } from './stadium';
+import { stadiumStreets } from './stadium-streets';
 import { start } from './start';
 import { station } from './station';
 import { streetHouses } from './houses';
@@ -112,6 +113,7 @@ export const schemas = {
   south,
   spisergasse: streetHouses,
   stadium,
+  'stadium-streets': stadiumStreets,
   start,
   station,
   talk,

@@ -10,8 +10,23 @@ import {
   Stadium,
   WESTCENTER,
 } from '../../../../world/places/stadium/stadium';
+import { STREET_TILES, StadiumStreets } from '../../../../world/places/stadium/streets/streets';
 import { content } from '../../core/loaded-data';
+import { game } from '../../core/state';
 import { parts } from '../../parts';
+
+/** Lanes of Zürcher Strasse and of the motorway beside the stadium */
+function setupStreets(): void {
+  const { landmark, paintHooks } = parts.districtBuild;
+  const streets = new StadiumStreets(content.stadiumStreets);
+  paintHooks.push((tile, context, phase) => {
+    if (phase && STREET_TILES.includes(tile.key)) streets.paint(tile, context);
+  });
+  for (const key of STREET_TILES)
+    landmark(key, (tile, group, batch) => {
+      streets.draw(tile, group, batch, game.ground);
+    });
+}
 
 export function setup(): void {
   const { landmark, paintHooks, QUARTER_HOUSES, tileHooks } = parts.districtBuild;
@@ -40,6 +55,7 @@ export function setup(): void {
   paintHooks.push((tile, context, phase) => {
     if (phase && STADIUM_TILES.includes(tile.key)) paintTerraceGround(tile, context);
   });
+  setupStreets();
   for (const key of STADIUM_TILES)
     landmark(key, (tile, group, batch) => {
       stadium.draw(parts.placeTools.placeTools(), batch, tile, group);

@@ -1,4 +1,6 @@
 // SANGAL ONE · Spielerzustand, Kollision, Minikarte
+import { isInsideOutline, obstaclesFrom, tourStopsFrom } from '../../domain/people/player-rules';
+import { content } from '../core/loaded-data.js';
 import { game } from '../core/state.js';
 import { feet, levelSolid, sameLevel } from '../city/decks.js';
 import { inCore, outside } from '../city/districts.js';
@@ -9,31 +11,12 @@ import { vehicleHit } from '../traffic/vehicles.js';
 import { drawCityMap, mapPieces } from '../ui/citymap.js';
 import { rentalScooters } from '../traffic/scooters.js';
 
-export const targets = [
-  [85, 88, 'Klosterplatz', 2, -2.18, 0.286],
-  [-36, -49, 'Bärenplatz', 3, -2.99, 0.116],
-  [38, -40, 'Spisergasse', 13, 1.83, 0.16],
-  [-114, 22, 'Multergasse', 15, 1.61, 0.1],
-  [-151, -153, 'Marktplatz', 17, 1.06, 0.059],
-  [-245, -203, 'Blumenbergplatz', 0, 2.76, 0.09],
-  [-66, -230, 'Goliathgasse', 16, -1.27, 0.32],
-  [-33, -214, 'Bohl', 17, 1.59, 0.13],
-  [1, -208, 'Waaghaus', 10, 1.87, 0.26],
-  [81, 81, 'Stiftskirche', 1, -2.26, 0.3],
-];
+// Filled in setup() from the content of the year; other scripts keep these arrays
+export const targets = [];
+export const MONUMENTS = [];
 export function inside(x, z, p) {
-  let inP = false;
-  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-    let [u, w] = p[i],
-      [r, t] = p[j];
-    if (w > z != t > z && x < ((r - u) * (z - w)) / (t - w) + u) inP = !inP;
-  }
-  return inP;
+  return isInsideOutline(x, z, p);
 }
-export const MONUMENTS = [
-  [46.81, 75.71, 3],
-  [-14.42, 94, 1.6],
-];
 // Höhe der Füsse: auf Brücken und in Unterführungen anders als der Boden (decks.js)
 export function standY() {
   return feet();
@@ -96,6 +79,8 @@ export function drawMap(c, large) {
   g.restore();
 }
 export function setup() {
+  targets.push(...tourStopsFrom(content.people.tourStops));
+  MONUMENTS.push(...obstaclesFrom(content.people.monuments));
   game.x = -151;
   game.z = -153;
   game.a = 1.06;

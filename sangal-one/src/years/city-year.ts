@@ -1,17 +1,34 @@
+import type { CampusPeopleContent } from '../content/schemas/campus-people';
+import type { ControlsContent } from '../content/schemas/controls';
+import type { CreditsContent } from '../content/schemas/credits';
+import type { HotspotsContent } from '../content/schemas/hotspots';
+import type { MenusContent } from '../content/schemas/menus';
+import type { StartContent } from '../content/schemas/start';
 import type { SoundsContent } from '../content/schemas/sounds';
 import type { RadioContent } from '../content/schemas/radio';
+import type { CentreContent } from '../content/schemas/centre';
 import type { FootballContent } from '../content/schemas/football';
+import type { GrabenhalleContent } from '../content/schemas/grabenhalle';
+import type { LoungeContent } from '../content/schemas/lounge';
 import type { MultergasseContent } from '../content/schemas/multergasse';
+import type { TalkContent } from '../content/schemas/talk';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
+import type { BlumenbergplatzContent } from '../content/schemas/blumenbergplatz';
+import type { StationContent } from '../content/schemas/station';
 import type { StreetHousesContent } from '../content/schemas/houses';
 import type { OldTownShopsContent } from '../content/schemas/old-town-shops';
 import type { OldTownLandmarksContent } from '../content/schemas/old-town-landmarks';
 import type { OldTownPavingContent } from '../content/schemas/old-town-paving';
 import type { AbbeyContent } from '../content/schemas/abbey';
 import type { GrabenContent } from '../content/schemas/graben';
+import type { PeopleContent } from '../content/schemas/people';
 import type { PhoneContent } from '../content/schemas/phone';
+import type { RailContent } from '../content/schemas/rail';
+import type { BusesContent } from '../content/schemas/buses';
+import type { RoadTrafficContent } from '../content/schemas/road-traffic';
+import type { RoadVehiclesContent } from '../content/schemas/road-vehicles';
 import type { ScootersContent } from '../content/schemas/scooters';
 
 /**
@@ -28,14 +45,26 @@ export interface CityYear {
 
 export interface YearContent {
   voices: Record<string, string>;
+  /** Names of buttons and windows, the same in every year */
+  menus: MenusContent;
+  controls: ControlsContent;
+  credits: CreditsContent;
+  hotspots: HotspotsContent;
+  start: StartContent;
+  campusPeople?: CampusPeopleContent;
   mustard?: MustardContent;
   sounds?: SoundsContent;
   radio?: RadioContent;
+  centre?: CentreContent;
   football?: FootballContent;
+  grabenhalle?: GrabenhalleContent;
+  lounge?: LoungeContent;
   underpasses?: UnderpassesContent;
   scooters?: ScootersContent;
   multergasse?: MultergasseContent;
   neumarkt?: NeumarktContent;
+  blumenbergplatz?: BlumenbergplatzContent;
+  station?: StationContent;
   oldTownShops?: OldTownShopsContent;
   oldTownLandmarks?: OldTownLandmarksContent;
   oldTownPaving?: OldTownPavingContent;
@@ -43,5 +72,11 @@ export interface YearContent {
   graben?: GrabenContent;
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
+  people?: PeopleContent;
+  talk?: TalkContent;
   phone?: PhoneContent;
+  rail?: RailContent;
+  buses?: BusesContent;
+  roadTraffic?: RoadTrafficContent;
+  roadVehicles?: RoadVehiclesContent;
 }

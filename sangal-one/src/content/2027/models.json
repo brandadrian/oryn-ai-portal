@@ -29,6 +29,14 @@
       "file": "assets/models/2027/people/woman-older.glb"
     },
     {
+      "id": "man-bather",
+      "file": "assets/models/2027/people/man-bather.glb"
+    },
+    {
+      "id": "woman-bather",
+      "file": "assets/models/2027/people/woman-bather.glb"
+    },
+    {
       "id": "bus-man",
       "file": "assets/models/2027/bus/man.glb"
     },
@@ -109,6 +117,18 @@
       "parts": "assets/models/2027/people/woman-bob-jacket-parts.webp"
     },
     {
+      "id": "man-bather-trunks",
+      "model": "man-bather",
+      "picture": "assets/models/2027/people/man-bather-trunks.webp",
+      "parts": "assets/models/2027/people/man-bather-trunks-parts.webp"
+    },
+    {
+      "id": "woman-bather-suit",
+      "model": "woman-bather",
+      "picture": "assets/models/2027/people/woman-bather-suit.webp",
+      "parts": "assets/models/2027/people/woman-bather-suit-parts.webp"
+    },
+    {
       "id": "bus-man-vbsg",
       "model": "bus-man",
       "picture": "assets/models/2027/bus/man.webp"
@@ -153,7 +173,11 @@
         "woman-skirt-plain",
         "woman-older-cardigan",
         "woman-bob-jacket"
-      ]
+      ],
+      "bathers": {
+        "man": ["man-bather-trunks"],
+        "woman": ["woman-bather-suit"]
+      }
     }
   }
 }

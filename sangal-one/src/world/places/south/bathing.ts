@@ -150,6 +150,7 @@ export function drawBathingSpot(
   for (const distance of RAFT_DISTANCES_M) {
     const raft: Pair = [shore.x + nx * distance, shore.z + nz * distance];
     if (site.water.isInside(shore.area, raft[0], raft[1], 6)) {
+      site.water.addRaft(site.tile, raft);
       drawRaft(site, raft, shore.level, turn);
       break;
     }

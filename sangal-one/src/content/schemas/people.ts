@@ -36,6 +36,8 @@ export const people = z.object({
       sitting: z.number().min(0).max(1),
       /** Share of the people that look into a shop window */
       looking: z.number().min(0).max(1).optional(),
+      /** A pond: shares of the people who are in the water and who rest on the lawn */
+      bathing: z.object({ water: z.number().min(0).max(1), lawn: z.number().min(0).max(1) }).optional(),
       /** The standing people hold a glass, as in front of a bar */
       glass: z.boolean().optional(),
     }),

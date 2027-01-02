@@ -29,6 +29,14 @@ export function waterDeck(tile: { decks?: Stage[] }, stage: Stage): void {
   (tile.decks ??= []).push(stage);
 }
 
+/** A raft floats here. Nobody can walk on it, but swimmers keep away */
+export function waterRaft(
+  tile: { rafts?: (readonly [number, number])[] },
+  raft: readonly [number, number],
+): void {
+  (tile.rafts ??= []).push(raft);
+}
+
 const stageAt = (x: number, z: number): Stage | undefined =>
   parts.districts.districts.tileAt(x, z)?.decks?.find((stage) => isOnStage(stage, x, z));
 

@@ -19,7 +19,13 @@ export interface PasserLook {
   hasBackpack: boolean;
   hasCap: boolean;
   hasGlasses: boolean;
+  /** In trunks or a swimsuit and barefoot. Then the coat is the suit and the pants are the trunks. */
+  bathes?: boolean;
 }
+
+const SWIMWEAR = [
+  0x1f6f9c, 0xb8324a, 0x1e2a44, 0xe2a33a, 0x2f8f7a, 0x5a3b7c, 0xd9603b, 0x22262b, 0x7fb6d6, 0xd8567f,
+] as const;
 
 const pickFrom = <Item>(items: readonly Item[], random: Random): Item =>
   items[Math.floor(random() * items.length)] as Item;
@@ -46,6 +52,29 @@ export function passerLook(index: number, random: Random): PasserLook {
     hasCap: index % 6 === 0,
     hasGlasses: index % 3 === 1,
   };
+}
+
+/** The same person in bathing clothes. `number` is the one in the list of the city. */
+export function bathingLook(look: PasserLook, number: number): PasserLook {
+  const suit = SWIMWEAR[Math.floor(number / 2) % SWIMWEAR.length] as number;
+  const bare = { hasShorts: true, hasBackpack: false, hasCap: false, hasGlasses: false };
+  return { ...look, ...bare, coat: suit, pants: suit, bathes: true };
+}
+
+const DARK_SHOES = 0x302d27;
+const LIGHT_SHOES = 0xf7efe3;
+const SHOE_SOLES = 0xb6b5b2;
+
+/** The colour of every part of the simple figure between the neck and the ground */
+export function clothesOf({ style, coat, pants, skin, hasShorts, hasGlasses, bathes }: PasserLook) {
+  if (bathes) {
+    const isWoman = style % 2 === 1;
+    const [torso, thighs] = isWoman ? [coat, skin] : [skin, pants];
+    return { torso, hips: pants, sleeves: skin, thighs, calves: skin, shoes: skin, soles: skin };
+  }
+  const shoes = hasGlasses ? LIGHT_SHOES : DARK_SHOES;
+  const calves = hasShorts ? skin : pants;
+  return { torso: coat, hips: pants, sleeves: coat, thighs: pants, calves, shoes, soles: SHOE_SOLES };
 }
 
 export interface PasserPath {

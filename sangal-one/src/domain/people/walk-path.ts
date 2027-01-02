@@ -1,3 +1,6 @@
+/** What a bather does: swims along, stands in the water, lies or sits on a towel */
+export type BathingPosture = 'swims' | 'floats' | 'lies' | 'lounges';
+
 /**
  * A person who walks to and fro on a straight line from (X, Z) to (U, V). The short capital names are
  * those of the figures in the former scripts, which other scripts still set.
@@ -18,6 +21,12 @@ export interface PathWalker {
   turn?: boolean;
   /** Sits on a bench; such a person has no speed */
   sits?: boolean;
+  /** At a pond and in bathing clothes, but not on the feet */
+  posture?: BathingPosture;
+  /** Height of the water, for those who swim or stand in it */
+  waterLevel?: number;
+  /** Is seen from farther away than people in the streets, in metres */
+  showDistance?: number;
   /** Stands with a glass in the right hand, as in front of a bar */
   holdsGlass?: boolean;
   /** Belongs to a busy place and stays there */

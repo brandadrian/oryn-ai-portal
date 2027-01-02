@@ -14,6 +14,7 @@ Clothes, hair and pictures are made by this script.
 import gzip
 import json
 import math
+import os
 import struct
 import sys
 from pathlib import Path
@@ -89,6 +90,13 @@ FIGURES = {
     'woman-older': {'gender': 'female', 'age': 'old', 'hair': 'bob', 'sleeves': 'long', 'hairline': 'usual',
                     'collar_drop': 0.01, 'volume': 0.02, 'weight': 0.4,
                     'face': {'mouth/mouth-angles-up': 0.8, 'eyebrows/eyebrows-trans-up': 0.6}},
+    # At the ponds: barefoot, in trunks or in a swimsuit
+    'man-bather': {'gender': 'male', 'age': 'young', 'hair': 'short', 'sleeves': 'short', 'hairline': 'usual',
+                   'volume': 0.013, 'swims': 'trunks', 'weight': 0.1, 'triangles': 8000,
+                   'face': {'mouth/mouth-angles-up': 0.6, 'eyebrows/eyebrows-trans-up': 0.5}},
+    'woman-bather': {'gender': 'female', 'age': 'young', 'hair': 'bun', 'sleeves': 'short', 'hairline': 'usual',
+                     'volume': 0.009, 'swims': 'suit', 'weight': 0.1, 'triangles': 8000,
+                     'face': {'mouth/mouth-angles-up': 0.6, 'eyebrows/eyebrows-trans-up': 0.5}},
 }
 
 # The colours in which the pictures are painted. The same values are in src/world/people/near-batch.ts
@@ -103,6 +111,8 @@ PICTURES = {
     'woman-bob': {'plain': dict(brow=0.018), 'jacket': dict(open=0.036, brow=0.0205)},
     'woman-skirt': {'plain': dict(brow=0.0195)},
     'woman-older': {'cardigan': dict(open=0.02, buttons=True, brow=0.021, brows='#8d877e')},
+    'man-bather': {'trunks': dict(brow=0.0195)},
+    'woman-bather': {'suit': dict(brow=0.0195)},
 }
 
 
@@ -305,6 +315,8 @@ class Cut:
         self.eye = eyes[0][2]
         self.has_skirt = figure.get('skirt', False)
         self.collar_drop = figure.get('collar_drop', 0)
+        self.swims = figure.get('swims')
+        self.hip = skeleton['thigh_l'][0][2]
         self.waist = skeleton['spine_01'][0][2] + 0.03
         self.shoes = skeleton['foot_l'][0][2] + 0.035
         elbow, shoulder = skeleton['lowerarm_l'][0][2], skeleton['upperarm_l'][0][2]
@@ -314,7 +326,26 @@ class Cut:
         """The collar lies lower in front than at the nape."""
         return self.neck[2] + 0.014 - self.collar_drop + 0.36 * (y - self.neck[1])
 
+    def bathing_zones(self, points, known):
+        """Bare skin with trunks down to the thigh, or with a swimsuit on two wide straps."""
+        x, y, z = np.abs(points[:, 0]), points[:, 1], points[:, 2]
+        zone = np.full(len(points), SKIN)
+        torso = known[:, ARM] < 0.5
+        if self.swims == 'trunks':
+            zone[torso & (z < self.hip + 0.07) & (z > self.hip - 0.25)] = TROUSERS
+        else:
+            # The neckline is round in front and lower at the back
+            front = y < self.neck[1]
+            neckline = self.neck[2] - np.where(front, 0.12, 0.2) + 9 * np.clip(x - 0.02, 0, 1) ** 2
+            strap = (x > 0.075) & (x < 0.118)
+            zone[torso & (z > self.hip - 0.1 + 0.55 * x) & ((z < neckline) | strap) & (z < self.neck[2] + 0.04)
+                 & (x < 0.118 + 1.2 * np.clip(self.neck[2] - 0.13 - z, 0, 1))] = SHIRT
+        zone[(known[:, HEAD] > 0.5) & (known[:, ABOVE_HAIRLINE] > 0)] = HAIR
+        return zone
+
     def zones(self, points, known):
+        if self.swims:
+            return self.bathing_zones(points, known)
         y, z = points[:, 1], points[:, 2]
         zone = np.full(len(points), SHIRT)
         zone[z < self.waist - 0.02] = TIGHTS if self.has_skirt else TROUSERS  # hidden below the hem
@@ -336,9 +367,11 @@ class Cut:
         arm = known[:, ARM] > 0.5
         edge = np.where(arm, z - self.cuff, self.collar(y) - z)
         result[shirt] *= 0.3 + 0.7 * smooth_step(edge[shirt] / EDGE_M)
-        # Loose above the hem
-        loose = shirt & ~arm
-        result[loose] += 0.009 * (1 - smooth_step((z[loose] - self.waist) / 0.1))
+        if self.swims:
+            result[shirt] = 0.003
+        else:  # loose above the hem
+            loose = shirt & ~arm
+            result[loose] += 0.009 * (1 - smooth_step((z[loose] - self.waist) / 0.1))
         hair = zone == HAIR
         result[hair] = volume * smooth_step(known[hair, ABOVE_HAIRLINE] / 0.032)
         # Cut shorter towards the nape
@@ -601,6 +634,29 @@ def mouth_middle(positions, faces, eyes):
     return np.array([0, profile[deepest], heights[deepest]])
 
 
+def clothes(figure, positions, surface, skeleton, cut, foot_vertices):
+    """Shoes and the edges of the clothes."""
+    pieces = []
+    for side, sign in [('l', 1), ('r', -1)]:
+        bare = positions[[v for v in foot_vertices if positions[v][0] * sign > 0]]
+        pieces.append((*shoe(bare), [], SHOES, f'foot_{side}'))
+        elbow, wrist = skeleton[f'lowerarm_{side}'][0], skeleton[f'hand_{side}'][0]
+        shoulder = skeleton[f'upperarm_{side}'][0]
+        above, below = (elbow, wrist) if figure['sleeves'] == 'long' else (shoulder, elbow)
+        at = above + (below - above) * (above[2] - cut.cuff) / (above[2] - below[2])
+        high, thick = (0.03, 0.006) if figure['sleeves'] == 'long' else (0.016, 0.007)
+        pieces.append((*band(surface, at, lambda y: cut.cuff, high, thick, 18), [], SHIRT, 'arm'))
+    neck_way = skeleton['neck_01'][1] - skeleton['neck_01'][0]
+    collar_middle = skeleton['neck_01'][0] + neck_way * 0.1
+    pieces.append((*band(surface, collar_middle, cut.collar, 0.022, 0.008), [], SHIRT, 'torso'))
+    # The sweater ends in a loose edge over the trousers
+    hip = np.array([0, skeleton['spine_01'][0][1], cut.waist])
+    pieces.append((*band(surface, hip, lambda y: cut.waist - 0.008, 0.05, 0.01, 36), [], SHIRT, 'torso'))
+    if figure.get('skirt'):
+        pieces.append((*skirt(surface, hip, skeleton), [], TROUSERS, 'skirt'))
+    return pieces
+
+
 def assemble(figure):
     base, uvs, groups = read_obj()
     positions = morph(base, figure)
@@ -649,24 +705,7 @@ def assemble(figure):
         zones.append(EYES)
 
     # Pieces of their own: points, faces, their places in the picture, these places, faces nobody sees, zone, bone
-    pieces = []
-    for side, sign in [('l', 1), ('r', -1)]:
-        bare = positions[[v for v in foot_vertices if positions[v][0] * sign > 0]]
-        pieces.append((*shoe(bare), [], SHOES, f'foot_{side}'))
-        elbow, wrist = skeleton[f'lowerarm_{side}'][0], skeleton[f'hand_{side}'][0]
-        shoulder = skeleton[f'upperarm_{side}'][0]
-        above, below = (elbow, wrist) if figure['sleeves'] == 'long' else (shoulder, elbow)
-        at = above + (below - above) * (above[2] - cut.cuff) / (above[2] - below[2])
-        high, thick = (0.03, 0.006) if figure['sleeves'] == 'long' else (0.016, 0.007)
-        pieces.append((*band(surface, at, lambda y: cut.cuff, high, thick, 18), [], SHIRT, 'arm'))
-    neck_way = skeleton['neck_01'][1] - skeleton['neck_01'][0]
-    collar_middle = skeleton['neck_01'][0] + neck_way * 0.1
-    pieces.append((*band(surface, collar_middle, cut.collar, 0.022, 0.008), [], SHIRT, 'torso'))
-    # The sweater ends in a loose edge over the trousers
-    hip = np.array([0, skeleton['spine_01'][0][1], cut.waist])
-    pieces.append((*band(surface, hip, lambda y: cut.waist - 0.008, 0.05, 0.01, 36), [], SHIRT, 'torso'))
-    if figure.get('skirt'):
-        pieces.append((*skirt(surface, hip, skeleton), [], TROUSERS, 'skirt'))
+    pieces = [] if figure.get('swims') else clothes(figure, positions, surface, skeleton, cut, foot_vertices)
     if figure['hair'] == 'bun':
         pieces.append((*bun(surface, eye_centres), [], HAIR, 'head'))
     if figure['hair'] in ('bob', 'long'):
@@ -704,6 +743,7 @@ def assemble(figure):
                 zones.append(piece_zone)
     return dict(positions=positions, uvs=uvs, weights=weights, skeleton=skeleton, faces=faces, faces_uv=faces_uv,
                 zones=zones, known=known, on_body=on_body, eyes=eye_centres, cut=cut,
+                most=figure.get('triangles', TRIANGLES),
                 mouth=mouth_middle(positions, faces[:on_body], eye_centres))
 
 
@@ -951,7 +991,7 @@ def paint(name, body):
 
 # ------------------------------------------------------------------------------------------------------ shape
 
-def export(name, positions, uvs, weights, skeleton, faces, faces_uv, **_):
+def export(name, positions, uvs, weights, skeleton, faces, faces_uv, most, **_):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     used = sorted({v for face in faces for v in face})
     index = {vertex: i for i, vertex in enumerate(used)}
@@ -975,7 +1015,7 @@ def export(name, positions, uvs, weights, skeleton, faces, faces_uv, **_):
     bpy.context.view_layer.objects.active = body
     triangles = sum(len(face) - 2 for face in faces)
     decimate = body.modifiers.new('fewer', 'DECIMATE')
-    decimate.ratio = min(1.0, TRIANGLES / triangles)
+    decimate.ratio = min(1.0, most / triangles)
     decimate.use_collapse_triangulate = True
     bpy.ops.object.modifier_apply(modifier=decimate.name)
 
@@ -1050,7 +1090,10 @@ def shrink(path):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    wanted = os.environ.get('ONLY', '').split()
     for name, figure in FIGURES.items():
+        if wanted and name not in wanted:
+            continue
         body = assemble(figure)
         paint(name, body)
         triangles, height = export(name, **body)

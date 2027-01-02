@@ -51,11 +51,12 @@ export class ModelPerson {
     this.body = body as SkinnedMesh;
   }
 
-  pose({ left, right, twist, headTurn }: Pose): void {
+  pose({ left, right, twist, headTurn, headLift = 0 }: Pose): void {
     this.#side('l', left);
     this.#side('r', right);
     this.#bend('spine_02', UPWARDS, twist);
-    this.#bend('head', UPWARDS, headTurn);
+    if (headLift) this.#bend('head', SIDEWAYS, -headLift);
+    else this.#bend('head', UPWARDS, headTurn);
     this.model.updateMatrixWorld(true);
   }
 

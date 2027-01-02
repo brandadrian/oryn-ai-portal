@@ -1,3 +1,5 @@
+import type { Pose } from '../../domain/people/gait';
+
 export interface Swinger {
   rotation: { x: number };
 }
@@ -34,6 +36,16 @@ export function sitLimbs(limbs: readonly PasserLimbs[]): void {
     hip.rotation.x = -1.5;
     knee.rotation.x = 1.5;
     arm.rotation.x = -0.45;
+  }
+}
+
+/** Takes over the pose of the figure with a skeleton */
+export function takePose(limbs: readonly PasserLimbs[], { left, right }: Pick<Pose, 'left' | 'right'>): void {
+  for (const { hip, knee, arm, s } of limbs) {
+    const angles = s > 0 ? right : left;
+    hip.rotation.x = angles.hip;
+    knee.rotation.x = angles.knee;
+    arm.rotation.x = angles.shoulder;
   }
 }
 

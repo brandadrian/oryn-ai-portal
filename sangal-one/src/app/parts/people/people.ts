@@ -15,6 +15,7 @@ import { gameModels } from '../core/game-models';
 import { NearFigures } from '../../people/near-figures';
 import { PlaceCrowds, type Place } from '../../people/place-crowds';
 import { carriageways, isOnStreet, type Carriageway } from '../../../domain/people/street-rule';
+import { pondGround } from '../../people/pond-ground';
 import { spawnGroups, spawnPasser, spawnStanding, type CityPasser } from '../../people/passers';
 import type { Hero } from '../../people/player-wardrobe';
 import { addBlobShadow } from '../../../world/people/passer';
@@ -114,6 +115,16 @@ function createPlaces(scene: Parameters<typeof spawnGroups>[1]): PlaceCrowds {
       return { isFree: freeAround(streets, place), isBuilt: (x, z) => parts.traffic.gapAt(x, z) <= 0 };
     },
     groundAt: (x, z) => game.ground(x, z),
+    pondAt: (place) =>
+      pondGround(place, {
+        tileAt: (x, z) => {
+          const tile = parts.districts.districts.tileAt(x, z);
+          return tile && 'group' in tile ? tile : undefined;
+        },
+        isOnDeck: parts.water.isOnDeck,
+        isFree: (x, z) => parts.traffic.gapAt(x, z) >= ROOM_M,
+        groundAt: (x, z) => game.ground(x, z),
+      }),
   });
 }
 

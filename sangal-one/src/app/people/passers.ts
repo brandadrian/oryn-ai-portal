@@ -1,5 +1,5 @@
 import type { Group, Scene } from 'three';
-import { passerLook, passerWalk } from '../../domain/people/passer-look';
+import { bathingLook, passerLook, passerWalk } from '../../domain/people/passer-look';
 import type { StandingSpot } from '../../domain/people/standing-groups';
 import type { Random } from '../../shared/random';
 import { addBlobShadow, createPasser } from '../../world/people/passer';
@@ -21,20 +21,34 @@ export interface SpawnPlace {
   count: number;
 }
 
+interface SpawnPath {
+  x: number;
+  z: number;
+  u: number;
+  v: number;
+  /** In bathing clothes */
+  bathes?: boolean;
+  /** Lies or swims, so there is no round shadow at the feet */
+  isLow?: boolean;
+}
+
 /** Puts one passer-by into the scene and the list; the number in the list decides the look. */
 export function spawnPasser(
   shapes: PasserShapes,
   scene: Scene,
   people: CityPasser[],
-  path: { x: number; z: number; u: number; v: number },
+  path: SpawnPath,
   random: Random,
 ): CityPasser {
-  const look = passerLook(people.length, random);
+  const dressed = passerLook(people.length, random);
+  const look = path.bathes ? bathingLook(dressed, people.length) : dressed;
   const { group, limbs } = createPasser(shapes, look);
   // Near the player this person may get a body with a skeleton, see near-figures.ts
   group.userData.look = { ...look, number: people.length };
+  // Who lies or swims is tilted first and then turned
+  if (path.isLow) group.rotation.order = 'YXZ';
   scene.add(group);
-  addBlobShadow(shapes, group, 1.27, 1.12);
+  if (!path.isLow) addBlobShadow(shapes, group, 1.27, 1.12);
   const walk = passerWalk(random);
   group.scale.setScalar(walk.scale);
   const passer = {

@@ -32,4 +32,6 @@ export interface TileView extends CityTile {
   water?: WaterArea[];
   /** Landing stages that can be walked on */
   decks?: Stage[];
+  /** Rafts on the water, nobody can walk on them */
+  rafts?: (readonly [x: number, z: number])[];
 }

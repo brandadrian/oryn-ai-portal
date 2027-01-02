@@ -53,6 +53,21 @@ const WINDOW_M = 1.5;
 const WINDOW_TURN = 0.5;
 const DIRECTIONS = Array.from({ length: 24 }, (_, i) => (i * Math.PI) / 12);
 
+/** A spot within the radius of a place that suits `attempt`, after many tries null */
+export function findSpot<Found>(
+  place: Pick<BusyPlace, 'x' | 'z' | 'radius'>,
+  random: Random,
+  attempt: (spot: { x: number; z: number }) => Found | null,
+): Found | null {
+  for (let i = 0; i < TRIES_PER_THING; i++) {
+    const away = Math.sqrt(random()) * place.radius;
+    const angle = random() * 2 * Math.PI;
+    const found = attempt({ x: place.x + Math.sin(angle) * away, z: place.z + Math.cos(angle) * away });
+    if (found) return found;
+  }
+  return null;
+}
+
 /** The people a place still needs of each kind; `there` are the walkers that pass it anyway. */
 export function crowdOf(
   place: Pick<BusyPlace, 'standing' | 'sitting' | 'looking'>,
@@ -74,23 +89,13 @@ export function planCrowd(
 ): CrowdPlan {
   const plan: CrowdPlan = { walks: [], standing: [], sitting: [], looking: [], benches: [] };
   const taken: { x: number; z: number }[] = [];
-  const spot = () => {
-    const away = Math.sqrt(random()) * place.radius;
-    const angle = random() * 2 * Math.PI;
-    return { x: place.x + Math.sin(angle) * away, z: place.z + Math.cos(angle) * away };
-  };
   const isOpen = ({ x, z }: { x: number; z: number }) =>
     isFree(x, z) && taken.every((other) => Math.hypot(other.x - x, other.z - z) > APART_M);
-  const find = <Found>(attempt: () => Found | null): Found | null => {
-    for (let i = 0; i < TRIES_PER_THING; i++) {
-      const found = attempt();
-      if (found) return found;
-    }
-    return null;
-  };
+  const find = <Found>(attempt: (spot: { x: number; z: number }) => Found | null) =>
+    findSpot(place, random, attempt);
 
   while (plan.sitting.length < count.sitting) {
-    const bench = find(() => benchAt(spot(), random() * 2 * Math.PI, isOpen, isFree));
+    const bench = find((spot) => benchAt(spot, random() * 2 * Math.PI, isOpen, isFree));
     if (!bench) break;
     taken.push(bench);
     plan.benches.push(bench);
@@ -106,19 +111,19 @@ export function planCrowd(
   while (plan.standing.length < count.standing) {
     const left = count.standing - plan.standing.length;
     const size = Math.min(left, 2 + Math.floor(random() * (LARGEST_GROUP - 1)));
-    const group = find(() => groupAt(spot(), size, random() * 2 * Math.PI, isOpen));
+    const group = find((spot) => groupAt(spot, size, random() * 2 * Math.PI, isOpen));
     if (!group) break;
     taken.push(group.middle);
     plan.standing.push(...group.members);
   }
   while (plan.looking.length < count.looking) {
-    const looker = find(() => atWindow(spot(), isOpen, isBuilt));
+    const looker = find((spot) => atWindow(spot, isOpen, isBuilt));
     if (!looker) break;
     taken.push(looker);
     plan.looking.push(looker);
   }
   while (plan.walks.length < count.walking) {
-    const walk = find(() => walkFrom(spot(), random, isFree));
+    const walk = find((spot) => walkFrom(spot, random, isFree));
     if (!walk) break;
     plan.walks.push(walk);
   }
@@ -157,7 +162,7 @@ function benchAt(
 }
 
 /** People on a small circle who look at each other */
-function groupAt(
+export function groupAt(
   middle: { x: number; z: number },
   size: number,
   turn: number,
@@ -174,7 +179,7 @@ function groupAt(
   return isOpen(middle) && members.every(isOpen) ? { middle, members } : null;
 }
 
-function walkFrom(
+export function walkFrom(
   { x, z }: { x: number; z: number },
   random: Random,
   isFree: IsFree,

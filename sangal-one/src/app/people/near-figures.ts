@@ -1,6 +1,15 @@
 // The people near the player get a body with a skeleton, everybody farther away stays simple
 import { Matrix4, Vector3, type Object3D } from 'three';
-import { holdGlass, poseAt, raiseArms, sitPose, strideLength, type Pose } from '../../domain/people/gait';
+import { postureOf } from '../../domain/people/bathing';
+import {
+  bathingPose,
+  holdGlass,
+  poseAt,
+  raiseArms,
+  sitPose,
+  strideLength,
+  type Pose,
+} from '../../domain/people/gait';
 import { nearColours, type PersonColours } from '../../domain/people/near-colours';
 import type { PasserLook } from '../../domain/people/passer-look';
 import { ModelPerson } from '../../world/people/model-person';
@@ -32,7 +41,11 @@ export interface NearWorld {
 export interface NearSettings {
   /** Most figures with a skeleton at the same time */
   most: number;
-  looks: { man: readonly string[]; woman: readonly string[] };
+  looks: {
+    man: readonly string[];
+    woman: readonly string[];
+    bathers?: { man: readonly string[]; woman: readonly string[] };
+  };
   /** Looks of older people with grey hair */
   grey: ReadonlySet<string>;
 }
@@ -107,7 +120,8 @@ export class NearFigures {
     const created: Figure = { person: null, colours: null, width, phase: 0, walking: 0, x, z };
     this.#figures.set(person, created);
     const { looks, grey } = this.#settings;
-    const fitting = style % 2 ? looks.woman : looks.man;
+    const { man, woman } = simple.bathes && looks.bathers ? looks.bathers : looks;
+    const fitting = style % 2 ? woman : man;
     // Men and women take turns in the list of the city, so only every other number belongs to one of them
     const look = fitting[Math.floor(number / 2) % fitting.length];
     if (look)
@@ -144,6 +158,8 @@ export class NearFigures {
 
   #poseOf(person: CityPasser, figure: Figure, seconds: number): Pose {
     const { number } = person.group.userData.look as { number: number };
+    const posture = postureOf(person);
+    if (posture) return bathingPose(posture, seconds, number);
     const pose = person.sits
       ? sitPose(seconds, number)
       : poseAt(figure.phase, figure.walking, seconds, number);
@@ -166,8 +182,9 @@ export class NearFigures {
     if (!figure.person || !figure.colours) return;
     // The simple figure bobs with its own step, the model has its own
     // Who sits stays as low as the whole person stands
-    const rise = person.sits
-      ? 0
+    const isLow = person.sits === true || postureOf(person) !== null;
+    const rise = isLow
+      ? pose.rise
       : (this.#world.groundAt(x, z) + (person.hop ?? 0) - group.position.y) / group.scale.y + pose.rise;
     if (!this.#world.isSeen(group.position)) return;
     figure.person.pose(pose);

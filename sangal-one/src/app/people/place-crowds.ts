@@ -6,13 +6,14 @@ import {
   passingBy,
   planCrowd,
   type BusyPlace,
-  type CrowdPlan,
   type Ground,
   type Seated,
 } from '../../domain/people/place-crowd';
+import { planPond, type PondGround, type PondPlace } from '../../domain/people/pond-crowd';
 import { createRandom } from '../../shared/random';
 import { createBench, createGlass } from '../../world/people/bench';
 import type { PasserShapes } from '../../world/people/passer-shapes';
+import { createTowels } from '../../world/people/towels';
 import { spawnPasser, type CityPasser } from './passers';
 
 /** A place is filled and its benches are shown up to this distance */
@@ -20,8 +21,20 @@ const FILL_M = 120;
 const FIRST_SEED = 4100;
 /** Standing people need a path to have a direction of view */
 const NO_STEP_M = 0.001;
+/** Bathers are also seen from the other side of the pond */
+const POND_VIEW_M = 90;
+const SWIM_SPEED = 0.55;
+const TOWEL_LIFT_M = 0.05;
 
-export type Place = BusyPlace & { pc: number; phone: number; glass?: boolean };
+export type Place = BusyPlace & { pc: number; phone: number; glass?: boolean } & Partial<
+    Pick<PondPlace, 'bathing'>
+  >;
+
+/** What is shown and hidden together with a place */
+interface Furniture {
+  visible: boolean;
+}
+type Path = Parameters<typeof spawnPasser>[3];
 
 export interface PlaceWorld {
   player: () => { x: number; z: number };
@@ -29,6 +42,8 @@ export interface PlaceWorld {
   isKnown: (place: Place) => boolean;
   groundAround: (place: Place) => Ground;
   groundAt: (x: number, z: number) => number;
+  /** The water and the lawn of a pond, null where there is no water */
+  pondAt: (place: Place) => (PondGround & { level: number }) | null;
 }
 
 interface Settings {
@@ -38,7 +53,7 @@ interface Settings {
 }
 
 export class PlaceCrowds {
-  #benches = new Map<Place, ReturnType<typeof createBench>[]>();
+  #benches = new Map<Place, Furniture[]>();
 
   constructor(
     private readonly scene: Scene,
@@ -63,9 +78,14 @@ export class PlaceCrowds {
   #fill(place: Place): void {
     const { places, passerGroups, level } = this.settings;
     const random = createRandom(FIRST_SEED + places.indexOf(place));
-    const count = crowdOf(place, numberAt(place, level), passingBy(passerGroups, place));
+    const total = numberAt(place, level);
+    const pond = place.bathing && this.world.pondAt(place);
+    const bathers = pond ? this.#bathe(place as PondPlace, total, pond, random) : null;
+    const count = crowdOf(place, total, passingBy(passerGroups, place) + (bathers?.number ?? 0));
     const plan = planCrowd(place, count, this.world.groundAround(place), random);
-    for (const walk of plan.walks) this.#add(walk, random);
+    // At a pond every other one walks around in bathing clothes
+    for (const [number, walk] of plan.walks.entries())
+      this.#add({ ...walk, bathes: !!pond && number % 2 === 0 }, random);
     for (const [number, spot] of plan.standing.entries()) {
       const person = this.#stand(spot, random);
       if (!place.glass) continue;
@@ -74,21 +94,42 @@ export class PlaceCrowds {
     }
     for (const spot of plan.looking) this.#stand(spot, random);
     for (const spot of plan.sitting) this.#stand(spot, random).sits = true;
-    this.#benches.set(
-      place,
-      plan.benches.map((spot) => this.#bench(spot)),
-    );
+    this.#benches.set(place, [
+      ...plan.benches.map((spot) => this.#bench(spot)),
+      ...(bathers ? [bathers.towels] : []),
+    ]);
   }
 
-  #add(path: CrowdPlan['walks'][number], random: () => number): CityPasser {
+  /** The people in the water and on the towels of a pond */
+  #bathe(place: PondPlace, total: number, pond: PondGround & { level: number }, random: () => number) {
+    const plan = planPond(place, total, pond, random);
+    const look = { bathes: true, isLow: true };
+    const inWater = { waterLevel: pond.level, showDistance: POND_VIEW_M };
+    for (const swim of plan.swims)
+      Object.assign(this.#add({ ...swim, ...look }, random), inWater, {
+        posture: 'swims',
+        speed: SWIM_SPEED,
+      });
+    for (const spot of plan.floating)
+      Object.assign(this.#stand(spot, random, look), inWater, { posture: 'floats' });
+    for (const spot of plan.resting)
+      Object.assign(this.#stand(spot, random, look), { posture: spot.posture, showDistance: POND_VIEW_M });
+    const towels = createTowels(
+      plan.resting.map(({ x, z, angle }) => ({ x, y: this.world.groundAt(x, z) + TOWEL_LIFT_M, z, angle })),
+    );
+    this.scene.add(towels);
+    return { towels, number: plan.swims.length + plan.floating.length + plan.resting.length };
+  }
+
+  #add(path: Path, random: () => number): CityPasser {
     const person = spawnPasser(this.shapes, this.scene, this.people, path, random);
     person.group.visible = false;
     person.isPlaced = true;
     return person;
   }
 
-  #stand({ x, z, angle }: Seated, random: () => number): CityPasser {
-    const path = { x, z, u: x + Math.sin(angle) * NO_STEP_M, v: z + Math.cos(angle) * NO_STEP_M };
+  #stand({ x, z, angle }: Seated, random: () => number, look: Partial<Path> = {}): CityPasser {
+    const path = { x, z, u: x + Math.sin(angle) * NO_STEP_M, v: z + Math.cos(angle) * NO_STEP_M, ...look };
     return Object.assign(this.#add(path, random), { offset: 0, speed: 0 });
   }
 

@@ -948,6 +948,48 @@
       "standing": 0,
       "sitting": 0,
       "looking": 0.33
+    },
+    {
+      "name": "Mannenweier",
+      "x": 690,
+      "z": 432,
+      "radius": 45,
+      "pc": 40,
+      "phone": 15,
+      "standing": 0.1,
+      "sitting": 0,
+      "bathing": {
+        "water": 0.35,
+        "lawn": 0.4
+      }
+    },
+    {
+      "name": "Buebenweier",
+      "x": 785,
+      "z": 372,
+      "radius": 45,
+      "pc": 40,
+      "phone": 15,
+      "standing": 0.1,
+      "sitting": 0,
+      "bathing": {
+        "water": 0,
+        "lawn": 0.7
+      }
+    },
+    {
+      "name": "Frauenweiher",
+      "x": 1000,
+      "z": 224,
+      "radius": 45,
+      "pc": 40,
+      "phone": 15,
+      "standing": 0.1,
+      "sitting": 0,
+      "bathing": {
+        "water": 0.3,
+        "lawn": 0.45
+      }
     }
   ],
   "slowPasser": {

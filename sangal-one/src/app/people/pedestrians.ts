@@ -1,7 +1,15 @@
+import { placeBather, postureOf, staysPut } from '../../domain/people/bathing';
 import type { Bystander } from '../../domain/people/bystander';
+import { bathingPose } from '../../domain/people/gait';
 import type { Escape } from '../../domain/people/run-away';
-import { pathPosition, turnAround, type PathPosition, type PathWalker } from '../../domain/people/walk-path';
-import { holdUp, sitLimbs, swingLimbs, type PasserLimbs } from '../../world/people/passer-pose';
+import {
+  pathPosition,
+  turnAround,
+  type BathingPosture,
+  type PathPosition,
+  type PathWalker,
+} from '../../domain/people/walk-path';
+import { holdUp, sitLimbs, swingLimbs, takePose, type PasserLimbs } from '../../world/people/passer-pose';
 
 const SHOW_DISTANCE = 55;
 const DETAIL_DISTANCE = 16;
@@ -18,6 +26,7 @@ export interface Passer extends PathWalker, Bystander {
     children: { userData: { detail?: boolean }; visible: boolean }[];
     position: { set: (x: number, y: number, z: number) => void };
     rotation: { set: (x: number, y: number, z: number) => void };
+    userData?: { look?: { number: number } };
   };
   limbs: PasserLimbs[];
   /** Runs away after a punch */
@@ -80,7 +89,9 @@ export class PedestrianWalker {
     for (const child of person.group.children) {
       if (child.userData.detail) child.visible = distance < DETAIL_DISTANCE;
     }
-    this.#pose(person, path, spot);
+    const posture = postureOf(person);
+    if (posture) this.#poseBather(person, posture, path, spot, now / 1000);
+    else this.#pose(person, path, spot);
   }
 
   /** Where the person is: on the path, beside it for vehicles, and never closer to the player than a step. */
@@ -99,7 +110,7 @@ export class PedestrianWalker {
       z += person.oz ?? 0;
       near = Math.hypot(x - me.x, z - me.z);
     }
-    if (!me.isDriving && !person.sits && near < PERSONAL_SPACE) {
+    if (!me.isDriving && !staysPut(person) && near < PERSONAL_SPACE) {
       x = me.x + ((x - me.x) * PERSONAL_SPACE) / (near || 0.01);
       z = me.z + ((z - me.z) * PERSONAL_SPACE) / (near || 0.01);
       near = PERSONAL_SPACE;
@@ -129,10 +140,26 @@ export class PedestrianWalker {
     poseLimbs(person, step, scared);
   }
 
+  /** Lies on a towel or is in the water. The tilt comes before the direction, see `rotation.order` */
+  #poseBather(
+    person: Passer,
+    posture: BathingPosture,
+    path: PathPosition,
+    spot: Spot,
+    seconds: number,
+  ): void {
+    const heading = Math.atan2(person.U - person.X, person.V - person.Z) + (path.phase > 1 ? Math.PI : 0);
+    const ground = person.waterLevel ?? this.#world.groundAt(spot.x, spot.z);
+    const { x, y, z, tilt, turn } = placeBather(posture, spot, heading, ground);
+    person.group.position.set(x, y, z);
+    person.group.rotation.set(tilt, turn, 0);
+    takePose(person.limbs, bathingPose(posture, seconds, person.group.userData?.look?.number ?? 0));
+  }
+
   #isShown(person: Passer, spot: Spot, distance: number): boolean {
     const camera = this.#world.camera();
     return (
-      distance < SHOW_DISTANCE &&
+      distance < (person.showDistance ?? SHOW_DISTANCE) &&
       !person.inside &&
       !this.#world.isBuiltOver(spot.x, spot.z) &&
       Math.hypot(spot.x - camera.x, spot.z - camera.z) > CAMERA_CLEARANCE

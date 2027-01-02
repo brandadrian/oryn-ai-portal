@@ -30,7 +30,12 @@ export const models = z.object({
   /** Passers-by near the player get one of these looks, by the kind of their simple figure. */
   people: z
     .object({
-      looks: z.object({ man: lookIds, woman: lookIds }),
+      looks: z.object({
+        man: lookIds,
+        woman: lookIds,
+        /** In bathing clothes, at the ponds */
+        bathers: z.object({ man: lookIds, woman: lookIds }).optional(),
+      }),
     })
     .optional(),
 });

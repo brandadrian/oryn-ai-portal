@@ -1,5 +1,7 @@
 // How the joints of a near figure stand in every moment of walking (FR-089 point 10)
 
+import type { BathingPosture } from './walk-path';
+
 /** How far a leg swings to the front and to the back, in radians. */
 const LEG_SWING = 0.42;
 const KNEE_BEND = 0.95;
@@ -25,6 +27,8 @@ export interface Pose {
   /** Turning of the shoulders against the hips */
   twist: number;
   headTurn: number;
+  /** Chin up, in radians */
+  headLift?: number;
   rise: number;
 }
 
@@ -79,6 +83,75 @@ export function holdGlass(pose: Pose): Pose {
   Object.assign(pose.right, { shoulder: -0.3, elbow: -1.1 });
   return pose;
 }
+
+const leg = (hip: number, knee: number, shoulder: number, elbow: number): LimbAngles => ({
+  hip,
+  knee,
+  foot: 0,
+  shoulder,
+  elbow,
+});
+/** With pointed toes */
+const stretched = (limb: LimbAngles): LimbAngles => ({ ...limb, foot: 0.7 });
+const STROKES_PER_SECOND = 2.6;
+
+/** Crawl: one arm pulls through the water while the other comes back through the air, the legs beat. */
+function swimPose(seconds: number, own: number): Pose {
+  const stroke = seconds * STROKES_PER_SECOND + own * 2.3;
+  const beat = 0.2 * Math.sin(stroke * 3);
+  const arm = (turn: number) => ((turn % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  return {
+    left: stretched(leg(beat, 0.12, arm(stroke), -0.25)),
+    right: stretched(leg(-beat, 0.12, arm(stroke + Math.PI), -0.25)),
+    twist: 0.25 * Math.sin(stroke),
+    headTurn: 0,
+    // The face looks ahead, not at the ground of the pond
+    headLift: 0.75,
+    rise: 0,
+  };
+}
+
+/** Up to the chest in the water. The arms move a little under the surface. */
+function floatPose(seconds: number, own: number): Pose {
+  const sway = Math.sin(seconds * 1.1 + own * 5);
+  return {
+    left: leg(-0.15 + 0.1 * sway, 0.3, -0.7 + 0.2 * sway, -0.5),
+    right: leg(-0.15 - 0.1 * sway, 0.3, -0.7 - 0.2 * sway, -0.5),
+    twist: 0.08 * sway,
+    headTurn: 0.35 * Math.sin(seconds * 0.4 + own * 7),
+    rise: 0.02 * sway,
+  };
+}
+
+/** On the back; every other one has a knee up. */
+function liePose(seconds: number, own: number): Pose {
+  const hasKneeUp = own % 4 < 2;
+  return {
+    left: leg(hasKneeUp ? -0.75 : 0, hasKneeUp ? 1.45 : 0.03, 0.06, -0.15),
+    right: leg(0, 0.03, 0.06, -0.15),
+    twist: 0,
+    headTurn: 0.5 * Math.sin(seconds * 0.15 + own * 7),
+    rise: 0,
+  };
+}
+
+/** Upright on a towel, the legs in front, the hands on the ground behind. */
+function loungePose(seconds: number, own: number): Pose {
+  const hasKneesUp = own % 4 < 2;
+  const limb = (bent: number) => leg(-1.5 - 0.45 * bent, 0.1 + 1.05 * bent, 0.42, -0.05);
+  return {
+    left: limb(hasKneesUp ? 1 : 0),
+    right: limb(hasKneesUp ? 0.8 : 0.1),
+    twist: 0,
+    headTurn: 0.4 * Math.sin(seconds * 0.3 + own * 7),
+    rise: 0,
+  };
+}
+
+const BATHING = { swims: swimPose, floats: floatPose, lies: liePose, lounges: loungePose };
+
+export const bathingPose = (posture: BathingPosture, seconds: number, own: number): Pose =>
+  BATHING[posture](seconds, own);
 
 /** On a bench: thighs level, lower legs down, hands near the lap. */
 export function sitPose(seconds: number, own: number): Pose {

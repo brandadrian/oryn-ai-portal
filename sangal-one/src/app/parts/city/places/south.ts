@@ -12,6 +12,9 @@ export let south: South;
 const water: SouthWater = {
   shoreNear: (tile, x, z, distance) => parts.water.waterShore(tile, x, z, distance),
   isInside: (area, x, z, margin) => parts.water.waterInside(area, x, z, margin),
+  addRaft: (tile, raft) => {
+    parts.water.waterRaft(tile, raft);
+  },
   addDeck: (tile, [x, z], [halfLength, halfWidth], turn, height) => {
     const frame = new LineFrame({ x, z }, Math.cos(turn), -Math.sin(turn));
     parts.water.waterDeck(tile, { frame, halfLength, halfWidth, height });

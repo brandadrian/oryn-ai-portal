@@ -175,6 +175,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-118"></a>FR-118 | Walk into buildings | Later: a list of buildings the player can walk into, see [list](#proposed-fr-118). | Could | S-01 | UC-05 |
 | <a id="fr-105"></a>FR-105 | Displays, signs and posters | In 2027 the departure boards show the buses and trains that really come in the game, map, tasks, hints and buttons look alike and are easy to read, and the city has invented posters. Three parts, each built on its own. Checks: [detail](#proposed-fr-105). | Should | S-01 | UC-01, UC-02 |
 | <a id="fr-120"></a>FR-120 | Continue after a reload | After the page is reloaded, the player stands where they were, without the start screen. Checks: [detail](#proposed-fr-120). | Should | S-01 | UC-01 |
+| <a id="fr-132"></a>FR-132 | Berit Sitterstadion as in reality | The stadium with its new name and its surroundings look like the real ones: base with terrace, stands, solar roof, lettering, forecourt, IKEA, bridges and streets. Checks: [detail](#proposed-fr-132). | Should | S-01 | UC-01, UC-05 |
 
 ## Non Functional Requirements
 
@@ -755,7 +756,7 @@ Texts, in German as in the game. The names stay.
 | Universität | Die HSG auf dem Rosenberg, mit Studis, Sales Guy und Jakob. |
 | Olma | Die grossen Messehallen. Scooter stehen bereit. |
 | Drei Weieren | Drei Weiher mit Badehäusern, hoch über der Stadt. |
-| Stadion | FC St. Gallen im Kybunpark: Spieler auf dem Rasen, 2:1 in der 78. Minute. |
+| Stadion | FC St. Gallen im Berit Sitterstadion: Spieler auf dem Rasen, 2:1 in der 78. Minute. |
 
 | # | Requirement | Checked by |
 |---:|---|---|
@@ -1220,6 +1221,38 @@ Why: Adrian asked on 2 January 2027 that the last position is kept in the browse
 | 5 | If the saved place cannot be read or lies outside the city, the start screen is shown. If it is inside a house, for example after an update, the player stands at the nearest free place. | Unit test |
 | 6 | A place in the address has priority over the saved place. The start screen stays reachable from the game. | Browser test |
 | 7 | If the page is interrupted several times in a row, the start screen is shown, as today. | Unit test |
+
+### <a id="proposed-fr-132"></a>FR-132 Berit Sitterstadion as in reality
+
+Status: **Proposed** on 2 January 2027. Adrian asked for a proposal with pictures: the sample is built on its own branch first, the rest waits for his yes.
+
+Why: Adrian asked on 2 January 2027 to make the stadium of St. Gallen still more realistic, with its new name, and to look online at how it and its surroundings look. This supplements [FR-044](#fr-044) and says how it is checked. Facts, sources and the comparison with the game: [stadium-2027.md](assets/sources/stadium-2027.md). Only 2027.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The stadium is called «Berit Sitterstadion» everywhere in the game: start screen, list of places, map, search, signposts and texts. The old names Kybunpark and AFG Arena only remain as search words. Apart from the name, the texts about places stay unchanged. | Search in the content, search field |
+| 2 | «BERIT SITTERSTADION» stands in white letters, about 75 m wide, on the edge of the roof in the north and in the south. Plain text, no logo of the sponsor or the club. | Picture next to the sign application of the city |
+| 3 | The base has its real height: shops at the level of the street, above them the concrete terrace about 6 m higher, and the stands begin on the terrace. The grass slope in front of the shops is gone. | Side view, walk along the shops and over the terrace |
+| 4 | Outer side of the stands as on the photos: grey steel frames with a second slanting strut, stepped underside, light perforated band, open gap below the roof. | Pictures side by side |
+| 5 | Roof: light metal with solar panels in fields, as on the aerial photo. | Top view next to the aerial photo |
+| 6 | Forecourt in the south-east: paved instead of grass, trees in rows, low concrete wall at Zürcher Strasse, the advertising column with its separate title. | Top view, walk across |
+| 7 | IKEA in the east is a blue hall with a yellow entrance side, a green roof with solar panels and its name as plain text. The building in the west has glass sides and a green roof. | Pictures side by side |
+| 8 | The pedestrian bridges over Zürcher Strasse and the motorway are dark steel bridges that end on the terrace. They can be walked on. | Walk over all four |
+| 9 | Surroundings: lanes and arrows of Zürcher Strasse, motorway with its slip roads, the halls and Westcenter south of the street, car parks, the way to the station Winkeln, trees as on the aerial photo. | Top view, compare six places |
+| 10 | North side with its glass front and the entrances are compared with at least two photos each before they are changed. | Pictures side by side |
+| 11 | At most 1200 draw calls on a phone and 1800 on a PC at the stadium. Speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` before and after |
+| 12 | No photo is used as a picture in the game unless its licence allows it and it is listed ([NFR-005](#nfr-005)). In 1910 nothing changes ([NFR-013](#nfr-013)). | Review, test of the years |
+
+Sample first: the south side with points 1 to 7. Points 8 to 10 and the finishing follow after Adrian has confirmed the look.
+
+Not part of this: running match, fans and derby ([FR-098](#proposed-fr-098)), which come at the very end, and rooms inside the shopping centre ([FR-118](#proposed-fr-118)).
+
+### Open questions for FR-132
+
+| # | Question | Proposal |
+|---:|---|---|
+| 1 | Does the look of the sample fit, and should the rest be built like this? | Yes |
+| 2 | May the shops on the advertising column and the fronts carry their real names as plain text, as elsewhere in the city ([ADR 0015](adr/0015-real-names-of-shops-and-brands.md))? | Yes, without logos |
 
 ## Assumptions and open issues
 

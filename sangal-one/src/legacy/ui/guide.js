@@ -1,63 +1,33 @@
-// SANGAL ONE · Hotspots: Orte und Läden zum Hinspringen
+// SANGAL ONE · Connects the list of known places (src/ui/guide) with the former scripts
+import { viewTowards } from '../../domain/controls/looking';
+import { GuideWindow } from '../../ui/guide/guide-window';
+import { content } from '../core/loaded-data.js';
+import { hypot } from '../core/renderer.js';
 import { game } from '../core/state.js';
 import { info } from './info.js';
+import { hasKeyboard, menuHost } from './menu-host.js';
 import { settings } from './settings.js';
 import { starting } from './start.js';
 import { jumpTo } from './travel.js';
-import { atan2, hypot } from '../core/renderer.js';
-import { HOTSPOTS } from './hotspots.js';
 
-export let archive, trigger;
-export function guide() {
-  if (archive.open) {
-    archive.close();
-    return;
-  }
-  if (info.open || settings.open || starting) return;
-  document.getElementById('big').hidden = true;
-  game.keys = {};
-  archive.showModal();
-  game.guideOpened();
+export let archive, trigger, guide, guideWindow;
+
+// The known place is in the middle of the picture afterwards
+function goTo({ x, z, lookX, lookZ }) {
+  Object.assign(game, { exploring: true, drive: false, v: 0, keys: {} });
+  jumpTo(x, z, () => {
+    const target = { x: lookX, z: lookZ };
+    if (hypot(lookX - game.x, lookZ - game.z) > 1.5) game.a = viewTowards(game, target);
+    game.pitch = 0.108;
+    game.lastUI = -999;
+  });
 }
-// Eine Liste je Gruppe, das Ziel liegt danach in der Bildmitte
-export function spotButton([name, area, X, Z, tx, tz]) {
-  let b = document.createElement('button'),
-    note = document.createElement('small');
-  b.textContent = name;
-  note.textContent = area;
-  b.append(note);
-  b.onclick = () => {
-    archive.close();
-    game.exploring = true;
-    game.drive = false;
-    game.v = 0;
-    game.keys = {};
-    jumpTo(X, Z, () => {
-      if (hypot(tx - game.x, tz - game.z) > 1.5) game.a = atan2(tx - game.x, game.z - tz);
-      game.pitch = 0.108;
-      game.lastUI = -999;
-    });
-  };
-  return b;
-}
+
 export function setup() {
-  archive = document.createElement('dialog');
-  archive.id = 'guide';
-  archive.innerHTML = `<button id="exitGuide">Schliessen　L</button><small>ST. GALLEN　 /　 SOMMER</small><h2>Hotspots</h2><p>Wähle einen Ort und du stehst davor.</p>`;
-  document.body.append(archive);
-  game.guideOpened = () => {};
-  trigger = document.createElement('button');
-  trigger.id = 'guideTrigger';
-  trigger.textContent = document.documentElement.classList.contains('touch') ? 'Hotspots' : 'Hotspots　L';
-  document.body.append(trigger);
-  trigger.onclick = guide;
-  document.getElementById('exitGuide').onclick = guide;
-  archive.onclose = () => (game.keys = {});
-  for (let [group, list] of Object.entries(HOTSPOTS)) {
-    let h = document.createElement('h3'),
-      nav = document.createElement('nav');
-    h.textContent = group;
-    nav.append(...list.map(spotButton));
-    archive.append(h, nav);
-  }
+  const isBlocked = () => info.open || settings.open || starting;
+  const host = { ...menuHost, isBlocked, goTo, hasKeyboard: hasKeyboard() };
+  guideWindow = new GuideWindow(content.menus, content.hotspots, host);
+  archive = guideWindow.window.dialog;
+  trigger = guideWindow.window.trigger;
+  guide = () => guideWindow.window.toggle();
 }

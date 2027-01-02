@@ -50,6 +50,7 @@ declare global {
     sayVoice: (id: string, x: number, z: number, range: number) => Promise<number>;
     readonly lastUI: number;
     readonly starting: boolean;
+    readonly archive: HTMLDialogElement;
     beginGame: () => void;
     jumpTo: (x: number, z: number, then?: () => void) => void;
     toggleRide: () => void;

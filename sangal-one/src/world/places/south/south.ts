@@ -14,6 +14,7 @@ import { changeForest, drawWalks, paintMeadows } from './landscape';
 import { createSouthMaterials, type SouthMaterials } from './materials';
 import { placeAt, type SouthSite } from './site';
 import type { QuarterHouses, RandomFor, SouthTile, SouthWater } from './south-tile';
+import { drawPondThings, paintPondGround } from './pond-things';
 import { drawStation } from './station';
 import { createStationMaterials, type StationMaterials } from './station-materials';
 import { drawMilkHouse } from './milk-house';
@@ -89,6 +90,7 @@ export class South {
 
   paintGround(tile: SouthTile, context: Context): void {
     paintMeadows(context, tile, this.content.bathing.meadows, this.city.randomFor);
+    paintPondGround(context, tile, this.content.ponds);
   }
 
   get bathingTiles(): string[] {
@@ -105,6 +107,7 @@ export class South {
     const colors = this.content.bathing.towelColors.map(colorNumber);
     for (const spot of this.content.bathing.spots[tile.key] ?? []) drawBathingSpot(site, spot, colors);
     this.#drawBuildings(site);
+    drawPondThings(site, this.content.ponds);
   }
 
   #drawBuildings(site: SouthSite): void {

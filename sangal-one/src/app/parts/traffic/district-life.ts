@@ -162,7 +162,7 @@ function createCrowd(): Crowd {
     linesOf,
     hasSidewalk,
     isPath: (kind) => paths.has(kind),
-    isCarRoad,
+    isStreet: parts.people.isOnCarriageway,
     crowd: detail().crowd,
   });
 }

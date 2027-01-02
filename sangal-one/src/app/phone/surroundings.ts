@@ -1,3 +1,4 @@
+import { staysOffStreet } from '../../domain/people/walk-net';
 import type { VisitSurroundings } from '../../domain/visits/visit';
 import { WalkField } from '../../domain/visits/walk-field';
 import { distanceBetween, isLineFree, type Point } from '../../shared/geometry';
@@ -35,6 +36,7 @@ export class Surroundings {
       player: world.player(),
       pathToPlayer: (from) => this.#currentField().pathFrom(from),
       isLineFree: (from, to) =>
+        staysOffStreet(from, to, world.isStreet) &&
         isLineFree(from, to, LINE_STEP, (x, z) => world.clearanceAt(x, z) > BODY_CLEARANCE - 0.05),
       canStandAt: (place, from) => this.#canStandAt(place, from),
       isSeen: ({ x, z }) => world.isSeen(x, z),
@@ -75,13 +77,17 @@ export class Surroundings {
     const player = this.#world.player();
     const { clearanceAt, vehicleDistance } = this.#world;
     this.#age = 0;
-    this.#field = new WalkField(player, (x, z) => {
-      const isBesidePlayer = Math.hypot(x - player.x, z - player.z) < PLAYER_CLEARANCE;
-      return (
-        clearanceAt(x, z) > (isBesidePlayer ? 0.1 : BODY_CLEARANCE) &&
-        vehicleDistance(x, z) > VEHICLE_CLEARANCE
-      );
-    });
+    this.#field = new WalkField(
+      player,
+      (x, z) => {
+        const isBesidePlayer = Math.hypot(x - player.x, z - player.z) < PLAYER_CLEARANCE;
+        return (
+          clearanceAt(x, z) > (isBesidePlayer ? 0.1 : BODY_CLEARANCE) &&
+          vehicleDistance(x, z) > VEHICLE_CLEARANCE
+        );
+      },
+      this.#world.isStreet,
+    );
     return this.#field;
   }
 }

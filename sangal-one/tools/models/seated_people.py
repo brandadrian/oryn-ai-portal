@@ -3,7 +3,7 @@
 The figures of build_people.py are bent into a seat, get fewer triangles and share one picture. Every figure is one
 mesh without a skeleton, because nobody sees them move behind the glass and one draw call then does for all.
 
-    python tools/models/seated_people.py [folder with the figures]
+    python tools/models/seated_people.py FOLDER    (figures of build_people.py with --plain)
 
 Origin: on the seat below the hips, looking to -z like the vehicles. Passengers have their hands in the lap,
 drivers reach for the wheel. The picture holds the first look of every figure in the upper half and the second one
@@ -20,16 +20,22 @@ import numpy as np
 from PIL import Image
 
 from pack import pack
+from people_kit import PAINTED, PARTS, colour
 
 FOLDER = Path(__file__).resolve().parents[2] / "public/assets/models/2027/people"
 SOURCE = Path(sys.argv[-1]) if Path(sys.argv[-1]).is_dir() else FOLDER
 TRIANGLES = 1800
 CELL = 512
 FIGURES = {
-    "man": ("navy", "olive"),
-    "man-older": ("grey", "brown"),
-    "woman": ("red", "cream"),
-    "woman-bob": ("green", "blue"),
+    # Picture of build_people.py and the colours of its parts for both halves of the sheet
+    "man": ("plain", dict(skin="#c99478", hair="#3a2a1f", top="#2c3e55", bottom="#4b5566", shoes="#2b2724"),
+            dict(skin="#9a6a4f", hair="#1d1713", top="#6d6f4c", bottom="#2f2e31", shoes="#5a4636")),
+    "man-older": ("jacket", dict(skin="#c7927a", hair="#a9a6a0", top="#6a6b6e", bottom="#3b3f47", shoes="#332b26"),
+                  dict(skin="#b98468", hair="#8d877e", top="#6b5544", bottom="#8a7c66", shoes="#3d3128")),
+    "woman": ("stripes", dict(skin="#d4a287", hair="#5b3a24", top="#8f3f35", bottom="#33405a", shoes="#d8d3ca"),
+              dict(skin="#a8745a", hair="#241a15", top="#d6ccb6", bottom="#5d5a52", shoes="#3a3130")),
+    "woman-bob": ("plain", dict(skin="#cf9c81", hair="#a5814f", top="#3f6b5b", bottom="#2d2c30", shoes="#4a3a30"),
+                  dict(skin="#ba8466", hair="#2d211a", top="#5b7f9c", bottom="#b3a58a", shoes="#ece8df")),
 }
 DRIVERS = ("man-older", "woman")
 # Angles about the axis through both shoulders, negative brings a limb to the front
@@ -45,10 +51,12 @@ def read(path):
     def values(index):
         accessor = gltf["accessors"][index]
         view = gltf["bufferViews"][accessor["bufferView"]]
-        kind = {5126: np.float32, 5121: np.uint8, 5123: np.uint16}[accessor["componentType"]]
+        kind = {5126: np.float32, 5120: np.int8, 5121: np.uint8, 5123: np.uint16}[accessor["componentType"]]
         wide = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}[accessor["type"]]
         start = view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
-        return np.frombuffer(binary, kind, accessor["count"] * wide, start).reshape(-1, wide)
+        row = view.get("byteStride", wide * np.dtype(kind).itemsize) // np.dtype(kind).itemsize
+        found = np.frombuffer(binary, kind, accessor["count"] * row, start).reshape(-1, row)[:, :wide]
+        return found / np.iinfo(kind).max if accessor.get("normalized") else found
 
     primitive = gltf["meshes"][0]["primitives"][0]
     attributes = {name: values(index) for name, index in primitive["attributes"].items()}
@@ -119,12 +127,31 @@ def build(name, column, label, pose):
     print(f"{label}: {len(obj.data.polygons)} triangles, {high:.2f} m above the seat")
 
 
+def coloured(name, look, colours):
+    """The picture with other colours, as the shader of the game does it (src/world/people/near-batch.ts)."""
+    def light(values):
+        return (np.asarray(values, float) / 255) ** 2.2
+
+    with Image.open(SOURCE / f"{name}-{look}.webp") as image:
+        painted = light(image.convert("RGB"))
+    with Image.open(SOURCE / f"{name}-{look}-parts.webp") as image:
+        parts = np.asarray(image.convert("RGB").resize(painted.shape[1::-1], Image.BILINEAR), float) / 255
+    tint, covered = np.zeros_like(painted), np.zeros(painted.shape[:2])
+    for part, place in PARTS.items():
+        share = np.prod([parts[..., i] if place[i] else 1 - parts[..., i] for i in range(3)], axis=0)
+        wanted = colours.get(part, colours["top"])
+        tint += share[..., None] * light(colour(wanted)) / light(colour(PAINTED[part]))
+        covered += share
+    tint += (1 - covered)[..., None]
+    return Image.fromarray((np.clip(painted * tint, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8))
+
+
 def picture():
     sheet = Image.new("RGB", (CELL * len(FIGURES), CELL * 2))
-    for column, (name, looks) in enumerate(FIGURES.items()):
-        for row, look in enumerate(looks):
-            with Image.open(SOURCE / f"{name}-{look}.webp") as image:
-                sheet.paste(image.convert("RGB").resize((CELL, CELL), Image.LANCZOS), (column * CELL, row * CELL))
+    for column, (name, (look, *halves)) in enumerate(FIGURES.items()):
+        for row, colours in enumerate(halves):
+            image = coloured(name, look, colours)
+            sheet.paste(image.resize((CELL, CELL), Image.LANCZOS), (column * CELL, row * CELL))
     sheet.save(FOLDER / "seated.webp", quality=86, method=6)
 
 

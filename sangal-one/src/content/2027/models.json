@@ -6,6 +6,10 @@
       "file": "assets/models/2027/people/man.glb"
     },
     {
+      "id": "man-slim",
+      "file": "assets/models/2027/people/man-slim.glb"
+    },
+    {
       "id": "man-older",
       "file": "assets/models/2027/people/man-older.glb"
     },
@@ -16,6 +20,14 @@
     {
       "id": "woman-bob",
       "file": "assets/models/2027/people/woman-bob.glb"
+    },
+    {
+      "id": "woman-skirt",
+      "file": "assets/models/2027/people/woman-skirt.glb"
+    },
+    {
+      "id": "woman-older",
+      "file": "assets/models/2027/people/woman-older.glb"
     },
     {
       "id": "saba",
@@ -125,44 +137,54 @@
   "looks": [
     { "id": "people-seated", "model": "people-seated", "picture": "assets/models/2027/people/seated.webp" },
     {
-      "id": "man-navy",
+      "id": "man-plain",
       "model": "man",
-      "picture": "assets/models/2027/people/man-navy.webp"
+      "picture": "assets/models/2027/people/man-plain.webp",
+      "parts": "assets/models/2027/people/man-plain-parts.webp"
     },
     {
-      "id": "man-olive",
-      "model": "man",
-      "picture": "assets/models/2027/people/man-olive.webp"
+      "id": "man-slim-jacket",
+      "model": "man-slim",
+      "picture": "assets/models/2027/people/man-slim-jacket.webp",
+      "parts": "assets/models/2027/people/man-slim-jacket-parts.webp"
     },
     {
-      "id": "man-older-grey",
+      "id": "man-older-jacket",
       "model": "man-older",
-      "picture": "assets/models/2027/people/man-older-grey.webp"
+      "picture": "assets/models/2027/people/man-older-jacket.webp",
+      "parts": "assets/models/2027/people/man-older-jacket-parts.webp",
+      "isGrey": true
     },
     {
-      "id": "man-older-brown",
-      "model": "man-older",
-      "picture": "assets/models/2027/people/man-older-brown.webp"
-    },
-    {
-      "id": "woman-red",
+      "id": "woman-stripes",
       "model": "woman",
-      "picture": "assets/models/2027/people/woman-red.webp"
+      "picture": "assets/models/2027/people/woman-stripes.webp",
+      "parts": "assets/models/2027/people/woman-stripes-parts.webp"
     },
     {
-      "id": "woman-cream",
-      "model": "woman",
-      "picture": "assets/models/2027/people/woman-cream.webp"
-    },
-    {
-      "id": "woman-bob-green",
+      "id": "woman-bob-plain",
       "model": "woman-bob",
-      "picture": "assets/models/2027/people/woman-bob-green.webp"
+      "picture": "assets/models/2027/people/woman-bob-plain.webp",
+      "parts": "assets/models/2027/people/woman-bob-plain-parts.webp"
     },
     {
-      "id": "woman-bob-blue",
+      "id": "woman-skirt-plain",
+      "model": "woman-skirt",
+      "picture": "assets/models/2027/people/woman-skirt-plain.webp",
+      "parts": "assets/models/2027/people/woman-skirt-plain-parts.webp"
+    },
+    {
+      "id": "woman-older-cardigan",
+      "model": "woman-older",
+      "picture": "assets/models/2027/people/woman-older-cardigan.webp",
+      "parts": "assets/models/2027/people/woman-older-cardigan-parts.webp",
+      "isGrey": true
+    },
+    {
+      "id": "woman-bob-jacket",
       "model": "woman-bob",
-      "picture": "assets/models/2027/people/woman-bob-blue.webp"
+      "picture": "assets/models/2027/people/woman-bob-jacket.webp",
+      "parts": "assets/models/2027/people/woman-bob-jacket-parts.webp"
     },
     {
       "id": "saba-player",
@@ -297,8 +319,14 @@
   ],
   "people": {
     "looks": {
-      "man": ["man-navy", "man-olive", "man-older-grey", "man-older-brown"],
-      "woman": ["woman-red", "woman-cream", "woman-bob-green", "woman-bob-blue"]
+      "man": ["man-plain", "man-slim-jacket", "man-older-jacket"],
+      "woman": [
+        "woman-stripes",
+        "woman-bob-plain",
+        "woman-skirt-plain",
+        "woman-older-cardigan",
+        "woman-bob-jacket"
+      ]
     }
   },
   "players": {

@@ -1,8 +1,8 @@
-"""Packs the shapes of vehicles and seated people (FR-089, point 5): about a sixth of the file, less memory.
+"""Packs the shapes of vehicles and people (FR-089, point 5): about a sixth of the file, less memory.
 
 Corners that are alike are stored once, normals as small whole numbers, and the result is compressed. The game unpacks it with the decoder that comes with three.js. Names, places and empties
 stay as they are. Lengths are kept to less than a millimetre.
-The scripts of the vehicles call `pack` after the export. Needs Node, which fetches gltfpack when first used.
+The scripts call `pack` after the export. Needs Node, which fetches gltfpack when first used.
 By hand, for files straight from Blender:  python3 tools/models/pack.py public/assets/models/2027/bus/post.glb
 """
 import subprocess

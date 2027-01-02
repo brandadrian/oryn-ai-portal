@@ -1,5 +1,5 @@
 // A near figure with a skeleton: bends the bones of a loaded model into a pose
-import { Mesh, Quaternion, Vector3, type Object3D } from 'three';
+import { Quaternion, SkinnedMesh, Vector3, type Object3D } from 'three';
 import type { LimbAngles, Pose } from '../../domain/people/gait';
 
 const SIDEWAYS = new Vector3(1, 0, 0);
@@ -51,7 +51,9 @@ export function restingJoint(model: Object3D, name: string): Joint {
 }
 
 export class ModelPerson {
+  /** Not part of the scene: NearBatch draws the body */
   readonly model: Object3D;
+  readonly body: SkinnedMesh;
   #joints: Record<string, Joint>;
 
   constructor(model: Object3D) {
@@ -60,11 +62,9 @@ export class ModelPerson {
     for (const side of ['l', 'r'])
       names.push(...['thigh', 'calf', 'foot', 'upperarm', 'lowerarm'].map((bone) => `${bone}_${side}`));
     this.#joints = Object.fromEntries(names.map((name) => [name, restingJoint(model, name)]));
-    model.traverse((object) => {
-      // The crowd batch leaves pieces with this mark alone
-      object.userData.own = true;
-      if (object instanceof Mesh) object.receiveShadow = true;
-    });
+    const body = model.getObjectByProperty('isSkinnedMesh', true);
+    if (!(body instanceof SkinnedMesh)) throw new Error('The model has no body with a skeleton');
+    this.body = body as SkinnedMesh;
   }
 
   pose({ left, right, twist, headTurn }: Pose): void {
@@ -72,6 +72,7 @@ export class ModelPerson {
     this.#side('r', right);
     this.#bend('spine_02', UPWARDS, twist);
     this.#bend('head', UPWARDS, headTurn);
+    this.model.updateMatrixWorld(true);
   }
 
   #side(side: 'l' | 'r', angles: LimbAngles): void {

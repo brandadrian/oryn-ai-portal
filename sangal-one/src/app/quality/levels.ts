@@ -138,7 +138,7 @@ export const LEVELS: Readonly<Record<LevelName, QualityLevel>> = {
     mirror: 14,
     picture: 2200,
     nearPeople: 0,
-    modelPicture: 1024,
+    modelPicture: 512,
     vehiclePicture: 512,
     lettering: 0.5,
     signs: 0.6,

@@ -27,6 +27,8 @@ export interface GameWorld {
   groundAt: (x: number, z: number) => number;
   /** Distance to the next wall, tree or other obstacle in metres. */
   clearanceAt: (x: number, z: number) => number;
+  /** Where cars, buses or trains drive */
+  isStreet: (x: number, z: number) => boolean;
   /** Distance to the next vehicle in metres. */
   vehicleDistance: (x: number, z: number) => number;
   isSeen: (x: number, z: number) => boolean;

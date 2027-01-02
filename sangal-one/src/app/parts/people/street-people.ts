@@ -53,6 +53,7 @@ const mixer: StreetWorld['mixer'] = {
 const createSurroundings = () => ({
   groundAt: (x: number, z: number) => game.ground(x, z),
   clearanceAt: (x: number, z: number) => parts.traffic.gapAt(x, z),
+  isStreet: parts.people.isOnCarriageway,
   isSeen: (x: number, z: number, radius: number) => parts.traffic.seen(x, z, radius),
   vehicles: () => parts.vehicles.fleet as readonly TrafficVehicle[],
   distanceToVehicle: rectDistance,

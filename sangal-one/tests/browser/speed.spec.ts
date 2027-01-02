@@ -14,7 +14,8 @@ const limits = {
   pc: { framesPerSecond: 50, drawCalls: 1800, triangles: 3_500_000 },
   phone: { framesPerSecond: 50, drawCalls: 1200, triangles: 1_800_000 },
 };
-const SETTLE_MS = 2500;
+/** Until the houses and streets around the place are built, this is about the speed afterwards */
+const SETTLE_MS = 6000;
 const MEASURE_MS = 3000;
 
 for (const { name, ...place } of places) {

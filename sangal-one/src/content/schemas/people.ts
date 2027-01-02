@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { pair, text } from './basics';
+import { text } from './basics';
 
 const place = z.object({ x: z.number(), z: z.number() });
 
@@ -34,12 +34,12 @@ export const people = z.object({
       /** Share of the people that stand in groups and that sit */
       standing: z.number().min(0).max(1),
       sitting: z.number().min(0).max(1),
+      /** Share of the people that look into a shop window */
+      looking: z.number().min(0).max(1).optional(),
       /** The standing people hold a glass, as in front of a bar */
       glass: z.boolean().optional(),
       /** Circles that stay empty, such as the way to a door */
       clear: z.array(place.extend({ radius: z.number().positive() })).optional(),
-      /** Outline of a painted road that is wider than the lanes of the buses and cars. Nobody stands or sits on it */
-      road: z.array(pair).min(3).optional(),
     }),
   ),
   /** The one slow walker near the abbey square. */

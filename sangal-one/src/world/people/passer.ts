@@ -20,12 +20,23 @@ const DARK = 0x242b3b;
 const SHOE_SOLE = 0xb6b5b2;
 
 type Triple = [number, number, number];
-/** Adds a scaled ball-like piece to a parent. Every piece has its own material so the crowd batch can read the colour. */
+/** One material for each colour. The crowd batch reads the colour from it, and hundreds of people share few. */
+const paints = new Map<number, MeshStandardMaterial>();
+
+function paintOf(color: number): MeshStandardMaterial {
+  const known = paints.get(color);
+  if (known) return known;
+  const paint = new MeshStandardMaterial({ map: null, color, side: DoubleSide });
+  paints.set(color, paint);
+  return paint;
+}
+
+/** Adds a scaled ball-like piece to a parent */
 type PieceMaker = (parent: Group, at: Triple, size: Triple, color: number, shape?: BufferGeometry) => Mesh;
 
 function pieceMaker(shapes: PasserShapes): PieceMaker {
   return (parent, at, size, color, shape = shapes.body) => {
-    const mesh = new Mesh(shape, new MeshStandardMaterial({ map: null, color, side: DoubleSide }));
+    const mesh = new Mesh(shape, paintOf(color));
     mesh.position.set(...at);
     parent.add(mesh);
     mesh.castShadow = false;

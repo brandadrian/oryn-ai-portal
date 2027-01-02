@@ -22,7 +22,7 @@
     "busOnlyLimit": 6,
     "major": ["primary", "secondary", "tertiary"],
     "fastRoads": ["trunk", "motorway", "motorway_link", "trunk_link"],
-    "paths": ["footway", "path", "pedestrian", "living_street"]
+    "paths": ["footway", "path", "pedestrian"]
   },
   "mix": {
     "small": ["klein", "gelenk", "van", "klein", "klein", "bus", "klein", "velo", "velo"],

@@ -1,0 +1,61 @@
+{
+  "source": "Moved without changes from the former script src/legacy/city/places/grabenhalle.js. Posters and the stickers of the logo are invented",
+  "houseId": "308388008",
+  "sign": { "text": "Grabenhalle", "color": "#17191b", "textColor": "#f4f1e8" },
+  "posters": [
+    { "ground": "#e6412f", "ink": "#ffffff", "word": "KONZERT" },
+    { "ground": "#f0c733", "ink": "#1b1b1b", "word": "DISCO" },
+    { "ground": "#1d1f24", "ink": "#7fe0c0", "word": "LESUNG" },
+    { "ground": "#3a6fb5", "ink": "#ffffff", "word": "FLOHMI" },
+    { "ground": "#f3efe4", "ink": "#c02a5a", "word": "BÜHNE" },
+    { "ground": "#3f8a5a", "ink": "#f7e9a6", "word": "TAUSCH" }
+  ],
+  "logo": {
+    "text": "gh",
+    "color": "#f4f1e8",
+    "ground": "#131416",
+    "stickers": ["#e7e2d4", "#d2453a", "#e8bf3c", "#4c93b8", "#5aa06c", "#c9c4b6"]
+  },
+  "greenRoofs": {
+    "height": 7.58,
+    "outlines": [
+      [
+        [-223.3, -305.9],
+        [-216.5, -299.9],
+        [-213, -304.8],
+        [-223.4, -311.6],
+        [-229.3, -310.3],
+        [-224.3, -305.2]
+      ],
+      [
+        [-202.5, -320.9],
+        [-200.2, -324.6],
+        [-202.4, -326.3],
+        [-206.3, -328.6],
+        [-210.3, -327.2]
+      ]
+    ]
+  },
+  "chainPosts": [
+    [-213.3, -300.6],
+    [-211.1, -304],
+    [-208.9, -307.4]
+  ],
+  "bicycles": {
+    "from": [-218.2, -298.3],
+    "row": [-4.4, -3],
+    "count": 7,
+    "colors": ["#29506b", "#8a2f2b", "#2f3436", "#4f7a5a"]
+  },
+  "bicycleObstacles": [
+    [-218.6, -298.6, 0.7],
+    [-220.4, -299.8, 0.7],
+    [-222.2, -301, 0.7]
+  ],
+  "collectionPoint": [
+    { "at": [-224.4, -292.6], "color": "#3c6b4b" },
+    { "at": [-223.1, -290.8], "color": "#8f9694" },
+    { "at": [-221.8, -289], "color": "#3c6b4b" }
+  ],
+  "parkingMeter": [-234.6, -295.5]
+}

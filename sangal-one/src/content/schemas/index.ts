@@ -3,7 +3,10 @@ import { buses } from './buses';
 import { campusPeople } from './campus-people';
 import { controls } from './controls';
 import { credits } from './credits';
+import { centre } from './centre';
 import { football } from './football';
+import { grabenhalle } from './grabenhalle';
+import { lounge } from './lounge';
 import { hotspots } from './hotspots';
 import { menus } from './menus';
 import { multergasse } from './multergasse';
@@ -32,7 +35,10 @@ export const schemas = {
   buses,
   controls,
   credits,
+  centre,
   football,
+  grabenhalle,
+  lounge,
   hotspots,
   menus,
   multergasse,

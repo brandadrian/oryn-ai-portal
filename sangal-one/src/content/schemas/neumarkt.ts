@@ -112,6 +112,8 @@ export const neumarkt = z.strictObject({
     }),
   ),
   hiddenHouses: z.array(text),
+  /** Texts on the things of the square */
+  labels: z.strictObject({ posterColumn: text, letterBox: text, parkingGarage: text, departures: text }),
 });
 
 export type NeumarktContent = z.infer<typeof neumarkt>;

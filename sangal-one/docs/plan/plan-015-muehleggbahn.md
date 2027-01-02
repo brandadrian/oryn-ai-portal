@@ -1,4 +1,4 @@
-# Plan 014: Ride the Mühleggbahn
+# Plan 015: Ride the Mühleggbahn
 
 Goal: [FR-109](../software-requirements-specification.md#proposed-fr-109). Facts and recordings: [muehleggbahn.md](../assets/sources/muehleggbahn.md).
 

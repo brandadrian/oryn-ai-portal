@@ -7,7 +7,8 @@
       content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
     />
     <title>SANGAL ONE • St. Gallen</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo/favicon.svg" />
+    <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" />
     <style>
       /* The loading screen needs nothing but this page, so that it is there at once */
       #loading {
@@ -41,21 +42,11 @@
         border-radius: 12px;
         background: #0c1a1ce6;
       }
-      #loading-logo:not(:empty) {
-        margin-bottom: 10px;
-      }
-      #loading-logo img {
-        max-width: 100%;
-        max-height: 160px;
-      }
-      #loading .title {
-        font:
-          italic 900 34px Arial,
-          sans-serif;
-        letter-spacing: -1.5px;
-      }
-      #loading .title i {
-        color: #cafa76;
+      #loading-logo svg {
+        display: block;
+        width: min(320px, 100%);
+        height: auto;
+        margin: 0 auto 6px;
       }
       #loading-name {
         display: block;
@@ -103,9 +94,8 @@
     <div id="loading">
       <div id="loading-picture"></div>
       <div class="box">
-        <!-- Place for the logo, it takes no room while it is empty -->
-        <div id="loading-logo"></div>
-        <div class="title">SANGAL <i>ONE</i></div>
+        <!-- The logo is written into the page by the build, it needs no other file -->
+        <div id="loading-logo">__LOGO__</div>
         <strong id="loading-name"></strong>
         <div role="progressbar" aria-label="Lädt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div id="loading-bar"></div>
@@ -132,10 +122,7 @@
         window.addEventListener('error', offerReload, true);
       }
     </script>
-    <header>
-      <b>SANGAL <i>ONE</i></b
-      ><small>ST. GALLEN　/　SOMMER</small>
-    </header>
+    <header><img src="/assets/logo/logo.svg" alt="SANGAL ONE" /><small>ST. GALLEN　/　SOMMER</small></header>
     <aside>
       <small id="count"></small>
       <div id="msg"></div>

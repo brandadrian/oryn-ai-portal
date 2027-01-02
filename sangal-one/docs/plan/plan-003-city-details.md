@@ -196,10 +196,6 @@ Confirmed by Adrian on 2 January 2027 ([FR-095](../software-requirements-specifi
 | [FR-095](../software-requirements-specification.md#proposed-fr-095) 6, 7 | **9B** Compression and cache rules in `nginx.conf` and `docker-compose.yml`, find out why the live server sends none. Publishing only with Adrian's yes | Sonnet: small, checked on the live address | – | In progress |
 | [FR-095](../software-requirements-specification.md#proposed-fr-095) 1, 2 | **9C** Loading screen in `index.html`, progress of the start in `src/main.js` | Sonnet: small and clear | Sayings | In progress |
 | [FR-095](../software-requirements-specification.md#proposed-fr-095) 8, 9 | **9D** Near surroundings first, walkable places and textures later or in a worker | Opus: order of the start, performance | – | In progress |
-| [FR-095](../software-requirements-specification.md#proposed-fr-095) 5 | **9A** Pictures as WebP, `public/assets/images/` and `src/app/parts/core/assets.ts` | Sonnet: clear and checkable | – | Planned |
-| [FR-095](../software-requirements-specification.md#proposed-fr-095) 6, 7 | **9B** Compression and cache rules in `nginx.conf` and `docker-compose.yml`, find out why the live server sends none. Publishing only with Adrian's yes | Sonnet: small, checked on the live address | – | Planned |
-| [FR-095](../software-requirements-specification.md#proposed-fr-095) 1, 2 | **9C** Loading screen in `index.html`, progress of the start in `src/main.js` | Sonnet: small and clear | Sayings | Planned |
-| [FR-095](../software-requirements-specification.md#proposed-fr-095) 8, 9 | **9D** Near surroundings first, walkable places and textures later or in a worker | Opus: order of the start, performance | – | Planned |
 
 **Done when** the test below has a result on the preview.
 

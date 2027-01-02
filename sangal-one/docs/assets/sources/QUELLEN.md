@@ -21,6 +21,12 @@ The facades are built from geometry in `src/world/building-kit/` and use no phot
 | `assets/images/generated/produce.webp` | AI-generated, approximation of models from the old town | – | own material |
 | `assets/images/generated/faces.webp` | AI-generated, approximation of models from the old town | – | own material |
 
+## Logo
+| File | Source | Author | Licence |
+|---|---|---|---|
+| `assets/logo/` (logo, favicon, app icon), `docs/assets/images/logo.svg` | Self-drawn ([FR-114](../../software-requirements-specification.md#proposed-fr-114)) | – | own material |
+| Lettering in the logos, as paths | Font [Archivo](https://github.com/Omnibus-Type/Archivo) | Omnibus-Type | SIL Open Font License 1.1 |
+
 ## Data and libraries
 | What | Source | Licence |
 |---|---|---|

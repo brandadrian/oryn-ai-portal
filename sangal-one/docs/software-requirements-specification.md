@@ -170,6 +170,8 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 
 | <a id="fr-108"></a>FR-108 | Murmur, Drei Weieren and organ | Where people stand, a quiet murmur is heard. At Drei Weieren there are music from loudspeakers, splashing and far laughter. Near St. Laurenzen an organ is heard. Checks: [detail](#proposed-fr-108). | Could | S-01 | UC-01 |
 
+| <a id="fr-114"></a>FR-114 | Logo of the game | The game has its own logo: on the start screen, on the loading screens, as browser and app icon and in the README. Checks: [detail](#proposed-fr-114). | Could | S-01 | UC-01 |
+
 ## Non Functional Requirements
 
 | ID | Name | Description | Weight | Stakeholder |
@@ -1011,7 +1013,7 @@ Licences read on 2 January 2027 from the Freesound pages. Nobody has listened to
 
 ### <a id="proposed-fr-109"></a>FR-109 Ride the Mühleggbahn
 
-Status: **Confirmed** by Adrian on 2 January 2027. The sample, the ride up, is being built in [plan-014](plan/plan-014-muehleggbahn.md). 2027 only.
+Status: **Confirmed** by Adrian on 2 January 2027. The sample, the ride up, is being built in [plan-015](plan/plan-015-muehleggbahn.md). 2027 only.
 
 Why: Adrian asked on 2 January 2027 to be able to ride the funicular, with a kiosk at the top in St. Georgen.
 
@@ -1031,6 +1033,19 @@ There already: the valley station with a short stretch of track, a car and the t
 | 10 | Works on PC and phone. Frame rate and memory stay within [NFR-001](#nfr-001) and [NFR-002](#nfr-002). 1910 is unchanged ([NFR-013](#nfr-013)). | `tools/test.sh speed`, `memory`, `years` |
 
 Sample first: the ride from the valley station up with the cabin and the tunnel. The way back and the kiosk follow after Adrian has confirmed the look.
+
+### <a id="proposed-fr-114"></a>FR-114 Logo of the game
+
+Status: **Confirmed** by Adrian on 2 January 2027: draft A, two towers, in the dark version. Implementation and tests: [plan-014](plan/plan-014-logo.md).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The logo is a mark and the lettering «SANGAL ONE». It keeps the look of today: dark blue-green, white italic, «ONE» in light yellow-green. | Adrian compares |
+| 2 | It is self-drawn as SVG, the lettering as paths from a font with a free licence, both listed in the sources ([NFR-005](#nfr-005)). It uses no coat of arms and no logo of the city, the canton, a club or a company. | Review |
+| 3 | The logo is seen on the start screen, on the loading screen ([FR-092](#proposed-fr-092), [FR-095](#proposed-fr-095)) and at the top left in the game. | Browser test on PC and phone |
+| 4 | The mark alone is the browser icon and the icon on the home screen of a phone. It can be told apart at 16 px. | Open the game, save it to the home screen |
+| 5 | The README of the game shows the logo, readable on light and dark ground. | Look at GitHub in both themes |
+| 6 | The logo appears without a wait and without a further font, all files together are at most 20 KB, apart from the PNG app icon. | Size check |
 
 ## Assumptions and open issues
 

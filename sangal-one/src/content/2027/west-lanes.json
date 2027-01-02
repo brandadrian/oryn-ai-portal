@@ -1,0 +1,1603 @@
+{
+  "source": "Moved from the former script src/legacy/city/old-town/houses-west.js, addresses from its comments",
+  "houses": {
+    "1066": {
+      "address": "Oberer Graben, Anbau mit dem Blumenmarkt, graben.js",
+      "color": "#d6cdb9",
+      "hasShop": false
+    },
+    "1285": {
+      "address": "Oberer Graben 3, Geschäftshaus Union, graben.js",
+      "color": "#d9d0bb",
+      "hasShop": false
+    },
+    "117856053": {
+      "address": "Oberer Graben 12 bis 16, Bürohaus am Pärkli, graben.js",
+      "color": "#e3e1da",
+      "hasShop": false
+    },
+    "117856059": {
+      "address": "Oberer Graben 2, Seegerhaus und Häuserzeile an der Bahnhofstrasse, Fassaden in graben.js",
+      "color": "#f1eee6",
+      "hasShop": false
+    },
+    "117856083": {
+      "address": "Oberer Graben 4, 6, graben.js",
+      "color": "#f0ede5",
+      "hasShop": false
+    },
+    "117856200": {
+      "address": "Bahnhofstrasse 2, Ecke Graben",
+      "color": "#e8ebec",
+      "stone": "#a9b0b3",
+      "axis": 2.9,
+      "windowWidth": 1.25,
+      "group": 1,
+      "floors": 5,
+      "shops": ["Golfyr", "Altin Gold", "Najib Coiffeur & Barber", "Goldhaus"],
+      "signColor": "#7d9098",
+      "face": [-241.3, -176.4]
+    },
+    "131849436": {
+      "address": "Gallusstrasse 18 Buchhandlung zur Rose",
+      "color": "#f1efe8",
+      "stone": "#9b9c96",
+      "shutter": "#23483c",
+      "axis": 2.9,
+      "group": 2,
+      "hasShop": false,
+      "dormers": 3,
+      "oriel": {
+        "at": 0.2,
+        "width": 1.9,
+        "floors": 1,
+        "windows": 2,
+        "body": "#9fa39f",
+        "trim": "#a9ada9",
+        "panel": ["feld", "#9fa39f", "#8a8e8a"],
+        "roof": "bell",
+        "roofColor": "#3f4446"
+      }
+    },
+    "131849437": {
+      "address": "Gallusstrasse 16 zum Engelskopf",
+      "color": "#f3f1ea",
+      "stone": "#93938b",
+      "shutter": "#77776f",
+      "sash": "#9a2b2b",
+      "axis": 2.45,
+      "hasHoods": true,
+      "hasBands": true,
+      "hasShop": false
+    },
+    "131849438": {
+      "address": "Bankgasse 7 mit Eckturm",
+      "kind": "timber",
+      "beam": "#4d555a",
+      "color": "#f3f2ee",
+      "stone": "#6c7478",
+      "sash": "#5d4a44",
+      "axis": 2,
+      "hasShop": false
+    },
+    "131849441": {
+      "address": "Bankgasse 1 Bank",
+      "kind": "city",
+      "color": "#e2dfd5",
+      "stone": "#b3ae9f",
+      "axis": 3,
+      "hasShop": false,
+      "arches": [3, "#a8a394"],
+      "face": [-94.2, 92.3]
+    },
+    "131849442": {
+      "address": "Bankgasse 9 Treppengiebel",
+      "color": "#f4f2ec",
+      "stone": "#a9a89f",
+      "sash": "#a59d84",
+      "axis": 2.5,
+      "windowWidth": 1.35,
+      "hasShop": false,
+      "arches": [4, "#a3a39c"],
+      "face": [-91.8, 146.2]
+    },
+    "131849443": {
+      "address": "Gallusstrasse 20, Anbau der Chocolaterie",
+      "color": "#e4e0d4",
+      "stone": "#a9a79e",
+      "axis": 2.6,
+      "hasShop": false
+    },
+    "242696292": {
+      "address": "Oberer Graben 31",
+      "color": "#cb7a5c",
+      "stone": "#d9cdb8",
+      "shutter": "#3f5b49",
+      "axis": 2.4,
+      "shops": [""],
+      "signColor": "#5a3a2f",
+      "face": [-176.5, 170]
+    },
+    "242696293": {
+      "address": "Bankgasse 2, 4",
+      "kind": "city",
+      "color": "#b9b7ac",
+      "stone": "#a09e93",
+      "axis": 2.1,
+      "hasHoods": true,
+      "shops": ["Dolce Lucia", "Batt’s"],
+      "signColor": "#4a4d4a",
+      "awning": "#e9e6dc",
+      "face": [-128.5, 110.5],
+      "oriel": {
+        "at": 0.1,
+        "width": 2.4,
+        "floors": 3,
+        "windows": 2,
+        "body": "#a9a79c",
+        "trim": "#b3b1a6",
+        "panel": ["feld", "#a9a79c", "#959388"],
+        "roof": "balcony"
+      }
+    },
+    "242696294": {
+      "address": "Gallusstrasse 26",
+      "color": "#e9eadc",
+      "stone": "#a6a89c",
+      "shutter": "#2b4a3a",
+      "axis": 2.3,
+      "windowWidth": 0.95,
+      "shops": ["Gloria Star"],
+      "signColor": "#e9eadc",
+      "signText": "#5a5c50",
+      "awning": "#2e8f7a",
+      "face": [-85.6, 195]
+    },
+    "242696297": {
+      "address": "Webergasse 10",
+      "color": "#cdc2aa",
+      "stone": "#d9d3c4",
+      "axis": 2.3,
+      "shops": ["Hair & Art"],
+      "signColor": "#8a9a90"
+    },
+    "242696298": {
+      "address": "Bankgasse 6",
+      "color": "#f0eee6",
+      "stone": "#7b6a58",
+      "sash": "#7a5a42",
+      "axis": 2,
+      "shops": ["Genuss Manufaktur Neubad"],
+      "signColor": "#3b3f3c",
+      "lamp": -0.4
+    },
+    "242696299": {
+      "address": "Webergasse 24",
+      "color": "#f0e5c4",
+      "stone": "#b9b19c",
+      "shutter": "#e3a51c",
+      "axis": 2.3,
+      "hasShop": false
+    },
+    "242696300": {
+      "address": "Webergasse 12",
+      "color": "#c9c3ae",
+      "stone": "#b3ad98",
+      "axis": 2.3,
+      "shops": ["hifistudio inauen"],
+      "signColor": "#26323d",
+      "oriel": {
+        "at": 0,
+        "width": 2.1,
+        "floors": 2,
+        "windows": 2,
+        "body": "#b9b39e",
+        "trim": "#c4beaa",
+        "panel": ["feld", "#b9b39e", "#a59f8a"],
+        "roof": "hip",
+        "roofColor": "#4a5054"
+      }
+    },
+    "242696302": {
+      "address": "Webergasse 16",
+      "color": "#a9c6d4",
+      "stone": "#c9d6da",
+      "axis": 2,
+      "shops": ["PinChu"],
+      "signColor": "#5a2a3a"
+    },
+    "242696304": {
+      "address": "Webergasse 15 zu den vier Winden",
+      "kind": "timber",
+      "beam": "#96302c",
+      "color": "#f2eee6",
+      "stone": "#9c3a34",
+      "axis": 2.05,
+      "shops": ["Musikhaus Kubli"],
+      "signColor": "#8f8f8a",
+      "face": [-138, 167.7],
+      "oriel": {
+        "at": 0.14,
+        "width": 2.4,
+        "floors": 1,
+        "windows": 2,
+        "depth": 1.05,
+        "body": "#5a4036",
+        "trim": "#664a3e",
+        "accent": "#b0956a",
+        "panel": ["schrift", "#d9cdb2", "#5a3a32"],
+        "roof": "hip",
+        "roofColor": "#3c3833",
+        "console": "#4c342b",
+        "sash": "#8fa39a"
+      }
+    },
+    "242696305": {
+      "address": "Webergasse 7, 9",
+      "kind": "city",
+      "color": "#c2aa80",
+      "stone": "#ac9468",
+      "axis": 2.3,
+      "group": 2,
+      "shops": ["Glen Fahrn"],
+      "signColor": "#3a2f24",
+      "arches": [3, "#b29a70"]
+    },
+    "242696306": {
+      "address": "Webergasse 26 zum Strauss, Giebelseiten",
+      "kind": "timber",
+      "beam": "#8d9188",
+      "color": "#f4f2ec",
+      "stone": "#8c8f88",
+      "axis": 2.4,
+      "hasShop": false,
+      "face": [0, 0]
+    },
+    "242696308": {
+      "address": "Gallusstrasse 34 zur Jägerei",
+      "color": "#f4f2ec",
+      "stone": "#8a8d86",
+      "sash": "#8c2f33",
+      "axis": 2.6,
+      "hasShop": false,
+      "face": [-94.4, 243.5],
+      "arches": [2, "#8f928b"]
+    },
+    "242696312": {
+      "address": "Gallusstrasse 24 am Gallusplatz",
+      "color": "#bb5c52",
+      "stone": "#9c8f80",
+      "sash": "#e9e2d2",
+      "axis": 2.5,
+      "hasShop": false,
+      "dormers": 2,
+      "face": [-91.8, 176]
+    },
+    "242696315": {
+      "address": "Gallusstrasse 22 zum Greif",
+      "color": "#f4f2ec",
+      "stone": "#7c7f78",
+      "sash": "#4b5b66",
+      "axis": 2.9,
+      "group": 2,
+      "hasShop": false,
+      "face": [-97, 159.2],
+      "lamp": -0.47,
+      "oriel": {
+        "at": -0.12,
+        "width": 2.4,
+        "floors": 1,
+        "windows": 3,
+        "depth": 1,
+        "body": "#4b2c1c",
+        "trim": "#5a3622",
+        "accent": "#7a4e2c",
+        "panel": ["schnitzwerk", "#4f2e18", "#a8792f"],
+        "roof": "bell",
+        "roofColor": "#545c68",
+        "console": "#3c2416",
+        "sash": "#6a4630"
+      }
+    },
+    "242696316": {
+      "address": "Bankgasse 12, 14",
+      "color": "#cfcbbd",
+      "stone": "#b5b1a4",
+      "axis": 2.3,
+      "windowWidth": 1.3,
+      "shops": ["Buchcafé Benedikt", "Artisans"],
+      "signColor": "#3a3836",
+      "face": [-111.5, 135.8]
+    },
+    "242696318": {
+      "address": "Webergasse 14",
+      "color": "#d9953f",
+      "stone": "#e6ddcb",
+      "axis": 2.3,
+      "shops": ["OSKA"],
+      "signColor": "#3a3a3a"
+    },
+    "242696319": {
+      "address": "Oberer Graben 27",
+      "color": "#efeee8",
+      "stone": "#b0aea4",
+      "shutter": "#3b4a42",
+      "axis": 2.5,
+      "shops": ["Stars and Stripes"],
+      "signColor": "#2f3f5a",
+      "face": [-181, 158.5]
+    },
+    "242696320": {
+      "address": "Multergasse 47 at the Multertor",
+      "color": "#b8ab92",
+      "stone": "#a4977f",
+      "sash": "#3c4a44",
+      "axis": 2.9,
+      "group": 2,
+      "windowHeight": 1.9,
+      "hasBands": true,
+      "hasShop": false,
+      "face": [-197.8, 103.8]
+    },
+    "242696322": {
+      "address": "Webergasse 23 Schwanen",
+      "color": "#f4f2ec",
+      "stone": "#b3afa5",
+      "shutter": "#722738",
+      "axis": 2.2,
+      "windowWidth": 0.9,
+      "shops": ["Gasthof Schwanen"],
+      "signColor": "#efece4",
+      "signText": "#722738"
+    },
+    "242696325": {
+      "address": "Webergasse 22",
+      "color": "#b7bcc0",
+      "stone": "#d6d9db",
+      "axis": 3,
+      "group": 2,
+      "shops": ["Stadtbistro"],
+      "signColor": "#5a2030",
+      "face": [-135, 187]
+    },
+    "242791353": {
+      "address": "Webergasse 21",
+      "color": "#a3a096",
+      "stone": "#8b887e",
+      "axis": 3,
+      "windowWidth": 1.6,
+      "shops": ["CAPA Salon"],
+      "signColor": "#33363a",
+      "face": [-124.7, 189]
+    },
+    "242791354": {
+      "address": "Gallusstrasse 30 graues Fachwerk",
+      "kind": "timber",
+      "beam": "#938d7e",
+      "color": "#efece2",
+      "stone": "#a8a293",
+      "axis": 2.1,
+      "hasShop": false,
+      "oriel": {
+        "at": 0.16,
+        "width": 2.2,
+        "floors": 1,
+        "windows": 2,
+        "body": "#5f2e20",
+        "trim": "#6d3726",
+        "panel": ["schnitzwerk", "#5a2a1c", "#7d4430"],
+        "roof": "hip",
+        "roofColor": "#4a5054",
+        "console": "#4f2619"
+      }
+    },
+    "242791355": {
+      "address": "Gallusstrasse 32 zur Wahrheit",
+      "color": "#f4f2ec",
+      "stone": "#8c8f86",
+      "sash": "#c79a4e",
+      "axis": 2.5,
+      "hasShop": false,
+      "face": [-102, 232.8],
+      "lamp": -0.47,
+      "oriel": {
+        "at": 0.2,
+        "width": 2.3,
+        "floors": 1,
+        "windows": 3,
+        "body": "#8c8c78",
+        "trim": "#98987f",
+        "accent": "#c9c2a0",
+        "panel": ["feld", "#8c8c78", "#d9d3b8"],
+        "roof": "bell",
+        "roofColor": "#6c7466",
+        "sash": "#c79a4e"
+      }
+    },
+    "242791356": {
+      "address": "Webergasse 19",
+      "color": "#bcd2d4",
+      "stone": "#d6dede",
+      "axis": 2,
+      "shops": ["Kündig", "univo"],
+      "signColor": "#6b7476",
+      "face": [-131, 179],
+      "oriel": {
+        "at": 0.05,
+        "width": 2.3,
+        "floors": 2,
+        "windows": 3,
+        "body": "#6d4d44",
+        "trim": "#7c5a4e",
+        "accent": "#c9b48c",
+        "panel": ["feld", "#7c5a4e", "#d3c29c"],
+        "roof": "hip",
+        "roofColor": "#5b5048",
+        "console": "#6d4d44",
+        "sash": "#e9e2d2"
+      }
+    },
+    "309651706": {
+      "address": "Gallusstrasse, Auf dem Damm 17",
+      "color": "#f1f0ec",
+      "stone": "#b0aea8",
+      "shutter": "#85828c",
+      "axis": 2.4,
+      "shops": ["Klosterdrogerie", "Naturland"],
+      "signColor": "#f1f0ec",
+      "signText": "#3a9a4a",
+      "face": [-49.5, 238.2]
+    },
+    "309651708": {
+      "address": "Gallusstrasse 29 rotes Fachwerk",
+      "kind": "timber",
+      "beam": "#a63a2e",
+      "color": "#f4efe4",
+      "stone": "#a63a2e",
+      "axis": 2.1,
+      "hasShop": false,
+      "face": [-74.6, 242.8]
+    },
+    "310025501": {
+      "address": "Schmiedgasse 21, hoher Erker an der Rosengasse",
+      "color": "#f0ede4",
+      "stone": "#9a958a",
+      "sash": "#a8323a",
+      "axis": 2.6,
+      "hasShop": false,
+      "oriel": {
+        "at": -0.12,
+        "width": 2,
+        "floors": 3,
+        "windows": 2,
+        "depth": 0.7,
+        "body": "#a59c8d",
+        "trim": "#ada495",
+        "accent": "#e9e4d8",
+        "panel": ["feld", "#a59c8d", "#e3ddd0"],
+        "roof": "hip",
+        "roofColor": "#4a5054",
+        "sash": "#a8323a"
+      }
+    },
+    "311107313": {
+      "address": "Hinterlauben 4",
+      "color": "#d9d2c2",
+      "stone": "#a39c8c",
+      "axis": 2.2,
+      "shops": ["Papagei"],
+      "signColor": "#3d4a41"
+    },
+    "311107315": {
+      "address": "Hinterlauben 10 zum Tiefen Keller",
+      "color": "#e3d8bf",
+      "stone": "#a79c84",
+      "sash": "#8c2f33",
+      "shutter": "#85805f",
+      "axis": 3.2,
+      "group": 2,
+      "dormers": 1,
+      "dormerColor": "#b9ad92",
+      "shops": ["Eigenart"],
+      "signColor": "#8c8370",
+      "face": [-111.5, -27.5],
+      "oriel": {
+        "at": -0.33,
+        "width": 2.7,
+        "floors": 2,
+        "windows": 4,
+        "body": "#aea187",
+        "trim": "#b8ab91",
+        "accent": "#c6b99e",
+        "panel": ["ranken", "#b0a389", "#8f8369"],
+        "roof": "hip",
+        "roofColor": "#4f4a42",
+        "console": "#9a8e76",
+        "sash": "#8c2f33"
+      }
+    },
+    "311107318": {
+      "address": "Schmiedgasse 34 Gemperli",
+      "color": "#e3aea6",
+      "stone": "#d6d0c6",
+      "axis": 2.5,
+      "shops": ["Gemperli"],
+      "signColor": "#e3aea6",
+      "signText": "#b3202c",
+      "face": [-157.2, 101.2],
+      "awning": "#e9e4da"
+    },
+    "311107319": {
+      "address": "Multergasse 43",
+      "kind": "city",
+      "color": "#b9b0a1",
+      "stone": "#a0978a",
+      "axis": 1.9,
+      "group": 2,
+      "hasShop": false
+    },
+    "311107321": {
+      "address": "Hinterlauben 6",
+      "color": "#eae2d4",
+      "stone": "#9b9384",
+      "sash": "#8c2f33",
+      "axis": 2.6,
+      "group": 2,
+      "dormers": 4,
+      "hasShop": false,
+      "arches": [4, "#a39b8b"],
+      "face": [-87, -41],
+      "oriel": {
+        "at": -0.02,
+        "width": 1.5,
+        "floors": 1,
+        "windows": 1,
+        "body": "#aaa08d",
+        "trim": "#b4aa97",
+        "accent": "#c2b8a4",
+        "panel": ["ranken", "#a39986", "#8a806e"],
+        "roof": "bell",
+        "roofColor": "#a59b88",
+        "console": "#a39986",
+        "sash": "#8c2f33"
+      }
+    },
+    "311107329": {
+      "address": "Hinterlauben 12 mit zwei runden Ecktürmen",
+      "color": "#e6dfd0",
+      "stone": "#9f998a",
+      "shutter": "#394641",
+      "axis": 2.5,
+      "group": 2,
+      "hasShop": false,
+      "face": [-132.9, -24.2],
+      "oriel": {
+        "at": 0.06,
+        "width": 1.7,
+        "floors": 2,
+        "windows": 2,
+        "depth": 0.7,
+        "body": "#e0d9ca",
+        "trim": "#aaa494",
+        "panel": ["feld", "#e0d9ca", "#cfc8b8"],
+        "roof": "hip",
+        "roofColor": "#7d8a80"
+      }
+    },
+    "311107334": {
+      "address": "Hinterlauben 8 zum Goldenen Apfel",
+      "color": "#e3c6ac",
+      "stone": "#aba392",
+      "axis": 2.35,
+      "dormers": 5,
+      "hasHoods": true,
+      "hasShop": false,
+      "arches": [5, "#a9a191"],
+      "face": [-100, -34],
+      "lamp": 0.46
+    },
+    "315435927": {
+      "address": "Webergasse 8 zur grünen Tür",
+      "color": "#e3cbc4",
+      "stone": "#b4b7b0",
+      "sash": "#3b4440",
+      "axis": 2.75,
+      "hasBands": true,
+      "dormers": 4,
+      "hasShop": false,
+      "arches": [6, "#b7b9b2"],
+      "face": [-170, 131]
+    },
+    "396666839": {
+      "address": "Gallusstrasse 14 Stadthaus",
+      "color": "#f7f5f0",
+      "stone": "#77818b",
+      "sash": "#7d2226",
+      "axis": 3.1,
+      "hasShop": false,
+      "hasHoods": true
+    },
+    "396666840": {
+      "address": "Schmiedgasse 19, Ecke Rosengasse",
+      "color": "#e9e2c9",
+      "stone": "#a9a697",
+      "shutter": "#2c5245",
+      "axis": 2.7,
+      "shops": ["Amici Café & Bar", "hermo", "’S Fachl"],
+      "signColor": "#8f8d82",
+      "face": [-90.6, 67.3]
+    },
+    "396666842": {
+      "address": "Schmiedgasse 15 zum Pelikan",
+      "color": "#f1ece0",
+      "stone": "#8d959b",
+      "sash": "#c98f45",
+      "axis": 3.2,
+      "group": 2,
+      "shops": ["formidable", "Café Pelikan"],
+      "signColor": "#5a6268",
+      "signText": "#e6b85a",
+      "hasBands": true,
+      "lamp": 0.47,
+      "oriel": {
+        "at": -0.02,
+        "width": 2.9,
+        "floors": 2,
+        "windows": 4,
+        "depth": 1.1,
+        "body": "#6f7a82",
+        "trim": "#7f8a91",
+        "accent": "#98a2a8",
+        "panel": ["pelikan", "#66717a", "#9aa5ac"],
+        "roof": "hip",
+        "roofColor": "#39443f",
+        "console": "#6a757d",
+        "sash": "#c98f45"
+      }
+    },
+    "396666843": {
+      "address": "Schmiedgasse 13",
+      "color": "#e6e2d6",
+      "stone": "#9aa3a5",
+      "shutter": "#8796a0",
+      "axis": 2.9,
+      "shops": ["Hanami Nails"],
+      "signColor": "#4c565b"
+    },
+    "396666844": {
+      "address": "Schmiedgasse 11",
+      "color": "#f0eee8",
+      "stone": "#b5b4ad",
+      "axis": 2.3,
+      "shops": ["Alpeglöggli"],
+      "signColor": "#25603f",
+      "lamp": -0.44
+    },
+    "396666845": {
+      "address": "Schmiedgasse 9",
+      "kind": "timber",
+      "beam": "#8c2c27",
+      "color": "#efeae0",
+      "stone": "#9a3a32",
+      "axis": 2.1,
+      "shops": ["La Folie", "Exodus Gallery"],
+      "signColor": "#7b2b27"
+    },
+    "396666846": {
+      "address": "Gallusstrasse 10",
+      "color": "#d6c183",
+      "stone": "#b5a676",
+      "shutter": "#2f4436",
+      "axis": 2.5,
+      "shops": ["Atelier"],
+      "signColor": "#1f2123",
+      "face": [-41.6, 54.5]
+    },
+    "396666848": {
+      "address": "Gallusstrasse 4 Wirtschaft zur alten Post",
+      "kind": "timber",
+      "beam": "#8a2623",
+      "color": "#f3efe5",
+      "stone": "#9a3a33",
+      "axis": 2.3,
+      "group": 2,
+      "hasShop": false
+    },
+    "396666849": {
+      "address": "Schmiedgasse 5",
+      "kind": "timber",
+      "beam": "#8c2c27",
+      "color": "#efeae0",
+      "stone": "#a8473c",
+      "axis": 1.6,
+      "shops": ["Werkstatt"],
+      "signColor": "#6a2a26"
+    },
+    "396666855": {
+      "address": "Schmiedgasse 1, Erker an der Ecke",
+      "color": "#d9cfb2",
+      "stone": "#8a2f2a",
+      "sash": "#f2ecdc",
+      "axis": 2.3,
+      "shops": ["Restaurant La Follia"],
+      "signColor": "#4a4642",
+      "face": [-33, 16],
+      "lamp": -0.34,
+      "oriel": {
+        "at": -0.42,
+        "width": 2.1,
+        "floors": 1,
+        "windows": 2,
+        "body": "#e3d7b4",
+        "trim": "#9a2f2a",
+        "accent": "#2f6a4c",
+        "panel": ["ranken", "#e3d7b4", "#2f6a4c"],
+        "roof": "hip",
+        "roofColor": "#4a5054",
+        "console": "#2f6a4c"
+      }
+    },
+    "396666864": {
+      "address": "Schmiedgasse 30 Goldener Leuen",
+      "kind": "timber",
+      "beam": "#8f2a2b",
+      "color": "#f6f2e9",
+      "stone": "#c4beb0",
+      "axis": 2.3,
+      "shops": ["National zum goldenen Leuen"],
+      "signColor": "#dcd8cc",
+      "signText": "#2f4a3f",
+      "face": [-131.5, 86.3],
+      "lamp": -0.45
+    },
+    "396666866": {
+      "address": "Schmiedgasse 32",
+      "color": "#eeece4",
+      "stone": "#a5a299",
+      "shutter": "#31493f",
+      "axis": 2.6,
+      "shops": [""],
+      "signColor": "#4b504c"
+    },
+    "396666870": {
+      "address": "Multergasse 35, grauer Stein mit gelbem Backstein",
+      "kind": "city",
+      "color": "#bdbbb2",
+      "stone": "#a8a69d",
+      "axis": 2,
+      "hasHoods": true,
+      "windowHeight": 1.9,
+      "hasShop": false,
+      "face": [-151.5, 61.8]
+    },
+    "404569177": {
+      "address": "Multergasse 24, window bands",
+      "kind": "plain",
+      "color": "#ecebe5",
+      "stone": "#3f4549",
+      "sash": "#555c60",
+      "axis": 4.6,
+      "group": 4,
+      "windowWidth": 1.1,
+      "windowHeight": 1.7,
+      "hasShop": false,
+      "face": [-133.5, 33.2]
+    },
+    "404569178": {
+      "address": "Multergasse 1, zur Laterne",
+      "kind": "city",
+      "color": "#d6b88e",
+      "stone": "#c4a477",
+      "axis": 1.9,
+      "group": 2,
+      "dormers": 4,
+      "dormerColor": "#7c4a38",
+      "hasShop": false,
+      "face": [-56.8, -24.2]
+    },
+    "404569179": {
+      "address": "Multergasse 11 to 15",
+      "kind": "city",
+      "color": "#cac4b6",
+      "stone": "#b7b0a0",
+      "axis": 2.05,
+      "windowHeight": 2.1,
+      "hasShop": false,
+      "face": [-96.8, 14.2]
+    },
+    "404569180": {
+      "address": "Multergasse 2",
+      "color": "#8e9196",
+      "stone": "#e4e4e0",
+      "axis": 2,
+      "hasShop": false
+    },
+    "404569182": {
+      "address": "Multergasse 6",
+      "color": "#8fb295",
+      "stone": "#c99c5a",
+      "axis": 2.1,
+      "hasShop": false,
+      "face": [-76.6, -15.3],
+      "oriel": {
+        "at": 0.24,
+        "width": 2,
+        "floors": 1,
+        "windows": 2,
+        "body": "#a98148",
+        "trim": "#b58d52",
+        "accent": "#6f4a24",
+        "panel": ["feld", "#b08a50", "#d8bd84"],
+        "roof": "hip",
+        "roofColor": "#4f4638",
+        "console": "#8a4a22"
+      }
+    },
+    "404569185": {
+      "address": "Neugasse 16",
+      "color": "#c8ac80",
+      "stone": "#b09468",
+      "shutter": "#3a9a3c",
+      "axis": 2,
+      "shops": ["Schwyter"],
+      "signColor": "#4b3626"
+    },
+    "404569186": {
+      "address": "Schmiedgasse 20",
+      "color": "#eef0ef",
+      "stone": "#9fb0ba",
+      "shutter": "#8ba0ac",
+      "sash": "#dfe7ea",
+      "axis": 2.9,
+      "shops": ["Indian Palace", "Sara Iseli"],
+      "signColor": "#6f7a80"
+    },
+    "404569187": {
+      "address": "Neugasse 24",
+      "color": "#bfc8d2",
+      "stone": "#d6dade",
+      "shutter": "#e3e6e8",
+      "axis": 2.2,
+      "shops": ["Männerwerk", "Gentlemen’s Club"],
+      "signColor": "#33404a",
+      "face": [-147.5, -79]
+    },
+    "404569190": {
+      "address": "Neugasse 12",
+      "color": "#dcdcd2",
+      "stone": "#aaa998",
+      "axis": 2.5,
+      "shops": ["Hotelplan", "Alpstein"],
+      "signColor": "#8b8a72",
+      "signText": "#ffffff"
+    },
+    "404569192": {
+      "address": "Multergasse 21 with a tall oriel tower",
+      "color": "#c4bfb2",
+      "stone": "#aba598",
+      "sash": "#5f3d31",
+      "axis": 2,
+      "hasShop": false,
+      "face": [-119.5, 32.3],
+      "oriel": {
+        "at": 0.2,
+        "width": 3,
+        "floors": 4,
+        "windows": 2,
+        "depth": 1.2,
+        "body": "#b3aea2",
+        "trim": "#beb9ad",
+        "accent": "#9d988c",
+        "panel": ["feld", "#b3aea2", "#a29d91"],
+        "roof": "balcony",
+        "sash": "#5f3d31"
+      }
+    },
+    "404569193": {
+      "address": "Multergasse 31, grey stone with red brick",
+      "kind": "city",
+      "color": "#c4c2ba",
+      "stone": "#aeaca3",
+      "axis": 2.1,
+      "hasHoods": true,
+      "windowHeight": 1.9,
+      "hasShop": false,
+      "face": [-144, 54.2]
+    },
+    "404569194": {
+      "address": "Neugasse 18",
+      "color": "#e9bd86",
+      "stone": "#e9dcc6",
+      "shutter": "#8d6558",
+      "axis": 2,
+      "shops": [""],
+      "signColor": "#d99f5f"
+    },
+    "404569197": {
+      "address": "Multergasse 8, granite slabs",
+      "kind": "plain",
+      "color": "#b7afa6",
+      "stone": "#5f666a",
+      "sash": "#6d7478",
+      "axis": 2.7,
+      "windowWidth": 1.7,
+      "windowHeight": 2,
+      "hasShop": false,
+      "face": [-85.4, -7.1]
+    },
+    "404569198": {
+      "address": "Multergasse, light house at Bärenplatz",
+      "kind": "plain",
+      "color": "#e0e1de",
+      "stone": "#b7bbbb",
+      "axis": 3.5,
+      "group": 3,
+      "windowWidth": 1.15,
+      "windowHeight": 1.75,
+      "hasShop": false,
+      "face": [-57.1, -33.6]
+    },
+    "404569199": {
+      "address": "Neugasse 26",
+      "color": "#c4d0a8",
+      "stone": "#dadccc",
+      "shutter": "#6f9a62",
+      "axis": 2.3,
+      "shops": [""],
+      "signColor": "#4a5a42",
+      "face": [-152.5, -71]
+    },
+    "404569200": {
+      "address": "Multergasse 20",
+      "color": "#dbd5c6",
+      "stone": "#b8b2a2",
+      "axis": 1.8,
+      "hasShop": false,
+      "face": [-119.1, 20.9]
+    },
+    "404569201": {
+      "address": "Multergasse 16",
+      "kind": "city",
+      "color": "#b9b5ab",
+      "stone": "#a5a197",
+      "axis": 2,
+      "hasShop": false
+    },
+    "404569202": {
+      "address": "Neugasse 22",
+      "color": "#c3cad4",
+      "stone": "#d6dade",
+      "shutter": "#e3e6e8",
+      "axis": 1.9,
+      "shops": ["The Notes"],
+      "signColor": "#3f4650"
+    },
+    "404569203": {
+      "address": "Schmiedgasse 24, graues Fachwerk mit Giebel",
+      "kind": "timber",
+      "beam": "#8a8577",
+      "color": "#f1eee6",
+      "stone": "#b5b0a2",
+      "axis": 2.15,
+      "shops": ["Doris Aepli"],
+      "signColor": "#7d7a70",
+      "face": [-102, 61.9]
+    },
+    "404569206": {
+      "address": "Multergasse 10 with an oriel tower",
+      "kind": "city",
+      "color": "#b3b0a7",
+      "stone": "#a09d94",
+      "axis": 2,
+      "hasShop": false,
+      "face": [-90.3, -2.3],
+      "oriel": {
+        "at": -0.05,
+        "width": 3,
+        "floors": 3,
+        "windows": 2,
+        "depth": 1.15,
+        "body": "#a6a39a",
+        "trim": "#b1aea5",
+        "panel": ["ranken", "#a6a39a", "#8b887f"],
+        "roof": "hip",
+        "roofColor": "#4a5054"
+      }
+    },
+    "404569208": {
+      "address": "Schmiedgasse 26 zum Meerpferd",
+      "color": "#e2e2df",
+      "stone": "#8d8b83",
+      "shutter": "#f0efeb",
+      "axis": 3.3,
+      "shops": ["Blüten & Blatt"],
+      "signColor": "#8d8c86",
+      "arches": [4, "#a9a79f"]
+    },
+    "404569210": {
+      "address": "Neugasse 53",
+      "color": "#d9c27c",
+      "stone": "#a39a80",
+      "axis": 1.8,
+      "shops": ["Calida"],
+      "signColor": "#e9d23c",
+      "signText": "#2b2b2b",
+      "awning": "#e9d23c"
+    },
+    "404569215": {
+      "address": "Multergasse 19",
+      "color": "#eeebe3",
+      "stone": "#cfcbc0",
+      "axis": 2.5,
+      "group": 2,
+      "dormers": 2,
+      "dormerColor": "#e6e2d8",
+      "hasShop": false,
+      "face": [-112.3, 26.4]
+    },
+    "404569216": {
+      "address": "Schmiedgasse 2",
+      "color": "#c9c0aa",
+      "stone": "#a9a394",
+      "axis": 2.4,
+      "shops": ["Chronoart"],
+      "signColor": "#3a3f42",
+      "face": [-29, 6]
+    },
+    "404569217": {
+      "address": "Schmiedgasse 4",
+      "color": "#b9b9b2",
+      "stone": "#94958f",
+      "axis": 2.1,
+      "group": 1,
+      "shops": ["Tibet Corner"],
+      "signColor": "#35393b"
+    },
+    "404569218": {
+      "address": "Multergasse 29",
+      "color": "#aba6b0",
+      "stone": "#e6e4e1",
+      "axis": 1.9,
+      "hasShop": false,
+      "face": [-136.6, 46.8]
+    },
+    "404569219": {
+      "address": "Schmiedgasse 4",
+      "color": "#c4c5bf",
+      "stone": "#9a9b95",
+      "axis": 2,
+      "shops": ["Atelier"],
+      "signColor": "#35393b"
+    },
+    "404569220": {
+      "address": "Multergasse 4, pink with a green oriel",
+      "color": "#d5938b",
+      "stone": "#9fab82",
+      "axis": 2,
+      "hasShop": false,
+      "oriel": {
+        "at": 0,
+        "width": 2.5,
+        "floors": 1,
+        "windows": 3,
+        "body": "#9fab82",
+        "trim": "#abb78f",
+        "accent": "#7f8d66",
+        "panel": ["ranken", "#9fab82", "#c3cba8"],
+        "roof": "flat"
+      }
+    },
+    "404569221": {
+      "address": "Multergasse 22 with oriel and balconies",
+      "kind": "city",
+      "color": "#b0ada3",
+      "stone": "#9c998f",
+      "axis": 2,
+      "hasHoods": true,
+      "hasShop": false,
+      "face": [-124.3, 25.4],
+      "oriel": {
+        "at": 0.28,
+        "width": 2.5,
+        "floors": 3,
+        "windows": 2,
+        "body": "#a5a298",
+        "trim": "#b0ada3",
+        "panel": ["ranken", "#a5a298", "#8a877d"],
+        "roof": "hip",
+        "roofColor": "#4a5054"
+      }
+    },
+    "404569223": {
+      "address": "Schmiedgasse 28",
+      "kind": "city",
+      "color": "#f3f2ee",
+      "stone": "#9d9a90",
+      "hasHoods": true,
+      "axis": 1.95,
+      "hasBands": true,
+      "dormers": 4,
+      "dormerColor": "#4a4d50",
+      "shops": ["nobilis28", "Denja Kosmetik", "Lobell"],
+      "signColor": "#8a887f",
+      "oriel": {
+        "at": 0.1,
+        "width": 2.7,
+        "floors": 2,
+        "windows": 2,
+        "body": "#a09d93",
+        "trim": "#aba89e",
+        "panel": ["feld", "#a09d93", "#8d8a80"],
+        "roof": "balcony",
+        "console": "#96938a"
+      }
+    },
+    "404569224": {
+      "address": "Multergasse 5",
+      "color": "#ebe7df",
+      "stone": "#b9b9b3",
+      "axis": 1.95,
+      "hasShop": false,
+      "face": [-70.9, -10.6]
+    },
+    "404569225": {
+      "address": "Neugasse 20",
+      "color": "#b58a90",
+      "stone": "#c9b4b2",
+      "shutter": "#cfc6c8",
+      "axis": 2.2,
+      "shops": ["Torso", "Mr. Rice"],
+      "signColor": "#4b3a3e",
+      "face": [-140, -91]
+    },
+    "404569226": {
+      "address": "Multergasse 3 with a red oriel",
+      "color": "#eee3cb",
+      "stone": "#d8d0c0",
+      "axis": 3,
+      "hasShop": false,
+      "face": [-63.7, -17.6],
+      "oriel": {
+        "at": 0,
+        "width": 2.5,
+        "floors": 1,
+        "windows": 3,
+        "body": "#7c2226",
+        "trim": "#8a2a2c",
+        "accent": "#b98a5a",
+        "panel": ["ananas", "#2c4a46", "#4f8a68"],
+        "roof": "hip",
+        "roofColor": "#4a5054",
+        "console": "#6a1f22"
+      }
+    },
+    "404569227": {
+      "address": "Multergasse 17",
+      "color": "#e8bcb6",
+      "stone": "#f3efe8",
+      "axis": 2.7,
+      "group": 2,
+      "dormers": 2,
+      "dormerColor": "#e0b0aa",
+      "hasShop": false,
+      "face": [-105.3, 20.8]
+    },
+    "404569228": {
+      "address": "Multergasse 27",
+      "color": "#b9b696",
+      "stone": "#a7a488",
+      "axis": 1.75,
+      "windowHeight": 1.95,
+      "hasShop": false,
+      "face": [-126.4, 38]
+    },
+    "404569229": {
+      "address": "Schmiedgasse 16",
+      "color": "#cdb083",
+      "stone": "#7c7768",
+      "sash": "#4b5a5c",
+      "axis": 2.6,
+      "group": 2,
+      "shops": ["Fizzen"],
+      "signColor": "#4a4a42",
+      "face": [-84.4, 44.5]
+    },
+    "404569233": {
+      "address": "Multergasse 12",
+      "kind": "plain",
+      "color": "#bfbdb6",
+      "stone": "#8d8f8e",
+      "axis": 2.5,
+      "windowWidth": 1.6,
+      "windowHeight": 1.9,
+      "hasShop": false,
+      "face": [-96.3, 3.1]
+    },
+    "404569234": {
+      "address": "Schmiedgasse 18 zum Bäumli",
+      "kind": "timber",
+      "beam": "#932d26",
+      "color": "#f1ece0",
+      "stone": "#932d26",
+      "sash": "#8fa5a8",
+      "axis": 1.9,
+      "group": 2,
+      "shops": ["Weinstube Bäumli"],
+      "signColor": "#7f848a",
+      "signText": "#d9b04a"
+    },
+    "404569235": {
+      "address": "Multergasse 28 Haus zur Waage",
+      "kind": "city",
+      "color": "#c4ac90",
+      "stone": "#b49a7c",
+      "axis": 2.1,
+      "hasHoods": true,
+      "hasShop": false,
+      "face": [-152, 50]
+    },
+    "404569236": {
+      "address": "Multergasse 7, 9",
+      "color": "#e9e6dd",
+      "stone": "#b3b1a9",
+      "axis": 1.9,
+      "hasHoods": true,
+      "hasShop": false,
+      "face": [-78.6, -3.2]
+    },
+    "404569238": {
+      "address": "Multergasse 14",
+      "kind": "plain",
+      "color": "#a9abaa",
+      "stone": "#3a3e42",
+      "sash": "#3a3e42",
+      "axis": 2.9,
+      "group": 2,
+      "windowWidth": 1.5,
+      "windowHeight": 2.2,
+      "hasShop": false,
+      "face": [-105.8, 7.3]
+    },
+    "404569239": {
+      "address": "Hinterlauben, corner of Marktgasse",
+      "color": "#cfd5d3",
+      "stone": "#b5b8b4",
+      "shutter": "#8b8a7c",
+      "axis": 2.4,
+      "hasShop": false
+    },
+    "407226006": {
+      "address": "Multergasse 41",
+      "kind": "plain",
+      "color": "#ead7ac",
+      "stone": "#cfcbbf",
+      "axis": 1.6,
+      "windowWidth": 1.25,
+      "windowHeight": 2,
+      "hasShop": false,
+      "face": [-159, 69.7],
+      "oriel": {
+        "at": -0.05,
+        "width": 2.2,
+        "floors": 1,
+        "windows": 3,
+        "body": "#d4af4a",
+        "trim": "#dcb95a",
+        "panel": ["feld", "#d4af4a", "#e6c874"],
+        "roof": "flat"
+      }
+    },
+    "407226007": {
+      "address": "Multergasse 45",
+      "color": "#dcc4b1",
+      "stone": "#e7ded3",
+      "axis": 2.2,
+      "hasShop": false,
+      "face": [-172.5, 81.3]
+    },
+    "407226008": {
+      "address": "Multergasse 18",
+      "color": "#c5c2b9",
+      "stone": "#aba89e",
+      "axis": 1.9,
+      "hasHoods": true,
+      "hasShop": false,
+      "face": [-115.2, 17.9]
+    },
+    "770635352": {
+      "address": "Gallusstrasse 12",
+      "color": "#d6dadb",
+      "stone": "#b9c0c2",
+      "axis": 1.9,
+      "shops": [""],
+      "signColor": "#6b7376"
+    },
+    "860468859": {
+      "address": "Gallusstrasse 6",
+      "kind": "timber",
+      "beam": "#a3aaae",
+      "color": "#eef0f1",
+      "stone": "#a9b2b8",
+      "axis": 2.2,
+      "group": 2,
+      "shops": ["Atelier"],
+      "signColor": "#dfe2e3",
+      "signText": "#5b646a"
+    },
+    "860468860": {
+      "address": "Gallusstrasse 8",
+      "color": "#e4e8e9",
+      "stone": "#aab4b9",
+      "axis": 2.6,
+      "group": 2,
+      "hasHoods": true,
+      "shops": ["Werkstatt"],
+      "signColor": "#5f666a",
+      "dormers": 2,
+      "dormerColor": "#dfe2e2"
+    },
+    "860694645": {
+      "address": "Gallusstrasse 11",
+      "color": "#f1efe8",
+      "stone": "#aaa79c",
+      "shutter": "#6f7169",
+      "axis": 2.5,
+      "shops": ["Denkbar"],
+      "signColor": "#4c4f4b",
+      "face": [-33, 64]
+    },
+    "860694646": {
+      "address": "Schmiedgasse 3",
+      "kind": "timber",
+      "beam": "#56645f",
+      "color": "#e9e6da",
+      "stone": "#8b938c",
+      "axis": 1.6,
+      "shops": ["Atelier"],
+      "signColor": "#55605b"
+    },
+    "1318494432": {
+      "address": "Gallusstrasse 20, blaues Fachwerk",
+      "kind": "timber",
+      "beam": "#2c5f80",
+      "color": "#f4f2ea",
+      "stone": "#2c5f80",
+      "sash": "#e3cf86",
+      "axis": 1.95,
+      "hasShop": false
+    },
+    "1318494433": {
+      "address": "Gallusstrasse 20, weisser Giebel",
+      "color": "#f5f3ee",
+      "stone": "#9aa0a2",
+      "shutter": "#3f5054",
+      "axis": 2.7,
+      "hasShop": false
+    },
+    "1344773915": {
+      "address": "Oberer Graben",
+      "color": "#f0eee8",
+      "stone": "#aeb0aa",
+      "shutter": "#b4bab7",
+      "axis": 2.4,
+      "hasHoods": true,
+      "floors": 2,
+      "dormers": 4,
+      "hasShop": false
+    },
+    "1344773916": {
+      "address": "Oberer Graben",
+      "color": "#f3f1ec",
+      "stone": "#aeb0aa",
+      "axis": 2.4,
+      "hasHoods": true,
+      "floors": 2,
+      "dormers": 4,
+      "hasShop": false
+    },
+    "1344773917": {
+      "address": "Poststrasse, weisse Zeile",
+      "color": "#f0eee8",
+      "stone": "#aeb0aa",
+      "shutter": "#a4aca8",
+      "axis": 2.3,
+      "hasHoods": true,
+      "floors": 2,
+      "dormers": 4,
+      "hasShop": false
+    },
+    "1344773918": {
+      "address": "Poststrasse, graben.js",
+      "color": "#f3f1ec",
+      "hasShop": false
+    },
+    "1344773919": {
+      "address": "Poststrasse, graben.js",
+      "color": "#f1efe9",
+      "hasShop": false
+    },
+    "1344773920": {
+      "address": "Oberer Graben 8, Tagblatt mit News, graben.js",
+      "color": "#f3f1ea",
+      "hasShop": false
+    },
+    "2426962942": {
+      "address": "Gallusstrasse 26, Fachwerk mit rundem Eckerker",
+      "kind": "timber",
+      "beam": "#9aa0aa",
+      "color": "#f3f2f0",
+      "stone": "#a9aeb6",
+      "axis": 2.6,
+      "group": 2,
+      "hasShop": false,
+      "arches": [2, "#b7b9b4"]
+    },
+    "2426963062": {
+      "address": "Gallusstrasse 26, Seite zum Platz",
+      "color": "#f4f2ec",
+      "stone": "#9a988e",
+      "sash": "#c9a04c",
+      "axis": 1.7,
+      "hasShop": false
+    },
+    "2426963082": {
+      "address": "Gallusstrasse 34, Fachwerk mit Erker über drei Stöcke",
+      "kind": "timber",
+      "beam": "#858a80",
+      "color": "#f3f1ea",
+      "stone": "#8a8d86",
+      "sash": "#8c2f33",
+      "axis": 2.4,
+      "hasShop": false,
+      "arches": [1, "#8f928b"],
+      "face": [-90.6, 247.3],
+      "oriel": {
+        "at": 0,
+        "width": 2.3,
+        "floors": 3,
+        "windows": 2,
+        "depth": 0.8,
+        "body": "#93948a",
+        "trim": "#9d9e94",
+        "accent": "#858a80",
+        "panel": ["rosette", "#eceae2", "#9c3a3a"],
+        "roof": "flat",
+        "sash": "#8c2f33"
+      }
+    },
+    "2426963152": {
+      "address": "Gallusstrasse 22, schmales Haus mit gelben Fenstern",
+      "color": "#f2f0ea",
+      "stone": "#84877f",
+      "sash": "#d2a13c",
+      "axis": 1.75,
+      "hasShop": false
+    },
+    "2426963162": {
+      "address": "Bankgasse 16",
+      "color": "#d9d6ca",
+      "stone": "#9aa2a6",
+      "axis": 1.9,
+      "hasHoods": true,
+      "shops": ["Restaurant Klosterhof"],
+      "signColor": "#2f3436",
+      "signText": "#e0b53f"
+    },
+    "2426963222": {
+      "address": "Gallusstrasse 28",
+      "color": "#f2f2ee",
+      "stone": "#a9aca8",
+      "shutter": "#a3a9ab",
+      "axis": 2.5,
+      "hasShop": false
+    },
+    "2427913552": {
+      "address": "Gallusstrasse 34, weisser Teil",
+      "color": "#f4f2ec",
+      "stone": "#8a8d86",
+      "sash": "#8c2f33",
+      "axis": 1.8,
+      "hasShop": false,
+      "arches": [1, "#8f928b"]
+    },
+    "2905125352": {
+      "address": "Oberer Graben 11",
+      "color": "#e9dfc5",
+      "stone": "#d4cab2",
+      "axis": 2.3,
+      "shops": ["haircut by krystina"],
+      "signColor": "#26282a",
+      "signText": "#f2efe6",
+      "face": [-197, -17]
+    },
+    "2905125362": {
+      "address": "Oberer Graben 9, cremefarben",
+      "color": "#eae1c9",
+      "stone": "#d8cfb8",
+      "axis": 2.9,
+      "group": 2,
+      "shops": [""],
+      "signColor": "#e9e6df",
+      "awning": "#f3f1ea",
+      "face": [-193, -26]
+    },
+    "2905125372": {
+      "address": "Grabenseite Neugasse 34, graues Giebelhaus",
+      "color": "#cfd3d6",
+      "stone": "#f0f1f0",
+      "axis": 2.5,
+      "windowWidth": 1.05,
+      "shops": [""],
+      "signColor": "#2f3336",
+      "face": [-183.5, -46.5]
+    },
+    "2905125402": {
+      "address": "Grabenseite Neugasse 36, lachsfarbenes Giebelhaus",
+      "color": "#e6b8a0",
+      "stone": "#f0e6dc",
+      "axis": 2.7,
+      "group": 2,
+      "shops": ["Neugass"],
+      "signColor": "#4a4f4e",
+      "signText": "#f0e6d2",
+      "face": [-188, -38]
+    },
+    "3096517082": {
+      "address": "Gallusstrasse 33",
+      "kind": "timber",
+      "beam": "#8b8d86",
+      "color": "#efeee8",
+      "stone": "#9a9c95",
+      "axis": 1.8,
+      "hasShop": false
+    },
+    "3096517083": {
+      "address": "Gallusstrasse 37, 39",
+      "color": "#dfc4b4",
+      "stone": "#8e9c9a",
+      "axis": 2.3,
+      "hasHoods": true,
+      "shops": ["Facincani", "Cattaneo"],
+      "signColor": "#4a4f4d"
+    },
+    "3154359272": {
+      "address": "Webergasse 8, Gartenseite",
+      "color": "#ece8dc",
+      "stone": "#aeb0a8",
+      "shutter": "#2c463c",
+      "sash": "#8c2f33",
+      "axis": 2.3,
+      "hasShop": false
+    },
+    "4045691772": {
+      "address": "Multergasse 26, red house next to the Waage",
+      "color": "#d6746b",
+      "stone": "#9d9c98",
+      "sash": "#d9b65a",
+      "axis": 2.4,
+      "group": 2,
+      "hasShop": false,
+      "face": [-143.1, 41.7]
+    },
+    "4045691842": {
+      "address": "Grabenseite Neugasse 30",
+      "color": "#ebe6da",
+      "stone": "#b9b4a6",
+      "shutter": "#8d9a96",
+      "axis": 2.6,
+      "hasShop": false,
+      "face": [-175, -63]
+    },
+    "4045692032": {
+      "address": "Schmiedgasse 22, rote Fensterreihen",
+      "color": "#ecd9d0",
+      "stone": "#8e4038",
+      "axis": 2.35,
+      "group": 2,
+      "windowWidth": 1.25,
+      "shops": ["Doris Aepli"],
+      "signColor": "#8a8d8c",
+      "face": [-98.5, 58.4]
+    }
+  }
+}

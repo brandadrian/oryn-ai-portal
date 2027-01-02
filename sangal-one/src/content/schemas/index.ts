@@ -1,15 +1,25 @@
 // Shape of the content files. The build checks every file against its schema, the types are derived from it
+import { abbey } from './abbey';
+import { blumenbergplatz } from './blumenbergplatz';
+import { bridges } from './bridges';
 import { buses } from './buses';
+import { campusPeople } from './campus-people';
 import { centre } from './centre';
 import { controls } from './controls';
 import { credits } from './credits';
 import { football } from './football';
+import { graben } from './graben';
 import { grabenhalle } from './grabenhalle';
 import { hotspots } from './hotspots';
+import { lounge } from './lounge';
 import { menus } from './menus';
 import { multergasse } from './multergasse';
 import { mustard } from './mustard';
 import { neumarkt } from './neumarkt';
+import { oldTownFurniture } from './old-town-furniture';
+import { oldTownHouses } from './old-town-houses';
+import { oldTownLandmarks } from './old-town-landmarks';
+import { oldTownPaving } from './old-town-paving';
 import { oldTownShops } from './old-town-shops';
 import { people } from './people';
 import { phone } from './phone';
@@ -22,22 +32,38 @@ import { sounds } from './sounds';
 import { south } from './south';
 import { stadium } from './stadium';
 import { start } from './start';
+import { station } from './station';
 import { streetHouses } from './houses';
+import { streetPeople } from './street-people';
 import { talk } from './talk';
 import { underpasses } from './underpasses';
 import { voices } from './voices';
+import { waters } from './waters';
 
 export const schemas = {
+  'campus-people': campusPeople,
+  'east-lanes': oldTownHouses,
+  'market-square': oldTownHouses,
+  'old-town-furniture': oldTownFurniture,
+  'old-town-landmarks': oldTownLandmarks,
+  'old-town-paving': oldTownPaving,
   'old-town-shops': oldTownShops,
   'road-traffic': roadTraffic,
   'road-vehicles': roadVehicles,
+  'street-people': streetPeople,
+  'west-lanes': oldTownHouses,
+  abbey,
+  blumenbergplatz,
+  bridges,
   buses,
   centre,
   controls,
   credits,
   football,
+  graben,
   grabenhalle,
   hotspots,
+  lounge,
   menus,
   multergasse,
   mustard,
@@ -52,7 +78,9 @@ export const schemas = {
   stadium,
   spisergasse: streetHouses,
   start,
+  station,
   talk,
   underpasses,
   voices,
+  waters,
 };

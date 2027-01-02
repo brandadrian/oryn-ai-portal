@@ -1,4 +1,14 @@
 {
   "lead": "St. Gallen im Sommer, zu Fuss und auf Rädern.",
-  "places": ["Marktplatz", "Bahnhof", "Universität", "Olma", "Drei Weieren", "Stadion"]
+  "places": ["Marktplatz", "Bahnhof", "Universität", "Olma", "Drei Weieren", "Stadion"],
+  "characters": {
+    "saba": {
+      "name": "Saba",
+      "text": "Kräftig, graue Locken, Zahnstocher im Mund. Brummelt ab und zu und kann boxen."
+    },
+    "ueli": {
+      "name": "Ueli",
+      "text": "Schnauz, goldene Brille, Edelweisshemd. Freundlich und immer pünktlich."
+    }
+  }
 }

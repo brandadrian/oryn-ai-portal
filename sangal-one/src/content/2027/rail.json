@@ -333,7 +333,11 @@
       "carryOn": "Weiterfahren",
       "noRoom": "Hier ist kein Platz zum Aussteigen",
       "mapEnd": "Endstation dieser Karte, bitte aussteigen",
-      "left": "Ausgestiegen"
+      "left": "Ausgestiegen",
+      "helpRiding": "<strong>E</strong>　Aussteigen　　<strong>F</strong>　{view}",
+      "viewOutside": "Ansicht von aussen",
+      "viewFront": "Ansicht von vorne",
+      "helpBoard": "<strong>E</strong>　Mitfahren"
     },
     "lastStops": ["Notkersegg", "Lustmühle"],
     "platformSides": { "Riethüsli": [-1, 1], "Birnbäumen": [-1, 1], "Notkersegg": [-1, 1] },

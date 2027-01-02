@@ -104,7 +104,7 @@ Every part owns its former scripts and works in its own copy. Fixed between the 
 | Road traffic | `traffic/vehicles.js`, `traffic.js`, `district-life.js`, `scooters.js` | `domain/traffic`, `world/vehicles` | | Done, built in the cloud |
 | People | `people/*` | `domain/people`, `domain/chase`, `world/people` | | First half done, rest in progress |
 | City kit | `core/*`, `city/*.js`, `old-town/houses.js` | `world/rendering`, `world/building-kit`, `world/city`, `domain/city` | | First half done, rest in progress |
-| Old town, west and market | `old-town/market*.js`, `multergasse.js`, `houses-*.js` | `world/places/old-town` | City kit | In the cloud |
+| Old town, west and market | `old-town/market*.js`, `multergasse.js`, `houses-*.js` | `world/places/old-town` | City kit | Done, built in the cloud |
 | Old town, east and abbey | `old-town/graben.js`, `abbey.js`, `oldtown-details.js` | `world/places/old-town` | City kit | In the cloud |
 | Places in the valley | `places/station.js`, `neumarkt.js`, `blumenbergplatz.js`, `grabenhalle.js`, `lounge.js`, `centre.js` | `world/places` | City kit | In the cloud |
 | Places around the city | `places/south.js`, `stadium.js`, `muehlegg.js`, `university.js`, `churches.js`, `places.js`, `hospital.js`, `olma.js`, `espenmoos.js`, `city-park.js` | `world/places` | City kit | In the cloud |
@@ -122,6 +122,8 @@ Adrian and Claude define and prepare, a local model builds. So a finished specif
 | Stand, hotspot, start place | One entry with a position | `content/2027/*.json` |
 | Vehicle type | One entry, one drawing function after an example | `content/2027/`, `world/vehicles/` |
 | Place | One folder after the model of the underpass | `content/2027/`, `world/places/` |
+
+The first two are ready: [sentence](../guides/sentence.md) and [hotspot](../guides/hotspot.md), see [all guides](../guides/README.md).
 
 Each guide fits on one page: which files, one complete example, allowed values, the check. `tools/node.sh npm run check` names file, entry and reason in plain words when something is wrong. At the end Glimmer 1.5 adds one new thing of each of the first four kinds with guide and specification only. The result goes into the [findings](../glimmer-findings.md), what fails improves the guide.
 
@@ -157,3 +159,15 @@ Rough guess: one working day of Claude, including tests. Writing the roughly 860
 | NFR-014 | Glimmer 1.5 adds a shop, a sentence, a contact and a stand from a finished specification and the guide, without help | Not tested yet, stage 6 |
 | FR-070 | `tools/test.sh football`: both greet, pass to the player, shot with result, both marked as a parody. Unit tests for ball, keeper, passer and aim | Passed on PC and emulated phone. Nobody has played it by hand yet |
 | NFR-009 | Old and new sound rendered and compared sample by sample: walking, driving, all six stations | Largest difference 1.5e-5, in one helper 4.7e-4 for 2 ms |
+
+## Added wish: phone at the bottom right
+
+Confirmed by Adrian on 2 January 2027: [change of FR-069](../software-requirements-specification.md#proposed-fr-069-bottom-right). Starts after the conversion. Model: Sonnet, simple controls.
+
+| Spec | Package | Claude | Glimmer 1.5 | Status |
+|---|---|---|---|---|
+| [FR-069](../software-requirements-specification.md#proposed-fr-069-bottom-right) | Pocket and slide-in in `phone.css`, arrow up in `phone-keys.ts`, walking and driving without arrow keys in `legacy/core/loop.js`, `legacy/traffic/scooters.js` and `legacy/audio/sound.js`, texts in `controls.json`, `tests/browser/phone.spec.ts` | Sonnet, small and clearly described | None | Planned |
+
+| Test | How | Result |
+|---|---|---|
+| FR-069 change, points 1 to 7 | `tools/test.sh phone` on PC and emulated phone, pictures upright and sideways | Not tested yet |

@@ -63,10 +63,10 @@ def build(ids):
     near=np.convolve(kind==3,np.ones(33),'same')>0;bad=np.isnan(y)|(kind>=2)|near # am Tunnelmund springt das Gelände
     i=np.arange(len(y));y[bad]=np.interp(i[bad],i[~bad],y[~bad])
     y=gauss(y,np.where(kind==0,2.,12.));return q,y,raw,kind
-# Brücke Ruckhalde: Höhe der Fahrbahn aus deck-data.js
-DK=json.JSONDecoder().raw_decode((lambda t:t[t.index('DECK_DATA=')+10:])(open(W+'/src/legacy/city/deck-data.js').read()))[0]
+# Brücke Ruckhalde: Höhe der Fahrbahn aus bridges.json
+DK=json.load(open(W+'/src/content/2027/bridges.json'))['bridges']
 def bridge(q,y,kind):
-    d=next(k[6] for k in DK if k[0]==14 and abs(k[6][0]+13136)<9 and abs(k[6][1]-10449)<9);z=[v/10 for v in d[1::3]];h=[v/100 for v in d[2::3]]
+    d=next(k['line'] for k in DK if k['kind']=='rail' and abs(k['line'][0][0]+1313.6)<.9 and abs(k['line'][0][1]-1044.9)<.9);z=[v[1] for v in d];h=[v[2] for v in d]
     y=y.copy();w=np.interp(q[:,1],[z[0]-30,z[0],z[-1],z[-1]+30],[0,1,1,0])*((np.abs(q[:,0]+1315)<16)&(q[:,1]>980)&(q[:,1]<1130)&(kind!=3));return y*(1-w)+np.interp(q[:,1],z,h)*w
 # Abstand zu Häusern
 from PIL import Image

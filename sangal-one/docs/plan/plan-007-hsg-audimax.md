@@ -63,9 +63,36 @@ The position of both doors and of the quarter circle is taken from the footprint
 | Sales guy | In the hall | In the foyer in front of the door of the Audimax |
 | Jakob and students | In the hall | In the foyer, then they sit down in the hall |
 | Beamer | Cable, plug, source | Cable, source, sharpness |
-| Lecturer | Unchanged: parody, only sentences of [QUELLEN.md](../assets/sources/QUELLEN.md), neutral voice | Unchanged |
+| Lecturer | Parody, only sentences of [QUELLEN.md](../assets/sources/QUELLEN.md), neutral voice | Martullo-Blocher is the lecturer in the Audimax, still a marked parody with only the listed sentences. English with a Swiss accent, a freely generated voice that is clearly not her own |
+| Sales guy | Sells «Beamer as a Service» | Sells ETFs, only in general, no real fund, provider or advice. Never offended |
+| Jakob | Boasts about watches, yachts and his «Büsney» | Boasts, but his stories never fit together |
 
-New step in the mission, before `salesGuy`:
+### Lines of the sales guy
+
+Replaces the rounds of the example in plan-006. Adrian reads them before the voices are made.
+
+| Round | He says | Answer | His reply | Goes on |
+|---:|---|---|---|---|
+| 1 | «Nur e chliini Unterschrift, denn hesch en ETF uf di ganz Welt!» | «Nei merci. I unterschriibe nüt.» | «Kei Problem! I leg der d Broschüre do ane.» | yes |
+| | | «Wo muess i unterschriibe?» | «Do, do und do! … Oh. De Stift goht nöd.» | no |
+| | | «Isch de Beamer au drin?» | «De Beamer nöd, aber tuusigi vo Firme!» | no |
+| 2 | «Nur hüt: en Sparplan, jede Monet ganz automatisch!» | «Nei, hüt flick i nur de Beamer.» | «Super Prioritäte. Respekt!» | yes |
+| | | «I muess no drüber schlofe.» | «Perfekt, i warte do. Di ganz Nacht!» | no |
+| 3 | «Was bruuchts, dass mir hüt no closed?» | «En Kafi. Für di. Dusse.» | «Triple Shot? I bi scho weg!» | yes |
+| | | «I frog d Wurst-Trudi.» | «Die mit em Senf?! Nögschte Call!» | yes |
+| | | «E besseri Offerte.» | «Mega! I ha no 48 Slides!» | no |
+
+All replies stay friendly, he is never offended. No line names a real fund or provider or says what to buy.
+
+### Lines of Jakob (examples)
+
+- «Ich chönt täglich Millione verdiene i dem Büsney!»
+- «Mini Jacht staht im Bodesee. Ich ha nume no kei Bootsprüefig.»
+- «Mini Uhr isch so tüür, i trau mi nöd, si aazlege. Drum weiss i nie, wie spot es isch.»
+
+### New step
+
+Before `salesGuy`:
 
 ```json
 { "id": "toAudimax", "type": "goTo", "hint": "Gang dur d Halle is Audimax", "place": "audimaxDoor", "radius": 3 }

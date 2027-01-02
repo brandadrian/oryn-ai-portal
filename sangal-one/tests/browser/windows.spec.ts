@@ -66,6 +66,25 @@ test('the search finds a place by another name and Enter jumps there', async ({ 
   game.expectNoErrors();
 });
 
+test('the key that opens the known places is not written into the search', async ({ sharedGame: game }, {
+  project,
+}) => {
+  test.skip(Boolean(project.use.hasTouch), 'phones have no keys');
+  const { page } = game;
+  const field = page.locator('#spotSearch');
+  await page.keyboard.down('l');
+  await expect(field).toBeFocused();
+  // Held down, the key repeats
+  await page.keyboard.down('l');
+  await page.keyboard.up('l');
+  await expect(field).toHaveValue('');
+  await page.keyboard.type('olma l');
+  await expect(field).toHaveValue('olma l');
+  await page.locator('#exitGuide').click();
+  await expect(page.locator('#guide')).toBeHidden();
+  game.expectNoErrors();
+});
+
 test('the search tells when nothing was found', async ({ sharedGame: game }) => {
   const { page } = game;
   await page.locator('#guideTrigger').click();

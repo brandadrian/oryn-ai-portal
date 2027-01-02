@@ -16,6 +16,12 @@ export interface PathWalker {
   /** Time lost while waiting, in milliseconds. */
   lag?: number;
   turn?: boolean;
+  /** Sits on a bench; such a person has no speed */
+  sits?: boolean;
+  /** Stands with a glass in the right hand, as in front of a bar */
+  holdsGlass?: boolean;
+  /** Belongs to a busy place and stays there */
+  isPlaced?: boolean;
 }
 
 export interface PathPosition {
@@ -31,7 +37,7 @@ const STEPS_PER_METRE = 4.8;
 
 /** A person who waited long enough turns around: the time lost is set so that the walk runs backwards. */
 export function turnAround(walker: PathWalker, now: number): void {
-  if (!walker.turn) return;
+  if (!walker.turn || !walker.speed) return;
   walker.turn = false;
   const rate = (0.001 * walker.speed) / walker.L;
   const phase = ((now - (walker.lag ?? 0)) * rate + walker.offset * 2) % 2;

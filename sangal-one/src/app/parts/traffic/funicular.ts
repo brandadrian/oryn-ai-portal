@@ -1,8 +1,10 @@
-// The ride with the Mühleggbahn from the valley station to St. Georgen. Content: content/2027/muehlegg.json
+// The Mühleggbahn between the old town and St. Georgen: ride, call button and displays. Content: content/2027/muehlegg.json
 import { Vector3, type CubicBezierCurve3 } from 'three';
 import { createRandom } from '../../../shared/random';
-import { rideMoment } from '../../../domain/transit/funicular';
+import type { FunicularMotion } from '../../../audio/funicular-sound';
+import { FunicularLine, otherStation, type Station, type Trip } from '../../../domain/transit/funicular';
 import { createRideCar, type RideCar } from '../../../world/places/muehlegg/ride/car-model';
+import { createRideDisplay, type RideDisplay } from '../../../world/places/muehlegg/ride/display';
 import { createRidePath } from '../../../world/places/muehlegg/ride/path';
 import { createRideTunnel, type RideTunnel } from '../../../world/places/muehlegg/ride/tunnel';
 import { content } from '../core/loaded-data';
@@ -16,19 +18,28 @@ const STATION_M = 8;
 /** The tube starts this far before the mouth and the camera enters and leaves it this far from its ends */
 const MOUTH_M = 1;
 const EDGE_M = 2;
-/** After the ride the car comes back down once the player is this far away */
-const RETURN_M = 60;
+/** The car is heard this far away */
+const HEARD_M = 45;
+const DISPLAY_M = 1.1;
+const STATIONS = ['valley', 'top'] as const;
 /** A player who is somewhere else has jumped by the map */
 const JUMPED_M = 4;
-const EYE = new Vector3(0, 1.65, -0.9);
+/** The floor of a station may be this much higher than the middle of the inclined car */
+const FLOOR_RISE_M = 0.6;
+/** Behind the middle of the car, seen in the direction of the ride */
+const EYE = { height: 1.65, back: 0.9 };
 const TURN_SPEED = 1.78;
 /** Its own numbers, so that painting the tunnel does not change the pictures painted later */
 const PICTURE_SEED = 1893;
 
 export let riding = false;
 let outside = false;
-let isAtTop = false;
-let elapsed = 0;
+/** 1 uphill, -1 downhill */
+let direction = 1;
+/** Share of the full speed */
+let speed = 0;
+let line: FunicularLine;
+const displays = new Map<Station, RideDisplay>();
 let travelled = 0;
 let path: CubicBezierCurve3;
 let length: number;
@@ -58,30 +69,44 @@ function followCar(): void {
   Object.assign(game, { x, z, v: 0 });
 }
 
-export const isNear = (): boolean => {
-  const [x, z] = ride().board;
-  return !riding && !game.drive && !isAtTop && Math.hypot(game.x - x, game.z - z) < ride().reach;
-};
+/** The station the player stands at on foot */
+function stationHere(): Station | null {
+  if (riding || game.drive) return null;
+  const { stations } = ride();
+  return (
+    STATIONS.find((name) => {
+      const { board, reach } = stations[name];
+      return Math.hypot(game.x - board[0], game.z - board[1]) < reach;
+    }) ?? null
+  );
+}
 
-function board(): void {
+export const isNear = (): boolean => stationHere() !== null;
+
+const nameOf = (station: Station): string => ride().stations[station].name;
+
+function board(from: Station): void {
+  if (!line.ride()) return;
   tunnel ??= createTunnel();
   riding = true;
   outside = false;
-  elapsed = 0;
-  travelled = 0;
+  direction = from === 'valley' ? 1 : -1;
   heading = game.a;
   game.pitch = 0;
   game.keys = {};
   followCar();
-  parts.vehicles.say(ride().texts.board);
-  parts.sound.sfxDoor();
+  parts.vehicles.say(ride().texts.board.replace('{to}', nameOf(otherStation(from))));
+  parts.sound.sfxFunicularDoor(1);
 }
 
-/** The key to get in. True if the funicular took it */
+/** The key to get in or to call the car. True if the funicular took it */
 export function use(): boolean {
-  if (riding) parts.vehicles.say(ride().texts.wait);
-  else if (isNear()) board();
-  else return false;
+  const { texts } = ride();
+  const station = stationHere();
+  if (riding) parts.vehicles.say(texts.wait);
+  else if (!station) return false;
+  else if (line.isWaitingAt(station)) board(station);
+  else if (line.call(station)) parts.vehicles.say(texts.called);
   return true;
 }
 
@@ -94,57 +119,78 @@ export function toggleView(): void {
 export function help(): string {
   const { texts } = ride();
   if (riding) return texts.riding.replace('{view}', outside ? texts.viewInside : texts.viewOutside);
-  return isNear() ? texts.offer : '';
+  const station = stationHere();
+  if (!station) return '';
+  if (line.isWaitingAt(station)) return texts.offer.replace('{to}', nameOf(otherStation(station)));
+  return line.trip ? texts.coming.replace('{seconds}', String(line.secondsLeft)) : texts.call;
+}
+
+function updateDisplays(): void {
+  const { texts } = ride();
+  const { trip } = line;
+  for (const [station, display] of displays) {
+    if (trip)
+      display.show(
+        trip.to === station
+          ? texts.displayComing.replace('{seconds}', String(line.secondsLeft))
+          : texts.displayLeaving,
+      );
+    else display.show(line.isWaitingAt(station) ? texts.displayReady : texts.displayAway);
+  }
 }
 
 function leaveCamera(): void {
   parts.renderer.C.layers.set(0);
 }
 
-function arrive(): void {
-  const [x, z, angle] = ride().exit;
+function arrive({ to }: Trip): void {
+  const [x, z, angle] = ride().stations[to].exit;
   riding = false;
-  isAtTop = true;
   leaveCamera();
-  parts.decks.levelReset();
+  parts.decks.arriveAt(x, z, car.group.position.y + FLOOR_RISE_M);
   Object.assign(game, { x, z, a: angle, v: 0, pitch: 0.06, camDistance: 0, keys: {} });
-  parts.vehicles.say(ride().texts.arrived);
-  parts.sound.sfxDoor();
+  parts.vehicles.say(nameOf(to));
 }
+
+/** 1 in the car, less the further away it is */
+const loudness = (): number =>
+  riding ? 1 : parts.sound.nearness(car.group.position.x, car.group.position.z, HEARD_M);
+
+/** What is heard of the car, null while it stands */
+export const motion = (): FunicularMotion | null => (line.trip ? { speed, level: loudness() } : null);
 
 /** A jump by the map or a restart ends the ride */
-function cancel(): void {
+function endAfterJump(): void {
+  if (!riding || Math.hypot(game.x - expected.x, game.z - expected.z) <= JUMPED_M) return;
   riding = false;
-  isAtTop = false;
+  line.cancel();
   leaveCamera();
-  car.setDoors(1);
-  placeCar(0);
 }
 
-/** One step of the ride, `turn` is -1, 0 or 1 from the keys */
+/** Moves car and doors on. Returns the trip that ended with this step */
+function moveCar(dt: number): Trip | null {
+  const { seconds, doorSeconds, rampSeconds } = ride().times[riding ? 'ride' : 'call'];
+  const { height, doors, arrived } = line.update(dt);
+  const before = travelled;
+  travelled = height * length;
+  const fullSpeed = length / (seconds - 2 * doorSeconds - rampSeconds);
+  if (dt > 0) speed = Math.min(1, Math.abs(travelled - before) / dt / fullSpeed);
+  car.setDoors(doors);
+  if (travelled !== before) placeCar(travelled);
+  return arrived;
+}
+
+/** One step of the car, `turn` of the passenger is -1, 0 or 1 from the keys */
 export function advance(dt: number, turn: number): void {
-  if (Math.hypot(game.x - expected.x, game.z - expected.z) > JUMPED_M) {
-    cancel();
-    return;
-  }
-  elapsed += dt;
+  endAfterJump();
+  const arrived = moveCar(dt);
+  updateDisplays();
+  if (arrived) parts.sound.sfxFunicularDoor(loudness());
+  if (!riding) return;
   game.a += turn * dt * TURN_SPEED;
-  const moment = rideMoment(ride(), elapsed);
-  travelled = moment.progress * length;
-  car.setDoors(moment.doors);
-  placeCar(travelled);
-  tunnel?.light(travelled);
+  tunnel?.light(travelled, direction);
   followCar();
-  if (moment.isOver) arrive();
-}
-
-/** The car waits in the valley station again once nobody is near it at the top */
-export function idle(): void {
-  if (riding || !isAtTop) return;
-  const [x, z] = ride().exit;
-  if (Math.hypot(game.x - x, game.z - z) < RETURN_M) return;
-  isAtTop = false;
-  placeCar(0);
+  if (arrived) arrive(arrived);
 }
 
 export function placeRideCamera(): void {
@@ -158,9 +204,10 @@ export function placeRideCamera(): void {
     camera.position.copy(car.group.localToWorld(new Vector3(-7, 4, -7)));
     camera.lookAt(car.group.localToWorld(new Vector3(0, 1.2, 0.5)));
   } else {
-    camera.position.copy(car.group.localToWorld(EYE.clone()));
+    camera.position.copy(car.group.localToWorld(new Vector3(0, EYE.height, -EYE.back * direction)));
     const { x, y } = car.group.rotation;
-    camera.rotation.set(-x * 0.7 + game.pitch, y + Math.PI - (game.a - heading), 0, 'YXZ');
+    const ahead = direction > 0 ? Math.PI : 0;
+    camera.rotation.set(-x * 0.7 * direction + game.pitch, y + ahead - (game.a - heading), 0, 'YXZ');
   }
   parts.renderer.sky.position.copy(camera.position);
   parts.trees.leafClear.value = 0.5;
@@ -177,7 +224,8 @@ function createTunnel(): RideTunnel {
 }
 
 export function setup(): void {
-  const { way, arrival } = ride();
+  const { way, arrival, times, stations } = ride();
+  line = new FunicularLine(times);
   path = createRidePath(way, arrival);
   length = path.getLength();
   const mouth = new Vector3(...way[1]).distanceTo(new Vector3(...way[0]));
@@ -191,6 +239,12 @@ export function setup(): void {
     if ('isLight' in item) item.layers.enable(TUNNEL_LAYER);
   });
   parts.renderer.S.add(car.group);
+  for (const station of STATIONS) {
+    const display = createRideDisplay(stations[station].display, DISPLAY_M);
+    displays.set(station, display);
+    parts.renderer.S.add(display.group);
+  }
+  updateDisplays();
   car.setDoors(1);
   placeCar(0);
 }

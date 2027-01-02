@@ -1,20 +1,13 @@
-import { Group, LOD, Object3D } from 'three';
+import type { Group } from 'three';
 import type { TibitsContent } from '../../../content/schemas/tibits';
 import { createRandomFor } from '../../../shared/random';
 import type { CityBatch } from '../../building-kit/city-batch';
+import { showNearby, type HouseCity } from '../../building-kit/nearby-details';
 import type { HouseDrawing, TibitsColors, TibitsMaterials } from './house-drawing';
 import { createTibitsMaterials, readColors } from './materials';
 import { drawStreetFront } from './street-front';
 import { drawSurveyedShell, type SurveyedTile } from './surveyed-shell';
 import { drawTower } from './tower';
-
-/** What the house needs of the running city */
-export interface TibitsCity {
-  /** Draws into a batch of its own and returns the group with its meshes */
-  collect: (name: string, draw: (group: Group, batch: CityBatch) => void) => Group;
-  /** Distance from which the fine details are hidden */
-  detailDistance: number;
-}
 
 /** The whole house without the scene around it */
 export function drawHouse(drawing: HouseDrawing, tile: SurveyedTile): void {
@@ -26,11 +19,11 @@ export function drawHouse(drawing: HouseDrawing, tile: SurveyedTile): void {
 /** Tibits, Bahnhofplatz 1a: the former Eidgenössische Bank with its round tower. Its pictures are painted once. */
 export class Tibits {
   readonly #content: TibitsContent;
-  readonly #city: TibitsCity;
+  readonly #city: HouseCity;
   readonly #colors: TibitsColors;
   readonly #materials: TibitsMaterials;
 
-  constructor(content: TibitsContent, city: TibitsCity) {
+  constructor(content: TibitsContent, city: HouseCity) {
     this.#content = content;
     this.#city = city;
     this.#colors = readColors(content);
@@ -49,21 +42,7 @@ export class Tibits {
       };
       drawHouse(drawing, tile);
     });
-    group.add(this.#onlyNearby(near));
-  }
-
-  /** Shows the group only from nearby. Its parts are too small for shadows. */
-  #onlyNearby(near: Group): LOD {
-    near.traverse((object) => {
-      object.castShadow = false;
-    });
     const [x, z] = this.#content.centre;
-    near.position.set(-x, 0, -z);
-    near.updateMatrix();
-    const lod = new LOD();
-    lod.position.set(x, 0, z);
-    lod.addLevel(near, 0);
-    lod.addLevel(new Object3D(), this.#city.detailDistance);
-    return lod;
+    group.add(showNearby(near, { x, z }, this.#city.detailDistance));
   }
 }

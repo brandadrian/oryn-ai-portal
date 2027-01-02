@@ -18,6 +18,8 @@ import {
   drawFurniture,
   type FurnitureLook,
 } from '../../../world/vehicles/street-furniture';
+import { addTileSigns } from '../city/signs';
+import { addTileThings } from '../city/street-things';
 import { content } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
@@ -72,6 +74,22 @@ function isCarRoad(kind: string): boolean {
 }
 const linesOf = createRoadLines(roadWidth);
 
+/** Kerb room beside a road outside the old town, in metres */
+const KERB_M = 0.3;
+
+/** Are the ways around a place loaded? The old town is always there. */
+export const isAreaLoaded = (x: number, z: number, reach: number): boolean =>
+  inCore(x, z) || keysAround(x, z, reach).every((key) => tileOf(key));
+
+/** On a road with cars outside the old town */
+export const isOnRoad = (x: number, z: number): boolean =>
+  keysAround(x, z, 1).some((key) => {
+    const tile = tileOf(key);
+    return (
+      !!tile && linesOf(tile).some((road) => isCarRoad(road[5]) && lineGap(road, x, z) < road[4] + KERB_M)
+    );
+  });
+
 let traffic: DistrictTraffic;
 let crowd: Crowd;
 let showStreetLights: () => void;
@@ -90,7 +108,8 @@ export function districtLife(dt: number): void {
   if (!dt) return;
   showStreetLights();
   if (traffic.step(arrived)) arrived = 0;
-  crowd.step(parts.people.people, isOutside(LEAVING, x, z), arrived);
+  const walkers = parts.people.people.filter((person) => !person.isPlaced);
+  crowd.step(walkers, isOutside(LEAVING, x, z), arrived);
   arrived = Math.max(0, arrived - dt);
 }
 
@@ -185,6 +204,8 @@ function furnish(tile: FurnishedTile, parent: Group, world: FurnitureWorld, look
   cars.forEach((car, i) => tile.trunks.push(...obstacleOf(car, shapes[i])));
   prepareParkedModels(group, shapes);
   tile.life = { group, lamps, cars };
+  addTileSigns(tile, group);
+  addTileThings(tile, group);
   parent.add(group);
   // The obstacles are collected again, now with these
   districts().near = '';

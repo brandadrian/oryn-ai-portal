@@ -1,5 +1,6 @@
 import type { Material, MeshStandardMaterial } from 'three';
 import { clipToOldTown, type GroundPoint } from '../../domain/city/old-town-area';
+import { oldTownHalfWidth } from '../../domain/city/road-kinds';
 import type { Random } from '../../shared/random';
 import type { CityBatch } from '../building-kit/city-batch';
 import { addGrain, paintTexture } from '../rendering/canvas-texture';
@@ -17,8 +18,6 @@ export type MapLine = readonly [
 
 /** Ways without asphalt: the paving of the old town shows there */
 const PAVED_KINDS = ['pedestrian', 'footway', 'steps', 'path', 'cycleway', 'corridor', 'platform'];
-const HALF_WIDTH_M: Partial<Record<string, number>> = { service: 2.1, residential: 3 };
-const USUAL_HALF_WIDTH_M = 4;
 const MEADOW_UP_M = 0.012;
 /** Service ways on the abbey square are paved */
 const ABBEY_SQUARE = { minX: -78, maxX: 96, minZ: 65, maxZ: 151 };
@@ -44,7 +43,7 @@ export function drawStreets(
     }
     if (name) named.push([points, name]);
     const isPaved = PAVED_KINDS.includes(kind) || (kind === 'service' && points.some(isOnAbbeySquare));
-    if (!isPaved) drawAsphalt(batch, street, clipToOldTown(points), HALF_WIDTH_M[kind] ?? USUAL_HALF_WIDTH_M);
+    if (!isPaved) drawAsphalt(batch, street, clipToOldTown(points), oldTownHalfWidth(kind));
   }
   return named;
 }

@@ -32,6 +32,7 @@ import { oldTownPaving } from './old-town-paving';
 import { oldTownShops } from './old-town-shops';
 import { people } from './people';
 import { phone } from './phone';
+import { posters } from './posters';
 import { radio } from './radio';
 import { rail } from './rail';
 import { roadTraffic } from './road-traffic';
@@ -95,6 +96,7 @@ export const schemas = {
   neumarkt,
   people,
   phone,
+  posters,
   radio,
   rail,
   scooters,

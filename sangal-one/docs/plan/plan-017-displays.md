@@ -15,6 +15,17 @@ The only trains that run in the game are those of the Appenzeller Bahn. The SBB,
 
 Buses only exist near the player, so a board would often list none. Therefore each line has a timetable (`headwaySeconds` in `buses.json`), and shortly before a departure a spare bus is put on its line out of sight. The board says «jetzt» only for a bus that stands at the stop or pulls in. If there is no spare bus or no hidden place, the departure drops off the board 20 seconds after it was due. This is weaker than point A2 of FR-105.
 
+## Tests of part C, sample
+
+One column and the two panels of the stop at Marktplatz Bohl, with three invented posters. The posters are content (`posters.json`), a new one follows the [guide](../guides/poster.md).
+
+| Test | How | Result |
+|---|---|---|
+| FR-105 C2 | All pictures are drawn from our own shapes, no photo, logo or real advertisement | Fulfilled |
+| FR-105 C3 | Unit tests `posters`: a new poster and a new column are accepted as content, mistakes are named | Passed |
+| FR-105 C1 look | Pictures of the column and the stop, PC size, software rendering | Adrian looks at the sample |
+| FR-105 C4 frame rate and memory | Groups `speed` and `memory` on the Mac and the PC | Not tested yet |
+
 ## Tests of the sample
 
 | Test | How | Result |

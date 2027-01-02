@@ -1,3 +1,6 @@
+import { distanceBetween, type Point } from '../../shared/geometry';
+import { nearness } from './loudness';
+
 /**
  * Johann Sebastian Bach (1685-1750), Prelude in C major BWV 846, the first bars: public domain.
  * Each bar is a broken chord of five notes, written as MIDI numbers from low to high.
@@ -20,3 +23,18 @@ export const PRELUDE_BARS: readonly (readonly [number, number, number, number, n
 export const PRELUDE_FIGURE = [0, 1, 2, 3, 4, 2, 3, 4] as const;
 
 export const hertzOf = (midi: number): number => 440 * 2 ** ((midi - 69) / 12);
+
+const PORTAL_RANGE = 35;
+
+interface OrganPlace {
+  place: readonly [number, number];
+  portal: readonly [number, number];
+  range: number;
+}
+
+/** How much of the organ is heard (0 to 1), and how close the listener is to the portal. */
+export const organLevel = (organ: OrganPlace, listener: Point): { level: number; atPortal: number } => {
+  const distanceTo = ([x, z]: readonly [number, number]) => distanceBetween({ x, z }, listener);
+  const atPortal = nearness(distanceTo(organ.portal), PORTAL_RANGE);
+  return { level: Math.min(1, nearness(distanceTo(organ.place), organ.range) + atPortal), atPortal };
+};

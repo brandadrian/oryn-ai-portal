@@ -874,7 +874,7 @@ What exists: [FR-094](#proposed-fr-094) plays a crowd at fixed places of the old
 | 3 | At Drei Weieren quiet music comes from loudspeakers on the lawns. It has a direction and gets quieter with distance. The music is made in the game like the radio, with a calm style. | Walk around the ponds |
 | 4 | At the water people are heard splashing, and now and then laughter from further away. | Walk to all three ponds |
 | 5 | It follows the volume «city», stays far quieter than the other sounds ([FR-026](#fr-026)) and stays within the limits of [FR-094](#proposed-fr-094): 40 MB of memory, loaded after the start, only CC0, CC BY or own. | Measurement, check of the source list |
-| 6 | At St. Laurenzen an organ is heard within a few metres, muffled through the walls and clearest at the portal. It fades in and out slowly. | Walk around the church |
+| 6 | At St. Laurenzen an organ is heard when walking past, clearly above the city, muffled through the walls and clearest at the portal. It fades in and out slowly. Louder since Adrian's feedback on 2 January 2027 (volume 0.4, up to 70 m). | Walk around the church |
 | 7 | The organ plays a public domain piece, for example by Bach, made in the game. A recording would need CC0 or CC BY for the performance too. | Adrian listens, check of the source list |
 
 The game is always a summer day, so no switch for season or time of day is needed.

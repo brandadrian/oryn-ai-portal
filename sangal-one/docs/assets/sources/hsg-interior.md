@@ -45,15 +45,18 @@ Both ways are real. Whoever comes from the terrace can go through the main build
 | Light | Dim light through window bands around the hall, a «solemn half-darkness» | Documented | 3, 5 |
 | Main door | Heavy door of iron and glass | Documented | 5 |
 | Stair | Free-standing sculptural concrete stair in the middle of the hall, strong diagonals, goes up to the 1st, 2nd and 3rd floor | Documented | 3, 5, P1–P4 |
-| Stair parapet | Solid concrete, about 1.0 m high, dark red-brown wooden handrail on top | Seen | P1 |
-| Stair treads | Dark grey, about 1.8 m wide per run | Seen / estimate | P1 |
+| Stair parapet | Solid board-marked concrete, about 1.1 m high and 0.25 m thick, red-brown wooden handrail on top. Small red-brown wooden boxes with a light sit in the parapets and walls at about knee height | Seen | P0b, P1 |
+| Stair form | Angular flights of about 12 steps, turning at landings. In the middle a large closed concrete body floats above the hall and carries the upper flights | Seen | P0b |
+| Stair treads | Dark grey, about 1.8 m wide per run, rise 0.16 m, tread 0.30 m | Seen / estimate | P0b, P1 |
 | Columns | Square, board-marked concrete, about 0.8 × 0.8 m, in a grid of about 7 m | Seen / estimate | P1 |
 | Ceiling | Board-marked concrete, about 4.5 m above the floor in the ground floor, square recessed lights about 0.6 × 0.3 m | Seen / estimate | P1 |
-| Floor | Dark grey polished stone floor (terrazzo look), reflects the lights | Seen | P1 |
+| Floor | Grey polished stone slabs with a fine grain, about 0.6 × 0.6 m, reflect the lights | Seen / estimate (slab size) | P0b, P1 |
+| Skylight | A square skylight above the stair well, about 3 × 3 m; the mobile hangs there (protected art, placeholder only) | Seen / estimate | P0b |
+| Walls | Upper floors behind a red-brown wooden band with white walls, a long board with leaflets at the ground floor, a window band at the far end | Seen | P0b |
 | Wooden bands | Dark wood fascia along the edge of the upper floors | Seen | P1 |
 | Info desk | White counters in the ground floor | Seen | P1, P5 |
 | Cafeteria | In the ground floor, students sit there in the breaks | Seen | P6 |
-| Colours | Concrete `#b8b4ab`, floor `#4a4a47`, handrail `#5a2e22`, wood fascia `#4b3427`, counters `#eeeeea` | Estimate from P1 | – |
+| Colours | Concrete `#c4c1ba`, floor `#6b6c6c`, stair treads `#4a4b4d`, handrail and light boxes `#7b3e24`, wood band `#6a3a22`, counters `#eeeeea` | Estimate from P0b and P1 | – |
 
 ## Library building 09: foyer and Avenue
 
@@ -147,6 +150,7 @@ The architecture of both buildings is also a work. The game already shows the ou
 | # | Photo | Shows | Author | Licence |
 |---|---|---|---|---|
 | P0 | Photo of the Audimax during a conference, sent by Adrian on 2 January 2027 | **Audimax today**: rows, chairs, gallery, three screens, ceiling, stage | unknown | Unknown, therefore **not in the repository**. Only looked at; people and slides not used |
+| P0b | Photo of the hall of the main building 01 from the upper floor, sent by Adrian on 2 January 2027 | **Hall 01 today**: stair, floating concrete body, skylight, floor | unknown | Unknown, therefore **not in the repository**. Only looked at |
 | P1 | [Erdgeschoss des Hauptgebäudes, in der Mitte die grosse Treppe, hinten die Keramikplatten von Joan Miro (2010)](https://commons.wikimedia.org/wiki/File:Innenansichten_Hauptgeb%C3%A4ude_nach_der_Sanierung_2010_Erdgeschoss_des_Hauptgeb%C3%A4udes,_in_der_Mitte_die_grosse_Treppe,_hinten_die_Keramikplatten_von_Joan_Miro_(November_2010)_HSGH_022-002146-15.jpg) | Entrance hall 01, stair, columns, floor | Hanspeter Schiess, HSG archive | CC BY-SA 4.0 |
 | P2 | [Erdgeschoss des Hauptgebäudes, in der Mitte die grosse Treppe (2010)](https://commons.wikimedia.org/wiki/File:Innenansichten_Hauptgeb%C3%A4ude_nach_der_Sanierung_2010_Erdgeschoss_des_Hauptgeb%C3%A4udes,_in_der_Mitte_die_grosse_Treppe_(November_2010)_HSGH_022-002146-16.jpg) | Stair, upright | HSG archive | CC BY-SA 4.0 |
 | P3 | [1. Obergeschoss, in der Mitte die grosse Treppe (2010)](https://commons.wikimedia.org/wiki/File:Innenansichten_Hauptgeb%C3%A4ude_nach_der_Sanierung_2010_1._Obergeschoss_des_Hauptgeb%C3%A4udes,_in_der_Mitte_die_grosse_Treppe_(August_2010)_HSGH_022-002146-11.jpg) | Upper floor of the hall | HSG archive | CC BY-SA 4.0 |

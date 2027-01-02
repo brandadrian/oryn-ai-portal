@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { rideMoment } from '../../src/domain/transit/funicular';
+import { FunicularLine, rideMoment } from '../../src/domain/transit/funicular';
 
 const TIMES = { seconds: 45, doorSeconds: 2.5, rampSeconds: 5 };
 
@@ -23,5 +23,45 @@ describe('ride of the funicular', () => {
       expect(progress - before).toBeLessThan(0.004);
       before = progress;
     }
+  });
+});
+
+const CALL = { seconds: 12, doorSeconds: 1.5, rampSeconds: 3 };
+
+describe('car of the funicular', () => {
+  const line = () => new FunicularLine({ ride: TIMES, call: CALL });
+
+  it('rides up and back down', () => {
+    const car = line();
+    expect(car.ride()).toBe(true);
+    expect(car.update(22.5).height).toBeCloseTo(0.5);
+    expect(car.update(22.5)).toEqual({ doors: 1, height: 1, arrived: { to: 'top', isRide: true } });
+    expect(car.isWaitingAt('top')).toBe(true);
+    car.ride();
+    car.update(2.5);
+    expect(car.update(0).height).toBe(1);
+    expect(car.update(42.5)).toEqual({ doors: 1, height: 0, arrived: { to: 'valley', isRide: true } });
+  });
+
+  it('comes within 15 seconds when it is called from the other station', () => {
+    const car = line();
+    expect(car.call('valley')).toBe(false);
+    expect(car.call('top')).toBe(true);
+    expect(car.call('top')).toBe(false);
+    expect(car.ride()).toBe(false);
+    expect(car.secondsLeft).toBeLessThanOrEqual(15);
+    car.update(5.5);
+    expect(car.secondsLeft).toBe(7);
+    expect(car.update(6.5).arrived).toEqual({ to: 'top', isRide: false });
+    expect(car.secondsLeft).toBe(0);
+  });
+
+  it('stands where it started after a cancelled ride', () => {
+    const car = line();
+    car.ride();
+    car.update(20);
+    car.cancel();
+    expect(car.isWaitingAt('valley')).toBe(true);
+    expect(car.update(1)).toEqual({ doors: 1, height: 0, arrived: null });
   });
 });

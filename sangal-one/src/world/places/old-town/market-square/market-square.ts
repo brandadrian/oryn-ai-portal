@@ -22,7 +22,7 @@ import { createPhotoKit, type MarketFacades, type PhotoKit } from './photo-kit';
 import { drawRondelle } from './rondelle';
 import { drawStopRoof } from './stop-roof';
 import { drawStopThings } from './stop-things';
-import { drawBellLanterns, drawSignposts } from './street-things';
+import { drawBellLanterns } from './street-things';
 import { drawTracks } from './tracks';
 import { drawVadian } from './vadian';
 import { drawWaaghaus } from './waaghaus';
@@ -75,7 +75,6 @@ export function drawMarketSquare(
   drawRestWalls(photo.fronts);
   const clearPavilion = drawRondelle(photo);
   drawBellLanterns(site);
-  drawSignposts(photo);
   drawTracks(site);
   drawStopRoof(site);
   drawStopThings(site);

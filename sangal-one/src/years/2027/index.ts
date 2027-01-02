@@ -8,6 +8,8 @@ import menus from '../../content/shared/menus.json';
 import models from '../../content/2027/models.json';
 import sounds from '../../content/2027/sounds.json';
 import dreiweieren from '../../content/2027/dreiweieren.json';
+import type { SignsContent } from '../../content/schemas/signs';
+import signs from '../../content/2027/signs.json';
 import south from '../../content/2027/south.json';
 import stadium from '../../content/2027/stadium.json';
 import radio from '../../content/2027/radio.json';
@@ -39,6 +41,7 @@ import abbey from '../../content/2027/abbey.json';
 import graben from '../../content/2027/graben.json';
 import people from '../../content/2027/people.json';
 import phone from '../../content/2027/phone.json';
+import posters from '../../content/2027/posters.json';
 import buses from '../../content/2027/buses.json';
 import rail from '../../content/2027/rail.json';
 import roadTraffic from '../../content/2027/road-traffic.json';
@@ -52,6 +55,7 @@ import westLanes from '../../content/2027/west-lanes.json';
 import eastLanes from '../../content/2027/east-lanes.json';
 import marketSquare from '../../content/2027/market-square.json';
 import tibits from '../../content/2027/tibits.json';
+import kantonalbank from '../../content/2027/kantonalbank.json';
 import underpasses from '../../content/2027/underpasses.json';
 import voices from '../../content/2027/voices.json';
 import waters from '../../content/2027/waters.json';
@@ -88,14 +92,18 @@ export const year: CityYear = {
     blumenbergplatz,
     station,
     tibits,
+    kantonalbank,
     bridges,
     oldTownFurniture,
     // The JSON import widens the words of `kind` and `material`, the content check has checked them
     streetThings: streetThings as StreetThingsContent,
     phone,
+    posters,
     radio,
     scooters,
     sounds,
+    // The JSON import widens pairs and words, the content check has checked them
+    signs: signs as unknown as SignsContent,
     south,
     dreiweieren,
     stadium,

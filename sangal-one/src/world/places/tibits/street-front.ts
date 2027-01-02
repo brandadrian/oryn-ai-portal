@@ -1,10 +1,10 @@
 import type { TibitsFront } from '../../../content/schemas/tibits';
 import { drawDormer } from './dormer';
 import type { HouseDrawing } from './house-drawing';
-import { Mason, type Opening } from './mason';
+import { Mason, type Opening } from '../../building-kit/masonry/mason';
 import { drawPilaster } from './pilaster';
 import { BAND, BAND_TOP, EAVE, GROUND, PILASTER_TOP, PLINTH_TOP, SECOND_FLOOR } from './storeys';
-import { FlatSurface, type Span } from './wall-surface';
+import { FlatSurface, type Span } from '../../building-kit/masonry/wall-surface';
 import {
   drawHallWindow,
   drawWindowGroup,
@@ -25,6 +25,8 @@ const SIDE_DOOR = { half: 0.85, up: [GROUND, 3.6], depth: 0.5, head: 2.6 } as co
 const END_PILASTER_M = 0.5;
 const EAVE_OUT_M = 0.72;
 const LETTERS_M = { length: 12.4, height: 0.78 };
+/** Hangs on two rods, so far out that the round tower does not hide the name */
+const SIGN = { back: 0.7, front: 1.65, size: 0.95, height: 4.35 };
 const PIPE = 0x3b3733;
 const BOARD = 0x26272a;
 
@@ -138,11 +140,14 @@ function drawTowerEnd({ house, mason, spec, length }: Front): void {
   const isStart = spec.towerAt === 'start';
   const [pipe, sign] = isStart ? [0.14, 0.95] : [length - 0.14, length - 0.95];
   mason.part('part', [pipe, (GROUND + 14.4) / 2, 0.2], [0.12, 14.4 - GROUND, 0.12], PIPE);
-  mason.part('part', [sign, 4.35, 1.1], [0.1, 0.95, 0.95], BOARD);
+  const { back, front, size, height } = SIGN;
+  mason.part('part', [sign, height, front], [0.1, size, size], BOARD);
+  for (const up of [height - size / 3, height + size / 3])
+    mason.part('trim', [sign, up, back], [0.04, 0.04, back], BOARD);
   const letters = mason.with(house.materials.entranceLetters);
   for (const side of [-1, 1]) {
     // The name is read from both sides, its left end is towards the reader's left
-    const [start, end] = side < 0 ? [0.19, 1.06] : [1.06, 0.19];
+    const [start, end] = side < 0 ? [back + 0.04, front - 0.04] : [front - 0.04, back + 0.04];
     letters.across(sign + side * 0.06, [4.25, 4.47], [start, end]);
   }
 }

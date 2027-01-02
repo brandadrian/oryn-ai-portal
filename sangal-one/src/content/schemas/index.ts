@@ -33,12 +33,14 @@ import { oldTownPaving } from './old-town-paving';
 import { oldTownShops } from './old-town-shops';
 import { people } from './people';
 import { phone } from './phone';
+import { posters } from './posters';
 import { radio } from './radio';
 import { rail } from './rail';
 import { roadTraffic } from './road-traffic';
 import { roadVehicles } from './road-vehicles';
 import { scooters } from './scooters';
 import { sounds } from './sounds';
+import { signs } from './signs';
 import { south } from './south';
 import { stadium } from './stadium';
 import { start } from './start';
@@ -49,6 +51,7 @@ import { streetPeople } from './street-people';
 import { streetThings } from './street-things';
 import { talk } from './talk';
 import { tibits } from './tibits';
+import { kantonalbank } from './kantonalbank';
 import { underpasses } from './underpasses';
 import { university } from './university';
 import { voices } from './voices';
@@ -96,10 +99,12 @@ export const schemas = {
   neumarkt,
   people,
   phone,
+  posters,
   radio,
   rail,
   scooters,
   sounds,
+  signs,
   south,
   spisergasse: streetHouses,
   stadium,
@@ -107,6 +112,7 @@ export const schemas = {
   station,
   talk,
   tibits,
+  kantonalbank,
   underpasses,
   university,
   voices,

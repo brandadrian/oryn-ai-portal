@@ -36,6 +36,7 @@ import { createTrainBuilder } from '../../../world/vehicles/train-builder';
 import { HALF_WIDTH } from '../../../world/vehicles/train-model';
 import type { ModelRun } from '../../../world/vehicles/train-types';
 import { content } from '../core/loaded-data';
+import { gameModels } from '../core/game-models';
 import { game } from '../core/state';
 import { parts } from '../parts';
 import { startDepartureBoards } from './departure-boards';
@@ -125,6 +126,8 @@ const createBody = (): TrainBody =>
     rideText,
     vehicleType: TRAIN_TYPE,
     driverAi: DRIVER,
+    loadModel: (look) => gameModels().create(look),
+    mayLoad: () => !parts.start.starting,
   });
 
 const createSounds = (): RailSounds =>

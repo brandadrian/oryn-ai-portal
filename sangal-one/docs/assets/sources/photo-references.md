@@ -839,3 +839,34 @@ Only looked at for shape and colour, no photo is part of the repository. The rig
 | [Restaurant Tibits](https://thisismysaintgallen.com/restaurant-tibits/) | Clarissa Schwarz | All rights reserved |
 | [Tibits St. Gallen](https://www.happycow.net/reviews/tibits-st-gallen-114055) | HappyCow | All rights reserved |
 | [Essen in der Bankschalterhalle](https://www.saiten.ch/essen-in-der-bankschalterhalle/), history of the building | Saiten | All rights reserved |
+
+## Kantonalbank, headquarters
+
+Only looked at for shape and colour, no photo is part of the repository. The rights stay with the named pages. No photo of the branch in Multergasse was found.
+
+| Photo or page | Author | Licence |
+|---|---|---|
+| [Hauptsitz St.Galler Kantonalbank](https://www.rlc.ch/de/referenzen/hauptsitz-st-galler-kantonalbank-st-gallen-263), ground floor at night, plan and section | RLC Architekten | All rights reserved |
+| Headquarters by day, entrance and lettering, in the press pictures on [sgkb.ch](https://www.sgkb.ch/) | St.Galler Kantonalbank | All rights reserved |
+| Headquarters with Bahnhofstrasse, on [fuw.ch](https://www.fuw.ch/) and [leaderdigital.ch](https://www.leaderdigital.ch/) | Finanz und Wirtschaft, Leader | All rights reserved |
+
+## Raiffeisen houses at Raiffeisenplatz
+
+Only looked at for shape and colour, no photo is part of the repository. The rights stay with the named pages. The north side of the metal house and the ground floor of the high building are only partly visible on them.
+
+| Photo or page | Author | Licence |
+|---|---|---|
+| [Raiffeisenplatz 8](https://swiss-arc.ch/), project page with photos of all sides | K&L Architekten, Swiss Arc | All rights reserved |
+| Raiffeisenplatz as a panorama, on [flickr.com](https://www.flickr.com/) | Not noted | All rights reserved |
+| Entrance and concrete grid, in articles of [beobachter.ch](https://www.beobachter.ch/) and [leaderdigital.ch](https://www.leaderdigital.ch/) | Not noted | All rights reserved |
+| Red Square with the houses, on [switzerlanding.com](https://switzerlanding.com/) and [alamy.de](https://www.alamy.de/) | Not noted | All rights reserved |
+
+## Neumarkt 1 to 5, fronts
+
+Only looked at for shape and colour, no photo is part of the repository. The rights stay with the named pages. The photos from Wikimedia Commons are listed above under "Multergasse and Neumarkt".
+
+| Photo or page | Author | Licence |
+|---|---|---|
+| [Sanierung Neumarkt 3/4/5 St. Gallen](https://aepli.ch/referenze/sanierung-neumarkt-3-4-5-st-gallen/) | Aepli Metallbau | All rights reserved |
+| [Neumarkt 1 & 2](https://www.world-architects.com/de/mint-architecture/project/neumarkt-1-and-2), steps and entrance | Mint Architecture | All rights reserved |
+| [Neumarkt 1 from the crossing](https://www.kinderarzthaus.ch/) | Kinderarzthaus | All rights reserved |

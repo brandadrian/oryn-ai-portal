@@ -12,6 +12,7 @@ import {
   drawMarketSquare,
   type MarketSquare,
 } from '../../../../world/places/old-town/market-square/market-square';
+import { drawPosterStands } from '../../../../world/places/old-town/market-square/poster-stands';
 import { wallsBehindFronts } from '../../../../world/places/old-town/market-square/rest-walls';
 import { ownerOf, type MeasuredHouse } from '../../../../world/places/old-town/measured-city';
 import { content, measured } from '../../core/loaded-data';
@@ -100,6 +101,7 @@ export function setup(): void {
     drawRestWalls,
     facades: { houses: content.facades.houses, walls: wallsAtSquare() },
   });
+  drawPosterStands(site, content.posters);
   marketFurniture = () => {
     drawLater(createFurniture());
   };

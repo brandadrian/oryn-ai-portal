@@ -12,19 +12,25 @@ const PLAIN_UVS = [
 ] as const;
 
 export function drawShopSigns(bowl: Bowl): void {
-  for (const [u, w] of [
+  for (const [along, deep] of [
     [-52, 9],
     [14, 10],
   ] as const) {
-    const i = bowl.plan.outline.findIndex((p, k) => p[1] > 40 && p[0] >= u && bowl.outer(k + 1)[0] < u);
-    const a = bowl.uv(i, 1.065);
-    const b = bowl.uv(i + 1, 1.065);
-    const d: Spot = [b[0] - a[0], b[1] - a[1]];
-    const l = Math.hypot(...d);
-    const e: Spot = [d[0] / l, d[1] / l];
-    const m: Spot = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const i = bowl.plan.outline.findIndex(
+      (point2, step) => point2[1] > 40 && point2[0] >= along && bowl.outer(step + 1)[0] < along,
+    );
+    const first = bowl.uv(i, 1.065);
+    const second = bowl.uv(i + 1, 1.065);
+    const fourth: Spot = [second[0] - first[0], second[1] - first[1]];
+    const length = Math.hypot(...fourth);
+    const eave: Spot = [fourth[0] / length, fourth[1] / length];
+    const material: Spot = [(first[0] + second[0]) / 2, (first[1] + second[1]) / 2];
     const corner = (sign: number, y: number): Position =>
-      point(m[0] + (sign * (e[0] * -w)) / 2, m[1] + (sign * (e[1] * -w)) / 2, Y0 + y);
+      point(
+        material[0] + (sign * (eave[0] * -deep)) / 2,
+        material[1] + (sign * (eave[1] * -deep)) / 2,
+        Y0 + y,
+      );
     if (i >= 0)
       bowl.quad(bowl.materials.shop, 0xffffff, {
         corners: [corner(-1, 4.2), corner(1, 4.2), corner(1, 5.5), corner(-1, 5.5)],
@@ -36,44 +42,44 @@ export function drawShopSigns(bowl: Bowl): void {
 export function drawPylon(bowl: Bowl, tile: StadiumTile): void {
   const x = -5337;
   const z = 1873;
-  const g = -17.3;
-  const w = 1.5;
-  const e = [Math.cos(0.1) * w, Math.sin(0.1) * w] as const;
-  const h = 17;
-  for (const s of [-1, 1]) {
-    const d = [-0.35 * s * Math.sin(0.1), 0.35 * s * Math.cos(0.1)] as const;
+  const base = -17.3;
+  const deep2 = 1.5;
+  const eave2 = [Math.cos(0.1) * deep2, Math.sin(0.1) * deep2] as const;
+  const rise = 17;
+  for (const sign2 of [-1, 1]) {
+    const fourth2 = [-0.35 * sign2 * Math.sin(0.1), 0.35 * sign2 * Math.cos(0.1)] as const;
     bowl.quad(bowl.materials.pylon, 0xffffff, {
       corners: [
-        [x - e[0] * s + d[0], g, z - e[1] * s + d[1]],
-        [x + e[0] * s + d[0], g, z + e[1] * s + d[1]],
-        [x + e[0] * s + d[0], g + h, z + e[1] * s + d[1]],
-        [x - e[0] * s + d[0], g + h, z - e[1] * s + d[1]],
+        [x - eave2[0] * sign2 + fourth2[0], base, z - eave2[1] * sign2 + fourth2[1]],
+        [x + eave2[0] * sign2 + fourth2[0], base, z + eave2[1] * sign2 + fourth2[1]],
+        [x + eave2[0] * sign2 + fourth2[0], base + rise, z + eave2[1] * sign2 + fourth2[1]],
+        [x - eave2[0] * sign2 + fourth2[0], base + rise, z - eave2[1] * sign2 + fourth2[1]],
       ],
     });
   }
-  bowl.batch.part('part', [x, g + h / 2, z], [3.1, h + 0.1, 0.6], -0.1, 0xd7dad8);
+  bowl.batch.part('part', [x, base + rise / 2, z], [3.1, rise + 0.1, 0.6], -0.1, 0xd7dad8);
   tile.trunks.push([x, z, 1.5]);
 }
 
 /** One side of the annex: plinth, shop front, grey-blue sheet and roof edge */
-function drawAnnexSide(bowl: Bowl, [a, b]: Spot, [c, d]: Spot, top: number): void {
+function drawAnnexSide(bowl: Bowl, [first2, second2]: Spot, [third, fourth3]: Spot, top: number): void {
   const { concrete, glass, clad, roofM } = bowl.materials;
-  const l = Math.hypot(c - a, d - b);
-  const n = Math.max(1, Math.round(l / 5));
-  const h = (top - Y0 - 4.6) / 4;
+  const length2 = Math.hypot(third - first2, fourth3 - second2);
+  const count = Math.max(1, Math.round(length2 / 5));
+  const rise2 = (top - Y0 - 4.6) / 4;
   const band = (y0: number, y1: number): readonly [Position, Position, Position, Position] => [
-    point(a, b, y0),
-    point(c, d, y0),
-    point(c, d, y1),
-    point(a, b, y1),
+    point(first2, second2, y0),
+    point(third, fourth3, y0),
+    point(third, fourth3, y1),
+    point(first2, second2, y1),
   ];
   bowl.quad(concrete, 0x9a9a94, { corners: band(-22, Y0 + 0.3) });
   bowl.quad(glass, 0xffffff, {
     corners: band(Y0 + 0.3, Y0 + 4.6),
     uvs: [
       [0, 0],
-      [n, 0],
-      [n, 1],
+      [count, 0],
+      [count, 1],
       [0, 1],
     ],
   });
@@ -81,9 +87,9 @@ function drawAnnexSide(bowl: Bowl, [a, b]: Spot, [c, d]: Spot, top: number): voi
     corners: band(Y0 + 4.6, top),
     uvs: [
       [0, 0],
-      [l / 4, 0],
-      [l / 4, h],
-      [0, h],
+      [length2 / 4, 0],
+      [length2 / 4, rise2],
+      [0, rise2],
     ],
   });
   bowl.quad(roofM, 0x3f474b, { corners: band(top, top + 0.7) });

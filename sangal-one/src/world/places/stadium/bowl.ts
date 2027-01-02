@@ -19,7 +19,7 @@ export const GREEN = 0x0b7a3e;
 export const STEEL = 0x33393d;
 export const CONCRETE_LIGHT = 0xc9c7c0;
 
-export const rake = (t: number): number => 1.1 + 17.9 * t;
+export const rake = (tile: number): number => 1.1 + 17.9 * tile;
 
 export interface Quad {
   corners: readonly [Position, Position, Position, Position];
@@ -47,12 +47,12 @@ export class Bowl {
   ) {
     const { outline, inner, count } = plan;
     for (let i = 1; i <= count; i++) {
-      const a = outline[i - 1] ?? [0, 0, 0];
-      const b = outline[i % count] ?? [0, 0, 0];
-      const c = inner[i - 1] ?? [0, 0];
-      const d = inner[i % count] ?? [0, 0];
-      this.#outer.push((this.#outer[i - 1] ?? 0) + Math.hypot(a[0] - b[0], a[1] - b[1]));
-      this.#inner.push((this.#inner[i - 1] ?? 0) + Math.hypot(c[0] - d[0], c[1] - d[1]));
+      const first = outline[i - 1] ?? [0, 0, 0];
+      const second = outline[i % count] ?? [0, 0, 0];
+      const third = inner[i - 1] ?? [0, 0];
+      const fourth = inner[i % count] ?? [0, 0];
+      this.#outer.push((this.#outer[i - 1] ?? 0) + Math.hypot(first[0] - second[0], first[1] - second[1]));
+      this.#inner.push((this.#inner[i - 1] ?? 0) + Math.hypot(third[0] - fourth[0], third[1] - fourth[1]));
     }
   }
 
@@ -76,19 +76,19 @@ export class Bowl {
   }
 
   /** On ray i: t = 0 at the pitch, t = 1 at the outer wall */
-  uv(i: number, t: number): Spot {
-    const q = this.plan.inner[i % this.count] ?? [0, 0];
-    const p = this.outer(i);
-    return [q[0] + (p[0] - q[0]) * t, q[1] + (p[1] - q[1]) * t];
+  uv(i: number, tile2: number): Spot {
+    const item = this.plan.inner[i % this.count] ?? [0, 0];
+    const point2 = this.outer(i);
+    return [item[0] + (point2[0] - item[0]) * tile2, item[1] + (point2[1] - item[1]) * tile2];
   }
 
   /** `y` above the pitch */
-  pt(i: number, t: number, y: number): Position {
-    return point(...this.uv(i, t), Y0 + y);
+  pt(i: number, tile3: number, y: number): Position {
+    return point(...this.uv(i, tile3), Y0 + y);
   }
 
-  sx(i: number, t: number): number {
-    return this.alongInner(i) * (1 - t) + this.alongOuter(i) * t;
+  sx(i: number, tile4: number): number {
+    return this.alongInner(i) * (1 - tile4) + this.alongOuter(i) * tile4;
   }
 
   quad(material: Material, color: number, { corners, uvs }: Quad): void {
@@ -101,15 +101,15 @@ export class Bowl {
     i: number,
     { t: [t0, t1], y: [y0, y1], picture: [su, sv] = [4, 4] }: Strip,
   ): void {
-    const k = i + 1;
-    const l = Math.hypot((t1 - t0) * 24, y1 - y0) / sv;
+    const step = i + 1;
+    const length = Math.hypot((t1 - t0) * 24, y1 - y0) / sv;
     this.quad(material, color, {
-      corners: [this.pt(i, t0, y0), this.pt(k, t0, y0), this.pt(k, t1, y1), this.pt(i, t1, y1)],
+      corners: [this.pt(i, t0, y0), this.pt(step, t0, y0), this.pt(step, t1, y1), this.pt(i, t1, y1)],
       uvs: [
         [this.sx(i, t0) / su, 0],
-        [this.sx(k, t0) / su, 0],
-        [this.sx(k, t1) / su, l],
-        [this.sx(i, t1) / su, l],
+        [this.sx(step, t0) / su, 0],
+        [this.sx(step, t1) / su, length],
+        [this.sx(i, t1) / su, length],
       ],
     });
   }
@@ -117,37 +117,42 @@ export class Bowl {
   wall(
     material: Material,
     color: number,
-    [i, t]: readonly [number, number],
+    [i, tile5]: readonly [number, number],
     [y0, y1]: readonly [number, number],
     [su, sv]: readonly [number, number] = [4, 4],
   ): void {
     this.quad(material, color, {
-      corners: [this.pt(i, t, y0), this.pt(i + 1, t, y0), this.pt(i + 1, t, y1), this.pt(i, t, y1)],
+      corners: [
+        this.pt(i, tile5, y0),
+        this.pt(i + 1, tile5, y0),
+        this.pt(i + 1, tile5, y1),
+        this.pt(i, tile5, y1),
+      ],
       uvs: [
-        [this.sx(i, t) / su, y0 / sv],
-        [this.sx(i + 1, t) / su, y0 / sv],
-        [this.sx(i + 1, t) / su, y1 / sv],
-        [this.sx(i, t) / su, y1 / sv],
+        [this.sx(i, tile5) / su, y0 / sv],
+        [this.sx(i + 1, tile5) / su, y0 / sv],
+        [this.sx(i + 1, tile5) / su, y1 / sv],
+        [this.sx(i, tile5) / su, y1 / sv],
       ],
     });
   }
 
   /** Bar from one point to another */
   bar(
-    a: Position,
-    b: Position,
+    first2: Position,
+    second2: Position,
     [width, height]: readonly [number, number],
     color: number,
     kind = 'part',
   ): void {
-    const dx = b[0] - a[0];
-    const dz = b[2] - a[2];
-    const l = Math.hypot(dx, dz);
+    const dx = second2[0] - first2[0];
+    const dz = second2[2] - first2[2];
+    const length2 = Math.hypot(dx, dz);
     this.batch.part(
       kind,
-      [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2],
-      [Math.hypot(l, b[1] - a[1]), height, width],
-      [Math.atan2(-dz, dx), Math.atan2(b[1] - a[1], l)],
+      [(first2[0] + second2[0]) / 2, (first2[1] + second2[1]) / 2, (first2[2] + second2[2]) / 2],
+      [Math.hypot(length2, second2[1] - first2[1]), height, width],
+      [Math.atan2(-dz, dx), Math.atan2(second2[1] - first2[1], length2)],
       color,
     );
   }
@@ -162,7 +167,7 @@ export class Bowl {
     this.batch.part('part', at, size, turn, color);
   }
 
-  world(u: number, v: number): [number, number] {
-    return toWorld(u, v);
+  world(along2: number, value: number): [number, number] {
+    return toWorld(along2, value);
   }
 }

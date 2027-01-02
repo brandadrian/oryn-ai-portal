@@ -5,7 +5,12 @@ import type { Position } from '../../../shared/geometry';
 export type Spot = readonly [u: number, v: number];
 /** Corner of the outline with the height of the ground before it */
 export type Corner = readonly [u: number, v: number, ground: number];
-export type Gate = { s: number; a: number; b: number; u: number };
+export interface Gate {
+  s: number;
+  a: number;
+  b: number;
+  u: number;
+}
 
 export const Y0 = -11.65;
 const CX = -5387.22;
@@ -64,9 +69,9 @@ const RAW: readonly Corner[] = [
   [81.6, -40.5, -11.3],
 ];
 
-export const toWorld = (u: number, v: number): [number, number] => [
-  CX + u * CO + v * SI,
-  CZ - u * SI + v * CO,
+export const toWorld = (along2: number, value: number): [number, number] => [
+  CX + along2 * CO + value * SI,
+  CZ - along2 * SI + value * CO,
 ];
 
 export const toPitch = (x: number, z: number): [number, number] => [
@@ -74,13 +79,18 @@ export const toPitch = (x: number, z: number): [number, number] => [
   (x - CX) * SI + (z - CZ) * CO,
 ];
 
-export function point(u: number, v: number, y: number): Position {
-  const [x, z] = toWorld(u, v);
+export function point(along3: number, value2: number, y: number): Position {
+  const [x, z] = toWorld(along3, value2);
   return [x, y, z];
 }
 
-export const isGateEdge = ([u, v]: Corner): boolean =>
-  GATES.some((g) => Math.sign(u) === g.s && Math.abs(Math.abs(u) - g.u) < 0.01 && (v === g.a || v === g.b));
+export const isGateEdge = ([along4, value3]: Corner): boolean =>
+  GATES.some(
+    (base) =>
+      Math.sign(along4) === base.s &&
+      Math.abs(Math.abs(along4) - base.u) < 0.01 &&
+      (value3 === base.a || value3 === base.b),
+  );
 
 export interface Plan {
   outline: readonly Corner[];
@@ -92,39 +102,44 @@ export interface Plan {
 /** Puts the gates in and cuts long sides into fields of at most 8.5 m */
 function cutOutline(): { outline: Corner[]; gateAt: Map<number, Gate> } {
   const west = GATES[1];
-  const raw = RAW.flatMap((p, i): Corner[] =>
-    i === 24 && west ? [p, [-83.05, west.b, -11.65], [-83.05, west.a, -11.65]] : [p],
+  const raw = RAW.flatMap((point2, i): Corner[] =>
+    i === 24 && west ? [point2, [-83.05, west.b, -11.65], [-83.05, west.a, -11.65]] : [point2],
   );
   const outline: Corner[] = [];
   const gateAt = new Map<number, Gate>();
-  raw.forEach((p, i) => {
-    const q = raw[(i + 1) % raw.length] ?? p;
+  raw.forEach((point3, i) => {
+    const item = raw[(i + 1) % raw.length] ?? point3;
     const gate = GATES.find(
-      (g) => Math.sign(p[0]) === g.s && Math.min(p[1], q[1]) === g.a && Math.max(p[1], q[1]) === g.b,
+      (base2) =>
+        Math.sign(point3[0]) === base2.s &&
+        Math.min(point3[1], item[1]) === base2.a &&
+        Math.max(point3[1], item[1]) === base2.b,
     );
-    const n = gate ? 1 : Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 8.5));
+    const count2 = gate
+      ? 1
+      : Math.max(1, Math.ceil(Math.hypot(item[0] - point3[0], item[1] - point3[1]) / 8.5));
     if (gate) gateAt.set(outline.length, gate);
-    for (let k = 0; k < n; k++)
+    for (let step = 0; step < count2; step++)
       outline.push([
-        p[0] + ((q[0] - p[0]) * k) / n,
-        p[1] + ((q[1] - p[1]) * k) / n,
-        p[2] + ((q[2] - p[2]) * k) / n,
+        point3[0] + ((item[0] - point3[0]) * step) / count2,
+        point3[1] + ((item[1] - point3[1]) * step) / count2,
+        point3[2] + ((item[2] - point3[2]) * step) / count2,
       ]);
   });
   return { outline, gateAt };
 }
 
 /** Inner edge at the pitch, along the ray from the middle */
-function innerOf(p: Corner): Spot {
-  const [u, v] = p;
-  if (isGateEdge(p)) return [HA * Math.sign(u), v];
-  if (u < -83 && v > 21.2 && v < 32.5) return [-HA, 21.2 + (v - 21.2) * 0.175];
-  const s = Math.min(
-    HA / Math.abs(u || 1e-6),
-    HB / Math.abs(v || 1e-6),
-    (HA + HB - HC) / (Math.abs(u) + Math.abs(v)),
+function innerOf(point4: Corner): Spot {
+  const [along5, value4] = point4;
+  if (isGateEdge(point4)) return [HA * Math.sign(along5), value4];
+  if (along5 < -83 && value4 > 21.2 && value4 < 32.5) return [-HA, 21.2 + (value4 - 21.2) * 0.175];
+  const sign = Math.min(
+    HA / Math.abs(along5 || 1e-6),
+    HB / Math.abs(value4 || 1e-6),
+    (HA + HB - HC) / (Math.abs(along5) + Math.abs(value4)),
   );
-  return [u * s, v * s];
+  return [along5 * sign, value4 * sign];
 }
 
 export function createPlan(): Plan {

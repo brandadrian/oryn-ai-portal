@@ -6,14 +6,14 @@ import { DECK, EDGE, LOGE, MESH, ROOF_I, ROOF_O, SLAB, STEEL, rake, type Bowl } 
 import { Y0, isGateEdge } from './plan';
 
 const isGateAt = (bowl: Bowl, i: number): boolean => {
-  const [u, v, g] = bowl.outer(i);
-  return isGateEdge([u, v, g]);
+  const [along, value, base] = bowl.outer(i);
+  return isGateEdge([along, value, base]);
 };
 
 const rotOf = (bowl: Bowl, i: number): number => {
-  const a = bowl.pt(i, 1, 0);
-  const b = bowl.pt(i, 0, 0);
-  return Math.atan2(-(b[2] - a[2]), b[0] - a[0]);
+  const first = bowl.pt(i, 1, 0);
+  const second = bowl.pt(i, 0, 0);
+  return Math.atan2(-(second[2] - first[2]), second[0] - first[0]);
 };
 
 /** Roof beams and posts in the open gap, columns under the terrace */
@@ -26,9 +26,9 @@ function drawFrame(bowl: Bowl, tile: StadiumTile, i: number, isMain: boolean): v
   bowl.bar(bowl.pt(i, 1.03, MESH - 0.3), bowl.pt(i, 1.03, ROOF_O), [0.34, 0.3], 0xa9aeb0);
   bowl.bar(bowl.pt(i, 0.86, 12.6), bowl.pt(i, 0.99, ROOF_O - 0.5), [0.24, 0.28], 0x6a7073);
   const [x, z] = bowl.world(...bowl.uv(i, 1));
-  const h = Y0 + SLAB - bowl.tools.groundAt(x, z);
-  if (h > 1) {
-    bowl.batch.box([x, h / 2, z], [0.62, h, 0.62], 0xaeada6, 0, bowl.tools.shapes.cylinder);
+  const rise = Y0 + SLAB - bowl.tools.groundAt(x, z);
+  if (rise > 1) {
+    bowl.batch.box([x, rise / 2, z], [0.62, rise, 0.62], 0xaeada6, 0, bowl.tools.shapes.cylinder);
     tile.trunks.push([x, z, 0.32]);
   }
 }
@@ -38,8 +38,13 @@ function drawStairs(bowl: Bowl, i: number): void {
   const { count } = bowl;
   const isGateNear = isGateAt(bowl, i + 1) || isGateAt(bowl, i + count - 1);
   if (i % 2 === 0 || isGateNear) {
-    const e = bowl.isMain(i) || bowl.isMain(i + count - 1) ? LOGE - 0.07 : 0.99;
-    bowl.bar(bowl.pt(i, 0.01, rake(0.01) + 0.03), bowl.pt(i, e, rake(e) + 0.03), [1.15, 0.16], 0xb9bbb6);
+    const eave = bowl.isMain(i) || bowl.isMain(i + count - 1) ? LOGE - 0.07 : 0.99;
+    bowl.bar(
+      bowl.pt(i, 0.01, rake(0.01) + 0.03),
+      bowl.pt(i, eave, rake(eave) + 0.03),
+      [1.15, 0.16],
+      0xb9bbb6,
+    );
     return;
   }
   const y = rake(0.2) + 0.95;
@@ -67,13 +72,13 @@ function drawLogeSides(bowl: Bowl): void {
   const { count } = bowl;
   for (let i = 0; i < count; i++) {
     if (bowl.isMain(i) === bowl.isMain((i + count - 1) % count)) continue;
-    const a = LOGE - 0.03;
+    const first2 = LOGE - 0.03;
     bowl.quad(bowl.materials.concrete, 0xc9c9c3, {
       corners: [
-        bowl.pt(i, a, rake(a) - 3),
-        bowl.pt(i, 1, rake(a) - 3),
+        bowl.pt(i, first2, rake(first2) - 3),
+        bowl.pt(i, 1, rake(first2) - 3),
         bowl.pt(i, 1, ROOF_O),
-        bowl.pt(i, a, ROOF_O + 0.4),
+        bowl.pt(i, first2, ROOF_O + 0.4),
       ],
       uvs: [
         [0, 0],
@@ -89,27 +94,27 @@ function drawLogeSides(bowl: Bowl): void {
 export function drawRailings(bowl: Bowl, lamps: ColoredFaces): void {
   for (let i = 0; i < bowl.count; i++) {
     if (bowl.plan.gateAt.has(i)) continue;
-    const n = Math.max(2, Math.round((bowl.alongInner(i + 1) - bowl.alongInner(i)) / 1.7));
-    const a = bowl.pt(i, EDGE + 0.035, ROOF_I - 0.32);
-    const b = bowl.pt(i + 1, EDGE + 0.035, ROOF_I - 0.32);
+    const count2 = Math.max(2, Math.round((bowl.alongInner(i + 1) - bowl.alongInner(i)) / 1.7));
+    const first3 = bowl.pt(i, EDGE + 0.035, ROOF_I - 0.32);
+    const second2 = bowl.pt(i + 1, EDGE + 0.035, ROOF_I - 0.32);
     const a2 = bowl.pt(i, EDGE + 0.012, ROOF_I - 0.14);
     const b2 = bowl.pt(i + 1, EDGE + 0.012, ROOF_I - 0.14);
     if (!bowl.isMain(i))
       bowl.bar(bowl.pt(i, 1.05, DECK + 1.35), bowl.pt(i + 1, 1.05, DECK + 1.35), [0.07, 0.07], 0xb9bfc1);
     if (i % 3 !== 2)
-      for (let j = 0; j < n; j++) {
-        const between = (p: Position, q: Position, f: number): Position => [
-          p[0] + (q[0] - p[0]) * f,
-          p[1] + (q[1] - p[1]) * f,
-          p[2] + (q[2] - p[2]) * f,
+      for (let j = 0; j < count2; j++) {
+        const between = (point: Position, item: Position, floor: number): Position => [
+          point[0] + (item[0] - point[0]) * floor,
+          point[1] + (item[1] - point[1]) * floor,
+          point[2] + (item[2] - point[2]) * floor,
         ];
-        const f = (j + 0.25) / n;
-        const g = (j + 0.75) / n;
+        const floor2 = (j + 0.25) / count2;
+        const base2 = (j + 0.75) / count2;
         lamps.quad(bowl.materials.lamp, 0xffffff, [
-          between(a, b, f),
-          between(a, b, g),
-          between(a2, b2, g),
-          between(a2, b2, f),
+          between(first3, second2, floor2),
+          between(first3, second2, base2),
+          between(a2, b2, base2),
+          between(a2, b2, floor2),
         ]);
       }
   }

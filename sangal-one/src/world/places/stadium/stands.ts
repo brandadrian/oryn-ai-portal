@@ -29,26 +29,31 @@ interface Side {
 /** Rows of seats between two shares of the way up, with writing on the south side and the ends */
 function drawSeats(bowl: Bowl, { i, isSouth, isEnd }: Side, [t0, t1]: readonly [number, number]): void {
   const { materials } = bowl;
-  const k = i + 1;
+  const step = i + 1;
   const y0 = rake(t0);
   const y1 = rake(t1);
-  const corners = [bowl.pt(i, t0, y0), bowl.pt(k, t0, y0), bowl.pt(k, t1, y1), bowl.pt(i, t1, y1)] as const;
+  const corners = [
+    bowl.pt(i, t0, y0),
+    bowl.pt(step, t0, y0),
+    bowl.pt(step, t1, y1),
+    bowl.pt(i, t1, y1),
+  ] as const;
   if (isSouth || isEnd) {
-    const picture = (j: number, t: number): Uv => {
-      const [a, b] = bowl.uv(j, t);
-      return [isSouth ? -a / 100 + 0.5 : (b * Math.sign(a)) / 100 + 0.5, t];
+    const picture = (j: number, tile: number): Uv => {
+      const [first, second] = bowl.uv(j, tile);
+      return [isSouth ? -first / 100 + 0.5 : (second * Math.sign(first)) / 100 + 0.5, tile];
     };
     bowl.quad(isSouth ? materials.south : materials.ends, 0xffffff, {
       corners,
-      uvs: [picture(i, t0), picture(k, t0), picture(k, t1), picture(i, t1)],
+      uvs: [picture(i, t0), picture(step, t0), picture(step, t1), picture(i, t1)],
     });
   } else
     bowl.quad(materials.seats, 0xffffff, {
       corners,
       uvs: [
         [bowl.sx(i, t0) / 8, (t0 * SEAT) / 12.8],
-        [bowl.sx(k, t0) / 8, (t0 * SEAT) / 12.8],
-        [bowl.sx(k, t1) / 8, (t1 * SEAT) / 12.8],
+        [bowl.sx(step, t0) / 8, (t0 * SEAT) / 12.8],
+        [bowl.sx(step, t1) / 8, (t1 * SEAT) / 12.8],
         [bowl.sx(i, t1) / 8, (t1 * SEAT) / 12.8],
       ],
     });
@@ -59,12 +64,12 @@ function drawLoges(bowl: Bowl, i: number): void {
   const { concrete, glass } = bowl.materials;
   const y = rake(LOGE - 0.06);
   bowl.band(concrete, 0xb5b5af, i, { t: [LOGE - 0.06, LOGE], y: [y, y] });
-  for (let f = 0; f < 3; f++) {
-    const a = y + f * 3.5;
-    bowl.wall(glass, 0xffffff, [i, LOGE + 0.05], [a, a + 3.5], [3, 3.5]);
-    bowl.band(concrete, 0xd8d8d2, i, { t: [LOGE - 0.03, LOGE + 0.05], y: [a + 3.1, a + 3.1] });
-    bowl.wall(concrete, f === 2 ? GREEN : 0xe2e2dc, [i, LOGE - 0.03], [a + 3.1, a + 4.1]);
-    bowl.band(concrete, 0xb9b9b3, i, { t: [LOGE - 0.03, LOGE + 0.05], y: [a + 3.5, a + 3.5] });
+  for (let floor = 0; floor < 3; floor++) {
+    const first2 = y + floor * 3.5;
+    bowl.wall(glass, 0xffffff, [i, LOGE + 0.05], [first2, first2 + 3.5], [3, 3.5]);
+    bowl.band(concrete, 0xd8d8d2, i, { t: [LOGE - 0.03, LOGE + 0.05], y: [first2 + 3.1, first2 + 3.1] });
+    bowl.wall(concrete, floor === 2 ? GREEN : 0xe2e2dc, [i, LOGE - 0.03], [first2 + 3.1, first2 + 4.1]);
+    bowl.band(concrete, 0xb9b9b3, i, { t: [LOGE - 0.03, LOGE + 0.05], y: [first2 + 3.5, first2 + 3.5] });
   }
   bowl.wall(concrete, STEEL, [i, LOGE + 0.02], [y + 10.5, ROOF_O + 0.6]);
 }
@@ -88,7 +93,7 @@ const TUNNEL_UVS = [
 /** Floor, walls and ceiling of the way in under the stands */
 function drawTunnel(bowl: Bowl, gate: Gate): void {
   const { concrete } = bowl.materials;
-  const ux = (a: number): number => gate.s * (HA + (gate.u + 0.9 - HA) * a);
+  const ux = (first3: number): number => gate.s * (HA + (gate.u + 0.9 - HA) * first3);
   bowl.quad(concrete, 0x9b9b96, {
     corners: [
       point(ux(0), gate.a, Y0 + 0.03),
@@ -98,13 +103,13 @@ function drawTunnel(bowl: Bowl, gate: Gate): void {
     ],
     uvs: TUNNEL_UVS,
   });
-  for (const v of [gate.a, gate.b])
+  for (const value of [gate.a, gate.b])
     bowl.quad(concrete, 0xcfcfc8, {
       corners: [
-        point(ux(0), v, Y0),
-        point(ux(1), v, Y0),
-        point(ux(1), v, Y0 + TUN),
-        point(ux(0), v, Y0 + TUN),
+        point(ux(0), value, Y0),
+        point(ux(1), value, Y0),
+        point(ux(1), value, Y0 + TUN),
+        point(ux(0), value, Y0 + TUN),
       ],
       uvs: TUNNEL_UVS,
     });
@@ -117,11 +122,11 @@ function drawTunnel(bowl: Bowl, gate: Gate): void {
     ],
     uvs: TUNNEL_UVS,
   });
-  for (const v of [gate.a, gate.b])
+  for (const value2 of [gate.a, gate.b])
     bowl.faces.triangle(
       concrete,
       0xcfcfc8,
-      [point(ux(0), v, Y0 + 1.1), point(ux(0.195), v, Y0 + TUN), point(ux(0), v, Y0 + TUN)],
+      [point(ux(0), value2, Y0 + 1.1), point(ux(0.195), value2, Y0 + TUN), point(ux(0), value2, Y0 + TUN)],
       [
         [0, 0],
         [1, 1],
@@ -132,27 +137,32 @@ function drawTunnel(bowl: Bowl, gate: Gate): void {
 
 /** Edges of the cut, lamps, portal, turnstiles and the sign */
 function drawPortal(bowl: Bowl, gate: Gate): void {
-  const ux = (a: number): number => gate.s * (HA + (gate.u + 0.9 - HA) * a);
+  const ux = (first4: number): number => gate.s * (HA + (gate.u + 0.9 - HA) * first4);
   const { s, a, b } = gate;
   const middle = (a + b) / 2;
   bowl.part(point(ux(0.2), middle, Y0 + TUN + 0.3), [0.3, 1, b - a + 0.6], GREEN, ANG);
-  for (let q = 1; q < 6; q++)
-    bowl.part(point(ux(q / 6), middle, Y0 + TUN - 0.08), [0.25, 0.08, 2.4], 0xfff8de, ANG);
-  for (const v of [a, b])
-    bowl.part(point(ux(1) + s * 0.2, v + (v === a ? -0.35 : 0.35), Y0 + 2.9), [0.9, 5.8, 0.7], GREEN, ANG);
+  for (let item = 1; item < 6; item++)
+    bowl.part(point(ux(item / 6), middle, Y0 + TUN - 0.08), [0.25, 0.08, 2.4], 0xfff8de, ANG);
+  for (const value3 of [a, b])
+    bowl.part(
+      point(ux(1) + s * 0.2, value3 + (value3 === a ? -0.35 : 0.35), Y0 + 2.9),
+      [0.9, 5.8, 0.7],
+      GREEN,
+      ANG,
+    );
   bowl.part(point(ux(1) + s * 0.2, middle, Y0 + 5.3), [0.9, 1.3, b - a + 1.4], GREEN, ANG);
-  const w = (s * (b - a)) / 2;
+  const deep = (s * (b - a)) / 2;
   const x = ux(1) + s * 0.68;
   bowl.quad(bowl.materials.gateSign, 0xffffff, {
     corners: [
-      point(x, middle + w, Y0 + 4.85),
-      point(x, middle - w, Y0 + 4.85),
-      point(x, middle - w, Y0 + 5.75),
-      point(x, middle + w, Y0 + 5.75),
+      point(x, middle + deep, Y0 + 4.85),
+      point(x, middle - deep, Y0 + 4.85),
+      point(x, middle - deep, Y0 + 5.75),
+      point(x, middle + deep, Y0 + 5.75),
     ],
   });
-  for (const d of [-1.9, 0, 1.9])
-    bowl.part(point(ux(1) + s * 2, middle + d, Y0 + 0.5), [0.5, 1, 0.14], 0x8b9194, ANG);
+  for (const fourth of [-1.9, 0, 1.9])
+    bowl.part(point(ux(1) + s * 2, middle + fourth, Y0 + 0.5), [0.5, 1, 0.14], 0x8b9194, ANG);
 }
 
 function drawGate(bowl: Bowl, side: Side, gate: Gate): void {
@@ -175,15 +185,15 @@ function drawRoof(bowl: Bowl, i: number): void {
 /** North side: concrete base and the blue glass front */
 function drawNorthFront(bowl: Bowl, i: number): void {
   const { concrete, office, roofM } = bowl.materials;
-  const k = i + 1;
+  const step2 = i + 1;
   const [u0, v0] = bowl.outer(i);
-  const [u1, v1] = bowl.outer(k);
+  const [u1, v1] = bowl.outer(step2);
   bowl.quad(concrete, 0xb4b4ae, {
     corners: [point(u0, v0, -22), point(u1, v1, -22), point(u1, v1, Y0 + 0.9), point(u0, v0, Y0 + 0.9)],
     uvs: [
       [bowl.alongOuter(i) / 4, 0],
-      [bowl.alongOuter(k) / 4, 0],
-      [bowl.alongOuter(k) / 4, 3],
+      [bowl.alongOuter(step2) / 4, 0],
+      [bowl.alongOuter(step2) / 4, 3],
       [bowl.alongOuter(i) / 4, 3],
     ],
   });
@@ -205,13 +215,18 @@ function drawShopWindow(
   bowl: Bowl,
   i: number,
   kind: number,
-  [t, y0, y1]: readonly [number, number, number],
+  [tile2, y0, y1]: readonly [number, number, number],
 ): void {
   const glasses = bowl.tools.kit.materials.shopWindows;
   const material = glasses[kind % 6];
   if (!material) return;
   bowl.quad(material, 0xffffff, {
-    corners: [bowl.pt(i, t, y0), bowl.pt(i + 1, t, y0), bowl.pt(i + 1, t, y1), bowl.pt(i, t, y1)],
+    corners: [
+      bowl.pt(i, tile2, y0),
+      bowl.pt(i + 1, tile2, y0),
+      bowl.pt(i + 1, tile2, y1),
+      bowl.pt(i, tile2, y1),
+    ],
     uvs: SHOP_UVS,
   });
 }

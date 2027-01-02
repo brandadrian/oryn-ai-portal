@@ -32,29 +32,35 @@ function drawTower({ batch }: Look, wall: PlaceWall): void {
   for (let y = 2; y < top; y += 1.9) part(-1.85, y, 1.5, [2.2, 0.09, 5], 0x8f9a9c);
   part(-1.85, top - 0.3, 1.4, [2.3, 0.6, 5.6], ORANGE);
   part(0.5, top + 0.05, 1.4, [8.8, 0.14, 5.8], 0x6b3322);
-  for (const s of [0, 1])
-    part(-4.2 + s * 9, (top + wall.height) / 2, -2, [0.3, top - wall.height, 4], ORANGE);
+  for (const sign of [0, 1])
+    part(-4.2 + sign * 9, (top + wall.height) / 2, -2, [0.3, top - wall.height, 4], ORANGE);
 }
 
 function drawShopFront(
   { batch, faces, materials }: Look,
   wall: PlaceWall,
-  [g, k]: readonly [number, number],
+  [base, step]: readonly [number, number],
 ): void {
   const { length } = wall;
-  const a = -length / 2;
-  wall.face(faces, { material: materials.glass, color: 0xe2f2f0 }, [a, length / 2], [g + 0.4, k], {
+  const first = -length / 2;
+  wall.face(faces, { material: materials.glass, color: 0xe2f2f0 }, [first, length / 2], [base + 0.4, step], {
     out: 0.08,
     across: 2.6,
     up: 2.6,
   });
-  wall.part(batch, 'part', [0, g + 0.2, 0.1], [length, 0.5, 0.3], { color: 0x6f7476 });
-  const n = Math.max(1, Math.round(length / 5.2));
-  for (let i = 0; i <= n; i++)
-    wall.part(batch, 'part', [a + (i * length) / n, (g + k) / 2, 0.12], [0.18, k - g, 0.24], {
-      color: 0x4f5c5e,
-    });
-  wall.part(batch, 'part', [0, k, 0.25], [length + 0.2, 0.25, 0.5], { color: 0x4d5d68 });
+  wall.part(batch, 'part', [0, base + 0.2, 0.1], [length, 0.5, 0.3], { color: 0x6f7476 });
+  const count = Math.max(1, Math.round(length / 5.2));
+  for (let i = 0; i <= count; i++)
+    wall.part(
+      batch,
+      'part',
+      [first + (i * length) / count, (base + step) / 2, 0.12],
+      [0.18, step - base, 0.24],
+      {
+        color: 0x4f5c5e,
+      },
+    );
+  wall.part(batch, 'part', [0, step, 0.25], [length + 0.2, 0.25, 0.5], { color: 0x4d5d68 });
 }
 
 export function drawWestcenter(tile: DistrictTile, look: Look): void {
@@ -62,12 +68,12 @@ export function drawWestcenter(tile: DistrictTile, look: Look): void {
   for (const wall of measuredWallsOf(tile, WESTCENTER)) {
     if (wall.height < 3) continue;
     const { length, height, isRaised } = wall;
-    const a = -length / 2;
-    const b = length / 2;
-    const g = isRaised ? 0 : Math.max(0, -17 - wall.base);
-    const k = isRaised ? g : g + (height - g) * 0.6;
-    if (!isRaised) drawShopFront(look, wall, [g, k]);
-    wall.face(faces, { material: materials.clad, color: 0x8fb0c8 }, [a, b], [k, height + 0.9], {
+    const first2 = -length / 2;
+    const second = length / 2;
+    const base2 = isRaised ? 0 : Math.max(0, -17 - wall.base);
+    const step2 = isRaised ? base2 : base2 + (height - base2) * 0.6;
+    if (!isRaised) drawShopFront(look, wall, [base2, step2]);
+    wall.face(faces, { material: materials.clad, color: 0x8fb0c8 }, [first2, second], [step2, height + 0.9], {
       out: 0.14,
       across: 3,
       up: 3,

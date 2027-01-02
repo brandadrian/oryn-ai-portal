@@ -53,7 +53,7 @@ New files must be listed in `boot.js` after `district-build.js`. Use own names o
 
 **Hotspots and texts:** `ui/place-info.js` holds the list of hotspots `[name, area, x, z, look x, look z]`. `data/2027/place-texts.json` holds the texts `[name, x, z, text]` that appear within 38 m.
 
-**Test address:** `?stadt=echt#x,z,angle` starts at a place.
+**Test address:** `#x,z,angle` starts at a place.
 
 ## Traffic and buses
 

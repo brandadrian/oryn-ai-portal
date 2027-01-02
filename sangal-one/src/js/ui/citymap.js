@@ -34,7 +34,7 @@ for(let i=0;i<4&&!p;i++){await loadAround(X,Z,100);if(turn!=travelTurn)return;p=
 if(!p){say('Hier geht es gerade nicht. Bitte nochmals versuchen.');return}
 [x,z]=p;districtNext=0;districts.near='';districtStep(performance.now());land();then?.()}
 
-if(wide){
+{
 // Start mit #x,z in der Adresse (zum Teilen und Testen)
 let spot=savedSpot||/^#(-?\d+),(-?\d+)(?:,(-?[\d.]+))?$/.exec(location.hash);if(spot)travelFar(+spot[1],+spot[2],()=>{if(spot[3])a=+spot[3]})
 loadAround(x,z,VIEW.load)

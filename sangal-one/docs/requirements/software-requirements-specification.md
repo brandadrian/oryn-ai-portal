@@ -40,7 +40,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 - Lively streets. Simple delivery missions come later.
 
 **Out of scope**
-- Punching, weapons and other violence.
+- Weapons and violence. The only exception is a harmless, cartoon-like punch of the character Saba (FR-049).
 - Police, a long story and a character editor.
 - Multiplayer mode and user accounts.
 - A scientifically exact reconstruction of 1910.
@@ -72,7 +72,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-010"></a>FR-010 | Two eras | The city is playable in the eras 2027 and 1910. | Shall | S-01 | UC-04 |
 | <a id="fr-011"></a>FR-011 | Switch era | The player can switch the era and stays at the same place. FR-009 applies here too. | Shall | S-01 | UC-04 |
 | <a id="fr-012"></a>FR-012 | Key places 1910 | The embroidery exchange, Marktplatz, Hotel Hecht and the abbey district are recognisable in 1910. | Shall | S-01 | UC-05 |
-| <a id="fr-013"></a>FR-013 | No punching | The game contains no punching and no dodging. Pedestrians do not attack. | Shall | S-01 | UC-01 |
+| <a id="fr-013"></a>FR-013 | No punching | The game contains no punching and no dodging, except for the character Saba (FR-049). Pedestrians do not attack. | Shall | S-01 | UC-01 |
 | <a id="fr-014"></a>FR-014 | Touch controls | All functions required by a "Shall" can also be used without a keyboard. On phones the joystick is on the right and the buttons are on the left. | Shall | S-01 | UC-01 to UC-07 |
 | <a id="fr-015"></a>FR-015 | Show sources | The game shows the sources and licences of the images and data used. | Shall | S-04 | UC-06 |
 | <a id="fr-016"></a>FR-016 | Visit shops | The player can enter selected shops. The two restaurants of the first version were removed at Adrian's request on 1 January 2027, because the city should look realistic. | Could | S-01 | UC-05 |
@@ -101,12 +101,16 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-039"></a>FR-039 | Show controls | An info button and a key show all controls. | Should | S-01 | UC-06 |
 | <a id="fr-040"></a>FR-040 | Quality levels | The player can switch between good, medium and low quality in the game. Desktop starts with good and a phone with low, and the choice is kept for the next visit. At good, all details and the full resolution stay, nothing is reduced automatically. | Shall | S-01 | UC-08 |
 | <a id="fr-041"></a>FR-041 | Rental scooters | Electric scooters stand at several places in the whole city. The player can rent one, ride it and leave it anywhere. | Shall | S-01 | UC-02 |
-| <a id="fr-042"></a>FR-042 | Shopping streets | Neumarkt, the whole Multergasse and Marktplatz have detailed facades, shop fronts with windows, signs and goods, and street furniture. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-042"></a>FR-042 | Shopping streets | Neumarkt, the whole Multergasse and Marktplatz have detailed facades, shop fronts with windows, signs and goods, and street furniture. Marktplatz comes as close to reality as possible, with Rondelle, cinema, McDonald's, Waaghaus, Coop and Us Mex. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-043"></a>FR-043 | Grabenhalle, hospital and park | Grabenhalle, Kantonsspital and Stadtpark are modelled by hand with their surroundings. The park has its paths, trees, benches and lawns. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-044"></a>FR-044 | Stadium surroundings | The football stadium in Winkeln and the area around it are detailed: shopping arena, squares, access roads, parking and stops. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-045"></a>FR-045 | Olma surroundings | The Olma grounds are detailed: halls, entrances, open areas and the neighbouring streets. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-046"></a>FR-046 | Appenzeller Bahn | A train of the Appenzeller Bahnen in its current colours passes through the city every few minutes on its real track, from the station over Marktplatz and Spisertor, and stops at its stops. Traffic and pedestrians keep clear of it. | Shall | S-01 | UC-01, UC-02 |
 | <a id="fr-047"></a>FR-047 | Rega at the hospital | From time to time a Rega helicopter flies to Kantonsspital, lands there and leaves again. The rotor is only heard nearby. | Should | S-01 | UC-01 |
+| <a id="fr-048"></a>FR-048 | Choose the start | At the start the player chooses where to begin: Marktplatz (default), railway station, Olma, Drei Weieren or stadium. | Shall | S-01 | UC-01 |
+| <a id="fr-049"></a>FR-049 | Two characters | At the start the player chooses between Saba (stout, sometimes grumbles "prcc", can punch pedestrians, who stagger or run away, without blood) and Ueli (a typical Swiss man). Both are drawn in the style of the game. | Shall | S-01 | UC-01 |
+| <a id="fr-050"></a>FR-050 | Squares and station | Blumenbergplatz and the railway station with its surroundings come as close to reality as possible, based on recent photos and map data. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-051"></a>FR-051 | Drei Weieren | The three ponds with bath houses, jetties, paths and surroundings are detailed. | Shall | S-01 | UC-01, UC-05 |
 
 ## Non Functional Requirements
 
@@ -130,5 +134,5 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | A-03 | The map of 1899 is close enough to 1910 if the map of 1911 cannot be used. | FR-010, FR-012 | S-03 | Assumption, checked in the test area |
 | O-01 | How large is the playable area? | FR-010 | S-01 | Decided on 1 January 2027: old town first, around 660 x 680 m. Extended by Adrian on the same day: afterwards from St. Fiden to Winkeln including Rosenberg, around 8.3 x 4.7 km, see stages 7 to 9 in [plan-001](../plan/plan-001-st-gallen-2027.md) |
 | O-02 | Should missions be included from the start? | FR-020 | S-01 | Decided by Adrian on 1 January 2027: not for now. Delivery missions come later. A draft is kept in the branch `delivery-missions-draft` |
-| O-03 | Should real brand names and logos stay in the public game? Proposal: replace them with invented names. | FR-016, NFR-005 | S-01 | Open |
+| O-03 | Should real brand names and logos stay in the public game? Proposal: replace them with invented names. | FR-016, NFR-005 | S-01 | Decided by Adrian on 2 January 2027: real names stay, the game is only for himself. The address and the repository are public, a password was offered |
 | O-04 | Usage rights for the city map of 1911. | FR-010 | S-03 | Open |

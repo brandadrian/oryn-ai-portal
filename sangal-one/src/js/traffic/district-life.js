@@ -189,7 +189,7 @@ if(best)furnish(best)}
 
 // Jedes Bild: arrived läuft nach einem Sprung ein paar Sekunden, so lange darf alles auch im Bild erscheinen
 let arrived=0,lastX=x,lastZ=z
-window.districtLife=dt=>{if(!districts)return
+window.districtLife=dt=>{
 if(hypot(x-lastX,z-lastZ)>45)arrived=12;lastX=x;lastZ=z;if(!dt)return
 streetLights();trafficNet();crowd();arrived=Math.max(0,arrived-dt)}
 // Für Prüfskripte: das aktuelle Strassennetz

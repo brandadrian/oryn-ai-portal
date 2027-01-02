@@ -129,7 +129,7 @@ function dropTile(t){t.quarters.forEach(dropKit);t.group.traverse(o=>{if(o.isIns
 
 // Hügel am Horizont aus dem groben Gelände, ausgeblendet wo Kacheln stehen
 const horizonFrom={value:VIEW.load-60}
-if(districts){let [step,nx,nz]=districts.farGrid,[x0,,z0]=districts.area,p=new Float32Array(nx*nz*3),u=new Float32Array(nx*nz*2),ix=[]
+{let [step,nx,nz]=districts.farGrid,[x0,,z0]=districts.area,p=new Float32Array(nx*nz*3),u=new Float32Array(nx*nz*2),ix=[]
 for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){let k=j*nx+i;p.set([x0+i*step,districts.far[k]/10-3,z0+j*step],k*3);u.set([i/(nx-1),1-j/(nz-1)],k*2);if(i<nx-1&&j<nz-1)ix.push(k,k+nx,k+1,k+1,k+nx,k+nx+1)}
 let g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('uv',new T.BufferAttribute(u,2));g.setIndex(ix);g.computeVertexNormals()
 let map=loader.load('data/2027/tiles/map_all.webp');map.colorSpace=T.SRGBColorSpace;let m=new T.MeshLambertMaterial({map,color:0xffffff})

@@ -132,7 +132,7 @@ extendPath(ve);box.classList.add('turn');setTimeout(()=>box.classList.remove('tu
 window.rideAlong=dt=>{let ve=passenger;if(!dt)return
 if(!ve.ai){passenger=null;return}
 driveTraffic(ve,dt);let b=ve.line,end=ve.ai.path.at(-1),left=-ve.ai.s;for(let s of ve.ai.path)left+=s.len
-if(end.exit&&left<ve.type.hl+4&&ve.v<.3){ve.edge+=dt;if(ve.edge>(wide?3:1)&&turnBack(ve))ve.edge=0}else ve.edge=0
+if(end.exit&&left<ve.type.hl+4&&ve.v<.3){ve.edge+=dt;if(ve.edge>3&&turnBack(ve))ve.edge=0}else ve.edge=0
 x=ve.x;z=ve.z;a=ve.a;v=ve.v
 if(ve.skip>0)ve.skip-=Math.abs(ve.v)*dt
 else if(ve.off&&ve.v<.05)getOff()}

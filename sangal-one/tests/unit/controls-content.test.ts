@@ -10,6 +10,13 @@ describe('overview of the keys', () => {
     expect(moving.map((entry) => entry.effect).join()).not.toContain('Pfeil');
   });
 
+  it('names no button that the phone does not have', () => {
+    const names = controls.touch.flatMap((group) => group.entries.map((entry) => entry.key));
+    expect(names).toContain('Menü');
+    for (const gone of ['E', 'Sprint', 'Prcc', 'Ton', 'Zahnrad', 'Hotspots'])
+      expect(names).not.toContain(gone);
+  });
+
   it('names arrow up and C for the phone', () => {
     expect(keyboard.find((entry) => entry.effect.startsWith('Telefon'))?.key).toBe('↑ oder C');
   });

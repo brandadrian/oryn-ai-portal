@@ -1,52 +1,6 @@
 import type { CityBatch } from '../../building-kit/city-batch';
 import { EdgeFrame, type LoungeWall } from './wall-edge';
 
-const SHOP_M = 3.6;
-
-function drawClinkerFloor(frame: EdgeFrame, floor: number, floorHeight: number): void {
-  const up = SHOP_M + floorHeight * (floor + 0.5);
-  let [along, j] = [0.9, floor % 2];
-  while (along < frame.length - 1.3) {
-    let width = j++ % 2 ? 1.25 : 2.35;
-    if (along + width > frame.length - 0.5) width = frame.length - 0.6 - along;
-    if (width < 0.8) break;
-    const [middle, height] = [along + width / 2, floorHeight * 0.74];
-    frame.part('part', [middle, up, 0.01], [width + 0.1, height + 0.1, 0.05], 0x191818);
-    if (width > 2) {
-      const side = j % 4 === 1 ? 1 : -1;
-      frame.part('pane', [middle - side * 0.2, up, 0.07], [width - 0.4, height, 1], 0xe2eaee);
-      frame.part('part', [middle + side * (width / 2 - 0.2), up, 0.06], [0.36, height, 0.06], 0x8a5f33);
-    } else frame.part('pane', [middle, up, 0.07], [width, height, 1], 0xdde6ea);
-    along += width + 0.55;
-  }
-}
-
-/** Dark clinker: wide and narrow openings in turn, bronze shutters, glass below */
-export function drawClinkerFront(batch: CityBatch, wall: LoungeWall): void {
-  const frame = new EdgeFrame(batch, wall);
-  if (frame.length < 4) return;
-  const floors = 5;
-  const floorHeight = (frame.height - SHOP_M - 1) / floors;
-  frame.part(
-    'part',
-    [frame.length / 2, SHOP_M / 2 - 0.1, 0.03],
-    [frame.length - 0.5, SHOP_M - 0.3, 0.05],
-    0x201f1f,
-  );
-  const panes = frame.length / 2.3;
-  for (let j = 0; j < panes - 0.4; j++) {
-    const width = (frame.length - 0.8) / Math.floor(panes);
-    if (j < Math.floor(panes))
-      frame.part(
-        'pane',
-        [0.4 + (j + 0.5) * width, SHOP_M / 2 - 0.1, 0.07],
-        [width - 0.1, SHOP_M - 0.5, 1],
-        0xcfd6d8,
-      );
-  }
-  for (let i = 0; i < floors; i++) drawClinkerFloor(frame, i, floorHeight);
-}
-
 /** High building: glass ends with concrete ribs, a closed round back */
 export function drawTowerFront(batch: CityBatch, wall: LoungeWall, hasGlass: boolean): void {
   const frame = new EdgeFrame(batch, wall);
@@ -60,8 +14,15 @@ export function drawTowerFront(batch: CityBatch, wall: LoungeWall, hasGlass: boo
   const step = frame.length / count;
   const floors = 10;
   const floorHeight = (frame.height - 0.6) / floors;
+  for (let j = 0; j < count; j++)
+    frame.part(
+      'pane',
+      [(j + 0.5) * step, floorHeight * 0.44, 0.04],
+      [step - 0.24, floorHeight * 0.88, 1],
+      0x8f999c,
+    );
   for (let i = 0; i < floors; i++) {
-    for (let j = 0; j < count; j++) {
+    for (let j = 0; i > 0 && j < count; j++) {
       frame.part(
         'pane',
         [(j + 0.5) * step, i * floorHeight + floorHeight * 0.56, 0.03],
@@ -77,13 +38,13 @@ export function drawTowerFront(batch: CityBatch, wall: LoungeWall, hasGlass: boo
     }
     frame.part(
       'part',
-      [frame.length / 2, i * floorHeight + floorHeight * 0.97, 0.08],
-      [frame.length, 0.24, 0.2],
+      [frame.length / 2, i * floorHeight + floorHeight * 0.97, 0.2],
+      [frame.length, 0.24, 0.4],
       0xa29d96,
     );
   }
   for (let j = 0; j <= count; j++)
-    frame.part('part', [j * step, frame.height / 2, 0.12], [0.24, frame.height, 0.28], 0xa8a39c);
+    frame.part('part', [j * step, frame.height / 2, 0.26], [0.22, frame.height, 0.52], 0xa8a39c);
 }
 
 function drawBands(frame: EdgeFrame, [up, step, count]: [number, number, number], isStreet: boolean): void {

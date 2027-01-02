@@ -1,7 +1,9 @@
+import type { BeerGardensContent } from '../content/schemas/beer-gardens';
 import type { StreetMusiciansContent } from '../content/schemas/street-musicians';
 import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
+import type { DistrictStreetsContent } from '../content/schemas/district-streets';
 import type { DaylightContent } from '../content/schemas/daylight';
 import type { DoenerContent } from '../content/schemas/doener';
 import type { DreiweierenContent } from '../content/schemas/dreiweieren';
@@ -11,6 +13,7 @@ import type { MenusContent } from '../content/schemas/menus';
 import type { ModelsContent } from '../content/schemas/models';
 import type { StartContent } from '../content/schemas/start';
 import type { SoundsContent } from '../content/schemas/sounds';
+import type { SignsContent } from '../content/schemas/signs';
 import type { SouthContent } from '../content/schemas/south';
 import type { StadiumContent } from '../content/schemas/stadium';
 import type { RadioContent } from '../content/schemas/radio';
@@ -24,6 +27,7 @@ import type { StreetThingsContent } from '../content/schemas/street-things';
 import type { MultergasseContent } from '../content/schemas/multergasse';
 import type { TalkContent } from '../content/schemas/talk';
 import type { TibitsContent } from '../content/schemas/tibits';
+import type { KantonalbankContent } from '../content/schemas/kantonalbank';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
@@ -34,12 +38,14 @@ import type { OldTownShopsContent } from '../content/schemas/old-town-shops';
 import type { OldTownLandmarksContent } from '../content/schemas/old-town-landmarks';
 import type { OldTownPavingContent } from '../content/schemas/old-town-paving';
 import type { AbbeyContent } from '../content/schemas/abbey';
+import type { GrassContent } from '../content/schemas/grass';
 import type { GrabenContent } from '../content/schemas/graben';
 import type { StreetPeopleContent } from '../content/schemas/street-people';
 import type { PeopleContent } from '../content/schemas/people';
 import type { OldTownHousesContent } from '../content/schemas/old-town-houses';
 import type { MissionsContent } from '../content/schemas/missions';
 import type { PhoneContent } from '../content/schemas/phone';
+import type { PostersContent } from '../content/schemas/posters';
 import type { RailContent } from '../content/schemas/rail';
 import type { BusesContent } from '../content/schemas/buses';
 import type { RoadTrafficContent } from '../content/schemas/road-traffic';
@@ -81,6 +87,7 @@ export interface YearContent {
   models?: ModelsContent;
   mustard?: MustardContent;
   sounds?: SoundsContent;
+  signs?: SignsContent;
   south?: SouthContent;
   dreiweieren?: DreiweierenContent;
   stadium?: StadiumContent;
@@ -97,6 +104,7 @@ export interface YearContent {
   /** Former bank at the station square */
   tibits?: TibitsContent;
   doener?: DoenerContent;
+  kantonalbank?: KantonalbankContent;
   bridges?: BridgesContent;
   oldTownFurniture?: OldTownFurnitureContent;
   streetThings?: StreetThingsContent;
@@ -105,9 +113,12 @@ export interface YearContent {
   oldTownPaving?: OldTownPavingContent;
   abbey?: AbbeyContent;
   graben?: GrabenContent;
+  grass?: GrassContent;
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
   people?: PeopleContent;
+  /** Restaurants with tables and guests outside */
+  beerGardens?: BeerGardensContent;
   streetPeople?: StreetPeopleContent;
   /** Musicians who play in the street, with their tunes */
   streetMusicians?: StreetMusiciansContent;
@@ -117,8 +128,10 @@ export interface YearContent {
   eastLanes?: OldTownHousesContent;
   marketSquare?: OldTownHousesContent;
   phone?: PhoneContent;
+  posters?: PostersContent;
   missions?: MissionsContent;
   rail?: RailContent;
+  districtStreets?: DistrictStreetsContent;
   buses?: BusesContent;
   roadTraffic?: RoadTrafficContent;
   roadVehicles?: RoadVehiclesContent;

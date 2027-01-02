@@ -3,6 +3,8 @@ import { FLOOR, LENGTH } from './hall-roof';
 import type { Hall } from './site';
 import type { SouthPlace } from './south-kit';
 
+const TRACK_DIRECTION = [0.696, 0.718] as const;
+
 /** One step of the stepped gable, two brick faces and cover stones */
 function drawStep(
   { site }: Hall,
@@ -14,6 +16,21 @@ function drawStep(
   wall.wall(goldBrick, from, 5.8, to, high, -0.5, 1);
   wall.box((from + to) / 2, high + 0.1, -0.25, to - from + 0.22, 0.22, 0.78, 0x8f8b80);
   wall.box((from + to) / 2, high - 0.05, -0.25, to - from + 0.08, 0.1, 0.64, 0x7d796f);
+}
+
+/** The middle of the gable with the way through to the stairs */
+function drawPassage({ site }: Hall, wall: SouthPlace): void {
+  const { goldBrick } = site.materials;
+  const [left, right, top] = [-2.6, -1.1, FLOOR + 2.7];
+  for (const depth of [0, -0.5]) {
+    wall.wall(goldBrick, -3.45, 5.8, left, top, depth, 1);
+    wall.wall(goldBrick, right, 5.8, -0.95, top, depth, 1);
+    wall.wall(goldBrick, -3.45, top, -0.95, 14, depth, 1);
+  }
+  for (const at of [left, right]) wall.side(goldBrick, at, 5.8, top, -0.5, 0, 1);
+  wall.box((left + right) / 2, top, -0.25, right - left, 0.12, 0.56, 0x8f8b80);
+  wall.box(-2.2, 14.1, -0.25, 2.72, 0.22, 0.78, 0x8f8b80);
+  wall.box(-2.2, 13.95, -0.25, 2.58, 0.1, 0.64, 0x7d796f);
 }
 
 /** Corner pillar of rusticated ashlar with a ball on top */
@@ -48,7 +65,7 @@ export function drawGableWall(hall: Hall, text: string): void {
   const { long, site } = hall;
   const [x, , z] = long.W(LENGTH + 0.15, 0, 0);
   const wall = site.south.place(x, z, long.r - Math.PI / 2);
-  drawStep(hall, wall, [-3.45, -0.95, 14]);
+  drawPassage(hall, wall);
   drawStep(hall, wall, [-5.1, -3.45, 13.15]);
   drawStep(hall, wall, [-0.95, 0.7, 13.15]);
   drawStep(hall, wall, [0.7, 1.3, 12.35]);
@@ -71,6 +88,11 @@ export function drawChimney({ long, site }: Hall): void {
   batch.box([x, 14.8 - tools.groundAt(x, z), z], [0.56, 0.4, 0.56], 0x77736a, long.r);
 }
 
+/** The wall across the way, where the stairs leave the engine house */
+const isTrackEnd = (points: readonly Position[], normal: Position): boolean =>
+  normal[0] * TRACK_DIRECTION[0] + normal[2] * TRACK_DIRECTION[1] > 0.8 &&
+  points.every(([x, , z]) => x > 58.5 && x < 62.7 && z > 275.8);
+
 /** Engine house behind the hall, drawn from the survey */
 export function drawEngineHouse({ site }: Hall, id: string, [ax, az]: readonly [number, number]): void {
   const depth = ([x, , z]: Position): number => (x - ax) * 0.553 + (z - az) * 0.833;
@@ -81,6 +103,8 @@ export function drawEngineHouse({ site }: Hall, id: string, [ax, az]: readonly [
     (points, normal, isRoof) => {
       if (!points.every((point) => depth(point) > 9.3)) return null;
       if (isRoof) return slateRoof;
+      // The end towards the track has an opening, see stairs.ts
+      if (isTrackEnd(points, normal)) return null;
       const isHidden = Math.max(...points.map(depth)) < 10.6 && normal[0] * 0.553 + normal[2] * 0.833 < -0.8;
       return isHidden ? null : goldBrick;
     },

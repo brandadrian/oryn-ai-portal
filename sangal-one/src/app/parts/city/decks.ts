@@ -64,6 +64,9 @@ export const sameHeight = (y: number | null | undefined): boolean =>
   y === null || y === undefined || Math.abs(y - feet()) < SAME_HEIGHT_M;
 export const deckTop = (x: number, z: number): number | null => player.topAt(x, z);
 
+/** Feet of somebody who walks on the ground: on a raised platform a little higher, never on a bridge above. */
+export const walkerHeight = (x: number, z: number): number => heightFrom(x, z, game.ground(x, z));
+
 export function cameraSolid(x: number, z: number): boolean {
   const answer = camera.isSolid(x, z);
   if (answer === 'city') return parts.player.solid(x, z);
@@ -75,6 +78,12 @@ export const cameraHeight = (x: number, z: number, wanted: number): number =>
 export function levelReset(): void {
   player.reset();
   levelOn = null;
+}
+
+/** The player gets out of a vehicle here. `height` is the one of its floor. */
+export function arriveAt(x: number, z: number, height: number): void {
+  levelReset();
+  player.arriveAt({ x, z }, height);
 }
 
 /** Asks something as if the player stood on the ordinary ground, for a jump by map. */

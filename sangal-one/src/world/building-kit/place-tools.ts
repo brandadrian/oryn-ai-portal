@@ -1,4 +1,5 @@
 import type { Texture } from 'three';
+import type { ServedTable } from '../../domain/people/beer-garden';
 import type { Point } from '../../shared/geometry';
 import type { Random } from '../../shared/random';
 import type { SurfaceMaterials } from '../rendering/surface-materials';
@@ -21,6 +22,8 @@ export interface PlaceTools {
   groundAt: GroundHeight;
   /** Picture file of the game by its name, already with repetition */
   loadPicture: (name: string) => Texture;
+  /** A table of a restaurant outside: guests may sit there (FR-128) */
+  addServedTable: (table: ServedTable) => void;
   /** Round obstacle for the player and the traffic */
   addObstacle: (place: Point, radius: number) => void;
 }

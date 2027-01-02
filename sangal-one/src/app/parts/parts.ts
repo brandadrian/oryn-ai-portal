@@ -35,6 +35,7 @@ export interface Parts {
   muehlegg: typeof import('./city/places/muehlegg');
   station: typeof import('./city/places/station');
   tibits: typeof import('./city/places/tibits');
+  kantonalbank: typeof import('./city/places/kantonalbank');
   centre: typeof import('./city/places/centre');
   neumarkt: typeof import('./city/places/neumarkt');
   stadium: typeof import('./city/places/stadium');
@@ -43,9 +44,11 @@ export interface Parts {
   lounge: typeof import('./city/places/lounge');
   espenmoos: typeof import('./city/places/espenmoos');
   university: typeof import('./city/places/university');
+  grass: typeof import('./city/grass');
   people: typeof import('./people/people');
   player: typeof import('./people/player');
   pedestrians: typeof import('./people/pedestrians');
+  seated: typeof import('./people/seated');
   characters: typeof import('./people/characters');
   vehicles: typeof import('./traffic/vehicles');
   traffic: typeof import('./traffic/traffic');
@@ -78,6 +81,7 @@ export interface Parts {
   search: typeof import('./ui/search');
   info: typeof import('./ui/info');
   settings: typeof import('./ui/settings');
+  touchMenu: typeof import('./ui/touch-menu');
   placeInfo: typeof import('./ui/place-info');
   start: typeof import('./ui/start');
   input: typeof import('./ui/input');

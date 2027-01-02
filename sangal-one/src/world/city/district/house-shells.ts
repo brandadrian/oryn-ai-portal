@@ -36,6 +36,7 @@ const STEPS_PER_M = 50;
 const ROOF_PICTURE_M = 2.4;
 const WALL_PICTURE_M = { plain: 3.1, shingles: 1.6 };
 const FLAT = 0.98;
+const STONE_COLOR = new Color('#b9b4aa');
 
 interface ColoredFaces {
   position: number[];
@@ -49,6 +50,8 @@ interface Shells {
   flat: ColoredFaces;
   plain: ColoredFaces;
   shingles: ColoredFaces;
+  /** Garages and other low buildings in the slope */
+  masonry: ColoredFaces;
   quarters: [ColoredFaces, ColoredFaces, ColoredFaces, ColoredFaces];
 }
 
@@ -135,13 +138,13 @@ function addWalls(
 ): void {
   const quarter = shells.quarters[house.q ?? 0] ?? shells.plain;
   const painted = WITH_WINDOWS.has(house.s) ? quarter : shells.plain;
-  const faces = hasShingles ? shells.shingles : painted;
+  const faces = hasShingles ? shells.shingles : house.s === 'small' ? shells.masonry : painted;
   const size = hasShingles ? WALL_PICTURE_M.shingles : WALL_PICTURE_M.plain;
   forEachTriangle(
     tile.shapes,
     range,
     (triangle, normal) => {
-      addTriangle(faces, triangle, color, (corner) => [
+      addTriangle(faces, triangle, faces === shells.masonry ? STONE_COLOR : color, (corner) => [
         alongWall(corner, normal) / size,
         (corner[1] - lowest - 0.3) / size,
       ]);
@@ -168,6 +171,7 @@ export function addHouseShells(
     flat: createFaces(),
     plain: createFaces(),
     shingles: createFaces(),
+    masonry: createFaces(),
     quarters: [createFaces(), createFaces(), createFaces(), createFaces()],
   };
   let roof = 0;
@@ -190,6 +194,7 @@ export function addHouseShells(
   addFaces(tile, shells.flat, materials.flatRoof);
   addFaces(tile, shells.plain, materials.nearWall);
   addFaces(tile, shells.shingles, materials.shingles);
+  addFaces(tile, shells.masonry, materials.masonry);
   const quarterSize = tileSize / 4;
   tile.quarters = shells.quarters.map((faces, index): Quarter => ({
     walls: addFaces(tile, faces, materials.farWall),

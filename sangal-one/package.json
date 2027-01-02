@@ -26,6 +26,8 @@
     "test:doener": "playwright test --config tests/browser/playwright.config.ts doener.spec",
     "test:pipo": "playwright test --config tests/browser/playwright.config.ts pipo.spec",
     "test:stadium": "playwright test --config tests/browser/playwright.config.ts stadium.spec",
+    "test:hud": "playwright test --config tests/browser/playwright.config.ts hud.spec",
+    "test:touch": "playwright test --config tests/browser/playwright.config.ts touch.spec",
     "test:phone": "playwright test --config tests/browser/playwright.config.ts phone.spec",
     "test:trudi": "playwright test --config tests/browser/playwright.config.ts trudi.spec",
     "test:menus": "playwright test --config tests/browser/playwright.config.ts menus.spec",

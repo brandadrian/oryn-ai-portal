@@ -12,10 +12,11 @@ import { DistrictAdditions, DistrictView, type Landmark } from '../../../world/c
 import { addGrit, createGrit } from '../../../world/city/district/ground-material';
 import { addHorizon } from '../../../world/city/district/horizon';
 import type { TileView } from '../../../world/city/district/tile-view';
+import { showTreesByDistance } from '../../../world/city/tree-reach';
 import type { HouseLook } from '../../../world/places/place-kit/district-tile';
 import { toQuarterLook } from '../../../world/places/place-kit/house-looks';
 import { loadPicture } from '../../../world/rendering/picture-loader';
-import { dataFolder } from '../core/loaded-data';
+import { content, dataFolder } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
 
@@ -32,8 +33,17 @@ export const tileHooks: DistrictAdditions['tile'] = additions.tile;
 export function landmark(key: string, draw: Landmark): void {
   additions.addLandmark(key, draw);
 }
+function lawnPicture(): Texture {
+  const { map } = parts.renderer.grass;
+  if (!map) throw new Error('The meadow has no picture');
+  return map;
+}
 export const withGrit = (material: MeshStandardMaterial): MeshStandardMaterial =>
-  addGrit(material, () => grit);
+  addGrit(
+    material,
+    () => grit,
+    () => lawnPicture(),
+  );
 
 /** Changes of the places to measured houses, by the number of the building */
 export const QUARTER_HOUSES: Record<string, HouseLook> = {};
@@ -90,15 +100,21 @@ export function setup(): void {
   grit = createGrit(random);
   const materials = createDistrictMaterials(random, parts.facades.cityKit.plasters, roof.map);
   treeBodies = createTreeBodies();
+  const treeReach = { value: parts.districts.VIEW.tree };
+  const tileLeaves = parts.trees.createTileLeaves();
+  showTreesByDistance(tileLeaves, treeReach, false);
+  showTreesByDistance(treeBodies.farLeaves, treeReach, true);
   boxMat = materials.boxes;
   view = new DistrictView({
     scene,
     districts: parts.districts.districts,
     levels: parts.decks.levels,
     additions,
+    ownGround: content.districtStreets.ownGround.map(({ box }) => box),
     materials,
     trees: treeBodies,
-    leaves: parts.trees.leafMat,
+    leaves: tileLeaves,
+    treeReach,
     kit: parts.facades.cityKit,
     clock: { parent: scene, face: parts.shapes.clock },
     lookOf,

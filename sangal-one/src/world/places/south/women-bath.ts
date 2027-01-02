@@ -98,12 +98,12 @@ function drawPoolWings(site: SouthSite): void {
 export function drawWomenBath(site: SouthSite, sign: string): void {
   drawMeasuredShape(site.batch, site.tile, {
     id: HOUSE_IN_WATER,
-    pick: onlyRoof(site.materials.tile),
+    pick: onlyRoof(site.materials.tileAged),
     metres: 2.6,
   });
   drawMeasuredShape(site.batch, site.tile, {
     id: HOUSE_ON_SHORE,
-    pick: onlyRoof(site.materials.tile),
+    pick: onlyRoof(site.materials.tileAged),
     metres: 2.6,
   });
   drawBathHouse(site, { ...SHORE_WINGS, x: 1069, z: 206.3, n: [-0.26, -0.966], L: 16.4, ends: [0, 1] });

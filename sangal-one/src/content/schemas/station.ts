@@ -28,6 +28,18 @@ const groundPaint = z.union([
   z.strictObject({ kind: groundKind, strip: z.tuple([z.number(), z.number(), z.number(), z.number()]) }),
 ]);
 
+/** Foot of the slope, begin of the flat top and the heights along the tracks: along, foot, top */
+const slab = z.strictObject({
+  foot: z.number(),
+  level: z.number(),
+  profile: z.array(z.tuple([z.number(), z.number(), z.number()])).min(2),
+});
+
+const platformThing = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.enum(['bench', 'bin', 'poster', 'ticketMachine', 'loudspeaker']), at: pair }),
+  z.strictObject({ kind: z.literal('sector'), at: pair, letter: z.string().regex(/^[A-F]$/) }),
+]);
+
 export const station = z.strictObject({
   source: text,
   /** Grid of the tracks: origin at the east corner of the station building, direction along the tracks to the north-east */
@@ -47,6 +59,9 @@ export const station = z.strictObject({
     track: text,
     posterTitle: text,
     timetable: text,
+    ticketMachine: text,
+    /** What goes into the four parts of a bin */
+    bins: z.tuple([text, text, text, text]),
     departures: z.array(z.strictObject({ line: text, time: text, to: text })),
   }),
   /** Buildings that are drawn by hand instead of the measured house */
@@ -89,19 +104,48 @@ export const station = z.strictObject({
       to: z.number(),
       across: z.number(),
       side: z.union([z.literal(-1), z.literal(1)]),
+      /** Raised platform with its slope, see PlatformSlab; without it only the edge stands above the ground */
+      slabs: z.array(slab).optional(),
+      /** Where a guide line for the blind crosses the platform */
+      guides: z.array(z.number()).optional(),
+    }),
+  ),
+  /** What stands or hangs on the raised platforms: along and across the tracks */
+  platformThings: z.array(platformThing),
+  /** Strips where people wait, with their number on a PC and on a phone */
+  waiting: z.array(
+    z.strictObject({
+      from: z.number(),
+      to: z.number(),
+      near: z.number(),
+      far: z.number(),
+      pc: z.int().min(0),
+      phone: z.int().min(0),
     }),
   ),
   trains: z.array(
     z.strictObject({
       from: z.number(),
-      carLength: metres,
-      cars: z.int().positive(),
       across: z.number(),
-      stock: z.enum(['intercity', 'regional']),
+      /** Plain look, until the models are loaded */
+      stock: z.enum(['intercity', 'copper', 'regional']),
       width: metres,
       height: metres,
+      /** From the rear to the front of the train; look is an entry of models.json */
+      cars: z
+        .array(
+          z.strictObject({
+            look: text,
+            length: metres,
+            isTurned: z.boolean().optional(),
+            hasPantograph: z.boolean().optional(),
+          }),
+        )
+        .min(1),
     }),
   ),
+  /** Articulated buses that wait on the square: place of the rear, line and destination of buses.json */
+  buses: z.array(z.strictObject({ from: z.number(), across: z.number(), line: text, destination: text })),
   /** What is drawn on which tile, and the middle of its fine details */
   tiles: z.record(text, z.strictObject({ centre: pair, parts: z.array(partName) })),
   hiddenHouses: z.array(houseId),
@@ -111,5 +155,6 @@ export const station = z.strictObject({
 });
 
 export type StationContent = z.infer<typeof station>;
+export type PlatformThing = z.infer<typeof platformThing>;
 export type StationPart = z.infer<typeof partName>;
 export type GroundKind = z.infer<typeof groundKind>;

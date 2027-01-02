@@ -32,6 +32,7 @@ import * as south from './city/places/south';
 import * as muehlegg from './city/places/muehlegg';
 import * as station from './city/places/station';
 import * as tibits from './city/places/tibits';
+import * as kantonalbank from './city/places/kantonalbank';
 import * as centre from './city/places/centre';
 import * as neumarkt from './city/places/neumarkt';
 import * as stadium from './city/places/stadium';
@@ -40,9 +41,11 @@ import * as churches from './city/places/churches';
 import * as lounge from './city/places/lounge';
 import * as espenmoos from './city/places/espenmoos';
 import * as university from './city/places/university';
+import * as grass from './city/grass';
 import * as people from './people/people';
 import * as player from './people/player';
 import * as pedestrians from './people/pedestrians';
+import * as seated from './people/seated';
 import * as characters from './people/characters';
 import * as vehicles from './traffic/vehicles';
 import * as traffic from './traffic/traffic';
@@ -75,6 +78,7 @@ import * as guide from './ui/guide';
 import * as search from './ui/search';
 import * as info from './ui/info';
 import * as settings from './ui/settings';
+import * as touchMenu from './ui/touch-menu';
 import * as placeInfo from './ui/place-info';
 import * as start from './ui/start';
 import * as input from './ui/input';
@@ -122,6 +126,7 @@ const IN_ORDER = {
   muehlegg,
   station,
   tibits,
+  kantonalbank,
   centre,
   neumarkt,
   stadium,
@@ -130,9 +135,11 @@ const IN_ORDER = {
   lounge,
   espenmoos,
   university,
+  grass,
   people,
   player,
   pedestrians,
+  seated,
   characters,
   vehicles,
   traffic,
@@ -164,6 +171,7 @@ const IN_ORDER = {
   search,
   info,
   settings,
+  touchMenu,
   placeInfo,
   start,
   input,

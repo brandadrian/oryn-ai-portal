@@ -84,7 +84,7 @@ No characters yet. They come with [plan-002](plan/plan-002-st-gallen-1910.md).
 
 | Trigger | Reaction |
 |---|---|
-| Every 35 to 75 seconds, or key P or the «Prcc» button | Grumbles once. Not faster than once per second. |
+| Every 35 to 75 seconds, or key P on a PC | Grumbles once. Not faster than once per second. |
 | Punch button or key, on foot only | Punches the pedestrian in front. The pedestrian staggers, calls out and runs away. No blood, nobody is hurt. |
 
 **Voice and way of speaking**
@@ -113,7 +113,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 **Role:** The other player character: a typical Swiss man.
 
 **Looks**
-- **Planned:** tall and slim, about 1.88 m. Today he has the height of Saba and a small belly.
+- Tall and slim, about 1.88 m.
 - Short dark hair with a high forehead, a dense dark moustache, blue-grey eyes.
 - Round gold-rimmed glasses.
 - Blue shirt with fine stripes and small white edelweiss flowers (`#3f6fa8`), light blue collar and cuffs, breast pocket. Brown trousers (`#6a5a44`), brown leather belt with a brass buckle, brown leather shoes.

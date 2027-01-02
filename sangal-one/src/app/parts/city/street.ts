@@ -1,27 +1,30 @@
 // Furniture of the streets, and then everything that was collected is put onto the ground. See world/city/furniture/
-import type { BufferGeometry } from 'three';
+import { MeshStandardMaterial, type BufferGeometry } from 'three';
 import { drawBicycle } from '../../../world/city/furniture/bicycle';
 import {
   drawBanner,
   drawMeasuredFurniture,
   drawPavilion,
   drawShoppingStreet,
-  readCafeTable,
 } from '../../../world/city/furniture/old-town-furniture';
 import {
   createBasin,
   createUmbrella,
   drawBench,
-  drawCafeTable,
   drawFountain,
   drawPlanter,
 } from '../../../world/city/furniture/street-furniture';
-import { drawStreetThings } from '../../../world/city/furniture/street-things';
 import { addOldTownMeshes } from '../../../world/city/old-town-meshes';
 import { plantOldTownTrees } from '../../../world/city/trees';
+import { gardenTables } from '../../../domain/people/beer-garden';
 import { content, measured } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
+import { drawOldTownSigns } from './signs';
+import { drawOldTownThings } from './street-things';
+
+/** The chairs stay outside of it, otherwise their guests count as built over */
+const TABLE_ROOM_M = 0.5;
 
 /** Body of all umbrellas */
 export let umbrella: BufferGeometry;
@@ -37,21 +40,25 @@ export function setup(): void {
   drawBanner(batch, furniture.banner);
   for (const { at, scale } of furniture.fountains) drawFountain(batch, basin, at, scale);
   for (const place of furniture.benches) drawBench(batch, place);
-  plantOldTownTrees(scene, measured.trees, parts.trees.leafMat, tools);
-  for (const table of furniture.cafeTables) drawCafeTable(batch, tools, umbrella, readCafeTable(table));
+  plantOldTownTrees(scene, measured.trees, parts.trees.leafMat, tools, parts.facades.byDistance);
   for (const place of furniture.planters) drawPlanter(batch, tools, place);
   const [glass] = tools.kit.materials.shopWindows;
   if (glass) drawPavilion(batch, glass, furniture.pavilion);
   for (const place of furniture.bicycles) drawBicycle(batch, cube, place);
-  drawShoppingStreet(batch, tools, umbrella, furniture.shoppingStreet);
+  drawShoppingStreet(batch, tools, furniture.shoppingStreet);
   drawMeasuredFurniture(batch, tools, basin, measured, {
     isHouse: parts.terrain.footprint,
     large: furniture.fountains,
   });
+  for (const table of content.beerGardens.gardens.flatMap(gardenTables))
+    tools.addObstacle(table, TABLE_ROOM_M);
   parts.market.marketFurniture();
-  const lines = content.buses.lines;
-  const colorOf = (line: string) => lines.find(({ ref }) => ref === line)?.colour ?? '#c9ced4';
-  scene.add(drawStreetThings(content.streetThings, tools, colorOf));
+  drawOldTownSigns(scene, tools);
+  drawOldTownThings(scene, tools);
   parts.facades.buildFacades();
-  addOldTownMeshes(scene, batch, game.ground, [street, grass, abbeyPaving]);
+  addOldTownMeshes(scene, batch, game.ground, [street, grass, abbeyPaving], (material, positions) => {
+    // The paving of the abbey lies below its lawns
+    if (material !== abbeyPaving) parts.grass.rememberFlatPart({ positions, isMeadow: material === grass });
+    if (material instanceof MeshStandardMaterial) parts.districtBuild.withGrit(material);
+  });
 }

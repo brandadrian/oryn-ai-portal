@@ -1,4 +1,5 @@
 import type { Position } from '../../../shared/geometry';
+import { drawFirstRoof } from './first-platform-roof';
 import type { StationLook } from './station-look';
 import type { StationSite } from './station-site';
 
@@ -77,17 +78,15 @@ function drawRoof(site: StationSite, look: StationLook, roof: Roof): void {
 }
 
 const ROOFS: [number, number, number, number, number, number, number][] = [
-  [-124, -3, 22.8, 30.4, 5.4, 4.9, GREEN],
-  [-3, 30, 20.5, 30.4, 5.2, 4.9, GREEN],
   [-126, -4, 54.6, 62.2, 5.9, 4.7, GREEN],
   [-150, -2, 69.2, 72.4, 4.7, 4.2, GREY],
   [-150, -2, 72.4, 75.8, 4.2, 4.7, GREY],
 ];
 
-/** Flat roofs: platform 1 along the building, platforms 4/5 and 6/7, with their posts */
+/** Flat roofs of platforms 4/5 and 6/7 with their posts, and the roof of platform 1 along the building */
 export function drawPlatformRoofs(site: StationSite, look: StationLook): void {
   for (const [from, to, near, far, nearHeight, farHeight, color] of ROOFS)
     drawRoof(site, look, { from, to, near, far, nearHeight, farHeight, color });
   for (let along = -146; along < 0; along += 8) site.post([along, 74.3], 4.3, GREY, 0.11);
-  for (let along = 2; along < 30; along += 7) site.post([along, 29.8], 4.8, GREEN, 0.12);
+  drawFirstRoof(site, look);
 }

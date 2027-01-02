@@ -1,6 +1,6 @@
 import type { SouthBathingContent } from '../../../content/schemas/south';
 import { placeAt, type SouthSite } from './site';
-import type { Shore, WaterArea } from './south-tile';
+import type { Shore } from './south-tile';
 
 type Pair = readonly [number, number];
 
@@ -10,11 +10,9 @@ const RAIL = 0x6d5238;
 const FLOAT_BLUE = 0x2f5f8f;
 const BENCH_WOOD = 0x7b5b3d;
 const IRON = 0x3a3d3f;
-const REED_COLORS = [0x8a8f4a, 0xa59a52, 0x6f8340, 0x9aa35a];
 const SHORE_SEARCH_M = 60;
 const RAFT_DISTANCES_M = [30, 24, 18];
 const BENCH_SIDES_M = [-9, 9];
-const SPOT_CLEARANCE_M = 9;
 const DECK_LIFT_M = 0.07;
 
 interface Jetty {
@@ -78,54 +76,6 @@ export function drawBench(site: SouthSite, [x, z]: Pair, turn: number): void {
   place.box([0, y + 0.46, 0], [1.7, 0.07, 0.42], BENCH_WOOD);
   place.box([0, y + 0.75, -0.2], [1.7, 0.3, 0.05], BENCH_WOOD);
   for (const side of [-1, 1]) place.box([side * 0.7, y + 0.23, 0], [0.07, 0.46, 0.4], IRON);
-}
-
-/** Reeds along the shore, every `spacing` metres, not near the bathing spots */
-export function drawReeds(site: SouthSite, water: WaterArea, spacing: number, spots: readonly Pair[]): void {
-  const { random } = site.tools;
-  const corners = water.outer;
-  let total = 0;
-  const edges: [Pair, Pair, number][] = [];
-  for (let i = 0, j = corners.length - 1; i < corners.length; j = i++) {
-    const from = corners[j] ?? [0, 0];
-    const to = corners[i] ?? [0, 0];
-    const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
-    edges.push([from, to, length]);
-    total += length;
-  }
-  const count = Math.round(total / spacing);
-  for (let third = 0; third < count; third++) {
-    const distance = ((third + random()) * total) / count;
-    let start = 0;
-    for (const [from, to, length] of edges) {
-      if (distance <= start + length) {
-        const share = (distance - start) / length;
-        const x = from[0] + (to[0] - from[0]) * share;
-        const z = from[1] + (to[1] - from[1]) * share;
-        if (!spots.some(([first3, second2]) => Math.hypot(first3 - x, second2 - z) < SPOT_CLEARANCE_M))
-          drawReedTuft(site, [x, z], water.level);
-        break;
-      }
-      start += length;
-    }
-  }
-}
-
-function drawReedTuft(site: SouthSite, [x0, z0]: Pair, level: number): void {
-  const { random } = site.tools;
-  for (let item = 0; item < 5; item++) {
-    const x = x0 + (random() - 0.5) * 1.8;
-    const z = z0 + (random() - 0.5) * 1.8;
-    const height = 1.1 + random() * 1.1;
-    const lean = (random() - 0.5) * 0.3;
-    site.batch.part(
-      'part',
-      [x, level + height / 2 - 0.2, z],
-      [0.05, height, 0.05],
-      [random() * 3, lean],
-      REED_COLORS[item % 4],
-    );
-  }
 }
 
 /** Bathing spot near the shore: jetty, raft, towels on the meadow, benches */

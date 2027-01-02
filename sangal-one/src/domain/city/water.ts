@@ -25,6 +25,8 @@ export interface Shore {
   area: WaterArea;
 }
 
+type Place = Ring[number];
+
 /** Corners of two parts of the same pond lie this close together */
 const SAME_CORNER_M = 1.5;
 const DEPTH_M = 0.8;
@@ -41,9 +43,45 @@ const toRing = ({ cx, cz }: CityTile, line: FlatLine): Ring =>
 export const isInWater = ({ outer, holes }: WaterArea, x: number, z: number): boolean =>
   isInRing(outer, x, z) && !holes.some((hole) => isInRing(hole, x, z));
 
+/** Farthest distance between the outline and the ends of a stretch that replaces a part of it */
+const BEND_REACH_M = 2;
+
+/** Side of the ring and place on it that are nearest to a point */
+function locateOn(ring: Ring, [x, z]: Place): { side: number; share: number; distance: number } {
+  let nearest = { side: 0, share: 0, distance: Infinity };
+  ring.forEach(([fromX, fromZ], side) => {
+    const [toX, toZ] = ring[(side + 1) % ring.length] ?? [fromX, fromZ];
+    const [dx, dz] = [toX - fromX, toZ - fromZ];
+    const along = ((x - fromX) * dx + (z - fromZ) * dz) / (dx * dx + dz * dz || 1);
+    const share = Math.max(0, Math.min(1, along));
+    const distance = Math.hypot(fromX + dx * share - x, fromZ + dz * share - z);
+    if (distance < nearest.distance) nearest = { side, share, distance };
+  });
+  return nearest;
+}
+
+/** Replaces the shorter way between both ends of `stretch` by it. Other outlines stay as they are. */
+export function bendShore(ring: Ring, stretch: Ring): Ring {
+  const [first, last] = [stretch[0], stretch.at(-1)];
+  if (!first || !last) return ring;
+  const [start, end] = [locateOn(ring, first), locateOn(ring, last)];
+  if (Math.max(start.distance, end.distance) > BEND_REACH_M) return ring;
+  const isForward = start.side < end.side || (start.side === end.side && start.share <= end.share);
+  const [low, high, line] = isForward ? [start, end, stretch] : [end, start, [...stretch].reverse()];
+  const inside = [...line, ...ring.slice(high.side + 1), ...ring.slice(0, low.side + 1)];
+  const outside = [...ring.slice(low.side + 1, high.side + 1), ...[...line].reverse()];
+  const change = (other: Ring) => Math.abs(Math.abs(signedAreaOf(other)) - Math.abs(signedAreaOf(ring)));
+  return outside.length < 3 || change(inside) <= change(outside) ? inside : outside;
+}
+
 /** Remembers the level of every pond, so that its parts in neighbouring tiles have the same one. */
 export class WaterLevels {
   readonly #known: { corners: Ring; level: number }[] = [];
+  readonly #bends: readonly Ring[];
+
+  constructor(bends: readonly Ring[] = []) {
+    this.#bends = bends;
+  }
 
   /** All water of a tile. Its ground has to be as it was read from the file. */
   findIn(tile: CityTile, grid: TileGrid): WaterArea[] {
@@ -56,7 +94,7 @@ export class WaterLevels {
       if (!outer) return [];
       const holes = others.filter(([corner]) => corner && isInRing(outer, ...corner));
       const lowest = Math.min(1e9, ...outer.map(([x, z]) => heightInTile(tile, grid, x, z)));
-      return [{ outer, holes, level: this.#levelOf(outer, lowest) }];
+      return [{ outer: this.#bends.reduce(bendShore, outer), holes, level: this.#levelOf(outer, lowest) }];
     });
   }
 
@@ -101,8 +139,6 @@ export function findShore(areas: readonly WaterArea[], x: number, z: number, rea
     }
   return nearest;
 }
-
-type Place = Ring[number];
 
 /** Place on one side of a pond that is nearest to `from`. */
 function shoreOf(area: WaterArea, [startX, startZ]: Place, [endX, endZ]: Place, from: Place): Shore {

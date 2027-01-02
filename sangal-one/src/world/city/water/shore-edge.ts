@@ -116,7 +116,7 @@ const placeOf = ({ at, out }: EdgeCorner, distance: number, height: number): Pos
 
 type Band = [lower: [Position, Position], upper: [Position, Position], from: number, to: number];
 
-/** Inner side, top and, for a wall, the outer side. `from` and `to` are heights in the picture. */
+/** Inner side, top and outer side. `from` and `to` are heights in the picture. */
 function bandsBetween(start: EdgeCorner, end: EdgeCorner, level: number, { width }: EdgeLook): Band[] {
   const along = (distance: number, height: (corner: EdgeCorner) => number): [Position, Position] => [
     placeOf(start, distance, height(start)),
@@ -129,7 +129,8 @@ function bandsBetween(start: EdgeCorner, end: EdgeCorner, level: number, { width
     [along(-0.14, () => level - 0.9), inner, 0, 0.55],
     [inner, outer, 0.55, 0.9],
   ];
-  if (width === STONE.width) bands.push([outer, along(width + 0.02, ({ top }) => top - 0.6), 0.9, 1]);
+  // Deep enough to close the gap where the ground outside lies lower than the water
+  bands.push([outer, along(width + 0.02, ({ top }) => top - 1.3), 0.9, 1]);
   return bands;
 }
 

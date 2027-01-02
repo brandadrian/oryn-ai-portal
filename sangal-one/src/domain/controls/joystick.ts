@@ -23,6 +23,12 @@ export function deflectionAt(
 export const walkingDirection = (deflection: Deflection): Deflection =>
   Math.hypot(...deflection) > DEAD_ZONE ? deflection : CENTRE;
 
+/** At the edge the figure runs. It walks again only when the thumb is clearly further in, so it does not flicker. */
+const RUN = { from: 0.97, until: 0.8 };
+
+export const isRunning = (deflection: Deflection, ranBefore: boolean): boolean =>
+  Math.hypot(...deflection) >= (ranBefore ? RUN.until : RUN.from);
+
 /** The keys that steer a vehicle, each with whether the stick holds it. */
 export const steeringKeys = ([right, down]: Deflection): readonly (readonly [
   code: string,

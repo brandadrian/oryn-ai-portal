@@ -9,6 +9,10 @@ export const collisions: Trunk[] = [];
 /** Leaves nearer to the camera than this are left out */
 export const leafClear = { value: 0 };
 
+/** A second material with the same look, for the trees of the tiles */
+export const createTileLeaves = (): MeshLambertMaterial =>
+  createLeafMaterial(parts.renderer.rand, leafClear, leafMat.map);
+
 export function setup(): void {
   leafMat = createLeafMaterial(parts.renderer.rand, leafClear);
 }

@@ -18,6 +18,10 @@ export interface Departure {
 
 /** A bus on its line, as far as a board needs it */
 export interface BusOnWay {
+  /** The vehicle, to tell the buses apart */
+  bus: object;
+  /** Number of its line in the list of lines */
+  number: number;
   halfLength: number;
   ref: string;
   destination: string;
@@ -29,9 +33,12 @@ export interface BusOnWay {
   stops: readonly { name: string; at: number }[];
 }
 
-export function busDepartures(buses: readonly BusOnWay[], stop: string): Departure[] {
+export function busDepartures(
+  buses: readonly BusOnWay[],
+  stop: string,
+): (Departure & { bus: object; number: number })[] {
   return buses.flatMap((bus) => {
-    const departure = { line: bus.ref, destination: bus.destination };
+    const departure = { line: bus.ref, destination: bus.destination, bus: bus.bus, number: bus.number };
     if (bus.served?.name === stop && bus.wait > 0) return [{ ...departure, seconds: 0 }];
     const front = bus.at + bus.halfLength;
     const ahead = bus.stops.filter((item) => item !== bus.served && item.at > front - STOP_SLACK);

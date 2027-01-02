@@ -9,6 +9,8 @@ import {
 import type { Schedule } from '../../src/domain/transit/timetable';
 
 const bus: BusOnWay = {
+  bus: {},
+  number: 0,
   halfLength: 6,
   ref: '1',
   destination: 'Winkeln',
@@ -22,7 +24,7 @@ const bus: BusOnWay = {
 };
 
 test('lists a bus with the time to the stop and the stops before it', () => {
-  expect(busDepartures([bus], 'Bohl')).toEqual([{ line: '1', destination: 'Winkeln', seconds: 56 }]);
+  expect(busDepartures([bus], 'Bohl')).toMatchObject([{ line: '1', destination: 'Winkeln', seconds: 56 }]);
 });
 
 test('shows a bus that waits as now and drops it once it drives off', () => {

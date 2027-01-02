@@ -47,6 +47,10 @@ export const boardLine = (
 ): boolean => route.board(bus, place, any);
 export const followLine = (bus: RoadVehicle, exits: readonly Segment[]): Segment | null =>
   route.follow(bus, exits);
+/** Puts a bus on a line at a distance from its start */
+export function setLine(bus: RoadVehicle, line: RideLine, at: number): void {
+  route.setLine(bus, line, at);
+}
 export function busStops(bus: RoadVehicle, limit: (room: number) => void, dt: number): void {
   stops.update(bus, limit, dt);
 }

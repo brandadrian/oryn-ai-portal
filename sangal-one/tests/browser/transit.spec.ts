@@ -80,3 +80,45 @@ test('a train stands at Marktplatz and the player rides it and steps out', async
   expect(await game.page.evaluate(() => (window as unknown as TransitWindow).drive)).toBe(false);
   game.expectNoErrors();
 });
+
+test('the board at Bohl lists three departures and a listed bus really comes', async ({
+  sharedGame: game,
+}) => {
+  test.setTimeout(420_000);
+  await game.jumpTo({ x: 12, z: -210 });
+  await game.page.evaluate(() => {
+    window.a = -Math.PI / 2;
+  });
+  const board = (): Promise<{ line: string; destination: string; due: string }[]> =>
+    game.page.evaluate(() => {
+      const world = window as unknown as {
+        liveBoards: { stops: { bus?: string }; rows: { line: string; destination: string; due: string }[] }[];
+      };
+      return world.liveBoards.find((item) => item.stops.bus)?.rows ?? [];
+    });
+  await expect.poll(async () => (await board()).length).toBe(3);
+
+  // A bus of a line that the board announced stops at Bohl
+  const served = (): Promise<string[]> =>
+    game.page.evaluate(() => {
+      const { fleet } = window as unknown as {
+        fleet: {
+          line?: { ref: string; dest: string; served: { name: string } | null; wait: number } | null;
+        }[];
+      };
+      return fleet.flatMap(({ line }) =>
+        line && line.served?.name === 'Marktplatz Bohl' && line.wait > 0 ? [`${line.ref} ${line.dest}`] : [],
+      );
+    });
+  const announced = new Set<string>();
+  await expect
+    .poll(
+      async () => {
+        for (const { line, destination } of await board()) announced.add(`${line} ${destination}`);
+        return (await served()).filter((bus) => announced.has(bus)).length;
+      },
+      { timeout: 360_000, intervals: [1000] },
+    )
+    .toBeGreaterThan(0);
+  game.expectNoErrors();
+});

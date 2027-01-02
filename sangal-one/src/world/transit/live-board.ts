@@ -17,6 +17,8 @@ export interface BoardStops {
 export interface LiveBoard {
   stops: BoardStops;
   material: MeshStandardMaterial;
+  /** What it shows now */
+  rows: readonly BoardRow[];
   /** Paints the board again if something changed. `empty` is shown without any row */
   show: (rows: readonly BoardRow[], empty: string) => void;
 }
@@ -65,7 +67,9 @@ export function createLiveBoard(title: string, stops: BoardStops): LiveBoard {
   const board: LiveBoard = {
     stops,
     material: createPlacedSurface(texture),
+    rows: [],
     show: (rows, empty) => {
+      board.rows = rows;
       const state = JSON.stringify([rows, empty]);
       if (!context || state === shown) return;
       shown = state;

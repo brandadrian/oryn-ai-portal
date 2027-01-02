@@ -1,5 +1,5 @@
 {
-  "source": "Places and things of FR-129. Outlines, paths and trees: OpenStreetMap and the survey. Bahnhofpärkli: gravel, high beds, seats, fountain and figure after the brochure of the city on the station square, page 23; where exactly they stand is chosen by eye and still has to be compared with a photo. Kornhausplatz: the sculpture, its trees and seats are drawn by the station. Leonhardspärkli: round fountain with the girl and her jug after Wikipedia, in the middle of the round path; its size is chosen by eye. The ice cream stand is invented.",
+  "source": "Places and things of FR-129. Outlines, paths and trees: OpenStreetMap and the survey. Bahnhofpärkli: fountain and both rows of benches stand where OpenStreetMap has them (node 9946768625, ways 1474218972 and 1474218973). The figure (node 13666552340) stands 1.7 m beside its spot, because a surveyed tree is there. Shapes and beds after the brochure of the city on the station square, page 23. Kornhausplatz: the sculpture, its trees and seats are drawn by the station. Leonhardspärkli: round fountain with the girl and her jug after Wikipedia, in the middle of the round path; its size is chosen by eye. The ice cream stand is invented.",
   "stand": {
     "name": "Glace am Brunne",
     "question": "E Glace hole?",
@@ -44,38 +44,48 @@
       ],
       "fountain": {
         "kind": "block",
-        "at": [-404.8, 10.6],
-        "turn": 20,
-        "length": 2.3,
-        "width": 1.15,
-        "height": 0.72,
-        "stone": "#a8a59b"
+        "at": [-411.4, 11.2],
+        "turn": 73,
+        "length": 1.9,
+        "width": 1.0,
+        "height": 0.55,
+        "stone": "#cfcabb",
+        "column": {
+          "width": 0.42,
+          "height": 2.7
+        }
       },
       "statue": {
-        "at": [-409.2, -3.6],
-        "turn": 20,
-        "height": 1.9,
-        "bronze": "#5b5a45"
+        "at": [-397.7, 13.3],
+        "turn": 255,
+        "height": 2.05,
+        "bronze": "#5b5a45",
+        "plinth": 0.75
       },
       "beds": [
         {
           "from": [-403.5, 2.3],
-          "to": [-400.1, 8.3],
-          "width": 1.3
+          "to": [-400.5, 7.7],
+          "width": 1.4
         },
         {
-          "from": [-407.4, 21.0],
-          "to": [-413.2, 24.1],
-          "width": 1.3
+          "from": [-399.7, 10.1],
+          "to": [-397.0, 14.9],
+          "width": 1.5
         },
         {
-          "from": [-415.9, 14.2],
-          "to": [-417.2, 18.2],
-          "width": 1.2
+          "from": [-404.0, 21.4],
+          "to": [-415.9, 27.8],
+          "width": 0.9
+        },
+        {
+          "from": [-415.25, 11.8],
+          "to": [-416.9, 17.4],
+          "width": 1.0
         }
       ],
       "stand": {
-        "at": [-414.2, 10.6],
+        "at": [-412.3, 2.8],
         "turn": 90
       }
     },

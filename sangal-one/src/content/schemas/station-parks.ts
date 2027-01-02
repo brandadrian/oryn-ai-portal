@@ -24,7 +24,7 @@ const stand = z.strictObject({
 });
 
 const fountain = z.discriminatedUnion('kind', [
-  /** Block of stone with a basin cut into it and a spout */
+  /** Trough of stone in front of a slender column with a spout */
   z.strictObject({
     kind: z.literal('block'),
     at: pair,
@@ -33,6 +33,7 @@ const fountain = z.discriminatedUnion('kind', [
     width: metres,
     height: metres,
     stone: color,
+    column: z.strictObject({ width: metres, height: metres }),
   }),
   /** Round basin with a figure that holds a jug in the middle, and jets around its foot */
   z.strictObject({
@@ -68,8 +69,8 @@ const park = z.strictObject({
   /** Outline of the gravel, without it the ground stays as measured */
   gravel: z.array(pair).min(3).optional(),
   fountain,
-  /** Striding figure with raised arms */
-  statue: z.strictObject({ at: pair, turn, height: metres, bronze: color }).optional(),
+  /** Striding figure with raised arms, its plinth looks out of the flowers */
+  statue: z.strictObject({ at: pair, turn, height: metres, plinth: metres, bronze: color }).optional(),
   /** High flower beds: middle line and width */
   beds: z.array(z.strictObject({ from: pair, to: pair, width: metres })),
   stand: z.strictObject({ at: pair, turn }),

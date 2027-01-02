@@ -1,6 +1,7 @@
-// The fountains of the parks: a block of stone with a spout, a round basin with a figure, and water for a sculpture
+// The fountains of the parks: a trough in front of a column, a round basin with a figure, and water for a sculpture
 import type { FountainContent, ParkContent } from '../../../content/schemas/station-parks';
 import { radians } from '../../../domain/city/stand-places';
+import type { HandPlace } from '../south/hand-place';
 import { createBasinWater, createRunningFilm } from './running-water';
 import { addJugGirl } from './statue';
 import { colorOf, DISC, placeOn, POST, type ParkSite } from './park-site';
@@ -10,11 +11,37 @@ const RIM_BLOCKS = 28;
 const DEPTH_M = 0.34;
 const WATER_BELOW_RIM_M = 0.09;
 const SPOUT = { height: 0.52, reach: 0.34, color: 0x8b8f8e };
+/** Cornice and vase on the column, and the discs of the vase from below: height, width, thickness */
+const TOP_M = 0.7;
+const VASE = [
+  [0.05, 0.16, 0.1],
+  [0.15, 0.3, 0.12],
+  [0.27, 0.34, 0.12],
+  [0.37, 0.24, 0.1],
+  [0.46, 0.13, 0.12],
+] as const;
 const GROUT = 0x8f8b80;
 const WET = 0x4b5552;
 
+/** Slender square column behind the trough, with a cornice and a cone on a small vase */
+function drawColumn(fountain: FountainContent<'block'>, place: HandPlace, ground: number): void {
+  const { column, width } = fountain;
+  const stone = colorOf(fountain.stone);
+  const depth = -(width + column.width) / 2;
+  const shaft = column.height - TOP_M;
+  const block = (from: number, to: number, wide: number): void => {
+    place.box([0, ground + (from + to) / 2, depth], [wide, to - from, wide], stone);
+  };
+  block(0, 0.3, column.width + 0.14);
+  block(0.3, shaft, column.width);
+  block(shaft, shaft + 0.08, column.width + 0.1);
+  block(shaft + 0.08, shaft + 0.16, column.width + 0.2);
+  for (const [up, size, high] of VASE)
+    place.part(POST, [0, ground + shaft + 0.16 + up, depth], [size, high, size], stone);
+}
+
 function drawBlock(site: ParkSite, fountain: FountainContent<'block'>): void {
-  const { at, length, width, height } = fountain;
+  const { at, length, width, height, column } = fountain;
   const turn = radians(fountain.turn);
   const stone = colorOf(fountain.stone);
   const { place, ground } = placeOn(site, at, turn);
@@ -31,12 +58,11 @@ function drawBlock(site: ParkSite, fountain: FountainContent<'block'>): void {
   }
   place.box([0, top - DEPTH_M + 0.01, 0], [inside[0], 0.02, inside[1]], WET);
 
-  // The spout stands on the back rim and bends over the water
-  const back = -width / 2 + RIM_M / 2;
-  const mouth = top + SPOUT.height - 0.06;
-  place.part(POST, [0, top + SPOUT.height / 2, back], [0.07, SPOUT.height, 0.07], SPOUT.color);
-  place.box([0, top + SPOUT.height, back + SPOUT.reach / 2], [0.055, 0.055, SPOUT.reach], SPOUT.color);
-  place.part(POST, [0, mouth, back + SPOUT.reach], [0.06, 0.1, 0.06], SPOUT.color);
+  const back = -width / 2;
+  const mouth = top + SPOUT.height;
+  drawColumn(fountain, place, ground);
+  place.box([0, mouth, back + SPOUT.reach / 2], [0.055, 0.055, SPOUT.reach], SPOUT.color);
+  place.part(POST, [0, mouth - 0.05, back + SPOUT.reach], [0.06, 0.1, 0.06], SPOUT.color);
 
   const jet = {
     height: SPOUT.height + WATER_BELOW_RIM_M - 0.1,
@@ -48,7 +74,7 @@ function drawBlock(site: ParkSite, fountain: FountainContent<'block'>): void {
   water.position.set(at[0], top - WATER_BELOW_RIM_M, at[1]);
   water.rotation.y = turn;
   site.group.add(water);
-  place.solid(site.tile, [-length / 2, length / 2], [-width / 2, width / 2]);
+  place.solid(site.tile, [-length / 2, length / 2], [back - column.width, width / 2]);
 }
 
 function drawRound(site: ParkSite, fountain: FountainContent<'round'>): void {

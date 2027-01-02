@@ -26,7 +26,7 @@ function drawGroundBay(face: MarketFace, bay: number, along: number): void {
   else if (bay < 6) {
     drawPane(face, [along, 1.85, 0.13], [1, 1.45], STONE);
     for (let i = -2; i < 3; i++)
-      face.part([along + k * 0.18, 1.85, 0.2], [0.03, 1.4, 0.03], 0x2a2c2e, 0, 'trim');
+      face.part([along + i * 0.18, 1.85, 0.2], [0.03, 1.4, 0.03], 0x2a2c2e, 0, 'trim');
   } else {
     face.sheet(arches.pane([1.25, 1.3, 2.5]), glass.gloom, [along, 0.02, 0.13]);
     face.lump(arches.ring([1.25, 1.3, 2.5], 0.28, 0.14), [along, 0, 0.06], [1, 1, 1], STONE);

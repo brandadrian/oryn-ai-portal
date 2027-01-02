@@ -11,7 +11,12 @@ const NORTH_DEPTH = 2.95;
 const LOOK = { color: 0x3a3f40, reach: 0.7, top: 0xded9cd } as const;
 
 /** Granite post with a pointed top */
-function drawPost({ site, shapes }: GrabenWork, [x, z]: readonly [number, number], angle: number, height = 1.12): void {
+function drawPost(
+  { site, shapes }: GrabenWork,
+  [x, z]: readonly [number, number],
+  angle: number,
+  height = 1.12,
+): void {
   site.batch.box([x, height / 2 - 0.1, z], [0.3, height + 0.2, 0.3], 0x9b9488, angle);
   site.batch.box([x, height + 0.14, z], [0.27, 0.3, 0.27], 0x9b9488, angle, shapes.tip);
   site.batch.box([x, height - 0.06, z], [0.35, 0.07, 0.35], 0xa8a195, angle);
@@ -19,21 +24,32 @@ function drawPost({ site, shapes }: GrabenWork, [x, z]: readonly [number, number
 }
 
 /** White picket fence between two posts */
-function drawFence(work: GrabenWork, from: readonly [number, number], to: readonly [number, number], hasEndPost = true): void {
+function drawFence(
+  work: GrabenWork,
+  from: readonly [number, number],
+  to: readonly [number, number],
+  hasEndPost = true,
+): void {
   const { batch, tools } = work.site;
   const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
   const count = Math.max(1, Math.round(length / 2.35));
   const angle = Math.atan2(from[1] - to[1], to[0] - from[0]);
-  const at = (k: number): [number, number] => [from[0] + ((to[0] - from[0]) * k) / count, from[1] + ((to[1] - from[1]) * k) / count];
+  const at = (step: number): [number, number] => [
+    from[0] + ((to[0] - from[0]) * step) / count,
+    from[1] + ((to[1] - from[1]) * step) / count,
+  ];
   for (let i = 0; i <= count; i++) if (i < count || hasEndPost) drawPost(work, at(i), angle);
   for (let i = 0; i < count; i++) {
     const [x, z] = at(i + 0.5);
     const [first, second] = [at(i), at(i + 1)];
     batch.part('zaun', [x, tools.groundAt(x, z) + 0.14, z], [length / count - 0.32, 1, 1], [angle, 0]);
     batch.box([x, 0.05, z], [length / count - 0.3, 0.22, 0.3], 0xa19a8d, angle);
-    for (let k = 0; k < 4; k++)
+    for (let step = 0; step < 4; step++)
       tools.addObstacle(
-        { x: first[0] + ((second[0] - first[0]) * (k + 0.5)) / 4, z: first[1] + ((second[1] - first[1]) * (k + 0.5)) / 4 },
+        {
+          x: first[0] + ((second[0] - first[0]) * (step + 0.5)) / 4,
+          z: first[1] + ((second[1] - first[1]) * (step + 0.5)) / 4,
+        },
         0.32,
       );
   }
@@ -52,7 +68,11 @@ function drawSlabs(work: GrabenWork, { east, north, cafeEnd }: SeegerWalls): voi
   east.ground(slabs, [-half, half], [0, EAST_DEPTH]);
   north.ground(slabs, [start - 0.2, cafeEnd], [0, NORTH_DEPTH]);
   const lift = ([x, z]: readonly [number, number]): Position => [x, 0.02, z];
-  batch.triangle(slabs, [lift(east.at(half, 0)), lift(east.at(half, EAST_DEPTH)), lift(north.at(start, NORTH_DEPTH))], [0, 0, 2, 0, 2, 2]);
+  batch.triangle(
+    slabs,
+    [lift(east.at(half, 0)), lift(east.at(half, EAST_DEPTH)), lift(north.at(start, NORTH_DEPTH))],
+    [0, 0, 2, 0, 2, 2],
+  );
   drawFences(work, { east, north, cafeEnd });
   east.ground(carpet, [-0.95, 0.95], [0.3, EAST_DEPTH + 0.05]);
   east.box([0, 0.04, EAST_DEPTH + 0.15], [2.3, 0.14, 0.5], 0xb0a99c);
@@ -87,8 +107,10 @@ function drawFurniture(work: GrabenWork, { east, north }: SeegerWalls): void {
   const start = -north.length / 2;
   for (const along of [-4.9, -2.9, 2.9, 4.9])
     for (const out of [1.15, 3.4])
-      if (!(along === 2.9 && out > 3)) drawTable(work, east.at(along, out), along + out, out > 3 ? 3 : 2, LOOK);
-  for (let i = 0; i < 7; i++) drawTable(work, north.at(start + 1.7 + i * 2.25, 1.75), i * 0.8, 2 + (i % 2), LOOK);
+      if (!(along === 2.9 && out > 3))
+        drawTable(work, east.at(along, out), along + out, out > 3 ? 3 : 2, LOOK);
+  for (let i = 0; i < 7; i++)
+    drawTable(work, north.at(start + 1.7 + i * 2.25, 1.75), i * 0.8, 2 + (i % 2), LOOK);
   for (const along of [-1.55, 1.55]) {
     drawPot(work, east.at(along, 3.95), 2);
     drawPot(work, east.at(along * 0.95, 0.65), 1.9);
@@ -105,6 +127,13 @@ export function drawSeegerTerrace(work: GrabenWork, walls: SeegerWalls): void {
   drawSlabs(work, walls);
   drawFurniture(work, walls);
   const { north, cafeEnd } = walls;
-  drawHedge(work, north.at(cafeEnd + 0.8, NORTH_DEPTH - 0.4), north.at(cafeEnd + 4.2, NORTH_DEPTH - 0.4), { height: 1.2 });
-  drawHedge(work, north.at(cafeEnd + 6.6, NORTH_DEPTH - 0.4), north.at(north.length / 2 - 0.4, NORTH_DEPTH - 0.4), { height: 1.2 });
+  drawHedge(work, north.at(cafeEnd + 0.8, NORTH_DEPTH - 0.4), north.at(cafeEnd + 4.2, NORTH_DEPTH - 0.4), {
+    height: 1.2,
+  });
+  drawHedge(
+    work,
+    north.at(cafeEnd + 6.6, NORTH_DEPTH - 0.4),
+    north.at(north.length / 2 - 0.4, NORTH_DEPTH - 0.4),
+    { height: 1.2 },
+  );
 }

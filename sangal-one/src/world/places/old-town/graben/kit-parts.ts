@@ -9,7 +9,11 @@ function createFence(): BufferGeometry {
     const height = 0.8 + 0.5 * offset * offset * 0.9;
     return [offset, height / 2 + 0.06, 0, 0.042, height, 0.025, 0xffffff];
   });
-  return createBoxes([...pickets, [0, 0.24, -0.03, 1, 0.06, 0.03, 0xe9e9e6], [0, 0.66, -0.03, 1, 0.06, 0.03, 0xe9e9e6]]);
+  return createBoxes([
+    ...pickets,
+    [0, 0.24, -0.03, 1, 0.06, 0.03, 0xe9e9e6],
+    [0, 0.66, -0.03, 1, 0.06, 0.03, 0xe9e9e6],
+  ]);
 }
 
 type Point3 = [number, number, number];

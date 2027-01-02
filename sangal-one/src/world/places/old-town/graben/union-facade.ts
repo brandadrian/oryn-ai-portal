@@ -18,12 +18,20 @@ function drawFloors(plane: Plane, [count, spacing]: readonly [number, number], t
     if (up < base - 0.2 || up + 2.9 > top + 0.6) continue;
     for (let i = 0; i < count; i++) {
       const along = (i + 0.5) * spacing - (length - 1.1) / 2;
-      plane.part([along, up + 1.42, 0.05], [1.42, 1.72, 1], 0xdbe2e6, (i * 5 + (up | 0)) % 7 < 2 ? 'curtain' : 'pane');
-      for (const k of [-0.72, 0, 0.72]) plane.part([along + k, up + 1.42, 0.1], [0.06, 1.76, 0.07], UNION_METAL);
-      for (const k of [0.55, 2.3, 1.85]) plane.part([along, up + k, 0.1], [1.48, 0.06, 0.07], UNION_METAL);
+      plane.part(
+        [along, up + 1.42, 0.05],
+        [1.42, 1.72, 1],
+        0xdbe2e6,
+        (i * 5 + (up | 0)) % 7 < 2 ? 'curtain' : 'pane',
+      );
+      for (const offset of [-0.72, 0, 0.72])
+        plane.part([along + offset, up + 1.42, 0.1], [0.06, 1.76, 0.07], UNION_METAL);
+      for (const offset of [0.55, 2.3, 1.85])
+        plane.part([along, up + offset, 0.1], [1.48, 0.06, 0.07], UNION_METAL);
       plane.part([along, up + 0.3, 0.07], [1.42, 0.26, 0.04], 0x4b4e4c);
     }
-    for (let i = 0; i <= count; i++) plane.part([i * spacing - (length - 1.1) / 2, up + 1.3, 0.17], [0.3, 2.9, 0.16], BAND);
+    for (let i = 0; i <= count; i++)
+      plane.part([i * spacing - (length - 1.1) / 2, up + 1.3, 0.17], [0.3, 2.9, 0.16], BAND);
     plane.part([0, up - 0.02, 0.2], [length, 0.22, 0.18], BAND);
   }
 }
@@ -35,10 +43,17 @@ function drawAttic(plane: Plane): void {
   plane.part([0, 19.05, 0.06], [length, 2.75, 0.05], 0x3b3f3f);
   const count = Math.max(1, Math.round(length / 2.1));
   for (let i = 0; i < count; i++)
-    plane.part([((i + 0.5) * length) / count - length / 2, 19, 0.1], [length / count - 0.3, 2.1, 1], 0xd5dee4, 'pane');
-  for (let i = 0; i <= count; i++) plane.part([(i * length) / count - length / 2, 19.05, 0.16], [0.14, 2.75, 0.1], 0xb9b2a0);
+    plane.part(
+      [((i + 0.5) * length) / count - length / 2, 19, 0.1],
+      [length / count - 0.3, 2.1, 1],
+      0xd5dee4,
+      'pane',
+    );
+  for (let i = 0; i <= count; i++)
+    plane.part([(i * length) / count - length / 2, 19.05, 0.16], [0.14, 2.75, 0.1], 0xb9b2a0);
   plane.part([0, 18.45, 0.52], [length, 0.05, 0.05], 0x8d9292);
-  for (let along = -length / 2; along < length / 2; along += 1.3) plane.part([along, 18.1, 0.52], [0.04, 0.7, 0.04], 0x8d9292, 'trim');
+  for (let along = -length / 2; along < length / 2; along += 1.3)
+    plane.part([along, 18.1, 0.52], [0.04, 0.7, 0.04], 0x8d9292, 'trim');
   plane.part([0, 20.5, 1.15], [length + 1.2, 0.26, 1.3], 0x6a6e6c);
 }
 
@@ -52,7 +67,12 @@ function drawGroundFloor(work: GrabenWork, plane: Plane, shop: ShopAt | null): v
   for (let i = 0; i < count; i++) {
     const left = from + i * width;
     const kind = shop?.(plane, left + width / 2) ?? 5;
-    drawGlass(work, plane, [left + 0.2, left + width - 0.2], [base + 0.1, 4.05], { kind, frame: UNION_METAL, fields: 2, top: 0.7 });
+    drawGlass(work, plane, [left + 0.2, left + width - 0.2], [base + 0.1, 4.05], {
+      kind,
+      frame: UNION_METAL,
+      fields: 2,
+      top: 0.7,
+    });
     plane.part([left, (base + 4.3) / 2, 0.16], [0.42, 4.4 - base, 0.2], 0xbfb59d);
   }
   plane.part([to, (base + 4.3) / 2, 0.16], [0.42, 4.4 - base, 0.2], 0xbfb59d);
@@ -61,7 +81,12 @@ function drawGroundFloor(work: GrabenWork, plane: Plane, shop: ShopAt | null): v
 }
 
 /** One wall of the Union building. `shop` gives a ground floor with shops a canopy. */
-export function drawUnionWall(work: GrabenWork, wall: SurveyedWall, stone: MeshStandardMaterial, shop: ShopAt | null): Plane {
+export function drawUnionWall(
+  work: GrabenWork,
+  wall: SurveyedWall,
+  stone: MeshStandardMaterial,
+  shop: ShopAt | null,
+): Plane {
   const plane = planeOf(work, wall);
   const { length, base, eave } = plane;
   const isHigh = eave > 19;

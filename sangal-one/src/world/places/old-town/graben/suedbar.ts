@@ -26,18 +26,18 @@ const alongOf =
 function drawShopSigns(plane: Plane, shops: readonly GrabenShop[]): void {
   const along = alongOf(plane);
   for (const { text, z, board, ink } of shops) {
-    const m = along(z);
-    plane.part([m, 4.72, 1.5], [4.1, 0.56, 0.12], new Color(board).getHex());
-    plane.text(text, [m, 4.72, 1.58], 0.38, ink, { font: 'bold $ Arial' });
+    const at = along(z);
+    plane.part([at, 4.72, 1.5], [4.1, 0.56, 0.12], new Color(board).getHex());
+    plane.text(text, [at, 4.72, 1.58], 0.38, ink, { font: 'bold $ Arial' });
   }
-  let m = along(-104.9);
-  plane.part([m, 4.72, 1.5], [4.3, 0.62, 0.12], SIGN);
-  plane.text('südbar', [m + 0.35, 4.74, 1.58], 0.46, WHITE, { font: 'bold $ Georgia', spacing: 2 });
-  drawHat(plane, m - 1.5, 4.72);
-  m = along(-129.5);
-  plane.part([m, 2.2, 0.3], [1.9, 0.9, 0.05], 0xdad6ca);
-  plane.text('Geschäftshaus Union', [m, 2.42, 0.33], 0.15, '#3b4042');
-  plane.text('Oberer Graben 3', [m, 2.05, 0.33], 0.15, '#3b4042');
+  let at = along(-104.9);
+  plane.part([at, 4.72, 1.5], [4.3, 0.62, 0.12], SIGN);
+  plane.text('südbar', [at + 0.35, 4.74, 1.58], 0.46, WHITE, { font: 'bold $ Georgia', spacing: 2 });
+  drawHat(plane, at - 1.5, 4.72);
+  at = along(-129.5);
+  plane.part([at, 2.2, 0.3], [1.9, 0.9, 0.05], 0xdad6ca);
+  plane.text('Geschäftshaus Union', [at, 2.42, 0.33], 0.15, '#3b4042');
+  plane.text('Oberer Graben 3', [at, 2.05, 0.33], 0.15, '#3b4042');
 }
 
 /** West side with the shop signs, trees in tubs, bicycles and the pavement terrace */
@@ -46,9 +46,15 @@ export function drawUnionWest(work: GrabenWork, plane: Plane, shops: readonly Gr
   drawShopSigns(plane, shops);
   const along = alongOf(plane);
   for (const z of [-136.5, -133.8])
-    for (let k = 0; k < 4; k++) {
-      const [x, atZ] = plane.at(along(z) + k * 0.62, 2.5);
-      batch.box([x, 0, atZ], [1, 1, 1], [0x2f4d63, 0x8a2f2b, 0x333a3c, 0xd0cdc2][k] ?? SIGN, plane.turn + Math.PI / 2, work.shapes.bike);
+    for (let tree = 0; tree < 4; tree++) {
+      const [x, atZ] = plane.at(along(z) + tree * 0.62, 2.5);
+      batch.box(
+        [x, 0, atZ],
+        [1, 1, 1],
+        [0x2f4d63, 0x8a2f2b, 0x333a3c, 0xd0cdc2][tree] ?? SIGN,
+        plane.turn + Math.PI / 2,
+        work.shapes.bike,
+      );
       tools.addObstacle({ x, z: atZ }, 0.4);
     }
   for (const [z, out] of [
@@ -77,7 +83,12 @@ function drawSouthTerrace(work: GrabenWork, plane: Plane): void {
     [-1.3, 2.8],
     [1.4, 5.2],
   ] as const) {
-    drawSunshade(work, plane.at(along, out), 3, 0xb8322e, plane.turn + 0.1, 2.45);
+    drawSunshade(work, plane.at(along, out), {
+      width: 3,
+      color: 0xb8322e,
+      angle: plane.turn + 0.1,
+      height: 2.45,
+    });
     plane.stop(along, out, 0.25);
   }
   for (const [along, out] of [

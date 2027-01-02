@@ -6,7 +6,7 @@ import { drawUnionSouth, drawUnionWest } from './suedbar';
 import { drawUnionWall, UNION_METAL, type ShopAt } from './union-facade';
 import { planeOf, wallsOf, type GrabenWork } from './work';
 
-const isNear = (a: number, b: number): boolean => Math.abs(a - b) < 1.5;
+const isNear = (value: number, target: number): boolean => Math.abs(value - target) < 1.5;
 
 /** Which window a shop of the west side shows */
 const westWindow =

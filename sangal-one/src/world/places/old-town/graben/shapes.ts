@@ -61,9 +61,16 @@ function createChair(cube: BufferGeometry, thin: BufferGeometry): BufferGeometry
   return join([
     [cube, 0, 0.43, 0, 0.5, 0.06, 0.48],
     ...legs.map(([x, z]): Piece => [thin, x, 0.21, z, 0.035, 0.42, 0.035]),
-    ...[-0.2, -0.1, 0, 0.1, 0.2].map(
-      (x): Piece => [cube, x, 0.63, -0.25 + x * x * 0.9, 0.075, 0.36, 0.03, -0.12],
-    ),
+    ...[-0.2, -0.1, 0, 0.1, 0.2].map((x): Piece => [
+      cube,
+      x,
+      0.63,
+      -0.25 + x * x * 0.9,
+      0.075,
+      0.36,
+      0.03,
+      -0.12,
+    ]),
     [cube, 0, 0.82, -0.27, 0.44, 0.05, 0.04],
     ...[-1, 1].flatMap((side): Piece[] => [
       [cube, side * 0.27, 0.66, -0.02, 0.045, 0.04, 0.46],

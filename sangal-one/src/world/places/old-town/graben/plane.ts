@@ -98,8 +98,16 @@ export class Plane {
     const upperLeft = this.at3(along - halfWidth, up + halfHeight, out);
     const { left, right, bottom, top } = word;
     const { material } = this.#letters;
-    this.#site.batch.triangle(material, [lowerLeft, lowerRight, upperRight], [left, bottom, right, bottom, right, top]);
-    this.#site.batch.triangle(material, [lowerLeft, upperRight, upperLeft], [left, bottom, right, top, left, top]);
+    this.#site.batch.triangle(
+      material,
+      [lowerLeft, lowerRight, upperRight],
+      [left, bottom, right, bottom, right, top],
+    );
+    this.#site.batch.triangle(
+      material,
+      [lowerLeft, upperRight, upperLeft],
+      [left, bottom, right, top, left, top],
+    );
     return halfWidth * 2;
   }
 
@@ -124,7 +132,12 @@ export class Plane {
   ): void {
     this.#site.batch.quad(
       material,
-      [this.at3(from, 0.02, near), this.at3(from, 0.02, far), this.at3(to, 0.02, far), this.at3(to, 0.02, near)],
+      [
+        this.at3(from, 0.02, near),
+        this.at3(from, 0.02, far),
+        this.at3(to, 0.02, far),
+        this.at3(to, 0.02, near),
+      ],
       up,
       across,
     );

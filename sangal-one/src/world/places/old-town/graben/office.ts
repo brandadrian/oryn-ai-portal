@@ -25,11 +25,17 @@ function drawLowWing(work: GrabenWork, plane: Plane): void {
   if (base >= 1) return;
   const shops = Math.max(1, Math.round(length / 3));
   for (let i = 0; i < shops; i++)
-    drawGlass(work, plane, [(i / shops - 0.5) * length + 0.12, ((i + 1) / shops - 0.5) * length - 0.12], [base + 0.05, 3.3], {
-      kind: i % 2 ? 5 : 4,
-      frame: FRAME,
-      top: 0.5,
-    });
+    drawGlass(
+      work,
+      plane,
+      [(i / shops - 0.5) * length + 0.12, ((i + 1) / shops - 0.5) * length - 0.12],
+      [base + 0.05, 3.3],
+      {
+        kind: i % 2 ? 5 : 4,
+        frame: FRAME,
+        top: 0.5,
+      },
+    );
 }
 
 /** Ribbon windows of the upper floors */
@@ -42,7 +48,12 @@ function drawRibbons(plane: Plane): void {
     plane.part([0, up, 0.04], [length - 0.8, 1.62, 0.02], 0x4d5456);
     for (let i = 0; i < count; i++) {
       const along = (i + 0.5) * spacing - (length - 0.8) / 2;
-      plane.part([along, up, 0.07], [spacing - 0.12, 1.5, 1], 0xdde6ea, (i * 3 + (up | 0)) % 5 ? 'pane' : 'curtain');
+      plane.part(
+        [along, up, 0.07],
+        [spacing - 0.12, 1.5, 1],
+        0xdde6ea,
+        (i * 3 + (up | 0)) % 5 ? 'pane' : 'curtain',
+      );
       plane.part([along - spacing / 2, up, 0.14], [0.1, 1.62, 0.1], 0xd9dcda);
     }
     plane.part([0, up - 0.88, 0.2], [length - 0.6, 0.09, 0.2], 0xcfcfc9);
@@ -53,8 +64,16 @@ function drawRibbons(plane: Plane): void {
 /** Awning, tables and tubs in front of the first café */
 function drawCafe(work: GrabenWork, plane: Plane): void {
   const { length } = plane;
-  drawAwning(work, plane, { from: -length / 2 + 0.4, to: length / 2 - 0.4, up: 3.2, out: 1.7, drop: 0.45, color: 0x8f2a33 });
-  for (const k of [-3.6, -1.3, 1.1, 3.4]) drawTable(work, plane.at(k, 1.1), k, 2, { color: 0x3c3a37 });
+  drawAwning(work, plane, {
+    from: -length / 2 + 0.4,
+    to: length / 2 - 0.4,
+    up: 3.2,
+    out: 1.7,
+    drop: 0.45,
+    color: 0x8f2a33,
+  });
+  for (const along of [-3.6, -1.3, 1.1, 3.4])
+    drawTable(work, plane.at(along, 1.1), along, 2, { color: 0x3c3a37 });
   drawPot(work, plane.at(-4.5, 1.1), 1.2);
   drawPot(work, plane.at(4.5, 1.1), 1.2);
 }
@@ -81,11 +100,17 @@ function drawHighWing(work: GrabenWork, plane: Plane): void {
   plane.part([0, 3.55, 0.16], [length, 0.24, 0.2], 0xc9c9c3);
   const count = Math.max(1, Math.round(length / 3.1));
   for (let i = 0; i < count; i++)
-    drawGlass(work, plane, [(i / count - 0.5) * length + 0.16, ((i + 1) / count - 0.5) * length - 0.16], [base + 0.1, 3.25], {
-      kind: isEast ? ([3, 0, 4, 3][i % 4] ?? 3) : 5,
-      frame: FRAME,
-      top: 0.5,
-    });
+    drawGlass(
+      work,
+      plane,
+      [(i / count - 0.5) * length + 0.16, ((i + 1) / count - 0.5) * length - 0.16],
+      [base + 0.1, 3.25],
+      {
+        kind: isEast ? ([3, 0, 4, 3][i % 4] ?? 3) : 5,
+        frame: FRAME,
+        top: 0.5,
+      },
+    );
   if (isEast && length > 5) for (const shop of work.content.officeShops) drawShopSign(work, plane, shop);
 }
 

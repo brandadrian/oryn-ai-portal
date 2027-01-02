@@ -17,7 +17,11 @@ export const rowDetails = ({ doors, shut, balcony, pipe, dormers, axes }: RowWal
   ...(pipe !== undefined && { pipe }),
 });
 
-function drawStreetRow(work: GrabenWork, row: StreetRow, walls: { white: MeshStandardMaterial; cream: MeshStandardMaterial }): void {
+function drawStreetRow(
+  work: GrabenWork,
+  row: StreetRow,
+  walls: { white: MeshStandardMaterial; cream: MeshStandardMaterial },
+): void {
   const plane = nearestWall(work, work.content.houses.seeger, row.x, row.z);
   const { length, base } = plane;
   drawRow(plane, [-length / 2, length / 2], {
@@ -33,7 +37,10 @@ function drawStreetRow(work: GrabenWork, row: StreetRow, walls: { white: MeshSta
 }
 
 /** The other houses of the row at Bahnhofstrasse */
-export function drawStreetRows(work: GrabenWork, walls: { white: MeshStandardMaterial; cream: MeshStandardMaterial }): void {
+export function drawStreetRows(
+  work: GrabenWork,
+  walls: { white: MeshStandardMaterial; cream: MeshStandardMaterial },
+): void {
   for (const row of work.content.streetRows) drawStreetRow(work, row, walls);
   drawOtherWalls(work, work.content.houses.seeger, walls.white);
 }
@@ -50,7 +57,11 @@ function drawFrontGarden(work: GrabenWork, plane: Plane, row: RowWall): void {
   ] as const)
     if (right - left > 1) {
       drawLowWall(work, plane.at(left, depth), plane.at(right, depth), { height: 0.45 });
-      drawHedge(work, plane.at(left + 0.2, depth - 0.6), plane.at(right - 0.2, depth - 0.6), { height: 0.95, width: 0.55, isSolid: false });
+      drawHedge(work, plane.at(left + 0.2, depth - 0.6), plane.at(right - 0.2, depth - 0.6), {
+        height: 0.95,
+        width: 0.55,
+        isSolid: false,
+      });
     }
   plane.part([door, plane.base + 2.3, 0.16], [0.5, 0.34, 0.04], 0xe7e5df);
   plane.text(row.x > -228 ? '6' : '4', [door, plane.base + 2.3, 0.19], 0.2, '#2b3337');

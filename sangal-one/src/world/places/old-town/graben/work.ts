@@ -23,12 +23,15 @@ const middleDistance = ([x, z, endX, endZ]: SurveyedWall, atX: number, atZ: numb
 export const wallsOf = (work: GrabenWork, houseId: string): readonly SurveyedWall[] =>
   work.site.tools.survey.graben[houseId] ?? [];
 
-export const planeOf = (work: GrabenWork, wall: SurveyedWall): Plane => Plane.of(work.site, work.letters, wall);
+export const planeOf = (work: GrabenWork, wall: SurveyedWall): Plane =>
+  Plane.of(work.site, work.letters, wall);
 
 /** Plane of the wall of a house whose middle is nearest to x, z. The wall counts as drawn. */
 export function nearestWall(work: GrabenWork, houseId: string, x: number, z: number): Plane {
   const walls = wallsOf(work, houseId);
-  const wall = walls.reduce((best, next) => (middleDistance(next, x, z) < middleDistance(best, x, z) ? next : best));
+  const wall = walls.reduce((best, next) =>
+    middleDistance(next, x, z) < middleDistance(best, x, z) ? next : best,
+  );
   work.done.add(wall);
   return planeOf(work, wall);
 }

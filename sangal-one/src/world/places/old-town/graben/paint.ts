@@ -11,7 +11,8 @@ const onGround = (material: MeshStandardMaterial, offset: number): MeshStandardM
 };
 
 /** Flat surface of one colour that lies on the ground */
-export const groundColor = (color: number, offset: number): MeshStandardMaterial => onGround(createSurface(null, color), offset);
+export const groundColor = (color: number, offset: number): MeshStandardMaterial =>
+  onGround(createSurface(null, color), offset);
 
 export const groundPicture = (
   [width, height]: readonly [number, number],
@@ -19,7 +20,8 @@ export const groundPicture = (
   offset: number,
 ): MeshStandardMaterial => onGround(createSurface(paintTexture(width, height, paint)), offset);
 
-const rgb = (red: number, green: number, blue: number): string => `rgb(${String(red | 0)},${String(green | 0)},${String(blue | 0)})`;
+const rgb = (red: number, green: number, blue: number): string =>
+  `rgb(${String(red | 0)},${String(green | 0)},${String(blue | 0)})`;
 
 /** Stone slabs of the Seeger terrace */
 export const paintSlabs = (random: Random): MeshStandardMaterial =>
@@ -46,7 +48,7 @@ export const paintDeck = (random: Random): MeshStandardMaterial =>
       for (let i = 0; i < 8; i++) {
         const light = 92 + random() * 26;
         fill(i * 32 + 1, 0, 29, 256, rgb(light + 12, light, light - 9));
-        for (let k = 0; k < 5; k++) fill(i * 32 + 2 + random() * 26, 0, 1, 256, '#00000018');
+        for (let line = 0; line < 5; line++) fill(i * 32 + 2 + random() * 26, 0, 1, 256, '#00000018');
       }
       addGrain(context, 18, random);
     },
@@ -66,7 +68,8 @@ export const paintAsphalt = (random: Random): MeshStandardMaterial =>
         let x = random() * 512;
         let y = random() * 512;
         context.moveTo(x, y);
-        for (let k = 0; k < 7; k++) context.lineTo((x += random() * 70 - 25), (y += random() * 60 - 15));
+        for (let line = 0; line < 7; line++)
+          context.lineTo((x += random() * 70 - 25), (y += random() * 60 - 15));
         context.stroke();
       }
       fill(60, 300, 120, 84, '#7c797455');

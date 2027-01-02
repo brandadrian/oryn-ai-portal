@@ -22,7 +22,15 @@ function drawDeck(work: GrabenWork, { south, east }: TagblattWalls): void {
   south.ground(deck, [-halfSouth + 0.4, halfSouth], [0, SOUTH_DEPTH]);
   east.ground(deck, [-halfEast, halfEast - 0.6], [0, EAST_DEPTH]);
   const lift = ([x, z]: readonly [number, number]): Position => [x, 0.02, z];
-  batch.triangle(deck, [lift(south.at(halfSouth, 0)), lift(south.at(halfSouth, SOUTH_DEPTH)), lift(east.at(-halfEast, EAST_DEPTH))], [0, 0, 3, 0, 3, 3]);
+  batch.triangle(
+    deck,
+    [
+      lift(south.at(halfSouth, 0)),
+      lift(south.at(halfSouth, SOUTH_DEPTH)),
+      lift(east.at(-halfEast, EAST_DEPTH)),
+    ],
+    [0, 0, 3, 0, 3, 3],
+  );
   const first = south.at(halfSouth - 0.2, SOUTH_DEPTH);
   const second = east.at(-halfEast + 0.4, EAST_DEPTH);
   const look = { height: 0.8 };
@@ -33,12 +41,22 @@ function drawDeck(work: GrabenWork, { south, east }: TagblattWalls): void {
   drawLowWall(work, east.at(2.4, EAST_DEPTH), east.at(halfEast - 0.6, EAST_DEPTH), look);
   drawLowWall(work, south.at(-halfSouth + 0.4, SOUTH_DEPTH), south.at(-halfSouth + 0.4, 0.6), look);
   for (let i = 0; i < 3; i++)
-    south.box([0.85, 0.05 + 0.03 * (2 - i), SOUTH_DEPTH + 0.3 + i * 0.3], [2.6, 0.1, 0.3], i % 2 ? 0xa9a59d : 0xb7b3ab);
-  drawHedge(work, south.at(-halfSouth + 0.4, SOUTH_DEPTH - 1.1), south.at(-halfSouth + 0.4, 1), { height: 1.35, width: 0.6, isSolid: false });
+    south.box(
+      [0.85, 0.05 + 0.03 * (2 - i), SOUTH_DEPTH + 0.3 + i * 0.3],
+      [2.6, 0.1, 0.3],
+      i % 2 ? 0xa9a59d : 0xb7b3ab,
+    );
+  drawHedge(work, south.at(-halfSouth + 0.4, SOUTH_DEPTH - 1.1), south.at(-halfSouth + 0.4, 1), {
+    height: 1.35,
+    width: 0.6,
+    isSolid: false,
+  });
 }
 
 const isAtPost = (south: Plane, along: number, out: number): boolean =>
-  POSTS.some((post) => Math.hypot(south.at(along, out)[0] - post[0], south.at(along, out)[1] - post[1]) < 1.1);
+  POSTS.some(
+    (post) => Math.hypot(south.at(along, out)[0] - post[0], south.at(along, out)[1] - post[1]) < 1.1,
+  );
 
 function drawTables(work: GrabenWork, { south, east }: TagblattWalls): void {
   let count = 0;
@@ -65,7 +83,7 @@ function drawShades(work: GrabenWork, { south, east }: TagblattWalls): void {
     [east, 2.6, 2.1, false],
   ] as const) {
     const [x, z] = plane.at(along, out);
-    if (isOpen) drawSunshade(work, [x, z], 2.9, 0xd6d2c6, plane.turn, 2.45);
+    if (isOpen) drawSunshade(work, [x, z], { width: 2.9, color: 0xd6d2c6, angle: plane.turn, height: 2.45 });
     else {
       batch.box([x, 1.4, z], [0.05, 2.8, 0.05], 0x8d8f8c, 0, tools.shapes.cylinder);
       batch.box([x, 1.9, z], [0.34, 1.7, 0.34], 0xd6d2c6, 0, tools.shapes.cone);

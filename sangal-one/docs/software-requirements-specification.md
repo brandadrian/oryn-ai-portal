@@ -277,7 +277,7 @@ Decided by Adrian on 2 January 2027 as proposed.
 
 ### <a id="proposed-fr-093"></a>FR-093 Swimming and wading
 
-Status: **Proposed**. Nothing is built before Adrian has confirmed it.
+Status: **Confirmed** by Adrian on 2 January 2027, with these decisions: only the three ponds and the Sitter are deep, cars and scooters stop at the shore, no diving and no current. Built after the conversion of [plan-005](plan/plan-005-code-structure.md).
 
 Why: Adrian wants the figure to be able to swim wherever there is water. [FR-078](#fr-078) only covers the three ponds of Drei Weieren and stays as it is. This requirement adds the rules for all waters and for both years.
 

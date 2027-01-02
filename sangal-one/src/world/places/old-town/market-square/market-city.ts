@@ -8,6 +8,8 @@ export interface MarketCity {
   /** Face of a church clock */
   clock: Material;
   footprints: () => Footprints;
+  /** Plaster of a house, by its number of the survey */
+  wallOf: (id: string) => Material;
 }
 
 /** Footprints of the measured city, one value per pixel; `area` starts with the west and north edge */

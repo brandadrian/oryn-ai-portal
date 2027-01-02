@@ -50,6 +50,8 @@ import {
 import { drawBank } from '../../../world/places/old-town/market-square/bank';
 import { drawBohl17 } from '../../../world/places/old-town/market-square/bohl17';
 import { drawHecht, drawHotelName } from '../../../world/places/old-town/market-square/hecht';
+import { drawNorthSide } from '../../../world/places/old-town/market-square/north-side';
+import { createPhotoKit } from '../../../world/places/old-town/market-square/photo-kit';
 import { drawKarlstor } from '../../../world/places/old-town/market-square/karlstor';
 import { drawWaaghaus } from '../../../world/places/old-town/market-square/waaghaus';
 import {
@@ -66,6 +68,7 @@ export function setup() {
         tileTints: TILE_TINTS,
         flatRoof,
         clock,
+        wallOf: (id) => HAND[id]?.wall || HOUSES[id.split(':')[0]].wall,
         footprints: () => measured,
       }),
       { bodies, glass, arches } = site,
@@ -124,61 +127,16 @@ export function setup() {
 
     // ---- Häuser am Platz, nach den Fassadenfotos der Stadt (Massangaben in Bildpunkten der Fotos) ----
     // Gemeinsame Bildtafel für Schriften, Storen und Plakate: ein einziger Zeichenaufruf
-    const tafel = (() => {
-      const N = 2048,
-        HH = 76,
-        c = document.createElement('canvas');
-      c.width = c.height = N;
-      let g = c.getContext('2d'),
-        t = releaseCanvasAfterUpload(new T.CanvasTexture(c)),
-        m = placed(t),
-        x = 0,
-        y = 0,
-        known = new Map();
-      t.colorSpace = T.SRGBColorSpace;
-      t.anisotropy = 8;
-      m.alphaTest = 0.4;
-      return {
-        m,
-        add(key, w, draw) {
-          if (known.has(key)) return known.get(key);
-          if (x + w > N) {
-            x = 0;
-            y += HH + 4;
-          }
-          g.save();
-          g.beginPath();
-          g.rect(x, y, w, HH);
-          g.clip();
-          g.translate(x, y);
-          draw(g, w, HH);
-          g.restore();
-          let s = [x / N, 1 - (y + HH) / N, w / N, HH / N];
-          x += w + 4;
-          known.set(key, s);
-          return s;
-        },
-        text(t, c, font, bg) {
-          let key = t + c + font + bg;
-          g.font = font;
-          let w = Math.ceil(Math.min(1400, g.measureText(t).width + (bg ? 40 : 12)));
-          return [
-            tafel.add(key, w, (g, w, h) => {
-              if (bg) {
-                g.fillStyle = bg;
-                g.fillRect(0, 0, w, h);
-              }
-              g.fillStyle = c;
-              g.font = font;
-              g.textAlign = 'center';
-              g.textBaseline = 'middle';
-              g.fillText(t, w / 2, h / 2 + 3);
-            }),
-            w / HH,
-          ];
-        },
-      };
-    })();
+    const photo = createPhotoKit(site, slateRoof);
+    const areaOf = ({ left, right, top, bottom }) => [left, bottom, right - left, top - bottom];
+    const tafel = {
+      m: photo.sheet.material,
+      add: (key, w, draw) => areaOf(photo.sheet.add(key, w, draw).area),
+      text(text, color, font, board) {
+        const { area, ratio } = photo.sheet.addText({ text, color, font, board });
+        return [areaOf(area), ratio];
+      },
+    };
     const ARIAL = 'bold 56px Arial',
       GEORGIA = 'bold 56px Georgia';
     function bild([a, b, w, h], A, B, C2, D) {
@@ -241,8 +199,8 @@ export function setup() {
         f.pt(m - w / 2, y + h / 2, d),
       );
     }
-    const fronten = [],
-      los = dice(2026);
+    const fronten = photo.fronts,
+      los = photo.random;
     // Hausfront mit Umrechnung vom Foto: [links, rechts, Boden, Traufe]
     function foto([x, z, u, v], y0, eave, [x0, x1, yb, yt], stufe) {
       let f = face(x, z, u, v, y0, 'platz', stufe),
@@ -413,406 +371,7 @@ export function setup() {
     const gleich = (a, b, n) => Array.from({ length: n }, (_, i) => a + ((b - a) * i) / (n - 1));
 
     // Nordseite Marktplatz, von Westen
-    {
-      let W = (id) => HAND[id]?.wall || HOUSES[id.split(':')[0]].wall;
-      // Nr. 24: gemeisseltes Band, Blechdach über den Läden
-      {
-        let f = foto([-183.2, -174.1, -172.2, -174.8], 0.5, 18.2, [60, 378, 575, 45]),
-          c = 0xbdb39c;
-        f.win([127, 224, 320], 50, 82, 122, c);
-        f.win([227, 326], 54, 160, 213, c, { dach: 1 });
-        f.band(415, 418, 0.1, c);
-        for (let p of [228, 332]) {
-          f.sheet(archPane(1.35, 1.1, 2.1), archGlass, f.X(p), f.Y(312), 0.05);
-          f.lump(archRing(1.35, 1.1, 2.1, 0.2, 0.1), f.X(p), f.Y(312), 0.03, 1, 1, 1, c);
-          f.win([p], 78, 355, 410, c, { n: 3 });
-          for (let i of [-0.45, 0.45]) f.part(f.X(p) + i, f.Y(287), 0.09, 0.07, 1.7, 0.06, 0xffffff);
-        }
-        f.box(60, 378, 418, 575, 0.06, 0xa9a696);
-        for (let [a, b] of [
-          [82, 160],
-          [192, 268],
-          [302, 378],
-        ])
-          f.shop(a, b, 464, 572, 5, 2);
-        quad(
-          slateRoof,
-          f.pt(-f.l / 2 - 0.2, f.Y(455), 1.5),
-          f.pt(f.l / 2, f.Y(455), 1.5),
-          f.pt(f.l / 2, f.Y(418), 0.1),
-          f.pt(-f.l / 2 - 0.2, f.Y(418), 0.1),
-          4,
-          1,
-        );
-        f.part(0, f.Y(457), 0.78, f.l + 0.3, 0.14, 1.5, 0x8f9290);
-        // Runderker an der Ecke zum Augustinergässchen
-        let [x, , z] = f.pt(f.X(105), 0, 0.1),
-          w = W('311073818'),
-          y = (p) => 0.5 + f.Y(p),
-          R = 1.75,
-          zyl = (a, b, r, m) => {
-            let o = mesh(new T.CylinderGeometry(r, r, y(a) - y(b), 20), m, x, (y(a) + y(b)) / 2, z);
-            return o;
-          };
-        zyl(140, 415, R, w);
-        zyl(132, 142, R + 0.25, slateRoof);
-        zyl(205, 242, R + 0.06, placed(plasterTex(30), 0xb5a88c));
-        zyl(302, 312, R + 0.12, w);
-        zyl(412, 420, R + 0.14, w);
-        for (let [a, b] of [
-          [152, 202],
-          [250, 300],
-          [346, 402],
-        ])
-          for (let q of [-0.95, -0.32, 0.32, 0.95]) {
-            let h = y(a) - y(b),
-              m = f.rot + q;
-            for (let k of ['pane', 'frame', 'frameFar', 'sash'])
-              put(
-                k,
-                x + (R + 0.03) * sin(m),
-                (y(a) + y(b)) / 2,
-                z + (R + 0.03) * cos(m),
-                m,
-                0.85,
-                h,
-                1,
-                k == 'pane' ? 0xdfe6ea : k == 'sash' ? 0xffffff : c,
-              );
-          }
-      }
-      // Nr. 22: Eckhaus mit Runderker
-      {
-        let f = foto([-172.1, -174.8, -160.2, -175.4], 0.1, 16.8, [515, 890, 580, 105]),
-          c = 0xc9c2ae,
-          c2 = 0xb5b6ae,
-          xs = [574, 654, 735];
-        f.win([...xs, 820], 56, 138, 181, c2, { n: 3 });
-        for (let [a, b] of [
-          [222, 267],
-          [307, 352],
-          [395, 440],
-        ])
-          f.win(xs, 55, a, b, c2, { n: 3 });
-        f.band(183, 188, 0.12, c2);
-        f.band(376, 380, 0.1, c2);
-        f.band(446, 451, 0.14, c2);
-        f.band(104, 112, 0.6, 0xb9b4a6);
-        for (let p of xs) f.box(p - 26, p + 26, 274, 298, 0.06, 0xd8cba6);
-        f.box(515, 890, 500, 580, 0.06, 0xb0b0a6);
-        f.shop(551, 597, 497, 580, 3, 2, 0x1f3b36);
-        f.shop(632, 760, 497, 580, 3, 4, 0x1f3b36);
-        f.shop(800, 847, 500, 580, 3, 2, 0x1f3b36);
-        f.schild('HOY', '#3a3a38', 695, 474, 1, 0.1, GEORGIA);
-        let [x, , z] = f.pt(f.X(838), 0, -0.15),
-          y = (p) => 0.1 + f.Y(p),
-          R = 1.95,
-          w = W('311073803');
-        mesh(new T.CylinderGeometry(R, R, y(192) - y(446), 22), w, x, (y(192) + y(446)) / 2, z);
-        mesh(new T.CylinderGeometry(R, 0.5, y(446) - y(482), 22), w, x, (y(446) + y(482)) / 2, z);
-        mesh(new T.CylinderGeometry(R + 0.2, R + 0.25, 0.3, 22), slateRoof, x, y(190), z);
-        for (let p of [290, 377, 447])
-          mesh(new T.CylinderGeometry(R + 0.1, R + 0.1, 0.22, 22), w, x, y(p), z);
-        for (let [a, b] of [
-          [205, 262],
-          [295, 350],
-          [388, 440],
-        ])
-          for (let q of [-0.9, -0.3, 0.3, 0.9]) {
-            let m = f.rot + q;
-            for (let k of ['pane', 'frame', 'frameFar', 'sash'])
-              put(
-                k,
-                x + (R + 0.03) * sin(m),
-                (y(a) + y(b)) / 2,
-                z + (R + 0.03) * cos(m),
-                m,
-                0.9,
-                y(a) - y(b),
-                1,
-                k == 'pane' ? 0xdfe6ea : k == 'sash' ? 0xffffff : c2,
-              );
-          }
-        f.gaube([578, 656, 734], 30, 62, 93, 0x4c5052);
-      }
-      // Nr. 20: schmales Eckhaus mit Balkon, Frischknecht
-      {
-        let f = foto([-150.5, -178.1, -144.6, -181.1], -0.5, 16.6, [1046, 1232, 598, 112]),
-          c = 0x9fa39c,
-          bogen = (p, t, u, a) => {
-            let h = f.Y(t) - f.Y(u);
-            f.sheet(archPane(a, h - a, h), archGlass, f.X(p), f.Y(u), 0.05);
-            f.lump(archRing(a, h - a, h, 0.17, 0.14), f.X(p), f.Y(u), 0.02, 1, 1, 1, c);
-            f.part(f.X(p), f.Y(u) + h / 2, 0.07, 0.06, h, 0.05, 0xf2f0ea);
-          };
-        for (let p of [1080, 1158]) bogen(p, 150, 200, 0.55);
-        for (let p of [1078, 1120, 1167]) bogen(p, 418, 474, 0.5);
-        f.win([1080, 1158], 30, 235, 280, c, { dach: 1 });
-        f.win([1080, 1158], 32, 325, 380, c);
-        for (let p of [1080, 1158]) f.giebel(p - 28, p + 28, 288, 312, c, W('311073801:-149'), 0.12);
-        f.gitter(1033, 1202, 355, 385);
-        f.band(204, 210, 0.14, c);
-        f.band(405, 410, 0.1, c);
-        f.band(112, 128, 0.7, c);
-        f.band(485, 492, 0.16, c);
-        for (let i = 0; i < 9; i++) f.part((i / 8 - 0.5) * f.l * 0.95, f.Y(135), 0.25, 0.16, 0.3, 0.5, c);
-        f.box(1046, 1232, 538, 598, 0.07, 0xd9cbb8);
-        for (let [a, b] of [
-          [1052, 1090],
-          [1100, 1155],
-          [1168, 1226],
-        ])
-          f.shop(a, b, 545, 592, 4, 1, 0x8b8578);
-        f.store(1050, 1230, 500, 534, 1.3, '#e7e0d3', '#e7e0d3');
-        f.schild('FRISCHKNECHT', '#2b3236', 1139, 480, 0.75, 0.2, ARIAL);
-        f.box(1095, 1145, 30, 110, -0.05, 0xe9e7df, -2);
-        f.win([1119], 24, 68, 104, c, { d: 0 });
-        f.giebel(1090, 1150, 16, 36, c, whiteWall, 0.05);
-        // Uhr über dem Eingang zur Engelgasse
-        let [x, , z] = f.pt(-f.l / 2 - 0.9, 0, 0.2),
-          y = f.pt(0, 4.35, 0)[1];
-        for (let e of [0, PI]) {
-          let o = mesh(
-            new T.CircleGeometry(0.42, 28),
-            clock,
-            x + 0.09 * sin(f.rot + e),
-            y,
-            z + 0.09 * cos(f.rot + e),
-          );
-          o.rotation.y = f.rot + e;
-        }
-        f.lump(cyl, -f.l / 2 - 0.9, 4.35, 0.2, 0.94, 0.14, 0.94, 0x2c3034, 0, PI / 2);
-        f.part(-f.l / 2 - 0.45, 4.35, 0.2, 0.6, 0.06, 0.06, 0x2c3034);
-      }
-      // Nr. 18: Frischknecht, grüngrauer Stein mit Erker und Loggien
-      {
-        let f = foto([-144.7, -181.3, -135.1, -187.8], -0.7, 16.4, [1485, 1818, 590, 96]),
-          c = 0x9fa093,
-          d = 0x8d8f83;
-        for (let p of [1548, 1650, 1749]) f.win([p], 70, 215, 268, d, { n: 3, d: 0.05 });
-        for (let p of [1548, 1749]) {
-          f.win([p], 70, 304, 376, d, { n: 3, d: 0.05 });
-          f.win([p], 70, 396, 449, d, { n: 3, d: 0.05 });
-          f.gitter(p - 40, p + 40, 350, 378, 0.95);
-        }
-        for (let p of [1498, 1600, 1700, 1805]) {
-          f.box(p - 9, p + 9, 200, 470, 0.16, c);
-          f.box(p - 13, p + 13, 203, 228, 0.26, d);
-        }
-        f.box(1615, 1687, 285, 470, 0.95, 0xb0b1a5);
-        for (let [a, b] of [
-          [295, 346],
-          [392, 441],
-        ]) {
-          f.win([1651], 46, a, b, d, { n: 1, d: 0.98 });
-          for (let e of [-1, 1]) {
-            let [x, y, z] = f.pt(f.X(1651) + e * ((36 * f.l) / 333 + 0.03), f.Y((a + b) / 2), 0.5);
-            put('pane', x, y, z, f.rot + (e * PI) / 2, 0.6, f.Y(a) - f.Y(b), 1, 0xdfe6ea);
-          }
-        }
-        f.box(1628, 1674, 352, 384, 1, d);
-        f.box(1622, 1680, 455, 475, 0.8, d);
-        f.gitter(1615, 1687, 252, 284, 0.98);
-        f.band(163, 178, 0.55, d);
-        f.band(182, 188, 0.2, c);
-        f.win([1648], 66, 120, 158, d, { n: 2, d: 0.06 });
-        for (let p of [1546, 1749]) {
-          f.sheet(archPane(1.15, 1, 1.95), gloom, f.X(p), f.Y(158), 0.05);
-          f.lump(archRing(1.15, 1, 1.95, 0.16, 0.1), f.X(p), f.Y(158), 0.04, 1, 1, 1, c);
-          f.win([p], 44, 136, 156, d, { d: 0.07 });
-        }
-        f.band(94, 102, 0.4, d);
-        f.giebel(1590, 1708, 45, 94, d, W('311073801:-149'), 0.3);
-        f.lump(torus, 0, f.Y(72), 0.35, 0.8, 0.9, 0.6, c);
-        f.box(1485, 1818, 526, 590, 0.08, 0xd9c3ad);
-        for (let p of [1548, 1650, 1751]) f.shop(p - 32, p + 32, 528, 566, 4, 1, 0x8b8578);
-        f.store(1487, 1816, 484, 520, 1.4, '#e7e0d3');
-        f.schild('FRISCHKNECHT', '#2b3236', 1744, 471, 0.72, 0.2);
-        f.schild('IWC', '#2b3236', 1508, 471, 0.7, 0.2);
-      }
-      // Nr. 16: Löwen Apotheke
-      {
-        let f = foto([-134.8, -187.3, -129.3, -191], -1.1, 11.35, [10, 240, 1222, 790]),
-          c = 0xd9d5c9,
-          x3 = [55, 122, 189],
-          rosa = W('311104318');
-        f.win(x3, 36, 828, 873, c, { dach: 1 });
-        f.win([55, 189], 36, 930, 977, c, { dach: 1 });
-        f.win([122], 36, 930, 1005, c, { dach: 1 });
-        f.win(x3, 36, 1033, 1080, c, { dach: 1 });
-        f.gitter(87, 160, 965, 1005, 0.8);
-        f.band(790, 803, 0.55, c);
-        f.box(12, 238, 1112, 1222, 0.07, 0xe9e6de);
-        f.shop(22, 74, 1128, 1218, 0, 2, 0x6b4a33);
-        f.shop(84, 160, 1128, 1218, 0, 2, 0x6b4a33);
-        f.shop(172, 228, 1128, 1218, 0, 1, 0x6b4a33);
-        f.store(14, 236, 1110, 1124, 0.9, '#a3684c');
-        f.schild('LÖWEN-APOTHEKE', '#54564f', 124, 1098, 0.85, 0.1, 'bold 56px Gill Sans, Arial');
-        f.part(f.X(114), f.Y(743), -0.9, 2.9, 2.75, 2.2, 0xefd5c6);
-        f.win([113], 66, 708, 760, c, { n: 2, d: 0.22 });
-        f.giebel(52, 175, 625, 697, c, rosa, 0.22);
-      }
-      // Nr. 14: gelbes Haus mit langem Balkon
-      {
-        let f = foto([-129.4, -191.1, -122, -196.4], -1.3, 14.1, [500, 815, 1222, 705]),
-          c = 0xa3a89f,
-          x5 = [544, 605, 668, 721, 777];
-        for (let [a, b, e] of [
-          [730, 774],
-          [822, 872, 1],
-          [918, 962],
-          [1005, 1048],
-        ])
-          f.win(x5, 31, a, b, c, { dach: e });
-        f.gitter(572, 755, 950, 986, 0.95);
-        f.box(582, 747, 905, 911, 0.35, 0x4a4d4c);
-        f.band(703, 718, 0.75, c);
-        for (let i = 0; i < 16; i++) f.part((i / 15 - 0.5) * f.l * 0.96, f.Y(724), 0.22, 0.18, 0.28, 0.44, c);
-        f.box(503, 812, 1092, 1222, 0.07, 0x2b2d2f);
-        f.shop(508, 580, 1126, 1218, 0, 2);
-        f.shop(586, 726, 1126, 1218, 0, 3);
-        f.shop(732, 806, 1126, 1218, 0, 2);
-        f.store(512, 800, 1092, 1118, 1.5, '#b94a44', '#efe6da');
-        f.schild('Kiosk-Shop', '#f2c230', 657, 1077, 0.8, 0.14, ARIAL, '#22272b');
-        f.gaube([577, 663, 744], 26, 640, 682);
-      }
-      // Nr. 12: Schwarzer Adler
-      {
-        let f = foto([-122.1, -196.4, -117.9, -199.6], -1.5, 14.2, [1007, 1175, 1213, 712]),
-          c = 0x9fa9a3,
-          x3 = [1044, 1096, 1145];
-        for (let [a, b, e] of [
-          [740, 780],
-          [822, 865, 1],
-          [912, 955],
-          [1000, 1034],
-        ])
-          f.win(x3, 29, a, b, c, { dach: e });
-        f.band(865, 870, 0.1, c);
-        f.band(956, 960, 0.1, c);
-        f.band(710, 722, 0.7, c);
-        for (let i = 0; i < 9; i++) f.part((i / 8 - 0.5) * f.l * 0.95, f.Y(728), 0.2, 0.16, 0.26, 0.4, c);
-        f.box(1009, 1173, 1072, 1213, 0.07, 0xd8dad6);
-        f.shop(1014, 1168, 1110, 1206, 4, 3);
-        f.store(1010, 1172, 1076, 1102, 1.4, '#cfc8b8', '#e2dccf');
-        f.schild('DOPPELGÄNGER', '#f2efe6', 1091, 1122, 0.42, 0.17, ARIAL, '#1f2224');
-        f.schild('Schwarzer Adler', '#6a7470', 1091, 1057, 0.8, 0.1, 'bold 54px Georgia');
-        f.gaube([1065, 1127], 24, 668, 698);
-      }
-      // Nr. 10: grünes Haus, Conditorei Pfund
-      {
-        let f = foto([-118, -199.6, -113.4, -202.8], -1.7, 13, [1497, 1683, 1215, 728]),
-          c = 0xd5ddd0;
-        for (let [a, b, e] of [
-          [752, 795],
-          [840, 880, 1],
-          [924, 966, 1],
-        ])
-          f.win([1559, 1630], 35, a, b, c, { dach: e });
-        f.win([1538, 1593, 1648], 31, 1015, 1063, c);
-        f.band(726, 740, 0.6, 0x8d938c);
-        f.band(1003, 1007, 0.12, c);
-        f.box(1499, 1681, 1082, 1215, 0.07, 0x3a4742);
-        f.shop(1505, 1620, 1122, 1208, 1, 3, 0x2c3633);
-        f.shop(1626, 1676, 1122, 1212, 1, 1, 0x2c3633);
-        f.store(1500, 1682, 1086, 1114, 1.5, '#4f7f68', '#e6e8dc');
-        f.schild('Conditorei', '#6f8273', 1560, 988, 0.62, 0.06, 'bold 50px Georgia');
-        f.schild('Pfund', '#6f8273', 1642, 988, 0.62, 0.06, 'bold 50px Georgia');
-        f.part(f.X(1604), f.Y(984), 0.05, 0.5, 0.75, 0.06, 0xb0603f);
-        f.gaube([1558, 1629], 26, 668, 706);
-      }
-      // Nr. 4: Geschäftshaus mit Betonraster und weit auskragendem Dach
-      for (let [w, px, n, sh] of [
-        [[-113.4, -202.8, -103.8, -208.9], [35, 378, 580, 52], 6, 1],
-        [[-103.8, -209, -89.2, -216.7], [495, 905, 495, 50], 9, 0],
-      ]) {
-        let f = foto(w, -2.1, 15.75, px),
-          c = 0xd6d2c2,
-          c2 = 0xbcb7a6,
-          [a, b] = px,
-          s = (b - a) / n,
-          rows = sh
-            ? [
-                [72, 124],
-                [160, 211],
-                [247, 297],
-                [335, 382],
-                [420, 468],
-              ]
-            : [
-                [62, 105],
-                [137, 180],
-                [207, 250],
-                [280, 322],
-                [350, 397],
-              ];
-        for (let r of rows) {
-          f.win(gleich(a + s / 2, b - s / 2, n), s * 0.7, ...r, c2, { n: 1, d: 0.05 });
-          f.band(r[1] + 4, r[1] + 9, 0.14, c2);
-        }
-        for (let i = 0; i <= n; i++) {
-          let p = a + i * s;
-          f.box(p - 3.5, p + 3.5, px[3] + 6, sh ? 480 : 400, 0.24, c);
-        }
-        f.part(0, f.H + 0.18, 1, f.l + (sh ? 0.2 : 0.9), 0.3, 2.6, 0xcfccc0);
-        f.part(0, f.H + 0.02, 1.05, f.l, 0.05, 2.4, 0xe4e1d6);
-        f.band(sh ? 480 : 402, sh ? 512 : 428, 0.26, c);
-        let g = sh ? [512, 578] : [430, 494],
-          k = sh ? 2 : 3,
-          q = (b - a) / k;
-        for (let i = 0; i < k; i++) {
-          let l = a + i * q,
-            r = l + q;
-          f.shop(l + 6, r - 6, ...g, 1, sh ? 4 : 3);
-          f.box(l - 5, l + 5, g[0], g[1], 0.3, c);
-          if (sh) {
-            f.store(l + 8, r - 8, 512, 530, 1.5, '#3d63a8', '#e8ebef');
-            f.schild('HOUSE OF JEANS', '#2f55a8', (l + r) / 2, 500, 0.74, 0.3);
-          } else f.store(l + 8, r - 8, 430, 442, 1.1, '#d9d4c8');
-        }
-        f.box(b - 5, b, g[0], g[1], 0.3, c);
-        if (!sh) f.schild('MARKTPLATZ 4', '#4b4e50', a + q / 2, 421, 0.7, 0.3);
-      }
-      // Metzgergasse 2: Ryser Optik, weiss mit Geranien
-      {
-        let f = foto([-80.7, -223, -75.1, -230.5], -2.6, 9.15, [1010, 1400, 580, 112]),
-          c = 0xa9a79f,
-          row = (f, a, b, g) => {
-            for (let [p, w] of g) f.win([p], w, a, b, c, { n: w > 60 ? 3 : 1, blume: a < 300 });
-          };
-        let g = [
-          [1059, 50],
-          [1144, 80],
-          [1245, 82],
-          [1331, 50],
-        ];
-        row(f, 137, 187, g);
-        row(f, 247, 300, g);
-        row(f, 361, 418, g);
-        f.part(0, f.H + 0.02, 0.4, f.l + 0.4, 0.3, 1.1, 0xd7d6d0);
-        f.box(1010, 1400, 466, 580, 0.09, 0x9b9c99);
-        f.shop(1016, 1104, 498, 550, 5, 2);
-        f.shop(1110, 1172, 500, 578, 5, 2);
-        f.shop(1180, 1356, 498, 550, 5, 3);
-        f.store(1065, 1215, 472, 490, 1.5, '#2c3f9a');
-        f.store(1225, 1360, 472, 490, 1.5, '#2c3f9a');
-        f.schild('RYSER OPTIK', '#3a6fc4', 1085, 456, 0.82, 0.14);
-        f.schild('KONTAKTLINSEN', '#5d9be0', 1290, 456, 0.78, 0.14);
-        f.gaube([1205, 1311], 40, 45, 86, 0xbfc0bc);
-        let s = foto([-95.9, -237.5, -80.8, -222.9], -2.6, 9.15, [0, 870, 468, 0]),
-          xs = gleich(45, 825, 10);
-        for (let r of [
-          [26, 76],
-          [136, 189],
-          [250, 306],
-        ])
-          s.win(xs, 58, ...r, c, { n: 1, blume: r[0] < 200 });
-        s.box(0, 870, 354, 468, 0.09, 0x9b9c99);
-        for (let i = 0; i < 6; i++) s.shop(20 + i * 142, 140 + i * 142, 386, 440, 5, 2);
-        s.schild('RYSER OPTIK', '#3a6fc4', 620, 345, 1, 0.14);
-        s.part(0, s.H + 0.02, 0.4, s.l, 0.3, 1.1, 0xd7d6d0);
-      }
-    }
+    drawNorthSide(photo);
 
     // ---- Bohl 1: Hecht mit Kino Scala, Laube zum Durchgehen ----
     {

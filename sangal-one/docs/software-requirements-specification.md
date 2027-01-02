@@ -153,6 +153,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-088"></a>FR-088 | Trains as in reality | The Appenzeller Bahn and the trains of SBB, Thurbo and SOB at the station look like those of today, with see-through windows and seats. Checks: [details](#proposed-fr-088). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-02, UC-05 |
 | <a id="fr-090"></a>FR-090 | Rega flight with Pipo | The player calls the Rega by phone or starts it at Kantonsspital, flies it over the city and takes Pipo along, also as a mission. Checks: [details](#proposed-fr-090). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01, UC-10 |
 | <a id="fr-092"></a>FR-092 | Loading screen at the start place | After the choice of the start place, a loading screen with a picture of the place, real progress and a St. Gallen saying stays until the surroundings are built. Checks: [detail](#proposed-fr-092). | Should | S-01 | UC-01 |
+| <a id="fr-093"></a>FR-093 | Swimming and wading | Where there is water, the figure swims if it is deep and wades if it is shallow. Nobody can drown. Extends FR-078 to all waters, in both years. Checks: [detail](#proposed-fr-093). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -549,6 +550,36 @@ flowchart LR
 | 10 | Pictures and sayings belong to the year. The screen of 2027 never shows anything of 1910 and the other way round ([NFR-013](#nfr-013)). | `tools/test.sh years` |
 
 Decided by Adrian on 2 January 2027 as proposed: the screen appears after «Los gehts», jumps on the map get it without a picture and only after half a second, and there is no artificial wait, also if the screen is then seen only briefly or not at all.
+
+### <a id="proposed-fr-093"></a>FR-093 Swimming and wading
+
+Status: **Confirmed** by Adrian on 2 January 2027, with these decisions: only the three ponds and the Sitter are deep, cars and scooters stop at the shore, no diving and no current. Built after the conversion of [plan-005](plan/plan-005-code-structure.md).
+
+Why: Adrian wants the figure to be able to swim wherever there is water. [FR-078](#fr-078) only covers the three ponds of Drei Weieren and stays as it is. This requirement adds the rules for all waters and for both years.
+
+Today, according to the code and not yet tried in the game: water is no obstacle. The ground below a water area is lowered to 0.8 m under the surface, so the figure and also cars go into it and move on the bottom. Streams drawn as lines are only painted on the ground. No real depth is known.
+
+```mermaid
+flowchart LR
+	Land["On land"] -->|"walk in"| Wade["Wading"]
+	Wade -->|"deep water"| Swim["Swimming"]
+	Swim -->|"shore or jetty"| Wade
+	Wade --> Land
+```
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Which waters are deep is content of the year: at first the three ponds of Drei Weieren and the Sitter. All other water is shallow. | Content check, unit test |
+| 2 | In shallow water (streams, Steinach, small ponds and pools) the figure wades, at most knee-deep and a little slower than on land. Fountains stay obstacles. | Browser test at the Steinach and at a pool |
+| 3 | In deep water the figure starts to swim by itself, without a button, once it is more than about 2 m from the shore. Head and shoulders stay above the surface. | Browser test at all three ponds and the Sitter |
+| 4 | It gets out by swimming to the shore or a jetty, everywhere along the shore. It never gets stuck at a wall or a steep bank. | Browser test around the whole shore of all three ponds |
+| 5 | Swimming is about half as fast as walking. Sprint makes it a little faster. There is no diving. | Measurement |
+| 6 | The controls are those of walking: keys and mouse on a PC, joystick and swiping on a phone. While swimming, hopping, punching and the camera of the phone are not offered. | Browser test on PC and phone |
+| 7 | Nobody drowns: there is no breath, no energy and no damage. The figure can stay in the water as long as it likes. | Unit test, browser test |
+| 8 | Splashes and swimming strokes are heard. The sounds are generated in the game and follow its volume setting. | Adrian listens |
+| 9 | No vehicle goes into water. Cars and scooters stop at the edge. Bridges and fords that are roads stay passable. | Browser test at a pond, at the Sitter and across a bridge |
+| 10 | The movement uses the skeleton of the people ([FR-089](#proposed-fr-089), point 10, [pull request 41](https://github.com/brandadrian/oryn-ai-portal/pull/41)). Until it exists, the simple figure moves its arms, and the change to the skeleton needs no new rules. | Review, picture |
+| 11 | The rules are the same in 2027 and 1910. The waters and their depth belong to one year each ([NFR-013](#nfr-013)). | Test of the years |
 
 ## Assumptions and open issues
 

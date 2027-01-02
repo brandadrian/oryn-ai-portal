@@ -7,4 +7,11 @@ export interface MarketCity {
   flatRoof: Material;
   /** Face of a church clock */
   clock: Material;
+  footprints: () => Footprints;
+}
+
+/** Footprints of the measured city, one value per pixel; `area` starts with the west and north edge */
+export interface Footprints {
+  area: readonly number[];
+  foot: { w: number; grid: Record<number, number> };
 }

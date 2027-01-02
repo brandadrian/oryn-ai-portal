@@ -19,12 +19,13 @@ export const GROUND_COLORS: Record<string, string> = {
   grass: '#39701a',
   garden: '#477a22',
   sand: '#c6b48a',
-  wood: '#5f7a3c',
+  wood: '#466227',
   track: '#a85a44',
   pitch: '#6f9c45',
   water: '#5f8fa6',
 };
-const MEADOW_COLOR = '#426d1e';
+/** Land without any other kind of area */
+export const MEADOW_COLOR = '#426d1e';
 const YARD = { width: 3.2, color: '#a19b8e' };
 const STREAM_COLOR = '#6694a8';
 const SIDEWALK = { extra: 3.6, color: '#a7a196' };

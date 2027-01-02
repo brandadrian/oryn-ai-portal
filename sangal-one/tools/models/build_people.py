@@ -724,7 +724,9 @@ def paint_pixels(points, normals, zones, known, look, body):
     if 'stubble' in look:
         # Around the mouth and along the jaw, without a hard edge
         depth = mouth[2] + 0.013 + 0.9 * np.maximum(np.abs(x) - 0.035, 0) - z
-        share = (0.3 * smooth_step(depth / 0.022) * (1 + 0.5 * noise(points, 620)) * face)[:, None]
+        # It fades out towards the ears and down the neck
+        fade = smooth_step((eye_centres[0][1] + 0.075 - y) / 0.06) * smooth_step((z - eye + 0.15) / 0.045)
+        share = (0.3 * smooth_step(depth / 0.022) * fade * (1 + 0.5 * noise(points, 620)) * skin)[:, None]
         rgb = (1 - share) * rgb + share * colour(look['stubble'])
     lips = np.clip(1.3 - ((x / 0.0245) ** 2 + ((z - smile) / 0.0085) ** 2), 0, 1) * face
     share = (0.5 * np.clip(lips * 2.2, 0, 1) * look.get('lips', 1))[:, None]

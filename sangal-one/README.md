@@ -28,9 +28,11 @@ sangal-one/
 ├── tests/                 unit/ and browser/
 └── src/                   source code, built into dist/
     ├── content/           shops, signs and sentences as JSON, each with a schema
-    ├── app/, world/       new structure in TypeScript, grows with plan-005
-    ├── ui/styles/         one file per topic
-    └── legacy/            former scripts as modules, by domain: core, city, people, traffic, audio, ui
+    ├── domain/            rules without Three.js and without the browser
+    ├── world/, audio/     everything that is drawn or heard
+    ├── ui/                menus, buttons, map and styles
+    ├── years/             what belongs to one year
+    └── app/               start and loop, parts/ connects everything else
 ```
 
 The structure is explained in the [architecture](docs/software-architecture-specification.md#folders), the move to TypeScript in [plan-005](docs/plan/plan-005-code-structure.md).
@@ -77,13 +79,13 @@ The checks run in containers, only Docker is needed.
 
 ## The city
 
-The old town comes from measured data (`src/world/city/` with real slopes, building heights and roofs). The districts from St. Fiden to Winkeln are loaded in tiles around the player, see [docs/districts.md](docs/districts.md). Hand-built places are in `src/legacy/city/places/`. `ground(x,z)` in `src/legacy/city/terrain.js` gives the height of the ground.
+The old town comes from measured data (`src/world/city/` with real slopes, building heights and roofs). The districts from St. Fiden to Winkeln are loaded in tiles around the player, see [docs/districts.md](docs/districts.md). Hand-built places are in `src/world/places/`. `game.ground(x,z)` gives the height of the ground.
 
 New states are shown at `/vorschau/` before they go live. The simplified first city was removed on 2 January 2027, the tag `sangal-one-first-city` holds the last live version with it.
 
-Individual houses are described in `city/old-town/houses.js` and in `content/2027/` (`west-lanes.json`, `east-lanes.json`, `market-square.json`): colour, windows, oriel, shop names, `face` for the main side. The key is the OSM building id. All other houses get a random but stable style with their real shop names from `data/2027/houses.json`.
+Individual houses are described in `src/content/2027/` (`spisergasse.json`, `west-lanes.json`, `east-lanes.json`, `market-square.json`): colour, windows, oriel, shop names, `face` for the main side. The key is the OSM building id. All other houses get a random but stable style with their real shop names from `data/2027/houses.json`.
 
-All sounds and the six radio stations are generated in the browser (`src/audio/`, rules and songs in `src/domain/audio/` and `src/content/2027/radio.json`), only the voices of the figures are prepared files. Traffic finds its lanes from the OSM streets and the free space at start (`traffic/traffic.js`).
+All sounds and the six radio stations are generated in the browser (`src/audio/`, rules and songs in `src/domain/audio/` and `src/content/2027/radio.json`), only the voices of the figures are prepared files. Traffic finds its lanes from the OSM streets and the free space at start (`src/domain/traffic/`).
 
 To rebuild the measured data:
 

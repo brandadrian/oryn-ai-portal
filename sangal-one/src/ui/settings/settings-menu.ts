@@ -11,6 +11,12 @@ export interface SettingsHost extends MenuHost {
   levels: readonly { id: string; name: string }[];
   currentLevel: string;
   chooseLevel: (id: string) => void;
+  /** Pictures per second to choose from, 0 is no limit */
+  frameLimits: readonly number[];
+  frameLimit: () => number;
+  setFrameLimit: (limit: number) => void;
+  isRateShown: () => boolean;
+  setRateShown: (isShown: boolean) => void;
   volumes: Readonly<Record<VolumeName, number>>;
   setVolume: (name: VolumeName, percent: number) => void;
   isSoundOn: () => boolean;
@@ -30,7 +36,7 @@ function choiceRow(...buttons: HTMLButtonElement[]): HTMLParagraphElement {
   return result;
 }
 
-/** Window with the quality of the picture, the volume and the way back to the start screen. */
+/** Window with the quality and rate of the pictures, the volume and the way back to the start screen. */
 export class SettingsMenu {
   readonly window: MenuWindow;
   readonly #labels: MenusContent;
@@ -53,6 +59,7 @@ export class SettingsMenu {
       close,
       element('h2', { textContent: title }),
       this.#qualityArticle(),
+      this.#frameRateArticle(),
       this.#volumeArticle(),
       this.#gameArticle(),
     );
@@ -79,6 +86,34 @@ export class SettingsMenu {
     });
     const { qualityTitle, qualityNote } = this.#labels.settings;
     return article(qualityTitle, choiceRow(...buttons), element('p', { textContent: qualityNote }));
+  }
+
+  #frameRateArticle(): HTMLElement {
+    const { frameRateTitle, frameRateNote, frameRateUnlimited, frameRateShow } = this.#labels.settings;
+    const host = this.#host;
+    const buttons = host.frameLimits.map((limit) => {
+      const button = element('button', { textContent: limit ? String(limit) : frameRateUnlimited });
+      button.dataset.frames = String(limit);
+      return button;
+    });
+    const show = element('button', { id: 'rateButton', textContent: frameRateShow });
+    const mark = () => {
+      for (const button of buttons)
+        button.setAttribute('aria-pressed', String(Number(button.dataset.frames) === host.frameLimit()));
+      show.setAttribute('aria-pressed', String(host.isRateShown()));
+    };
+    for (const button of buttons)
+      button.addEventListener('click', () => {
+        host.setFrameLimit(Number(button.dataset.frames));
+        mark();
+      });
+    show.addEventListener('click', () => {
+      host.setRateShown(!host.isRateShown());
+      mark();
+    });
+    mark();
+    const note = element('p', { textContent: frameRateNote });
+    return article(frameRateTitle, choiceRow(...buttons), choiceRow(show), note);
   }
 
   #volumeArticle(): HTMLElement {

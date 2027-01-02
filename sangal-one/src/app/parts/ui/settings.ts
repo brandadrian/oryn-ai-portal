@@ -1,6 +1,7 @@
 // Connects the settings (src/ui/settings) with the game
 import type { VolumeName } from '../../../content/schemas/menus';
 import { SettingsMenu } from '../../../ui/settings/settings-menu';
+import { FRAME_LIMITS } from '../../quality/frame-rate';
 import { isLevelName } from '../../quality/levels';
 import { content } from '../core/loaded-data';
 import { parts } from '../parts';
@@ -20,6 +21,15 @@ export function setup(): void {
       currentLevel: levels.LEVEL,
       chooseLevel: (id) => {
         if (isLevelName(id)) levels.chooseLevel(id);
+      },
+      frameLimits: FRAME_LIMITS,
+      frameLimit: () => parts.loop.frameRate.limit,
+      setFrameLimit: (limit) => {
+        parts.loop.frameRate.setLimit(limit);
+      },
+      isRateShown: () => parts.loop.frameRate.isShown,
+      setRateShown: (isShown) => {
+        parts.loop.frameRate.setShown(isShown);
       },
       volumes: sound.volume,
       setVolume: (name, percent) => {

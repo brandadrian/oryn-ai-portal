@@ -1,3 +1,4 @@
+import campusPeople from '../../content/2027/campus-people.json';
 import controls from '../../content/2027/controls.json';
 import credits from '../../content/2027/credits.json';
 import hotspots from '../../content/2027/hotspots.json';
@@ -28,6 +29,7 @@ export const year: CityYear = {
   dataFolder: 'data/2027/',
   // The build checks every file against its schema, which is stricter than the types of the JSON import
   content: {
+    campusPeople,
     controls,
     credits,
     hotspots,

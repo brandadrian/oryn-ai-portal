@@ -1,3 +1,4 @@
+import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
 import type { HotspotsContent } from '../content/schemas/hotspots';
@@ -41,6 +42,7 @@ export interface YearContent {
   credits: CreditsContent;
   hotspots: HotspotsContent;
   start: StartContent;
+  campusPeople?: CampusPeopleContent;
   mustard?: MustardContent;
   sounds?: SoundsContent;
   radio?: RadioContent;

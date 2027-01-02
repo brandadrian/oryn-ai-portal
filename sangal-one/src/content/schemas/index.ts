@@ -1,5 +1,6 @@
 // Shape of the content files. The build checks every file against its schema, the types are derived from it
 import { buses } from './buses';
+import { campusPeople } from './campus-people';
 import { controls } from './controls';
 import { credits } from './credits';
 import { football } from './football';
@@ -24,6 +25,7 @@ import { underpasses } from './underpasses';
 import { voices } from './voices';
 
 export const schemas = {
+  'campus-people': campusPeople,
   'old-town-shops': oldTownShops,
   'road-traffic': roadTraffic,
   'road-vehicles': roadVehicles,

@@ -48,6 +48,12 @@
       "roof": "#77806a"
     },
     {
+      "house": "125286554",
+      "note": "St.Galler Kantonalbank Halle",
+      "wall": "#d9d7d0",
+      "roof": "#b9bbbd"
+    },
+    {
       "house": "42956419",
       "wall": "#d3d6d4",
       "roof": "#8d9093"
@@ -154,7 +160,8 @@
     "olma": "OLMA MESSEN",
     "museum": "MUSEUM",
     "tonhalle": "TONHALLE",
-    "hospital": "KANTONSSPITAL"
+    "hospital": "KANTONSSPITAL",
+    "exhibitionHall": "ST.GALLER KANTONALBANK HALLE"
   },
   "benches": [
     {
@@ -223,6 +230,93 @@
           "signs": 1
         }
       ]
+    }
+  ],
+  "exhibitionHall": {
+    "at": {
+      "x": 672,
+      "z": -956
+    },
+    "house": "125286554",
+    "foyerFrom": [688.8, -1045.3],
+    "signsFrom": [
+      [688.8, -1045.3],
+      [593.1, -923.2]
+    ],
+    "bayM": 7.7,
+    "pierM": 2.9,
+    "baseM": 5.2,
+    "colors": {
+      "pier": "#4b4a49",
+      "panel": "#2b2d2f",
+      "ring": "#d9d7d0",
+      "roof": "#b9bbbd",
+      "strip": "#a5805f",
+      "edge": "#2c4f5f"
+    },
+    "roof": {
+      "edges": [
+        [1, 6.4],
+        [20, 26]
+      ],
+      "strip": [6.4, 20],
+      "units": [26.5, 32],
+      "solarRows": [
+        [39.5, 51],
+        [53, 65.5],
+        [67.5, 81]
+      ],
+      "solarAlong": [10, 145],
+      "solarFields": 9
+    }
+  },
+  "grounds": [
+    {
+      "note": "Gravel between the halls",
+      "color": "#b3ab98",
+      "points": [
+        [562.5, -980],
+        [588.9, -979.6],
+        [596.4, -968.9],
+        [577.3, -952.8],
+        [562.2, -965.3]
+      ]
+    },
+    {
+      "note": "Light path between the halls",
+      "color": "#cfc4ab",
+      "widthM": 4.5,
+      "points": [
+        [591.2, -982.6],
+        [598.8, -977.2],
+        [602.4, -969.8],
+        [599.5, -960],
+        [590.4, -949.2],
+        [576.9, -936.3],
+        [566, -924.5],
+        [565.8, -915.7],
+        [571.8, -909.6]
+      ]
+    }
+  ],
+  "youngTrees": [
+    {
+      "x": 606.6,
+      "z": -1010,
+      "heightM": 5,
+      "crownM": 1.7
+    },
+    {
+      "x": 633.7,
+      "z": -1029.1,
+      "heightM": 5,
+      "crownM": 1.7
+    },
+    {
+      "x": 657.8,
+      "z": -1049.2,
+      "heightM": 5,
+      "crownM": 1.6
     }
   ],
   "hospital": [

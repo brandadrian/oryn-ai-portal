@@ -109,6 +109,13 @@ const paintSheetMetal: Paint = (context, fill, random) => {
   addGrain(context, 8, random);
 };
 
+/** Solar panels, seven rows with a gap */
+const paintSolar: Paint = (_context, fill) => {
+  fill(0, 0, 128, 128, '#14171d');
+  for (let x = 0; x < 128; x += 16) fill(x, 0, 1, 128, '#3a4049');
+  for (let y = 0; y < 128; y += 18) fill(0, y, 128, 3, '#9a9da0');
+};
+
 interface Writing {
   width: number;
   color: string;
@@ -156,6 +163,8 @@ export function createLandmarkMaterials({ kit, random }: PlaceTools, labels: Lan
     tonhalle: writing(labels.tonhalle, { width: 512, color: '#6a675f', font: 'bold 76px Georgia' }),
     hospital: writing(labels.hospital, { width: 1024, color: '#ffffff', background: '#2a5f8f' }),
     sheetMetal: createPlaceSurface(picture(128, paintSheetMetal), { roughness: 0.5, metalness: 0.2 }),
+    exhibitionHall: writing(labels.exhibitionHall, { width: 1024, color: '#4a4b4c', font: '600 62px Arial' }),
+    solar: createPlaceSurface(picture(128, paintSolar), { roughness: 0.35, metalness: 0.2 }),
   };
 }
 export type LandmarkMaterials = ReturnType<typeof createLandmarkMaterials>;

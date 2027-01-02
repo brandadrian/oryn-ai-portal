@@ -58,7 +58,9 @@ function createBusBoard(stop: string): (clock: number, buses: readonly BusOnWay[
     if (next && bus) timetable.claim(bus, next.key, Math.max(0, next.due));
     const listed = open.flatMap(({ line: number, due }) => {
       const found = lines[number];
-      return found ? [{ line: found.ref, destination: found.dest, seconds: Math.max(0, due) }] : [];
+      return found
+        ? [{ line: found.ref, destination: found.dest, seconds: Math.max(0, due), isHere: false }]
+        : [];
     });
     return [...coming, ...listed];
   };
@@ -86,10 +88,10 @@ export function startDepartureBoards(trains: TrainService, schedule: Schedule): 
         ...(bus ? busesAt(bus)(trains.clock, buses) : []),
         ...(train ? trainDepartures(now, timetable, train) : []),
       ];
-      const rows = nextDepartures(departures, ROWS).map(({ line, destination, seconds }) => ({
-        line,
-        destination,
-        due: dueText(seconds, boardNow),
+      const rows = nextDepartures(departures, ROWS).map((departure) => ({
+        line: departure.line,
+        destination: departure.destination,
+        due: dueText(departure, boardNow),
       }));
       board.show(rows, boardEmpty);
     }

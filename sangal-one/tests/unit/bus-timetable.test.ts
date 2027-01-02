@@ -37,7 +37,7 @@ test('a departure comes back if its bus vanishes far from the stop', () => {
   expect(timetable.open([1])[0]?.due).toBe(32);
 });
 
-test('a departure without a bus is given up when a minute late', () => {
-  expect(at(190).open([1])[0]?.due).toBe(-53);
-  expect(at(200).open([1])[0]?.due).toBe(837);
+test('a departure without a bus is given up shortly after it was due', () => {
+  expect(at(155).open([1])[0]?.due).toBe(-18);
+  expect(at(160).open([1])[0]?.due).toBe(877);
 });

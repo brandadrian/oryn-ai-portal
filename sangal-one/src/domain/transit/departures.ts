@@ -7,13 +7,17 @@ const BUS_PACE = 7;
 const BUS_WAIT = 6;
 /** A stop this far behind the front of a bus still counts as ahead, as for stopping */
 const STOP_SLACK = 9;
-/** Under this many seconds the board says «now» */
-const NOW_SECONDS = 45;
+/** A bus with its front this near to the stop is pulling in */
+const PULLING_IN_M = 30;
+/** A train this many seconds before its arrival is pulling in */
+const PULLING_IN_SECONDS = 10;
 
 export interface Departure {
   line: string;
   destination: string;
   seconds: number;
+  /** The vehicle stands at the stop or is pulling in. Only then the board says «now» */
+  isHere: boolean;
 }
 
 /** A bus on its line, as far as a board needs it */
@@ -39,14 +43,15 @@ export function busDepartures(
 ): (Departure & { bus: object; number: number })[] {
   return buses.flatMap((bus) => {
     const departure = { line: bus.ref, destination: bus.destination, bus: bus.bus, number: bus.number };
-    if (bus.served?.name === stop && bus.wait > 0) return [{ ...departure, seconds: 0 }];
+    if (bus.served?.name === stop && bus.wait > 0) return [{ ...departure, seconds: 0, isHere: true }];
     const front = bus.at + bus.halfLength;
     const ahead = bus.stops.filter((item) => item !== bus.served && item.at > front - STOP_SLACK);
     const index = ahead.findIndex((item) => item.name === stop);
     const found = ahead[index];
     if (!found) return [];
-    const seconds = Math.max(0, found.at - front) / BUS_PACE + index * BUS_WAIT;
-    return [{ ...departure, seconds }];
+    const way = Math.max(0, found.at - front);
+    const seconds = way / BUS_PACE + index * BUS_WAIT;
+    return [{ ...departure, seconds, isHere: index === 0 && way <= PULLING_IN_M }];
   });
 }
 
@@ -80,7 +85,8 @@ export function trainDepartures(
       .filter((run) => run.time <= leave)
       .map((run) => {
         const { ref, destination } = tripIdentity(service, direction, run.trip);
-        return { line: ref, destination, seconds: Math.max(0, arrive - run.time) };
+        const seconds = Math.max(0, arrive - run.time);
+        return { line: ref, destination, seconds, isHere: seconds <= PULLING_IN_SECONDS };
       });
   });
 }
@@ -89,6 +95,6 @@ export function trainDepartures(
 export const nextDepartures = (departures: readonly Departure[], count: number): Departure[] =>
   [...departures].sort((one, two) => one.seconds - two.seconds).slice(0, count);
 
-/** What the board says about the time: `now` or the minutes */
-export const dueText = (seconds: number, now: string): string =>
-  seconds < NOW_SECONDS ? now : `${String(Math.max(1, Math.round(seconds / 60)))}'`;
+/** What the board says about the time: `now` or the minutes, at least one while nothing is there */
+export const dueText = ({ seconds, isHere }: Departure, now: string): string =>
+  isHere ? now : `${String(Math.max(1, Math.round(seconds / 60)))}'`;

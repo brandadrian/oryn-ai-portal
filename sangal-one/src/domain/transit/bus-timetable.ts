@@ -5,7 +5,7 @@ const SPREAD = 137;
 /** A bus counts for a departure that is at most this far off, as a share of the headway */
 const NEAR_SHARE = 0.5;
 /** A departure without a bus is given up after this many seconds */
-const GIVE_UP_LATE = 60;
+const GIVE_UP_LATE = 20;
 /** A bus that vanishes while farther than this from the stop did not serve it */
 const VANISHED_SECONDS = 15;
 

@@ -24,7 +24,9 @@ const bus: BusOnWay = {
 };
 
 test('lists a bus with the time to the stop and the stops before it', () => {
-  expect(busDepartures([bus], 'Bohl')).toMatchObject([{ line: '1', destination: 'Winkeln', seconds: 56 }]);
+  expect(busDepartures([bus], 'Bohl')).toMatchObject([
+    { line: '1', destination: 'Winkeln', seconds: 56, isHere: false },
+  ]);
 });
 
 test('shows a bus that waits as now and drops it once it drives off', () => {
@@ -73,7 +75,18 @@ test('lists running and coming trains, not those that have left', () => {
 });
 
 test('keeps the soonest and words the time', () => {
-  const list = [200, 20, 90].map((seconds) => ({ line: '1', destination: 'x', seconds }));
+  const list = [200, 20, 90].map((seconds) => ({ line: '1', destination: 'x', seconds, isHere: false }));
   expect(nextDepartures(list, 2).map((item) => item.seconds)).toEqual([20, 90]);
-  expect([dueText(20, 'jetzt'), dueText(50, 'jetzt'), dueText(200, 'jetzt')]).toEqual(['jetzt', "1'", "3'"]);
+  expect(list.map((item) => dueText(item, 'jetzt'))).toEqual(["3'", "1'", "2'"]);
+});
+
+test('says «now» only for a bus that stands at the stop or pulls in', () => {
+  const words = (at: number): string[] =>
+    busDepartures([{ ...bus, at, stops: [{ name: 'Bohl', at: 356 }] }], 'Bohl').map((item) =>
+      dueText(item, 'jetzt'),
+    );
+  expect(words(200)).toEqual(["1'"]);
+  expect(words(325)).toEqual(['jetzt']);
+  // A departure without a bus is never here, however late
+  expect(dueText({ line: '121', destination: 'x', seconds: 0, isHere: false }, 'jetzt')).toBe("1'");
 });

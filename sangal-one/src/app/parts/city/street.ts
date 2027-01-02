@@ -6,13 +6,11 @@ import {
   drawMeasuredFurniture,
   drawPavilion,
   drawShoppingStreet,
-  readCafeTable,
 } from '../../../world/city/furniture/old-town-furniture';
 import {
   createBasin,
   createUmbrella,
   drawBench,
-  drawCafeTable,
   drawFountain,
   drawPlanter,
 } from '../../../world/city/furniture/street-furniture';
@@ -42,12 +40,11 @@ export function setup(): void {
   for (const { at, scale } of furniture.fountains) drawFountain(batch, basin, at, scale);
   for (const place of furniture.benches) drawBench(batch, place);
   plantOldTownTrees(scene, measured.trees, parts.trees.leafMat, tools);
-  for (const table of furniture.cafeTables) drawCafeTable(batch, tools, umbrella, readCafeTable(table));
   for (const place of furniture.planters) drawPlanter(batch, tools, place);
   const [glass] = tools.kit.materials.shopWindows;
   if (glass) drawPavilion(batch, glass, furniture.pavilion);
   for (const place of furniture.bicycles) drawBicycle(batch, cube, place);
-  drawShoppingStreet(batch, tools, umbrella, furniture.shoppingStreet);
+  drawShoppingStreet(batch, tools, furniture.shoppingStreet);
   drawMeasuredFurniture(batch, tools, basin, measured, {
     isHouse: parts.terrain.footprint,
     large: furniture.fountains,

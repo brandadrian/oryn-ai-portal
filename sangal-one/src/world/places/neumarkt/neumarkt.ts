@@ -12,6 +12,7 @@ import { drawGroundFloors, type HeightOnTile } from './ground-floors';
 import { createNeumarktMaterials, type NeumarktMaterials } from './pictures';
 import type { DrawProp, PropSite } from './prop-site';
 import { fountain, parkingPavilion, posterColumn, stele, stopPost, type PropLabels } from './square-props';
+import { seatsAround } from '../../../domain/people/beer-garden';
 import { bicycle, bin, bowlPlanter, cafeTable, letterBox, lightMast, slatBench } from './street-props';
 import { drawAdvertisingBoard, drawLetters } from './wall-signs';
 import { drawRoofs, drawWall, readWalls } from './walls';
@@ -41,6 +42,11 @@ const createProps = (labels: PropLabels): Record<NeumarktContent['props'][number
   stele,
   stopPost: stopPost(labels),
 });
+
+/** Two chairs, one on each side of the table, see `cafeTable` */
+function serve(tools: PlaceTools, { x, z, turn }: { x: number; z: number; turn: number }): void {
+  tools.addServedTable({ x, z, seats: seatsAround([x, z], turn + Math.PI / 2, 2, 0.7) });
+}
 
 /**
  * Neumarkt: shopping centre Neumarkt 1 to 5, Vadianplatz with the fountain and the bus stop Bleicheli.
@@ -80,6 +86,7 @@ export class Neumarkt {
     for (const prop of this.#place.props) {
       body.moveTo([prop.x, tools.groundAt(prop.x, prop.z), prop.z], prop.turn);
       const radius = this.#props[prop.type](body, prop, site);
+      if (prop.type === 'cafeTable') serve(tools, prop);
       if (radius) tile.trunks.push([prop.x, prop.z, radius]);
     }
     body.addTo(group, tools.kit.materials.painted);

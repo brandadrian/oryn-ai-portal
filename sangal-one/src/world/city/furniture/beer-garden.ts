@@ -1,23 +1,29 @@
-// Tables, chairs, sunshades and drinks of a restaurant outside (FR-128)
-import { Matrix4, Mesh, MeshStandardMaterial, Quaternion, Vector3, type BufferGeometry } from 'three';
+// Tables, chairs, sunshades and drinks of the restaurants outside (FR-128)
+import {
+  Color,
+  Group,
+  InstancedMesh,
+  Matrix4,
+  MeshStandardMaterial,
+  Quaternion,
+  Vector3,
+  type BufferGeometry,
+} from 'three';
 import type { CommonShapes } from '../../building-kit/common-shapes';
 import { joinCopies } from '../../rendering/merge-meshes';
 import type { Copy } from '../../rendering/meshes';
 
 type Triple = readonly [x: number, y: number, z: number];
 
-export interface TableSet {
+/** A place on the ground with a direction of view, 0 looks to +z */
+export interface Spot {
   x: number;
-  /** Height of the ground */
   y: number;
   z: number;
   angle: number;
-  seats: readonly Spot[];
-  /** Who has a glass on the table in front of them */
-  drinkers: readonly Spot[];
 }
 
-interface Spot {
+interface Seat {
   x: number;
   z: number;
   angle: number;
@@ -30,24 +36,24 @@ const TABLE = { length: 1.2, depth: 0.7, height: 0.74 } as const;
 const SEAT_HEIGHT = 0.45;
 /** From the eyes of a guest to the glass on the table */
 const REACH_M = 0.46;
-/** Beer, white wine and spritz with the colour of their upper edge */
-const DRINKS = [
-  [0xd98a1c, 0xf7efdc],
-  [0xe9dfa4, 0xf3eed2],
-  [0xe2552b, 0xe9774a],
-] as const;
+/** Beer, white wine and spritz */
+const DRINKS = [0xd98a1c, 0xe9dfa4, 0xe2552b] as const;
 
 const UP = new Vector3(0, 1, 0);
 
-/** Collects pieces by their body, each placed beside a spot on the ground */
+const placed = ({ x, y, z, angle }: Spot, at: Triple = [0, 0, 0], size: Triple = [1, 1, 1]): Matrix4 => {
+  const turn = new Quaternion().setFromAxisAngle(UP, angle);
+  const place = new Vector3(...at).applyQuaternion(turn).add(new Vector3(x, y, z));
+  return new Matrix4().compose(place, turn, new Vector3(...size));
+};
+
+/** Collects pieces by their body, each placed beside a spot */
 class Pieces {
   readonly #copies = new Map<BufferGeometry, Copy[]>();
 
-  add(body: BufferGeometry, spot: Spot & { y: number }, at: Triple, size: Triple, color: number): void {
-    const turn = new Quaternion().setFromAxisAngle(UP, spot.angle);
-    const place = new Vector3(...at).applyQuaternion(turn).add(new Vector3(spot.x, spot.y, spot.z));
+  add(body: BufferGeometry, seat: Seat, at: Triple, size: Triple, color: number): void {
     const copies = this.#copies.get(body) ?? [];
-    copies.push([new Matrix4().compose(place, turn, new Vector3(...size)), color]);
+    copies.push([placed({ ...seat, y: 0 }, at, size), color]);
     this.#copies.set(body, copies);
   }
 
@@ -56,22 +62,24 @@ class Pieces {
   }
 }
 
-function addTable(pieces: Pieces, { cube }: CommonShapes, table: TableSet): void {
+const MIDDLE: Seat = { x: 0, z: 0, angle: 0 };
+
+function addTable(pieces: Pieces, { cube }: CommonShapes): void {
   const { length, depth, height } = TABLE;
   const slats = 4;
   for (let slat = 0; slat < slats; slat++) {
     const away = ((slat + 0.5) / slats - 0.5) * depth;
-    pieces.add(cube, table, [0, height, away], [length, 0.03, depth / slats - 0.015], WOOD);
+    pieces.add(cube, MIDDLE, [0, height, away], [length, 0.03, depth / slats - 0.015], WOOD);
   }
   for (const side of [-1, 1]) {
     const aside = side * (length / 2 - 0.12);
-    pieces.add(cube, table, [aside, height / 2, 0], [0.035, height, 0.035], IRON);
-    pieces.add(cube, table, [aside, 0.02, 0], [0.045, 0.04, depth * 0.8], IRON);
+    pieces.add(cube, MIDDLE, [aside, height / 2, 0], [0.035, height, 0.035], IRON);
+    pieces.add(cube, MIDDLE, [aside, 0.02, 0], [0.045, 0.04, depth * 0.8], IRON);
   }
 }
 
 /** The guest looks to +z, so the back is behind at -z */
-function addChair(pieces: Pieces, { cube }: CommonShapes, seat: Spot & { y: number }): void {
+function addChair(pieces: Pieces, { cube }: CommonShapes, seat: Seat): void {
   pieces.add(cube, seat, [0, SEAT_HEIGHT, -0.02], [0.42, 0.03, 0.4], WOOD);
   for (const up of [0.66, 0.8]) pieces.add(cube, seat, [0, up, -0.24], [0.42, 0.08, 0.025], WOOD);
   for (const side of [-0.19, 0.19]) {
@@ -80,44 +88,76 @@ function addChair(pieces: Pieces, { cube }: CommonShapes, seat: Spot & { y: numb
   }
 }
 
-function addSunshade(
-  pieces: Pieces,
-  shapes: CommonShapes,
-  roof: BufferGeometry,
-  set: TableSet,
-  color: number,
-) {
-  pieces.add(shapes.cylinder, set, [0, 1.35, 0], [0.05, 2.7, 0.05], POLE);
-  pieces.add(roof, set, [0, 2.45, 0], [2.9, 0.5, 2.9], color);
+function addSunshade(pieces: Pieces, shapes: CommonShapes, roof: BufferGeometry, color: number) {
+  pieces.add(shapes.cylinder, MIDDLE, [0, 1.35, 0], [0.05, 2.7, 0.05], POLE);
+  pieces.add(roof, MIDDLE, [0, 2.45, 0], [2.9, 0.5, 2.9], color);
   // The cloth hangs down a little at the edge
-  pieces.add(shapes.cylinder, set, [0, 2.17, 0], [2.9, 0.1, 2.9], color);
+  pieces.add(shapes.cylinder, MIDDLE, [0, 2.17, 0], [2.9, 0.1, 2.9], color);
 }
 
-function addDrink(pieces: Pieces, { cylinder }: CommonShapes, guest: Spot & { y: number }, number: number) {
-  const [color, top] = DRINKS[number % DRINKS.length] ?? DRINKS[0];
-  const foot = TABLE.height + 0.015;
-  pieces.add(cylinder, guest, [0.1, foot + 0.07, REACH_M], [0.065, 0.14, 0.065], color);
-  pieces.add(cylinder, guest, [0.1, foot + 0.147, REACH_M], [0.067, 0.014, 0.067], top);
-}
-
-const paint = new MeshStandardMaterial({ vertexColors: true, roughness: 0.8 });
-
-/** All tables of one garden as one mesh, so that a garden costs one draw call and one for its shadow. */
-export function createBeerGarden(
+/** Everything at one table that looks to +z, as one body */
+function createTableSet(
   shapes: CommonShapes,
   sunshade: BufferGeometry,
-  tables: readonly TableSet[],
+  seats: readonly Seat[],
   color: number,
-): Mesh {
+): BufferGeometry {
   const pieces = new Pieces();
-  let drinks = 0;
-  for (const table of tables) {
-    addTable(pieces, shapes, table);
-    addSunshade(pieces, shapes, sunshade, table, color);
-    for (const seat of table.seats) addChair(pieces, shapes, { ...seat, y: table.y });
-    for (const guest of table.drinkers) addDrink(pieces, shapes, { ...guest, y: table.y }, drinks++);
+  addTable(pieces, shapes);
+  addSunshade(pieces, shapes, sunshade, color);
+  for (const seat of seats) addChair(pieces, shapes, seat);
+  return pieces.join();
+}
+
+/** A full glass on the table in front of a guest. Its colour comes from the drink. */
+function createDrink({ cylinder }: CommonShapes): BufferGeometry {
+  const pieces = new Pieces();
+  const foot = TABLE.height + 0.015;
+  pieces.add(cylinder, MIDDLE, [0.1, foot + 0.07, REACH_M], [0.065, 0.14, 0.065], 0xd8d8d8);
+  pieces.add(cylinder, MIDDLE, [0.1, foot + 0.147, REACH_M], [0.067, 0.014, 0.067], 0xffffff);
+  return pieces.join();
+}
+
+function fill(mesh: InstancedMesh, spots: readonly Spot[]): void {
+  for (const [i, spot] of spots.entries()) mesh.setMatrixAt(i, placed(spot));
+  mesh.count = spots.length;
+  mesh.visible = spots.length > 0;
+  mesh.instanceMatrix.needsUpdate = true;
+  // Otherwise it is hidden when the former places are out of the picture
+  mesh.computeBoundingSphere();
+}
+
+/**
+ * The tables of all gardens near the player. All tables together are one draw call and one for their shadow,
+ * all drinks are one more.
+ */
+export class GardenFurniture {
+  readonly group = new Group();
+  readonly #tables: InstancedMesh;
+  readonly #drinks: InstancedMesh;
+
+  constructor(
+    shapes: CommonShapes,
+    sunshade: BufferGeometry,
+    {
+      seats,
+      color,
+      most,
+    }: { seats: readonly Seat[]; color: number; most: { tables: number; drinks: number } },
+  ) {
+    const paint = new MeshStandardMaterial({ vertexColors: true, roughness: 0.8 });
+    this.#tables = new InstancedMesh(createTableSet(shapes, sunshade, seats, color), paint, most.tables);
+    this.#drinks = new InstancedMesh(createDrink(shapes), paint.clone(), most.drinks);
+    this.#tables.castShadow = this.#tables.receiveShadow = true;
+    this.group.add(this.#tables, this.#drinks);
+    this.show([], []);
   }
-  const garden = new Mesh(pieces.join(), paint);
-  garden.castShadow = garden.receiveShadow = true;
-  return garden;
+
+  show(tables: readonly Spot[], drinks: readonly Spot[]): void {
+    fill(this.#tables, tables);
+    fill(this.#drinks, drinks);
+    for (let i = 0; i < drinks.length; i++)
+      this.#drinks.setColorAt(i, new Color(DRINKS[i % DRINKS.length] ?? DRINKS[0]));
+    if (this.#drinks.instanceColor) this.#drinks.instanceColor.needsUpdate = true;
+  }
 }

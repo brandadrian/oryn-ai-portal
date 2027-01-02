@@ -2,7 +2,6 @@
 import { drawFacade } from '../../../../world/building-kit/facade/facade';
 import { drawBicycle } from '../../../../world/city/furniture/bicycle';
 import { drawMarketStall } from '../../../../world/city/furniture/market-stall';
-import { drawCafeTable } from '../../../../world/city/furniture/street-furniture';
 import {
   createMarketSite,
   type MarketSite,
@@ -61,9 +60,6 @@ function createFurniture(): Parameters<ReturnType<typeof drawMarketSquare>>[0] {
   return {
     stall: (at, goods, color) => {
       drawMarketStall(batch, tools.addObstacle, { at, goods, color, goodsMaterial, awning });
-    },
-    terrace: (x, z, color) => {
-      drawCafeTable(batch, tools, parts.street.umbrella, { at: [x, z], umbrella: color, isDark: true });
     },
     bicycle: (x, z, turn) => {
       drawBicycle(batch, parts.renderer.cube, [x, z, turn]);

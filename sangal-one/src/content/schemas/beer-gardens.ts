@@ -10,15 +10,16 @@ const beerGarden = z.strictObject({
   at: pair,
   /** Direction away from the house in radians, 0 is south and a quarter turn is east */
   angle: z.number(),
-  umbrella: color,
-  /** Share of the tables with guests, for the highest and the lowest quality */
-  taken: z.strictObject({ pc: share, phone: share }),
   /** Every table: metres along the front and metres away from it */
   tables: z.array(pair).min(1),
 });
 
 export const beerGardens = z.strictObject({
   source: text,
+  /** Colour of all sunshades, so that all tables are drawn in one go */
+  umbrella: color,
+  /** Share of the tables with guests, for the highest and the lowest quality. Counts for the other terraces too */
+  taken: z.strictObject({ pc: share, phone: share }),
   gardens: z.array(beerGarden),
 });
 

@@ -1,7 +1,7 @@
 // SANGAL ONE · Vehicles: the fleet, getting in and out, and driving. Types, paints and buses: road-vehicles.json
 import * as THREE from 'three';
 import type { RoadVehicle } from '../../traffic/road-vehicle';
-import { updateBusModels } from '../../models/bus-models';
+import { updateBusModels } from './bus-models';
 import { drive, type DrivingWorld } from '../../../domain/traffic/driving';
 import {
   besideVehicle,

@@ -1,9 +1,9 @@
 // Gives the standard buses their model when they come close, and moves its doors and wheels (FR-087).
 // Until it is loaded, and if a file is missing, the former shape stays
 import type { Mesh } from 'three';
-import type { RoadVehicle } from '../traffic/road-vehicle';
-import { BusModel, type BusModelDetail } from '../../world/vehicles/bus-model';
-import { gameModels } from './game-models';
+import type { RoadVehicle } from '../../traffic/road-vehicle';
+import { BusModel, type BusModelDetail } from '../../../world/vehicles/bus-model';
+import { gameModels } from '../core/game-models';
 
 const KIND = 'bus';
 const LOOK = 'bus-man-vbsg';

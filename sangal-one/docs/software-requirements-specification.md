@@ -207,7 +207,7 @@ The figures of the game are described in [characters.md](characters.md), an appe
 | Pipo | Rega spotter, phone contact | 2027 | FR-052, FR-069, FR-075, FR-080 | [Pipo](characters.md#pipo) |
 | Wurst-Trudi | Bratwurst seller, phone contact | 2027 | FR-068, FR-069 | [Wurst-Trudi](characters.md#wurst-trudi) |
 | Walti | Regular at the sausage stand | 2027 | [FR-102](#fr-102) | [Profile](characters.md#walti) |
-| The Döner man | Serves at the Haus des Döners, proposed | 2027 | [FR-133](#fr-133) | [Profile](characters.md#doener-man) |
+| The Döner man | Serves at the Haus des Döners | 2027 | [FR-133](#fr-133) | [Profile](characters.md#doener-man) |
 | The man with the «Stutz» | Passer-by | 2027 | FR-053 | [Profile](characters.md#the-man-with-the-stutz) |
 | The man with the dog | Homeless man, planned | 2027 | [FR-084](#fr-084) | [Profile](characters.md#the-man-with-the-dog) |
 | Sales guy | Parody, phone contact | 2027 | FR-058, FR-069, FR-074 | [Sales guy](characters.md#sales-guy) |
@@ -1225,11 +1225,11 @@ Why: Adrian asked on 2 January 2027 that the last position is kept in the browse
 
 ### <a id="proposed-fr-133"></a>FR-133 Haus des Döners
 
-Status: **Proposed** on 2 January 2027, waits for Adrian's confirmation. Nothing is built.
+Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. The sample is built, the rest is not. Order of work and tests: [plan-031](plan/plan-031-haus-des-doeners.md).
 
 Why: Adrian asked on 2 January 2027: «mach noch haus der döners in der spisergasse möglichst realistisch, man kann rein und einen döner bestellen. der inhaber ist immer gut gelaunt und begrüsst jeden mit "Chef"». Figure: [the Döner man](characters.md#doener-man). Facts and sources: [interiors.md](assets/sources/interiors.md#haus-des-döners-spisergasse-41). Only 2027.
 
-There already: the house Spisergasse 41/43 with its colour and the shop name as a sign. The front is painted and closed.
+Before: the house Spisergasse 41/43 with its colour and the shop name as a sign, the front painted and closed.
 
 Relation to other requirements: this is one shop of [FR-016](#fr-016). [FR-118](#proposed-fr-118) keeps all other interiors for later, Adrian asked for this one now.
 
@@ -1254,6 +1254,8 @@ Sample first: the front with the open door, the room with counter and spit, and 
 Not part of this: upper floors, kitchen, toilets, the neighbouring shops, money, opening hours, a mission.
 
 ### Open questions for FR-133
+
+Decided by Adrian on 2 January 2027 as proposed. He sent no photo.
 
 | # | Question | Proposal |
 |---:|---|---|

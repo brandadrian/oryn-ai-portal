@@ -21,6 +21,7 @@ import * as multergasse from './city/old-town/multergasse';
 import * as grabenhalle from './city/places/grabenhalle';
 import * as blumenbergplatz from './city/places/blumenbergplatz';
 import * as graben from './city/old-town/graben';
+import * as doenerFront from './city/old-town/doener-front';
 import * as street from './city/street';
 import * as merge from './core/merge';
 import * as districts from './city/districts';
@@ -63,6 +64,7 @@ import * as mustard from './people/mustard/mustard';
 import * as campusPeople from './people/campus-people';
 import * as musicians from './people/musicians';
 import * as glace from './people/glace';
+import * as doener from './people/doener';
 import * as nature from './city/nature';
 import * as camera from './ui/camera';
 import * as travel from './ui/travel';
@@ -109,6 +111,7 @@ const IN_ORDER = {
   grabenhalle,
   blumenbergplatz,
   graben,
+  doenerFront,
   street,
   merge,
   districts,
@@ -149,6 +152,7 @@ const IN_ORDER = {
   campusPeople,
   musicians,
   glace,
+  doener,
   nature,
   camera,
   funicular,

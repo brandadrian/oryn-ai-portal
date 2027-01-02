@@ -3,6 +3,7 @@ import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
 import type { DaylightContent } from '../content/schemas/daylight';
+import type { DoenerContent } from '../content/schemas/doener';
 import type { DreiweierenContent } from '../content/schemas/dreiweieren';
 import type { HotspotsContent } from '../content/schemas/hotspots';
 import type { LoadingContent } from '../content/schemas/loading';
@@ -95,6 +96,7 @@ export interface YearContent {
   station?: StationContent;
   /** Former bank at the station square */
   tibits?: TibitsContent;
+  doener?: DoenerContent;
   bridges?: BridgesContent;
   oldTownFurniture?: OldTownFurnitureContent;
   streetThings?: StreetThingsContent;

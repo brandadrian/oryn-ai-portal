@@ -24,6 +24,7 @@ export interface Parts {
   grabenhalle: typeof import('./city/places/grabenhalle');
   blumenbergplatz: typeof import('./city/places/blumenbergplatz');
   graben: typeof import('./city/old-town/graben');
+  doenerFront: typeof import('./city/old-town/doener-front');
   street: typeof import('./city/street');
   merge: typeof import('./core/merge');
   districts: typeof import('./city/districts');
@@ -64,6 +65,7 @@ export interface Parts {
   wurstTrudi: typeof import('./people/mustard/wurst-trudi');
   mustard: typeof import('./people/mustard/mustard');
   glace: typeof import('./people/glace');
+  doener: typeof import('./people/doener');
   nature: typeof import('./city/nature');
   campusPeople: typeof import('./people/campus-people');
   musicians: typeof import('./people/musicians');

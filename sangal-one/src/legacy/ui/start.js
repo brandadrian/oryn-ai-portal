@@ -1,115 +1,74 @@
-// SANGAL ONE · Startbildschirm: Spielfigur und Startort wählen. Dahinter steht die Figur schon am gewählten Ort
-import { game } from '../core/state.js';
-import { hotspot } from './hotspots.js';
-import { CHARACTERS, character, chooseCharacter } from '../people/characters.js';
-import { jumpTo } from './travel.js';
+// SANGAL ONE · Connects the start screen (src/ui/start) with the former scripts
 import { keepSession } from '../../app/browser-session';
-import { travelTarget } from './citymap.js';
-import { C, R, atan2, cos, sin, sky } from '../core/renderer.js';
-import { toggleRide } from '../traffic/vehicles.js';
+import { viewTowards } from '../../domain/controls/looking';
+import { startCameraFor } from '../../ui/start/start-camera';
+import { StartScreen } from '../../ui/start/start-screen';
 import { feet } from '../city/decks.js';
 import { leafClear } from '../city/trees.js';
-import { hero } from '../people/people.js';
+import { content } from '../core/loaded-data.js';
 import { savedSpot } from '../core/quality/levels.js';
+import { C, R, sky } from '../core/renderer.js';
+import { game } from '../core/state.js';
+import { CHARACTERS, character, chooseCharacter } from '../people/characters.js';
+import { hero } from '../people/people.js';
+import { toggleRide } from '../traffic/vehicles.js';
+import { travelTarget } from './citymap.js';
+import { hotspotList } from './hotspots.js';
+import { menuHost } from './menu-host.js';
+import { jumpTo } from './travel.js';
 
-export let START_PLACES, starting, showStart, beginGame, startCamera;
+export let starting, showStart, beginGame;
+
+const host = {
+  character: () => character,
+  chooseCharacter: (id) => chooseCharacter(id),
+  travelTo: ({ x, z }, onArrival) => jumpTo(x, z, onArrival),
+  lookAt({ lookX, lookZ }) {
+    game.a = viewTowards(game, { x: lookX, z: lookZ });
+    game.pitch = 0.065;
+    game.lastUI = -999;
+  },
+  interruptGame() {
+    if (game.drive) toggleRide(true);
+    menuHost.coverGame();
+    game.exploring = true;
+  },
+  onToggle(isOpen) {
+    starting = isOpen;
+    game.keys = {};
+    if (!isOpen) game.lastUI = -999;
+  },
+};
+
+export function startCamera(now) {
+  const screen = { width: innerWidth, height: innerHeight };
+  const camera = startCameraFor({ x: game.x, z: game.z, angle: game.a }, screen, now);
+  C.position.set(camera.x, feet() + camera.height, camera.z);
+  C.rotation.set(camera.pitch, camera.yaw, 0, 'YXZ');
+  sky.position.copy(C.position);
+  leafClear.value = camera.distance;
+  hero.group.visible = true;
+}
+
 export function setup() {
-  START_PLACES = ['Marktplatz', 'Bahnhof', 'Universität', 'Olma', 'Drei Weieren', 'Stadion'].map(hotspot);
   starting = false;
-  {
-    const root = document.documentElement,
-      panel = document.createElement('main');
-    panel.id = 'start';
-    panel.hidden = true;
-    panel.innerHTML =
-      '<h1>SANGAL <i>ONE</i></h1><p class=lead>St. Gallen im Sommer, zu Fuss und auf Rädern.</p><h2>Wer bist du?</h2><div class=figures>' +
-      Object.entries(CHARACTERS)
-        .map(
-          ([k, c]) =>
-            '<button data-figure=' + k + '><b>' + c.name + '</b><span>' + c.text + '</span></button>',
-        )
-        .join('') +
-      '</div><h2>Wo geht es los?</h2><div class=spots>' +
-      START_PLACES.map(
-        (p, i) => '<button data-place=' + i + '><b>' + p[0] + '</b><span>' + p[1] + '</span></button>',
-      ).join('') +
-      '</div><button id=go>Los gehts</button><footer>Karte: © <a href="https://www.openstreetmap.org/copyright" target=_blank rel=noopener>OpenStreetMap-Mitwirkende</a>, ODbL. Gelände und Gebäude: © swisstopo. Stadt St.Gallen. Alle Nachweise im Infosymbol.</footer>';
-    document.body.append(panel);
-    let place = 0,
-      moving = 0;
-    let mark = () => {
-      for (let b of panel.querySelectorAll('[data-figure]'))
-        b.setAttribute('aria-pressed', b.dataset.figure == character);
-      for (let b of panel.querySelectorAll('[data-place]'))
-        b.setAttribute('aria-pressed', +b.dataset.place == place);
-    };
-    function goTo(i) {
-      place = i;
-      mark();
-      let [, , X, Z, u, w] = START_PLACES[i],
-        turn = ++moving;
-      document.getElementById('go').disabled = true;
-      jumpTo(X, Z, () => {
-        if (turn != moving) return;
-        game.a = atan2(u - game.x, game.z - w);
-        game.pitch = 0.065;
-        game.lastUI = -999;
-        document.getElementById('go').disabled = false;
-      });
-    }
-    panel.onclick = (e) => {
-      let b = e.target.closest('button');
-      if (!b) return;
-      if (b.dataset.figure) {
-        chooseCharacter(b.dataset.figure);
-        mark();
-      } else if (b.dataset.place) {
-        goTo(+b.dataset.place);
-      } else if (b.id == 'go') beginGame();
-    };
-    showStart = () => {
-      if (starting) return;
-      if (game.drive) toggleRide(true);
-      document.getElementById('big').hidden = true;
-      game.keys = {};
-      game.exploring = true;
-      starting = true;
-      panel.hidden = false;
-      root.classList.add('starting');
-      goTo(0);
-      document.getElementById('go').focus({ preventScroll: true });
-    };
-    beginGame = () => {
-      if (!starting || document.getElementById('go').disabled) return;
-      starting = false;
-      panel.hidden = true;
-      root.classList.remove('starting');
-      game.keys = {};
-      game.lastUI = -999;
-      document.getElementById('go').blur();
-    };
-    addEventListener('keydown', (e) => {
-      if (starting && (e.code == 'Enter' || e.code == 'NumpadEnter') && e.target.tagName != 'BUTTON')
-        beginGame();
-    });
-    // Kamera vor der Figur: sie steht neben der Tafel, auf dem Hochformat darüber
-    startCamera = (now) => {
-      let wide = innerWidth > innerHeight,
-        sway = 0.16 * sin(now * 0.00022),
-        yaw = game.a + sway,
-        d = wide ? 2.55 : 3.3,
-        shift = wide ? -Math.min(0.5, ((0.28 * innerWidth) / innerHeight) * 0.62) : 0;
-      C.position.set(game.x - sin(yaw) * d, feet() + 1.42, game.z + cos(yaw) * d);
-      C.rotation.set(wide ? -0.06 : -0.36, -(yaw + shift), 0, 'YXZ');
-      sky.position.copy(C.position);
-      leafClear.value = d;
-      hero.group.visible = true;
-    };
-    // Mit Ort in der Adresse oder nach dem Umschalten der Qualität geht es direkt weiter
-    if (!savedSpot && !/^#-?\d/.test(location.hash)) showStart();
-    keepSession(
-      () => (starting ? null : { x: game.x, z: game.z, ...travelTarget, angle: game.a }),
-      R.domElement,
-    );
-  }
+  const { menus, start, credits } = content;
+  const screen = new StartScreen(
+    {
+      labels: menus.start,
+      lead: start.lead,
+      places: start.places.map((name) => hotspotList.find((place) => place.name === name)),
+      characters: Object.entries(CHARACTERS).map(([id, { name, text }]) => ({ id, name, text })),
+      credits: credits.short,
+    },
+    host,
+  );
+  showStart = () => screen.show();
+  beginGame = () => screen.begin();
+  // With a place in the address or after a change of the quality the game goes on at once
+  if (!savedSpot && !/^#-?\d/.test(location.hash)) showStart();
+  keepSession(
+    () => (starting ? null : { x: game.x, z: game.z, ...travelTarget, angle: game.a }),
+    R.domElement,
+  );
 }

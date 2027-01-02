@@ -37,6 +37,7 @@ export interface BodyLook {
   wide?: number;
   face: [BufferGeometry, Material];
   torso?: (torso: PartList) => void;
+  arm?: (upper: PartList) => void;
   fore?: (forearm: PartList) => void;
   head: (head: PartList) => void;
 }

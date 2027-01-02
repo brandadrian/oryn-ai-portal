@@ -332,7 +332,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 |---|---|
 | The player comes near on the terrace | Talks, in turn with Jakob and the lecturer. |
 | Call on the phone | Comes «in five minutes», stands next to the player, pitches, leaves for the next call. |
-| Mission «Management-Seminar an der HSG» | The player has to get rid of him without signing anything. |
+| Mission «Management-Seminar an der HSG» | Blocks the door of the Audimax. After three clear answers he leaves for his next call. The pen is always empty, nobody signs. Lines in [plan-007](plan/plan-007-hsg-audimax.md#lines-of-the-sales-guy). |
 
 **Voice and way of speaking:** fast, loud, over-motivated. Swiss German mixed with English business words.
 
@@ -340,7 +340,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 - «Ich bin mega busy, lass mal connecten!», «Das sind easy multiple Hundert!», «Das isch e Win-win, hundert Prozent!», «Mir closed da no hüt, versproche!», «I bruuch en Kafi. Triple Shot. As soon as possible!»
 - Phone: «Hoi, bi grad im Call. Was lauft?», «Mega! I ha es Slot, i füf Minute bini do!» (**Proposed:** «füf» instead of «fünf» today), «Perfekt, denn mached mer es Meeting!», «I stand näbed dir. Das isch Premium-Support!»
 
-**Places:** terrace of the university. **Proposed** by [plan-006](plan/plan-006-missions.md): in the lecture hall during the mission.
+**Places:** terrace of the university. During FR-074 in the foyer of the library building, in front of the door of the Audimax, which he blocks.
 
 **Phone and missions:** contact «Sales Guy, mega busy». Mission FR-074.
 
@@ -364,7 +364,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 - **Recognised by:** shiny suit, gold tie, big watch.
 
 **Nature and behaviour**
-- Talks big about millions, watches and yachts. None of it fits what the player sees, and whatever he starts goes wrong.
+- Talks big about millions, watches and yachts. His stories never fit together ([FR-074](software-requirements-specification.md#proposed-fr-074)), and whatever he starts goes wrong.
 - Loud and self-assured, gets small and fast when something goes wrong.
 
 **Triggers and reactions**
@@ -378,10 +378,10 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Typical lines**
 - «Ich chönt täglich Millione verdiene i dem Büsney!», «Mini Uhr isch grösser als dini Wohnig!», «I ha drü Jacht. Eini nume für d Badtüecher!»
-- «De Koffer? Randvoll mit Erfolg!», **Proposed:** followed by the briefcase that springs open with a sandwich.
+- «Mini Jacht liit am Bodesee.» (It is a pedalo.), «Mini Uhr isch so exklusiv, die lauft nume a Fiirtäg.» (It has stopped.), «De Koffer? Nume für mini Visitechärtli!» (It springs open, a sandwich lies inside.) These come from [plan-007](plan/plan-007-hsg-audimax.md#lines-of-jakob-examples) and replace «De Koffer? Randvoll mit Erfolg!».
 - **Proposed:** «Das isch … geplant gsi.»
 
-**Places:** terrace of the university. **Proposed** by plan-006: in the lecture hall during the mission.
+**Places:** terrace of the university. During FR-074 in the foyer of the library building, then seated in the Audimax.
 
 **Phone and missions:** none. Appears in FR-074.
 
@@ -415,9 +415,9 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 | Trigger | Reaction |
 |---|---|
 | The player comes near | Says one of her sentences, in turn with the sales guy and Jakob. |
-| The player repairs the beamer in FR-074 | «Welcome to the management seminar!», and the seminar starts. |
+| The player repairs the beamer in FR-074 | The screen lights up, she starts the seminar with «Welcome to the management seminar!», the students applaud. |
 
-**Voice and way of speaking:** English. **Proposed:** with a clear Swiss German accent, in a generated voice that is recognisably not her own. No voice clone, no clip of the documentary. Today the voice is neutral.
+**Voice and way of speaking:** English with a clear Swiss German accent, in a freely generated voice that is recognisably not her own ([FR-074](software-requirements-specification.md#proposed-fr-074)). No voice clone, no clip of the documentary. Today the voice is still the neutral one.
 
 **Typical lines:** only documented sentences, with sources in [QUELLEN.md](assets/sources/QUELLEN.md):
 - «Welcome to the management seminar!»
@@ -425,7 +425,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 - «Can you tell me the seven thinking steps?»
 - «The beamer breaks down!», «You dreamer, du!», «You dream, du!»
 
-**Places:** terrace of the university. **Proposed** by plan-006: at the lectern of the lecture hall.
+**Places:** terrace of the university. In FR-074 at the lectern of the Audimax in the library building.
 
 **Phone and missions:** none. Leads FR-074.
 
@@ -455,7 +455,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Typical lines:** «Hesch s Deck scho ready?», «I pitch das morn, no stress!», «Chasch mer d Slides quick forwarde?», «Mir müend das unbedingt skaliere!», «Nach de Vorlesig no en After-Work?», «Min Kalender isch komplett blocked.»
 
-**Places:** terrace of the university.
+**Places:** terrace of the university. During FR-074 in the foyer, then seated in the Audimax, where they applaud the start of the seminar.
 
 **Never:** speak to the player from far away, have a real name or a real model.
 
@@ -465,7 +465,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 ## Students from Germany
 
-**Role:** Three invented, exaggerated rich students in the lecture hall. Planned in [plan-006](plan/plan-006-missions.md), not in the game yet.
+**Role:** Three invented, exaggerated rich students in the Audimax. Planned in [plan-006](plan/plan-006-missions.md), not in the game yet.
 
 **Names:** Maximilian-Konstantin, Friederike and Cornelius.
 
@@ -477,7 +477,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Typical lines:** «Ich hab nur kurz den Zweitwagen geholt. Den dritten.»
 
-**Places:** lecture hall of the university (FR-073).
+**Places:** Audimax of the university (FR-073).
 
 **Never:** jokes about Germans or Germany, a real model.
 

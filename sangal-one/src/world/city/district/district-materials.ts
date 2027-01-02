@@ -119,6 +119,9 @@ export function createDistrictMaterials(
   };
 }
 
+/** Makes the simple crowns as dark as those with leaves */
+const FAR_LEAVES_COLOR = 0xb4c6a0;
+
 /** An uneven ball with soft light, so that a tree far away has no hard facets */
 function createFarCrown(): BufferGeometry {
   const geometry = new IcosahedronGeometry(1, 1);
@@ -137,7 +140,7 @@ function createFarCrown(): BufferGeometry {
 
 export const createTreeBodies = (): TreeBodies => ({
   farCrown: createFarCrown(),
-  farLeaves: new MeshLambertMaterial({ color: 0xffffff }),
+  farLeaves: new MeshLambertMaterial({ color: FAR_LEAVES_COLOR }),
   nearCrown: createCrown(createRandomFor(CROWN_SEED)),
   trunk: new CylinderGeometry(0.5, 0.8, 1, 5),
   bark: new MeshLambertMaterial({ color: BARK_COLOR }),

@@ -1,11 +1,9 @@
-// Leaves in their real size, darker inside the crown, that move in the wind (FR-104, points 8 to 11)
-import type { IUniform, MeshLambertMaterial } from 'three';
+// The leaves of all trees: darker inside the crown, and they move in the wind (FR-104, points 8 to 11)
+import type { IUniform, MeshLambertMaterial, Texture } from 'three';
 import { createRandomFor } from '../../shared/random';
-import { createLeafMaterial, createLeafPicture } from './tree-crown';
+import { createLeafPicture, createStillLeaves } from './tree-crown';
 
 const PICTURE_SEED = 1048;
-/** The picture is twice as fine, so that a leaf is half as long */
-const FINENESS = 2;
 /** Trees further away than this stand still, in between the wind gets weaker */
 const WIND_M = { full: 40, none: 60 };
 
@@ -32,13 +30,13 @@ const COLOR = `
 float leafGrey=dot(diffuseColor.rgb,vec3(.3,.59,.11));
 diffuseColor.rgb=mix(vec3(leafGrey),diffuseColor.rgb,.9)*vCrownLight*vec3(.74,.78,.7);`;
 
-/** Without `wind` the leaves stand still. */
-export function createFineLeaves(
+/** Without `wind` the leaves stand still. Materials with the same look share one `picture`. */
+export function createLeaves(
   clearance: IUniform<number>,
   wind: IUniform<number> | null,
+  picture: Texture = createLeafPicture(createRandomFor(PICTURE_SEED)),
 ): MeshLambertMaterial {
-  const random = createRandomFor(PICTURE_SEED);
-  const material = createLeafMaterial(random, clearance, createLeafPicture(random, FINENESS));
+  const material = createStillLeaves(clearance, picture);
   const former = material.onBeforeCompile.bind(material);
   material.onBeforeCompile = (shader, renderer) => {
     former(shader, renderer);
@@ -53,6 +51,6 @@ export function createFineLeaves(
       'varying float vCrownLight;\n' +
       shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>${COLOR}`);
   };
-  material.customProgramCacheKey = () => `fine-leaves${wind ? '-wind' : ''}`;
+  material.customProgramCacheKey = () => `leaves${wind ? '-wind' : ''}`;
   return material;
 }

@@ -1,9 +1,11 @@
 // Round obstacles and leaves. The trees themselves: world/city/trees.ts
 import type { MeshLambertMaterial } from 'three';
 import type { Trunk } from '../../../domain/city/tile';
-import { createFineLeaves } from '../../../world/city/fine-leaves';
-import { createLeafMaterial } from '../../../world/city/tree-crown';
+import { createLeaves } from '../../../world/city/leaves';
 import { parts } from '../parts';
+
+/** Random numbers that an earlier picture of the leaves took. Everything that is drawn later depends on them */
+const FORMER_NUMBERS = 4 * 85 * 4;
 
 export let leafMat: MeshLambertMaterial;
 export const collisions: Trunk[] = [];
@@ -11,14 +13,14 @@ export const collisions: Trunk[] = [];
 export const leafClear = { value: 0 };
 /** Seconds of wind, the same for leaves and grass */
 export const wind = { value: 0 };
-/** Sample on the Marktplatz (FR-104, point 8), later for all trees */
-export let fineLeaves: MeshLambertMaterial;
+
+const windOfLevel = (): typeof wind | null => (parts.levels.DETAIL.hasWind ? wind : null);
 
 /** A second material with the same look, for the trees of the tiles */
 export const createTileLeaves = (): MeshLambertMaterial =>
-  createLeafMaterial(parts.renderer.rand, leafClear, leafMat.map);
+  createLeaves(leafClear, windOfLevel(), leafMat.map ?? undefined);
 
 export function setup(): void {
-  leafMat = createLeafMaterial(parts.renderer.rand, leafClear);
-  fineLeaves = createFineLeaves(leafClear, parts.levels.DETAIL.hasWind ? wind : null);
+  for (let i = 0; i < FORMER_NUMBERS; i++) parts.renderer.rand();
+  leafMat = createLeaves(leafClear, windOfLevel());
 }

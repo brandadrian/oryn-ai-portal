@@ -105,8 +105,13 @@ function addLeaf(
   }
 }
 
-const LEAVES_PX = 512;
-const LEAVES_PER_CARD = 85;
+const LEAVES_PX = 1024;
+/** Width of the part of the picture with one kind of leaf */
+const KIND_PX = LEAVES_PX / 2;
+/** With so many leaves one is about 15 cm long */
+const LEAVES_PER_CARD = 340;
+/** Leaves lie within this distance from the middle of a card */
+const CARD_RADIUS_PX = 200;
 
 type Outline = (context: CanvasRenderingContext2D) => void;
 
@@ -171,17 +176,13 @@ const KINDS: readonly { draw: Outline; tint: readonly [red: number, blue: number
   { draw: hand, tint: [0.8, 0.52] },
 ];
 
-function paintLeaves(context: CanvasRenderingContext2D, random: Random, fineness: number): void {
-  const width = LEAVES_PX * fineness;
-  /** Width of the part of the picture with one kind of leaf */
-  const kindWidth = width / 2;
-  const count = LEAVES_PER_CARD * fineness ** 2;
-  context.clearRect(0, 0, width, width);
+function paintLeaves(context: CanvasRenderingContext2D, random: Random): void {
+  context.clearRect(0, 0, LEAVES_PX, LEAVES_PX);
   KINDS.forEach(({ draw, tint: [red, blue] }, kind) => {
-    const [middleX, middleY] = [((kind % 2) + 0.5) * kindWidth, (Math.floor(kind / 2) + 0.5) * kindWidth];
-    for (let i = 0; i < count; i++) {
+    const [middleX, middleY] = [((kind % 2) + 0.5) * KIND_PX, (Math.floor(kind / 2) + 0.5) * KIND_PX];
+    for (let i = 0; i < LEAVES_PER_CARD; i++) {
       const angle = random() * 7;
-      const distance = Math.sqrt(random()) * 100 * fineness;
+      const distance = Math.sqrt(random()) * CARD_RADIUS_PX;
       const tone = 120 + random() * 110;
       context.save();
       context.translate(middleX + distance * Math.cos(angle), middleY + distance * Math.sin(angle));
@@ -195,10 +196,9 @@ function paintLeaves(context: CanvasRenderingContext2D, random: Random, fineness
   });
 }
 
-/** `fineness` 2 paints leaves of half the size, on a picture twice as wide. */
-export const createLeafPicture = (random: Random, fineness = 1): Texture =>
-  paintTexture(LEAVES_PX * fineness, LEAVES_PX * fineness, (context) => {
-    paintLeaves(context, random, fineness);
+export const createLeafPicture = (random: Random): Texture =>
+  paintTexture(LEAVES_PX, LEAVES_PX, (context) => {
+    paintLeaves(context, random);
   });
 
 /** Which tree this is, from its place: the same for all its leaves */
@@ -224,17 +224,13 @@ transformed.y*=1.1-.18*shapeHash;
  * Leaves closer to the camera than `clearance` are left out, one whole leaf after the other, so that they do not
  * hide the player and no pattern of dots shows.
  */
-export function createLeafMaterial(
-  random: Random,
-  clearance: IUniform<number>,
-  picture: Texture | null = null,
-): MeshLambertMaterial {
+export function createStillLeaves(clearance: IUniform<number>, picture: Texture): MeshLambertMaterial {
   const material = new MeshLambertMaterial({
     alphaTest: 0.45,
     // Soft edges of the leaves where the picture is smoothed
     alphaToCoverage: true,
     side: DoubleSide,
-    map: picture ?? createLeafPicture(random),
+    map: picture,
   });
   material.onBeforeCompile = (shader) => {
     shader.uniforms.leafClear = clearance;

@@ -25,6 +25,8 @@ export interface MeasuredTile {
   houses: readonly MeasuredHouse[];
   /** Corners of all triangles in fiftieths of a metre from the middle of the tile */
   shapes: ArrayLike<number>;
+  /** Trees in centimetres from the middle: x, z, height, width */
+  trees: number[][];
   /** Round obstacles of the tile: x, z, radius */
   trunks: [number, number, number][];
 }

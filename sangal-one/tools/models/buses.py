@@ -5,7 +5,7 @@ Run from the folder sangal-one, needs the Blender module:  pip install bpy==5.3.
 
 Blender axes: x to the right, y to the front, z up. The export turns this into
 glTF: y up and the front towards -z, which is how vehicles stand in the game.
-Nodes: near (body, glass, lamp, driver, extras = passengers and handrails, door-N-a/b, wheel-*), far and,
+Nodes: near (body, glass, lamp, extras = handrails, door-N-a/b, wheel-*), far and,
 on the part that carries them, poles.
 No materials: every mesh takes the picture of its look, see tools/models/README.md. The pictures are painted
 by bus_pictures.py after the layout in bus_layout.py.
@@ -18,11 +18,11 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).parent))
 import bus_layout as L  # noqa: E402
+from vehicle_mesh import seats as seat_places  # noqa: E402
 
 FOLDER = Path(__file__).resolve().parents[2] / "public/assets/models/2027/bus"
 
 
-CLOTHES = ("blue", "wine", "green", "violet", "ochre", "grey")
 
 
 class Mesh:
@@ -387,22 +387,6 @@ def seat(mesh, x, y, floor):
     mesh.box("head", (x, y - 0.19, floor + 1.19), (0.3, 0.1, 0.06))
 
 
-def person(mesh, x, y, floor, clothes, sitting=True):
-    hip = floor + (0.55 if sitting else 0.9)
-    mesh.soft_box(clothes, (x, y - 0.04, hip + 0.28), (0.4, 0.24, 0.56), 0.09)
-    mesh.soft_box("skin", (x, y - 0.02, hip + 0.72), (0.21, 0.23, 0.26), 0.08)
-    mesh.soft_box("hair", (x, y - 0.05, hip + 0.83), (0.23, 0.24, 0.12), 0.05)
-    for side in (-1, 1):
-        elbow = (x + side * 0.24, y + 0.02, hip + 0.22)
-        mesh.tube(clothes, (x + side * 0.2, y - 0.04, hip + 0.48), elbow, 0.055)
-        mesh.tube("skin", elbow, (x + side * 0.14, y + 0.24, hip + 0.16), 0.035)
-        if sitting:
-            mesh.tube("dark", (x + side * 0.1, y, hip), (x + side * 0.11, y + 0.34, hip), 0.075)
-            mesh.tube("dark", (x + side * 0.11, y + 0.34, hip), (x + side * 0.11, y + 0.38, floor), 0.06)
-        else:
-            mesh.tube("dark", (x + side * 0.1, y, hip), (x + side * 0.11, y, floor), 0.075)
-
-
 MAN_ROWS = (2.2, 1.4, -0.75, -1.55, -2.35, -3.15, -3.8, -4.85)
 
 
@@ -415,8 +399,8 @@ def rows():
     return tuple(front - i * 0.82 for i in range(int((front - back) / 0.82) + 1))
 
 
-def interior(room, ceiling, people, driver):
-    """`people` is what a phone leaves out: passengers and handrails."""
+def interior(room, ceiling, people):
+    """`people` is what a phone leaves out: the handrails. Returns the seats that are taken."""
     h = L.HALF_LENGTH
     front, back = h - 0.25, -h + 0.15
     room.face([(-1.2, back, L.FLOOR), (1.2, back, L.FLOOR), (1.2, front, L.FLOOR), (-1.2, front, L.FLOOR)], "floor")
@@ -441,10 +425,6 @@ def interior(room, ceiling, people, driver):
             seat(room, side * 0.98, y, floor)
             seat(room, side * 0.55, y, floor)
             seats += [(side * 0.98, y, floor), (side * 0.55, y, floor)]
-    for i, (x, y, floor) in enumerate(seats[1::5][:6]):
-        person(people, x, y, floor, CLOTHES[i % len(CLOTHES)])
-    if L.DOORS:
-        person(people, 0.25, L.DOORS[-1 if len(L.DOORS) < 2 else 1] - 0.35, L.FLOOR, "wine", sitting=False)
     # Yellow poles at the doors
     for door in L.DOORS:
         for y in (door - 0.75, door + 0.75):
@@ -455,20 +435,23 @@ def interior(room, ceiling, people, driver):
                     continue
                 people.tube("pole", (x, y, L.FLOOR), (x, y, 2.74), 0.022, 8)
     if L.FRONT == "cab":
-        cab_inside(room, driver, h)
+        cab_inside(room, h)
+    return [(x, y - 0.03, floor + 0.47, True) for x, y, floor in seats[1::5][:6]]
 
 
-def cab_inside(room, driver, h):
+DRIVER_SEAT = 0.9
+
+
+def cab_inside(room, h):
     # Driver's place on the left, dashboard and wheel
     room.soft_box("dark", (-0.55, h - 0.65, 1.0), (1.2, 0.55, 0.42), 0.1)
-    room.soft_box("dark", (-0.65, h - 1.58, 0.72), (0.5, 0.5, 0.14), 0.05)
-    room.soft_box("dark", (-0.65, h - 1.82, 1.15), (0.5, 0.12, 0.85), 0.05)
-    room.box("dark", (-0.65, h - 1.6, 0.5), (0.2, 0.2, 0.32))
+    room.soft_box("dark", (-0.65, h - 1.58, DRIVER_SEAT - 0.03), (0.5, 0.5, 0.14), 0.05)
+    room.soft_box("dark", (-0.65, h - 1.82, DRIVER_SEAT + 0.38), (0.5, 0.12, 0.85), 0.05)
+    room.box("dark", (-0.65, h - 1.6, 0.58), (0.2, 0.2, 0.48))
     ring = [(-0.65 + 0.23 * math.cos(math.tau * i / 14), h - 1.08 + 0.11 * math.sin(math.tau * i / 14),
              1.28 + 0.12 * math.sin(math.tau * i / 14)) for i in range(15)]
     for a, b in zip(ring, ring[1:]):
         room.tube("black", a, b, 0.022, 5)
-    person(driver, -0.65, h - 1.52, 0.62, "shirt")
     # Wall behind the driver and the box of the destination display
     room.box("wall", (-0.72, h - 2.05, 1.0), (0.9, 0.06, 1.25))
     room.box("black", (0, h - 0.38, 2.72), (2.0, 0.12, 0.38))
@@ -496,11 +479,11 @@ def build(name):
     L.configure(name)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     near, far = empty("near"), empty("far")
-    names = ("body", "glass", "lamp", *(("driver",) if L.FRONT == "cab" else ()), "extras")
+    names = ("body", "glass", "lamp", "extras")
     numbers = range(1, len(L.DOORS) + 1)
     wings = [(number, wing) for number in numbers for wing in ("a", "b")]
     doors = [f"{part}-{number}-{wing}" for number, wing in wings for part in ("door", "door-glass")]
-    meshes = {key: Mesh() for key in ("driver", *names, *doors, "far", "far-lamp")}
+    meshes = {key: Mesh() for key in (*names, *doors, "far", "far-lamp")}
     shell(meshes, detail=True)
     shell(meshes, detail=False)
     houses = Mesh()
@@ -509,9 +492,13 @@ def build(name):
     meshes["body"].faces += houses.faces
     outside(meshes["body"], meshes["lamp"], detail=True)
     outside(meshes["far"], meshes["far-lamp"], detail=False)
-    interior(meshes["body"], meshes["lamp"], meshes["extras"], meshes["driver"])
+    taken = interior(meshes["body"], meshes["lamp"], meshes["extras"])
     for key in names:
-        meshes[key].to_object(key, near)
+        obj = meshes[key].to_object(key, near)
+        if key == "extras":
+            seat_places(taken, obj)
+    if L.FRONT == "cab":
+        empty("driver", near, (-0.65, L.HALF_LENGTH - 1.58, DRIVER_SEAT))
     for number, wing in wings:
         wing_details(meshes[f"door-{number}-{wing}"], number, wing)
         origin = (1.25, L.DOORS[number - 1], 0)

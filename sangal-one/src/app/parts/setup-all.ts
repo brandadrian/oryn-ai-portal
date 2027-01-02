@@ -42,6 +42,7 @@ import * as university from './city/places/university';
 import * as people from './people/people';
 import * as player from './people/player';
 import * as pedestrians from './people/pedestrians';
+import * as seated from './people/seated';
 import * as characters from './people/characters';
 import * as vehicles from './traffic/vehicles';
 import * as traffic from './traffic/traffic';
@@ -130,6 +131,7 @@ const IN_ORDER = {
   people,
   player,
   pedestrians,
+  seated,
   characters,
   vehicles,
   traffic,

@@ -54,7 +54,9 @@ function signOf({ line, destination }: BusLine): MeshBasicMaterial {
 export async function dressBuses(plain: Group, buses: readonly StandingBus[]): Promise<void> {
   const standing = await (shapes ??= loadShapes());
   if (!standing) return;
-  plain.parent?.add(standing.create(buses.map((bus) => ({ ...bus, sign: signOf(bus) }))));
+  const waiting = standing.create(buses.map((bus) => ({ ...bus, sign: signOf(bus) })));
+  plain.parent?.add(waiting);
   plain.visible = false;
+  parts.seated.seatPeople(waiting);
   parts.renderer.R.shadowMap.needsUpdate = true;
 }

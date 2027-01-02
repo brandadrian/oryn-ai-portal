@@ -153,7 +153,7 @@ These photos were only looked at to choose colours, oriels and windows in `src/c
 
 ## People models of 2027 (FR-089)
 
-Base body, shape changes, skeleton and skin weights: [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2), assets under [CC0](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md), commit 3527e72 of 1 January 2027. Clothes, hair, faces and pictures are made by `tools/models/build_people.py`. Looked at on 2 January 2027.
+Base body, shape changes, skeleton and skin weights: [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2), assets under [CC0](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md), commit 3527e72 of 1 January 2027. Clothes, hair, faces and pictures are made by `tools/models/build_people.py`. Looked at on 2 January 2027. `people/seated.glb` and its picture are made from these figures by `tools/models/seated_people.py`.
 
 Plants and animals ([FR-104](../software-requirements-specification.md#proposed-fr-104)): facts and proposed models in [flora-and-fauna.md](flora-and-fauna.md).
 

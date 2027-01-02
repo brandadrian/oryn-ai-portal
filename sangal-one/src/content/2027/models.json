@@ -1,5 +1,6 @@
 {
   "models": [
+    { "id": "people-seated", "file": "assets/models/2027/people/seated.glb" },
     {
       "id": "man",
       "file": "assets/models/2027/people/man.glb"
@@ -114,6 +115,7 @@
     }
   ],
   "looks": [
+    { "id": "people-seated", "model": "people-seated", "picture": "assets/models/2027/people/seated.webp" },
     {
       "id": "man-navy",
       "model": "man",

@@ -55,6 +55,23 @@ interface Shape {
   surface: Surface;
 }
 
+/** A place in the bus where somebody sits, seen from its middle */
+interface Seat {
+  name: string;
+  matrix: Matrix4;
+}
+const SEAT = /^(seat-\d+|driver)$/;
+
+/** Call after the forms are merged, the part then stands in its place */
+function seatsOf(model: Object3D, hasExtras: boolean): Seat[] {
+  const seats: Seat[] = [];
+  model.traverse(({ name, matrixWorld }) => {
+    if (SEAT.test(name) && (hasExtras || name === 'driver'))
+      seats.push({ name, matrix: matrixWorld.clone() });
+  });
+  return seats;
+}
+
 /** One mesh for each surface of a form, moved to its place in the bus */
 function mergeForm(
   model: Object3D,
@@ -119,6 +136,7 @@ export class StandingBuses {
   readonly #far: Shape[];
   readonly #cards = mergeCards();
   readonly #bellows = { geometry: createFold(), material: createFoldMaterial() };
+  readonly #seats: Seat[];
   readonly #reach: number;
 
   constructor(parts: BusParts, { hasExtras, near }: StandingBusDetail) {
@@ -126,6 +144,7 @@ export class StandingBuses {
       PARTS.flatMap((name) => mergeForm(parts[name], form, { z: MIDDLE[name], hasExtras }));
     this.#near = shapesOf('near');
     this.#far = shapesOf('far');
+    this.#seats = PARTS.flatMap((name) => seatsOf(parts[name], hasExtras));
     this.#reach = near;
   }
 
@@ -140,9 +159,22 @@ export class StandingBuses {
     );
     const lod = new LOD();
     lod.position.copy(centre);
-    lod.addLevel(this.#createForm(this.#near, spots, places), 0);
+    const full = this.#createForm(this.#near, spots, places);
+    full.add(...this.#createSeats(places));
+    lod.addLevel(full, 0);
     lod.addLevel(this.#createForm(this.#far, spots, places), this.#reach + spread);
     return lod;
+  }
+
+  #createSeats(places: readonly Matrix4[]): Object3D[] {
+    return places.flatMap((place) =>
+      this.#seats.map(({ name, matrix }) => {
+        const seat = new Object3D();
+        seat.name = name;
+        seat.applyMatrix4(matrix.clone().premultiply(place));
+        return seat;
+      }),
+    );
   }
 
   #createForm(

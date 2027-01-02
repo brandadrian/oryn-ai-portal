@@ -5,6 +5,7 @@ import type { RoadVehicle } from '../../traffic/road-vehicle';
 import { createBodywork } from '../../../world/vehicles/bodywork';
 import { CarModel } from '../../../world/vehicles/car-model';
 import { gameModels } from '../core/game-models';
+import { parts } from '../parts';
 
 /** The files are loaded when the vehicle is this close */
 const LOAD_M = 150;
@@ -46,6 +47,7 @@ async function dress(vehicle: RoadVehicle, look: string, scene: CarScene): Promi
   models.set(vehicle, new CarModel(model, { colour, near: isDetailed ? NEAR_DETAILED : NEAR_SIMPLE }));
   vehicle.group.add(model, plates(plateNumber, paintwork, model));
   former.removeFromParent();
+  parts.seated.seatPeople(model);
 }
 
 export function updateCarModels(fleet: readonly RoadVehicle[], scene: CarScene): void {

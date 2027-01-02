@@ -168,7 +168,7 @@ const prints: Record<string, string> = {};
 const saved = existsSync(PRINTS) ? (JSON.parse(readFileSync(PRINTS, 'utf8')) as Record<string, string>) : {};
 const check = (name: string, value: unknown) => {
   prints[name] = hash(env.rounded(value));
-  if (!process.env.WRITE_PRINTS) expect(prints[name], name).toBe(saved[name]);
+  if (!process.env.WRITE_PRINTS) expect.soft(prints[name], name).toBe(saved[name]);
 };
 
 // Loaded after the stand-ins, in the order of setup-all.js
@@ -218,7 +218,10 @@ describe('road traffic compared with the former scripts', () => {
   });
 
   test('bodies', () => {
-    const V = vehicles.VEHICLES as Record<string, unknown>;
+    const V = vehicles.VEHICLES as Record<
+      'klein' | 'eigen' | 'van' | 'bus' | 'post' | 'gelenk' | 'doppel',
+      never
+    >;
     for (const [i, paint] of vehicles.CAR_PAINTS.entries()) {
       check(`car ${i}`, env.geometryPrint(vehicles.carBody(V.klein, paint, i * 7 + 1) as T.BufferGeometry));
     }

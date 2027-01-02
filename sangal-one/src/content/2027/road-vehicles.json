@@ -1,0 +1,254 @@
+{
+  "source": "Former script traffic/vehicles.js. Sizes in metres; acc and top are acceleration and speed, turn the steering rate, bite how early the steering grips, grip the hold to the side",
+  "types": {
+    "eigen": {
+      "name": "Dein Wagen",
+      "len": 4.3,
+      "wid": 1.84,
+      "hgt": 1.52,
+      "wb": 2.7,
+      "acc": 10,
+      "top": 20,
+      "turn": 1.52,
+      "bite": 0.4,
+      "quick": 7,
+      "grip": 6.5,
+      "brake": 10,
+      "cam": 6,
+      "tone": 1,
+      "bit": 1
+    },
+    "klein": {
+      "name": "Kleinwagen",
+      "len": 3.6,
+      "wid": 1.66,
+      "hgt": 1.52,
+      "wb": 2.3,
+      "acc": 12.5,
+      "top": 22,
+      "turn": 1.75,
+      "bite": 0.45,
+      "quick": 9,
+      "grip": 7.5,
+      "brake": 11,
+      "cam": 5.4,
+      "tone": 1.25,
+      "bit": 1
+    },
+    "van": {
+      "name": "Lieferwagen",
+      "len": 5.4,
+      "wid": 2,
+      "hgt": 2.45,
+      "wb": 3.3,
+      "acc": 5.8,
+      "top": 16,
+      "turn": 1.15,
+      "bite": 0.3,
+      "quick": 4.5,
+      "grip": 5,
+      "brake": 7,
+      "cam": 7.6,
+      "tone": 0.72,
+      "bit": 2
+    },
+    "bus": {
+      "name": "Stadtbus",
+      "len": 12,
+      "wid": 2.5,
+      "hgt": 3.15,
+      "wb": 5.9,
+      "acc": 3,
+      "top": 12.5,
+      "turn": 0.66,
+      "bite": 0.24,
+      "quick": 2.4,
+      "grip": 6,
+      "brake": 4.5,
+      "cam": 13.5,
+      "tone": 0.46,
+      "bit": 4
+    },
+    "gelenk": {
+      "name": "Gelenkbus",
+      "len": 18.7,
+      "wid": 2.5,
+      "hgt": 3.3,
+      "wb": 6,
+      "acc": 3,
+      "top": 12.5,
+      "turn": 0.66,
+      "bite": 0.24,
+      "quick": 2.4,
+      "grip": 6,
+      "brake": 4.5,
+      "cam": 19,
+      "tone": 0.46,
+      "bit": 4,
+      "front": 9.9,
+      "tails": [[7.5, 5.45]]
+    },
+    "doppel": {
+      "name": "Doppelgelenkbus",
+      "len": 24.7,
+      "wid": 2.5,
+      "hgt": 3.3,
+      "wb": 6,
+      "acc": 3,
+      "top": 12.5,
+      "turn": 0.6,
+      "bite": 0.24,
+      "quick": 2.4,
+      "grip": 6,
+      "brake": 4.5,
+      "cam": 23,
+      "tone": 0.46,
+      "bit": 4,
+      "front": 9.9,
+      "tails": [
+        [5.4, 5.05],
+        [6.8, 5.05]
+      ]
+    },
+    "post": {
+      "name": "Postauto",
+      "len": 12,
+      "wid": 2.5,
+      "hgt": 3.15,
+      "wb": 5.9,
+      "acc": 3,
+      "top": 12.5,
+      "turn": 0.66,
+      "bite": 0.24,
+      "quick": 2.4,
+      "grip": 6,
+      "brake": 4.5,
+      "cam": 13.5,
+      "tone": 0.46,
+      "bit": 4
+    }
+  },
+  "busLookOf": {
+    "bus": "man",
+    "gelenk": "hess",
+    "doppel": "hess",
+    "post": "post"
+  },
+  "ownCar": {
+    "type": "eigen",
+    "paint": "#1c5148",
+    "plate": 10
+  },
+  "carPaints": [
+    "#8b9094",
+    "#17191c",
+    "#eeefee",
+    "#4c5156",
+    "#23395c",
+    "#101214",
+    "#b4b8ba",
+    "#e9eae8",
+    "#62676b",
+    "#9c1c1f",
+    "#1c1e21",
+    "#777c80",
+    "#2d5480",
+    "#f1f1ee",
+    "#393d41",
+    "#212427",
+    "#a3a7aa",
+    "#414c40",
+    "#13161a",
+    "#c8cbcc",
+    "#efefec",
+    "#2b2e32",
+    "#5b6065",
+    "#b9a98c"
+  ],
+  "vanPaints": ["#f1f1ec", "#f1f1ec", "#8d9296", "#f1f1ec", "#24282c"],
+  "plates": {
+    "count": 30,
+    "cantons": ["SG", "SG", "TG", "SG", "AR"],
+    "numbers": {
+      "SG": {
+        "first": 712345,
+        "step": 8317
+      },
+      "TG": {
+        "first": 712345,
+        "step": 8317
+      },
+      "AR": {
+        "first": 61000,
+        "step": 313
+      }
+    }
+  },
+  "busColors": {
+    "red": "#dc232b",
+    "black": "#1b2024",
+    "white": "#f7f7f4",
+    "grey": "#77726e",
+    "yellow": "#ffcb05"
+  },
+  "busLooks": {
+    "hess": {
+      "w": 1.25,
+      "low": 0.98,
+      "belt": 1.36,
+      "sec": [
+        [0.3, -0.04, "#77726e"],
+        [0.55, 0, "#f7f7f4"],
+        [0.98, 0, "#dc232b"],
+        [1.36, 0, null],
+        [2.42, -0.02, "#24292d"],
+        [2.84, -0.05, "#f7f7f4"],
+        [3.04, -0.1, "#f7f7f4"],
+        [3.18, -0.28, "#f7f7f4"],
+        [3.25, -0.62, "#f7f7f4"],
+        [3.27, -1.25]
+      ],
+      "nose": [0.03, 0, 0, 0.04, 0.17, 0.22, 0.3, 0.42, 0.6, 0.62],
+      "dome": "#f7f7f4",
+      "frame": "#2a3034"
+    },
+    "man": {
+      "w": 1.25,
+      "low": 0.98,
+      "belt": 1.3,
+      "sec": [
+        [0.3, -0.04, "#77726e"],
+        [0.55, 0, "#f7f7f4"],
+        [0.98, 0, "#dc232b"],
+        [1.3, 0, null],
+        [2.62, -0.03, "#24292d"],
+        [2.9, -0.07, "#f7f7f4"],
+        [3, -0.16, "#f7f7f4"],
+        [3.08, -0.42, "#f7f7f4"],
+        [3.11, -1.25]
+      ],
+      "nose": [0.03, 0, 0.02, 0.05, 0.14, 0.17, 0.24, 0.4, 0.62],
+      "dome": "#1b2024",
+      "frame": "#b9bdbf"
+    },
+    "post": {
+      "w": 1.25,
+      "low": 1,
+      "belt": 1.09,
+      "sec": [
+        [0.3, -0.04, "#ffcb05"],
+        [0.55, 0, "#ffcb05"],
+        [1, 0, "#dc232b"],
+        [1.09, 0, null],
+        [2.62, -0.03, "#24292d"],
+        [2.9, -0.07, "#f7f7f4"],
+        [3, -0.16, "#f7f7f4"],
+        [3.08, -0.42, "#f7f7f4"],
+        [3.11, -1.25]
+      ],
+      "nose": [0.03, 0, 0.02, 0.04, 0.14, 0.17, 0.24, 0.4, 0.62],
+      "dome": "#1b2024",
+      "frame": "#2a3034"
+    }
+  }
+}

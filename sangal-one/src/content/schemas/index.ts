@@ -10,10 +10,12 @@ import { mustard } from './mustard';
 import { neumarkt } from './neumarkt';
 import { oldTownShops } from './old-town-shops';
 import { people } from './people';
+import { roadTraffic } from './road-traffic';
+import { roadVehicles } from './road-vehicles';
+import { scooters } from './scooters';
 import { phone } from './phone';
 import { radio } from './radio';
 import { rail } from './rail';
-import { scooters } from './scooters';
 import { sounds } from './sounds';
 import { start } from './start';
 import { streetHouses } from './houses';
@@ -39,6 +41,8 @@ export const schemas = {
   sounds,
   spisergasse: streetHouses,
   start,
+  'road-traffic': roadTraffic,
+  'road-vehicles': roadVehicles,
   underpasses,
   voices,
 };

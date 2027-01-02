@@ -14,6 +14,8 @@ import people from '../../content/2027/people.json';
 import phone from '../../content/2027/phone.json';
 import buses from '../../content/2027/buses.json';
 import rail from '../../content/2027/rail.json';
+import roadTraffic from '../../content/2027/road-traffic.json';
+import roadVehicles from '../../content/2027/road-vehicles.json';
 import scooters from '../../content/2027/scooters.json';
 import spisergasse from '../../content/2027/spisergasse.json';
 import underpasses from '../../content/2027/underpasses.json';
@@ -43,6 +45,8 @@ export const year: CityYear = {
     spisergasse,
     people,
     rail,
+    roadTraffic,
+    roadVehicles,
     underpasses,
     voices,
   } as unknown as YearContent,

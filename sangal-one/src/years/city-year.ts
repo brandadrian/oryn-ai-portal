@@ -16,6 +16,8 @@ import type { PeopleContent } from '../content/schemas/people';
 import type { PhoneContent } from '../content/schemas/phone';
 import type { RailContent } from '../content/schemas/rail';
 import type { BusesContent } from '../content/schemas/buses';
+import type { RoadTrafficContent } from '../content/schemas/road-traffic';
+import type { RoadVehiclesContent } from '../content/schemas/road-vehicles';
 import type { ScootersContent } from '../content/schemas/scooters';
 
 /**
@@ -53,4 +55,6 @@ export interface YearContent {
   phone?: PhoneContent;
   rail?: RailContent;
   buses?: BusesContent;
+  roadTraffic?: RoadTrafficContent;
+  roadVehicles?: RoadVehiclesContent;
 }

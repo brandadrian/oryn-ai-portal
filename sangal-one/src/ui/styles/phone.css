@@ -378,3 +378,40 @@ html.touch #phone {
     margin: 0;
   }
 }
+
+/* Jobs */
+#phone .jobs article {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  border-bottom: 1px solid #ffffff1c;
+}
+#phone .jobs article p {
+  margin: 4px 0;
+  line-height: 1.4;
+  text-align: left;
+}
+#phone .jobs .state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 12px Arial;
+  color: #b9c9c6;
+}
+#phone .jobs .running {
+  color: #ffc861;
+}
+#phone .jobs .done {
+  color: #cafa76;
+}
+#phone .jobs .actions {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+}
+#phone .jobs .actions button {
+  padding: 11px 12px;
+  font-weight: 700;
+  background: #1fa463;
+  border-radius: 18px;
+}

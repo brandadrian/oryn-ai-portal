@@ -11,6 +11,7 @@ import radio from '../../content/2027/radio.json';
 import centre from '../../content/2027/centre.json';
 import churches from '../../content/2027/churches.json';
 import university from '../../content/2027/university.json';
+import missions from '../../content/2027/missions.json';
 import muehlegg from '../../content/2027/muehlegg.json';
 import landmarks from '../../content/2027/landmarks.json';
 import espenmoos from '../../content/2027/espenmoos.json';
@@ -61,6 +62,7 @@ export const year: CityYear = {
     centre,
     churches,
     university,
+    missions,
     muehlegg,
     landmarks,
     espenmoos,

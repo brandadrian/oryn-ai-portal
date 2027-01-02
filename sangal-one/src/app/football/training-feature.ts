@@ -5,11 +5,14 @@ import type {
   TrainingPerson,
 } from '../../content/schemas/football';
 import { goalObstacles } from '../../domain/football/goal-frame';
+import { Invitation } from '../../domain/football/invitation';
 import { PitchFrame } from '../../domain/football/pitch-frame';
 import type { Runner } from '../../domain/football/runner';
 import { Training, type TrainingEvent } from '../../domain/football/training';
 import { readingSeconds } from '../../domain/phone/phone-call';
 import { distanceBetween, type Point } from '../../shared/geometry';
+import { ChoiceQuestion } from '../../ui/choice/choice-question';
+import { ShootButton } from '../../ui/football/shoot-button';
 import type { StandIn } from '../phone/game-world';
 import type { FootballWorld } from './football-world';
 import { TrainingScene } from './training-scene';
@@ -31,6 +34,7 @@ export const trainingObstacles = (content: FootballContent): { x: number; z: num
 export class FootballTraining {
   readonly training: Training;
   readonly frame: PitchFrame;
+  readonly invitation = new Invitation();
   #content: FootballContent;
   #world: FootballWorld;
   #talk: TrainingTalk;
@@ -38,6 +42,8 @@ export class FootballTraining {
   #standIns: Record<TrainingPerson, StandIn> | null = null;
   #secondsSilent = 0;
   #playerKick = 1;
+  #question: ChoiceQuestion<'yes' | 'no'>;
+  #shootButton: ShootButton;
 
   constructor(content: FootballContent, world: FootballWorld) {
     this.#content = content;
@@ -45,6 +51,19 @@ export class FootballTraining {
     this.frame = frameOf(content);
     this.#talk = new TrainingTalk(content.lines);
     this.training = new Training(content, Math.random, (place) => this.#isBlocked(place));
+    const { label, yes, no } = content.question;
+    this.#question = new ChoiceQuestion({
+      label,
+      isLabelShown: true,
+      options: [
+        { id: 'yes', ...yes },
+        { id: 'no', ...no },
+      ],
+      onPick: (id) => {
+        this.#answer(id === 'yes');
+      },
+    });
+    this.#shootButton = new ShootButton(content.shoot, () => this.training.shoot());
   }
 
   get isActive(): boolean {
@@ -57,6 +76,7 @@ export class FootballTraining {
     const { origin } = this.frame;
     const isNear = distanceBetween(player, origin) < ACTIVE_DISTANCE && this.#world.isLoaded(origin);
     if (isNear !== this.isActive) this.#setActive(isNear);
+    this.#invite(isNear ? this.#distanceTo(player) : Infinity, player.isOnFoot);
     if (!isNear || seconds <= 0) return;
     const local = {
       ...this.frame.toLocal(player),
@@ -70,6 +90,40 @@ export class FootballTraining {
     this.#showPlayerKick(events, seconds);
     this.#scene?.update(this.training, this.#talk.speaker, player, seconds);
     this.#tellTraffic();
+    this.#shootButton.setReady(this.training.canShoot);
+  }
+
+  #distanceTo(player: Point): number {
+    const place = this.frame.toLocal(player);
+    return Math.min(
+      distanceBetween(place, { x: 0, z: 0 }),
+      distanceBetween(place, this.training.passer.place),
+    );
+  }
+
+  #invite(distance: number, isOnFoot: boolean): void {
+    const wasPlaying = this.training.isPlaying;
+    if (!this.invitation.update(distance, isOnFoot)) return;
+    this.#question.open = this.invitation.state === 'asked';
+    if (wasPlaying) this.#leave();
+  }
+
+  #answer(isPlaying: boolean): void {
+    this.invitation.answer(isPlaying);
+    this.#question.open = false;
+    if (!isPlaying) return;
+    const { player } = this.#content;
+    const direction = Math.atan2(-player.x, -player.z) + this.frame.facing;
+    this.#world.placePlayer(this.frame.toWorld(player), direction);
+    this.training.join();
+    this.#shootButton.setPlaying(true);
+    this.#world.mission.join();
+  }
+
+  #leave(): void {
+    this.training.leave();
+    this.#shootButton.setPlaying(false);
+    this.#world.mission.leave();
   }
 
   #setActive(isActive: boolean): void {
@@ -101,6 +155,12 @@ export class FootballTraining {
   }
 
   #comment(events: readonly TrainingEvent[], player: Point): void {
+    if (events.includes('passReceived')) this.#world.mission.countTry();
+    const completion = events.includes('goal') ? this.#world.mission.countHit() : null;
+    if (completion) {
+      this.#speak({ by: 'passer', text: completion });
+      return;
+    }
     const isListening =
       distanceBetween(this.frame.toLocal(player), this.training.passer.place) < TALK_DISTANCE;
     if (!isListening) return;
@@ -112,7 +172,11 @@ export class FootballTraining {
 
   #say(occasion: TrainingOccasion): void {
     const line: TrainingLine | null = this.#talk.choose(occasion, readingSeconds);
-    if (!line || !this.#scene) return;
+    if (line) this.#speak(line);
+  }
+
+  #speak(line: TrainingLine): void {
+    if (!this.#scene) return;
     this.#secondsSilent = 0;
     const runner = this.training[line.by];
     this.#world.say(this.#scene.figures[line.by], line.text, readingSeconds(line.text), () => {

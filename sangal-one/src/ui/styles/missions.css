@@ -1,0 +1,89 @@
+/* One sentence of the running mission: the way to go, or the score */
+#mission {
+  position: fixed;
+  top: calc(5vh + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  max-width: min(360px, 44vw);
+  padding: 10px 18px;
+  text-align: center;
+  font: 600 15px/1.3 Arial;
+  background: #102022e0;
+  border: 1px solid #ffffff30;
+  border-radius: 18px;
+  z-index: 4;
+  pointer-events: none;
+}
+#mission[hidden],
+#mission .way[hidden] {
+  display: none;
+}
+#mission .way {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #cafa76;
+}
+#mission .arrow {
+  display: grid;
+}
+
+/* The one button of the training */
+#shoot {
+  position: fixed;
+  left: 50%;
+  bottom: calc(11vh + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 20px 40px;
+  font: 800 22px Arial;
+  color: #102022;
+  background: #cafa76;
+  border: 3px solid #102022;
+  border-radius: 40px;
+  box-shadow: 0 6px 24px #0008;
+  z-index: 6;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#shoot[hidden] {
+  display: none;
+}
+#shoot kbd {
+  order: 1;
+  padding: 3px 22px;
+  font: 700 12px Arial;
+  color: #fff;
+  background: #102022;
+  border-radius: 6px;
+}
+html.touch #shoot {
+  left: calc(16px + env(safe-area-inset-left));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: none;
+  width: 132px;
+  height: 132px;
+  padding: 0;
+  place-content: center;
+  font-size: 19px;
+  border-radius: 50%;
+}
+html.touch #shoot kbd,
+html.touch.training #tc .btns {
+  display: none;
+}
+@media (orientation: portrait) {
+  html.touch #shoot {
+    bottom: calc(46px + env(safe-area-inset-bottom));
+  }
+}
+#big:not([hidden]) ~ :is(#shoot, #mission) {
+  display: none;
+}

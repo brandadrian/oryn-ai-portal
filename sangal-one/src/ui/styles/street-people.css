@@ -62,3 +62,8 @@ html.touch .questionButtons kbd {
     font-size: 13px;
   }
 }
+.questionButtons strong {
+  align-self: center;
+  font: 700 17px Arial;
+  text-shadow: 0 1px 4px #000c;
+}

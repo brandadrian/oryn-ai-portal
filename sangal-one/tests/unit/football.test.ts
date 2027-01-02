@@ -103,17 +103,25 @@ describe('aiming', () => {
     expect(target.x).toBeCloseTo(-2);
   });
 
-  it('still finds the goal when the player looks away', () => {
+  it.each([-4.5, -3.6, 0, 2, 4.5])('never goes far beside the goal when the player looks at %f', (across) => {
     const random = repeatable();
-    for (let i = 0; i < 50; i++) {
-      const target = aimShot({ ...from, direction: 0, pace: 0 }, from, random);
-      expect(Math.abs(target.x)).toBeLessThan(GOAL.halfWidth);
+    const direction = Math.atan2(across - from.x, -from.z);
+    for (let i = 0; i < 200; i++) {
+      const { x, y } = aimShot({ ...from, direction, pace: 0 }, from, random);
+      expect(Math.abs(x)).toBeLessThan(GOAL.halfWidth + 0.1);
+      expect(y).toBeLessThan(GOAL.height);
     }
+  });
+
+  it('goes into the field when the player looks there', () => {
+    const target = aimShot({ ...from, direction: 0, pace: 0 }, from, repeatable());
+    expect(target.z).toBeGreaterThan(from.z + 10);
   });
 });
 
+const standing = { x: 3, z: 12, direction: Math.PI, pace: 0 };
+
 describe('the training', () => {
-  const standing = { x: 3, z: 12, direction: Math.PI, pace: 0 };
   function practise(seconds: number, player: typeof standing | null, seed = 7) {
     const training = new Training(content, repeatable(seed));
     const events: TrainingEvent[] = [];
@@ -133,38 +141,68 @@ describe('the training', () => {
     expect(training.tally.shot).toBe(0);
   });
 
-  it('greets, passes and lets the player shoot', () => {
-    const { events } = practise(20, standing);
-    expect(events.slice(0, 4)).toEqual(['greeting', 'passToPlayer', 'passReceived', 'shot']);
+  it('only practises alone as long as the player has not joined', () => {
+    const { events } = practise(60, standing);
+    expect(events).toEqual(['greeting']);
   });
+});
 
-  it('sees goals as well as saves and never gets stuck', () => {
-    const { tally } = practise(900, standing).training;
-    expect(tally.shot).toBeGreaterThan(50);
-    expect(tally.goal / tally.shot).toBeGreaterThan(0.2);
-    expect(tally.save / tally.shot).toBeGreaterThan(0.2);
-    expect(tally.goal + tally.save + tally.miss).toBeGreaterThanOrEqual(tally.shot - 1);
-    expect(tally.greeting).toBe(1);
-  });
-
-  it('kicks at once and harder when the player runs into the ball', () => {
-    const training = new Training(content, repeatable());
-    for (let time = 0; time < 20 && training.step !== 'toPlayer'; time += FRAME) {
-      training.update(FRAME, standing);
+describe('playing along', () => {
+  /** Plays on and shoots as soon as it is possible. */
+  function play(training: Training, shots: number, player = standing): void {
+    training.join();
+    for (let time = 0; time < shots * 60 && training.tally.shot < shots; time += FRAME) {
+      training.update(FRAME, player);
+      training.shoot();
     }
-    const { x, z } = training.ball.place;
-    const events = training.update(FRAME, { x, z: z + 0.3, direction: Math.PI, pace: 7 });
-    expect(events).toEqual(['passReceived', 'shot']);
-    expect(training.ball.speed).toBeGreaterThan(19);
+    for (let time = 0; time < 5; time += FRAME) training.update(FRAME, player);
+  }
+
+  it('passes within five seconds, and the ball waits for the button', () => {
+    const training = new Training(content, repeatable());
+    for (let time = 0; time < 7.3; time += FRAME) training.update(FRAME, standing);
+    training.join();
+    expect(training.shoot()).toBe(false);
+    for (let time = 0; time < 5; time += FRAME) training.update(FRAME, standing);
+    expect(training.tally.passToPlayer).toBe(1);
+    for (let time = 0; time < 120; time += FRAME) training.update(FRAME, standing);
+    expect(training.step).toBe('atPlayer');
+    expect(training.canShoot).toBe(true);
+    expect(training.tally.shot).toBe(0);
+    expect(training.shoot()).toBe(true);
+    expect(training.canShoot).toBe(false);
+  });
+
+  it('is never shot by running into it', () => {
+    const training = new Training(content, repeatable());
+    training.join();
+    const running = { ...standing, pace: 7 };
+    for (let time = 0; time < 60; time += FRAME) training.update(FRAME, running);
+    expect(training.tally.shot).toBe(0);
+  });
+
+  it('lets about every second shot in for a player who only presses the button', () => {
+    const atStart = { ...content.player, direction: 0, pace: 0 };
+    atStart.direction = Math.atan2(-atStart.x, -atStart.z);
+    const training = new Training(content, repeatable());
+    play(training, 1000, atStart);
+    const { tally } = training;
+    expect(tally.shot).toBe(1000);
+    expect(tally.goal + tally.save + tally.miss).toBe(1000);
+    expect(tally.goal / tally.shot).toBeGreaterThan(0.45);
+    expect(tally.goal / tally.shot).toBeLessThan(0.65);
   });
 
   it('takes the ball back when the player leaves it', () => {
     const training = new Training(content, repeatable());
+    training.join();
     const isPassed = () => training.step === 'toPlayer';
     for (let time = 0; time < 20 && !isPassed(); time += FRAME) training.update(FRAME, standing);
     expect(isPassed()).toBe(true);
-    for (let time = 0; time < 30; time += FRAME) training.update(FRAME, null);
+    training.leave();
+    for (let time = 0; time < 60; time += FRAME) training.update(FRAME, standing);
     expect(training.tally.passReceived).toBe(0);
+    expect(training.tally.passToPlayer).toBe(1);
     expect(['atPasser', 'toKeeper', 'atKeeper', 'toPasser']).toContain(training.step);
   });
 });

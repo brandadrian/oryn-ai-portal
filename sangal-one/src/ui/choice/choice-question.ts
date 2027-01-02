@@ -9,6 +9,8 @@ export interface ChoiceOption<Id extends string> {
 
 export interface ChoiceSettings<Id extends string> {
   label: string;
+  /** Writes the question above the answers, for a question that nobody speaks. */
+  isLabelShown?: boolean;
   options: readonly ChoiceOption<Id>[];
   onPick: (id: Id) => void;
 }
@@ -23,6 +25,7 @@ export class ChoiceQuestion<Id extends string> {
     this.#box = element('div', { className: 'questionButtons', hidden: true });
     this.#box.setAttribute('role', 'group');
     this.#box.setAttribute('aria-label', settings.label);
+    if (settings.isLabelShown) this.#box.append(element('strong', { textContent: settings.label }));
     this.#box.append(...settings.options.map((option) => this.#createButton(option)));
     document.body.append(this.#box);
     // While the question is open its keys belong to it alone

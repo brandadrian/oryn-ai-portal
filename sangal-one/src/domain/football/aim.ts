@@ -9,18 +9,26 @@ export interface FootballPlayer extends Point {
   pace: number;
 }
 
-const WIDEST_AIM = GOAL.halfWidth + 1.4;
+/** The ball still touches the post there. */
+const WIDEST_AIM = GOAL.halfWidth + 0.04;
+/** Who looks this far beside the goal still means the goal. */
+const GENEROUS_M = 1.2;
+const SPREAD_M = 3.4;
+const FREE_SHOT_M = 14;
 const STANDING_SHOT = 14;
 const SPEED_PER_PACE = 0.9;
 const FASTEST_PACE = 7;
 
-/** Aims where the player looks. Who looks elsewhere still shoots at the goal, somewhere. */
+/** The shot goes where the player looks. Who looks at the goal hits the goal, the post or the goalkeeper. */
 export function aimShot(player: FootballPlayer, from: Point, random: () => number): Place3 {
   const forwards = -Math.cos(player.direction);
-  const across = from.x + (Math.sin(player.direction) * from.z) / Math.max(0.01, forwards);
-  const spread = (random() - 0.5) * 1.2;
-  const isLookingAtGoal = forwards > 0.2 && Math.abs(across) < WIDEST_AIM + 1;
-  const x = isLookingAtGoal ? across + spread : (random() - 0.5) * 2 * (GOAL.halfWidth - 0.4);
+  const sideways = Math.sin(player.direction);
+  const across = player.x + (sideways * player.z) / Math.max(0.01, forwards);
+  const isLookingAtGoal = forwards > 0.2 && Math.abs(across) < GOAL.halfWidth + GENEROUS_M;
+  if (!isLookingAtGoal) {
+    return { x: from.x + sideways * FREE_SHOT_M, y: 0.2 + random(), z: from.z - forwards * FREE_SHOT_M };
+  }
+  const x = across + (random() - 0.5) * SPREAD_M;
   return { x: Math.max(-WIDEST_AIM, Math.min(WIDEST_AIM, x)), y: 0.15 + random() * 1.95, z: 0 };
 }
 

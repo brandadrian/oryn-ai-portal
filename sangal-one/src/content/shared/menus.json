@@ -13,9 +13,12 @@
   },
   "settings": {
     "title": "Einstellungen",
-    "description": "Einstellungen: Bildqualität und Lautstärke",
+    "description": "Einstellungen: Bildqualität, Bilder pro Sekunde und Lautstärke",
     "qualityTitle": "Bildqualität",
     "qualityNote": "Gut zeigt alle Details in voller Auflösung. Mittel und Niedrig laufen flüssiger. Das Spiel lädt kurz neu, du bleibst am gleichen Ort.",
+    "frameRateTitle": "Bilder pro Sekunde",
+    "frameRateNote": "Auf einem Bildschirm mit 60 Hz laufen 40 und 50 nicht ganz gleichmässig.",
+    "frameRateShow": "Anzeige im Spiel",
     "volumeTitle": "Lautstärke",
     "volumes": { "all": "Gesamt", "sfx": "Stadt und Fahrzeuge", "radio": "Radio" },
     "mute": "Ton ausschalten",

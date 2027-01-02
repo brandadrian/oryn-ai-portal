@@ -5,8 +5,8 @@ import { loadCity } from './app/parts/core/loaded-data';
 import { Progress } from './domain/loading/progress';
 import { LoadingScreen } from './ui/loading/loading-screen';
 
-/** Steps of the start besides the files of the city: the code of the year and building the city */
-const OTHER_STEPS = 2;
+/** Steps of the start besides the files of the city: the code of the year, building the city and its first picture */
+const OTHER_STEPS = 3;
 
 /** The loading screen stands in index.html and is already visible */
 const screen = new LoadingScreen();

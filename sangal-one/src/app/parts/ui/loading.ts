@@ -3,6 +3,8 @@ import { LoadingScreen } from '../../../ui/loading/loading-screen';
 import { isLoaded } from '../../../domain/city/tile';
 import type { DistrictMap } from '../../../domain/city/district-map';
 import type { Point } from '../../../shared/geometry';
+import { pendingPictures } from '../../../world/rendering/picture-loader';
+import { firstPicture } from '../../loading/first-picture';
 import { LoadingGate } from '../../loading/loading-gate';
 import { content } from '../core/loaded-data';
 import { game } from '../core/state';
@@ -26,11 +28,20 @@ export function coverStart(name?: string): void {
   });
 }
 
-/** Everything is set up. Without a start screen the player waits here for the surroundings. */
+/** Everything is set up. The screen stays until the city is visible, then the start screen takes over. */
 export function finishStart(): void {
-  if (parts.citymap.travelTarget) return;
-  if (parts.start.starting) gate.open();
-  else coverStart();
+  void firstPicture({
+    drawn: () => parts.renderer.R.info.render.frame,
+    pendingPictures,
+    nextFrame: () => new Promise((resolve) => requestAnimationFrame(resolve)),
+    now: () => performance.now(),
+  }).then(() => {
+    // A jump from the address is still under way: its arrival opens the screen
+    if (parts.citymap.travelTarget) return;
+    if (parts.start.starting) gate.open();
+    // Without a start screen the player waits here for the surroundings
+    else coverStart();
+  });
 }
 
 export function setup(): void {

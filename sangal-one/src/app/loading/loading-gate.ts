@@ -78,6 +78,11 @@ export class LoadingGate {
   jumpBegins({ target, reach }: Jump): void {
     const { world, screen } = this.#parts;
     const turn = this.#newTurn();
+    // Already open, at the first load or after a failure: it stays as it is, the bar must not go back
+    if (screen.isOpen) {
+      screen.offer([]);
+      return;
+    }
     const keys = world.keysAround(target, reach);
     const progress = new Progress();
     const look = () => {

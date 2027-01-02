@@ -20,6 +20,27 @@ test('the loading screen is there before the code of the game', async ({ page })
   await expect(page.locator('#loading-saying')).not.toBeEmpty();
 });
 
+test('nothing of the game is uncovered before the first picture of the city', async ({ page }) => {
+  await page.addInitScript(() => {
+    const seen = window as unknown as {
+      framesAtOpening?: number;
+      R?: { info: { render: { frame: number } } };
+    };
+    new MutationObserver((_changes, observer) => {
+      if (!document.getElementById('loading')?.hidden) return;
+      seen.framesAtOpening = seen.R?.info.render.frame ?? 0;
+      observer.disconnect();
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  });
+  await page.goto('', { waitUntil: 'commit' });
+  await expect(screen(page)).toBeVisible();
+  await expect(screen(page)).toBeHidden({ timeout: 60_000 });
+  const frames = await page.evaluate(
+    () => (window as unknown as { framesAtOpening?: number }).framesAtOpening,
+  );
+  expect(frames).toBeGreaterThan(0);
+});
+
 test('a failed file offers to try again', async ({ page }) => {
   await page.route('**/city.json', (route) => route.abort());
   await page.goto('');

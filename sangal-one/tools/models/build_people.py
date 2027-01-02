@@ -1,0 +1,538 @@
+"""Builds the near figures of 2027 (FR-089): shape as .glb with a skeleton, one picture per look.
+
+Base body, shape changes, skeleton and weights: MakeHuman / MPFB, CC0 (see docs/assets/sources/QUELLEN.md).
+Clothes, hair and pictures are made by this script.
+
+    pip install bpy==5.3.1 numpy pillow            (Python 3.13)
+    git clone https://github.com/makehumancommunity/mpfb2
+    python build_people.py mpfb2/src/mpfb/data public/assets/models/2027/people
+"""
+
+import gzip
+import json
+import math
+import sys
+from pathlib import Path
+
+import bpy
+import numpy as np
+from PIL import Image
+
+DATA, OUT = Path(sys.argv[-2]), Path(sys.argv[-1])
+TRIANGLES = 11500
+PICTURE_PX = 1024
+METRES_PER_UNIT = 0.1
+ARM_FROM_VERTICAL = math.radians(9)
+KEPT_BONES = [
+    'pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head',
+    'clavicle_l', 'upperarm_l', 'lowerarm_l', 'hand_l',
+    'clavicle_r', 'upperarm_r', 'lowerarm_r', 'hand_r',
+    'thigh_l', 'calf_l', 'foot_l',
+    'thigh_r', 'calf_r', 'foot_r',
+]
+PARENTS = {
+    'pelvis': None, 'spine_01': 'pelvis', 'spine_02': 'spine_01', 'spine_03': 'spine_02',
+    'neck_01': 'spine_03', 'head': 'neck_01',
+    **{f'{bone}_{s}': f'{parent}_{s}' if parent != 'spine_03' else parent
+       for s in 'lr' for bone, parent in [('clavicle', 'spine_03'), ('upperarm', 'clavicle'),
+                                          ('lowerarm', 'upperarm'), ('hand', 'lowerarm')]},
+    **{f'{bone}_{s}': f'{parent}_{s}' if parent != 'pelvis' else parent
+       for s in 'lr' for bone, parent in [('thigh', 'pelvis'), ('calf', 'thigh'), ('foot', 'calf')]},
+}
+
+SKIN, SHIRT, TROUSERS, SHOES, HAIR, EYES = range(6)
+# How far clothes and hair stand out from the body, in metres
+OFFSETS = {SKIN: 0.0, SHIRT: 0.011, TROUSERS: 0.009, SHOES: 0.011, HAIR: 0.014, EYES: 0.0}
+SMOOTHING = {SHIRT: 14, TROUSERS: 10, SHOES: 25}
+
+FIGURES = {
+    # hair: 'short' cap, 'bob' down to the chin, 'long' down to the shoulders
+    'man': {'gender': 'male', 'age': 'young', 'hair': 'short', 'sleeves': 'long'},
+    'man-older': {'gender': 'male', 'age': 'old', 'hair': 'short', 'sleeves': 'long'},
+    'woman': {'gender': 'female', 'age': 'young', 'hair': 'long', 'sleeves': 'short'},
+    'woman-bob': {'gender': 'female', 'age': 'young', 'hair': 'bob', 'sleeves': 'long'},
+}
+
+# One picture per look. A new look is a new line here (or a painted picture) and an entry in models.json
+LOOKS = {
+    'man': {
+        'navy': dict(skin='#c99478', hair='#3a2a1f', shirt='#2c3e55', trousers='#4b5566', shoes='#2b2724'),
+        'olive': dict(skin='#9a6a4f', hair='#1d1713', shirt='#6d6f4c', trousers='#2f2e31', shoes='#5a4636'),
+    },
+    'man-older': {
+        'grey': dict(skin='#c7927a', hair='#a9a6a0', shirt='#6a6b6e', trousers='#3b3f47', shoes='#332b26'),
+        'brown': dict(skin='#b98468', hair='#8d877e', shirt='#6b5544', trousers='#8a7c66', shoes='#3d3128'),
+    },
+    'woman': {
+        'red': dict(skin='#d4a287', hair='#5b3a24', shirt='#8f3f35', trousers='#33405a', shoes='#d8d3ca'),
+        'cream': dict(skin='#a8745a', hair='#241a15', shirt='#d6ccb6', trousers='#5d5a52', shoes='#3a3130'),
+    },
+    'woman-bob': {
+        'green': dict(skin='#cf9c81', hair='#a5814f', shirt='#3f6b5b', trousers='#2d2c30', shoes='#4a3a30'),
+        'blue': dict(skin='#ba8466', hair='#2d211a', shirt='#5b7f9c', trousers='#b3a58a', shoes='#ece8df'),
+    },
+}
+
+
+def read_obj():
+    positions, uvs, groups = [], [], {}
+    group = None
+    for line in (DATA / '3dobjs/base.obj').read_text().splitlines():
+        kind, *rest = line.split() or ['']
+        if kind == 'v':
+            positions.append([float(v) for v in rest])
+        elif kind == 'vt':
+            uvs.append([float(v) for v in rest])
+        elif kind == 'g':
+            group = rest[0]
+        elif kind == 'f':
+            corners = [corner.split('/') for corner in rest]
+            groups.setdefault(group, []).append(
+                ([int(c[0]) - 1 for c in corners], [int(c[1]) - 1 for c in corners]))
+    return np.array(positions), np.array(uvs), groups
+
+
+def apply_target(positions, name, strength=1.0):
+    path = DATA / 'targets/macrodetails' / f'{name}.target.gz'
+    for line in gzip.open(path, 'rt'):
+        if line.startswith('#') or not line.strip():
+            continue
+        index, *delta = line.split()
+        positions[int(index)] += strength * np.array([float(v) for v in delta])
+
+
+def morph(base, gender, age):
+    positions = base.copy()
+    apply_target(positions, f'caucasian-{gender}-{age}')
+    apply_target(positions, f'universal-{gender}-{age}-averagemuscle-averageweight')
+    # MakeHuman: decimetres with y up and z to the front. Blender: metres with z up, front is -y
+    return np.stack([positions[:, 0], -positions[:, 2], positions[:, 1]], axis=1) * METRES_PER_UNIT
+
+
+def read_skeleton(positions, groups):
+    bones = json.loads((DATA / 'rigs/standard/rig.game_engine.json').read_text())
+    bones = bones.get('bones', bones)
+
+    def joint(point):
+        if point.get('strategy') == 'CUBE':
+            used = sorted({v for face, _ in groups[point['cube_name']] for v in face})
+            return positions[used].mean(axis=0)
+        return np.array(point['default_position'])
+
+    return {name: (joint(bones[name]['head']), joint(bones[name]['tail'])) for name in KEPT_BONES}
+
+
+def kept_bone(name):
+    """Fingers move with the hand and toes with the foot."""
+    if name in KEPT_BONES:
+        return name
+    side = name[-1]
+    if name.startswith(('index', 'middle', 'ring', 'pinky', 'thumb')):
+        return f'hand_{side}'
+    return f'foot_{side}' if name.startswith('ball') else 'pelvis'
+
+
+def read_weights(count):
+    data = json.loads((DATA / 'rigs/standard/weights.game_engine.json').read_text())
+    weights = np.zeros((count, len(KEPT_BONES)))
+    for bone, pairs in data['weights'].items():
+        column = KEPT_BONES.index(kept_bone(bone))
+        for vertex, weight in pairs:
+            weights[vertex, column] += weight
+    total = weights.sum(axis=1, keepdims=True)
+    return weights / np.where(total == 0, 1, total)
+
+
+def rotation_between(a, b):
+    a, b = a / np.linalg.norm(a), b / np.linalg.norm(b)
+    axis, cos = np.cross(a, b), float(a @ b)
+    skew = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+    return np.eye(3) + skew + skew @ skew / (1 + cos)
+
+
+def lower_arms(positions, weights, skeleton):
+    """The base body stands with spread arms; the figures of the game let them hang."""
+    result = positions.copy()
+    for side, sign in [('l', 1), ('r', -1)]:
+        shoulder = skeleton[f'upperarm_{side}'][0].copy()
+        wrist = skeleton[f'hand_{side}'][0]
+        hanging = np.array([sign * math.sin(ARM_FROM_VERTICAL), 0, -math.cos(ARM_FROM_VERTICAL)])
+        turn = rotation_between(wrist - shoulder, hanging)
+        arm = [KEPT_BONES.index(f'{bone}_{side}') for bone in ('upperarm', 'lowerarm', 'hand')]
+        share = weights[:, arm].sum(axis=1, keepdims=True)
+        result += share * ((positions - shoulder) @ turn.T + shoulder - positions)
+        for bone in ('upperarm', 'lowerarm', 'hand'):
+            name = f'{bone}_{side}'
+            skeleton[name] = tuple(turn @ (point - shoulder) + shoulder for point in skeleton[name])
+    return result
+
+
+def zone_of_face(centre, bone, figure, skeleton):
+    """Which piece of clothing covers a face of the body."""
+    x, y, z = centre
+    neck = skeleton['neck_01'][0]
+    waist = skeleton['spine_01'][0][2] + 0.03
+    ankle = skeleton['foot_l'][0][2]
+    if bone == 'head':
+        head_low, head_top = skeleton['head'][0], skeleton['head'][1]
+        height = head_top[2] - head_low[2]
+        # The hairline climbs from the neck at the back to the forehead in front
+        front = np.clip((head_low[1] + 0.035 - y) / 0.11, 0, 1)
+        hairline = head_low[2] + height * (0.02 + 0.76 * front ** 0.8)
+        if abs(x) > 0.062 and y > head_low[1] - 0.045:
+            hairline = min(hairline, head_low[2] + height * 0.52)
+        return HAIR if z > hairline else SKIN
+    if bone.startswith(('foot', 'calf')) and z < ankle + 0.035:
+        return SHOES
+    if bone.startswith(('thigh', 'calf')):
+        return TROUSERS
+    if bone.startswith('hand'):
+        return SKIN
+    if bone.startswith('lowerarm'):
+        wrist = skeleton['hand_' + bone[-1]][0][2]
+        return SHIRT if figure['sleeves'] == 'long' and z > wrist + 0.015 else SKIN
+    if bone.startswith('upperarm'):
+        elbow, shoulder = skeleton['lowerarm_' + bone[-1]][0][2], skeleton['upperarm_' + bone[-1]][0][2]
+        return SHIRT if figure['sleeves'] == 'long' or z > (elbow + shoulder) / 2 else SKIN
+    if bone == 'neck_01' or z > neck[2] + 0.01:
+        return SKIN
+    return TROUSERS if z < waist else SHIRT
+
+
+def vertex_normals(positions, faces):
+    normals = np.zeros_like(positions)
+    for face in faces:
+        a, b, c = positions[face[0]], positions[face[1]], positions[face[2]]
+        d = positions[face[-1]]
+        normal = np.cross(c - a, d - b)
+        for vertex in face:
+            normals[vertex] += normal
+    length = np.linalg.norm(normals, axis=1, keepdims=True)
+    return normals / np.where(length == 0, 1, length)
+
+
+def dress(positions, faces, zones):
+    """Clothes are the body itself: smoothed, so that no detail shows through, and pushed outwards."""
+    result = positions.copy()
+    zone_of_vertex = {}
+    neighbours = {}
+    for face, zone in zip(faces, zones):
+        for i, vertex in enumerate(face):
+            zone_of_vertex.setdefault(vertex, set()).add(zone)
+            neighbours.setdefault(vertex, set()).update({face[i - 1], face[(i + 1) % len(face)]})
+    for zone, rounds in SMOOTHING.items():
+        inner = [v for v, used in zone_of_vertex.items() if used == {zone}]
+        around = [list(neighbours[v]) for v in inner]
+        for _ in range(rounds):
+            moved = [result[near].mean(axis=0) for near in around]
+            for vertex, place in zip(inner, moved):
+                result[vertex] = 0.4 * result[vertex] + 0.6 * place
+    normals = vertex_normals(result, faces)
+    for vertex, used in zone_of_vertex.items():
+        offset = max(OFFSETS[zone] for zone in used)
+        result[vertex] += normals[vertex] * offset
+    return result
+
+
+def hair_fall(skeleton, length):
+    """Hair below the cap: a curved sheet around the back and the sides of the head."""
+    head_low, head_top = skeleton['head'][0], skeleton['head'][1]
+    middle = np.array([0, head_low[1] + 0.005, head_low[2] + (head_top[2] - head_low[2]) * 0.62])
+    bottom = head_low[2] - (0.17 if length == 'long' else 0.0)
+    columns, rows = 20, 7
+    points, uvs = [], []
+    for row in range(rows):
+        t = row / (rows - 1)
+        z = middle[2] + (bottom - middle[2]) * t
+        width = 0.093 + 0.018 * math.sin(math.pi * min(1, t * 1.3)) + (0.02 * t if length == 'long' else -0.012 * t * t)
+        depth = 0.108 + (0.012 * t if length == 'long' else -0.01 * t)
+        for column in range(columns):
+            # From the left temple around the back to the right one
+            angle = math.radians(-12 + 204 * column / (columns - 1))
+            points.append([width * math.cos(angle), middle[1] + depth * math.sin(angle), z])
+            uvs.append([column / (columns - 1), 1 - t])
+    faces = []
+    for row in range(rows - 1):
+        for column in range(columns - 1):
+            i = row * columns + column
+            faces.append([i, i + columns, i + columns + 1, i + 1])
+    return np.array(points), np.array(uvs), faces
+
+
+def free_square(uvs, faces_uv, size=0.125):
+    """A part of the picture that no face uses, for the hair sheet."""
+    used = np.zeros((64, 64), bool)
+    for face in faces_uv:
+        corners = uvs[face]
+        low = np.clip((corners.min(axis=0) * 64).astype(int) - 1, 0, 63)
+        high = np.clip((corners.max(axis=0) * 64).astype(int) + 1, 0, 63)
+        used[low[1]:high[1] + 1, low[0]:high[0] + 1] = True
+    cells = int(size * 64)
+    for row in range(64 - cells):
+        for column in range(64 - cells):
+            if not used[row:row + cells, column:column + cells].any():
+                return np.array([column, row]) / 64
+    raise RuntimeError('no free place in the picture')
+
+
+def assemble(figure):
+    base, uvs, groups = read_obj()
+    positions = morph(base, figure['gender'], figure['age'])
+    body = groups['body']
+    eyes = groups['helper-l-eye'] + groups['helper-r-eye']
+    ground = positions[sorted({v for face, _ in body for v in face}), 2].min()
+    positions[:, 2] -= ground
+    skeleton = read_skeleton(positions, groups)
+    weights = read_weights(len(positions))
+    for side in 'lr':  # the eyes belong to the helpers and have no weights of their own
+        used = sorted({v for face, _ in groups[f'helper-{side}-eye'] for v in face})
+        weights[used] = 0
+        weights[used, KEPT_BONES.index('head')] = 1
+    positions = lower_arms(positions, weights, skeleton)
+
+    faces = [face for face, _ in body]
+    faces_uv = [face_uv for _, face_uv in body]
+    zones = []
+    for face in faces:
+        bone = KEPT_BONES[int(weights[face].sum(axis=0).argmax())]
+        zones.append(zone_of_face(positions[face].mean(axis=0), bone, figure, skeleton))
+    positions = dress(positions, faces, zones)
+    for face, face_uv in eyes:
+        faces.append(face)
+        faces_uv.append(face_uv)
+        zones.append(EYES)
+
+    if figure['hair'] != 'short':
+        points, sheet_uvs, sheet = hair_fall(skeleton, figure['hair'])
+        corner = free_square(uvs, faces_uv)
+        first_vertex, first_uv = len(positions), len(uvs)
+        positions = np.vstack([positions, points])
+        uvs = np.vstack([uvs, corner + sheet_uvs * 0.11 + 0.005])
+        head = np.zeros((len(points), len(KEPT_BONES)))
+        falls = np.clip((skeleton['head'][0][2] + 0.02 - points[:, 2]) / 0.19, 0, 1) * 0.6
+        head[:, KEPT_BONES.index('head')] = 1 - falls
+        head[:, KEPT_BONES.index('spine_03')] = falls
+        weights = np.vstack([weights, head])
+        for face in sheet:
+            faces.append([first_vertex + v for v in face])
+            faces_uv.append([first_uv + v for v in face])
+            zones.append(HAIR)
+    return positions, uvs, weights, skeleton, faces, faces_uv, zones
+
+
+# ---------------------------------------------------------------------------------------------------- picture
+
+def colour(hex_text):
+    return np.array([int(hex_text[i:i + 2], 16) for i in (1, 3, 5)], float)
+
+
+def noise(points, scale):
+    """Smooth value noise in space, -1 to 1."""
+    p = points * scale
+    base = np.floor(p).astype(np.int64)
+    t = p - base
+    t = t * t * (3 - 2 * t)
+
+    def value(offset):
+        q = base + offset
+        h = (q[:, 0] * 73856093) ^ (q[:, 1] * 19349663) ^ (q[:, 2] * 83492791)
+        return ((h * 2654435761) % 2003) / 1001.0 - 1
+
+    result = np.zeros(len(points))
+    for corner in range(8):
+        offset = np.array([corner & 1, corner >> 1 & 1, corner >> 2 & 1])
+        weight = np.prod(np.where(offset, t, 1 - t), axis=1)
+        result += weight * value(offset)
+    return result
+
+
+def paint_pixels(points, normals, zones, look, skeleton, eye_centres):
+    """Colour of every pixel from its place on the body: material, folds, seams, face and soft shading."""
+    x, y, z = points[:, 0], points[:, 1], points[:, 2]
+    rgb = np.zeros((len(points), 3))
+    for zone, name in [(SKIN, 'skin'), (SHIRT, 'shirt'), (TROUSERS, 'trousers'), (SHOES, 'shoes'), (HAIR, 'hair')]:
+        rgb[zones == zone] = colour(look[name])
+    rgb[zones == EYES] = colour('#dcd6d0')
+    shade = np.ones(len(points))
+    cloth = (zones == SHIRT) | (zones == TROUSERS)
+
+    # Folds gather where cloth bends: elbows, armpits, waist, hips, knees and above the shoes
+    def folds(joint, reach, strength, spacing):
+        distance = np.linalg.norm(points - joint, axis=1)
+        near = np.clip(1 - distance / reach, 0, 1)
+        wave = np.sin((z + 0.55 * np.abs(x - joint[0]) + 0.012 * noise(points, 30)) * 2 * math.pi / spacing)
+        return near * strength * np.sign(wave) * np.abs(wave) ** 1.6
+
+    for side in 'lr':
+        shade += cloth * folds(skeleton[f'lowerarm_{side}'][0], 0.13, 0.2, 0.045)
+        shade += cloth * folds(skeleton[f'upperarm_{side}'][0] + [0, 0, -0.08], 0.14, 0.13, 0.055)
+        shade += cloth * folds(skeleton[f'calf_{side}'][0], 0.16, 0.2, 0.055)
+        shade += cloth * folds(skeleton[f'thigh_{side}'][0] + [0, -0.07, -0.03], 0.15, 0.17, 0.05)
+        shade += cloth * folds(skeleton[f'foot_{side}'][0] + [0, 0, 0.09], 0.13, 0.22, 0.04)
+    shade += (zones == SHIRT) * folds(skeleton['spine_01'][0] + [0, 0, 0.07], 0.24, 0.1, 0.06)
+    shade += cloth * (0.07 * noise(points, 38) + 0.04 * noise(points, 190))
+
+    waist = skeleton['spine_01'][0][2] + 0.03
+    belt = cloth & (np.abs(z - waist) < 0.017)
+    rgb[belt] = colour('#25211f')
+    neck = skeleton['neck_01'][0]
+    collar = (zones == SHIRT) & (np.linalg.norm(points - neck, axis=1) < 0.092) & (z > neck[2] - 0.045)
+    shade[collar] *= 0.72
+    hem = (zones == SHIRT) & (z < waist + 0.045) & (z > waist + 0.034)
+    shade[hem] *= 0.8
+    # Trousers: seam in the middle and between the legs
+    seam = (zones == TROUSERS) & (np.abs(x) < 0.004) & (y < 0) & (z > waist - 0.2)
+    shade[seam] *= 0.7
+    sole = (zones == SHOES) & (z < 0.028)
+    rgb[sole] = colour('#b9b3a8')
+
+    hair = zones == HAIR
+    shade[hair] += 0.22 * noise(points[hair] * [4, 4, 0.5], 60) + 0.1 * noise(points[hair], 25)
+    skin = zones == SKIN
+    shade[skin] += 0.03 * noise(points[skin], 90) + 0.02 * noise(points[skin], 420)
+
+    # Face
+    left, right = eye_centres
+    eye_z, front = left[2], left[1]
+    face = skin & (y < front + 0.03) & (z > eye_z - 0.13)
+    for eye in (left, right):
+        iris = (zones == EYES) & (np.hypot(x - eye[0], z - eye[2]) < 0.0062)
+        rgb[iris] = colour('#4a3526')
+        rgb[(zones == EYES) & (np.hypot(x - eye[0], z - eye[2]) < 0.0027)] = colour('#15100d')
+        lid = face & (np.abs(x - eye[0]) < 0.019) & (z > eye[2] + 0.004) & (z < eye[2] + 0.011)
+        shade[lid] *= 0.72
+        arch = eye[2] + 0.021 - 7 * (x - eye[0]) ** 2
+        brow = face & (np.abs(x - eye[0]) < 0.027) & (np.abs(z - arch) < 0.0042)
+        rgb[brow] = 0.55 * colour(look['hair']) + 0.45 * rgb[brow]
+    mouth_z = eye_z - 0.068
+    lips = face & ((x / 0.026) ** 2 + ((z - mouth_z) / 0.0085) ** 2 < 1)
+    rgb[lips] = 0.6 * rgb[lips] + 0.4 * colour('#9c4a45')
+    line = face & (np.abs(x) < 0.023) & (np.abs(z - mouth_z) < 0.0013)
+    shade[line] *= 0.65
+    cheek = face & (np.abs(np.abs(x) - 0.045) < 0.018) & (np.abs(z - eye_z + 0.04) < 0.018)
+    rgb[cheek, 0] *= 1.035
+
+    # Soft light from above: surfaces that look down and places close to the ground are darker
+    shade *= 0.86 + 0.14 * np.clip(normals[:, 2] + 0.7, 0, 1)
+    shade *= 0.88 + 0.12 * np.clip(z / 0.9, 0, 1)
+    return np.clip(rgb * shade[:, None], 0, 255)
+
+
+def cross(a, b):
+    return a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]
+
+
+def raster(positions, uvs, faces, faces_uv, zones):
+    """Which place of the body every pixel of the picture shows."""
+    size = PICTURE_PX
+    normals = vertex_normals(positions, faces)
+    point_of = np.zeros((size, size, 3))
+    normal_of = np.zeros((size, size, 3))
+    zone_of = np.full((size, size), -1)
+    for face, face_uv, zone in zip(faces, faces_uv, zones):
+        for second in range(1, len(face) - 1):
+            corners = [0, second, second + 1]
+            vertex = [face[i] for i in corners]
+            t = np.array([uvs[face_uv[i]] for i in corners]) * [size, -size] + [0, size]
+            low = np.clip(np.floor(t.min(axis=0)).astype(int) - 1, 0, size - 1)
+            high = np.clip(np.ceil(t.max(axis=0)).astype(int) + 1, 0, size - 1)
+            gx, gy = np.meshgrid(np.arange(low[0], high[0] + 1), np.arange(low[1], high[1] + 1))
+            area = cross(t[1] - t[0], t[2] - t[0])
+            if abs(area) < 1e-9:
+                continue
+            p = np.stack([gx + 0.5, gy + 0.5], axis=-1)
+            w1 = cross(p - t[0], t[2] - t[0]) / area
+            w2 = cross(t[1] - t[0], p - t[0]) / area
+            w = np.stack([1 - w1 - w2, w1, w2], axis=-1)
+            inside = (w >= -0.02).all(axis=-1)
+            rows, columns = gy[inside], gx[inside]
+            point_of[rows, columns] = w[inside] @ positions[vertex]
+            normal_of[rows, columns] = w[inside] @ normals[vertex]
+            zone_of[rows, columns] = zone
+    return point_of, normal_of, zone_of
+
+
+def spread(image, filled, rounds=6):
+    """Colours reach a few pixels beyond the edge of their part, so that no seam shows from far."""
+    for _ in range(rounds):
+        for shift, axis in [(1, 0), (-1, 0), (1, 1), (-1, 1)]:
+            take = ~filled & np.roll(filled, shift, axis)
+            image[take] = np.roll(image, shift, axis)[take]
+            filled = filled | take
+    return image
+
+
+def paint(name, positions, uvs, faces, faces_uv, zones, skeleton, eye_centres):
+    point_of, normal_of, zone_of = raster(positions, uvs, faces, faces_uv, zones)
+    filled = zone_of >= 0
+    for variant, look in LOOKS[name].items():
+        image = np.zeros((PICTURE_PX, PICTURE_PX, 3))
+        image[:] = colour(look['skin'])
+        image[filled] = paint_pixels(point_of[filled], normal_of[filled], zone_of[filled], look, skeleton, eye_centres)
+        image = spread(image, filled.copy())
+        Image.fromarray(image.astype(np.uint8)).save(OUT / f'{name}-{variant}.webp', quality=82, method=6)
+
+
+# ------------------------------------------------------------------------------------------------------ shape
+
+def export(name, positions, uvs, weights, skeleton, faces, faces_uv):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    used = sorted({v for face in faces for v in face})
+    index = {vertex: i for i, vertex in enumerate(used)}
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata([positions[v] for v in used], [], [[index[v] for v in face] for face in faces])
+    layer = mesh.uv_layers.new()
+    loop = 0
+    for face_uv in faces_uv:
+        for corner in face_uv:
+            layer.data[loop].uv = uvs[corner]
+            loop += 1
+    mesh.shade_smooth()
+    body = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(body)
+    for column, bone in enumerate(KEPT_BONES):
+        group = body.vertex_groups.new(name=bone)
+        for i, vertex in enumerate(used):
+            if weights[vertex, column] > 0.002:
+                group.add([i], float(weights[vertex, column]), 'REPLACE')
+
+    bpy.context.view_layer.objects.active = body
+    triangles = sum(len(face) - 2 for face in faces)
+    decimate = body.modifiers.new('fewer', 'DECIMATE')
+    decimate.ratio = min(1.0, TRIANGLES / triangles)
+    decimate.use_collapse_triangulate = True
+    bpy.ops.object.modifier_apply(modifier=decimate.name)
+
+    armature = bpy.data.armatures.new('skeleton')
+    rig = bpy.data.objects.new('skeleton', armature)
+    bpy.context.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode='EDIT')
+    for bone in KEPT_BONES:
+        edit = armature.edit_bones.new(bone)
+        edit.head, edit.tail = skeleton[bone]
+        if PARENTS[bone]:
+            edit.parent = armature.edit_bones[PARENTS[bone]]
+    bpy.ops.object.mode_set(mode='OBJECT')
+    body.parent = rig
+    body.modifiers.new('skin', 'ARMATURE').object = rig
+
+    bpy.ops.export_scene.gltf(
+        filepath=str(OUT / f'{name}.glb'), export_format='GLB', export_materials='NONE',
+        export_animations=False, export_skins=True, export_tangents=False)
+    return sum(len(p.vertices) - 2 for p in body.data.polygons), max(positions[used, 2])
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, figure in FIGURES.items():
+        positions, uvs, weights, skeleton, faces, faces_uv, zones = assemble(figure)
+        _, _, groups = read_obj()
+        eye_centres = [positions[sorted({v for face, _ in groups[f'helper-{s}-eye'] for v in face})].mean(axis=0)
+                       for s in 'lr']
+        paint(name, positions, uvs, faces, faces_uv, zones, skeleton, eye_centres)
+        triangles, height = export(name, positions, uvs, weights, skeleton, faces, faces_uv)
+        print(f'{name}: {triangles} triangles, {height:.2f} m')
+
+
+main()

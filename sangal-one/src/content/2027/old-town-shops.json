@@ -1,5 +1,5 @@
 {
-  "source": "Moved without changes from the former script src/legacy/city/facades.js",
+  "source": "Moved without changes from the former script city/facades.js",
   "signs": {
     "311107303:2": { "text": "Bäckerei Kuhn", "color": "#7d1f26", "textColor": "#fff3dc" },
     "404569227:1": { "text": "Confiserie Roggwiller", "color": "#2c2a27", "textColor": "#e7cf9a" },

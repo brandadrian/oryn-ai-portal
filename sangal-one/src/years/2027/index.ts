@@ -1,9 +1,11 @@
 import campusPeople from '../../content/2027/campus-people.json';
 import controls from '../../content/2027/controls.json';
 import credits from '../../content/2027/credits.json';
+import daylight from '../../content/2027/daylight.json';
 import hotspots from '../../content/2027/hotspots.json';
 import start from '../../content/2027/start.json';
 import menus from '../../content/shared/menus.json';
+import models from '../../content/2027/models.json';
 import sounds from '../../content/2027/sounds.json';
 import south from '../../content/2027/south.json';
 import stadium from '../../content/2027/stadium.json';
@@ -56,9 +58,11 @@ export const year: CityYear = {
     campusPeople,
     controls,
     credits,
+    daylight,
     loading,
     hotspots,
     menus,
+    models,
     start,
     centre,
     churches,

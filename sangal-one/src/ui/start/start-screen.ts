@@ -7,7 +7,8 @@ import { element } from '../phone/elements';
 export interface StartScreenContent {
   labels: MenusContent['start'];
   lead: string;
-  places: readonly Spot[];
+  /** `text` says what there is at the place, beside the short `hint` of the hotspot */
+  places: readonly (Spot & { text: string })[];
   characters: readonly { id: string; name: string; text: string }[];
   credits: CreditsContent['short'];
 }
@@ -38,6 +39,8 @@ export class StartScreen {
   readonly #begin: HTMLButtonElement;
   readonly #characterCards: HTMLButtonElement[];
   readonly #placeCards: HTMLButtonElement[];
+  /** The text of the chosen place, for screens whose cards have room for the name only */
+  readonly #about = element('p', { className: 'about' });
   #place = 0;
   /** Only the last one of several journeys counts */
   #journey = 0;
@@ -46,10 +49,11 @@ export class StartScreen {
     this.#content = content;
     this.#host = host;
     this.#characterCards = content.characters.map((character) => this.#createCharacterCard(character));
-    this.#placeCards = content.places.map(({ name, hint }, index) => {
+    this.#placeCards = content.places.map(({ name, hint, text }, index) => {
       const card = createCard(name, hint, () => {
         this.#travelTo(index);
       });
+      card.append(element('span', { className: 'story', textContent: text }));
       card.dataset.place = String(index);
       return card;
     });
@@ -108,6 +112,9 @@ export class StartScreen {
     places.append(...this.#placeCards);
     const footer = element('footer', {});
     footer.append(...paragraphNodes(credits));
+    // Stays in sight while the screen scrolls
+    const bar = element('div', { className: 'bar' });
+    bar.append(this.#about, this.#begin);
     this.#panel.append(
       title,
       element('p', { className: 'lead', textContent: lead }),
@@ -115,7 +122,7 @@ export class StartScreen {
       characters,
       element('h2', { textContent: labels.whereTitle }),
       places,
-      this.#begin,
+      bar,
       footer,
     );
   }
@@ -125,6 +132,7 @@ export class StartScreen {
       card.setAttribute('aria-pressed', String(card.dataset.figure === this.#host.character()));
     for (const [index, card] of this.#placeCards.entries())
       card.setAttribute('aria-pressed', String(index === this.#place));
+    this.#about.textContent = this.#content.places[this.#place]?.text ?? '';
   }
 
   #travelTo(index: number): void {

@@ -107,7 +107,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-042"></a>FR-042 | Shopping streets | Neumarkt, the whole Multergasse and Marktplatz have detailed facades, shop fronts with windows, signs and goods, and street furniture. Marktplatz comes as close to reality as possible, with Rondelle, cinema Scala, McDonald's, Waaghaus, Coop City and US-Mex. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-043"></a>FR-043 | Grabenhalle, hospital and park | Grabenhalle, Kantonsspital and Stadtpark are modelled by hand with their surroundings. The park has its paths, trees, benches and lawns. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-044"></a>FR-044 | Stadium surroundings | The football stadium in Winkeln and the area around it are detailed: shopping arena, squares, access roads, parking and stops. | Shall | S-01 | UC-01, UC-05 |
-| <a id="fr-045"></a>FR-045 | Olma surroundings | The Olma grounds are detailed: halls, entrances, open areas and the neighbouring streets. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-045"></a>FR-045 | Olma surroundings | The Olma grounds are detailed: halls, entrances, open areas and the neighbouring streets. Layout: [FR-064 detail](#proposed-fr-064). | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-046"></a>FR-046 | Appenzeller Bahn | A train of the Appenzeller Bahnen in its current colours passes through the city every few minutes on its real track, from the station over Marktplatz and Spisertor, and stops at its stops. Traffic and pedestrians keep clear of it. | Shall | S-01 | UC-01, UC-02 |
 | <a id="fr-047"></a>FR-047 | Rega at the hospital | From time to time a Rega helicopter flies to Kantonsspital, lands there and leaves again. The rotor is only heard nearby. | Should | S-01 | UC-01 |
 | <a id="fr-048"></a>FR-048 | Choose the start | At the start the player chooses where to begin: Marktplatz (default), railway station, university, Olma, Drei Weieren or stadium. | Shall | S-01 | UC-01 |
@@ -126,26 +126,26 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-061"></a>FR-061 | Event layer | An event adds stalls, decoration and crowds to existing places. Its objects are loaded only when the event is active and are gone when it ends. A normal day is as fast as before. | Shall | S-01 | UC-09 |
 | <a id="fr-062"></a>FR-062 | Crowds | Audience, parades and fans consist of many simple figures that walk on set paths or stand at set places. Vehicles do not drive through them. | Shall | S-01 | UC-09 |
 | <a id="fr-063"></a>FR-063 | Match day | Fans in green and white walk from Bahnhof Winkeln to the stadium, with flags, scarves and invented chants. The stands are full and there are food stands outside. | Shall | S-01 | UC-09 |
-| <a id="fr-064"></a>FR-064 | OLMA | The Olma grounds show market stalls, animals, fairground rides and the piglet race. The food stands sell bratwurst, without mustard. | Shall | S-01 | UC-09 |
+| <a id="fr-064"></a>FR-064 | OLMA | The Olma grounds show market stalls, animals, fairground rides and the piglet race. The food stands sell bratwurst, without mustard. Checks: [detail](#proposed-fr-064). | Shall | S-01 | UC-09 |
 | <a id="fr-065"></a>FR-065 | Kinderfest | Children in white with flower wreaths walk in a parade through the old town. There are stands with bratwurst. | Should | S-01 | UC-09 |
 | <a id="fr-066"></a>FR-066 | Aufgetischt | Jugglers, acrobats and musicians perform at several places in the old town. The audience stands around them in circles, and a hat collects coins. | Should | S-01 | UC-09 |
 | <a id="fr-067"></a>FR-067 | Event sounds | All sounds of the events are generated in the game. Real chants, songs or recordings are not used. | Shall | S-01 | UC-09 |
 | <a id="fr-068"></a>FR-068 | Bratwurst and mustard | Wurst-Trudi sells bratwursts of Metzgerei Schmid at the station and of Metzgerei Rietmann at Marktplatz, with or without mustard. She stands behind the counter of the stand the player is closer to. Whoever comes near is simply asked «Wötsch e Wurst?», once per visit. After the order she talks like a teller of fairy tales: melodious, with long pauses and sudden changes of tone. Whoever takes mustard hears «Kulturbanaus, du! Sicher nöd mit Senf!» and is chased by her on foot through the street, until the player is far enough away or she gives up. Her sentences are invented. Nobody is hurt. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-069"></a>FR-069 | Phone | The phone in the pocket always looks out a little at the right edge of the picture, with the key C on it, so that everybody sees there is one. It covers no button and no other display, also on phones. A press or the key C takes it out, closing it puts it back, the game goes on meanwhile. It shows the time and the apps «Kontakte» and «Aufträge», and works with arrow keys and Enter or by touch. Pipo, the sales guy, Beat Breu and Wurst-Trudi of Metzgerei Rietmann answer calls. Wurst-Trudi brings a bratwurst, or comes to scold if the player asks for mustard. Depending on the answer of the player they walk, run or cycle to the player, talk, follow for a while and leave. Beat Breu is a friendly parody: marked as such, with a plain face, a neutral voice and invented lines only about cycling. Confirmed change: [bottom right, operated with the arrow keys](#proposed-fr-069-bottom-right). | Shall | S-01 | UC-01 |
-| <a id="fr-070"></a>FR-070 | Training at Espenmoos | Marc Zellweger stands in goal and Tranquillo Barnetta passes the ball, also to the player. Both are friendly parodies with the same rules as Beat Breu in FR-069, their lines are only about football. | Shall | S-01 | UC-01 |
+| <a id="fr-070"></a>FR-070 | Training at Espenmoos | Marc Zellweger stands in goal and Tranquillo Barnetta passes the ball. The player aims and shoots from a fixed view. Checks: [detail](#proposed-fr-070). Both are friendly parodies with the same rules as Beat Breu in FR-069, their lines are only about football. | Shall | S-01 | UC-01 |
 | <a id="fr-071"></a>FR-071 | Missions | Missions arrive in the app «Aufträge» of the phone. The player accepts them there and can stop them at any time. A mission has a goal, steps and an end. A finished mission unlocks others. A mission cannot be lost: after a mistake the player tries the step again. | Shall | S-01 | UC-10 |
 | <a id="fr-072"></a>FR-072 | Way and progress | During a mission the next step stands on the screen and a signpost points to the next place, also on both maps. The progress is saved after every step and survives a reload and a change of the era. | Shall | S-01 | UC-10 |
 | <a id="fr-073"></a>FR-073 | Audimax of the HSG | The player walks through the hall of the main building 01 and a passage into the foyer of the library building 09 and into the Audimax 09-010, built after photos and the values of [hsg-interior.md](assets/sources/hsg-interior.md). Art works are plain placeholders, upper floors are closed. Checks: [details](#proposed-fr-073). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-05, UC-10 |
 | <a id="fr-074"></a>FR-074 | Mission «Management-Seminar an der HSG» | After the training at Espenmoos. The player gets rid of the sales guy in front of the Audimax without signing anything and repairs the beamer. Then Martullo-Blocher, a marked parody, starts the seminar. The rules of FR-058 apply. Checks: [details](#proposed-fr-074). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-10 |
 | <a id="fr-075"></a>FR-075 | Mission «Bsuech bim Pipo» | The player visits Pipo and brings him his lost binoculars. | Should | S-01 | UC-10 |
-| <a id="fr-076"></a>FR-076 | Mission «Uf a s OpenAir» | The player goes to the OpenAir (FR-083) and finds the lost things of a tent neighbour. | Should | S-01 | UC-09, UC-10 |
-| <a id="fr-077"></a>FR-077 | Mission «Söilirenne» | At the Olma (FR-064) the player cheers a piglet to the finish. There are no bets with money. | Should | S-01 | UC-09, UC-10 |
+| <a id="fr-076"></a>FR-076 | Mission «Uf a s OpenAir» | The player goes to the OpenAir (FR-083) and finds the lost things of a tent neighbour. Checks: [detail](#proposed-fr-083-mission). | Should | S-01 | UC-09, UC-10 |
+| <a id="fr-077"></a>FR-077 | Mission «Söilirenne» | At the Olma (FR-064) the player cheers a piglet to the finish. There are no bets with money. Checks: [detail](#proposed-fr-077). | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-078"></a>FR-078 | Swimming and mission «Bade i de Drei Weiere» | The player can swim in the ponds of Drei Weieren and get out at the jetties and the shore. Nobody can drown. In the mission the player swims a round. | Should | S-01 | UC-01, UC-10 |
 | <a id="fr-079"></a>FR-079 | Camera | The phone has a camera. The player takes photos with it and looks at the last ones. They stay on the device. | Should | S-01 | UC-01, UC-10 |
 | <a id="fr-080"></a>FR-080 | Mission «D Rega landet» | With Pipo on the roof of Kantonsspital the player photographs the Rega (FR-047) while it lands. The photo counts if the helicopter is well in the picture. | Should | S-01 | UC-10 |
 | <a id="fr-081"></a>FR-081 | Mission «Ziitreis 1910» | The Textilmuseum misses a valuable embroidery. The player goes to 1910, follows clues at the same places in both eras and returns it in 2027. The story is marked as invented, facts about the embroidery age have a source. | Should | S-01 | UC-04, UC-10 |
-| <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player has to play five passes and score three goals. Direction and power are chosen with mouse or touch by aiming and holding. | Should | S-01 | UC-10 |
-| <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. | Should | S-01 | UC-09 |
+| <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player scores three goals. Checks: [detail](#proposed-fr-082). | Should | S-01 | UC-10 |
+| <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. Checks: [detail](#proposed-fr-083). | Should | S-01 | UC-09 |
 | <a id="fr-084"></a>FR-084 | The man with the dog | A friendly homeless man with a dog appears mainly at the station and at Marktplatz and asks once per visit «Hoi, hettsch mer vilicht füf Stutz?». Whatever the answer, he stays kind and is never the butt of a joke. Checks [below](#proposed-fr-084). | Should | S-01 | UC-01 |
 | <a id="fr-086"></a>FR-086 | Schützengarten truck | In 2027 a delivery truck of the Brauerei Schützengarten passes the player now and then in the normal traffic. | Should | S-01 | UC-01 |
 | <a id="fr-085"></a>FR-085 | Passages through houses | In the old town and the abbey district the player can walk through the small passages through and under houses, for example between Marktplatz and Neugasse and at the Klosterhof. Checks in [Changes in detail](#proposed-fr-085). | Should | S-01 | UC-01 |
@@ -159,6 +159,12 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-095"></a>FR-095 | Fast first load | At the first visit a loading screen is visible at once and the player can walk sooner, on PC and phone. Checks: [detail](#proposed-fr-095). | Should | S-02 | UC-01 |
 | <a id="fr-097"></a>FR-097 | Start screen tells who and where | The start screen says who each figure is instead of how it looks, and what there is at each start place. Checks: [detail](#proposed-fr-097). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
 | <a id="fr-098"></a>FR-098 | Running match at the stadium | Whoever goes to the stadium finds a running game of FC St. Gallen in front of full stands. Checks: [detail](#proposed-fr-098). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
+| <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). | Should | S-01 | UC-01 |
+| <a id="fr-103"></a>FR-103 | Choose the season | Later, the player chooses spring, summer (default), autumn or winter in the settings. Checks: [detail](#proposed-fr-103). | Could | S-01 | UC-08 |
+| <a id="fr-102"></a>FR-102 | Hungry guest at the sausage stand | A friendly regular at Wurst-Trudi's stand on Marktplatz asks «Hets no Würst?» when the player comes near, and Trudi answers. Checks: [detail](#proposed-fr-102). | Could | S-01 | UC-01 |
+| <a id="fr-107"></a>FR-107 | Mission «Uf a d Olma» | A phone call invites the player to the OLMA, and accepting it switches the event on. Checks: [detail](#proposed-fr-107). | Should | S-01 | UC-09, UC-10 |
+| <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
+| <a id="fr-106"></a>FR-106 | Natural grass | Lawns and meadows look natural, with blades, flowers and patches near the player. Checks: [detail](#proposed-fr-106). | Could | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -189,6 +195,7 @@ The figures of the game are described in [characters.md](characters.md), an appe
 | Ueli | Player character | 2027 | FR-049 | [Ueli](characters.md#ueli) |
 | Pipo | Rega spotter, phone contact | 2027 | FR-052, FR-069, FR-075, FR-080 | [Pipo](characters.md#pipo) |
 | Wurst-Trudi | Bratwurst seller, phone contact | 2027 | FR-068, FR-069 | [Wurst-Trudi](characters.md#wurst-trudi) |
+| Walti | Regular at the sausage stand, proposed | 2027 | [FR-102](#fr-102) | [Profile](characters.md#walti) |
 | The man with the «Stutz» | Passer-by | 2027 | FR-053 | [Profile](characters.md#the-man-with-the-stutz) |
 | The man with the dog | Homeless man, planned | 2027 | [FR-084](#fr-084) | [Profile](characters.md#the-man-with-the-dog) |
 | Sales guy | Parody, phone contact | 2027 | FR-058, FR-069, FR-074 | [Sales guy](characters.md#sales-guy) |
@@ -219,7 +226,7 @@ Why: buses, people and other details should look better and be easy to add. Toda
 | 4 | People near the player have joints and walk smoothly, with differences in clothes, hair and height. Far away the simple figure stays. | Picture, Adrian plays |
 | 5 | Until a model is loaded, or if it is missing, the present shape is shown. The start is not slower ([NFR-003](#nfr-003)) and all model and picture files together are at most 8 MB. | Browser test with a removed file, size of the folder |
 | 6 | Each quality level has its own values: picture size, number of detailed figures and vehicles, reflections. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
-| 7 | Every picture and model is an own photo, self-made or CC0, and listed with its source. No recognisable face or real number plate. Logos only as drawn by the game. | Review of the change against the list ([NFR-005](#nfr-005)) |
+| 7 | Every picture and model is an own photo, self-made or CC0, and listed with its source. Models of animals and plants ([FR-104](#proposed-fr-104)) may also be CC BY, with the author named in the info menu. No recognisable face or real number plate. Logos only as drawn by the game. | Review of the change against the list ([NFR-005](#nfr-005)) |
 | 8 | Models and pictures belong to one year. 2027 never uses a file of 1910 and the other way round ([NFR-013](#nfr-013)). | Test of the years |
 
 #### Additions: light first, then people
@@ -281,45 +288,46 @@ Why: Adrian wants the phone at the bottom right and taken out and operated with 
 
 ### <a id="proposed-fr-070"></a>FR-070 Play along at Espenmoos
 
-Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of [plan-005](plan/plan-005-code-structure.md).
+Status: **Confirmed** by Adrian on 2 January 2027 as a simpler version. He played the first version in the preview: walking, looking and waiting for the ball at the same time was too complicated. That version does not go live.
 
-Why: whoever arrives at the pitch should know at once what can be done there, and should need only one button.
+Why: one fixed view, aim, shoot. Nothing else to understand.
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 1 | Whoever comes on foot within 15 metres of the goal or of Barnetta is asked «Mitspielen?» with the answers «Ja» and «Nein», in the same way as at the sausage stand. The question comes once per visit. | Browser test |
-| 2 | After «Ja» the player stands about 14 metres in front of the goal and looks at it. Barnetta passes the ball within 5 seconds. | Browser test |
-| 3 | When the ball is near the player, one large button «Schiessen» appears. On a PC the space bar stands on it, on a phone it is tapped. It disappears after the shot. No other key is needed. | Browser test on PC and phone |
-| 4 | The ball waits for the player. It is never shot without pressing the button. | Unit test |
-| 5 | The shot goes where the player looks. Whoever looks at the goal always hits the frame, the post or the goalkeeper, never far beside it. | Unit test with many shots |
-| 6 | Whoever only presses the button scores with about every second shot. | Unit test with 1000 shots, 45 to 65 % |
-| 7 | Whoever walks more than 25 metres away stops playing. The normal keys and buttons are back at once. | Browser test |
-| 8 | On a phone the buttons for hopping, sprinting, boxing, «Prcc» and «E» are hidden while playing, so that Barnetta can be seen. The joystick stays. | Picture |
-| 9 | After «Nein» the two practise alone. Nobody passes the ball to the player. | Browser test |
+| 1 | Whoever comes on foot within 15 metres of the goal or of Barnetta is asked «Mitspielen?» by Barnetta or Zellweger, whoever is nearer. The figure speaks the question, with its name and the answers «Ja» and «Nein» on the screen. It comes once per visit. | Browser test |
+| 2 | After «Ja» the game changes to a fixed view from behind the ball towards the goal. The camera does not move and the player does not walk. Goal, goalkeeper and ball are completely visible on a PC and on a phone, upright and sideways. | Browser test, picture |
+| 3 | A target circle in the goal shows where the shot goes. On a PC the mouse moves it and a click shoots, or the arrow keys move it and the space bar shoots. On a phone a tap shoots to the place tapped. | Browser test on PC and phone |
+| 4 | There is no power and no time limit. The ball flies to the target. A tap beside the goal counts as the nearest place inside the frame. | Unit test |
+| 5 | Zellweger dives and saves some shots, more often in the middle and seldom in the corners. Over the whole goal 50 to 75 % of the shots score. | Unit test with 1000 shots |
+| 6 | After the shot the next ball is ready within 4 seconds, passed by Barnetta. The player does nothing for it. | Unit test, browser test |
+| 7 | The number of goals stands large on the screen, for example «2 von 3 Goal». After every shot «Goal!», «Gehalten!» or «Pfosten!» appears. | Browser test, picture |
+| 8 | The button «Aufhören» and the key Escape end the training at any time. After that, and after the third goal, the player stands at the pitch and all normal keys, buttons and the camera are back. | Browser test |
+| 9 | While training, all other controls are hidden: joystick, buttons, maps, help line. | Picture, browser test |
+| 10 | After «Nein» the two practise alone. Nobody passes the ball to the player. | Browser test |
 
 ### <a id="proposed-fr-082"></a>FR-082 Mission «Probetraining im Espenmoos»
 
-Status: **Confirmed** by Adrian on 2 January 2027. Built after FR-070.
+Status: **Confirmed** by Adrian on 2 January 2027. Rows 4 to 6 changed on the same day together with the simpler FR-070.
 
-Why: the first mission in the phone, and the pattern for all others. It replaces aiming and holding for power with the one button of FR-070.
+Why: the first mission in the phone, and the pattern for all others. It uses the fixed view of FR-070.
 
 | # | Requirement | Checked by |
 |---:|---|---|
 | 1 | The app «Aufträge» shows «Probetraining im Espenmoos» from the first start, with the sender Tranquillo Barnetta, one sentence on what to do, and the state: open, running or done. | Browser test |
 | 2 | It is started in the app or with «Ja» at the pitch. Both lead to the same game. | Browser test of both ways |
 | 3 | At the start in the app the phone asks «Direkt hin» or «Selber hingehen». «Direkt hin» puts the player at the edge of the pitch. After «Selber hingehen», one sentence on the screen says where to go, and a signpost with the distance and a mark on both maps lead to the pitch. | Browser test, picture |
-| 4 | One round has five passes. The screen shows goals and passes, for example «2 Tore, 3 von 5 Zuspiel». | Browser test |
-| 5 | With three goals the mission is done: Barnetta says so, and the app shows a tick. With fewer goals the next five passes follow, nothing is lost. | Unit test, browser test |
-| 6 | The mission can be stopped in the app at any time. Walking away ends the round, the mission stays open. | Browser test |
+| 4 | There are no rounds and no number of passes. The screen shows only the goals, for example «2 von 3 Goal». | Browser test |
+| 5 | With three goals the mission is done: Barnetta says so, and the app shows a tick. Misses cost nothing. | Unit test, browser test |
+| 6 | «Aufhören», Escape and the app stop the training at any time, the mission stays open. | Browser test |
 | 7 | The state is kept after a reload. | Browser test |
 | 8 | A finished mission can be played again. | Browser test |
-| 9 | Title, sentences, place, number of passes and goals are content in `missions.json`. Another mission made of the same kinds of steps needs no program code ([NFR-012](#nfr-012)). | Unit test with an invented mission |
+| 9 | Title, sentences, place, number of goals are content in `missions.json`. Another mission made of the same kinds of steps needs no program code ([NFR-012](#nfr-012)). | Unit test with an invented mission |
 
 The other missions of [plan-006](plan/plan-006-missions.md) are not part of this.
 
 ### Decisions
 
-Adrian confirmed on 2 January 2027: the phone is also at the edge while driving, one button is enough for the shot, the mission is there from the start, and its reward is praise and a tick.
+Adrian confirmed on 2 January 2027: the phone is also at the edge while driving, the mission is there from the start, and its reward is praise and a tick.
 
 ### <a id="proposed-fr-073"></a>FR-073 Audimax of the HSG (new version)
 
@@ -386,6 +394,75 @@ Why: Adrian described the figures on 2 January 2027, see [characters.md](charact
 | 8 | Beat Breu | FR-069 | Now and then he rides through the city on his bike, also without a call. | Browser test |
 | 9 | Marc Zellweger | FR-070 | He has long hair. The face stays the plain one. | Picture |
 
+### <a id="proposed-fr-064"></a>FR-064 OLMA (detail)
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built. It applies while the event «OLMA» is chosen ([FR-060](#fr-060)) and refines [FR-064](#fr-064), [FR-045](#fr-045) and the sounds of [FR-067](#fr-067). Facts, sources and measured space: [olma.md](assets/sources/olma.md). 2027 only ([NFR-013](#nfr-013)).
+
+Why: Adrian wants the Olma fully specified before it is built. Decided by Adrian on 2 January 2027: Halle 4, 5 and the Kantonalbank Halle can be entered, with food to try in the latter, and it looks like autumn.
+
+![Layout of the Olma in the game](assets/images/olma-layout.png)
+
+Which building of the game is which hall is matched by eye against the official site plan and is checked in the running game before building.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The halls stand as in the plan above, each with its number on a sign. The building of the arena is replaced by an open oval with stands around sand. | Walk around, compare with the [site plan](assets/sources/olma.md#site) |
+| 2 | The player can walk into Halle 4 and 5 (drinks), the St.Galler Kantonalbank Halle (food tasting) and Halle 7 (animals). The others are seen from outside, with doors, signs and flags. | Walk into each |
+| 3 | Halle 7: at least 6 cows, 2 calves, 4 pigs with piglets, 4 goats and 4 sheep in clean pens with straw, water and feed. Near an animal the player can stroke it or give a kid a bottle. No animal is hurt, chased or shown for slaughter. | Walk through, Adrian listens and looks |
+| 4 | Halle 4 and 5: at least 6 stalls with invented names, visitors with glasses, and a table of regulars. The player can taste cheese or apple juice. Nobody is shown drunk. | Walk through |
+| 5 | Kantonalbank Halle: food stalls to try from, at least cheese, meat, milk and bread, and at least 8 stalls in all, with aisles, sellers and visitors. The player can taste at each one, and the seller says something about it. All names are invented. | Walk through, taste at each stall |
+| 6 | It looks like autumn during the Olma, which only takes place in autumn: coloured and fallen leaves on the trees and ground, a lower sun and light haze, visitors in jackets. With the event ended, the look of before is back. | Look, compare with a normal day |
+| 7 | Outside between the halls (F2, F3) there are at least 12 stalls: bratwurst, cheese, Magenbrot, candyfloss, cider, vegetable peeler demonstrator and farm machines. All names are invented, no logo of an exhibitor is used. | Walk, content check |
+| 8 | The bratwurst stalls sell sausage with a Bürli and no mustard. Whoever asks for mustard gets an outraged answer from the seller and two bystanders. Nobody is chased or hurt. | Buy a sausage, ask for mustard |
+| 9 | The fun fair is at Spelteriniplatz: a Ferris wheel, a free-fall tower, a carousel, bumper cars, a shooting booth and a children's ride. All of them move. The player can ride the Ferris wheel and get off after one turn. | Walk there, ride |
+| 10 | Market stalls line the way from the fun fair along the street to the south-west entrance, at least 30 of them, and the way stays walkable. | Walk from Spelteriniplatz to the entrance |
+| 11 | Visitors walk on set paths and stand at stalls ([FR-062](#fr-062)): families with pushchairs, farmers in Edelweiss shirts, some in traditional costume, children with balloons. No real person is copied. | Look, content check |
+| 12 | A parade with invented groups (cows with bells, costume groups, a brass band, whip crackers, a large pig float) walks from Brühltor along Museumstrasse, Parkstrasse, Notkerstrasse and Sonnenstrasse to the grounds. It starts when the player comes near its way, and again at the earliest 5 minutes after it ends. | Watch it pass |
+| 13 | Sounds are generated in the game: murmur of the crowd, cowbells, pig grunts, rides, calls of stallholders with invented sentences. No real song or recording ([FR-067](#fr-067)). | Adrian listens |
+| 14 | A normal day is as fast as before ([FR-061](#fr-061)). During the event the speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | Measurement on PC and phone |
+
+Not part of this: buying tickets, exhibitors, the opening ceremony, a guest canton with its own show, the rope park and the inside of the other halls.
+
+### <a id="proposed-fr-077"></a>FR-077 Mission «Söilirenne» (detail)
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built. The race itself runs also without the mission. Facts: [olma.md](assets/sources/olma.md#pig-race).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Five piglets with invented names, race numbers 1 to 5 and coats in five colours wait in start boxes. | Look |
+| 2 | While the player is at the arena a race starts about every 2 minutes: a horn sounds, the boxes open, the piglets run a left turn over sand and one small hurdle to a feed trough. A race lasts 20 to 40 seconds. | Watch three races |
+| 3 | Any of the five can win. A piglet may stop, sniff or turn round for a moment. At the trough all of them eat. | Unit test of the race, watch |
+| 4 | An invented announcer comments in speech bubbles and voice. He jokes about the race, not about people. | Adrian listens, content check |
+| 5 | Without the mission the player can watch from the stands. | Browser test |
+| 6 | Mission: the player picks one piglet and cheers by tapping in rhythm (key or touch). Good rhythm makes it faster, but does not guarantee the win. The mission is done when the chosen piglet finishes in the first two. Otherwise the player can try again. | Browser test on PC and phone |
+| 7 | No money, no bets, no prizes in francs. | Review |
+
+### <a id="proposed-fr-103"></a>FR-103 Choose the season
+
+Status: **Proposed**, waits for Adrian's decision. Not built, meant for later. Independent of the OLMA, which brings its autumn with it ([FR-064](#proposed-fr-064)).
+
+Why: Adrian named the four seasons as a possible wish on 2 January 2027.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The settings offer spring, summer, autumn and winter. Summer is the default, the choice is kept for the next visit. | Browser test |
+| 2 | Spring: blossoms and light green. Summer: as today. Autumn: coloured and fallen leaves, low sun, light haze. Winter: bare trees, snow on ground and roofs, pale light. | One picture per season at the same place |
+| 3 | While the OLMA is chosen it is autumn. After it ends, the chosen season is back. | Browser test |
+| 4 | The speed and memory goals hold in every season ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | Measurement |
+
+### <a id="proposed-fr-107"></a>FR-107 Mission «Uf a d Olma» (detail)
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built. Decided by Adrian on 2 January 2027: a mission leads to the OLMA, in addition to the choice in the menus ([FR-060](#fr-060)). It needs the OLMA ([FR-064](#proposed-fr-064)), the phone ([FR-069](#fr-069)) and the missions ([FR-071](#fr-071)).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | While no event is chosen, an invented friend calls and asks the player to come to the OLMA. The player accepts or declines. A declined mission stays under «Aufträge». | Browser test |
+| 2 | Accepting switches the event to OLMA, with its autumn look, without reloading the page. The settings show OLMA. | Browser test |
+| 3 | The signpost leads to the south-west entrance. The friend waits there. | Browser test |
+| 4 | Together they taste at 3 stalls of the Kantonalbank Halle and eat a bratwurst without mustard. The mission is then done. | Browser test on PC and phone |
+| 5 | The OLMA stays on after the mission. The player ends it in the settings. | Browser test |
+| 6 | Afterwards the friend points to the pig race ([FR-077](#proposed-fr-077)). | Browser test |
+
 ### <a id="proposed-fr-084"></a>FR-084 The man with the dog
 
 Status: **Confirmed** by Adrian on 2 January 2027. Not built yet, it waits until the conversion of [plan-005](plan/plan-005-code-structure.md) is done.
@@ -398,6 +475,7 @@ Why: Adrian wants a friendly homeless man who asks for five francs, as a figure 
 | 2 | Whoever comes near is asked «Hoi, hettsch mer vilicht füf Stutz?» with the answers «Ja» and «Nein», once per visit. | Browser test |
 | 3 | After «Ja» he beams, the dog wags its tail and he gives a tip about the city. After «Nein» he says «Kei Problem, en schöne Tag!». | Browser test |
 | 4 | He is never pushy, does not follow the player and is never the butt of a joke. | Review of the lines |
+
 ### <a id="proposed-fr-086"></a>FR-086 Schützengarten truck in the traffic
 
 Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of [plan-005](plan/plan-005-code-structure.md).
@@ -426,6 +504,7 @@ Adrian confirmed on 2 January 2027 as proposed.
 | 1 | How does a truck of today really look? No free photo of the current fleet was found, only that about 50 vehicles deliver every day. | White with dark lettering until there is a photo of one truck (point 4) |
 | 2 | How often should it come? | About every 3 minutes near the player, at most one in sight (point 5) |
 | 3 | Only driving, or also stopping at restaurants to unload? | Only driving for now, unloading is an idea for later |
+
 ### <a id="proposed-fr-085"></a>FR-085 Passages through houses
 
 Status: **Confirmed** by Adrian on 2 January 2027. Built after [plan-005](plan/plan-005-code-structure.md), the training at Espenmoos and the HSG, see [plan-008](plan/plan-008-passages.md).
@@ -453,6 +532,7 @@ Decided by Adrian on 2 January 2027 as proposed.
 | 1 | Are A to I and K the passages meant, or is one missing? | These. A missing one is added when Adrian names or photographs it |
 | 2 | On foot only? | Yes, no scooter and no car |
 | 3 | Shop corridors between Neugasse and Hinterlauben too? | No, they belong to shops |
+
 ### <a id="proposed-fr-087"></a>FR-087 Buses as in reality
 
 Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of rail and bus in [plan-005](plan/plan-005-code-structure.md), see [plan-009](plan/plan-009-vehicles.md).
@@ -493,13 +573,14 @@ Why: the trains should be as real as the buses. Today the Appenzeller Bahn alrea
 ### Decisions for FR-087 and FR-088
 
 Adrian confirmed on 2 January 2027: SBB, Thurbo and SOB all stand at the station. A few people sit in buses and trains on a PC, on a phone only the driver. Riding along has a seat view inside. A bus can only be boarded while it stands.
+
 ### <a id="proposed-fr-090"></a>FR-090 Rega flight with Pipo
 
 Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of [plan-005](plan/plan-005-code-structure.md): first the helicopter and free flight, then the mission.
 
 Why: Adrian wants to call the Rega, fly it himself and have Pipo on board.
 
-**Depends on**, none of it built yet: the helicopter of [FR-047](#fr-047) (model and rotor sound, `legacy/traffic/helicopter.js` is an empty stub), a landing place at Kantonsspital from [FR-043](#fr-043) (`hospital.js` is an empty stub, a plain marked pad is enough to start), and for point 11 the mission system ([FR-071](#fr-071), [FR-072](#fr-072), [NFR-012](#nfr-012)). It uses the phone of [FR-069](#fr-069), which exists. Pipo is described in [FR-052](#fr-052) and in his profile (pull request 32). The photo from the hospital roof stays [FR-080](#fr-080).
+**Depends on**, none of it built yet: the helicopter of [FR-047](#fr-047) (model and rotor sound, not started), a landing place at Kantonsspital from [FR-043](#fr-043) (not built yet, a plain marked pad is enough to start), and for point 11 the mission system ([FR-071](#fr-071), [FR-072](#fr-072), [NFR-012](#nfr-012)). It uses the phone of [FR-069](#fr-069), which exists. Pipo is described in [FR-052](#fr-052) and in his profile (pull request 32). The photo from the hospital roof stays [FR-080](#fr-080).
 
 ```mermaid
 flowchart LR
@@ -623,6 +704,7 @@ Why: Adrian downloaded more recordings on 2 January 2027. Candidates and licence
 | 8 | Pipo is heard singing two lanes away, with an own song and voice. | Come near Pipo |
 | 9 | Someone grumbles quietly when the player passes with mustard, at most once a minute. | Buy mustard and walk |
 | 10 | Rain on the car roof and the moods of morning, evening and night (birds, bar, crickets) come only once the game has rain and times of day. Today it has neither. | With that later requirement |
+
 ### <a id="proposed-fr-095"></a>FR-095 Fast first load
 
 Status: **Confirmed** by Adrian on 2 January 2027, with the change to FR-092 and the goals. Server settings are changed for the preview first, live only after Adrian's yes.
@@ -646,7 +728,7 @@ Not measured: a real phone and Adrian's Windows PC. A test with an emulated phon
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 1 | Within 1 second after opening the page a loading screen with a progress bar and a saying is visible. It is part of `index.html` and needs no other file. It goes over into the start screen and has the look of [FR-092](#proposed-fr-092). | Browser test with limited connection |
+| 1 | Within 1 second after opening the page a loading screen with a progress bar and a saying is visible. It is part of `index.html` and needs no other file. It stays until the first picture of the city is drawn, then goes over into the start screen. It has the look of [FR-092](#proposed-fr-092) and a place for the logo. | Browser test with limited connection |
 | 2 | The progress is real (downloaded and built parts), never goes back, and an error offers «Nomol probiere». | Unit test, browser test with blocked files |
 | 3 | First visit, «Los gehts» pressed at once: the player can walk after at most 5 seconds on a PC with 50 Mbit/s and at most 10 seconds on the iPhone 15 Pro with 20 Mbit/s. This sharpens [NFR-003](#nfr-003). The times are goals that still have to be proven. | Browser test for the download, Adrian times phone and PC |
 | 4 | Up to walking at most 7 MB are downloaded. | Browser test |
@@ -658,7 +740,7 @@ Not measured: a real phone and Adrian's Windows PC. A test with an emulated phon
 
 ### <a id="proposed-fr-097"></a>FR-097 Start screen tells who and where
 
-Status: **Confirmed** by Adrian on 2 January 2027. Not built yet, it waits until the conversion of [plan-005](plan/plan-005-code-structure.md) is done.
+Status: **Confirmed** by Adrian on 2 January 2027. Built on 2 January 2027, not yet in the preview.
 
 Why: Adrian wants the figures to be described more personally, who they are and not how they look, and a few words for every start place about what is there and what is special. Today the figure texts mostly describe looks. A place card shows the short hint of the hotspot (for example «FC St. Gallen, Winkeln»), and phones show only the name.
 
@@ -688,6 +770,14 @@ Texts, in German as in the game. The names stay.
 | 6 | The texts belong to 2027 ([NFR-013](#nfr-013)). | `tools/test.sh years` |
 | 7 | All existing descriptions of places (old town, stadium, squares, hotspot list, map, short description on the place cards) stay unchanged. The new texts are only added on the start screen. | Review: `hotspots.json` unchanged |
 
+Test results of 2 January 2027:
+
+| Points | Result |
+|---|---|
+| 1, 2, 5, 6, 7 | Fulfilled: content check, unit tests, `hotspots.json` unchanged |
+| 3, 4 | Fulfilled in a browser without graphics card: texts on PC and phone, pictures of phone portrait and landscape checked. On the phone the screen scrolls, the text and «Los gehts» stay in sight |
+| Picture comparison | Open, to be done on Adrian's PC. The start screen looks different on purpose |
+
 Not part of this: a match with spectators at the stadium. Today the players are standing figures and the stands are empty, the match day is [FR-063](#fr-063).
 
 
@@ -709,6 +799,145 @@ Why: Adrian wants fans on the stands and a running match of FC St. Gallen, alway
 | 8 | Players and spectators are loaded and computed only near the stadium. The rest of the city runs as fast as before, and the speed goals still hold at the stadium on PC and phone ([NFR-001](#nfr-001)). | Measurement, browser test |
 
 Not part of this: taking part in the match. The training at Espenmoos ([FR-070](#fr-070), [FR-082](#fr-082)) stays as it is.
+
+### <a id="proposed-fr-083"></a>FR-083 OpenAir St. Gallen in detail
+
+Status: **Confirmed** by Adrian on 2 January 2027. Nothing is built. Adrian asked on 2 January 2027 to have the event fully specified from what can be found online. Facts and links: [openair.md](assets/sources/openair.md).
+
+The festival lies on the flat meadow inside the bend of the Sitter near Bruggen. According to the map data it is inside the measured area, about 3.8 km west of Marktplatz, around x -3800, z 1200. The ground there is nearly flat and rises to the west. This has not been tried in the game.
+
+```mermaid
+flowchart TB
+	West["Main entrance, on the slope in the west"] --> Info["Centre on the hill: info, Sanität, Plaza"]
+	Info --> Sitter["Sitterbühne, main stage by the river"]
+	Info --> Stern["Sternenbühne, north"]
+	Info --> Campo["Campo, small stage, south-west"]
+	Info --> Dance["Day Dance, southern tip"]
+	Sitter --- Intro["Intro, tent stage on the river bank"]
+	Bridge["Bridge over the Sitter, from the town"] --> Sitter
+```
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The event exists in 2027 only ([NFR-013](#nfr-013)). It uses the real ground, river, paths, bridge and farm houses of the place. | Test of the years, walk |
+| 2 | The places stand as on the festival's site plan of 2026: main entrance in the west, Sitterbühne at the river near the bridge, Sternenbühne north of it, Intro on the river bank, Plaza on the rise opposite the Sitterbühne, Campo in the south-west, Day Dance at the southern tip. | Compare a view from above with the plan |
+| 3 | The stages carry their real names, without logos. Sitterbühne and Sternenbühne are large roofed stages with light, two screens and figures playing. The Intro is a tent, Campo and Plaza are small open stages, Day Dance is a dance floor with a DJ. | Visit all six |
+| 4 | At least 600 tents stand on the meadows and up to the edge of the forest, in many colours, with pavilions, tarps, camp chairs and fire places. Paths between them stay free. A phone may show fewer. | Walk through, count of the content |
+| 5 | Camp life can be seen: sausages over a fire, home-made bars, people playing Jass, people lying on straw, someone washing in the Sitter. | Walk through |
+| 6 | At least eight food and drink stands with own invented names: sausage, cheese, burger, pizza from a three-wheeler, Asian, Mexican, bar, milk bar. | Read all signs |
+| 7 | Also there: info stand, Sanität, toilets, showers, deposit stand, merch tent, lockers and a raised wheelchair platform at both large stages. | Find each |
+| 8 | Paths at the entrance, before the stages and between the tents are muddy with puddles and straw. The mud is there in any weather. Footsteps sound wet there. Most figures wear rubber boots, rain jackets or ponchos, and all wear a wristband. | Walk, Adrian looks and listens |
+| 9 | A large crowd stands before a playing stage and moves to the music, others walk between the places ([FR-062](#fr-062)). At least 150 figures are seen before the Sitterbühne, fewer on a phone. | Count, speed test |
+| 10 | Invented bands play music generated in the game ([FR-067](#fr-067)). The two large stages take turns, the screens show the name of the band. Music gets louder near a stage and is heard faintly on the whole meadow. No name belongs to a real band, which is checked by a web search. | Adrian listens, search per name |
+| 11 | Sponsor places are neutral («Bank-Lounge», «Festivalshop»). No logo, no real person, no photo or recording of the real festival is used. | Review of all signs and files |
+| 12 | While the event is active no car, bus or scooter drives on the festival ground. Without the event the meadow and its roads are as before ([FR-061](#fr-061)). | Drive to the edge, normal day |
+| 13 | When the event is chosen, the start screen offers «Haupteingang OpenAir» as start place, and the large map marks the ground. The ground can also be reached on foot over the bridge across the Sitter. | Start there, walk over the bridge |
+| 14 | A phone keeps the same frame rate as at Marktplatz on a normal day, with an allowance of 10 % ([NFR-002](#nfr-002)). | Measurement |
+
+Sample first: one corner before the Sitterbühne with the stage, ten tents, one food stand, ten figures and a muddy path. The rest is built after Adrian has confirmed the look.
+
+### <a id="proposed-fr-083-mission"></a>FR-076 Mission «Uf a s OpenAir» in detail
+
+Status: **Confirmed** by Adrian on 2 January 2027.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Pipo sends the player to a tent neighbour on the camping ground. The mission needs the OpenAir to be active and offers to switch it on. | Play the mission |
+| 2 | Three things are searched in any order: a rubber boot stuck in the mud before the Sitterbühne, a sleeping bag drying on the bank of the Sitter, a tent peg borrowed at a fire place. | Play all orders |
+| 3 | A thing is found within 2 m, no swimming or skill is needed. The signpost shows the area, not the exact spot ([FR-072](#fr-072)). | Play the mission |
+| 4 | At the end the neighbour thanks the player and offers a sausage. The texts are invented. | Read all texts |
+
+### <a id="proposed-fr-101"></a>FR-101 Frame rate control
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built, tests in [plan-012](plan/plan-012-frame-rate.md).
+
+Why: Adrian asked on 2 January 2027 whether 50 pictures per second are noticeable and wants a control in the settings to try it.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Next to the picture quality, the settings offer «Bilder pro Sekunde» with 30, 40, 50 and 60. 60 is the most (Adrian, 2 January 2027). | Browser test |
+| 2 | The default is 60. A former choice «Unbegrenzt» becomes 60. | Unit test |
+| 3 | A change works at once, without reloading, and is kept after a restart. | Unit test, browser test |
+| 4 | A switch next to it shows the measured pictures per second in the game, off by default. | Browser test |
+| 5 | With a limit, the average rate is at most 1 picture per second off the chosen one, if the screen and the device are fast enough. A screen refreshing at 60 Hz cannot space 40 or 50 pictures evenly, the settings say so in one line. | Unit test, Adrian tries it |
+| 6 | Walking, driving, traffic and the camera are equally fast at every step. | Unit test |
+| 7 | A limit below 60 does not lower the picture size of the level «niedrig» ([FR-040](#fr-040)). | Unit test |
+| 8 | Available on PC and phone, in both years. | Browser test |
+| 9 | The speed tests for [NFR-001](#nfr-001) run with the default of 60. | `tools/test.sh speed` |
+
+Found in the code: movement and traffic are computed from the elapsed time. One exception: in a bus or train the view swings back to straight ahead by a fixed step per picture, so it would do so more slowly at 30. This is fixed as part of point 6.
+
+### <a id="proposed-fr-102"></a>FR-102 Hungry guest at the sausage stand
+
+Status: **Proposed**. Nothing is built.
+
+Why: Adrian asked on 2 January 2027 for one more figure: a somewhat fat man at the sausage stand who asks «Hets no Würst?». Figure: [Walti](characters.md#walti).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | An invented, round and friendly man stands at the stand of Metzgerei Rietmann on Marktplatz, beside the counter. He does not block the way to it. Only in 2027. | Browser test, picture |
+| 2 | When the player comes within 10 m, he asks «Hets no Würst?» with voice and speech bubble, once per visit. A new visit starts after the player was more than 30 m away. | Unit test |
+| 3 | About two seconds later Wurst-Trudi answers with voice and speech bubble: «Für di immer, Walti. Aber ohni Senf!», and he says «Sowieso ohni!». Without Trudi at this stand (chase, phone call) he gets no answer. | Unit test |
+| 4 | Their lines never overlap, and Trudi's «Wötsch e Wurst?» to the player comes after this exchange. | Unit test, Adrian listens |
+| 5 | While the player stays near, he now and then says one of the other lines of his profile, at most once every 20 seconds. | Unit test |
+| 6 | He has his own generated voice, different from the other figures. The joke is never about his body. | Adrian listens, review of the lines |
+
+### <a id="proposed-fr-104"></a>FR-104 Plants and animals of St. Gallen
+
+Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. Not built yet. Adrian asked on 2 January 2027 to define the flora and fauna of St. Gallen. Facts, models and licences: [flora-and-fauna.md](assets/sources/flora-and-fauna.md).
+
+Today the districts have about 112,000 trees at measured places, all with the same two kinds of crown. There are flower beds and tubs, birds can be heard, and no animal is visible.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Every kind of plant and animal, and every area with its kinds and numbers, is an entry in the content of 2027. A new kind or area needs no program code ([NFR-014](#nfr-014)). A short guide says how. | Add one kind by the guide, content check with a broken entry |
+| 2 | Trees stay where they were measured and keep their height and crown width. Only their look depends on the area. Bushes and flowers stand where the map shows parks, gardens, forest or water banks. | Compare six places before and after |
+| 3 | Animals appear in the areas of the table below, in about these numbers. | Visit each area |
+| 4 | Animals move as in the table. They avoid the player and the traffic, nobody can hurt or run over them. | Walk and drive towards them |
+| 5 | Animals are computed and drawn only near the player. A phone shows about half. The speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). All files for plants and animals are at most 3 MB, part of the 8 MB of [FR-089](#proposed-fr-089). | `tools/test.sh speed` and `memory` before and after, size of the folder |
+| 6 | Nothing of it appears in 1910 ([NFR-013](#nfr-013)). | Test of the years |
+| 7 | Every model is listed with its source and licence ([NFR-005](#nfr-005)). | Review against the list |
+
+The numbers are the animals visible around the player. The choice of kinds per area is an estimate until it is checked against data or by Adrian.
+
+| Area | Plants | Animals, about | Behaviour |
+|---|---|---|---|
+| Old town, Klosterhof | Single limes, flower tubs | 12 pigeons, 6 sparrows, 10 swifts, 1 dog, 1 cat | Pigeons and sparrows peck and fly up, swifts circle high above the abbey, the dog walks with its owner |
+| Stadtpark | Large old limes, beeches, chestnuts, flower beds | 8 pigeons, 4 crows, 2 dogs, no squirrel | Crows walk on the grass |
+| Drei Weieren | Willows, alders, reeds, bushes | 8 ducks, 2 crows, 1 squirrel | Ducks swim and dive |
+| Rosenberg | Garden trees, hedges, blooming shrubs | 2 squirrels, 2 cats, 1 dog | Squirrels run up trunks, cats sit on walls |
+| Sitter valley | Alders, willows, maples, firs, thick undergrowth | 4 ducks, 1 fox, 2 crows | The fox runs away early |
+| Residential quarters | Fruit trees, maples, hedges, front gardens | 2 cats, 2 dogs, 4 sparrows | Dogs walk with their owners |
+| Edge of the town | Meadows with fruit trees, forest edge | 6 cows, 1 fox | Cows graze and stay on their pasture |
+
+Sample first: the jetty at Drei Weieren with three kinds of trees, one bush, reeds and six ducks. The rest is built after Adrian has confirmed the look. It starts after the samples for bus, light and people ([FR-089](#proposed-fr-089)).
+
+Not part of this: swans (not documented for these places), the Wildpark Peter und Paul, and the dog of [FR-084](#fr-084). Seasons ([FR-103](#proposed-fr-103)) would only change the colour of the leaves.
+
+### Open questions for FR-104
+
+Decided by Adrian on 2 January 2027 as proposed.
+
+| # | Question | Decision |
+|---:|---|---|
+| 1 | Duck, sparrow, crow and squirrel were only found with the licence CC BY, but [FR-089](#proposed-fr-089), point 7, allows only CC0 or self-made. Allow CC BY with the author named in the info menu? | Yes, for models of animals and plants |
+| 2 | Is the jetty at Drei Weieren the right sample? | Yes |
+| 3 | If the city publishes no tree data with species, is the estimate per area enough? | Yes |
+
+### <a id="proposed-fr-106"></a>FR-106 Natural grass
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked on 2 January 2027 for more natural grass. Today meadows are one flat, evenly tinted picture. The other surfaces are covered by [FR-089](#proposed-fr-089), point 11.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | On a PC, single blades and a few flowers stand near the player (about 25 m) and move lightly in the wind. Farther away only the picture is seen, without a visible edge. | Walk over a meadow |
+| 2 | Meadows have several shades of green and patches instead of one even colour. | Pictures before and after, Adrian compares |
+| 3 | Lawns in parks such as the Stadtpark are short. Meadows at Drei Weieren and at the edge of the town are high. Which is which is content, not program code ([NFR-014](#nfr-014)). | Visit the places, change one entry |
+| 4 | A phone shows only the better picture of points 2 and 3, without blades. | Compare on the phone |
+| 5 | The speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` before and after |
+| 6 | 2027 only ([NFR-013](#nfr-013)). Pictures are self-made or CC0 and listed ([NFR-005](#nfr-005)). | Test of the years, review |
+
+Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
 
 ## Assumptions and open issues
 

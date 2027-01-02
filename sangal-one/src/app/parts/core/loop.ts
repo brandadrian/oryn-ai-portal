@@ -50,7 +50,7 @@ function movePlayer(dt: number, move: number): number {
     parts.funicular.advance(dt, turn);
     return 0;
   }
-  parts.funicular.idle();
+  parts.funicular.advance(dt, 0);
   if (game.drive) {
     parts.vehicles.driveVehicle(dt, move, turn);
     return 0;
@@ -149,13 +149,15 @@ function helpText(): string {
 
 function draw(dt: number, now: number): void {
   cityTime += dt * 1000;
+  parts.people.fillPlaces();
   parts.pedestrians.walk(cityTime);
   parts.people.dressNearPeople(cityTime, dt);
   parts.people.batchCrowd();
   parts.reactions.placeBubbles();
   parts.quality.shadowTurn(now);
   const { R: renderer, S: scene, C: camera } = parts.renderer;
-  renderer.render(scene, camera);
+  // Without the graphics card nothing can be drawn, the page loads again in a moment: app/browser-session.ts
+  if (!renderer.getContext().isContextLost()) renderer.render(scene, camera);
   const rate = meter.count(now);
   counter.show(frameRate.isShown, rate);
 }

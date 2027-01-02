@@ -49,8 +49,6 @@ footer {
 }
 #map {
   border-radius: 50%;
-  border: 2px solid #fff9;
-  box-shadow: 0 5px 20px #0003;
   display: block;
   margin-bottom: 10px;
 }
@@ -60,10 +58,6 @@ section {
   bottom: 5vh;
   text-align: center;
   white-space: nowrap;
-  background: #101c22da;
-  padding: 13px 20px;
-  border-radius: 8px;
-  font-size: 13px;
 }
 strong {
   color: #cdff85;
@@ -84,9 +78,6 @@ a {
   font-weight: bold;
 }
 
-section {
-  font-size: clamp(11px, 1vw, 14px);
-}
 @media (max-width: 1050px) {
   section {
     left: auto;

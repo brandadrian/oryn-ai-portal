@@ -1,10 +1,10 @@
 import type { HouseDrawing } from './house-drawing';
-import { Mason, type Opening } from './mason';
+import { Mason, type Opening } from '../../building-kit/masonry/mason';
 import { drawPilaster } from './pilaster';
 import { GROUND } from './storeys';
 import { drawEntrance, NICHE, PORTAL, reliefOpenings } from './tower-entrance';
 import { drawTowerTop, TOWER_RING } from './tower-top';
-import { RoundSurface, type Span } from './wall-surface';
+import { RoundSurface, type Span } from '../../building-kit/masonry/wall-surface';
 import { drawWindowGroup, groupOpening, UPPER_FLOORS, type WindowGroup } from './windows';
 
 const WINDOWS_PER_GROUP = 2;

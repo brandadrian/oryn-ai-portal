@@ -66,6 +66,8 @@ export class SpotSearch {
     });
     field.addEventListener('keydown', (event) => {
       event.stopPropagation();
+      // The key that opened the window is still held down
+      if (event.repeat && field.value === '') event.preventDefault();
       if (event.key === 'Enter') this.#found.querySelector('button')?.click();
     });
     return field;

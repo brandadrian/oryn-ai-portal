@@ -52,14 +52,19 @@ test(
 test(
   'the people of the busy places stay off the streets and reach their number (FR-111)',
   () => {
-    const isFree = (x: number, z: number) => !isOnStreet([x, z], streets);
+    const ground = {
+      isFree: (x: number, z: number) => !isOnStreet([x, z], streets),
+      // The houses are not known here
+      isBuilt: () => true,
+    };
     for (const place of people.places) {
       const count = crowdOf(place, numberAt(place, 'gut'), passingBy(people.passerGroups, place));
-      const plan = planCrowd(place, count, isFree, createRandom(1));
+      const plan = planCrowd(place, count, ground, createRandom(1));
       expect(plan.walks.length, place.name).toBe(count.walking);
       expect(plan.standing.length, place.name).toBe(count.standing);
       expect(plan.sitting.length, place.name).toBe(count.sitting);
-      const spots = [...plan.standing, ...plan.benches];
+      expect(plan.looking.length, place.name).toBe(count.looking);
+      const spots = [...plan.standing, ...plan.looking, ...plan.benches];
       expect(spots.filter(({ x, z }) => isOnStreet([x, z], streets))).toEqual([]);
     }
   },
@@ -69,4 +74,15 @@ test(
 test('a phone shows fewer people, the middle level lies between', () => {
   const place = { pc: 26, phone: 12 };
   expect(['gut', 'mittel', 'niedrig'].map((level) => numberAt(place, level))).toEqual([26, 19, 12]);
+});
+
+test('who looks into a shop window stands close to the house and looks straight at it', () => {
+  const ground = { isFree: (x: number) => x < 0, isBuilt: (x: number) => x >= 0 };
+  const place = { x: -2, z: 0, radius: 10, standing: 0, sitting: 0, looking: 1 };
+  const { looking } = planCrowd(place, crowdOf(place, 3, 0), ground, createRandom(2));
+  expect(looking).toHaveLength(3);
+  for (const { x, angle } of looking) {
+    expect(x).toBeGreaterThan(-1.5);
+    expect(Math.sin(angle)).toBeGreaterThan(0.8);
+  }
 });

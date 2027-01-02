@@ -4,8 +4,10 @@ import {
   ImageLoader,
   Mesh,
   MeshStandardMaterial,
+  NoColorSpace,
   SRGBColorSpace,
   Texture,
+  type ColorSpace,
   type Material,
   type Object3D,
 } from 'three';
@@ -73,8 +75,13 @@ export class ModelLibrary {
     const look = this.#content.looks.find(({ id }) => id === lookId);
     const model = this.#content.models.find(({ id }) => id === look?.model);
     if (!look || !model) throw new Error(`There is no entry for ${lookId}`);
-    const [shape, map] = await Promise.all([this.#shape(model.file), this.#picture(look.picture)]);
+    const [shape, map, parts] = await Promise.all([
+      this.#shape(model.file),
+      this.#picture(look.picture),
+      look.parts ? this.#files.picture(look.parts) : null,
+    ]);
     const painted = new MeshStandardMaterial({ map, roughness: ROUGHNESS });
+    if (parts) painted.userData.parts = this.#texture(parts, NoColorSpace);
     const original = clone(shape);
     original.traverse((object) => {
       if (!(object instanceof Mesh)) return;
@@ -101,7 +108,7 @@ export class ModelLibrary {
     return texture;
   }
 
-  #texture(image: HTMLImageElement): Texture {
+  #texture(image: HTMLImageElement, colorSpace: ColorSpace = SRGBColorSpace): Texture {
     const { maxWidth, sharp } = this.#settings;
     const texture = new Texture(image);
     if (image.width > maxWidth) {
@@ -113,7 +120,7 @@ export class ModelLibrary {
     }
     // glTF counts the rows of a picture from the top
     texture.flipY = false;
-    texture.colorSpace = SRGBColorSpace;
+    texture.colorSpace = colorSpace;
     texture.anisotropy = sharp;
     texture.needsUpdate = true;
     return texture;

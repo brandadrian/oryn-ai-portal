@@ -11,10 +11,13 @@ Numbers per place are in `src/content/2027/people.json` under `places` (`pc`, `p
 | FR-111 15 | Groups in front of bars with clear glasses, beer and spritz | Built |
 | FR-089 | Heads seen from close: hair lies on the head, knitted collar and cuffs, friendlier faces; arms and legs hang closer, loose hem instead of a cut at the belt | Built |
 | FR-089 | Near people with a skeleton everywhere, 24 on high and 12 on medium | Built |
+| FR-111 16 | 29 lanes as places with small numbers, people at shop windows; the nearest place is filled first | Built |
+| FR-111 17 | Seven bodies instead of four, jackets, skirt, stripes; own colours per person through a map of the parts; `NearBatch` draws equal bodies in one call; fingers hold the glass | Built |
 | FR-111 12 | Guests on restaurant terraces and at entrances | Planned |
 | FR-111 11 | Bathers at the Drei Weieren, after the Mannenweiher sample (FR-110) is merged | Planned |
 
 | Test | How | Result |
 |---|---|---|
 | FR-111 1, 2 | `tests/unit/street-rule.test.ts` | Passed for the fixed walks and placed people in the old town; no walk of a busy place crosses a street |
+| FR-111 16, 17 | `tests/unit/street-rule.test.ts`, `tests/unit/near-people.test.ts`, count per lane in the browser | Passed. In the browser (cloud, PC level) 2 to 11 people within 35 m of each lane. Draw calls PC: Marktplatz 871 to 830 or fewer, Neumarkt 1260 to 1229; phone unchanged. Speed and memory not measured yet |
 | FR-111 3, 5 to 14 | Browser run on the Mac, speed and memory on the PC | Looked at in a few pictures only |

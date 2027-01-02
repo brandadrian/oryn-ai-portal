@@ -1,5 +1,15 @@
 // SANGAL ONE · The passers-by and the player's figure. Figures: src/world/people, walking groups: src/app/people
-import { Group, type BufferGeometry, type Material, type Object3D } from 'three';
+import {
+  Frustum,
+  Group,
+  Matrix4,
+  Sphere,
+  type BufferGeometry,
+  type Material,
+  type Object3D,
+  type Scene,
+  type Vector3,
+} from 'three';
 import { parts } from '../parts';
 import { gameModels } from '../core/game-models';
 import { NearFigures } from '../../people/near-figures';
@@ -10,6 +20,7 @@ import { spawnGroups, spawnPasser, spawnStanding, spawnStill, type CityPasser } 
 import type { Hero } from '../../people/player-wardrobe';
 import { addBlobShadow } from '../../../world/people/passer';
 import { createPasserShapes, paintSoftShadow, type PasserShapes } from '../../../world/people/passer-shapes';
+import { NearBatch } from '../../../world/people/near-batch';
 import { CrowdBatch } from '../../../world/people/crowd-batch';
 import { colorNumber } from '../../../world/building-kit/wall-frame';
 import { seatsOf } from '../../../domain/people/beer-garden';
@@ -40,22 +51,39 @@ export function shadow(parent: Object3D, width: number, depth: number): void {
   addBlobShadow(shapes, parent, width, depth);
 }
 
-/** `now` is the time of the city in milliseconds, `elapsed` since the last picture in seconds. */
+/** After the camera has moved. `now` is the time of the city in milliseconds, `elapsed` since the last picture in seconds. */
 export function dressNearPeople(now: number, elapsed: number): void {
   // Models are loaded after the start, never during it
+  lookThroughCamera();
   if (!parts.start.starting) nearFigures?.update(now / 1000, elapsed);
 }
 
-function createNearFigures(): NearFigures | null {
+function createNearFigures(scene: Scene): NearFigures | null {
   const settings = content.models.people;
-  if (!settings) return null;
-  const { looks } = settings;
   const most = parts.levels.DETAIL.nearPeople;
-  return new NearFigures(people, { most, looks }, blob, {
+  if (!settings || !most) return null;
+  const { looks } = settings;
+  const grey = new Set(content.models.looks.filter(({ isGrey }) => isGrey).map(({ id }) => id));
+  return new NearFigures(people, { most, looks, grey }, new NearBatch(scene, most), {
     player: () => game,
     groundAt: (x, z) => parts.decks.walkerHeight(x, z),
     createModel: (look) => gameModels().create(look),
+    isSeen,
   });
+}
+/** More than half a person, because the camera still moves a little before the picture is drawn */
+const BODY_RADIUS_M = 3;
+const body = new Sphere();
+const view = new Frustum();
+const viewMatrix = new Matrix4();
+
+const isSeen = (place: Vector3): boolean => view.intersectsSphere(body.set(place, BODY_RADIUS_M));
+
+function lookThroughCamera(): void {
+  const { C: camera } = parts.renderer;
+  view.setFromProjectionMatrix(
+    viewMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+  );
 }
 
 /** Room a person needs to a house, a tree or a stand, in metres */
@@ -89,7 +117,7 @@ function createPlaces(scene: Parameters<typeof spawnGroups>[1]): PlaceCrowds {
   return new PlaceCrowds(scene, shapes, people, settings, {
     player: () => game,
     isKnown: ({ x, z, radius }) => parts.districtLife.isAreaLoaded(x, z, radius),
-    isFreeAround: () => isFree,
+    groundAround: () => ({ isFree, isBuilt: (x, z) => parts.traffic.gapAt(x, z) <= 0 }),
     groundAt: (x, z) => parts.decks.walkerHeight(x, z),
   });
 }
@@ -118,7 +146,7 @@ function createGardens(scene: Parameters<typeof spawnGroups>[1]): BeerGardens {
 }
 
 export function batchCrowd(): void {
-  crowd.batch(people, hero);
+  crowd.batch(people, hero, isSeen);
 }
 
 export function setup(): void {
@@ -129,7 +157,7 @@ export function setup(): void {
   shapes = createPasserShapes(tex(64, 64, paintSoftShadow), picture('faces'));
   ({ body: bodyGeo, blob, portrait: portraitMat, faces, shirt: shirtGeo, trousers, sleeves } = shapes);
   crowd = new CrowdBatch(scene, [portraitMat], blob);
-  nearFigures = createNearFigures();
+  nearFigures = createNearFigures(scene);
   places = createPlaces(scene);
   gardens = createGardens(scene);
 

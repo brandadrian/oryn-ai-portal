@@ -6,7 +6,7 @@ Both are named in `src/content/<year>/models.json` and lie below `public/assets/
 ```json
 {
   "models": [{ "id": "man", "file": "assets/models/2027/people/man.glb" }],
-  "looks": [{ "id": "man-navy", "model": "man", "picture": "assets/models/2027/people/man-navy.webp" }]
+  "looks": [{ "id": "bus-post", "model": "bus-post", "picture": "assets/models/2027/bus/post.webp" }]
 }
 ```
 
@@ -30,7 +30,7 @@ A new look of a known shape is a picture and one line in `looks`. The build chec
 ```ts
 import { gameModels } from '../core/game-models'; // in a part below src/app/parts/
 
-const model = await gameModels().create('man-navy'); // null: keep the former shape
+const model = await gameModels().create('bus-post'); // null: keep the former shape
 if (model) group.add(model);
 ```
 
@@ -40,6 +40,10 @@ Call it only when the model is needed, never during the start.
 
 Blender as a Python package, no window needed: `pip install bpy==5.3.1 numpy pillow` with Python 3.13.
 Each kind has its own script. `build_people.py` describes its call at the top. Names after the two folders build only these figures, for example `saba ueli`. The figures of the player are listed under `players` in `models.json`, with the place of the eyes that the script prints. Their build and clothes are in `player_figures.py`; curls, glasses, moustache and toothpick are put on by the game.
+
+## People
+
+Their pictures are painted in fixed reference colours. A second, small picture (`parts` in `models.json`) says which part every place belongs to: skin, hair, top, second colour (stripes, shirt below a jacket), trousers or skirt, shoes. The game gives each person own colours for these parts (`src/domain/people/near-colours.ts`) and draws all people with the same look in one call (`src/world/people/near-batch.ts`). A new piece of clothing is a line in `PICTURES` of the script and an entry in `models.json`.
 
 ## Buses (FR-087)
 

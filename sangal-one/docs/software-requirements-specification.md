@@ -1379,7 +1379,7 @@ Style, after photos Adrian showed on 2 January 2027: name plates are blue enamel
 
 ### <a id="proposed-fr-134"></a>FR-134 Lived-in facades
 
-Status: **Confirmed** by Adrian on 2 January 2027. Sample built, not yet seen by Adrian. The rest of the city waits for his yes to the look.
+Status: **Confirmed** by Adrian on 2 January 2027. Released for the whole city by Adrian on the same day («ich akzeptiere alles baue mal»). Built; he has not seen the pictures of the running game yet.
 
 Why: proposed on 2 January 2027, because the facades look smooth and clean. Adrian: «ja mach mal 1 bis 4», this is point 2. It adds to [FR-030](#fr-030) and [FR-042](#fr-042).
 
@@ -1392,9 +1392,9 @@ Why: proposed on 2 January 2027, because the facades look smooth and clean. Adri
 | 5 | Light is seen behind single windows, at most 3 of 10 per house. | Unit test, picture |
 | 6 | Which house gets what is content of 2027 and can be changed without code ([NFR-014](#nfr-014)). Nothing changes in 1910 ([NFR-013](#nfr-013)). | Content check, review |
 | 7 | All pictures are painted by the game. Real photos are only a model, none is used in the game ([NFR-005](#nfr-005)). | Review |
-| 8 | At most 1800 draw calls and 3.5 million triangles on a PC, 1200 and 1.8 million on a phone, and the memory goal holds ([NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` |
+| 8 | At most 1800 draw calls and 3.5 million triangles on a PC, 1200 and 1.8 million on a phone, and the memory goal holds ([NFR-011](#nfr-011)). Quality «Niedrig», the start level of a phone, loads no new picture: the row at Marktplatz gets shutters, boxes and plain light there, the rest of the city stays as it is. | `tools/test.sh speed` and `memory` |
 
-Sample first: the row of houses on the north side of Marktplatz, from number 24 to Ryser Optik. Shutters, flower boxes, stains and lit windows are invented there; the models drawn after the photos of the city had none, except the boxes at Ryser Optik. The banks, Tibits, Neumarkt and the hotspots belong to [FR-119](#proposed-fr-119) and are not touched.
+Sample first: the row of houses on the north side of Marktplatz, from number 24 to Ryser Optik. Then the houses of the building kit in the old town and the districts. Shutters, flower boxes, stains and lit windows are invented there; the models drawn after the photos of the city had none, except the boxes at Ryser Optik. The banks, Tibits, Neumarkt and the hotspots belong to [FR-119](#proposed-fr-119) and are not touched.
 
 Order of work and test results: [plan-032](plan/plan-032-facades.md).
 

@@ -1,5 +1,11 @@
 {
-  "source": "FR-134, sample on the north side of the Marktplatz. Stains, lit windows, shutters and flower boxes are invented, the real houses were only a model for the style",
+  "source": "FR-134: the houses of the building kit in the city, and the north side of the Marktplatz house by house. Stains, lit windows, shutters and flower boxes are invented, the real houses were only a model for the style",
+  "city": {
+    "stainsPer10m": 2,
+    "streaks": 0.35,
+    "lit": 0.1,
+    "flowers": { "fronts": 0.3, "windows": 0.7 }
+  },
   "houses": {
     "nr24": { "hasPlaster": true, "stains": 4, "streaks": 0.45, "lit": 0.12 },
     "nr22": { "hasPlaster": true, "stains": 4, "streaks": 0.5, "lit": 0.12 },

@@ -1,7 +1,10 @@
+import type { Opening } from '../../../domain/city/front-openings';
 import type { Point } from '../../../shared/geometry';
+import type { Random } from '../../../shared/random';
 import type { BuildingKit, ShopSign } from '../building-kit';
 import type { CityBatch } from '../city-batch';
 import type { HouseStyle } from '../house-style';
+import { createWallRandom } from './wall-random';
 import { WallFrame, type Span } from '../wall-frame';
 import type { Material } from 'three';
 
@@ -45,6 +48,10 @@ export interface FacadeSite {
   windowHeight: number;
   sign: ShopSign | undefined;
   hasShop: boolean;
+  /** Own numbers of this wall for stains, light and flowers */
+  random: Random;
+  /** Windows in the wall drawn so far */
+  openings: Opening[];
 }
 
 /** In front of a measured wall, so that parts do not disappear in it */
@@ -85,6 +92,8 @@ export function createSite(
     windowHeight: Math.min(style.windowHeight, floorHeight * 0.66),
     sign,
     hasShop,
+    random: createWallRandom(wall),
+    openings: [],
   };
 }
 

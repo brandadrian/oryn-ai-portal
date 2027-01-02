@@ -5,36 +5,13 @@ import { shuttersBeside, type Opening } from '../../../../domain/city/front-open
 import { followWall, wallPiecesBehind } from '../../../../domain/city/wall-profile';
 import { pickFrom, type Random } from '../../../../shared/random';
 import { drawPicture, type PictureArea } from '../../../building-kit/picture-area';
-import { BAND_AREA, mirrored, PLASTER_M, STAIN_AREA, STREAK_AREAS, upsideDown } from './finish-pictures';
+import { drawStains, WEATHER_OUT_M } from '../../../building-kit/weather';
+import { PLASTER_M, type WeatherMaterials } from '../../../building-kit/weather-pictures';
 import type { PhotoFront } from './photo-front';
 
-/** The plaster lies on the wall, the stains on the plaster, and both behind the windows */
-const OUT_M = { plaster: 0.004, stain: 0.007 };
 const SHUTTER_OUT_M = 0.06;
 const LEAF_GREENS = [0x4d7a35, 0x3f6a2e, 0x5f8a42] as const;
 const BOX_COLOR = 0x6b4a3a;
-
-type Draw = (area: PictureArea, place: Opening) => void;
-
-function drawWeather(front: PhotoFront, look: FacadeLook, random: Random, draw: Draw): void {
-  const { length, height } = front;
-  draw(BAND_AREA, { along: 0, up: 0.6, width: length, height: 1.2 });
-  draw(upsideDown(BAND_AREA), { along: 0, up: height - 0.8, width: length, height: 1.6 });
-  for (let i = 0; i < look.stains; i++) {
-    const width = Math.min(length * 0.6, 2.5 + random() * 2.5);
-    const tall = 2 + random() * 3;
-    const along = ((i + 0.5) / look.stains - 0.5) * (length - width);
-    const up = tall / 2 + random() * (height - tall);
-    draw(random() < 0.5 ? STAIN_AREA : mirrored(STAIN_AREA), { along, up, width, height: tall });
-  }
-  for (const { along, up, width, height: tall } of front.rows.flat()) {
-    const isStreaked = random() < look.streaks;
-    const streak = 0.8 + random() * 1.1;
-    const area = STREAK_AREAS[Math.floor(random() * STREAK_AREAS.length)];
-    if (isStreaked && area)
-      draw(area, { along, up: up - (tall + streak) / 2, width: width + 0.15, height: streak });
-  }
-}
 
 function drawShutters(front: PhotoFront, { color, rows }: NonNullable<FacadeLook['shutters']>): void {
   const tone = new Color(color).getHex();
@@ -61,22 +38,19 @@ function drawFlowerBox(front: PhotoFront, opening: Opening, colors: readonly num
   }
 }
 
-/** To be called once all windows of the front are drawn. Fronts without a look in the content stay clean. */
-export function finishFront(front: PhotoFront): void {
-  const { look, kit } = front;
-  if (!look || !kit.finish) return;
-  const { plaster, stains } = kit.finish;
-  const { length, height, random } = front;
-  const pieces = wallPiecesBehind(front.line, kit.finish.walls);
+/** Plaster and stains follow the measured wall behind the front */
+function drawWeather(front: PhotoFront, look: FacadeLook, { plaster, stains }: WeatherMaterials): void {
+  const { length, height, random, kit } = front;
+  const pieces = wallPiecesBehind(front.line, kit.facades?.walls ?? []);
   const drawOnWall = (
     material: Material,
     area: PictureArea,
     out: number,
-    { along, up, width, height }: Opening,
+    { along, up, ...size }: Opening,
   ) => {
-    const [left, low, high] = [along - width / 2, up - height / 2, up + height / 2];
-    const pictureAt = (at: number) => area.left + ((at - left) / width) * (area.right - area.left);
-    for (const { from, to, outFrom, outTo } of followWall(pieces, left, left + width))
+    const [left, low, high] = [along - size.width / 2, up - size.height / 2, up + size.height / 2];
+    const pictureAt = (at: number) => area.left + ((at - left) / size.width) * (area.right - area.left);
+    for (const { from, to, outFrom, outTo } of followWall(pieces, left, left + size.width))
       drawPicture(
         kit.site.batch,
         { material, area: { ...area, left: pictureAt(from), right: pictureAt(to) } },
@@ -90,11 +64,20 @@ export function finishFront(front: PhotoFront): void {
   };
   if (look.hasPlaster) {
     const area = { left: 0, right: length / PLASTER_M, top: height / PLASTER_M, bottom: 0 };
-    drawOnWall(plaster, area, OUT_M.plaster, { along: 0, up: height / 2, width: length, height });
+    drawOnWall(plaster, area, WEATHER_OUT_M.plaster, { along: 0, up: height / 2, width: length, height });
   }
-  drawWeather(front, look, random, (area, place) => {
-    drawOnWall(stains, area, OUT_M.stain, place);
+  const wall = { length, height, bottom: 0, openings: front.rows.flat() };
+  drawStains(wall, look, random, (area, place) => {
+    drawOnWall(stains, area, WEATHER_OUT_M.stain, place);
   });
+}
+
+/** To be called once all windows of the front are drawn. Fronts without a look in the content stay clean. */
+export function finishFront(front: PhotoFront): void {
+  const { look, kit, random } = front;
+  if (!look) return;
+  const { weather } = kit.site.tools.kit;
+  if (weather) drawWeather(front, look, weather);
   if (look.shutters) drawShutters(front, look.shutters);
   if (!look.flowers) return;
   const colors = look.flowers.colors.map((color) => new Color(color).getHex());

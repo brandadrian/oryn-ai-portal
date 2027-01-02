@@ -5,7 +5,6 @@ import { LetterSheet, type Lettering } from '../../../building-kit/letter-sheet'
 import { drawPicture, type PictureArea } from '../../../building-kit/picture-area';
 import type { Triangle } from '../../../city/measured-triangles';
 import type { Corners } from '../../../building-kit/face-batch';
-import { createFinishMaterials, type FinishMaterials } from './finish-pictures';
 import type { FaceLine, MarketFace } from './market-face';
 import type { MarketSite } from './market-site';
 
@@ -20,7 +19,7 @@ export interface PhotoKit {
   slateRoof: MeshStandardMaterial;
   /** Walls that have a front of their own and get none of the building kit */
   fronts: FaceLine[];
-  finish?: MarketFacades & FinishMaterials;
+  facades?: MarketFacades;
 }
 
 /** Looks of the fronts by name */
@@ -40,7 +39,7 @@ export const createPhotoKit = (
   random: createRandomFor(2026),
   slateRoof,
   fronts: [],
-  finish: facades && { ...createFinishMaterials(), ...facades },
+  facades,
 });
 
 /** Text with its height in metres; `longest` keeps it narrow enough */

@@ -36,15 +36,28 @@ export function divideIntoColumns({ frame, style }: FacadeSite): Columns {
 }
 
 /** One window without shutters: glass with or without a curtain, each pane a little lighter or darker. */
-export function drawWindow({ frame, style }: FacadeSite, opening: Opening): void {
+export function drawWindow(site: FacadeSite, opening: Opening): void {
+  const { frame, style } = site;
   const { along, up, width, height, out = GLASS_OUT_M } = opening;
   const light = 0.72 + style.random() * 0.28;
   const tint = new Color(light, light, light).getHex();
   const size = [width, height, 1] as const;
-  frame.part(style.random() < 0.45 ? 'curtain' : 'pane', [along, up, out], size, tint);
+  const kind = style.random() < 0.45 ? 'curtain' : 'pane';
+  if (isNextLit(site)) drawLight(site, opening, out);
+  else frame.part(kind, [along, up, out], size, tint);
   frame.part('frame', [along, up, out - 0.025], size, style.stone);
   frame.part('sash', [along, up, out - 0.025], size, style.sash ?? WHITE);
   frame.part('frameFar', [along, up, out], size, style.stone);
+  if (out === GLASS_OUT_M) site.openings.push(opening);
+}
+
+const isNextLit = ({ kit: { cityLook }, random }: FacadeSite): boolean =>
+  cityLook !== undefined && random() < cityLook.lit;
+
+/** Joined with all other lit windows, so it takes no draw call of its own. */
+function drawLight({ frame, kit }: FacadeSite, { along, up, width, height }: Opening, out: number): void {
+  const [across, upwards] = [width / 2, height / 2];
+  frame.face(kit.materials.lit, [along - across, along + across], [up - upwards, up + upwards], out);
 }
 
 /** One window of an upper floor, or a group of them, with shutters and a small roof if the house has them. */

@@ -19,11 +19,23 @@ const look = z.strictObject({
   flowers: z.strictObject({ colors: z.array(color).min(1), rows }).optional(),
 });
 
+/** Houses of the building kit, in the old town and in the districts */
+const city = z.strictObject({
+  /** Number of large pale stains on ten metres of wall */
+  stainsPer10m: z.number().nonnegative(),
+  streaks: share,
+  lit: share,
+  /** Share of the fronts at a street with flower boxes, and of their windows. Only on houses without own description */
+  flowers: z.strictObject({ fronts: share, windows: share }),
+});
+
 export const facades = z.strictObject({
   source: text,
+  city,
   /** By the name of the front */
   houses: z.record(z.string(), look),
 });
 
 export type FacadesContent = z.infer<typeof facades>;
+export type CityLook = z.infer<typeof city>;
 export type FacadeLook = z.infer<typeof look>;

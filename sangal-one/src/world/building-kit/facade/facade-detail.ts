@@ -18,10 +18,10 @@ interface Cell extends Point {
   kind: string;
 }
 
-const NEAR_KINDS = ['frame', 'sash', 'shutter'];
+const NEAR_KINDS = ['frame', 'sash', 'shutter', 'flowerBox'];
 const FAR_KINDS = ['frameFar', 'shutterFar'];
 const HOOD_KINDS = ['hood', 'trim'];
-const GLASS_KINDS = ['pane', 'curtain', 'lit'];
+const GLASS_KINDS = ['pane', 'curtain'];
 
 /** Parts of the facades of the old town. Far away the small ones are hidden or replaced by simple forms. */
 export class FacadeDetail {
@@ -65,6 +65,6 @@ export function isShown(kind: string, distance: number, range: DetailRange): boo
   if (NEAR_KINDS.includes(kind)) return distance < range.near;
   if (FAR_KINDS.includes(kind)) return distance >= range.near && distance < range.far;
   if (HOOD_KINDS.includes(kind)) return distance < range.hood;
-  if (kind === 'pane' || kind === 'lit') return true;
+  if (kind === 'pane') return true;
   return distance < (kind === 'part' ? range.part : range.small);
 }

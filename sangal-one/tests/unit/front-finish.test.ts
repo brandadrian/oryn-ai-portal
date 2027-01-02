@@ -8,7 +8,6 @@ import { followWall, wallPiecesBehind } from '../../src/domain/city/wall-profile
 import type { Position } from '../../src/shared/geometry';
 import { createRandomFor } from '../../src/shared/random';
 import { CityBatch } from '../../src/world/building-kit/city-batch';
-import { isShown } from '../../src/world/building-kit/facade/facade-detail';
 import { finishFront } from '../../src/world/places/old-town/market-square/front-finish';
 import { PhotoFront } from '../../src/world/places/old-town/market-square/photo-front';
 import type { PhotoKit } from '../../src/world/places/old-town/market-square/photo-kit';
@@ -64,22 +63,34 @@ it('rough plaster is as light as dark, so that the colour of the wall stays', ()
 });
 
 /** A wall of 9 by 12 metres with two rows of four windows */
-function drawFront(look?: FacadeLook) {
+function drawFront(look?: FacadeLook, hasLargePictures = true) {
   const batch = new CityBatch(new BoxGeometry());
   const lumps: unknown[] = [];
-  const [plaster, stains] = [new MeshStandardMaterial(), new MeshStandardMaterial()];
+  const [plaster, stains, lit] = [
+    new MeshStandardMaterial(),
+    new MeshStandardMaterial(),
+    new MeshStandardMaterial(),
+  ];
   const kit = {
-    site: { batch, lumps: { add: (...lump: unknown[]) => lumps.push(lump) }, tools: { shapes: {} } },
+    site: {
+      batch,
+      lumps: { add: (...lump: unknown[]) => lumps.push(lump) },
+      tools: {
+        shapes: {},
+        kit: { materials: { lit }, weather: hasLargePictures ? { plaster, stains } : undefined },
+      },
+    },
     random: createRandomFor(2026),
     fronts: [],
-    finish: { plaster, stains, houses: look ? { sample: look } : {}, walls: [] },
+    facades: { houses: look ? { sample: look } : {}, walls: [] },
   } as unknown as PhotoKit;
   const front = new PhotoFront(kit, { line: [0, 0, 9, 0], base: 0, eave: 12, photo: [0, 900, 1200, 0], look: 'sample' }); // prettier-ignore
   for (const top of [200, 600]) drawWindows(front, [[150, 350, 550, 750], 80], [top, top + 150], 0xffffff);
   finishFront(front);
   const count = (kind: string) =>
     [...batch.parts.values()].filter((part) => part.kind === kind).flatMap(({ copies }) => copies).length;
-  return { batch, lumps, plaster, stains, count };
+  const litWindows = batch.faces.has(lit) ? batch.trianglesOf(lit)[0].length / (2 * 9) : 0;
+  return { batch, lumps, plaster, stains, count, litWindows };
 }
 
 describe('a front with traces of weather and life (FR-134)', () => {
@@ -93,28 +104,30 @@ describe('a front with traces of weather and life (FR-134)', () => {
   };
 
   it('stays as it was without a look in the content', () => {
-    const { batch, lumps, count } = drawFront();
-    expect([batch.faces.size, lumps.length, count('lit'), count('shutter')]).toEqual([0, 0, 0, 0]);
+    const { batch, lumps, count, litWindows } = drawFront();
+    expect([batch.faces.size, lumps.length, litWindows, count('shutter')]).toEqual([0, 0, 0, 0]);
     expect(count('pane') + count('curtain')).toBe(8);
   });
 
   it('gets plaster, stains, lit windows, shutters and flower boxes', () => {
-    const { batch, lumps, plaster, stains, count } = drawFront(look);
+    const { batch, lumps, plaster, stains, count, litWindows } = drawFront(look);
     expect(batch.trianglesOf(plaster)[0]).toHaveLength(2 * 9);
     // Foot, eave, three stains and a streak below each of the eight windows
     expect(batch.trianglesOf(stains)[0]).toHaveLength(13 * 2 * 9);
-    expect([count('lit'), count('pane') + count('curtain'), count('shutter')]).toEqual([8, 0, 8]);
+    expect([litWindows, count('pane') + count('curtain'), count('shutter')]).toEqual([8, 0, 8]);
     expect(lumps.length).toBeGreaterThanOrEqual(4 * 5);
+  });
+
+  it('has no pictures of plaster and stains on a phone, which has no memory for them', () => {
+    const { batch, plaster, stains, count, litWindows } = drawFront(look, false);
+    expect([batch.faces.has(plaster), batch.faces.has(stains)]).toEqual([false, false]);
+    expect([litWindows, count('shutter')]).toEqual([8, 8]);
   });
 
   it('is the same after every start', () => {
     const [first, second] = [drawFront(look), drawFront(look)];
     expect(first.batch.trianglesOf(first.stains)).toEqual(second.batch.trianglesOf(second.stains));
   });
-});
-
-it('lit windows are seen from afar like the other panes', () => {
-  expect(isShown('lit', 500, { near: 1, hood: 1, far: 1, part: 1, small: 1 })).toBe(true);
 });
 
 it('only some windows of the sample are lit', () => {

@@ -1,10 +1,10 @@
 // Pictures of rough plaster, streaks and stains that lie over the walls (FR-134)
 import type { MeshStandardMaterial } from 'three';
-import { plasterRelief } from '../../../../domain/city/plaster-relief';
-import { createRandomFor, type Random } from '../../../../shared/random';
-import type { PictureArea } from '../../../building-kit/picture-area';
-import { paintTexture, type Context } from '../../../rendering/canvas-texture';
-import { createPlacedSurface } from '../../../rendering/materials';
+import { plasterRelief } from '../../domain/city/plaster-relief';
+import { createRandomFor, type Random } from '../../shared/random';
+import type { PictureArea } from './picture-area';
+import { paintTexture, type Context } from '../rendering/canvas-texture';
+import { createPlacedSurface } from '../rendering/materials';
 
 const SEED = 134;
 const PLASTER = { px: 512, strength: 0.34, strongest: 0.4 };
@@ -15,8 +15,8 @@ const STREAK_PX = 64;
 const STREAKS = 3;
 const DIRT = '74,67,56';
 
-/** Pictures that lie over the walls, shared by all fronts */
-export interface FinishMaterials {
+/** Pictures that lie over the walls, shared by the whole city */
+export interface WeatherMaterials {
   plaster: MeshStandardMaterial;
   stains: MeshStandardMaterial;
 }
@@ -109,7 +109,7 @@ function createOverlay(
   return material;
 }
 
-export function createFinishMaterials(): FinishMaterials {
+export function createWeatherMaterials(): WeatherMaterials {
   const random = createRandomFor(SEED);
   return {
     plaster: createOverlay(PLASTER.px, PLASTER.px, paintPlaster),

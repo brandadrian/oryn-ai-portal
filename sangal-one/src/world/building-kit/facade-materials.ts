@@ -12,7 +12,7 @@ const PLASTER_COLORS = [
 const PICTURE_PX = 256;
 const SPOTS = 70;
 /** Glass with light behind it: a little of the sky, the rest is the room */
-const LIT_GLASS = { reflection: 0x3a4046, light: 0xffffff, strength: 0.85 };
+const LIT_GLASS = { reflection: 0x3a4046, light: 0xffffff, plainLight: 0xa9834f, strength: 0.85 };
 
 /** Walls of one kind share two pictures. That saves memory and nobody sees the repetition. */
 export class PlasterPictures {
@@ -99,15 +99,15 @@ function paintLitRoom(context: Context, fill: Fill): void {
   fill(53, 0, 11, 128, '#f6e3bd88');
 }
 
-function createLitGlass(): MeshStandardMaterial {
-  const room = paintTexture(64, 128, paintLitRoom);
-  return new MeshStandardMaterial({
-    color: LIT_GLASS.reflection,
-    emissive: LIT_GLASS.light,
-    emissiveMap: room,
-    emissiveIntensity: LIT_GLASS.strength,
-    roughness: 0.28,
-  });
+/** Weak devices get plain warm light, which needs no picture. */
+function createLitGlass(hasPicture: boolean): MeshStandardMaterial {
+  const material = createPlacedSurface(null, LIT_GLASS.reflection);
+  material.emissiveIntensity = LIT_GLASS.strength;
+  material.roughness = 0.28;
+  material.userData.isOverlay = true;
+  if (hasPicture) material.emissiveMap = paintTexture(64, 128, paintLitRoom);
+  material.emissive.set(hasPicture ? LIT_GLASS.light : LIT_GLASS.plainLight);
+  return material;
 }
 
 function createShopWindow(kind: number, random: Random): MeshStandardMaterial {
@@ -140,7 +140,11 @@ export interface FacadeMaterials {
 }
 
 /** The order of the pictures is fixed, because they share one sequence of random numbers. */
-export function createFacadeMaterials(random: Random, pictures: PlasterPictures): FacadeMaterials {
+export function createFacadeMaterials(
+  random: Random,
+  pictures: PlasterPictures,
+  hasLargePictures = true,
+): FacadeMaterials {
   return {
     plaster: PLASTER_COLORS.map((color) => createPlacedSurface(pictures.get(16), color)),
     stoneWall: createPlacedSurface(pictures.get(20, true), 0xd6c9af),
@@ -148,7 +152,7 @@ export function createFacadeMaterials(random: Random, pictures: PlasterPictures)
     whiteWall: createPlacedSurface(pictures.get(12), 0xf4f0e6),
     pane: createGlass(false, 0.28),
     curtain: createGlass(true, 0.35),
-    lit: createLitGlass(),
+    lit: createLitGlass(hasLargePictures),
     shopWindows: Array.from({ length: SHOP_WINDOW_KINDS }, (_, kind) => createShopWindow(kind, random)),
     painted: new MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }),
     plain: new MeshStandardMaterial({ roughness: 0.85 }),

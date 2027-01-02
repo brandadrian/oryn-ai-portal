@@ -54,7 +54,7 @@ export class PhotoFront {
     this.length = this.face.length;
     this.height = eave - base;
     this.scale = [this.length / (right - left), this.height / (foot - top)];
-    this.look = look ? kit.finish?.houses[look] : undefined;
+    this.look = look ? kit.facades?.houses[look] : undefined;
     this.random = createRandomFor(line[0] * 10);
     this.#photo = photo;
     this.#step = step;

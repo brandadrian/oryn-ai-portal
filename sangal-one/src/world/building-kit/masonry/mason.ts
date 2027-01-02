@@ -1,8 +1,8 @@
 import type { Material } from 'three';
 import type { Position } from '../../../shared/geometry';
-import type { CityBatch } from '../../building-kit/city-batch';
-import { WHOLE_PICTURE, type UvCorners } from '../../building-kit/face-batch';
-import type { Size } from '../../building-kit/shape-builder';
+import type { CityBatch } from '../city-batch';
+import { WHOLE_PICTURE, type UvCorners } from '../face-batch';
+import type { Size } from '../shape-builder';
 import type { Span, WallSurface } from './wall-surface';
 
 /** Place on a front: metres to the right, above the foot and towards the street */
@@ -24,7 +24,7 @@ export interface Opening {
 
 type Spots = readonly [WallSpot, WallSpot, WallSpot, WallSpot];
 
-/** The picture of the stone shows this many metres */
+/** Metres that the picture of the stone shows, unless the front says something else */
 const PICTURE_M = 4;
 
 const isInside = (value: number, [from, to]: Span): boolean => value > from && value < to;
@@ -40,16 +40,18 @@ export class Mason {
   readonly batch: CityBatch;
   readonly surface: WallSurface;
   readonly #material: Material;
+  readonly #pictureWidth: number;
 
-  constructor(batch: CityBatch, surface: WallSurface, material: Material) {
+  constructor(batch: CityBatch, surface: WallSurface, material: Material, pictureWidth = PICTURE_M) {
     this.batch = batch;
     this.surface = surface;
     this.#material = material;
+    this.#pictureWidth = pictureWidth;
   }
 
   /** The same front with another material or for other details */
   with(material: Material, batch = this.batch): Mason {
-    return new Mason(batch, this.surface, material);
+    return new Mason(batch, this.surface, material, this.#pictureWidth);
   }
 
   /** Any face, its corners in order. The picture follows the wall, or the depth where a face stands across it. */
@@ -58,7 +60,7 @@ export class Mason {
     const isAcross = Math.abs(first[0] - third[0]) < 1e-6;
     const isLevel = spots.every(([, up]) => up === first[1]);
     const pictureOf = ([along, up, out]: WallSpot) =>
-      [(isAcross ? out : along) / PICTURE_M, (isLevel ? out : up) / PICTURE_M] as const;
+      [(isAcross ? out : along) / this.#pictureWidth, (isLevel ? out : up) / this.#pictureWidth] as const;
     const [, second, , fourth] = spots;
     this.#add(spots, [pictureOf(first), pictureOf(second), pictureOf(third), pictureOf(fourth)]);
   }
@@ -171,7 +173,7 @@ export class Mason {
     for (const height of up) this.ledge(along, height, [-depth, 0]);
   }
 
-  /** Raised pointed stone, the ornament of this house */
+  /** Raised pointed stone */
   lozenge([along, up, out]: WallSpot, [width, height]: readonly [number, number], rise: number): void {
     const tip: WallSpot = [along, up, out + rise];
     const corners: WallSpot[] = [

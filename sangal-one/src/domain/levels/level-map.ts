@@ -9,6 +9,8 @@ interface Surface {
   name?: string | null;
   /** Below the ground */
   under?: boolean;
+  /** Below a roof although the ground is cut open there, so the camera stays low */
+  roofed?: boolean;
   /** Thickness of a bridge */
   thick?: number;
 }

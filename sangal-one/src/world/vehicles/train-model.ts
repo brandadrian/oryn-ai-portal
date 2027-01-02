@@ -133,7 +133,7 @@ export function widthAt(height: number): number {
 }
 
 /** How far the windscreen is set back at a height */
-export function setBack(height: number): number {
-  const [from, low, to, high] = rowsAround(NOSE, height);
+export function setBack(height: number, nose: readonly (readonly [number, number])[] = NOSE): number {
+  const [from, low, to, high] = rowsAround(nose, height);
   return low + ((high - low) * (height - from)) / (to - from);
 }

@@ -8,6 +8,7 @@ import {
   steepnessOf,
   type Triangle,
 } from '../../city/measured-triangles';
+import { isOnLine } from '../../building-kit/masonry/surveyed-line';
 import type { HouseDrawing } from './house-drawing';
 
 type Range = readonly [first: number, count: number];
@@ -36,14 +37,15 @@ const isAtTower = ({ tower }: TibitsContent, triangle: Triangle): boolean =>
     ([x, , z]) => Math.hypot(x - tower.centre[0], z - tower.centre[1]) < tower.radius + TOWER_MARGIN_M,
   );
 
-/** True if the corner stands on the line of a front */
-function isOnFront([x, , z]: Position, { from, to }: TibitsContent['fronts'][number]): boolean {
-  const [dx, dz] = [to[0] - from[0], to[1] - from[1]];
-  const length = Math.hypot(dx, dz);
-  const along = ((x - from[0]) * dx + (z - from[1]) * dz) / length;
-  const away = Math.abs((x - from[0]) * dz - (z - from[1]) * dx) / length;
-  return away < FRONT_MARGIN_M && along > -FRONT_MARGIN_M && along < length + FRONT_MARGIN_M;
-}
+const isOnFront = (corner: Position, { from, to }: TibitsContent['fronts'][number]): boolean =>
+  isOnLine(
+    corner,
+    [
+      { x: from[0], z: from[1] },
+      { x: to[0], z: to[1] },
+    ],
+    { away: FRONT_MARGIN_M, past: FRONT_MARGIN_M },
+  );
 
 /** Roof and back walls as they were surveyed. The fronts and the tower are left out, they are drawn by hand. */
 export function drawSurveyedShell({ main, materials, content }: HouseDrawing, tile: SurveyedTile): void {

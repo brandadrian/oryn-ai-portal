@@ -39,7 +39,7 @@ Call it only when the model is needed, never during the start.
 ## Scripts
 
 Blender as a Python package, no window needed: `pip install bpy==5.3.1 numpy pillow` with Python 3.13.
-Each kind has its own script. `build_people.py` describes its call at the top.
+Each kind has its own script. `build_people.py` describes its call at the top. Names after the two folders build only these figures, for example `saba ueli`. The figures of the player are listed under `players` in `models.json`, with the place of the eyes that the script prints. Their build and clothes are in `player_figures.py`; curls, glasses, moustache and toothpick are put on by the game.
 
 ## Buses (FR-087)
 
@@ -47,4 +47,6 @@ Each kind has its own script. `build_people.py` describes its call at the top.
 
 ## Sample car (FR-122)
 
-`car.py` makes `car/hatch.glb` and its picture. The meshes named `paint` take the colour of the car, all others the picture; `src/world/vehicles/car-model.ts` uses the names. The number plates are added by the game. For now only the own car uses it.
+`car.py` makes the cars, vans and the small lorry in `car/` and the picture they share. Each file holds three forms: `near`, `far` and `parked`. The meshes named `paint` take the colour of the car, all others the picture; `src/world/vehicles/car-model.ts` uses the names. The empties `plate-front` and `plate-back` say where the game adds the number plates.
+
+`trains.py` makes the cars of the three trains at the station and of the Appenzeller Bahn in `train/` and the picture they share. Each file holds `near` and `far`; `src/world/vehicles/station-train.ts` uses the names.

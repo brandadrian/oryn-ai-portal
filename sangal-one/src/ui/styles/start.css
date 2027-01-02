@@ -233,27 +233,6 @@ html.starting body > :not(#game, #start, script, #say, #loading) {
   }
 }
 /* Einstellungen */
-#settingsTrigger {
-  position: absolute;
-  top: calc(5vh + 148px);
-  right: calc(3vw + 42px);
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  color: #fff;
-  background: #142221da;
-  border: 1px solid #fff5;
-  border-radius: 50%;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-}
-#settingsTrigger:hover {
-  background: #253e34;
-}
-#big:not([hidden]) ~ #settingsTrigger {
-  display: none;
-}
 #settings {
   background: #102022f5;
   border: 1px solid #ffffff29;
@@ -361,7 +340,6 @@ html.starting body > :not(#game, #start, script, #say, #loading) {
   bottom: 10px;
   width: 60px;
   height: 60px;
-  font-size: 12px;
 }
 #tc .bG {
   display: none;
@@ -369,7 +347,6 @@ html.starting body > :not(#game, #start, script, #say, #loading) {
   bottom: 80px;
   width: 60px;
   height: 60px;
-  font-size: 12px;
 }
 html.boxer:not(.driving) #tc :is(.bP, .bG) {
   display: block;

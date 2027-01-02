@@ -1,3 +1,5 @@
+import { showKeyLabel } from '../key-label';
+
 /** Text button at the edge of the screen that shows whether the sound is on. */
 export class SoundButton {
   #button = document.createElement('button');
@@ -7,7 +9,7 @@ export class SoundButton {
   /** `keyLabel` is the key that does the same, empty without a keyboard. */
   constructor(texts: { on: string; off: string }, keyLabel: string, onPress: () => void) {
     this.#texts = texts;
-    this.#keyLabel = keyLabel && `\u3000${keyLabel}`;
+    this.#keyLabel = keyLabel;
     this.#button.id = 'soundTrigger';
     this.#button.onclick = () => {
       onPress();
@@ -17,6 +19,6 @@ export class SoundButton {
   }
 
   show(isOn: boolean): void {
-    this.#button.textContent = (isOn ? this.#texts.on : this.#texts.off) + this.#keyLabel;
+    showKeyLabel(this.#button, isOn ? this.#texts.on : this.#texts.off, this.#keyLabel);
   }
 }

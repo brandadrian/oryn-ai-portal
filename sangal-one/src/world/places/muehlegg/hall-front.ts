@@ -2,6 +2,11 @@ import type { Position } from '../../../shared/geometry';
 import { DARK_RED, FLOOR, RED, RIDGE, roofAt, STONE, TOP, WIDTH } from './hall-roof';
 import type { Hall } from './site';
 
+/** The opening beside the red leaf */
+const DOOR = { left: -2.06, right: -0.86, top: FLOOR + 2.9 };
+/** Middle of the red leaf, pushed aside */
+const LEAF = -2.62;
+
 /** Brick field of the gable */
 function drawBrickwork({ site, front }: Hall): void {
   const { goldBrick } = site.materials;
@@ -15,25 +20,24 @@ function drawBrickwork({ site, front }: Hall): void {
       ...uv(third),
     ]);
   };
-  front.wall(goldBrick, -WIDTH, FLOOR - 0.1, 0, low, 0, 1);
+  front.wall(goldBrick, -WIDTH, FLOOR - 0.1, DOOR.left, low, 0, 1);
+  front.wall(goldBrick, DOOR.right, FLOOR - 0.1, 0, low, 0, 1);
+  front.wall(goldBrick, DOOR.left, DOOR.top, DOOR.right, low, 0, 1);
   triangle([-WIDTH, low], [0, low], [0, roofAt(0) - 0.1]);
   triangle([-WIDTH, low], [0, roofAt(0) - 0.1], [RIDGE, TOP - 0.12]);
   triangle([-WIDTH, low], [RIDGE, TOP - 0.12], [-WIDTH, roofAt(-WIDTH) - 0.1]);
 }
 
-/** Red sliding door, half open */
-function drawDoor({ site, front }: Hall): void {
+/** Red sliding door, open */
+function drawDoor({ front }: Hall): void {
   const y = FLOOR;
-  front.box(-1.32, y + 1.45, 0.02, 1, 2.9, 0.06, 0x1b1512);
-  front.box(-1.32, y + 0.1, -0.9, 1, 0.1, 1.8, 0x8a7a66);
-  front.wall(site.materials.ply, -1.8, y, -0.85, y + 2.9, -2.2, 1);
-  front.box(-1.3, y + 1.7, -2.1, 0.62, 0.7, 0.05, 0x15181b);
-  front.box(-2.38, y + 1.42, 0.1, 1.12, 2.84, 0.08, RED);
-  for (const side of [-2.9, -1.86]) front.box(side, y + 1.42, 0.15, 0.1, 2.84, 0.04, DARK_RED);
-  for (const rise of [0.06, 1.35, 2.15, 2.8]) front.box(-2.38, y + rise, 0.15, 1.12, 0.12, 0.04, DARK_RED);
+  front.box((DOOR.left + DOOR.right) / 2, y - 0.11, 0.2, DOOR.right - DOOR.left, 0.2, 0.5, STONE);
+  front.box(LEAF, y + 1.42, 0.18, 1.12, 2.84, 0.08, RED);
+  for (const side of [LEAF - 0.52, LEAF + 0.52]) front.box(side, y + 1.42, 0.23, 0.1, 2.84, 0.04, DARK_RED);
+  for (const rise of [0.06, 1.35, 2.15, 2.8]) front.box(LEAF, y + rise, 0.23, 1.12, 0.12, 0.04, DARK_RED);
   for (let step = -2; step <= 2; step++)
-    front.box(-2.38 + step * 0.18, y + 0.72, 0.145, 0.02, 1.15, 0.02, DARK_RED);
-  front.kit('pane', -2.38, y + 2.47, 0.16, 0.56, 0.5);
+    front.box(LEAF + step * 0.18, y + 0.72, 0.225, 0.02, 1.15, 0.02, DARK_RED);
+  front.kit('pane', LEAF, y + 2.47, 0.24, 0.56, 0.5);
 }
 
 /** Posts and rails of the front, the stones below */

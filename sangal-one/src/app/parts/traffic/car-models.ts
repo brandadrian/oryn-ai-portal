@@ -4,7 +4,7 @@ import { Mesh, type Material } from 'three';
 import type { RoadVehicle } from '../../traffic/road-vehicle';
 import { createBodywork } from '../../../world/vehicles/bodywork';
 import { CarModel } from '../../../world/vehicles/car-model';
-import { gameModels } from '../../models/game-models';
+import { gameModels } from '../core/game-models';
 
 const LOOK = 'car-hatch';
 /** The files are loaded when the car is this close */

@@ -65,7 +65,6 @@ export const south = z.strictObject({
     womenBath: text,
     street: text,
     station: text,
-    departures: text,
     communityBath: z.tuple([text, text]),
     built: z.tuple([text, text]),
     kiosk: z.tuple([text, text]),

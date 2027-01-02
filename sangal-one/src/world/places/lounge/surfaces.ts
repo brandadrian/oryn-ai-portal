@@ -1,10 +1,12 @@
 import { DoubleSide, MeshStandardMaterial, type Texture } from 'three';
-import type { Random } from '../../../shared/random';
+import { createRandomFor, type Random } from '../../../shared/random';
 import type { BuildingKit } from '../../building-kit/building-kit';
 import { addGrain, paintTexture } from '../../rendering/canvas-texture';
 import { createSurface } from '../../rendering/materials';
 
 const RED = 0xc8302b;
+/** Own sequence, so that the shared random numbers keep their order */
+const BRICK_SEED = 8;
 
 /** Rubber: fine grain, colour per corner; two layers against flicker on the ground */
 function createRubber(
@@ -65,7 +67,10 @@ const paintSlats = (random: Random): Texture =>
     addGrain(context, 10, random);
   });
 
-const paintClinker = (random: Random): Texture =>
+const GAP_PX = { across: 64, up: 32, width: 30, height: 9 };
+
+/** Long flat bricks, with `hasGaps` every few of them are left out */
+const paintClinker = (random: Random, hasGaps = false): Texture =>
   paintTexture(256, 256, (context, fill) => {
     fill(0, 0, 256, 256, '#3a3635');
     for (let y = 0; y < 256; y += 8)
@@ -73,6 +78,9 @@ const paintClinker = (random: Random): Texture =>
         const light = 52 + random() * 34;
         fill(x, y + 1, 42, 6, `rgb(${light | 0},${(light * 0.93) | 0},${(light * 0.92) | 0})`);
       }
+    for (let row = 0; hasGaps && row * GAP_PX.up < 256; row++)
+      for (let x = (row % 2) * (GAP_PX.across / 2); x < 256; x += GAP_PX.across)
+        fill(x, row * GAP_PX.up, GAP_PX.width, GAP_PX.height, '#0d0c0c');
     addGrain(context, 16, random);
   });
 
@@ -83,6 +91,8 @@ export interface LoungeSurfaces {
   skin: MeshStandardMaterial;
   slats: MeshStandardMaterial;
   clinker: MeshStandardMaterial;
+  /** The same bricks with gaps between them */
+  perforatedClinker: MeshStandardMaterial;
   concrete: MeshStandardMaterial;
   flatRoof: MeshStandardMaterial;
 }
@@ -96,7 +106,8 @@ export function createLoungeSurfaces(random: Random, kit: BuildingKit): LoungeSu
   const skin = createSkin(random);
   const slats = createSurface(paintSlats(random), 0xe2e6e4);
   const clinker = createSurface(paintClinker(random));
+  const perforatedClinker = createSurface(paintClinker(createRandomFor(BRICK_SEED), true));
   const concrete = createSurface(kit.plasters.get(16, false), 0xb3aea7);
   const flatRoof = createSurface(kit.plasters.get(26, false), 0x8d8c87);
-  return { floor, roadway, furniture, skin, slats, clinker, concrete, flatRoof };
+  return { floor, roadway, furniture, skin, slats, clinker, perforatedClinker, concrete, flatRoof };
 }

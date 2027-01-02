@@ -11,6 +11,7 @@ import type { MenusContent } from '../content/schemas/menus';
 import type { ModelsContent } from '../content/schemas/models';
 import type { StartContent } from '../content/schemas/start';
 import type { SoundsContent } from '../content/schemas/sounds';
+import type { SignsContent } from '../content/schemas/signs';
 import type { SouthContent } from '../content/schemas/south';
 import type { StadiumContent } from '../content/schemas/stadium';
 import type { RadioContent } from '../content/schemas/radio';
@@ -24,6 +25,7 @@ import type { StreetThingsContent } from '../content/schemas/street-things';
 import type { MultergasseContent } from '../content/schemas/multergasse';
 import type { TalkContent } from '../content/schemas/talk';
 import type { TibitsContent } from '../content/schemas/tibits';
+import type { KantonalbankContent } from '../content/schemas/kantonalbank';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
@@ -41,6 +43,7 @@ import type { PeopleContent } from '../content/schemas/people';
 import type { OldTownHousesContent } from '../content/schemas/old-town-houses';
 import type { MissionsContent } from '../content/schemas/missions';
 import type { PhoneContent } from '../content/schemas/phone';
+import type { PostersContent } from '../content/schemas/posters';
 import type { RailContent } from '../content/schemas/rail';
 import type { BusesContent } from '../content/schemas/buses';
 import type { RoadTrafficContent } from '../content/schemas/road-traffic';
@@ -82,6 +85,7 @@ export interface YearContent {
   models?: ModelsContent;
   mustard?: MustardContent;
   sounds?: SoundsContent;
+  signs?: SignsContent;
   south?: SouthContent;
   dreiweieren?: DreiweierenContent;
   stadium?: StadiumContent;
@@ -97,6 +101,7 @@ export interface YearContent {
   station?: StationContent;
   /** Former bank at the station square */
   tibits?: TibitsContent;
+  kantonalbank?: KantonalbankContent;
   bridges?: BridgesContent;
   oldTownFurniture?: OldTownFurnitureContent;
   streetThings?: StreetThingsContent;
@@ -118,6 +123,7 @@ export interface YearContent {
   eastLanes?: OldTownHousesContent;
   marketSquare?: OldTownHousesContent;
   phone?: PhoneContent;
+  posters?: PostersContent;
   missions?: MissionsContent;
   rail?: RailContent;
   districtStreets?: DistrictStreetsContent;

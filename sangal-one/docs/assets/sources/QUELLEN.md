@@ -153,7 +153,7 @@ These photos were only looked at to choose colours, oriels and windows in `src/c
 
 ## People models of 2027 (FR-089)
 
-Base body, shape changes, skeleton and skin weights: [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2), assets under [CC0](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md), commit 3527e72 of 1 January 2027. Clothes, hair, faces and pictures are made by `tools/models/build_people.py`. Looked at on 2 January 2027.
+Base body, shape changes, skeleton and skin weights: [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2), assets under [CC0](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md), commit 3527e72 of 1 January 2027. Clothes, hair, faces and pictures are made by `tools/models/build_people.py`, also for the player's figures Saba and Ueli. No photo was used. Looked at on 2 January 2027.
 
 Plants and animals ([FR-104](../software-requirements-specification.md#proposed-fr-104)): facts and proposed models in [flora-and-fauna.md](flora-and-fauna.md).
 
@@ -184,3 +184,24 @@ Shape and picture in `public/assets/models/2027/car/` are made by our own script
 | Stop signs: line numbers and colours | `buses.json` (OpenStreetMap) |
 
 The look of the things is our own, not copied from a photo or a logo.
+Shape and picture in `public/assets/models/2027/car/` are made by our own script `tools/models/car.py`. Five cars, two vans and a small lorry of no particular make, no foreign picture or model.
+
+Shapes and picture in `public/assets/models/2027/train/` are made by our own script `tools/models/trains.py`: SBB FV-Dosto, Thurbo GTW and SOB Traverso. Photos on Wikimedia Commons served only to compare shape and colours. Names are written, no logo file is used.
+
+
+## MAN standard bus of 2027 (FR-087)
+
+Shape and picture in `public/assets/models/2027/bus/` are made by our own scripts `tools/models/man_bus.py` and `man_bus_picture.py`. No foreign picture, logo or model is used. The photos looked at are listed under «Buses, trains and cars» in [photo-references.md](photo-references.md). Measures follow the photos by eye, not a data sheet.
+
+## Drei Weieren (FR-110, FR-104, FR-106)
+
+Ducks, bushes, reeds, tufts of grass, the Milchhüsli, its seller and the Glace are made in the program, no model files. The Milchhüsli follows the photo by EtschPat (CC BY-SA 4.0), listed in [photo-references.md](photo-references.md); the photo itself is not used in the game.
+
+## Signs and names of streets (FR-126)
+
+Looked at on 2 January 2027, no picture is used in the game, all faces are drawn in the program.
+
+- Shape of the plates and place of Grüningerplatz: [category on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Gr%C3%BCningerplatz_(St._Gallen)), photos of the plate by Andreas Praefcke (CC BY 4.0) and a geotagged photo of the square.
+- Story on the explanation plate, in our own words: [Paul Grüninger Stiftung](https://www.paul-grueninger.ch/2021/04/30/grueningerplatz/).
+- Bridge of signs: destinations of the lanes on Rosenbergstrasse, © OpenStreetMap contributors (ODbL), read from Overture Maps 2026-12-16.0.
+Shapes and picture in `public/assets/models/2027/train/` are made by our own script `tools/models/trains.py`: SBB FV-Dosto, Thurbo GTW, SOB Traverso and the Stadler Tango of the Appenzeller Bahnen. Photos on Wikimedia Commons served only to compare shape and colours. Names are written, no logo file is used.

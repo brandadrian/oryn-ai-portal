@@ -9,6 +9,8 @@ export interface OwnFacade {
   roof?: Material;
   /** Drawn by hand, the kit leaves its facade out */
   isOwn?: boolean;
+  /** The whole house is drawn by hand, nothing of the survey is used here */
+  isHandBuilt?: boolean;
   /** Drawn after the facade photos, the walls away from the square still come from the kit */
   isAtSquare?: boolean;
   /** Roof of the tower */
@@ -66,6 +68,8 @@ export function createOwnFacades(tools: PlaceTools, materials: MarketMaterials):
     109648925: { wall: plaster(14, 0xf1eee6), spire: plaster(18, 0x5c7268) },
     // Roter Platz and surroundings
     145470796: { wall: plaster(16, 0xb9b4ac), isOwn: true },
+    // Kantonalbank, see places/kantonalbank
+    145470766: { isHandBuilt: true },
     1527: { wall: plaster(12, 0xd3d4d5), isOwn: true },
   };
 }

@@ -17,8 +17,9 @@ import type { SignMaterials } from '../building-kit/sign-materials';
 import { addMesh, createGeometry, isMesh } from '../rendering/meshes';
 import { PictureSheets, type SheetPlace } from '../rendering/picture-sheets';
 
-/** Bodies are divided into cells of this size, so that only those in view are drawn */
-const CELL_M = 110;
+/** Bodies are divided into cells of this size, so that only those in view are drawn. Walls have few triangles,
+ * so large cells cost less than many draw calls */
+const CELL_M = 220;
 /** Larger pictures and bodies stay on their own */
 const MOST_CORNERS = 30_000;
 const SIGN_PX = { width: 512, height: 128 };

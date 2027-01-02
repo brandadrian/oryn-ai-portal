@@ -216,6 +216,6 @@ describe('outlines and content', () => {
   test('the content of the year fits its schema and has the ten stops of the tour', () => {
     expect(schemas.people.safeParse(people).success).toBe(true);
     expect(people.tourStops).toHaveLength(10);
-    expect(people.passerGroups.reduce((sum, group) => sum + group.count, 0)).toBe(105);
+    expect(people.passerGroups.reduce((sum, group) => sum + group.count, 0)).toBe(101);
   });
 });

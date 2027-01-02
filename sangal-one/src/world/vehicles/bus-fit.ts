@@ -1,10 +1,8 @@
 import {
-  BoxGeometry,
   InstancedMesh,
   Matrix4,
   Mesh,
   MeshBasicMaterial,
-  MeshStandardMaterial,
   Quaternion,
   Vector3,
   Group,
@@ -16,12 +14,10 @@ import {
 import type { Ai } from '../../domain/traffic/traffic-world';
 import type { VehicleType } from '../../domain/traffic/vehicle';
 import { JOINT, type TailPart } from '../../domain/transit/bus-riding';
+import { createFold, createFoldMaterial, FOLD_HEIGHT, FOLDS, sizeFold } from './bus-bellows';
 import { paintBusSigns } from './bus-signs';
 import { createBusCards } from './bus-cards';
 
-/** Number of folds of the bellows between two parts */
-const FOLDS = 11;
-const FOLD_HEIGHT = 1.72;
 /** Fleet numbers start here for each kind of bus */
 const NUMBER_BASE: Record<string, number> = { doppel: 131, gelenk: 104, bus: 218, post: 0 };
 
@@ -81,8 +77,8 @@ export interface BusKit {
 export class BusFitter {
   readonly #kit: BusKit;
   readonly #cards = new Map<string, BufferGeometry>();
-  readonly #fold = new BoxGeometry(2.4, 2.72, 0.1);
-  readonly #foldMaterial = new MeshStandardMaterial({ color: 0x84868a, roughness: 0.9 });
+  readonly #fold = createFold();
+  readonly #foldMaterial = createFoldMaterial();
   readonly #from = new Vector3();
   readonly #to = new Vector3();
   readonly #middle = new Vector3();
@@ -211,8 +207,7 @@ export class BusFitter {
       const mid = 2 * share * (1 - share);
       const far = share * share;
       this.#turn.slerpQuaternions(ahead.group.quaternion, tail.group.quaternion, share);
-      this.#size.setScalar(i % 2 ? 0.955 : 1);
-      this.#size.z = i % 2 ? 1.6 : 1;
+      sizeFold(this.#size, i);
       this.#place.set(
         this.#from.x * near + this.#middle.x * mid + this.#to.x * far,
         this.#from.y * near + this.#middle.y * mid + this.#to.y * far,

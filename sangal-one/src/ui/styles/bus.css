@@ -66,8 +66,7 @@
   bottom: 10px;
   width: 64px;
   height: 64px;
-  font-size: 12px;
-  background: #a81920c8;
+  background: #a81920;
 }
 html.riding #tc :is(.bS, .bN, .bT, .stick) {
   display: none;
@@ -77,7 +76,6 @@ html.touch #busLine {
 }
 @media (orientation: portrait) {
   html.touch #busLine {
-    top: calc(5vh + 148px);
     max-width: 80vw;
   }
 }

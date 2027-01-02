@@ -1,58 +1,60 @@
 import type { NeumarktContent } from '../../../content/schemas/neumarkt';
-import type { CityBatch } from '../../building-kit/city-batch';
+import type { Span } from '../../building-kit/masonry/wall-surface';
 import type { PlaceTools } from '../../building-kit/place-tools';
+import { drawLetters } from '../../building-kit/shop-front/shop-front-builder';
 import type { Shop } from '../../building-kit/shop-front/shop-front';
 import type { SignSheet } from '../../building-kit/sign-sheet';
 import { WallFrame } from '../../building-kit/wall-frame';
 import type { MeasuredTile } from '../measured-tile';
+import { Front, type BuildingSite } from './front';
+import { drawPodiumCorners, drawPodiumFloor } from './podium';
+import { drawPortal, drawShopWindows, SHOP_GLASS_M } from './shop-windows';
 import type { NeumarktWall } from './walls';
 
 export const MIN_SHOP_LENGTH = 2.2;
 const MIN_CLADDING_ABOVE_SHOP = 2.5;
 const SHOP_REACH = 7;
+const FOUNDATION_M = 1;
+const SIGN_M = 0.56;
+const SIGN_STRIP_M = 0.76;
+/** The sign is drawn for a shop front that lies on the wall, here the front stands further back */
+const SIGN_LIFT_M = -SHOP_GLASS_M - 0.2;
+const SIGN_OUT_M = 0.34;
 
 /** Height of the ground of a tile, from its own measured grid */
 export type HeightOnTile = (tile: MeasuredTile, x: number, z: number) => number;
 
+/** Piece of a wall that follows the slope of the street */
 interface Segment {
+  front: Front;
+  along: Span;
   x: number;
   z: number;
+  base: number;
   podiumTop: number;
   frame: WallFrame;
 }
 
-/** Each wall is cut into pieces that follow the slope of the street */
-function splitWall(
-  batch: CityBatch,
-  heightOnTile: HeightOnTile,
-  segmentLength: number,
-  wall: NeumarktWall,
-): Segment[] {
-  const count = Math.max(1, Math.round(wall.length / segmentLength));
-  const at = (index: number): [number, number] => [
-    wall.x1 + ((wall.x2 - wall.x1) * index) / count,
-    wall.z1 + ((wall.z2 - wall.z1) * index) / count,
-  ];
-  const outX = -(wall.z2 - wall.z1) / wall.length;
-  const outZ = (wall.x2 - wall.x1) / wall.length;
+function splitWall(site: BuildingSite, heightOnTile: HeightOnTile, wall: NeumarktWall): Segment[] {
+  const count = Math.max(1, Math.round(wall.length / site.facade.segmentLength));
+  const front = new Front(site, wall);
+  const step = wall.length / count;
+  const pointAt = (along: number, out = 0): { x: number; z: number } => {
+    const [x, , z] = front.mason.surface.at(along, 0, out);
+    return { x, z };
+  };
   return Array.from({ length: count }, (_, index) => {
-    const [x1, z1] = at(index);
-    const [x2, z2] = at(index + 1);
-    const [first, second] = [
-      heightOnTile(wall.tile, x1 + outX, z1 + outZ),
-      heightOnTile(wall.tile, x2 + outX, z2 + outZ),
-    ];
-    const base = (first + second) / 2;
+    const along: Span = [index * step, (index + 1) * step];
+    const [first, second] = along.map((end) => {
+      const { x, z } = pointAt(end, 1);
+      return heightOnTile(wall.tile, x, z);
+    });
+    const base = ((first ?? 0) + (second ?? 0)) / 2;
+    const line = { from: pointAt(along[0]), to: pointAt(along[1]), base, eave: wall.podiumTop };
     return {
-      x: (x1 + x2) / 2,
-      z: (z1 + z2) / 2,
-      podiumTop: wall.podiumTop,
-      frame: new WallFrame(batch, {
-        from: { x: x1, z: z1 },
-        to: { x: x2, z: z2 },
-        base,
-        eave: wall.podiumTop,
-      }),
+      ...pointAt((index + 0.5) * step),
+      ...{ front, along, base, podiumTop: wall.podiumTop },
+      frame: new WallFrame(site.batch, line, SIGN_LIFT_M),
     };
   });
 }
@@ -70,61 +72,70 @@ function nearest<Item extends { x: number; z: number }>(
 
 export interface GroundFloorSite {
   tools: PlaceTools;
-  batch: CityBatch;
   sheet: SignSheet;
   heightOnTile: HeightOnTile;
   place: NeumarktContent;
 }
 
-export function drawGroundFloors(
-  { tools, batch, sheet, heightOnTile, place }: GroundFloorSite,
-  walls: NeumarktWall[],
+type PlacedShop = NeumarktContent['shops'][number];
+
+function goodsNear(shops: readonly PlacedShop[], segment: Segment): Shop['goods'] {
+  const neighbour = nearest(shops, segment);
+  return neighbour && Math.hypot(neighbour.x - segment.x, neighbour.z - segment.z) < SHOP_REACH * 2
+    ? neighbour.goods
+    : 'clothes';
+}
+
+function drawSegment(
+  { tools, sheet, place }: GroundFloorSite,
+  segment: Segment,
+  shop: PlacedShop | undefined,
 ): void {
-  const { facade } = place;
-  const plainGlass: Shop = {
-    sign: '',
-    signColor: facade.groundFloorColor,
-    textColor: '#ffffff',
-    goods: 'clothes',
-  };
-  const segments = walls
-    .filter((wall) => wall.isOnGround && wall.length > MIN_SHOP_LENGTH)
-    .flatMap((wall) => splitWall(batch, heightOnTile, facade.segmentLength, wall));
-  const shopOf = new Map(place.shops.map((shop) => [nearest(segments, shop), shop]));
-  for (const segment of segments) {
-    const neighbour = nearest(place.shops, segment);
-    const nearGoods =
-      neighbour && Math.hypot(neighbour.x - segment.x, neighbour.z - segment.z) < SHOP_REACH * 2
-        ? neighbour.goods
-        : plainGlass.goods;
-    const shop: Shop = shopOf.get(segment) ?? {
-      ...plainGlass,
-      goods: nearGoods,
-    };
-    const height = Math.min(
-      facade.shopHeight,
-      segment.podiumTop - segment.frame.base - MIN_CLADDING_ABOVE_SHOP,
-    );
-    const bays = Math.max(1, Math.round(segment.frame.length / facade.bayWidth));
-    tools.shopFronts.draw(
-      segment.frame,
-      {
-        height,
-        style: 'glass',
-        wallColor: facade.groundFloorColor,
-        frameColor: facade.frameColor,
-        plinthColor: facade.frameColor,
-        plinthHeight: 0.2,
-        bayWidth: facade.bayWidth,
-        doorBay: shopOf.has(segment) ? Math.floor(bays / 2) : -1,
-        shops: [shop],
-      },
-      sheet,
-    );
-    segment.frame.block(
-      [0, height + 0.1, facade.canopyReach],
-      [segment.frame.length, 0.16, facade.canopyReach],
-      facade.lineColor,
-    );
+  const { front, along, base, podiumTop, frame } = segment;
+  const { facade } = front.site;
+  const height = Math.min(facade.shopHeight, podiumTop - base - MIN_CLADDING_ABOVE_SHOP);
+  const head = base + height + 0.1;
+  const bays = Math.max(1, Math.round((along[1] - along[0]) / facade.bayWidth));
+  const doorBay = shop ? Math.floor(bays / 2) : -1;
+  drawPodiumFloor(front, along, [head, podiumTop]);
+  drawShopWindows(front, {
+    ...{ along, head, bays, doorBay },
+    up: [base, base + height - SIGN_STRIP_M],
+    goods: tools.shopFronts.goods.pictureOf(shop?.goods ?? goodsNear(place.shops, segment)),
+  });
+  const up = height - 0.14 - SIGN_M / 2;
+  const width = along[1] - along[0];
+  frame.block([0, up, SIGN_OUT_M], [width - 2, SIGN_M, 0.1], shop?.signColor ?? facade.groundFloorColor);
+  if (shop?.sign) drawLetters(frame, sheet, shop, { middle: 0, up, width });
+  if (shop?.isEntrance) {
+    const step = width / bays;
+    const from = along[0] + doorBay * step;
+    drawPortal(front, [from, from + step], [base, base + height - SIGN_STRIP_M]);
   }
+  const reach = front.cut(along, facade.canopyReach);
+  front.bar(
+    [Math.min(along[0], reach[0]), Math.max(along[1], reach[1])],
+    [base + height + 0.02, base + height + 0.18],
+    [0, facade.canopyReach],
+  );
+}
+
+/** Shops and the first floor above them, along all walls that stand on the ground */
+export function drawGroundFloors(floors: GroundFloorSite, sites: readonly BuildingSite[]): void {
+  const { heightOnTile, place } = floors;
+  const segments = sites.flatMap((site) =>
+    site.walls
+      .filter((wall) => wall.isOnGround && wall.length > MIN_SHOP_LENGTH)
+      .flatMap((wall) => splitWall(site, heightOnTile, wall)),
+  );
+  const shopOf = new Map(place.shops.map((shop) => [nearest(segments, shop), shop]));
+  for (const segment of segments) drawSegment(floors, segment, shopOf.get(segment));
+  for (const front of new Set(segments.map((segment) => segment.front)))
+    drawPodiumCorners(front, segments.find((segment) => segment.front === front)?.podiumTop ?? 0);
+  for (const site of sites)
+    for (const wall of site.walls)
+      if (wall.isOnGround && wall.length <= MIN_SHOP_LENGTH) {
+        const front = new Front(site, wall);
+        front.mason.face(front.spanAt(0), [wall.base - FOUNDATION_M, wall.podiumTop], 0);
+      }
 }

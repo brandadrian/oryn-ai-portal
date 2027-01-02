@@ -202,3 +202,4 @@ Looked at on 2 January 2027, no picture is used in the game, all faces are drawn
 - Shape of the plates and place of Grüningerplatz: [category on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Gr%C3%BCningerplatz_(St._Gallen)), photos of the plate by Andreas Praefcke (CC BY 4.0) and a geotagged photo of the square.
 - Story on the explanation plate, in our own words: [Paul Grüninger Stiftung](https://www.paul-grueninger.ch/2021/04/30/grueningerplatz/).
 - Bridge of signs: destinations of the lanes on Rosenbergstrasse, © OpenStreetMap contributors (ODbL), read from Overture Maps 2026-12-16.0.
+Shapes and picture in `public/assets/models/2027/train/` are made by our own script `tools/models/trains.py`: SBB FV-Dosto, Thurbo GTW, SOB Traverso and the Stadler Tango of the Appenzeller Bahnen. Photos on Wikimedia Commons served only to compare shape and colours. Names are written, no logo file is used.

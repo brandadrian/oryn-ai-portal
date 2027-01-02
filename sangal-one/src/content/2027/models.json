@@ -107,6 +107,18 @@
     {
       "id": "train-gtw-drive",
       "file": "assets/models/2027/train/gtw-drive.glb"
+    },
+    {
+      "id": "train-tango-head",
+      "file": "assets/models/2027/train/tango-head.glb"
+    },
+    {
+      "id": "train-tango-short",
+      "file": "assets/models/2027/train/tango-short.glb"
+    },
+    {
+      "id": "train-tango-mid",
+      "file": "assets/models/2027/train/tango-mid.glb"
     }
   ],
   "looks": [
@@ -263,6 +275,21 @@
     {
       "id": "train-gtw-drive",
       "model": "train-gtw-drive",
+      "picture": "assets/models/2027/train/train.webp"
+    },
+    {
+      "id": "train-tango-head",
+      "model": "train-tango-head",
+      "picture": "assets/models/2027/train/train.webp"
+    },
+    {
+      "id": "train-tango-short",
+      "model": "train-tango-short",
+      "picture": "assets/models/2027/train/train.webp"
+    },
+    {
+      "id": "train-tango-mid",
+      "model": "train-tango-mid",
       "picture": "assets/models/2027/train/train.webp"
     }
   ],

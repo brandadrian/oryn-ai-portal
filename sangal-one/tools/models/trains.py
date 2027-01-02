@@ -1,4 +1,5 @@
-"""The trains that stand in the station in 2027 (FR-088): SBB FV-Dosto, Thurbo GTW and SOB Traverso, as GLB models.
+"""The trains of 2027 (FR-088) as GLB models: SBB FV-Dosto, Thurbo GTW and SOB Traverso, which stand in the station,
+and the Stadler Tango of the Appenzeller Bahnen, which drives.
 
 Run from the folder sangal-one, needs the Blender module:  pip install bpy==5.3.1 numpy pillow
     python3 tools/models/trains.py
@@ -6,7 +7,9 @@ Run from the folder sangal-one, needs the Blender module:  pip install bpy==5.3.
 Shapes and colours after photos of the real trains, see docs/assets/sources/vehicles-2027.md. Nothing is copied from
 a photo. Blender axes: x to the right, y to the front, z up from the top of the rails.
 Nodes of each car: near (body, glass, inside, lamp, people, driver, pantograph) and far (one mesh). All cars share one
-picture with single colours, the tint of the glass and the lettering.
+picture with single colours, the tint of the glass and the lettering. The Tango also has the nodes yellow (the strip
+that tells the halves apart), lamp-front, lamp-tail, pan-up and pan-down, which the game shows as needed. Its measures
+are those of world/vehicles/train-model.ts, as the game adds lettering and open doors.
 """
 import math
 import sys
@@ -29,9 +32,9 @@ COLOURS = {
     "steel": 0xb9bec2, "bogie": 0x3a3633, "wheel": 0x6a655f, "floor": 0x5a5e61, "wall": 0xd2d3cf, "ceiling": 0xe9e8e2,
     "seat": 0x2f4257, "seat_red": 0x8e2f35, "seat_green": 0x49644f, "lamp": 0xfff6dc, "tail": 0xc01818, "blue": 0x2b3f8c,
     "skin": 0xd9a27e, "hair": 0x3a2a1e, "shirt": 0x2f5d8a, "wine": 0x8a3b3b, "ochre": 0x8a6a32, "green": 0x3f6b46,
-    "silver": 0xc9cdd0, "display": 0xffa030,
+    "silver": 0xc9cdd0, "display": 0xffa030, "ab_red": 0xdb1f26, "ab_deep": 0xb5161d, "line": 0xf4c316,
 }
-GLASS_FROM, GLASS_TO = 128, 512
+GLASS_FROM, GLASS_TO = 192, 512
 # Lettering: text, colour of the letters and the ground, its row in the picture
 SIGNS = {
     "sbb": ((("SBB CFF FFS", "black"),), "white"),
@@ -112,6 +115,12 @@ STYLES = {
         nose=((0.34, 0.60), (0.80, 0.10), (1.20, 0.0), (1.65, 0.05), (2.20, 0.35), (2.95, 0.95), (3.35, 1.5), (3.65, 2.3), (3.80, 3.3)),
         heights=(0.34, 0.50, 0.80, 1.10, 1.25, 1.35, 1.65, 2.10, 2.45, 2.55, 2.66, 2.95, 3.15, 3.35, 3.65, 3.80),
         door=(0.50, 2.66), screen=(1.35, 3.15)),
+    "tango": dict(
+        height=3.50, bottom=0.34, floors=(0.42,), seat="seat", body="ab_red",
+        width=((0.34, 1.12), (0.50, 1.19), (1.30, 1.20), (2.62, 1.20), (2.78, 1.19), (3.20, 1.09), (3.42, 0.86), (3.50, 0.30)),
+        nose=((0.34, 0.25), (0.55, 0.06), (0.98, 0.0), (1.16, 0.06), (1.60, 0.14), (2.20, 0.28), (2.78, 0.44), (3.20, 0.62), (3.42, 0.95), (3.50, 1.3)),
+        heights=(0.34, 0.42, 0.50, 0.62, 0.98, 1.16, 1.30, 1.38, 1.70, 2.20, 2.50, 2.62, 2.78, 3.00, 3.20, 3.34, 3.42, 3.50),
+        door=(0.42, 2.62), screen=(1.16, 3.00)),
 }
 
 
@@ -147,20 +156,37 @@ def gtw(length, cab):
     return doors, windows, ((half - 3.3,) if cab else (-half,))
 
 
+# Door and windows of the Tango: distances from the front of each part, and the middle of its bogie
+TANGO = {
+    11.28: (7.43, ((2.5, 3.5), (3.65, 5.05), (5.15, 6.5), (8.4, 9.75), (9.85, 11.1)), 1.80),
+    3.77: (None, ((0.12, 1.85), (1.95, 3.65)), 0.0),
+    9.36: (3.05, ((0.15, 2.1), (4, 5.6), (5.7, 7.3), (7.4, 9.2)), -2.44),
+}
+
+
+def tango(length, cab):
+    half = length / 2
+    door, wins, bogie_at = TANGO[length]
+    windows = [(half - b, half - a, 1.38, 2.50) for a, b in wins]
+    return [(half - door, "silver")] if door else [], windows, (bogie_at,)
+
+
 # name: style, length, has a cab at the front
 CARS = {
     "dosto-head": ("dosto", 25.10, True), "dosto-mid": ("dosto", 25.06, False),
     "traverso-head": ("traverso", 19.90, True), "traverso-mid": ("traverso", 18.40, False),
     "gtw-head": ("gtw", 17.45, True), "gtw-mid": ("gtw", 15.05, False), "gtw-drive": ("gtw", 4.50, False),
+    "tango-head": ("tango", 11.28, True), "tango-short": ("tango", 3.77, False), "tango-mid": ("tango", 9.36, False),
 }
 GAP = 0.16  # half of the gangway between two cars
 
 
 def configure(name):
     style, length, cab = CARS[name]
-    doors, windows, bogies = {"dosto": dosto, "traverso": traverso, "gtw": gtw}[style](length, cab)
+    doors, windows, bogies = {"dosto": dosto, "traverso": traverso, "gtw": gtw, "tango": tango}[style](length, cab)
+    gap = 0.0 if style == "tango" else GAP  # the game draws the bellows of the Tango
     globals().update(NAME=name, STYLE=style, CAB=cab, HALF=length / 2, DOORS=doors, WINDOWS=windows, BOGIES=bogies,
-                     S=STYLES[style], FRONT_Y=length / 2 - (0 if cab else GAP), BACK_Y=-length / 2 + GAP)
+                     S=STYLES[style], FRONT_Y=length / 2 - (0 if cab else gap), BACK_Y=-length / 2 + gap)
 
 
 def curve(points, z):
@@ -179,6 +205,7 @@ LEANS = {
     "dosto": ((1.50, 0.75, 1.0, 3.7), (1.90, 0.75, 1.0, 3.7), (2.90, 0.75, 1.0, 3.7)),
     "traverso": ((4.90, 0.35, 1.4, 2.84), (5.35, 0.35, 1.4, 2.84)),
     "gtw": ((1.55, 0.50, 1.3, 2.66),),
+    "tango": ((0.95, 0.20, 1.16, 2.62),),
 }
 
 
@@ -189,7 +216,7 @@ def lean(number, z):
 
 def cell(where, x, y, z):
     """Colour of a cell of the shell, or "glass"."""
-    return {"dosto": cell_dosto, "traverso": cell_traverso, "gtw": cell_gtw}[STYLE](where, x, y, z)
+    return {"dosto": cell_dosto, "traverso": cell_traverso, "gtw": cell_gtw, "tango": cell_tango}[STYLE](where, x, y, z)
 
 
 def opening(y, z):
@@ -280,12 +307,35 @@ def cell_gtw(where, x, y, z):
     return "dark" if z < 0.50 else "white"
 
 
+def cell_tango(where, x, y, z):
+    back = HALF - y
+    if where == "front":
+        low, high = S["screen"]
+        if z < 0.98:
+            return "ab_red" if z > 0.50 else "ab_deep"
+        if low < z < high and abs(x) < 0.90:
+            return "glass"
+        return "black" if z < 3.42 else "ab_red"
+    found = opening(y, z)
+    if found:
+        return found
+    if CAB and back < 2.35 and 0.98 < z < 2.78:
+        return "glass" if back > lean(0, z) and back < 2.1 and 1.38 < z < 2.50 else "black"
+    if 1.30 < z < 2.62:
+        return "black"
+    if 2.62 < z < 2.78:
+        return "white"
+    if CAB and 1.75 < back < 2.6 and 3.00 < z < 3.20:
+        return "black"  # vents
+    return "ab_deep" if z < 0.50 or z > 3.42 else "ab_red"
+
+
 # ---------- The shell ----------
 
 def outline(z, columns):
     w, back = curve(S["width"], z), BACK_Y
     front = FRONT_Y - (curve(S["nose"], z) if CAB else 0)
-    radius = min(1.0, w * 0.8) if CAB else 0.02
+    radius = min(0.5 if STYLE == "tango" else 1.0, w * 0.8) if CAB else 0.02
     points = []
     for kind, value in columns:
         if kind in ("right", "left"):
@@ -312,7 +362,7 @@ def columns_of(detail):
         for door, _ in DOORS:
             ys |= {door - DOOR_HALF, door + DOOR_HALF}
     if CAB:
-        ys |= {HALF - v for v in {"dosto": (), "traverso": (2.4, 3.6), "gtw": (2.7, 3.1)}[STYLE]}
+        ys |= {HALF - v for v in {"dosto": (), "traverso": (2.4, 3.6), "gtw": (2.7, 3.1), "tango": (1.75, 2.1, 2.35, 2.6)}[STYLE]}
     if HALF < 3:
         ys |= {-1.7, 1.7}
     places = [(y, y) for y in ys]
@@ -331,7 +381,7 @@ def columns_of(detail):
 
 def is_plain(columns, first, last):
     """All columns from first to last stand upright on one side, behind the head."""
-    limit = HALF - 6.0 if CAB else HALF
+    limit = HALF - (2.7 if STYLE == "tango" else 6.0) if CAB else HALF
     return all(columns[n][0] == columns[first][0] in ("right", "left") and not isinstance(columns[n][1], tuple)
                and columns[n][1] <= limit for n in range(first, min(last + 2, len(columns)))) and last + 1 < len(columns)
 
@@ -377,7 +427,23 @@ def shell(meshes, detail):
 
 # ---------- Around the shell ----------
 
+def small_bogie(mesh, y, detail):
+    """Metre gauge, mostly behind the skirts."""
+    sides = 14 if detail else 8
+    mesh.box("bogie", (0, y, 0.40), (1.7, 2.3, 0.22))
+    for side in (-1, 1):
+        mesh.box("bogie", (side * 1.02, y, 0.40), (0.24, 2.4, 0.24))
+        for axle in (-0.95, 0.95):
+            mesh.tube("wheel", (side * 0.52, y + axle, 0.33), (side * 0.66, y + axle, 0.33), 0.33, sides)
+            ring = [(side * 0.66, y + axle + 0.33 * math.cos(math.tau * i / sides), 0.33 + 0.33 * math.sin(math.tau * i / sides))
+                    for i in range(sides)]
+            mesh.face(ring if side > 0 else ring[::-1], "wheel")
+
+
 def bogie(mesh, y, detail):
+    if STYLE == "tango":
+        small_bogie(mesh, y, detail)
+        return
     for side in (-1, 1):
         mesh.box("bogie", (side * 1.02, y, 0.52), (0.14, 3.0, 0.24))
         mesh.box("bogie", (side * 1.02, y, 0.72), (0.20, 0.9, 0.22))
@@ -412,17 +478,19 @@ def sign(mesh, name, side, y, z, high):
 def around(body, lamp, detail):
     roof = S["height"]
     # The gangway to the next car
-    for end in ((-1,) if CAB else (-1, 1)):
+    for end in () if STYLE == "tango" else (-1,) if CAB else (-1, 1):
         body.box("dark", (0, end * (HALF - GAP / 2), (roof + 0.5) / 2), (2.0, GAP + 0.02, roof - 1.1))
     for y in BOGIES:
         bogie(body, y, detail)
     # Equipment on the roof and under the floor
     tint = "copper_dark" if STYLE == "traverso" else "roof"
-    low = {"dosto": 0.14, "traverso": 0.24, "gtw": 0.30}[STYLE]
+    low = {"dosto": 0.14, "traverso": 0.24, "gtw": 0.30, "tango": 0.26}[STYLE]
     spots = (0.0,) if HALF < 3 else (-HALF * 0.55, -HALF * 0.05, HALF * 0.42)
+    if STYLE == "tango":
+        tint, spots = "silver", spots if HALF < 3 else (-HALF * 0.5, 0.0) if CAB else (-HALF * 0.3, HALF * 0.5)
     for y in spots:
-        body.soft_box(tint, (0, y, roof + low / 2 - 0.02), (1.3, min(3.2, HALF * 1.2), low), 0.06)
-    if HALF > 3:
+        body.soft_box(tint, (0, y, roof + low / 2 - 0.02), (1.3, min(3.2, HALF * (0.45 if STYLE == "tango" else 1.2)), low), 0.06)
+    if HALF > 3 and STYLE != "tango":
         body.box("dark", (0, 0 if STYLE != "gtw" else -1, 0.33), (2.2, HALF * 0.9, 0.24))
     if not detail:
         return
@@ -437,27 +505,59 @@ def around(body, lamp, detail):
     elif STYLE == "traverso" and CAB:
         for side in (-1, 1):
             sign(body, "traverso", side, HALF - 6.6, 1.545, 0.11)
-    if CAB:
+    if CAB and STYLE != "tango":
         head(body, lamp)
+
+
+def front(z, x=0.0):
+    """How far the painted front reaches at a place, between the lines of the shell."""
+    columns = [("front", 0.0)] + [("arc", math.pi / 2 * i / 5) for i in range(5, -1, -1)]
+    low = max(h for h in S["heights"] if h <= z)
+    high = min(h for h in S["heights"] if h > z)
+    ends = []
+    for height in (low, high):
+        ring = outline(height, columns)
+        pairs = [pair for pair in zip(ring, ring[1:]) if pair[0][0] <= abs(x) <= pair[1][0]] or [ring[-2:]]
+        (x0, y0), (x1, y1) = pairs[0]
+        ends.append(y0 + (y1 - y0) * (abs(x) - x0) / max(0.001, x1 - x0))
+    return ends[0] + (ends[1] - ends[0]) * (z - low) / (high - low)
+
+
+def tango_head(full):
+    """What changes with the direction: lamps, and the current collector up in front and folded at the back."""
+    body, white, red = full["body"], full["lamp-front"], full["lamp-tail"]
+    for side in (-1, 1):
+        for x, size in ((0.86, 0.13), (0.68, 0.10)):
+            at = (side * x, front(1.07, x) + 0.015, 1.07)
+            white.soft_box("lamp", at, (size, 0.05, size), 0.04)
+            red.soft_box("tail", at, (size, 0.05, size), 0.04)
+        red.soft_box("tail", (side * 0.30, front(3.12, 0.3) + 0.02, 3.12), (0.10, 0.05, 0.06), 0.02)
+        # Camera arm in place of a mirror
+        body.soft_box("black", (side * 1.26, HALF - 1.3, 2.60), (0.14, 0.16, 0.20), 0.04)
+    white.box("lamp", (0, front(3.16) + 0.02, 3.16), (0.14, 0.05, 0.06))
+    body.tube("black", (-0.15, front(1.2) + 0.03, 1.20), (0.35, front(2.0, 0.35) + 0.03, 2.0), 0.018, 5)
+    body.soft_box("dark", (0, HALF - 0.55, 0.28), (1.9, 0.5, 0.16), 0.04)
+    y, roof = HALF - 3.3, S["height"]
+    for key, tip in (("pan-up", (y + 0.1, 5.44)), ("pan-down", (y - 0.3, roof + 0.40))):
+        mesh = full[key]
+        mesh.box("dark", (0, y, roof + 0.10), (1.2, 1.1, 0.10))
+        knee = (y - 1.0, roof + (1.05 if key == "pan-up" else 0.34))
+        for x in (-0.26, 0.26):
+            mesh.tube("dark", (x, y + 0.45, roof + 0.16), (x * 0.5, *knee), 0.035, 5)
+            mesh.tube("dark", (x * 0.5, *knee), (x * 1.5, *tip), 0.028, 5)
+        for k in (-0.13, 0.13):
+            mesh.tube("dark", (-0.75, tip[0] + k, tip[1]), (0.75, tip[0] + k, tip[1]), 0.03, 5)
+
+
+def tango_strip(mesh):
+    start = HALF - 2.35 if CAB else HALF
+    for side in (-1, 1):
+        quad = [(side * 1.206, -HALF, 2.63), (side * 1.206, start, 2.63), (side * 1.198, start, 2.77), (side * 1.198, -HALF, 2.77)]
+        mesh.face(quad if side > 0 else quad[::-1], "line")
 
 
 def head(body, lamp):
     """Lamps, coupling and wipers."""
-    columns = [("front", 0.0)] + [("arc", math.pi / 2 * i / 5) for i in range(5, -1, -1)]
-    heights = S["heights"]
-
-    def front(z, x=0.0):
-        """How far the painted front reaches at a place, between the lines of the shell."""
-        low = max(h for h in heights if h <= z)
-        high = min(h for h in heights if h > z)
-        ends = []
-        for height in (low, high):
-            ring = outline(height, columns)
-            pairs = [pair for pair in zip(ring, ring[1:]) if pair[0][0] <= abs(x) <= pair[1][0]] or [ring[-2:]]
-            (x0, y0), (x1, y1) = pairs[0]
-            ends.append(y0 + (y1 - y0) * (abs(x) - x0) / max(0.001, x1 - x0))
-        return ends[0] + (ends[1] - ends[0]) * (z - low) / (high - low)
-
     z = {"dosto": 1.75, "traverso": 1.55, "gtw": 1.45}[STYLE]
     for side in (-1, 1):
         x = side * 0.86
@@ -487,41 +587,43 @@ def person(mesh, x, y, z, shirt):
     mesh.soft_box("hair", (x, y - 0.01, z + 1.22), (0.21, 0.22, 0.10), 0.04)
 
 
-CAB_FLOOR = {"dosto": 1.60, "traverso": 1.20, "gtw": 1.10}
+CAB_FLOOR = {"dosto": 1.60, "traverso": 1.20, "gtw": 1.10, "tango": 0.75}
+DRIVER = {"dosto": 3.1, "traverso": 3.1, "gtw": 3.1, "tango": 1.9}  # behind the front
 
 
 def inside(mesh, people):
-    last = HALF - (4.2 if CAB else 0.5)
+    last = HALF - ((2.9 if STYLE == "tango" else 4.2) if CAB else 0.5)
     for deck, floor in enumerate(S["floors"]):
         wide = curve(S["width"], floor + 0.5) - 0.06
-        front, back = last, -HALF + 0.5
+        front_y, back = last, -HALF + (0.1 if STYLE == "tango" else 0.5)
         if STYLE == "dosto" and deck == 0:
-            back, front = -HALF + 5.2, DOORS[0][0] + 1.0
-        mesh.box("floor", (0, (front + back) / 2, floor), (2 * wide, front - back, 0.05))
+            back, front_y = -HALF + 5.2, DOORS[0][0] + 1.0
+        mesh.box("floor", (0, (front_y + back) / 2, floor), (2 * wide, front_y - back, 0.05))
         if STYLE == "dosto" and deck == 0:
             continue_floor(mesh, wide)
-        if HALF < 3:
+        if HALF < 3 and STYLE != "tango":
             continue
         y, number = back + 0.7, 0
-        while y < front - 0.5:
+        seat_wide = 0.78 if STYLE == "tango" else 0.94
+        while y < front_y - 0.3:
             near_door = deck == 0 and any(abs(y - door) < 1.25 for door, _ in DOORS)
             if not near_door:
                 facing = 1 if number % 2 == 0 else -1
                 for side in (-1, 1):
-                    x = side * (wide - 0.52)
-                    mesh.box(S["seat"], (x, y + facing * 0.10, floor + 0.42), (0.94, 0.46, 0.14))
-                    mesh.box(S["seat"], (x, y - facing * 0.16, floor + 0.80), (0.94, 0.11, 0.72))
+                    x = side * (wide - seat_wide / 2 - 0.05)
+                    mesh.box(S["seat"], (x, y + facing * 0.10, floor + 0.42), (seat_wide, 0.46, 0.14))
+                    mesh.box(S["seat"], (x, y - facing * 0.16, floor + 0.80), (seat_wide, 0.11, 0.72))
                     if (number * 3 + deck + (side > 0)) % 7 == 0:
                         shirts = ("shirt", "wine", "ochre", "green")
                         person(people, x + 0.22 * side, y + facing * 0.05, floor, shirts[number % 4])
             number += 1
             y += 1.0
     if CAB:
-        floor = CAB_FLOOR[STYLE]
-        y = HALF - 3.1
-        mesh.box("dark", (0, HALF - 2.3, floor), (2.0, 2.6, 0.06))
-        mesh.soft_box("dark", (0, HALF - 2.0, floor + 0.62), (1.7, 0.6, 0.30), 0.08)
-        mesh.box("wall", (0, HALF - 4.15, 2.0), (2.3, 0.05, 2.0))
+        floor, room = CAB_FLOOR[STYLE], 1.1 if STYLE == "tango" else 0.0
+        y = HALF - DRIVER[STYLE]
+        mesh.box("dark", (0, HALF - 2.3 + room / 2, floor), (2.0, 2.6 - room, 0.06))
+        mesh.soft_box("dark", (0, HALF - 2.0 + room, floor + 0.55), (1.6, 0.5, 0.26), 0.08)
+        mesh.box("wall", (0, HALF - 4.15 + room * 1.3, 2.0 - room * 0.3), (2.0, 0.05, 1.9))
         mesh.box("seat", (0, y, floor + 0.45), (0.52, 0.5, 0.14))
         mesh.box("seat", (0, y - 0.26, floor + 0.86), (0.50, 0.12, 0.78))
 
@@ -561,14 +663,19 @@ def build(name):
     configure(name)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     near, far = empty("near"), empty("far")
-    full = {key: Mesh() for key in ("body", "glass", "inside", "lamp", "people", "driver", "pantograph")}
+    full = {key: Mesh() for key in ("body", "glass", "inside", "lamp", "people", "driver", "pantograph", "yellow",
+                                "lamp-front", "lamp-tail", "pan-up", "pan-down")}
     shell(full, True)
     around(full["body"], full["lamp"], True)
     inside(full["inside"], full["people"])
-    if not CAB:
+    if STYLE == "tango":
+        tango_strip(full["yellow"])
+        if CAB:
+            tango_head(full)
+    elif not CAB:
         pantograph(full["pantograph"])
     if CAB:
-        person(full["driver"], 0, HALF - 3.1, CAB_FLOOR[STYLE], "shirt")
+        person(full["driver"], 0, HALF - DRIVER[STYLE], CAB_FLOOR[STYLE], "shirt")
     for key, mesh in full.items():
         if mesh.faces:
             mesh.to_object(key, near, smooth=key == "body")

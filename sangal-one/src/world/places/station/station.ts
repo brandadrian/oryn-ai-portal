@@ -5,6 +5,7 @@ import type { CityBatch } from '../../building-kit/city-batch';
 import type { PlaceTools } from '../../building-kit/place-tools';
 import { drawAnnex } from './annex';
 import { drawArrivalHall } from './arrival-hall';
+import { drawBuses, type StandingBus } from './buses';
 import { drawCollege } from './college';
 import { groundFields, prepareGround, type GroundOfCity } from './ground';
 import { drawMainBuilding } from './main-building';
@@ -48,6 +49,8 @@ export interface StationCity extends GroundOfCity {
   detailDistance: number;
   /** Puts the models of the trains in the place of the plain ones */
   dressTrains: (plain: Group, cars: readonly StandingCar[]) => void;
+  /** The same for the buses that wait on the square */
+  dressBuses: (plain: Group, buses: readonly StandingBus[]) => void;
 }
 
 const isSolid = (body: BufferGeometry): boolean => /^(Box|Cylinder)/.test(body.type);
@@ -117,22 +120,31 @@ export class Station {
     lod.addLevel(new Object3D(), city.detailDistance);
     group.add(main, lod);
     castShadows(main);
-    if (spec.parts.includes('trains')) group.add(this.#drawTrains(tile, drawn));
+    if (spec.parts.includes('trains'))
+      group.add(this.#drawStanding(`${tile.key}/bahnhof-zuege`, drawn, drawTrains, city.dressTrains));
+    if (spec.parts.includes('square'))
+      group.add(this.#drawStanding(`${tile.key}/bahnhof-busse`, drawn, drawBuses, city.dressBuses));
   }
 
-  #drawTrains(tile: StationTile, site: StationSite): Group {
+  /** Trains or buses in a batch of their own, which their models replace */
+  #drawStanding<Vehicle>(
+    name: string,
+    site: StationSite,
+    draw: (site: StationSite, look: StationLook) => Vehicle[],
+    dress: (plain: Group, vehicles: readonly Vehicle[]) => void,
+  ): Group {
     site.rods = [];
-    let cars: StandingCar[] = [];
-    const plain = this.#city.collect(`${tile.key}/bahnhof-zuege`, (_, batch) => {
+    let vehicles: Vehicle[] = [];
+    const plain = this.#city.collect(name, (_, batch) => {
       site.batch = batch;
-      cars = drawTrains(site, this.#look);
+      vehicles = draw(site, this.#look);
     });
     this.#addRods(plain, site);
     castShadows(plain);
-    const trains = new Group();
-    trains.add(plain);
-    if (cars.length) this.#city.dressTrains(plain, cars);
-    return trains;
+    const standing = new Group();
+    standing.add(plain);
+    if (vehicles.length) dress(plain, vehicles);
+    return standing;
   }
 
   /** Glazing bars, railings and rails, only shown close by */

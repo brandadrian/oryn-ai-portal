@@ -1,4 +1,5 @@
 import { churches } from './churches';
+import { university } from './university';
 import { football } from './football';
 import { radio } from './radio';
 import { sounds } from './sounds';
@@ -15,6 +16,7 @@ import { voices } from './voices';
 
 export const schemas = {
   churches,
+  university,
   football,
   multergasse,
   mustard,

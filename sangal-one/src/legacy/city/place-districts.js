@@ -1,5 +1,6 @@
 // SANGAL ONE · Hands the measured districts to the hand-built places in world/places/. Call it inside setup() or later
-import { QUARTER_HOUSES, landmark, paintHooks } from './district-build.js';
+import { QUARTER_HOUSES, landmark, nearCrown, paintHooks, stemGeo } from './district-build.js';
+import { leafMat } from './trees.js';
 import { tileHeight } from './districts.js';
 
 export const placeDistricts = () => ({
@@ -7,4 +8,5 @@ export const placeDistricts = () => ({
   onGround: (paint) => paintHooks.push(paint),
   houseLooks: QUARTER_HOUSES,
   tileHeight: (...args) => tileHeight(...args),
+  trees: () => ({ crown: nearCrown, stem: stemGeo, leaves: leafMat }),
 });

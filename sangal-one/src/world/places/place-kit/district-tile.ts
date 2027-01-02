@@ -1,4 +1,4 @@
-import type { Group } from 'three';
+import type { BufferGeometry, Group, Material } from 'three';
 import type { CityBatch } from '../../building-kit/city-batch';
 
 /** A measured house of a tile, as the tile file describes it */
@@ -24,6 +24,10 @@ export interface DistrictTile {
   /** Roof triangles, three corners of x, y, z in 2 cm steps from the middle of the tile */
   shapes: ArrayLike<number>;
   solids: Solid[];
+  /** Round obstacles: x, z, radius */
+  trunks: [number, number, number][];
+  /** Streets and ways: name, kind, …, line x, z, … in centimetres from the middle of the tile */
+  roads: [string, string, unknown, unknown, number[]][];
   group: Group;
 }
 
@@ -48,4 +52,12 @@ export interface Districts {
   houseLooks: Record<string, HouseLook>;
   /** Height of the ground of a tile, also outside the old town */
   tileHeight: (tile: DistrictTile, x: number, z: number) => number;
+  /** Shapes and material of the trees of the districts */
+  trees: () => DistrictTrees;
+}
+
+export interface DistrictTrees {
+  crown: BufferGeometry;
+  stem: BufferGeometry;
+  leaves: Material;
 }

@@ -1326,7 +1326,7 @@ Sources: [tibits, event rooms](https://www.tibits.ch/tl_files/content/file/cater
 
 ### <a id="proposed-fr-126"></a>FR-126 Signposts with directions
 
-Status: **Confirmed** by Adrian on 2 January 2027, with street names in the whole city and the further destinations. Order of work in [plan-021](plan/plan-021-signs.md). Adrian wished for road signs with directions, and for more of those that already exist.
+Status: **Confirmed** by Adrian on 2 January 2027, with street names in the whole city and the further destinations. Order of work in [plan-023](plan/plan-023-signs.md). Adrian wished for road signs with directions, and for more of those that already exist.
 
 Already in the game (2027):
 

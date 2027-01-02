@@ -26,7 +26,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-019](plan-019-banks-tibits-neumarkt.md) | Banks, Tibits and Neumarkt closer to reality | In progress, Tibits built and chosen |
 | [plan-020](plan-020-cyclists.md) | Cyclists | Built and live |
 | [plan-021](plan-021-cars.md) | Cars, vans and small lorries as in reality | Built, in the fourth preview |
-| [plan-021](plan-021-signs.md) | Signposts with directions and street names | Sample built, waits for Adrian |
+| [plan-023](plan-023-signs.md) | Signposts with directions and street names | Sample built, waits for Adrian |
 
 **Order of work** (Adrian, 2 January 2027): plan-005, then the training at Espenmoos ([FR-070](../software-requirements-specification.md#proposed-fr-070), [FR-082](../software-requirements-specification.md#proposed-fr-082)), the phone at the bottom right and the faster first load ([FR-095](../software-requirements-specification.md#proposed-fr-095)), then light and people with the Marktplatz as the sample, buses and trains, and after that the HSG.
 

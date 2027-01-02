@@ -1,4 +1,4 @@
-# plan-021: Signposts and street names
+# plan-023: Signposts and street names
 
 Status: **In progress**. Requirement [FR-126](../software-requirements-specification.md#proposed-fr-126), confirmed by Adrian on 2 January 2027.
 

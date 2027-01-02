@@ -1,0 +1,96 @@
+{
+  "stage": {
+    "tile": "0,-2",
+    "floor": 70.56,
+    "origin": { "x": -165.1, "z": -789.8 },
+    "direction": { "x": 0.635, "z": -0.772 },
+    "middle": { "along": -12, "across": 6 },
+    "lectern": { "along": -12, "across": 4.75 },
+    "screen": { "along": -13.6, "across": 2.2 },
+    "projector": { "along": -10.35, "across": 4.5 },
+    "screenText": { "title": "No signal", "input": "HDMI 1" },
+    "places": {
+      "sales": { "along": -8.9, "across": 5, "facing": -0.15 },
+      "lecturer": { "along": -12, "across": 4.1, "facing": 0 },
+      "jakob": { "along": -15.9, "across": 5.2, "facing": 0.25 },
+      "student1": { "along": -2.2, "across": 12.3, "facing": -2.4 },
+      "student2": { "along": -3.5, "across": 13.2, "facing": 0.7 },
+      "student3": { "along": -21, "across": 8, "facing": 0.9 }
+    }
+  },
+  "people": [
+    {
+      "id": "sales",
+      "isMainRole": true,
+      "voiceRange": 30,
+      "radius": 0.3,
+      "lines": [
+        { "voice": "sales_1", "text": "Ich bin mega busy, lass mal connecten!" },
+        { "voice": "sales_2", "text": "Das sind easy multiple Hundert!" },
+        { "voice": "sales_3", "text": "Sorry, i han grad en Call i de Pipeline." },
+        { "voice": "sales_4", "text": "Mini Inbox isch voll, aber i bi im Flow!" },
+        { "voice": "sales_5", "text": "Das isch e Win-win, hundert Prozent!" },
+        { "voice": "sales_6", "text": "Mir closed da no hüt, versproche!" },
+        { "voice": "sales_7", "text": "Schick mer en Invite, i sync mi spöter." },
+        { "voice": "sales_8", "text": "I bruuch en Kafi. Triple Shot. As soon as possible!" }
+      ]
+    },
+    {
+      "id": "lecturer",
+      "isMainRole": true,
+      "voiceRange": 30,
+      "radius": 0.3,
+      "lines": [
+        { "voice": "m_6", "text": "Welcome to the management seminar!" },
+        { "voice": "m_1", "text": "You dreamer, du!" },
+        { "voice": "m_2", "text": "What do you do when the beamer breaks down?" },
+        { "voice": "m_3", "text": "Can you tell me the seven thinking steps?" },
+        { "voice": "m_4", "text": "The beamer breaks down!" },
+        { "voice": "m_5", "text": "You dream, du!" }
+      ]
+    },
+    {
+      "id": "jakob",
+      "isMainRole": true,
+      "voiceRange": 30,
+      "radius": 0.42,
+      "lines": [
+        { "voice": "jakob_1", "text": "Ich chönt täglich Millione verdiene i dem Büsney!" },
+        { "voice": "jakob_2", "text": "Mini Uhr isch grösser als dini Wohnig!" },
+        { "voice": "jakob_3", "text": "I ha drü Jacht. Eini nume für d Badtüecher!" },
+        { "voice": "jakob_4", "text": "De Koffer? Randvoll mit Erfolg!" }
+      ]
+    },
+    {
+      "id": "student1",
+      "isMainRole": false,
+      "voiceRange": 16,
+      "radius": 0.3,
+      "lines": [
+        { "voice": "stud_1", "text": "Hesch s Deck scho ready?" },
+        { "voice": "stud_2", "text": "I pitch das morn, no stress!" }
+      ]
+    },
+    {
+      "id": "student2",
+      "isMainRole": false,
+      "voiceRange": 16,
+      "radius": 0.3,
+      "lines": [
+        { "voice": "stud_3", "text": "Chasch mer d Slides quick forwarde?" },
+        { "voice": "stud_4", "text": "Mir müend das unbedingt skaliere!" }
+      ]
+    },
+    {
+      "id": "student3",
+      "isMainRole": false,
+      "voiceRange": 16,
+      "radius": 0.3,
+      "onlyWithDetail": true,
+      "lines": [
+        { "voice": "stud_5", "text": "Nach de Vorlesig no en After-Work?" },
+        { "voice": "stud_6", "text": "Min Kalender isch komplett blocked." }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import campusPeople from '../../content/2027/campus-people.json';
 import controls from '../../content/2027/controls.json';
 import credits from '../../content/2027/credits.json';
 import hotspots from '../../content/2027/hotspots.json';
@@ -9,6 +10,7 @@ import blumenbergplatz from '../../content/2027/blumenbergplatz.json';
 import centre from '../../content/2027/centre.json';
 import football from '../../content/2027/football.json';
 import grabenhalle from '../../content/2027/grabenhalle.json';
+import lounge from '../../content/2027/lounge.json';
 import multergasse from '../../content/2027/multergasse.json';
 import mustard from '../../content/2027/mustard.json';
 import neumarkt from '../../content/2027/neumarkt.json';
@@ -31,15 +33,17 @@ export const year: CityYear = {
   dataFolder: 'data/2027/',
   // The build checks every file against its schema, which is stricter than the types of the JSON import
   content: {
-    blumenbergplatz,
-    centre,
-    grabenhalle,
+    campusPeople,
     controls,
     credits,
     hotspots,
     menus,
     start,
+    blumenbergplatz,
+    centre,
     football,
+    grabenhalle,
+    lounge,
     buses,
     multergasse,
     mustard,

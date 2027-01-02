@@ -1,3 +1,4 @@
+import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
 import type { HotspotsContent } from '../content/schemas/hotspots';
@@ -9,6 +10,7 @@ import type { BlumenbergplatzContent } from '../content/schemas/blumenbergplatz'
 import type { CentreContent } from '../content/schemas/centre';
 import type { FootballContent } from '../content/schemas/football';
 import type { GrabenhalleContent } from '../content/schemas/grabenhalle';
+import type { LoungeContent } from '../content/schemas/lounge';
 import type { MultergasseContent } from '../content/schemas/multergasse';
 import type { TalkContent } from '../content/schemas/talk';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
@@ -38,19 +40,21 @@ export interface CityYear {
 
 export interface YearContent {
   voices: Record<string, string>;
-  blumenbergplatz?: BlumenbergplatzContent;
-  centre?: CentreContent;
   /** Names of buttons and windows, the same in every year */
   menus: MenusContent;
   controls: ControlsContent;
   credits: CreditsContent;
   hotspots: HotspotsContent;
   start: StartContent;
+  campusPeople?: CampusPeopleContent;
   mustard?: MustardContent;
   sounds?: SoundsContent;
   radio?: RadioContent;
+  blumenbergplatz?: BlumenbergplatzContent;
+  centre?: CentreContent;
   football?: FootballContent;
   grabenhalle?: GrabenhalleContent;
+  lounge?: LoungeContent;
   underpasses?: UnderpassesContent;
   scooters?: ScootersContent;
   multergasse?: MultergasseContent;

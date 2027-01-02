@@ -23,6 +23,7 @@ The MAN standard bus, built as stage 2 of [plan-010](plan-010-models-and-picture
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
 | FR-087 points 9, 10 | Boarding only while standing, seat view | Sonnet: clear controls | None | Planned |
+| FR-088 points 3 to 8 | FV-Dosto, Thurbo GTW 2/8 and SOB Traverso at the station: `tools/models/trains.py`, `app/parts/city/places/station-trains.ts` | Opus | None | Built, not yet tested in the game |
 | FR-088 point 9 | Seat view in the Appenzeller Bahn | Sonnet: as in the bus | None | Planned |
 
 ## Tests

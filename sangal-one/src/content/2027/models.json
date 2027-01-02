@@ -71,6 +71,34 @@
     {
       "id": "car-lorry",
       "file": "assets/models/2027/car/lorry.glb"
+    },
+    {
+      "id": "train-dosto-head",
+      "file": "assets/models/2027/train/dosto-head.glb"
+    },
+    {
+      "id": "train-dosto-mid",
+      "file": "assets/models/2027/train/dosto-mid.glb"
+    },
+    {
+      "id": "train-traverso-head",
+      "file": "assets/models/2027/train/traverso-head.glb"
+    },
+    {
+      "id": "train-traverso-mid",
+      "file": "assets/models/2027/train/traverso-mid.glb"
+    },
+    {
+      "id": "train-gtw-head",
+      "file": "assets/models/2027/train/gtw-head.glb"
+    },
+    {
+      "id": "train-gtw-mid",
+      "file": "assets/models/2027/train/gtw-mid.glb"
+    },
+    {
+      "id": "train-gtw-drive",
+      "file": "assets/models/2027/train/gtw-drive.glb"
     }
   ],
   "looks": [
@@ -183,6 +211,41 @@
       "id": "car-lorry",
       "model": "car-lorry",
       "picture": "assets/models/2027/car/car.webp"
+    },
+    {
+      "id": "train-dosto-head",
+      "model": "train-dosto-head",
+      "picture": "assets/models/2027/train/train.webp"
+    },
+    {
+      "id": "train-dosto-mid",
+      "model": "train-dosto-mid",
+      "picture": "assets/models/2027/train/train.webp"
+    },
+    {
+      "id": "train-traverso-head",
+      "model": "train-traverso-head",
+      "picture": "assets/models/2027/train/train.webp"
+    },
+    {
+      "id": "train-traverso-mid",
+      "model": "train-traverso-mid",
+      "picture": "assets/models/2027/train/train.webp"
+    },
+    {
+      "id": "train-gtw-head",
+      "model": "train-gtw-head",
+      "picture": "assets/models/2027/train/train.webp"
+    },
+    {
+      "id": "train-gtw-mid",
+      "model": "train-gtw-mid",
+      "picture": "assets/models/2027/train/train.webp"
+    },
+    {
+      "id": "train-gtw-drive",
+      "model": "train-gtw-drive",
+      "picture": "assets/models/2027/train/train.webp"
     }
   ]
 }

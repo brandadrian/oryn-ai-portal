@@ -20,16 +20,16 @@ import { createStationMaterials } from './station-materials';
 import { StationSite, type StationTile } from './station-site';
 import { drawTownHall } from './town-hall';
 import { TrackGrid } from './track-grid';
-import { drawTrains } from './trains';
+import { drawTrains, type StandingCar } from './trains';
 
-const PARTS: Record<StationPart, DrawStationPart> = {
+/** The trains are drawn apart, as their models take the place of the plain ones */
+const PARTS: Record<Exclude<StationPart, 'trains'>, DrawStationPart> = {
   mainBuilding: drawMainBuilding,
   arrivalHall: drawArrivalHall,
   townHall: drawTownHall,
   squareHouses: drawSquareHouses,
   platforms: drawPlatforms,
   overhead: drawOverhead,
-  trains: drawTrains,
   square: drawSquare,
   college: drawCollege,
   annex: drawAnnex,
@@ -46,6 +46,8 @@ export interface StationCity extends GroundOfCity {
   heightOnTile: (tile: StationTile, x: number, z: number) => number;
   /** Distance from which the fine details are hidden */
   detailDistance: number;
+  /** Puts the models of the trains in the place of the plain ones */
+  dressTrains: (plain: Group, cars: readonly StandingCar[]) => void;
 }
 
 const isSolid = (body: BufferGeometry): boolean => /^(Box|Cylinder)/.test(body.type);
@@ -100,7 +102,7 @@ export class Station {
     let site: StationSite | undefined;
     const main = city.collect(`${tile.key}/bahnhof`, (_, batch) => {
       site = new StationSite({ tile, grid, batch }, random, groundAt);
-      for (const part of spec.parts) PARTS[part](site, this.#look);
+      for (const part of spec.parts) if (part !== 'trains') PARTS[part](site, this.#look);
     });
     if (!site) return;
     const drawn = site;
@@ -114,6 +116,22 @@ export class Station {
     lod.addLevel(new Object3D(), city.detailDistance);
     group.add(main, lod);
     castShadows(main);
+    if (spec.parts.includes('trains')) group.add(this.#drawTrains(tile, drawn));
+  }
+
+  #drawTrains(tile: StationTile, site: StationSite): Group {
+    site.rods = [];
+    let cars: StandingCar[] = [];
+    const plain = this.#city.collect(`${tile.key}/bahnhof-zuege`, (_, batch) => {
+      site.batch = batch;
+      cars = drawTrains(site, this.#look);
+    });
+    this.#addRods(plain, site);
+    castShadows(plain);
+    const trains = new Group();
+    trains.add(plain);
+    if (cars.length) this.#city.dressTrains(plain, cars);
+    return trains;
   }
 
   /** Glazing bars, railings and rails, only shown close by */

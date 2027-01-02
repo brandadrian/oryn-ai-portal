@@ -94,12 +94,22 @@ export const station = z.strictObject({
   trains: z.array(
     z.strictObject({
       from: z.number(),
-      carLength: metres,
-      cars: z.int().positive(),
       across: z.number(),
-      stock: z.enum(['intercity', 'regional']),
+      /** Plain look, until the models are loaded */
+      stock: z.enum(['intercity', 'copper', 'regional']),
       width: metres,
       height: metres,
+      /** From the rear to the front of the train; look is an entry of models.json */
+      cars: z
+        .array(
+          z.strictObject({
+            look: text,
+            length: metres,
+            isTurned: z.boolean().optional(),
+            hasPantograph: z.boolean().optional(),
+          }),
+        )
+        .min(1),
     }),
   ),
   /** What is drawn on which tile, and the middle of its fine details */

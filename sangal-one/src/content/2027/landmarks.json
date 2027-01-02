@@ -1,0 +1,350 @@
+{
+  "source": "Landmarks in the west, north and east: university, Square, Olma, cantonal hospital, theatre, art museum, Kirchhoferhaus, Tonhalle. Walls come from the measured data.",
+  "houseLooks": [
+    {
+      "house": "77480283",
+      "note": "Main building",
+      "wall": "#b9b6ae",
+      "roof": "#8a8780"
+    },
+    {
+      "house": "452838094",
+      "note": "Aula",
+      "wall": "#b9b6ae",
+      "roof": "#8a8780"
+    },
+    {
+      "house": "77480247",
+      "note": "Mensa",
+      "wall": "#b9b6ae",
+      "roof": "#8a8780"
+    },
+    {
+      "house": "77480279",
+      "wall": "#b9b6ae",
+      "roof": "#8a8780"
+    },
+    {
+      "house": "253800885",
+      "wall": "#b9b6ae",
+      "roof": "#8a8780"
+    },
+    {
+      "house": "43334440",
+      "note": "Library",
+      "wall": "#77695c",
+      "roof": "#6c6a66"
+    },
+    {
+      "house": "916392204",
+      "note": "Square",
+      "wall": "#dfe9ea",
+      "roof": "#e4e8e6"
+    },
+    {
+      "house": "56915671",
+      "note": "Central institute building",
+      "wall": "#3a4044",
+      "roof": "#77806a"
+    },
+    {
+      "house": "42956419",
+      "wall": "#d3d6d4",
+      "roof": "#8d9093"
+    },
+    {
+      "house": "421083099",
+      "wall": "#d3d6d4",
+      "roof": "#8d9093"
+    },
+    {
+      "house": "421083104",
+      "wall": "#d3d6d4",
+      "roof": "#8d9093"
+    },
+    {
+      "house": "421083105",
+      "wall": "#d3d6d4",
+      "roof": "#8d9093"
+    },
+    {
+      "house": "125286600",
+      "wall": "#d3d6d4",
+      "roof": "#8d9093"
+    },
+    {
+      "house": "480275859",
+      "wall": "#e0ddd3",
+      "roof": "#9a9c98"
+    },
+    {
+      "house": "1309121837",
+      "wall": "#e0ddd3",
+      "roof": "#9a9c98"
+    },
+    {
+      "house": "480275863",
+      "wall": "#e0ddd3",
+      "roof": "#9a9c98"
+    },
+    {
+      "house": "480275862",
+      "wall": "#e0ddd3",
+      "roof": "#9a9c98"
+    },
+    {
+      "house": "480275861",
+      "wall": "#e0ddd3",
+      "roof": "#9a9c98"
+    },
+    {
+      "house": "480275864",
+      "wall": "#e0ddd3",
+      "roof": "#9a9c98"
+    },
+    {
+      "house": "220600265",
+      "wall": "#e0ddd3",
+      "roof": "#9a9c98"
+    },
+    {
+      "house": "480275860",
+      "wall": "#e0ddd3",
+      "roof": "#9a9c98"
+    },
+    {
+      "house": "1329719837",
+      "wall": "#e0ddd3",
+      "roof": "#9a9c98"
+    },
+    {
+      "house": "125286605",
+      "wall": "#e9dfc6",
+      "roof": "#9a6248"
+    },
+    {
+      "house": "125286570",
+      "wall": "#e9dfc6",
+      "roof": "#9a6248"
+    },
+    {
+      "house": "125286592",
+      "wall": "#e9dfc6",
+      "roof": "#9a6248"
+    },
+    {
+      "house": "89580409",
+      "wall": "#e2dccb",
+      "roof": "#8f5a48"
+    },
+    {
+      "house": "33118383",
+      "note": "Theatre",
+      "wall": "#c6c4bd",
+      "roof": "#a3a19a"
+    },
+    {
+      "house": "125066644",
+      "note": "Art museum",
+      "wall": "#e4e1d8",
+      "roof": "#8b8f90"
+    }
+  ],
+  "labels": {
+    "olma": "OLMA MESSEN",
+    "museum": "MUSEUM",
+    "tonhalle": "TONHALLE",
+    "hospital": "KANTONSSPITAL"
+  },
+  "benches": [
+    {
+      "x": -206,
+      "z": -951
+    },
+    {
+      "x": -203,
+      "z": -986
+    }
+  ],
+  "halls": [
+    {
+      "at": {
+        "x": 561,
+        "z": -838
+      },
+      "halls": [
+        {
+          "house": "42956419",
+          "color": "#e9ebe8",
+          "signs": 2
+        },
+        {
+          "house": "421083105",
+          "color": "#d6dad8",
+          "signs": 1
+        }
+      ]
+    },
+    {
+      "at": {
+        "x": 411,
+        "z": -794
+      },
+      "halls": [
+        {
+          "house": "421083099",
+          "color": "#dcd8cc",
+          "signs": 2
+        }
+      ]
+    },
+    {
+      "at": {
+        "x": 450,
+        "z": -864
+      },
+      "halls": [
+        {
+          "house": "421083104",
+          "color": "#e2ded2",
+          "signs": 1
+        }
+      ]
+    },
+    {
+      "at": {
+        "x": 464,
+        "z": -749
+      },
+      "halls": [
+        {
+          "house": "125286600",
+          "color": "#d6dad8",
+          "signs": 1
+        }
+      ]
+    }
+  ],
+  "hospital": [
+    {
+      "at": {
+        "x": 779,
+        "z": -702
+      },
+      "houses": [
+        {
+          "house": "480275864",
+          "floorM": 3.3,
+          "parapetM": 1.5
+        },
+        {
+          "house": "480275862"
+        }
+      ],
+      "cross": "480275864"
+    },
+    {
+      "at": {
+        "x": 730,
+        "z": -637
+      },
+      "houses": [
+        {
+          "house": "480275861",
+          "floorM": 3.3,
+          "parapetM": 1.5
+        },
+        {
+          "house": "480275863"
+        },
+        {
+          "house": "480275860"
+        }
+      ]
+    },
+    {
+      "at": {
+        "x": 752,
+        "z": -770
+      },
+      "houses": [
+        {
+          "house": "480275859",
+          "color": "#f3f2ee",
+          "parapetM": 0.9,
+          "depthM": 0.16
+        },
+        {
+          "house": "1309121837",
+          "parapetM": 1.1
+        },
+        {
+          "house": "220600265"
+        }
+      ],
+      "entrance": "480275859"
+    },
+    {
+      "at": {
+        "x": 758,
+        "z": -573
+      },
+      "houses": [
+        {
+          "house": "1329719837",
+          "color": "#f6f5f1",
+          "floorM": 3.6,
+          "parapetM": 0.85,
+          "depthM": 0.14,
+          "windowM": 1.5,
+          "hasCorners": false
+        }
+      ]
+    }
+  ],
+  "kirchhofer": {
+    "house": "260765631",
+    "walls": [
+      {
+        "from": [255.7, -359.8],
+        "to": [263.2, -350.55],
+        "bays": 4
+      },
+      {
+        "from": [263.2, -350.55],
+        "to": [266.2, -350.3],
+        "bays": 1
+      },
+      {
+        "from": [266.2, -350.3],
+        "to": [289.25, -369.7],
+        "bays": 9
+      }
+    ],
+    "slateSlope": [
+      {
+        "foot": [255.5, -360.1],
+        "head": [256.2, 8.45, -360.4]
+      },
+      {
+        "foot": [263.1, -350.3],
+        "head": [263.2, 8.45, -351.5]
+      },
+      {
+        "foot": [266.3, -350],
+        "head": [265.3, 8.45, -351.25]
+      },
+      {
+        "foot": [277.9, -359.75],
+        "head": [276.7, 8.45, -360.3]
+      },
+      {
+        "foot": [289.45, -369.45],
+        "head": [288.2, 8.75, -371.1]
+      }
+    ]
+  },
+  "tonhalle": {
+    "house": "33118382"
+  }
+}

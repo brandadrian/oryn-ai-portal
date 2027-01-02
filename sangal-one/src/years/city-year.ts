@@ -12,6 +12,7 @@ import type { ScootersContent } from '../content/schemas/scooters';
 import type { ChurchesContent } from '../content/schemas/churches';
 import type { UniversityContent } from '../content/schemas/university';
 import type { MuehleggContent } from '../content/schemas/muehlegg';
+import type { LandmarksContent } from '../content/schemas/landmarks';
 import type { EspenmoosContent } from '../content/schemas/espenmoos';
 
 /**
@@ -43,5 +44,6 @@ export interface YearContent {
   churches?: ChurchesContent;
   university?: UniversityContent;
   muehlegg?: MuehleggContent;
+  landmarks?: LandmarksContent;
   espenmoos?: EspenmoosContent;
 }

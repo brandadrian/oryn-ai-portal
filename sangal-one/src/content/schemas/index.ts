@@ -2,6 +2,7 @@ import { churches } from './churches';
 import { university } from './university';
 import { muehlegg } from './muehlegg';
 import { espenmoos } from './espenmoos';
+import { landmarks } from './landmarks';
 import { football } from './football';
 import { radio } from './radio';
 import { sounds } from './sounds';
@@ -20,6 +21,7 @@ export const schemas = {
   churches,
   university,
   muehlegg,
+  landmarks,
   espenmoos,
   football,
   multergasse,

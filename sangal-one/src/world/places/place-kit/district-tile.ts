@@ -57,6 +57,8 @@ export interface Districts {
   onGround: (paint: PaintOnGround) => void;
   /** Look of the measured houses by their id */
   houseLooks: Record<string, HouseLook>;
+  /** True where a house or wall of the districts stands, or before the tile is built */
+  isSolid: (x: number, z: number) => boolean;
   /** Height of the ground of a tile, also outside the old town */
   tileHeight: (tile: DistrictTile, x: number, z: number) => number;
   /** Shapes and material of the trees of the districts */

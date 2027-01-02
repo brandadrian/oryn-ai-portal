@@ -171,6 +171,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-114"></a>FR-114 | Logo of the game | The game has its own logo: on the start screen, on the loading screens, as browser and app icon and in the README. Checks: [detail](#proposed-fr-114). | Could | S-01 | UC-01 |
 | <a id="fr-115"></a>FR-115 | Grabenhalle alive outside | The Grabenhalle looks like the real one, there are always many people in front of it and muffled music is heard. Checks in [detail](#proposed-fr-115). | Should | S-01 | UC-01, UC-05 |
 | <a id="fr-118"></a>FR-118 | Walk into buildings | Later: a list of buildings the player can walk into, see [list](#proposed-fr-118). | Could | S-01 | UC-05 |
+| <a id="fr-105"></a>FR-105 | Displays, signs and posters | In 2027 the departure boards show the buses and trains that really come in the game, map, tasks, hints and buttons look alike and are easy to read, and the city has invented posters. Three parts, each built on its own. Checks: [detail](#proposed-fr-105). | Should | S-01 | UC-01, UC-02 |
 
 ## Non Functional Requirements
 
@@ -1102,6 +1103,49 @@ Decided by Adrian on 2 January 2027 as proposed.
 | 1 | Is the Mannenweier with western bath house, jetty and Milchhüsli the right sample? | Yes |
 | 2 | Glace: three kinds (Vanille, Erdbeer, Schoggi), free of charge, eaten while walking? The real kinds and prices were not found. | Yes |
 | 3 | In reality nobody swims in the Buebenweier because of water plants. Keep it swimmable as confirmed in [FR-093](#proposed-fr-093)? | Yes, keep |
+
+### <a id="proposed-fr-105"></a>FR-105 Displays, signs and posters
+
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-017](plan/plan-017-displays.md).
+
+Why: Adrian asked on 2 January 2027 for nicer displays, «alles»: public transport, the displays on the screen and advertising. Order agreed with Adrian the same day: part A, then B, then C. Each part starts with a sample, the rest is built after Adrian has confirmed its look. Facts and sources: [signs-2027.md](assets/sources/signs-2027.md).
+
+#### Part A: departure boards
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| A1 | Each VBSG stop with a shelter or board in the game shows the next buses, at most three: line, destination and minutes, sorted by time. | Browser test, picture |
+| A2 | Only buses that really stop there in the game are listed. A bus leaves the list when it drives off, and the minutes are at most 1 minute wrong while the road is free. If none is coming, the board says so. | Unit test, Adrian waits at a stop |
+| A3 | The boards at Bahnhof St. Gallen show the trains that really run in the game: line, time, destination and track. They replace the fixed times of today, also in the underpass. | Unit test, browser test |
+| A4 | Line and destination on the board are the same as on the arriving bus ([FR-036](#fr-036)). The look of the display on the bus belongs to [FR-087](#proposed-fr-087). | Browser test |
+| A5 | The boards look like today's: at large stops yellow letters on a dark ground, in shelters a small colour screen. The station boards are compared with photos before the sample. | Adrian compares |
+
+Sample: the stop Marktplatz Bohl and one platform at the station.
+
+#### Part B: map, tasks, hints and buttons
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| B1 | Map, task box, hints and buttons share one style: font, colours, corners and spacing. | Pictures before and after, Adrian compares |
+| B2 | On PC and phone, upright and across, nothing overlaps or is cut off. | Browser test |
+| B3 | On a phone text is at least 14 px and buttons at least 44 x 44 px. Text contrast is at least 4.5:1. | Browser test |
+| B4 | Keys, functions and the places of the controls stay as they are. | Existing tests |
+| B5 | The content of the phone ([FR-069](#fr-069)) and the start texts ([FR-097](#proposed-fr-097)) are not changed here. | Review |
+
+Sample: map, task box, one hint and the buttons, on PC and phone.
+
+#### Part C: advertising and posters
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| C1 | Poster columns, bus stops and shop windows show invented posters about St. Gallen themes, at least twelve different ones. | Picture, Adrian reads them |
+| C2 | Real shop and brand names may appear as text. No real advertisement, picture or logo is copied into the repository ([NFR-005](#nfr-005)). | Review of the change |
+| C3 | A new poster or board is one content entry with a short guide, without program code ([NFR-014](#nfr-014)). | Content check, add one by the guide |
+| C4 | Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` |
+
+Sample: one poster column and one bus stop on Marktplatz with three posters.
+
+All three parts: only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)).
 
 ## Assumptions and open issues
 

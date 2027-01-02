@@ -17,5 +17,5 @@ The heights of one footbridge over Zürcher Strasse are corrected by hand in `co
 | FR-132 points 2 to 7 | Pictures before and after from four viewpoints, compared with photos and the aerial photo | Done on 2 January 2027, Adrian decides |
 | FR-132 point 3 | Walked by script in the built game: stair, terrace, gate to the pitch, along the shops, one footbridge. Glass, railing and stands stop the player | Passed |
 | Levels and deck of the terrace | Unit test `stadium-terrace` | Passed |
-| FR-132 point 11 | Draw calls in a headless browser at 1280 x 720: up to 7 more than before from the same view | Real devices and the groups `speed` and `memory`: not tested yet |
+| FR-132 point 11 | Draw calls in a headless browser at 1280 x 720: about 10 more than before from the same view (94 instead of 84 at the furniture hall) | Real devices and the groups `speed` and `memory`: not tested yet |
 | Browser tests `start`, `hotspots`, `play`, `pictures`, `stadium`, `loading` | On the Mac or PC | Not run yet |

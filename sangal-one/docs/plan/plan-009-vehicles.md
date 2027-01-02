@@ -2,6 +2,8 @@
 
 Status: Confirmed by Adrian on 2 January 2027, starts after the conversion of rail, bus and station.
 
+Still open: whether vehicles are loaded as GLB models or drawn in the program. Adrian decides this in a separate plan. It changes the files named in the packages below, not the requirements.
+
 Requirements: [FR-087](../software-requirements-specification.md#proposed-fr-087) and [FR-088](../software-requirements-specification.md#proposed-fr-088). Starts after the conversion of rail, bus and station in [plan-005](plan-005-code-structure.md). Types and photos: [vehicles-2027.md](../assets/sources/vehicles-2027.md).
 
 ## Stage 1: buses

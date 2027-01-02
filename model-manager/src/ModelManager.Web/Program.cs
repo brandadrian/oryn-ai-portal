@@ -22,7 +22,8 @@ builder.Services.AddOptions<ModelManagerOptions>()
 // one HttpClient per Ollama instance; loading a large model can take minutes
 builder.Services.AddHttpClient(OllamaInstances.ClientPrefix + Instances.Main, (sp, c) =>
 {
-    c.BaseAddress = new Uri(sp.GetRequiredService<IOptions<ModelManagerOptions>>().Value.OllamaUrl);
+    var url = sp.GetRequiredService<IOptions<ModelManagerOptions>>().Value.OllamaUrl;
+    if (!string.IsNullOrWhiteSpace(url)) c.BaseAddress = new Uri(url);
     c.Timeout = TimeSpan.FromMinutes(10);
 });
 builder.Services.AddHttpClient(OllamaInstances.ClientPrefix + Instances.Scout, (sp, c) =>
@@ -34,6 +35,7 @@ builder.Services.AddHttpClient(OllamaInstances.ClientPrefix + Instances.Scout, (
 builder.Services.AddSingleton<IOllamaInstances, OllamaInstances>();
 builder.Services.AddScoped<ModelService>();
 builder.Services.AddSingleton<IOllamaRestarter, HostAgentRestarter>();
+builder.Services.AddSingleton<IGpuModeSwitcher, HostAgentGpuMode>();
 
 var app = builder.Build();
 
@@ -45,5 +47,6 @@ app.UseStaticFiles(new StaticFileOptions
     OnPrepareResponse = ctx => ctx.Context.Response.Headers.CacheControl = "no-cache",
 });
 app.MapModelEndpoints();
+app.MapGpuModeEndpoints();
 
 app.Run();

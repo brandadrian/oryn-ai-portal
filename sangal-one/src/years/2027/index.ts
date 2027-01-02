@@ -8,6 +8,7 @@ import oldTownShops from '../../content/2027/old-town-shops.json';
 import oldTownLandmarks from '../../content/2027/old-town-landmarks.json';
 import oldTownPaving from '../../content/2027/old-town-paving.json';
 import abbey from '../../content/2027/abbey.json';
+import graben from '../../content/2027/graben.json';
 import phone from '../../content/2027/phone.json';
 import scooters from '../../content/2027/scooters.json';
 import spisergasse from '../../content/2027/spisergasse.json';
@@ -32,6 +33,7 @@ export const year: CityYear = {
     oldTownLandmarks,
     oldTownPaving,
     abbey,
+    graben,
     spisergasse,
     underpasses,
     voices,

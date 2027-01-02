@@ -10,6 +10,7 @@ import type { OldTownShopsContent } from '../content/schemas/old-town-shops';
 import type { OldTownLandmarksContent } from '../content/schemas/old-town-landmarks';
 import type { OldTownPavingContent } from '../content/schemas/old-town-paving';
 import type { AbbeyContent } from '../content/schemas/abbey';
+import type { GrabenContent } from '../content/schemas/graben';
 import type { PhoneContent } from '../content/schemas/phone';
 import type { ScootersContent } from '../content/schemas/scooters';
 
@@ -39,6 +40,7 @@ export interface YearContent {
   oldTownLandmarks?: OldTownLandmarksContent;
   oldTownPaving?: OldTownPavingContent;
   abbey?: AbbeyContent;
+  graben?: GrabenContent;
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
   phone?: PhoneContent;

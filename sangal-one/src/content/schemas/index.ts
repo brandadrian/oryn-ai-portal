@@ -9,6 +9,7 @@ import { oldTownShops } from './old-town-shops';
 import { oldTownLandmarks } from './old-town-landmarks';
 import { oldTownPaving } from './old-town-paving';
 import { abbey } from './abbey';
+import { graben } from './graben';
 import { streetHouses } from './houses';
 import { scooters } from './scooters';
 import { phone } from './phone';
@@ -28,6 +29,7 @@ export const schemas = {
   'old-town-landmarks': oldTownLandmarks,
   'old-town-paving': oldTownPaving,
   abbey,
+  graben,
   spisergasse: streetHouses,
   underpasses,
   voices,

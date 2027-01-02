@@ -20,7 +20,9 @@ import football from '../../content/2027/football.json';
 import grabenhalle from '../../content/2027/grabenhalle.json';
 import lounge from '../../content/2027/lounge.json';
 import bridges from '../../content/2027/bridges.json';
+import type { StreetThingsContent } from '../../content/schemas/street-things';
 import oldTownFurniture from '../../content/2027/old-town-furniture.json';
+import streetThings from '../../content/2027/street-things.json';
 import multergasse from '../../content/2027/multergasse.json';
 import mustard from '../../content/2027/mustard.json';
 import neumarkt from '../../content/2027/neumarkt.json';
@@ -79,6 +81,8 @@ export const year: CityYear = {
     station,
     bridges,
     oldTownFurniture,
+    // The JSON import widens the words of `kind` and `material`, the content check has checked them
+    streetThings: streetThings as StreetThingsContent,
     phone,
     radio,
     scooters,

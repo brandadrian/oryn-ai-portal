@@ -191,7 +191,7 @@ The figures of the game are described in [characters.md](characters.md), an appe
 | Ueli | Player character | 2027 | FR-049 | [Ueli](characters.md#ueli) |
 | Pipo | Rega spotter, phone contact | 2027 | FR-052, FR-069, FR-075, FR-080 | [Pipo](characters.md#pipo) |
 | Wurst-Trudi | Bratwurst seller, phone contact | 2027 | FR-068, FR-069 | [Wurst-Trudi](characters.md#wurst-trudi) |
-| Walti | Regular at the sausage stand, proposed | 2027 | [FR-102](#fr-102) | [Profile](characters.md#walti) |
+| Walti | Regular at the sausage stand | 2027 | [FR-102](#fr-102) | [Profile](characters.md#walti) |
 | The man with the «Stutz» | Passer-by | 2027 | FR-053 | [Profile](characters.md#the-man-with-the-stutz) |
 | The man with the dog | Homeless man, planned | 2027 | [FR-084](#fr-084) | [Profile](characters.md#the-man-with-the-dog) |
 | Sales guy | Parody, phone contact | 2027 | FR-058, FR-069, FR-074 | [Sales guy](characters.md#sales-guy) |
@@ -828,7 +828,7 @@ Found in the code: movement and traffic are computed from the elapsed time. One 
 
 ### <a id="proposed-fr-102"></a>FR-102 Hungry guest at the sausage stand
 
-Status: **Proposed**. Nothing is built.
+Status: **Confirmed** by Adrian on 2 January 2027. Built, voice recordings are still missing.
 
 Why: Adrian asked on 2 January 2027 for one more figure: a somewhat fat man at the sausage stand who asks «Hets no Würst?». Figure: [Walti](characters.md#walti).
 
@@ -840,6 +840,15 @@ Why: Adrian asked on 2 January 2027 for one more figure: a somewhat fat man at t
 | 4 | Their lines never overlap, and Trudi's «Wötsch e Wurst?» to the player comes after this exchange. | Unit test, Adrian listens |
 | 5 | While the player stays near, he now and then says one of the other lines of his profile, at most once every 20 seconds. | Unit test |
 | 6 | He has his own generated voice, different from the other figures. The joke is never about his body. | Adrian listens, review of the lines |
+
+Tested on 2 January 2027:
+
+| Points | Result |
+|---|---|
+| 2, 3, 5 | Fulfilled, unit tests `hungry-guest.test.ts` |
+| 1 | Fulfilled on PC, browser test and picture. Phone not tested. |
+| 4 | Fulfilled by the rules, Adrian still listens |
+| 6 | Open: the recordings are made on the PC with `tools/build_voices.py walti_1 walti_2 walti_3 walti_4 walti_5 trudi_41` |
 
 ## Assumptions and open issues
 

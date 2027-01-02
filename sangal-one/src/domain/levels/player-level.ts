@@ -48,6 +48,13 @@ export class PlayerLevel {
     this.floor = null;
   }
 
+  /** Somebody was brought here and stands at this height. */
+  arriveAt(place: Point, height: number): void {
+    this.reset();
+    this.#last = { x: place.x, z: place.z };
+    this.height = height;
+  }
+
   /** Follows somebody to the next place. */
   moveTo(place: Point): number {
     if (Math.hypot(place.x - this.#last.x, place.z - this.#last.z) > JUMP_M) this.reset();
@@ -153,7 +160,7 @@ export class CameraLevel {
     const room = cell && this.#player.isBelow ? this.#nearestBelow(x, z, feet) : null;
     if (cell && room !== null) {
       const lowest = room + 0.6;
-      if (isInHole(cell, x, z)) return Math.max(wanted, lowest);
+      if (this.#isOpenAbove(cell, x, z)) return Math.max(wanted, lowest);
       return Math.max(lowest, Math.min(wanted, room + 1.85));
     }
     if (!cell) return Math.max(wanted, this.#world.groundAt(x, z) + 0.6);
@@ -162,6 +169,10 @@ export class CameraLevel {
     const above = Math.max(wanted, lowest);
     if (floor?.under && !isInHole(cell, x, z)) return Math.min(above, (height ?? feet) + 2.3);
     return belowBridges(cell, [x, z], { height: above, lowest, feet, floor });
+  }
+
+  #isOpenAbove(cell: LevelCell, x: number, z: number): boolean {
+    return isInHole(cell, x, z) && !this.#player.floor?.roofed;
   }
 
   #surfacesBelow(x: number, z: number): number[] {

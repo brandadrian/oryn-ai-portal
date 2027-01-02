@@ -20,9 +20,9 @@ const general = {
 };
 
 /** The game makes up a new tune every sixteen bars. */
-const improvisedStation = z.strictObject({
+export const improvisedStation = z.strictObject({
   ...general,
-  style: z.enum(['house', 'lofi', 'laendler', 'synthwave']),
+  style: z.enum(['house', 'lofi', 'laendler', 'synthwave', 'rock']),
   melody: z.strictObject({
     density: z.number().min(0).max(1),
     root: midiNote,

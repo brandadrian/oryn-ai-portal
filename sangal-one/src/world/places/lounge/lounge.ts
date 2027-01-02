@@ -1,6 +1,7 @@
 import type { BufferGeometry, MeshStandardMaterial, Object3D } from 'three';
 import type { LoungeContent } from '../../../content/schemas/lounge';
 import type { CityBatch } from '../../building-kit/city-batch';
+import { showNearby } from '../../building-kit/nearby-details';
 import type { PlaceTools } from '../../building-kit/place-tools';
 import { addMesh } from '../../rendering/meshes';
 import { drawBuildings } from './buildings';
@@ -21,6 +22,9 @@ import { SoftMesh } from './soft-mesh';
 import { drawBoard, drawBollardsAndBins, drawCarWheels, drawPosterColumn, drawTables } from './street-things';
 import { createLoungeSurfaces, type LoungeSurfaces } from './surfaces';
 import { drawTrees } from './trees';
+
+/** Distances for the fine details of the houses are measured from here */
+const CENTRE = { x: -285, z: 312 };
 
 interface LoungePictures {
   floor: FloorPictures;
@@ -75,17 +79,23 @@ export class Lounge {
     surroundings: LoungeSurroundings,
     [tile, group, batch]: [LoungeTile, Object3D, CityBatch],
   ): void {
-    const mesh = new SoftMesh();
-    const site: LoungeSite = {
-      ...{ tools, batch, group, tile, place: this.#place, surroundings, surfaces: this.#surfaces, mesh },
-      addObstacle: (x, z, radius) => tile.trunks.push([x, z, radius]),
-    };
+    const near = surroundings.collect(`${tile.key}/lounge-fein`, (_, details) => {
+      this.#drawAll({
+        ...{ tools, batch, near: details, group, tile, surroundings, mesh: new SoftMesh() },
+        ...{ place: this.#place, surfaces: this.#surfaces },
+        addObstacle: (x, z, radius) => tile.trunks.push([x, z, radius]),
+      });
+    });
+    group.add(showNearby(near, CENTRE, surroundings.detailDistance));
+  }
+
+  #drawAll(site: LoungeSite): void {
     const pictures = this.#pictures;
     drawFloor(site, pictures.floor);
     drawFurniture(site, pictures.water);
     drawCarWheels(site);
     drawTrees(site);
-    addMesh(group, mesh.createGeometry(), this.#surfaces.furniture);
+    addMesh(site.group, site.mesh.createGeometry(), this.#surfaces.furniture);
     drawLights(site, [pictures.bulb, this.#surfaces.skin]);
     drawPosterColumn(site, pictures.posters, this.#columnColors);
     this.#drawStreetThings(site);

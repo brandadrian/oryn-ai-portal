@@ -34,3 +34,7 @@ export const KINDS_WITH_CENTRE_LINE: ReadonlySet<string> = new Set([
 
 /** Slip roads look like the road they lead to. */
 export const roadKindOf = (kind: string): string => kind.replace('_link', '');
+
+/** Half width of the asphalt that is drawn in the old town, by kind */
+const OLD_TOWN_HALF_WIDTH_M: Partial<Record<string, number>> = { service: 2.1, residential: 3 };
+export const oldTownHalfWidth = (kind: string): number => OLD_TOWN_HALF_WIDTH_M[kind] ?? 4;

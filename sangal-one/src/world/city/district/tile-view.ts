@@ -23,6 +23,8 @@ export interface TileView extends CityTile {
   houses: HouseView[];
   group: Group;
   floor: Mesh;
+  /** Streets with sharp edges, only nearby */
+  streets?: Mesh | null;
   groundMat: MeshStandardMaterial;
   /** Picture of the ground for far away and for nearby */
   coarse: Texture;

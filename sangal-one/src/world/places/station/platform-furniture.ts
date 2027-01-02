@@ -33,9 +33,10 @@ function drawLine(
   );
 }
 
-/** Edges of the platforms with the white lines and every eight metres a yellow one */
+/** Edges of the platforms that are not raised yet, with the white lines and every eight metres a yellow one */
 export function drawPlatformEdges(site: StationSite, platforms: StationContent['platforms']): void {
-  for (const { from, to, across, side } of platforms)
+  for (const { from, to, across, side, slabs } of platforms) {
+    if (slabs) continue;
     for (let start = from; start < to; start += SEGMENT_M) {
       const end = Math.min(start + SEGMENT_M, to);
       const [x, z] = site.grid.spot((start + end) / 2, across);
@@ -46,6 +47,7 @@ export function drawPlatformEdges(site: StationSite, platforms: StationContent['
       if (start % 8 === 0 && (across < 32 || start > -50))
         drawLine(site, [start, end, across + side * 0.55], [0.1, YELLOW_LINE]);
     }
+  }
 }
 
 function drawBench(site: StationSite, [along, across]: [number, number]): void {
@@ -61,7 +63,6 @@ function drawPosterBoard(site: StationSite, [along, across]: [number, number]): 
 }
 
 const FURNITURE_ROWS: [across: number, from: number, to: number][] = [
-  [26.6, -118, 26],
   [42.6, -200, 66],
   [57.6, -178, 38],
   [72.4, -178, -4],
@@ -122,7 +123,7 @@ function hangClock(
   for (const side of [-1, 1]) {
     const at = (offset: number, y: number): [number, number, number] =>
       site.grid.position(along + side * 0.1, across + side * offset, top + y);
-    site.quad(look.materials.clockWhite, [at(0.5, -0.5), at(-0.5, -0.5), at(-0.5, 0.5), at(0.5, 0.5)]);
+    site.quad(look.materials.clockWhite, [at(-0.5, -0.5), at(0.5, -0.5), at(0.5, 0.5), at(-0.5, 0.5)]);
   }
   site.box([along, across, height], [0.16, 0.9, 0.9], 0x2b2e31);
   site.rod([x, top + 0.4, z], [x, top + 1.4, z], 0.06, DARK_METAL);

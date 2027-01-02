@@ -21,19 +21,38 @@ export function createGrit(random: Random): Texture {
   return texture;
 }
 
+/**
+ * Fine grain, spots and large patches. The three layers are turned against each other, so that no tile shows,
+ * and from far away the picture pyramid makes them calm.
+ */
+const GRAIN = `diffuseColor.rgb*=1.+.7*(texture2D(grit,vGrit*.43).g-.5)
++.4*(texture2D(grit,mat2(.8,.6,-.6,.8)*vGrit*.061).g-.5)
++.5*(texture2D(grit,mat2(.6,-.8,.8,.6)*vGrit*.0093).g-.5);`;
+
+/**
+ * Everything green gets the structure of a lawn from a photo, twice in different sizes so that it does not repeat,
+ * and large patches of warmer and cooler green. 0.241 is the mean brightness of the photo.
+ */
+const LAWN = `float lawn=smoothstep(.015,.05,diffuseColor.g-max(diffuseColor.r,diffuseColor.b));
+vec3 turfMix=.5*(texture2D(turf,vGrit*.31).rgb+texture2D(turf,mat2(.77,.64,-.64,.77)*vGrit*.19).rgb);
+float patches=clamp(.5+4.*(texture2D(grit,vGrit*.0013).g-.5)+3.*(texture2D(grit,mat2(.6,.8,-.8,.6)*vGrit*.0041).g-.5),0.,1.);
+diffuseColor.rgb*=mix(vec3(1.),dot(turfMix,vec3(.2126,.7152,.0722))/.241*mix(vec3(.6,.76,.62),vec3(1.,.94,.7),patches),lawn);`;
+
 /** Lays the noise over a material, by the place on the ground. */
-export function addGrit(material: MeshStandardMaterial, grit: () => Texture): MeshStandardMaterial {
+export function addGrit(
+  material: MeshStandardMaterial,
+  grit: () => Texture,
+  turf: () => Texture,
+): MeshStandardMaterial {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.grit = { value: grit() };
+    shader.uniforms.turf = { value: turf() };
     shader.vertexShader =
       'varying vec2 vGrit;\n' +
       shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvGrit=position.xz;');
     shader.fragmentShader =
-      'uniform sampler2D grit;varying vec2 vGrit;\n' +
-      shader.fragmentShader.replace(
-        '#include <map_fragment>',
-        '#include <map_fragment>\ndiffuseColor.rgb*=.55+.45*texture2D(grit,vGrit*.37).g+.45*texture2D(grit,vGrit*.061).g;',
-      );
+      'uniform sampler2D grit;uniform sampler2D turf;varying vec2 vGrit;\n' +
+      shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\n${GRAIN}\n${LAWN}`);
   };
   return material;
 }

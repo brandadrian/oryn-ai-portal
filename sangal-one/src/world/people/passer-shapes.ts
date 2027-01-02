@@ -29,6 +29,8 @@ const SHIRT_OUTLINE: [number, number][] = [
 
 export interface PasserShapes {
   body: BufferGeometry;
+  /** A rounder ball for heads and shoulders, whose flat sides are seen close up */
+  round: BufferGeometry;
   /** Four faces cut from the picture of faces, one for each style. */
   faces: BufferGeometry[];
   shirt: BufferGeometry;
@@ -68,6 +70,7 @@ function createFace(style: number): BufferGeometry {
 export function createPasserShapes(shadowMap: Texture, facesPicture: Texture): PasserShapes {
   return {
     body: new SphereGeometry(0.5, 9, 7),
+    round: new SphereGeometry(0.5, 20, 16),
     faces: Array.from({ length: 4 }, (_, style) => createFace(style)),
     shirt: new LatheGeometry(
       SHIRT_OUTLINE.map(([radius, height]) => new Vector2(radius, height)),

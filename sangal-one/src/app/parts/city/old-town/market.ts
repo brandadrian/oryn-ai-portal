@@ -2,7 +2,6 @@
 import { drawFacade } from '../../../../world/building-kit/facade/facade';
 import { drawBicycle } from '../../../../world/city/furniture/bicycle';
 import { drawMarketStall } from '../../../../world/city/furniture/market-stall';
-import { drawCafeTable } from '../../../../world/city/furniture/street-furniture';
 import {
   createMarketSite,
   type MarketSite,
@@ -11,9 +10,10 @@ import {
   drawMarketSquare,
   type MarketSquare,
 } from '../../../../world/places/old-town/market-square/market-square';
+import { drawPosterStands } from '../../../../world/places/old-town/market-square/poster-stands';
 import { wallsBehindFronts } from '../../../../world/places/old-town/market-square/rest-walls';
 import { ownerOf, type MeasuredHouse } from '../../../../world/places/old-town/measured-city';
-import { measured } from '../../core/loaded-data';
+import { content, measured } from '../../core/loaded-data';
 import { game } from '../../core/state';
 import { parts } from '../../parts';
 
@@ -62,9 +62,6 @@ function createFurniture(): Parameters<ReturnType<typeof drawMarketSquare>>[0] {
     stall: (at, goods, color) => {
       drawMarketStall(batch, tools.addObstacle, { at, goods, color, goodsMaterial, awning });
     },
-    terrace: (x, z, color) => {
-      drawCafeTable(batch, tools, parts.street.umbrella, { at: [x, z], umbrella: color, isDark: true });
-    },
     bicycle: (x, z, turn) => {
       drawBicycle(batch, parts.renderer.cube, [x, z, turn]);
     },
@@ -80,6 +77,7 @@ export function setup(): void {
     footprints: () => measured,
   });
   const drawLater = drawMarketSquare(site, { materials: parts.marketHouses.materials, drawRestWalls });
+  drawPosterStands(site, content.posters);
   marketFurniture = () => {
     drawLater(createFurniture());
   };

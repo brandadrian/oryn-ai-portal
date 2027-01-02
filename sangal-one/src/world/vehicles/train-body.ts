@@ -1,6 +1,5 @@
 import {
   BoxGeometry,
-  CanvasTexture,
   DoubleSide,
   Group,
   InstancedMesh,
@@ -11,15 +10,17 @@ import {
   Quaternion,
   Vector3,
   type BufferGeometry,
+  type CanvasTexture,
   type Material,
 } from 'three';
-import { trackSpot, type Track } from '../../domain/transit/track';
-import { TRACK_KIND } from '../../domain/transit/track';
+import { TRACK_KIND, trackSpot, type Track } from '../../domain/transit/track';
 import { drawCar } from './train-car';
 import { GREY, PARTS } from './train-model';
 import type { ModelRun, TrainCarMesh, TrainKit, TrainModel, TrainVehicle } from './train-types';
+import { loadTango } from './tango-loading';
+import { TANGO_NOSE } from './tango-model';
 import { createTrainSigns, drawOpenDoor } from './train-signs';
-import { paintTrainSigns } from './train-paint';
+import { paintSignTexture } from './train-paint';
 
 /** The order of the pieces of a train, front to back; the back half is the front half turned round */
 const ORDER = [0, 1, 2, 2, 1, 0] as const;
@@ -104,11 +105,11 @@ export class TrainBody {
     return shape;
   }
 
-  #signShape(part: number, yellow: boolean): BufferGeometry {
-    const key = 'sign' + String(part) + String(yellow);
+  #signShape(part: number, yellow: boolean, isModel = false): BufferGeometry {
+    const key = 'sign' + String(part) + String(yellow) + String(isModel);
     let shape = this.#shapes.get(key);
     if (!shape) {
-      shape = createTrainSigns(part, yellow);
+      shape = createTrainSigns(part, yellow, isModel ? TANGO_NOSE : undefined);
       this.#shapes.set(key, shape);
     }
     return shape;
@@ -134,7 +135,17 @@ export class TrainBody {
     root.add(folds);
     const model: TrainModel = { sign, root, run: null, inFleet: false, cars, lead, folds };
     for (const car of cars) car.ve.rail = model;
+    void loadTango(cars, this.#kit, FIRST_OF_BACK, (car) => {
+      this.#dressModel(car);
+    });
     return model;
+  }
+
+  #dressModel(car: TrainCarMesh): void {
+    if (!car.model) return;
+    const isYellow = car.isYellow ?? false;
+    car.model.showYellow(isYellow);
+    car.text.geometry = this.#signShape(car.part, isYellow, true);
   }
 
   #createCar(root: Group, sign: Material, part: number, index: number): TrainCarMesh {
@@ -179,7 +190,12 @@ export class TrainBody {
   dress(model: TrainModel, run: ModelRun): void {
     model.run = run;
     run.model = model;
-    this.#paint(model, run);
+    paintSignTexture(model.sign.map as CanvasTexture, {
+      ref: run.ref,
+      destination: run.dest,
+      unitName: this.#kit.unitNames[run.unit] ?? '',
+      unit: run.unit,
+    });
     model.root.visible = true;
     model.cars.forEach((car, i) => {
       const yellow = run.dir ? i >= FIRST_OF_BACK : i < FIRST_OF_BACK;
@@ -187,6 +203,8 @@ export class TrainBody {
       car.body.geometry = shape.body;
       car.glass.geometry = shape.glass;
       car.text.geometry = this.#signShape(car.part, yellow);
+      car.isYellow = yellow;
+      this.#dressModel(car);
     });
     model.lead.type.name = this.#kit.rideText(run);
     model.lead.line = {
@@ -197,19 +215,6 @@ export class TrainBody {
       wait: 0,
       served: null,
     };
-  }
-
-  #paint(model: TrainModel, run: ModelRun): void {
-    const canvas = (model.sign.map as CanvasTexture).image as HTMLCanvasElement;
-    const pen = canvas.getContext('2d');
-    if (!pen) return;
-    paintTrainSigns(pen, {
-      ref: run.ref,
-      destination: run.dest,
-      unitName: this.#kit.unitNames[run.unit] ?? '',
-      unit: run.unit,
-    });
-    (model.sign.map as CanvasTexture).needsUpdate = true;
   }
 
   /** Takes a run from the model and hides it. The model leaves the fleet separately. */
@@ -259,6 +264,17 @@ export class TrainBody {
     }
   }
 
+  /** How much of a piece is shown from the distance of the camera */
+  #showDetail(car: TrainCarMesh): void {
+    const away = Math.hypot(
+      car.g.position.x - this.#kit.cameraPosition.x,
+      car.g.position.z - this.#kit.cameraPosition.z,
+    );
+    car.glass.material = away < this.#farRange ? this.#clear : this.#dark;
+    car.text.visible = away < SIGN_RANGE;
+    car.model?.update(away);
+  }
+
   /** In a tunnel and beyond the map a piece stays invisible */
   #showCars(model: TrainModel, track: Track, run: ModelRun): void {
     const { kind, count } = track;
@@ -277,12 +293,7 @@ export class TrainBody {
         car.ve.x = 9e4;
       } else car.ve.hidden = false;
       if (!on) return;
-      const away = Math.hypot(
-        car.g.position.x - this.#kit.cameraPosition.x,
-        car.g.position.z - this.#kit.cameraPosition.z,
-      );
-      car.glass.material = away < this.#farRange ? this.#clear : this.#dark;
-      car.text.visible = away < SIGN_RANGE;
+      this.#showDetail(car);
     });
   }
 

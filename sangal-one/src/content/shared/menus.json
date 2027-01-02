@@ -47,8 +47,8 @@
   "touch": {
     "enter": "Ein­steigen",
     "leave": "Aus­steigen",
-    "enterKey": "E",
-    "brake": "Bremsen",
-    "hop": "Hüpfen"
+    "brake": "Bremse",
+    "hop": "Hüpfen",
+    "menu": "Menü"
   }
 }

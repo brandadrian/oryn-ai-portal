@@ -10,6 +10,8 @@ const LABEL_INTERVAL_MS = 250;
 export interface TouchHost extends JoystickHost {
   isNearVehicle: () => boolean;
   isMapOpen: () => boolean;
+  /** Sits in the funicular: looks around and cannot hop. */
+  isCarried: () => boolean;
   /** Buses and scooters write their own words on the two buttons. */
   labelRideButtons: (enterButton: HTMLElement, secondButton: HTMLElement) => void;
 }
@@ -26,7 +28,7 @@ function part(root: HTMLElement, selector: string): HTMLElement {
   return found;
 }
 
-/** Joystick, buttons and swiping for phones and tablets. */
+/** Joystick, buttons and swiping for phones and tablets. The wide button is only there when it can do something. */
 export function createTouchControls(root: HTMLElement, labels: MenusContent['touch'], host: TouchHost): void {
   const keys = new VirtualKeys();
   attachJoystick(part(root, '.stick'), part(root, '.knob'), keys, host);
@@ -41,14 +43,14 @@ export function createTouchControls(root: HTMLElement, labels: MenusContent['tou
   const secondButton = part(root, '.bF');
   const hopButton = part(root, '.bS');
   const mapButton = part(root, '.bM');
-  const sprintButton = part(root, '.bH');
   window.setInterval(() => {
     const isDriving = host.isDriving();
-    const enterLabel = host.isNearVehicle() ? labels.enter : labels.enterKey;
-    enterButton.textContent = isDriving ? labels.leave : enterLabel;
+    enterButton.textContent = isDriving ? labels.leave : labels.enter;
+    enterButton.classList.toggle('open', isDriving || host.isNearVehicle());
     host.labelRideButtons(enterButton, secondButton);
+    root.classList.toggle('two-ways', secondButton.style.display === 'block');
+    root.classList.toggle('carried', host.isCarried());
     hopButton.textContent = isDriving ? labels.brake : labels.hop;
     mapButton.classList.toggle('open', host.isMapOpen());
-    sprintButton.style.visibility = isDriving ? 'hidden' : 'visible';
   }, LABEL_INTERVAL_MS);
 }

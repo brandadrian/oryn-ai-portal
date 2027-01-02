@@ -1,11 +1,42 @@
 ---
 name: spec-driven-development
-description: "Use when building a new feature, app or larger change: write a spec, record decisions, make an execution plan with parallel packages, build in stages, test each requirement. Not for small fixes."
+description: "Use whenever the user wishes for something new or different in a project, even in one casual sentence: record requirements, get them confirmed, plan, build, test. Not for questions or plain bug fixes."
 ---
 
 # Spec-driven development
 
-The flow is: spec and decisions, execution plan, implementation, test. Write all documents in English. Talk to the user briefly and in their language. If something is unclear, ask instead of guessing.
+The flow is: record requirements, have them confirmed, plan, implement, test. Write all documents in English. Talk to the user briefly and in their language. If something is unclear, ask instead of guessing.
+
+## Start by yourself
+
+The user does not have to ask for this process. Sentences such as "the phone should always be visible", "can you also add ..." or "I have an idea" start it. Questions, status requests and plain bug fixes do not.
+
+1. **Record:** Write the wish into the requirements at once, as a new ID or as a change to an existing one. Check first whether one exists already. Mark it as Proposed.
+2. **Confirm:** Push the requirement to a branch first and send the user a link that opens exactly this requirement, for example `.../software-requirements-specification.md#fr-070`. Check that the link works. Below it, repeat the wish in two to five short lines: what the user will see, how it is operated, where it comes in the order of work, and what you assumed. Ask open questions in the same message. Wait for the yes, then mark it as Confirmed. Several wishes that arrive together get one confirmation.
+3. **Plan:** Add it to the running plan, or write a new plan if it is a larger step.
+4. **Implement:** In the agreed order. A new wish does not interrupt running work unless the user says so.
+5. **Test:** Check each requirement by ID, write the result into the plan, and mark the requirement as Fulfilled.
+
+### Help the user to be clear
+
+A wish is clear when these points are known: who or what it is about, where it appears, what starts it, what happens then, how it ends, and how to see that it works. Check them before you confirm.
+
+- Say plainly what is missing or can be read in two ways. Do not hide a guess in the text.
+- Ask at most three short questions at a time, the most important first. Give each one a proposal, so that the user can simply say yes.
+- Turn vague words such as "nicer", "faster" or "simple" into something that can be checked, for example "one button, no second key".
+- Name it when a wish contradicts an existing requirement, with its ID.
+- Write the requirement as one clear sentence plus a condition for "done", not as a copy of the chat message.
+
+### No code before the yes
+
+Do not write or change any code for a wish until its requirement is written down, clear and confirmed by the user. This also applies to small wishes, and to agents you start. Research, questions and documents are allowed before.
+
+- Keep it short for small wishes: one line to confirm is enough for a changed text or colour.
+- Only the user can skip this, by saying in their own words that you should build it directly.
+- "Only note it" means steps 1 and 2 only.
+- Work that is already confirmed goes on while a new wish is being clarified.
+
+When the user asks whether something is documented, look into the files and name the IDs. Do not answer from memory.
 
 ## 1. Write the spec
 
@@ -21,7 +52,7 @@ Put the documents in the project folder:
 - `docs/plan/` and `docs/ideas/`: additions to the guideline, see below.
 - Write test case documents only if the user asks for them. Test results go into the plan.
 
-New ideas go into the requirements first and into the code second. Ideas without a date go into `docs/ideas/` and are not built. Check the license of third-party data, images and names, and record the source.
+New wishes go into the requirements first and into the code second. Ideas without a date go into `docs/ideas/` and are not built. Check the license of third-party data, images and names, and record the source.
 
 ### Record decisions as ADRs
 
@@ -57,7 +88,7 @@ Show this in two tables per stage, so that the way from the spec to the test is 
 
 Start with a small, visible part as a test, and build the whole only after that.
 
-Show the plan and wait for the user's yes. Do not implement anything before it. If the user has already said to build everything without stopping, that counts as the yes.
+Do not implement anything before the requirements are confirmed. Once they are, a small plan needs no second yes. Show the plan and wait for a yes when it is a new plan file, changes the order of agreed work, costs money or cannot be undone. If the user has already said to build everything without stopping, that counts as the yes.
 
 ### Choose a model
 

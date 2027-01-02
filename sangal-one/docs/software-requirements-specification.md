@@ -1015,6 +1015,12 @@ Adrian added on the same day that the hotspots of St. Gallen should be livelier 
 |---:|---|---|
 | 14 | At every place of both tables the people do something that fits: stand and talk, sit, shop at a stall or a window, wait, or walk. Not everybody walks. | Adrian looks at each place |
 
+Bars: Adrian added on 2 January 2027 that people stand in front of bars, talk and clink glasses, for example at the Marktplatz, the Südbar and Café Seeger. Status of point 15: **Proposed**, the numbers wait for Adrian's confirmation. The sounds of talk and glasses belong to the work on the ambient sounds (FR-108).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 15 | In front of bars people stand in groups of two to four with a glass in the hand and talk: at the Marktplatz, the Südbar and Café Seeger 12 people each on a PC and 6 on a phone, at the other bars of the old town 4 and 2. The numbers are assumptions. | Walk past the bars |
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |

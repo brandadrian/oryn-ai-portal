@@ -890,7 +890,7 @@ The numbers are the animals visible around the player. The choice of kinds per a
 
 Sample first: the jetty at Drei Weieren with three kinds of trees, one bush, reeds and six ducks. The rest is built after Adrian has confirmed the look. It starts after the samples for bus, light and people ([FR-089](#proposed-fr-089)).
 
-Not part of this: swans (not documented for these places), the Wildpark Peter und Paul, and the dog of [FR-084](#fr-084). Seasons ([FR-103](https://github.com/brandadrian/oryn-ai-portal/pull/60), proposed) would only change the colour of the leaves.
+Not part of this: swans (not documented for these places), the Wildpark Peter und Paul, and the dog of [FR-084](#fr-084). Seasons ([FR-103](#proposed-fr-103)) would only change the colour of the leaves.
 
 ### Open questions for FR-104
 

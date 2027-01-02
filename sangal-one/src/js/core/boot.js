@@ -1,40 +1,41 @@
 // Lädt die Stadtdaten und danach die Spielskripte in fester Reihenfolge.
 // Die Skripte sind klassische Skripte und teilen sich den globalen Gültigkeitsbereich.
 const SCRIPTS=[
- "js/world/renderer.js",
- "js/world/terrain.js",
- "js/world/parts.js",
- "js/world/facades.js",
- "js/world/trees.js",
- "js/world/city.js",
- "js/world/landmarks.js",
- "js/world/street.js",
- "js/world/people.js",
- "js/game/player.js",
- "js/game/pedestrians.js",
- "js/game/vehicles.js",
- "js/game/traffic.js",
- "js/game/bus-data.js",
- "js/game/bus-rides.js",
- "js/game/reactions.js",
- "js/game/sound.js",
- "js/game/radio.js",
- "js/game/camera.js",
- "js/game/travel.js",
- "js/game/citymap.js",
- "js/game/guide.js",
- "js/game/info.js",
- "js/game/input.js",
- "js/game/quality.js",
- "js/game/loop.js"
+ "js/core/quality/levels.js",
+ "js/core/renderer.js",
+ "js/city/terrain.js",
+ "js/core/parts.js",
+ "js/city/facades.js",
+ "js/city/trees.js",
+ "js/city/city.js",
+ "js/city/old-town/landmarks.js",
+ "js/city/street.js",
+ "js/people/people.js",
+ "js/people/player.js",
+ "js/people/pedestrians.js",
+ "js/traffic/vehicles.js",
+ "js/traffic/traffic.js",
+ "js/traffic/bus-data.js",
+ "js/traffic/bus-rides.js",
+ "js/people/reactions.js",
+ "js/audio/sound.js",
+ "js/audio/radio.js",
+ "js/ui/camera.js",
+ "js/ui/travel.js",
+ "js/ui/citymap.js",
+ "js/ui/guide.js",
+ "js/ui/info.js",
+ "js/ui/input.js",
+ "js/core/quality/quality.js",
+ "js/core/loop.js"
 ]
 // Echte Stadt aus vermessenen Daten: Vorschau mit ?stadt=echt
 let data,trees,measured=null
 const REAL=/[?&]stadt=echt\b/.test(location.search)
-if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/world/city.js"),2,"js/world/houses.js","js/world/houses-east.js","js/world/houses-west.js","js/world/market-houses.js","js/world/measured.js","js/world/abbey.js","js/world/market.js","js/world/oldtown-details.js")
-if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/world/people.js"),0,"js/world/merge.js","js/world/districts.js","js/world/district-build.js","js/world/deck-data.js","js/world/decks.js","js/world/water.js","js/districts/south.js","js/districts/muehlegg.js","js/districts/station.js","js/districts/centre.js","js/districts/stadium.js","js/districts/places.js","js/districts/churches.js","js/districts/lounge.js","js/districts/espenmoos.js")
-if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/game/reactions.js")+1,0,"js/game/district-life.js")
-if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/game/info.js")+1,0,"js/game/place-info.js")
+if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/city/city.js"),2,"js/city/old-town/houses.js","js/city/old-town/houses-east.js","js/city/old-town/houses-west.js","js/city/old-town/market-houses.js","js/city/measured.js","js/city/old-town/abbey.js","js/city/old-town/market.js","js/city/old-town/oldtown-details.js")
+if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/people/people.js"),0,"js/core/merge.js","js/city/districts.js","js/city/district-build.js","js/city/deck-data.js","js/city/decks.js","js/city/water.js","js/city/places/south.js","js/city/places/muehlegg.js","js/city/places/station.js","js/city/places/centre.js","js/city/places/stadium.js","js/city/places/places.js","js/city/places/churches.js","js/city/places/lounge.js","js/city/places/espenmoos.js")
+if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/people/reactions.js")+1,0,"js/traffic/district-life.js")
+if(REAL)SCRIPTS.splice(SCRIPTS.indexOf("js/ui/info.js")+1,0,"js/ui/place-info.js")
 const load=(u,as)=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status+' '+u);return r[as]()})
 async function footprintGrid(blob){let i=await createImageBitmap(blob),c=document.createElement('canvas');c.width=i.width;c.height=i.height;let g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0)
 let d=g.getImageData(0,0,i.width,i.height).data,grid=new Uint8Array(i.width*i.height);for(let k=0;k<grid.length;k++)grid[k]=d[k*4]>127;return {grid,w:i.width,h:i.height}}

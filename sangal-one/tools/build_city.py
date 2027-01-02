@@ -1,5 +1,5 @@
 """Turns the raw geodata around the old town into tiles (src/data/2027/tiles). Run tools/fetch_2027.sh and tools/fetch_city.sh first.
-Format of the files: docs/districts.md. Options: --only I,J (one tile, repeatable), --no-trees."""
+Format of the files: docs/architecture/districts.md. Options: --only I,J (one tile, repeatable), --no-trees."""
 import gc, json, math, multiprocessing, os, pickle, sys, struct, zipfile, glob, collections
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np

@@ -18,3 +18,7 @@
 #big:not([hidden])~#placeCard{display:none}
 @keyframes placeCard{from{opacity:0;transform:translate(-50%,-12px)}}
 @media(max-width:600px){#placeCard{top:auto;bottom:38vh;width:86vw}}
+#levels{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #ffffff1f}
+#levels button{background:#ffffff14;border:1px solid #fff3;border-radius:7px;color:#fff;cursor:pointer;font:600 14px Arial;padding:10px 18px;margin:0 8px 0 0}
+#levels button.on{background:#cafa76;border-color:#cafa76;color:#102022}
+#levels p{margin:10px 0 0;font:13px/1.4 Arial;color:#c2d0cf}

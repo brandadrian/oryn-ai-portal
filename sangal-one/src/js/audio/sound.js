@@ -17,8 +17,8 @@ let n=audio.sampleRate*2,soft=0;hiss=audio.createBuffer(1,n,audio.sampleRate);le
 let tail=audio.createBuffer(2,audio.sampleRate*1.8|0,audio.sampleRate);for(let c=0;c<2;c++){let d=tail.getChannelData(c);for(let i=0;i<d.length;i++){soft+=(Math.random()*2-1-soft)*.35;d[i]=soft*(1-i/d.length)**2.6}}
 echo=audio.createConvolver();echo.buffer=tail;echo.connect(master)
 engine=engineVoice();others=engineVoice()
-// Stadtrauschen: tief gefiltertes Rauschen, langsam auf- und abschwellend
-let city=noiseLoop('lowpass',phone?750:320,.5),air=noiseLoop('bandpass',900,.4),lfo=audio.createOscillator(),depth=gainNode(.03);city.g.gain.value=.11;air.g.gain.value=.018;lfo.frequency.value=.07;lfo.connect(depth);depth.connect(city.g.gain);lfo.start()
+// Stadtrauschen: tief gefiltertes Rauschen, langsam auf- und abschwellend. Bewusst kaum hörbar, lautes Rauschen stört
+let city=noiseLoop('lowpass',phone?480:300,.5),air=noiseLoop('bandpass',900,.4),lfo=audio.createOscillator(),depth=gainNode(.005);city.g.gain.value=.02;air.g.gain.value=.002;lfo.frequency.value=.07;lfo.connect(depth);depth.connect(city.g.gain);lfo.start()
 tyreHum=noiseLoop('bandpass',1150,5);tyreHum.g.gain.value=0;roadHum=noiseLoop('lowpass',500,.3);roadHum.g.gain.value=0}
 let tyreHum=null,roadHum=null
 function gainNode(v,to){let g=audio.createGain();g.gain.value=v;if(to)g.connect(to);return g}
@@ -52,7 +52,7 @@ if(!audio)return
 let still=archive.open||!big.hidden||sources.open,at=audio.currentTime
 if(audio.state!='running')return
 if(ride&&!still)setEngine(engine,ride.type,v,key('KeyW','ArrowUp','KeyS','ArrowDown')?1:0,1);else hush(engine)
-tyreHum.g.gain.setTargetAtTime(ride&&!still?Math.min(.1,Math.max(0,Math.abs(slide)-1.6)*.05):0,at,.06);roadHum.g.gain.setTargetAtTime(ride&&!still?Math.min(.1,Math.abs(v)*.006):0,at,.1)
+tyreHum.g.gain.setTargetAtTime(ride&&!still?Math.min(.06,Math.max(0,Math.abs(slide)-1.6)*.03):0,at,.06);roadHum.g.gain.setTargetAtTime(ride&&!still?Math.min(.03,Math.abs(v)*.002):0,at,.1)
 // Das nächste fremde Fahrzeug leise mitbrummen lassen
 let best=null,loud=0;if(!still)for(let ve of fleet)if(ve.ai){let l=nearness(ve.x,ve.z,55);if(l>loud){loud=l;best=ve}}
 if(best)setEngine(others,best.type,best.v*1.3,0,loud*(ride?.4:.85));else hush(others)

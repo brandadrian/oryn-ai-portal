@@ -1,6 +1,6 @@
 # Reference photos
 
-Photos from Wikimedia Commons that were looked at for stages 4 and 9, to choose colours, windows, oriels and ornaments. None of them is part of the game or used as a texture. The Spisergasse photos are listed in [QUELLEN.md](../QUELLEN.md).
+Photos from Wikimedia Commons that were looked at for stages 4 and 9, to choose colours, windows, oriels and ornaments. None of them is part of the game or used as a texture. The Spisergasse photos are listed in [QUELLEN.md](QUELLEN.md).
 
 ## Cathedral and St. Laurenzen
 

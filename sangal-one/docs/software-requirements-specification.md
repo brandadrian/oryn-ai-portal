@@ -163,6 +163,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-103"></a>FR-103 | Choose the season | Later, the player chooses spring, summer (default), autumn or winter in the settings. Checks: [detail](#proposed-fr-103). | Could | S-01 | UC-08 |
 | <a id="fr-102"></a>FR-102 | Hungry guest at the sausage stand | A friendly regular at Wurst-Trudi's stand on Marktplatz asks «Hets no Würst?» when the player comes near, and Trudi answers. Checks: [detail](#proposed-fr-102). | Could | S-01 | UC-01 |
 | <a id="fr-113"></a>FR-113 | Street musician at Bärenplatz | An invented street musician plays Swiss folk tunes at Bärenplatz, passers-by listen, and he greets whoever stays. Checks: [detail](#proposed-fr-113). | Could | S-01 | UC-01 |
+| <a id="fr-121"></a>FR-121 | Buses and cars honk | A bus or car that has to wait because the player stands in front of it honks clearly. Checks: [detail](#proposed-fr-121). | Should | S-01 | UC-01 |
 | <a id="fr-107"></a>FR-107 | Mission «Uf a d Olma» | A phone call invites the player to the OLMA, and accepting it switches the event on. Checks: [detail](#proposed-fr-107). | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
 | <a id="fr-106"></a>FR-106 | Natural grass | Lawns and meadows look natural, with blades, flowers and patches near the player. Checks: [detail](#proposed-fr-106). | Could | S-01 | UC-01 |
@@ -1165,6 +1166,24 @@ Sample: map, task box, one hint and the buttons, on PC and phone.
 Sample: one poster column and one bus stop on Marktplatz with three posters.
 
 All three parts: only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)).
+
+### <a id="proposed-fr-121"></a>FR-121 Buses and cars honk
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built, checked by unit tests, not heard yet.
+
+Why: Adrian asked on 2 January 2027: «achja busse und autos hupen wenn man davor steht».
+
+Today (read in the code, not tried): a bus or car in traffic stops before the player. Standing for 3 s with less than 4 m free, it honks once, and again every 5 to 11 s. The tone is generated, short (0.3 s), lower for the bus than for cars, and heard up to 70 m. It also honks at passers-by and at the player's parked vehicle.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | A bus or car that stands because the player or their vehicle is less than 4 m in front of it honks after 2 s. | Unit test |
+| 2 | While the player stays there, it honks again every 4 to 6 s. Where there is room, it drives around after 3.5 s instead. | Unit test |
+| 3 | A car honks twice, short. A bus honks once, long (1 s) and low. The van sounds between them. | Unit test, Adrian listens |
+| 4 | The horn is clearly heard over the city, comes from the place of the vehicle and follows the volume «city». | Adrian listens |
+| 5 | No honking at a normal halt at a bus stop when nobody stands in front. | Unit test |
+| 6 | The horns are generated in the game (own, no recording). | Check of the source list |
+| 7 | 2027 only. 1910 is not built yet; it gets no electric horn, its sounds are a separate requirement. | Review |
 
 ## Assumptions and open issues
 

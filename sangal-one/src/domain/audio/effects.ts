@@ -3,22 +3,33 @@ import type { Instrument, Random } from './sound';
 /** Quieter horns are not worth the work of the sound card. */
 const QUIETEST_HORN = 0.004;
 
+/** Start and length in seconds of each blast of a stranger's horn: cars twice short, the bus once long */
+export const HORN_BLASTS: Record<string, [number, number][]> & { usual: [number, number][] } = {
+  usual: [
+    [0, 0.18],
+    [0.28, 0.18],
+  ],
+  van: [[0, 0.6]],
+  bus: [[0, 1]],
+};
+
 /** `near` is the nearness of a stranger's vehicle, or 'own' for the vehicle of the player. */
 export function playHorn(
   instrument: Instrument,
   chord: readonly number[],
   at: number,
   near: number | 'own',
+  blasts = HORN_BLASTS.usual,
 ): void {
   const isOwn = near === 'own';
-  const volume = isOwn ? 0.16 : 0.13 * near;
-  const seconds = isOwn ? 0.42 : 0.3;
+  const volume = isOwn ? 0.16 : 0.3 * near;
   if (volume < QUIETEST_HORN) return;
-  for (const hertz of chord) {
-    const note = { hertz, at, seconds, isHeld: true, attack: 0.015 };
-    instrument.tone({ ...note, wave: 'sawtooth', volume: volume * 0.5, lowpass: 2100 });
-    instrument.tone({ ...note, wave: 'square', volume: volume * 0.28, lowpass: 1500 });
-  }
+  for (const [after, seconds] of isOwn ? [[0, 0.42] as const] : blasts)
+    for (const hertz of chord) {
+      const note = { hertz, at: at + after, seconds, isHeld: true, attack: 0.015 };
+      instrument.tone({ ...note, wave: 'sawtooth', volume: volume * 0.5, lowpass: 2100 });
+      instrument.tone({ ...note, wave: 'square', volume: volume * 0.28, lowpass: 1500 });
+    }
 }
 
 /** Two glasses touch: short high tones that ring out. */

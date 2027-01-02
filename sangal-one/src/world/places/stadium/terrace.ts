@@ -173,7 +173,7 @@ function drawColumns(bowl: Bowl, piece: EdgePiece): void {
   for (const at of columnPlaces(piece)) {
     const foot = Math.min(STREET_Y, bowl.tools.groundAt(...toWorld(...at)));
     const height = BAND.bottom - foot;
-    bowl.part(point(...at, foot + height / 2), [0.42, height, 0.42], 0xb9b7b0);
+    bowl.column(at, [foot, foot + height], 2 * COLUMN_RADIUS_M);
   }
 }
 

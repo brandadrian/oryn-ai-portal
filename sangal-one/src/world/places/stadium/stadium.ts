@@ -8,7 +8,8 @@ import { drawMeasuredRoof } from '../place-kit/measured-walls';
 import { ColoredFaces } from '../place-kit/colored-faces';
 import { Bowl } from './bowl';
 import { drawBenches, drawBoards, drawCornerFlags, drawGoals, drawPitch } from './pitch';
-import { addPylonSolid, drawAnnexes, drawPylon, drawShopSigns } from './forecourt';
+import { addAnnexLevels } from './annex-plan';
+import { addAnnexSolids, addPylonSolid, drawAnnexes, drawPylon, drawShopSigns } from './forecourt';
 import { changeSolids, flatten, type Grid, type StadiumTile } from './ground';
 import { createStadiumMaterials, type StadiumMaterials } from './materials';
 import { createPlan, type Plan } from './plan';
@@ -61,6 +62,7 @@ export class Stadium {
   addLevels(levels: LevelMap): void {
     addTerraceLevels(levels, this.#plan);
     addFootbridgeLevels(levels);
+    addAnnexLevels(levels);
   }
 
   /** Called for every tile of the stadium */
@@ -72,6 +74,7 @@ export class Stadium {
     changeSolids(tile, plan, isMain);
     addTerraceSolids(tile, plan);
     addPylonSolid(tile);
+    addAnnexSolids(tile);
     if (tile.key === BUILD_TILE) this.#build(tools, batch, tile, group);
     if (tile.key === HALL_TILE) {
       const faces = new ColoredFaces();

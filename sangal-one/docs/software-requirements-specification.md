@@ -593,4 +593,4 @@ flowchart LR
 | O-03 | Should real brand names and logos stay in the public game? Proposal: replace them with invented names. | FR-016, NFR-005 | S-01 | Decided by Adrian on 2 January 2027: real names stay, the game is only for himself. The address and the repository are public, a password was offered |
 | O-04 | Usage rights for the city map of 1911. | FR-010 | S-03 | Open |
 | O-05 | Adrian sends a recording of Saba's grumble as a model. May it be stored in the public repository? | FR-049 | S-01 | Open |
-| O-06 | How do the students from Germany look? | FR-074 | S-01 | Open, before they are built |
+| O-06 | How do the students from Germany look? | FR-074 | S-01 | Decided by Adrian on 2 January 2027: boat shoes, polo shirt, pullover over the shoulders, sunglasses, see [characters.md](characters.md#students-from-germany) |

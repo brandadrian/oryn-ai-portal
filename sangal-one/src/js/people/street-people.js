@@ -1,7 +1,6 @@
 // SANGAL ONE · Strassenfiguren: Pipo, der fröhliche Rega-Fan, und der Mann, der nach einem Stutz fragt
 // Beide sind eigene Figuren aus wenigen Netzen, darum laufen sie nicht durch batchCrowd. Ein Netz je Glied, Farben in den Ecken
 {
-document.head.insertAdjacentHTML('beforeend','<link rel=stylesheet href=css/street-people.css>')
 const cloth=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide}),rod=new T.CylinderGeometry(.5,.5,1,10),round=new T.SphereGeometry(.5,14,10)
 // Sammelt Teile [Form, Farbe, Ort, Grösse, Drehung] und verschmilzt sie
 function parts(){let pos=[],nor=[],col=[],c=new T.Color,m=new T.Matrix4,q=new T.Quaternion,up=new T.Vector3(0,1,0)

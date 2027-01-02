@@ -4,8 +4,8 @@ import { parts } from '../parts';
 import { gameModels } from '../core/game-models';
 import { NearFigures } from '../../people/near-figures';
 import { BeerGardens } from '../../people/beer-gardens';
-import { PlaceCrowds, type Place } from '../../people/place-crowds';
-import { carriageways, isOnStreet, type Carriageway } from '../../../domain/people/street-rule';
+import { PlaceCrowds } from '../../people/place-crowds';
+import { carriageways, createStreetFinder } from '../../../domain/people/street-rule';
 import { spawnGroups, spawnPasser, spawnStanding, spawnStill, type CityPasser } from '../../people/passers';
 import type { Hero } from '../../people/player-wardrobe';
 import { addBlobShadow } from '../../../world/people/passer';
@@ -69,30 +69,27 @@ export function fillPlaces(): void {
   gardens.update();
 }
 
-function freeAround(streets: readonly Carriageway[], { x, z, radius }: Place) {
-  const reach = radius + LONGEST_STREET_PIECE_M;
-  const near = streets.filter(({ from }) => Math.hypot(from[0] - x, from[1] - z) < reach);
-  return (atX: number, atZ: number) =>
-    parts.traffic.gapAt(atX, atZ) >= ROOM_M &&
-    !isOnStreet([atX, atZ], near) &&
-    !parts.districtLife.isOnRoad(atX, atZ) &&
-    !parts.railway.onRails(atX, atZ);
+let isOnKnownStreet: ((x: number, z: number) => boolean) | null = null;
+
+/** Where cars, buses or trains drive. People only cross it. */
+export function isOnCarriageway(x: number, z: number): boolean {
+  isOnKnownStreet ??= createStreetFinder(
+    carriageways(data, content.roadTraffic.oldTown, content.buses.lines),
+  );
+  return isOnKnownStreet(x, z) || parts.districtLife.isOnRoad(x, z) || parts.railway.onRails(x, z);
 }
-/** No piece of a street is longer than this, in metres */
-const LONGEST_STREET_PIECE_M = 400;
+
+const isFree = (x: number, z: number): boolean =>
+  parts.traffic.gapAt(x, z) >= ROOM_M && !isOnCarriageway(x, z);
 
 function createPlaces(scene: Parameters<typeof spawnGroups>[1]): PlaceCrowds {
-  let streets: Carriageway[] | null = null;
   const { places: list, passerGroups } = content.people;
   const waiting = parts.station.peopleOnPlatforms();
   const settings = { places: list, waiting, passerGroups, level: parts.levels.DETAIL.name.toLowerCase() };
   return new PlaceCrowds(scene, shapes, people, settings, {
     player: () => game,
     isKnown: ({ x, z, radius }) => parts.districtLife.isAreaLoaded(x, z, radius),
-    isFreeAround: (place) => {
-      streets ??= carriageways(data, content.roadTraffic.oldTown, content.buses.lines);
-      return freeAround(streets, place);
-    },
+    isFreeAround: () => isFree,
     groundAt: (x, z) => parts.decks.walkerHeight(x, z),
   });
 }

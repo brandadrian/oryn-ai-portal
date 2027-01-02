@@ -1,6 +1,6 @@
 // Passers-by follow the player out of the old town: they walk to and fro on pavements and footpaths nearby
 import type { Random } from '../../shared/random';
-import { lineGap, type District } from './district-ground';
+import type { District } from './district-ground';
 
 /** [x1, z1, x2, z2, half width, kind, name, bridge] */
 export type RoadLine = [number, number, number, number, number, string, string, unknown];
@@ -42,7 +42,8 @@ export interface CrowdWorld {
   linesOf: (tile: District) => RoadLine[];
   hasSidewalk: (kind: string) => boolean;
   isPath: (kind: string) => boolean;
-  isCarRoad: (kind: string) => boolean;
+  /** Where cars, buses or trains drive */
+  isStreet: (x: number, z: number) => boolean;
   /** Most walkers outside at the same time */
   crowd: number;
 }
@@ -59,40 +60,26 @@ function pick<Item>(items: readonly Item[], random: Random): Item | undefined {
   return items[Math.floor(random() * items.length)];
 }
 
-/** A road or path line of a tile near the player, or null */
-function pickLine(world: CrowdWorld): { line: RoadLine; all: RoadLine[] } | null {
-  const tiles = world.tilesNear(80);
-  const tile = tiles.length ? pick(tiles, world.random) : undefined;
-  if (!tile) return null;
-  const all = world.linesOf(tile);
-  const line = all.length ? pick(all, world.random) : undefined;
-  return line ? { line, all } : null;
+/** A road or path line of a tile near the player */
+function pickLine(world: CrowdWorld): RoadLine | undefined {
+  const tile = pick(world.tilesNear(80), world.random);
+  return tile && pick(world.linesOf(tile), world.random);
 }
 
-/** Nothing in the way: not in the old town, not at a house and not on a road */
-function isWalkClear(
-  world: CrowdWorld,
-  roads: readonly RoadLine[],
-  at: (along: number) => [number, number],
-  length: number,
-): boolean {
+/** Nothing in the way: not in the old town, not at a house and not on a street */
+function isWalkClear(world: CrowdWorld, at: (along: number) => [number, number], length: number): boolean {
   for (let along = 0; along <= length; along += 0.8) {
     const [x, z] = at(along);
-    if (
-      world.isInOldTown(x, z) ||
-      world.gapAt(x, z) < 0.45 ||
-      roads.some((road) => lineGap(road, x, z) < road[4] + 0.25)
-    )
-      return false;
+    if (world.isInOldTown(x, z) || world.gapAt(x, z) < 0.45 || world.isStreet(x, z)) return false;
   }
   return true;
 }
 
 /** A straight piece of pavement or footpath 20 to 90 m from the player, clear of roads and houses */
-function findWalk(world: CrowdWorld): Walk | null {
-  const picked = pickLine(world);
-  if (!picked) return null;
-  const [x1, z1, x2, z2, width, kind, , bridge] = picked.line;
+export function findWalk(world: CrowdWorld): Walk | null {
+  const line = pickLine(world);
+  if (!line) return null;
+  const [x1, z1, x2, z2, width, kind, , bridge] = line;
   const isRoad = world.hasSidewalk(kind);
   const lineLength = Math.hypot(x2 - x1, z2 - z1);
   if (bridge || (!isRoad && !world.isPath(kind)) || lineLength < 11) return null;
@@ -111,10 +98,7 @@ function findWalk(world: CrowdWorld): Walk | null {
   const [middleX, middleZ] = [(x + endX) / 2, (z + endZ) / 2];
   const distance = Math.hypot(middleX - world.player.x, middleZ - world.player.z);
   if (distance < 20 || distance > 90) return null;
-  const roadsHere = picked.all.filter(
-    (road) => world.isCarRoad(road[5]) && lineGap(road, middleX, middleZ) < length / 2 + 8,
-  );
-  if (!isWalkClear(world, roadsHere, at, length)) return null;
+  if (!isWalkClear(world, at, length)) return null;
   return {
     X: x,
     Z: z,

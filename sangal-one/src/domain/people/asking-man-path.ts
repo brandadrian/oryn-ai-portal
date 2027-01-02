@@ -2,7 +2,7 @@ import { directionTo, distanceBetween, type Point } from '../../shared/geometry'
 import type { Random } from '../../shared/random';
 import type { StandIn } from './stand-in';
 import type { Standing } from './clear-people';
-import { isWayOpen, WalkNet, type WalkSpace } from './walk-net';
+import { isWayOpen, staysOffStreet, WalkNet, type WalkSpace } from './walk-net';
 
 export interface ManSpace extends WalkSpace {
   /** Is a circle of this radius at (x, z) in the picture? */
@@ -89,7 +89,7 @@ export function nextGoal(way: Point[], man: Point, space: WalkSpace): Point | nu
   // The farthest point with a free line to it
   for (let i = Math.min(way.length - 1, 16); i > 0; i--) {
     const point = way[i];
-    if (!point || !isWayOpen(man, point, space)) continue;
+    if (!point || !isWayOpen(man, point, space) || !staysOffStreet(man, point, space.isStreet)) continue;
     way.splice(0, i);
     break;
   }

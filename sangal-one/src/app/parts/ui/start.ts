@@ -89,7 +89,7 @@ export function setup(): void {
   if (!parts.levels.savedSpot && !/^#-?\d/.test(location.hash)) showStart();
   keepSession(
     () =>
-      starting || game.passenger
+      starting || game.passenger || parts.funicular.riding
         ? null
         : { x: game.x, z: game.z, ...parts.citymap.travelTarget, angle: game.a },
     parts.renderer.R.domElement,

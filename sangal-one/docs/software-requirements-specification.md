@@ -1169,6 +1169,88 @@ Sample: one poster column and one bus stop on Marktplatz with three posters.
 
 All three parts: only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)).
 
+### <a id="proposed-fr-111"></a>FR-111 People off the streets, more people in the old town
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked on 2 January 2027 that people cross streets instead of walking on them, and for more people at Marktplatz, Bärenplatz, Multergasse and the lanes between. It adds to [FR-062](#fr-062).
+
+A street here is a carriageway on which vehicles drive.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | People walk and stand only on pavements, squares, paths and in pedestrian zones, never along a street. | Test of all walks against the street surfaces |
+| 2 | They cross a street on a short straight way, at a zebra crossing if one is within 30 m, and never stand still on it. | Same test, and watching a crossing |
+| 3 | Cars and buses stop while someone crosses. | Watch a crossing |
+| 4 | Exceptions: parade and fan march on closed streets, and the player's figure. | Start the parade, walk onto a street |
+| 5 | On a PC at high quality there are about twice as many people at these places as today (table below), as walkers, standing groups and seated people. | Count per place, Adrian looks |
+| 6 | Quality low shows fewer, about as many as today. | Compare both levels |
+| 7 | The numbers per place and quality level are content, not program code ([NFR-009](#nfr-009)). | Change one entry |
+| 8 | A PC keeps 60 frames per second at high quality, and the phone goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). If not, the numbers go down. | `tools/test.sh speed` and `memory`, measured on the PC |
+| 9 | 2027 only ([NFR-013](#nfr-013)). | Test of the years |
+
+Numbers of people within 35 m of a place, on a PC at high quality. Today's values are averages calculated from the walks; all of these people walk.
+
+| Place | Today | Proposed | Walking | Standing in groups | Seated |
+|---|---:|---:|---:|---:|---:|
+| Marktplatz | 11 | 26 | 14 | 8 | 4 |
+| Bärenplatz | 13 | 24 | 16 | 6 | 2 |
+| Multergasse | 5 | 18 | 12 | 4 | 2 |
+
+The lanes between these places get about twice as many walkers. The old town as a whole has 106 walkers today.
+
+Findings for point 1: according to the map data, about 15 of the 105 walkers in groups walk along a street today (Marktplatz and Marktgasse, Goliathgasse and Magnihalden, Augustinergasse). About 2 more only cross one. Bus lanes were not checked yet. Walkers outside the old town already keep off the roads.
+
+#### <a id="proposed-fr-111-places"></a>FR-111 addition: busy places
+
+Status: **Confirmed** by Adrian on 2 January 2027 (both tables). Order of work in [plan-022](plan/plan-022-lively-places.md). Adrian said on 2 January 2027 that Multergasse, the station, Marktplatz, Bohl, restaurants and the Drei Weieren always have many people.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 10 | Multergasse, station, Marktplatz, Bohl and the Drei Weieren (bathing weather) always show the numbers of the table below, on every day and at every hour of the game. | Count per place |
+| 11 | People walk, wait at bus stops and platforms, stand in groups or sit; at the Drei Weieren they also lie on towels and swim. | Adrian looks |
+| 12 | Restaurants and cafés with outdoor tables have guests at more than half of their tables on a PC, and one or two people stand at the entrance. Phone: fewer guests, no people at entrances. | Walk past the terraces |
+| 13 | The numbers are content per place and level, and rules 1 to 4 and the speed goals (point 8) hold. If a goal fails, the numbers go down. | Tests `speed` and `memory` on PC and phone |
+
+Numbers of people within 35 m (station: on the square in front and the platforms near the player; Drei Weieren: around one pond). PC is quality high, phone is quality low. The Marktplatz and Multergasse values on the PC are the ones confirmed above.
+
+| Place | Today | PC | Phone | Basis |
+|---|---:|---:|---:|---|
+| Multergasse | 5 | 18 | 8 | Counted: about 11,300 passers-by a day in 2025 |
+| Station | only the walkers that follow the player (up to 28 in a wider area) | 45 | 20 | Counted: 46,900 boardings and alightings a day in 2025 |
+| Marktplatz | 11 | 26 | 12 | Assumption, no count found |
+| Bohl (bus stop) | 14 | 30 | 14 | Assumption, no count found |
+| Drei Weieren, each pond | not counted | 40 | 15 | Assumption, no visitor numbers found |
+
+How the counts become game numbers (assumption): about a tenth of a day's people pass in a busy hour, and each is in view for about one minute. For the Multergasse this gives about 17 people at once. The station value is set lower than the about 70 this would give, because the game shows only its square and platforms.
+
+Sources: [passers-by in the Multergasse, city of St. Gallen](https://daten.stadt.sg.ch/explore/assets/fussganger-stgaller-innenstadt-multergasse/), average of all days of 2025; [passengers at the stations, city of St. Gallen](https://daten.stadt.sg.ch/explore/assets/passagierfrequenz/) (SBB, SOB and Thurbo, without Appenzeller Bahnen).
+
+Adrian added on the same day that the hotspots of St. Gallen should be livelier in general. The further places of the game:
+
+| Place | Today | PC | Phone | What people do |
+|---|---:|---:|---:|---|
+| Klosterplatz | 3 | 30 | 12 | Walk, stand in groups, take photos, sit on the lawn in fine weather |
+| Marktgasse with the Vadian monument | 3 | 20 | 9 | Walk, shop, talk at the monument |
+| Spisergasse | 11 | 20 | 10 | Walk, shop, wait at shop windows |
+| Blumenbergplatz | 0 | 12 | 6 | Walk, cross, wait |
+| Broderbrunnen | only following walkers | 15 | 7 | Meet and talk at the fountain, wait |
+| Roter Platz | only following walkers | 20 | 8 | Sit in the red lounge, talk |
+| Neumarkt and Vadianstrasse | only following walkers | 35 | 14 | Walk, shop, wait for the bus |
+| Stadtpark (theatre, museums) | only following walkers | 20 | 8 | Stroll, sit on benches and on the grass |
+| Grabenhalle (evening events) | only following walkers | 15 | 7 | Stand in groups; FR-115 takes precedence |
+| University (HSG) | only following walkers | 25 | 10 | Walk between buildings, sit on steps, talk |
+
+On the phone, the Neumarkt stays as today until its draw calls are within the limit; that is the case since 2 January 2027, and 14 are on. "Today" counts the fixed walks within 35 m. All numbers of this table are assumptions. The stadium and Olma have crowds of their own with their events.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 14 | At every place of both tables the people do something that fits: stand and talk, sit, shop at a stall or a window, wait, or walk. Not everybody walks. | Adrian looks at each place |
+
+Bars: Adrian added on 2 January 2027 that people stand in front of bars, talk and clink glasses, for example at the Marktplatz, the Südbar and Café Seeger. Status of point 15: **Confirmed** by Adrian on 2 January 2027. The sounds of talk and glasses belong to the work on the ambient sounds (FR-108).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 15 | In front of bars people stand in groups of two to four with a glass in the hand and talk: at the Marktplatz, the Südbar and Café Seeger 12 people each on a PC and 6 on a phone, at the other bars of the old town 4 and 2. The numbers are assumptions. | Walk past the bars |
+
 ### <a id="proposed-fr-121"></a>FR-121 Buses and cars honk
 
 Status: **Confirmed** by Adrian on 2 January 2027. Built, checked by unit tests, not heard yet.

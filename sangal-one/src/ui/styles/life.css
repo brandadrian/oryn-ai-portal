@@ -41,24 +41,6 @@
   border-top-color: #fffdf4;
   border-bottom: 0;
 }
-#tc .bN,
-#tc .bT {
-  display: none;
-}
-html.driving #tc .bN {
-  display: block;
-  left: 94px;
-  bottom: 80px;
-  width: 60px;
-  height: 60px;
-}
-html.driving #tc .bT {
-  display: block;
-  left: 164px;
-  bottom: 10px;
-  width: 56px;
-  height: 56px;
-}
 @media (orientation: portrait) {
   #say {
     top: 38vh;

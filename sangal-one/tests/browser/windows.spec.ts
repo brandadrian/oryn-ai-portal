@@ -37,7 +37,7 @@ test('every control of the start screen can be pressed', async ({ game }) => {
 for (const { name, trigger, window, key } of WINDOWS) {
   test(`every control of the window «${name}» can be pressed`, async ({ sharedGame: game }, { project }) => {
     const { page } = game;
-    await page.locator(trigger).click();
+    await game.pressMenuButton(trigger);
     await expect(page.locator(window)).toBeVisible();
     expect(await coveredControls(page, window)).toEqual([]);
     await page.locator(`${window} > button`).first().click();
@@ -54,7 +54,7 @@ for (const { name, trigger, window, key } of WINDOWS) {
 
 test('the search finds a place by another name and Enter jumps there', async ({ sharedGame: game }) => {
   const { page } = game;
-  await page.locator('#guideTrigger').click();
+  await game.pressMenuButton('#guideTrigger');
   await page.locator('#spotSearch').fill('hsg');
   await expect(page.locator('#guide nav:visible button').first()).toContainText('Universität');
   await page.locator('#spotSearch').press('Enter');
@@ -87,7 +87,7 @@ test('the key that opens the known places is not written into the search', async
 
 test('the search tells when nothing was found', async ({ sharedGame: game }) => {
   const { page } = game;
-  await page.locator('#guideTrigger').click();
+  await game.pressMenuButton('#guideTrigger');
   await page.locator('#spotSearch').fill('qqqq');
   await expect(page.getByText('Nichts gefunden')).toBeVisible();
   await page.locator('#exitGuide').click();

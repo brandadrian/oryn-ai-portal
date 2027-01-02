@@ -76,6 +76,7 @@ import * as guide from './ui/guide';
 import * as search from './ui/search';
 import * as info from './ui/info';
 import * as settings from './ui/settings';
+import * as touchMenu from './ui/touch-menu';
 import * as placeInfo from './ui/place-info';
 import * as start from './ui/start';
 import * as input from './ui/input';
@@ -166,6 +167,7 @@ const IN_ORDER = {
   search,
   info,
   settings,
+  touchMenu,
   placeInfo,
   start,
   input,

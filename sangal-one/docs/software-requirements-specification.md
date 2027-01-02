@@ -969,6 +969,31 @@ The lanes between these places get about twice as many walkers. The old town as 
 
 Findings for point 1: according to the map data, about 15 of the 105 walkers in groups walk along a street today (Marktplatz and Marktgasse, Goliathgasse and Magnihalden, Augustinergasse). About 2 more only cross one. Bus lanes were not checked yet. Walkers outside the old town already keep off the roads.
 
+#### <a id="proposed-fr-111-places"></a>FR-111 addition: busy places
+
+Status: **Proposed**, waits for Adrian's confirmation. Adrian said on 2 January 2027 that Multergasse, the station, Marktplatz, Bohl, restaurants and the Drei Weieren always have many people. Nothing of this addition is built yet.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 10 | Multergasse, station, Marktplatz, Bohl and the Drei Weieren (bathing weather) always show the numbers of the table below, on every day and at every hour of the game. | Count per place |
+| 11 | People walk, wait at bus stops and platforms, stand in groups or sit; at the Drei Weieren they also lie on towels and swim. | Adrian looks |
+| 12 | Restaurants and cafés with outdoor tables have guests at more than half of their tables on a PC, and one or two people stand at the entrance. Phone: fewer guests, no people at entrances. | Walk past the terraces |
+| 13 | The numbers are content per place and level, and rules 1 to 4 and the speed goals (point 8) hold. If a goal fails, the numbers go down. | Tests `speed` and `memory` on PC and phone |
+
+Numbers of people within 35 m (station: on the square in front and the platforms near the player; Drei Weieren: around one pond). PC is quality high, phone is quality low. The Marktplatz and Multergasse values on the PC are the ones confirmed above.
+
+| Place | Today | PC | Phone | Basis |
+|---|---:|---:|---:|---|
+| Multergasse | 5 | 18 | 8 | Counted: about 11,300 passers-by a day in 2025 |
+| Station | only the walkers that follow the player (up to 28 in a wider area) | 45 | 20 | Counted: 46,900 boardings and alightings a day in 2025 |
+| Marktplatz | 11 | 26 | 12 | Assumption, no count found |
+| Bohl (bus stop) | 14 | 30 | 14 | Assumption, no count found |
+| Drei Weieren, each pond | not counted | 40 | 15 | Assumption, no visitor numbers found |
+
+How the counts become game numbers (assumption): about a tenth of a day's people pass in a busy hour, and each is in view for about one minute. For the Multergasse this gives about 17 people at once. The station value is set lower than the about 70 this would give, because the game shows only its square and platforms.
+
+Sources: [passers-by in the Multergasse, city of St. Gallen](https://daten.stadt.sg.ch/explore/assets/fussganger-stgaller-innenstadt-multergasse/), average of all days of 2025; [passengers at the stations, city of St. Gallen](https://daten.stadt.sg.ch/explore/assets/passagierfrequenz/) (SBB, SOB and Thurbo, without Appenzeller Bahnen).
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |

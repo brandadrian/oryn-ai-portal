@@ -39,7 +39,7 @@ f(x+4,y+3,w-9,2,'#ffffff18');x+=w}y+=h}grain(g,26)}),0xf0e6d2)
 const slateRoof=mat(roof.map,0x6a6360),sandstone=placed(plasterTex(22,true),0xdcc69b);slateRoof.userData.placed=true
 const schiefer=placed(plasterTex(30),0x686b6d)
 // own: Fassade kommt aus market.js. Schlüssel: Haus oder Haus:X-Mitte
-const HAND={'99877754':{wall:whiteWall,own:true},'131608031:147':{wall:rubble,roof:slateRoof,own:true},'131608031':{roof:slateRoof},'131608045':{roof:slateRoof},'131608040':{roof:slateRoof},'314260160':{wall:sandstone,own:true},'309961305':{wall:placed(plasterTex(14),0xf1ebdc),own:true},
+const HAND={'33118382':{wall:placed(plasterTex(12),0xf1eadb),roof:slateRoof,own:true},'99877754':{wall:whiteWall,own:true},'131608031:147':{wall:rubble,roof:slateRoof,own:true},'131608031':{roof:slateRoof},'131608045':{roof:slateRoof},'131608040':{roof:slateRoof},'314260160':{wall:sandstone,own:true},'309961305':{wall:placed(plasterTex(14),0xf1ebdc),own:true},
 // Aus oldtown-details.js: UBS-Palast, Geschäftshaus am Broderbrunnen, Textilmuseum; St. Mangen mit grüngrauem Helm
 '290512542':{wall:placed(plasterTex(20,true),0xb9b1a1),roof:schiefer,own:true},'295062461':{wall:placed(null,0xd9dcdc),own:true},'295062463':{wall:placed(plasterTex(16),0xbd7c5e),roof:schiefer,own:true},'109648925':{wall:placed(plasterTex(14),0xf1eee6),helm:placed(plasterTex(18),0x5c7268)},
  // Roter Platz und Umgebung

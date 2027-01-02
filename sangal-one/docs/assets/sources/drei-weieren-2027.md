@@ -19,7 +19,7 @@ Research on 2 January 2027 for [FR-110](../../software-requirements-specificatio
 ## Not verified
 
 - Glace kinds and prices.
-- Colours and details of the buildings: compared with photos for the baths and the store house, see [plan-022](../../plan/plan-024-drei-weieren.md). The women's bath was not compared.
+- Colours and details of the buildings: compared with photos for the baths and the store house, see [plan-024](../../plan/plan-024-drei-weieren.md). The women's bath was not compared.
 - Kinds of trees, position of fences and paths: to be read from the aerial photo.
 - Which buildings and jetties of the list above are still there today.
 

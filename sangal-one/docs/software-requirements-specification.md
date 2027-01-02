@@ -885,7 +885,7 @@ Why: Adrian asked on 2 January 2027 for one more figure: a somewhat fat man at t
 
 ### <a id="proposed-fr-113"></a>FR-113 Street musician at Bärenplatz
 
-Status: **Proposed**, waits for Adrian. Nothing is built.
+Status: **Confirmed** by Adrian on 2 January 2027. Built in [plan-013](plan/plan-013-street-musician.md), Adrian has not seen or heard it yet.
 
 Why: Adrian asked on 2 January 2027 for a street musician at Bärenplatz. Figure: [Köbi](characters.md#koebi). Only 2027.
 

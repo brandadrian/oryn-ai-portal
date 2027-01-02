@@ -18,12 +18,14 @@ HERE = Path(__file__).resolve().parent
 OUT = Path(os.environ.get('VOICES_OUT', HERE.parent / 'public/assets/voices')).resolve()
 CACHE = Path(os.environ.get('VOICES_CACHE', Path.home() / '.cache/sangal-voices'))
 IMAGE = 'sangal-voices'
-MODELS = {'thorsten': 'thorsten/medium', 'emotion': 'thorsten_emotional/medium', 'kerstin': 'kerstin/low', 'lj': 'en_US/ljspeech/medium'}
+MODELS = {'thorsten_low': 'thorsten/low', 'thorsten': 'thorsten/medium', 'emotion': 'thorsten_emotional/medium', 'kerstin': 'kerstin/low', 'lj': 'en_US/ljspeech/medium'}
 MOOD = dict(amused=0, angry=1, disgusted=2, drunk=3, neutral=4, sleepy=5, surprised=6, whisper=7)
 
 # Figur, Kennung, angezeigter Text, gesprochener Text, Stimme[:Stimmung], Tonhöhe, Tempo[, Melodie aus voice_melody.py, der gesprochene Text ist dann mit | in Stücke geteilt]
 # Der gesprochene Text ist so geschrieben, dass die deutsche Stimme schweizerisch klingt; [[...]] sind Lautzeichen
 TABLE = [
+ ('koebi', 'koebi_1', 'Hock ane, füf Minute Musig tued jedem guet.', 'Hock aane, füüf Minute Musig tued jedem guet.', 'thorsten_low', 0.86, 0.88),
+ ('koebi', 'koebi_2', 'Merci fürs Zuelose!', 'Merssi fürs Zueloose!', 'thorsten_low', 0.86, 0.88),
  ('sales', 'sales_1', 'Ich bin mega busy, lass mal connecten!', 'Ich bin meega bisi! Lass mal konnekten!', 'emotion:amused', 1.06, 1.0),
  ('sales', 'sales_2', 'Das sind easy multiple Hundert!', '[[das zɪnt ˈiːzi maltˈɪpəl hˈʊndərt!]]', 'emotion:amused', 1.06, 0.9),
  ('sales', 'sales_3', 'Sorry, i han grad en Call i de Pipeline.', '[[sˈɔri! iː han ɡrat ən kˈɔːl, ɪ də pˈaɪplaɪn.]]', 'emotion:amused', 1.06, 0.9),
@@ -149,6 +151,7 @@ def container(args):
 
 
 def model(name):
+    # thorsten_low came from the piper release v0.0.2 as de-thorsten-low.onnx; huggingface has the same voice
     from urllib.request import urlretrieve
     *lang, voice, quality = MODELS[name].split('/'); lang = (lang or ['de_DE'])[0]; stem = f'{lang}-{voice}-{quality}'; path = CACHE / 'piper' / f'{stem}.onnx'; path.parent.mkdir(exist_ok=True)
     for p in (path, Path(f'{path}.json')):

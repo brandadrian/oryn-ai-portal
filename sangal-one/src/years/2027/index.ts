@@ -39,6 +39,7 @@ import roadTraffic from '../../content/2027/road-traffic.json';
 import roadVehicles from '../../content/2027/road-vehicles.json';
 import scooters from '../../content/2027/scooters.json';
 import spisergasse from '../../content/2027/spisergasse.json';
+import streetMusicians from '../../content/2027/street-musicians.json';
 import streetPeople from '../../content/2027/street-people.json';
 import talk from '../../content/2027/talk.json';
 import westLanes from '../../content/2027/west-lanes.json';
@@ -92,6 +93,7 @@ export const year: CityYear = {
     graben,
     spisergasse,
     streetPeople,
+    streetMusicians,
     people,
     rail,
     roadTraffic,

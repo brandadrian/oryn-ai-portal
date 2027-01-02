@@ -36,11 +36,11 @@ const endLook=e=>{if(look&&e.pointerId===look.id)look=null}
 addEventListener('pointerup',endLook,true);addEventListener('pointercancel',endLook,true)
 
 // Beschriftung je nach Lage
-const bE=tc.querySelector('.bE'),bS=tc.querySelector('.bS'),bM=tc.querySelector('.bM'),bH=tc.querySelector('.bH')
+const bF=tc.querySelector('.bF'),bE=tc.querySelector('.bE'),bS=tc.querySelector('.bS'),bM=tc.querySelector('.bM'),bH=tc.querySelector('.bH')
 setInterval(()=>{try{
 const car=typeof drive!=='undefined'&&drive
 const nearCar=typeof nearVehicle==='function'&&nearVehicle()
-bE.textContent=car?'Aus­steigen':nearCar?'Ein­steigen':'E'
+bE.textContent=car?'Aus­steigen':nearCar?'Ein­steigen':'E';busButtons(bE,bF)
 bS.textContent=car?'Bremsen':'Hüpfen'
 if(big.hidden==bM.classList.contains('open'))bM.classList.toggle('open',!big.hidden)
 bH.style.visibility=car?'hidden':'visible'

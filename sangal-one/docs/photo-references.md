@@ -1,6 +1,6 @@
-# Reference photos for the old town
+# Reference photos
 
-Photos from Wikimedia Commons that were looked at for stage 4, to choose colours, windows, oriels and ornaments. None of them is part of the game or used as a texture. The Spisergasse photos are listed in [QUELLEN.md](../QUELLEN.md).
+Photos from Wikimedia Commons that were looked at for stages 4 and 9, to choose colours, windows, oriels and ornaments. None of them is part of the game or used as a texture. The Spisergasse photos are listed in [QUELLEN.md](../QUELLEN.md).
 
 ## Cathedral and St. Laurenzen
 
@@ -400,3 +400,273 @@ Photos from Wikimedia Commons that were looked at for stage 4, to choose colours
 | [Westfassade Eingang.jpg](https://commons.wikimedia.org/wiki/File:Westfassade_Eingang.jpg) | EtschPat | CC BY-SA 4.0 |
 | [Westfassade von Nord 1.jpg](https://commons.wikimedia.org/wiki/File:Westfassade_von_Nord_1.jpg) | EtschPat | CC BY-SA 4.0 |
 | [Westfassade von Norden 2.jpg](https://commons.wikimedia.org/wiki/File:Westfassade_von_Norden_2.jpg) | EtschPat | CC BY-SA 4.0 |
+
+<!-- districts -->
+## Railway station, Hauptpost, Rathaus
+
+| Photo | Author | Licence |
+|---|---|---|
+| [AB ABe 8-12 Tango auf dem Bahnhofplatz in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:AB_ABe_8-12_Tango_auf_dem_Bahnhofplatz_in_St._Gallen_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Appenzeller Bahnen St Gallen 2024a.jpg](https://commons.wikimedia.org/wiki/File:Appenzeller_Bahnen_St_Gallen_2024a.jpg) | Whgler | CC BY 4.0 |
+| [Bahnhof St. Gallen 02.jpg](https://commons.wikimedia.org/wiki/File:Bahnhof_St._Gallen_02.jpg) | Burkhard Mücke | CC BY-SA 4.0 |
+| [Bahnhof St. Gallen 05.jpg](https://commons.wikimedia.org/wiki/File:Bahnhof_St._Gallen_05.jpg) | Burkhard Mücke | CC BY-SA 4.0 |
+| [Bahnhof St. Gallen 10.jpg](https://commons.wikimedia.org/wiki/File:Bahnhof_St._Gallen_10.jpg) | Burkhard Mücke | CC BY-SA 4.0 |
+| [Bahnhof St. Gallen 14.jpg](https://commons.wikimedia.org/wiki/File:Bahnhof_St._Gallen_14.jpg) | Burkhard Mücke | CC BY-SA 4.0 |
+| [Bahnhof St. Gallen 18.jpg](https://commons.wikimedia.org/wiki/File:Bahnhof_St._Gallen_18.jpg) | Burkhard Mücke | CC BY-SA 4.0 |
+| [Bahnhof St. Gallen 22.jpg](https://commons.wikimedia.org/wiki/File:Bahnhof_St._Gallen_22.jpg) | Burkhard Mücke | CC BY-SA 4.0 |
+| [Bahnhof St. Gallen 25.jpg](https://commons.wikimedia.org/wiki/File:Bahnhof_St._Gallen_25.jpg) | Burkhard Mücke | CC BY-SA 4.0 |
+| [Bahnhof St. Gallen mit Treffpunkt und binärer Uhr nach Fertigstellung des Bahnhofplatzes.jpg](https://commons.wikimedia.org/wiki/File:Bahnhof_St._Gallen_mit_Treffpunkt_und_bin%C3%A4rer_Uhr_nach_Fertigstellung_des_Bahnhofplatzes.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Bahnhof St. Gallen, Empfangsgebäude & binäre Uhr (2026).jpg](https://commons.wikimedia.org/wiki/File:Bahnhof_St._Gallen,_Empfangsgeb%C3%A4ude_%26_bin%C3%A4re_Uhr_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Bahnhof St.Gallen Hauptgebäude.jpg](https://commons.wikimedia.org/wiki/File:Bahnhof_St.Gallen_Hauptgeb%C3%A4ude.jpg) | albinfo | CC BY-SA 3.0 |
+| [Bahnhof und Rathaus St Gallen August 2018.jpg](https://commons.wikimedia.org/wiki/File:Bahnhof_und_Rathaus_St_Gallen_August_2018.jpg) | Gestumblindi | CC BY-SA 4.0 |
+| [Bahnhofplatz St.Gallen Bahnhof aus der Distanz 01.jpg](https://commons.wikimedia.org/wiki/File:Bahnhofplatz_St.Gallen_Bahnhof_aus_der_Distanz_01.jpg) | albinfo | CC BY-SA 3.0 |
+| [Bahnhofplatz St.Gallen Metropol 01.jpg](https://commons.wikimedia.org/wiki/File:Bahnhofplatz_St.Gallen_Metropol_01.jpg) | albinfo | CC BY-SA 3.0 |
+| [Bahnhofplatz St.Gallen Rathaus Walhalla.jpg](https://commons.wikimedia.org/wiki/File:Bahnhofplatz_St.Gallen_Rathaus_Walhalla.jpg) | albinfo | CC BY-SA 3.0 |
+| [Bahnhofplatz und Rathaus in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Bahnhofplatz_und_Rathaus_in_St._Gallen_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Bahnhofsplatz St.Gallen Post.jpg](https://commons.wikimedia.org/wiki/File:Bahnhofsplatz_St.Gallen_Post.jpg) | albinfo | CC BY-SA 3.0 |
+| [Hauptbahnhof St. Gallen und Bahnhofplatz mit neuem Bushof.jpg](https://commons.wikimedia.org/wiki/File:Hauptbahnhof_St._Gallen_und_Bahnhofplatz_mit_neuem_Bushof.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Hauptpost St Gallen.jpg](https://commons.wikimedia.org/wiki/File:Hauptpost_St_Gallen.jpg) | Gidoca | CC BY-SA 3.0 |
+| [Hauptpost St. Gallen 2024-02-23 01.jpg](https://commons.wikimedia.org/wiki/File:Hauptpost_St._Gallen_2024-02-23_01.jpg) | Leonhard Lenz | CC0 |
+| [Hauptpost St. Gallen 2024-02-23 03.jpg](https://commons.wikimedia.org/wiki/File:Hauptpost_St._Gallen_2024-02-23_03.jpg) | Leonhard Lenz | CC0 |
+| [Hauptpost St. Gallen 2024-02-25 02.jpg](https://commons.wikimedia.org/wiki/File:Hauptpost_St._Gallen_2024-02-25_02.jpg) | Leonhard Lenz | CC0 |
+| [Hauptpost St. Gallen 2024-02-25 04.jpg](https://commons.wikimedia.org/wiki/File:Hauptpost_St._Gallen_2024-02-25_04.jpg) | Leonhard Lenz | CC0 |
+| [Kornhausstrasse und Rathaus in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Kornhausstrasse_und_Rathaus_in_St._Gallen_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Neu gestalteter Bahnhofplatz St. Gallen, Oktober 2018.jpg](https://commons.wikimedia.org/wiki/File:Neu_gestalteter_Bahnhofplatz_St._Gallen,_Oktober_2018.jpg) | PaterMcFly | CC BY 4.0 |
+| [Rathaus St. Gallen 2022.jpg](https://commons.wikimedia.org/wiki/File:Rathaus_St._Gallen_2022.jpg) | Tschubby | CC BY-SA 3.0 |
+| [Remise St Gallen 2.jpg](https://commons.wikimedia.org/wiki/File:Remise_St_Gallen_2.jpg) | Gidoca | CC BY-SA 3.0 |
+| [Schweiz - Kanton St. Gallen - St. Gallen - Remise 01.JPG](https://commons.wikimedia.org/wiki/File:Schweiz_-_Kanton_St._Gallen_-_St._Gallen_-_Remise_01.JPG) | ANKAWÜ | CC BY-SA 3.0 |
+| [St Gallen Bahnhof von der Rückseite.jpg](https://commons.wikimedia.org/wiki/File:St_Gallen_Bahnhof_von_der_R%C3%BCckseite.jpg) | Photo: Andreas Praefcke | CC BY 3.0 |
+| [St Gallen Lokremise 01.jpg](https://commons.wikimedia.org/wiki/File:St_Gallen_Lokremise_01.jpg) | Photo: Andreas Praefcke | CC BY 3.0 |
+| [St. Gallen Bahnhof Appenzeller Seite.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_Bahnhof_Appenzeller_Seite.jpg) | Martingarten | CC BY-SA 3.0 |
+| [St. Gallen railway station 2024-02-23 01.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_railway_station_2024-02-23_01.jpg) | Leonhard Lenz | CC0 |
+| [St. Gallen railway station 2024-02-23 02.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_railway_station_2024-02-23_02.jpg) | Leonhard Lenz | CC0 |
+| [St. Gallen railway station 2024-02-25 02.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_railway_station_2024-02-25_02.jpg) | Leonhard Lenz | CC0 |
+| [St. Gallen railway station 2024-02-25 03.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_railway_station_2024-02-25_03.jpg) | Leonhard Lenz | CC0 |
+| [St. Gallen railway station 2024-02-25 04.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_railway_station_2024-02-25_04.jpg) | Leonhard Lenz | CC0 |
+| [St. Gallen railway station 2024-02-25 05.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_railway_station_2024-02-25_05.jpg) | Leonhard Lenz | CC0 |
+| [St. Gallen railway station 2024-02-25 06.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_railway_station_2024-02-25_06.jpg) | Leonhard Lenz | CC0 |
+| [St. Leonhard-Str. 40 (Post) & 32 in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:St._Leonhard-Str._40_(Post)_%26_32_in_St._Gallen_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [St. Leonhard-Strasse (20 u. a.) in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:St._Leonhard-Strasse_(20_u._a.)_in_St._Gallen_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [St. Leonhard-Strasse St. Gallen 2024-02-23 01.jpg](https://commons.wikimedia.org/wiki/File:St._Leonhard-Strasse_St._Gallen_2024-02-23_01.jpg) | Leonhard Lenz | CC0 |
+| [St.Gallen Hotel-Metropol 03.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Hotel-Metropol_03.jpg) | albinfo | CC BY-SA 3.0 |
+| [StGallen Bahnhof bird's-eye view.jpg](https://commons.wikimedia.org/wiki/File:StGallen_Bahnhof_bird's-eye_view.jpg) | Albinfo | CC BY 4.0 |
+| [StGallen asv2022-10 Hauptpost img3.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Hauptpost_img3.jpg) | A.Savin | FAL |
+| [Textilbrunnen Bahnhofplatz St. Gallen 2024-02-23 01.jpg](https://commons.wikimedia.org/wiki/File:Textilbrunnen_Bahnhofplatz_St._Gallen_2024-02-23_01.jpg) | Leonhard Lenz | CC0 |
+| [Wasserturm St. Gallen 01 11.jpg](https://commons.wikimedia.org/wiki/File:Wasserturm_St._Gallen_01_11.jpg) | Хрюша | CC BY-SA 3.0 |
+| [Wasserturm St. Gallen 02 11.jpg](https://commons.wikimedia.org/wiki/File:Wasserturm_St._Gallen_02_11.jpg) | Хрюша | CC BY-SA 3.0 |
+
+## Fountains, museums, churches and streets of the old town
+
+| Photo | Author | Licence |
+|---|---|---|
+| [20220810 Sankt Gallen 166.jpg](https://commons.wikimedia.org/wiki/File:20220810_Sankt_Gallen_166.jpg) | Jean Housen | CC BY-SA 4.0 |
+| [20220810 Sankt Gallen 174.jpg](https://commons.wikimedia.org/wiki/File:20220810_Sankt_Gallen_174.jpg) | Jean Housen | CC BY-SA 4.0 |
+| [August Bösch (1857–1911). Broderbrunnen 1896–1899, St. Gallen (1).jpg](https://commons.wikimedia.org/wiki/File:August_B%C3%B6sch_(1857%E2%80%931911)._Broderbrunnen_1896%E2%80%931899,_St._Gallen_(1).jpg) | EinDao | CC BY-SA 4.0 |
+| [August Bösch (1857–1911). Broderbrunnen 1896–1899, St. Gallen (8).jpg](https://commons.wikimedia.org/wiki/File:August_B%C3%B6sch_(1857%E2%80%931911)._Broderbrunnen_1896%E2%80%931899,_St._Gallen_(8).jpg) | EinDao | CC BY-SA 4.0 |
+| [Broderbrunnen 3.jpg](https://commons.wikimedia.org/wiki/File:Broderbrunnen_3.jpg) | BBCLCD | CC BY-SA 4.0 |
+| [Broderbrunnen St Gallen May 2011.jpg](https://commons.wikimedia.org/wiki/File:Broderbrunnen_St_Gallen_May_2011.jpg) | WWHenderson20 | CC BY-SA 3.0 |
+| [Broderbrunnen mit UBS und CA gebäuden2020-10-13 13.08.21.jpg](https://commons.wikimedia.org/wiki/File:Broderbrunnen_mit_UBS_und_CA_geb%C3%A4uden2020-10-13_13.08.21.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Broderbrunnen mit UBS.jpg](https://commons.wikimedia.org/wiki/File:Broderbrunnen_mit_UBS.jpg) | PaterMcFly | CC BY 4.0 |
+| [Gallusbrunnen (1936) auf dem Gallusplatz in St. Gallen.jpg](https://commons.wikimedia.org/wiki/File:Gallusbrunnen_(1936)_auf_dem_Gallusplatz_in_St._Gallen.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Gallusplatz St. Gallen 2024-02-23 01.jpg](https://commons.wikimedia.org/wiki/File:Gallusplatz_St._Gallen_2024-02-23_01.jpg) | Leonhard Lenz | CC0 |
+| [Gallusplatz in St. Gallen (2017).jpg](https://commons.wikimedia.org/wiki/File:Gallusplatz_in_St._Gallen_(2017).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [KSBG Begehen20180602 01.jpg](https://commons.wikimedia.org/wiki/File:KSBG_Begehen20180602_01.jpg) | albinfo | CC0 |
+| [Kantonsschule am Burggraben Alttrakt Jan2018.jpg](https://commons.wikimedia.org/wiki/File:Kantonsschule_am_Burggraben_Alttrakt_Jan2018.jpg) | albinfo | CC BY-SA 3.0 |
+| [Kantonsschule an der Lämmlisbrunnenstrasse - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Kantonsschule_an_der_L%C3%A4mmlisbrunnenstrasse_-_panoramio.jpg) | Rene Nueesch | CC BY 3.0 |
+| [KircheSt-Mangen-SG1.JPG](https://commons.wikimedia.org/wiki/File:KircheSt-Mangen-SG1.JPG) | Bobo11 | CC BY-SA 3.0 |
+| [Marktgasse St. Gallen 2024-02-23 01.jpg](https://commons.wikimedia.org/wiki/File:Marktgasse_St._Gallen_2024-02-23_01.jpg) | Leonhard Lenz | CC0 |
+| [Multergasse St. Gallen 2024-02-23 01.jpg](https://commons.wikimedia.org/wiki/File:Multergasse_St._Gallen_2024-02-23_01.jpg) | Leonhard Lenz | CC0 |
+| [St Gallen Kirche St Mangen.jpg](https://commons.wikimedia.org/wiki/File:St_Gallen_Kirche_St_Mangen.jpg) | Photo: Andreas Praefcke | CC BY 3.0 |
+| [St. Gallen. Broderbrunnen. 2003-04-01 13-13-13.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen._Broderbrunnen._2003-04-01_13-13-13.jpg) | Shesmax | CC BY-SA 4.0 |
+| [St. Gallen. St. Mangen. 2006-02-11 14-09-17.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen._St._Mangen._2006-02-11_14-09-17.jpg) | Shesmax | CC BY-SA 4.0 |
+| [St.Gallen Einstein 01.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Einstein_01.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen Einstein 02.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Einstein_02.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen Textilmuseum.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Textilmuseum.jpg) | albinfo | CC BY-SA 3.0 |
+| [StGallen StMangen P1290748.JPG](https://commons.wikimedia.org/wiki/File:StGallen_StMangen_P1290748.JPG) | JuergenG | CC BY-SA 3.0 |
+| [StGallen asv2022-10 Burggraben AB-Zug.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Burggraben_AB-Zug.jpg) | A.Savin | FAL |
+| [StGallen asv2022-10 Textilmuseum img1.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Textilmuseum_img1.jpg) | A.Savin | FAL |
+| [StGallen asv2022-10 Textilmuseum img2.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Textilmuseum_img2.jpg) | A.Savin | FAL |
+| [UBS und CS am Multertor in St. Gallen (2017).jpg](https://commons.wikimedia.org/wiki/File:UBS_und_CS_am_Multertor_in_St._Gallen_(2017).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [UBS, St. Gallen (1Y7A2288).jpg](https://commons.wikimedia.org/wiki/File:UBS,_St._Gallen_(1Y7A2288).jpg) | Matti Blume | CC BY-SA 4.0 |
+| [Wiboradabrunnen (St. Gallen).jpg](https://commons.wikimedia.org/wiki/File:Wiboradabrunnen_(St._Gallen).jpg) | Wikianer | CC BY-SA 4.0 |
+
+## Roter Platz and Espenmoos
+
+| Photo | Author | Licence |
+|---|---|---|
+| [Bleicheli und der Rote Platz in St. Gallen.jpg](https://commons.wikimedia.org/wiki/File:Bleicheli_und_der_Rote_Platz_in_St._Gallen.jpg) | Marco Tedaldi | CC BY-SA 2.0 |
+| [CH-St. Gallen - Stadtlounge - Zweiradparkplatz - Detail.JPG](https://commons.wikimedia.org/wiki/File:CH-St._Gallen_-_Stadtlounge_-_Zweiradparkplatz_-_Detail.JPG) | ANKAWÜ | CC BY-SA 3.0 |
+| [City Lounge 0215.jpg](https://commons.wikimedia.org/wiki/File:City_Lounge_0215.jpg) | Kamahele | Public domain |
+| [City Lounge 0216.jpg](https://commons.wikimedia.org/wiki/File:City_Lounge_0216.jpg) | Kamahele | Public domain |
+| [City Lounge 0217.jpg](https://commons.wikimedia.org/wiki/File:City_Lounge_0217.jpg) | Kamahele | Public domain |
+| [City Lounge 0218.jpg](https://commons.wikimedia.org/wiki/File:City_Lounge_0218.jpg) | Kamahele | Public domain |
+| [Espenmoos1.JPG](https://commons.wikimedia.org/wiki/File:Espenmoos1.JPG) | MLatzer | Public domain |
+| [Espenmoos2.JPG](https://commons.wikimedia.org/wiki/File:Espenmoos2.JPG) | MLatzer | Public domain |
+| [Espenmoos3.JPG](https://commons.wikimedia.org/wiki/File:Espenmoos3.JPG) | MLatzer | Public domain |
+| [Espenmoos4.JPG](https://commons.wikimedia.org/wiki/File:Espenmoos4.JPG) | MLatzer | Public domain |
+| [Gartenstrasse in St. Gallen mit Raiffeisen-Gebäuden (2026).jpg](https://commons.wikimedia.org/wiki/File:Gartenstrasse_in_St._Gallen_mit_Raiffeisen-Geb%C3%A4uden_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Raiffeisen Schweiz - City Lounge, St. Gallen.jpg](https://commons.wikimedia.org/wiki/File:Raiffeisen_Schweiz_-_City_Lounge,_St._Gallen.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Raiffeisen Schweiz, Gebäude Raiffeisenplatz 8 in St. Gallen (2017).jpg](https://commons.wikimedia.org/wiki/File:Raiffeisen_Schweiz,_Geb%C3%A4ude_Raiffeisenplatz_8_in_St._Gallen_(2017).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Raiffeisenplatz (Stadtlounge) in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Raiffeisenplatz_(Stadtlounge)_in_St._Gallen_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Raiffeisenplatz mit Raiffeisenbank in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Raiffeisenplatz_mit_Raiffeisenbank_in_St._Gallen_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Roter Platz.jpg](https://commons.wikimedia.org/wiki/File:Roter_Platz.jpg) | Pipilotti Rist | CC BY-SA 4.0 |
+| [Schrebergärten beim Espenmoos - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Schreberg%C3%A4rten_beim_Espenmoos_-_panoramio.jpg) | Rene Nueesch | CC BY 3.0 |
+| [Schweiz - Kanton St. Gallen - St. Gallen - Restaurant 'Roter Platz'.JPG](https://commons.wikimedia.org/wiki/File:Schweiz_-_Kanton_St._Gallen_-_St._Gallen_-_Restaurant_'Roter_Platz'.JPG) | ANKAWÜ | CC BY-SA 3.0 |
+| [Schweiz - Kanton St. Gallen - St. Gallen - Stadtlounge.JPG](https://commons.wikimedia.org/wiki/File:Schweiz_-_Kanton_St._Gallen_-_St._Gallen_-_Stadtlounge.JPG) | ANKAWÜ | CC BY-SA 3.0 |
+| [Schweiz - Kanton St. Gallen - St. Gallen - Zweiradparkplatz an der Stadtlounge.JPG](https://commons.wikimedia.org/wiki/File:Schweiz_-_Kanton_St._Gallen_-_St._Gallen_-_Zweiradparkplatz_an_der_Stadtlounge.JPG) | ANKAWÜ | CC BY-SA 3.0 |
+| [St. Gallen - Stadtlounge-09819.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-_Stadtlounge-09819.jpg) | Rainer Halama | CC BY-SA 4.0 |
+| [St. Gallen - Stadtlounge-09820.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-_Stadtlounge-09820.jpg) | Rainer Halama | CC BY-SA 4.0 |
+| [St. Gallen - Stadtlounge-09821.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-_Stadtlounge-09821.jpg) | Rainer Halama | CC BY-SA 4.0 |
+| [St. Gallen - Stadtlounge-09822.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-_Stadtlounge-09822.jpg) | Rainer Halama | CC BY-SA 4.0 |
+| [St. Gallen - Stadtlounge-09823.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-_Stadtlounge-09823.jpg) | Rainer Halama | CC BY-SA 4.0 |
+| [St. Gallen - Stadtlounge-09824.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-_Stadtlounge-09824.jpg) | Rainer Halama | CC BY-SA 4.0 |
+| [St. Gallen - Stadtlounge-09825.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-_Stadtlounge-09825.jpg) | Rainer Halama | CC BY-SA 4.0 |
+| [St. Gallen - Stadtlounge-09826.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-_Stadtlounge-09826.jpg) | Rainer Halama | CC BY-SA 4.0 |
+| [St. Gallen - Stadtlounge-09832.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-_Stadtlounge-09832.jpg) | Rainer Halama | CC BY-SA 4.0 |
+| [St. Gallen - Stadtlounge-09835.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-_Stadtlounge-09835.jpg) | Rainer Halama | CC BY-SA 4.0 |
+| [St. Gallen - Stadtlounge-09837.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-_Stadtlounge-09837.jpg) | Rainer Halama | CC BY-SA 4.0 |
+| [St. Gallen - Stadtlounge-09841.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-_Stadtlounge-09841.jpg) | Rainer Halama | CC BY-SA 4.0 |
+| [St. Gallen - Stadtlounge-09844.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-_Stadtlounge-09844.jpg) | Rainer Halama | CC BY-SA 4.0 |
+| [St.Gallen RoterPlatz 01.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_01.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz 02.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_02.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz 03.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_03.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz 04.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_04.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz 05.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_05.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz 06.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_06.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz 07.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_07.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz 08.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_08.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz 09.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_09.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz 10.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_10.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz 11.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_11.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz 12.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_12.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz 13.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_13.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz 14.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_14.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz WikiEule 01.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_WikiEule_01.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz WikiEule 02.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_WikiEule_02.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz WikiEule 03.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_WikiEule_03.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz WikiEule 04 (cropped).jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_WikiEule_04_(cropped).jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz WikiEule 04.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_WikiEule_04.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen RoterPlatz WikiEule 05.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_RoterPlatz_WikiEule_05.jpg) | albinfo | CC BY-SA 3.0 |
+| [Stadion Espenmoos - panoramio - urskalberer.jpg](https://commons.wikimedia.org/wiki/File:Stadion_Espenmoos_-_panoramio_-_urskalberer.jpg) | urskalberer | CC BY-SA 3.0 |
+| [Stadion Espenmoos - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Stadion_Espenmoos_-_panoramio.jpg) | urskalberer | CC BY-SA 3.0 |
+| [Stadlounge (Nacht).jpg](https://commons.wikimedia.org/wiki/File:Stadlounge_(Nacht).jpg) | Pipilotti Rist | CC BY-SA 4.0 |
+| [Stadlounge StGallen.jpg](https://commons.wikimedia.org/wiki/File:Stadlounge_StGallen.jpg) | Pipilotti Rist | CC BY-SA 4.0 |
+| [Stadlounge by Pipilotti Rist.jpg](https://commons.wikimedia.org/wiki/File:Stadlounge_by_Pipilotti_Rist.jpg) | Pipilotti Rist | CC BY-SA 4.0 |
+
+## Drei Weieren, St. Georgen, Mühleggbahn
+
+| Photo | Author | Licence |
+|---|---|---|
+| ['Milchhüsli'-Kiosk am Ostende des Mannenweiers.jpg](https://commons.wikimedia.org/wiki/File:'Milchh%C3%BCsli'-Kiosk_am_Ostende_des_Mannenweiers.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Blick aus der Mülenenschlucht St. Gallen.jpg](https://commons.wikimedia.org/wiki/File:Blick_aus_der_M%C3%BClenenschlucht_St._Gallen.jpg) | Grizma | CC BY-SA 4.0 |
+| [Detail am Südwestlichen Umkleidehaus und Bademeisterhaus Drei Weieren.jpg](https://commons.wikimedia.org/wiki/File:Detail_am_S%C3%BCdwestlichen_Umkleidehaus_und_Bademeisterhaus_Drei_Weieren.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Eingang zu den Wechselkabinen in Umkleidehaus Südwest.jpg](https://commons.wikimedia.org/wiki/File:Eingang_zu_den_Wechselkabinen_in_Umkleidehaus_S%C3%BCdwest.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Front des Südwestlichen Umkleidehaus, Blick gegen Westen.jpg](https://commons.wikimedia.org/wiki/File:Front_des_S%C3%BCdwestlichen_Umkleidehaus,_Blick_gegen_Westen.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Herz-Jesu-Kirche St. Georgen, Nordfassade.jpg](https://commons.wikimedia.org/wiki/File:Herz-Jesu-Kirche_St._Georgen,_Nordfassade.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Herz-Jesu-Kirche St. Georgen, Westfassade.jpg](https://commons.wikimedia.org/wiki/File:Herz-Jesu-Kirche_St._Georgen,_Westfassade.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Kabine Mühleggbahn 2018.jpg](https://commons.wikimedia.org/wiki/File:Kabine_M%C3%BChleggbahn_2018.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Lagerhaus mit Türmchen am Buebenweier.jpg](https://commons.wikimedia.org/wiki/File:Lagerhaus_mit_T%C3%BCrmchen_am_Buebenweier.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Mannenweiher.jpg](https://commons.wikimedia.org/wiki/File:Mannenweiher.jpg) | Lurenz | CC BY 3.0 |
+| [Mühlegg Steinach.JPG](https://commons.wikimedia.org/wiki/File:M%C3%BChlegg_Steinach.JPG) | PaterMcFly | CC BY-SA 3.0 |
+| [Mülenenschlucht St. Gallen 2024-02-23 05.jpg](https://commons.wikimedia.org/wiki/File:M%C3%BClenenschlucht_St._Gallen_2024-02-23_05.jpg) | Leonhard Lenz | CC0 |
+| [Osteingang zum Umkleidehaus Südwest.jpg](https://commons.wikimedia.org/wiki/File:Osteingang_zum_Umkleidehaus_S%C3%BCdwest.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Riegelhäuser Schokoladeweg 1.jpg](https://commons.wikimedia.org/wiki/File:Riegelh%C3%A4user_Schokoladeweg_1.jpg) | EtschPat | CC BY-SA 4.0 |
+| [St. Georgen, Mühleggbahn, Bergstation.jpg](https://commons.wikimedia.org/wiki/File:St._Georgen,_M%C3%BChleggbahn,_Bergstation.jpg) | not stated | CC BY-SA 4.0 |
+| [St.Gallen Dreiweieren Bubenweiher 01.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Dreiweieren_Bubenweiher_01.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen Dreiweieren Mannenweiher 01.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Dreiweieren_Mannenweiher_01.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.Gallen Dreiweieren Mannenweiher 02.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Dreiweieren_Mannenweiher_02.jpg) | albinfo | CC BY-SA 3.0 |
+| [StGallen asv2022-10 Mühleggbahn img2.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_M%C3%BChleggbahn_img2.jpg) | A.Savin | FAL |
+| [StGallen asv2022-10 Mülenenschlucht img1.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_M%C3%BClenenschlucht_img1.jpg) | A.Savin | FAL |
+| [StGallen asv2022-10 Mülenenschlucht img2.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_M%C3%BClenenschlucht_img2.jpg) | A.Savin | FAL |
+| [Steinach in Mülenenschlucht St. Gallen 2024-02-23 05.jpg](https://commons.wikimedia.org/wiki/File:Steinach_in_M%C3%BClenenschlucht_St._Gallen_2024-02-23_05.jpg) | Leonhard Lenz | CC0 |
+| [Umkleidehaus Ostseite von Damm gesehen mit Blick über Mannenweier.jpg](https://commons.wikimedia.org/wiki/File:Umkleidehaus_Ostseite_von_Damm_gesehen_mit_Blick_%C3%BCber_Mannenweier.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Östliches Umkleidehaus von Süden gesehen.jpg](https://commons.wikimedia.org/wiki/File:%C3%96stliches_Umkleidehaus_von_S%C3%BCden_gesehen.jpg) | EtschPat | CC BY-SA 4.0 |
+
+## Stadium, university, theatre, museum quarter, churches
+
+| Photo | Author | Licence |
+|---|---|---|
+| [06 AFG Shopping Arena StGallen.jpg](https://commons.wikimedia.org/wiki/File:06_AFG_Shopping_Arena_StGallen.jpg) | Andreas Ramseier | CC BY-SA 3.0 de |
+| [AFG Arena 01.jpg](https://commons.wikimedia.org/wiki/File:AFG_Arena_01.jpg) | Filzstift | CC BY-SA 2.5 |
+| [AFG Arena 02.jpg](https://commons.wikimedia.org/wiki/File:AFG_Arena_02.jpg) | Filzstift | CC BY-SA 2.5 |
+| [AFG Arena 08.jpg](https://commons.wikimedia.org/wiki/File:AFG_Arena_08.jpg) | Filzstift | CC BY-SA 2.5 |
+| [AFG Arena 12.jpg](https://commons.wikimedia.org/wiki/File:AFG_Arena_12.jpg) | Filzstift | CC BY-SA 2.5 |
+| [AFG Arena 15.jpg](https://commons.wikimedia.org/wiki/File:AFG_Arena_15.jpg) | Filzstift | CC BY-SA 2.5 |
+| [AFG Arena 22.jpg](https://commons.wikimedia.org/wiki/File:AFG_Arena_22.jpg) | Filzstift | CC BY-SA 2.5 |
+| [AFG Arena 25.jpg](https://commons.wikimedia.org/wiki/File:AFG_Arena_25.jpg) | Filzstift | CC BY-SA 2.5 |
+| [AFG Arena 27.jpg](https://commons.wikimedia.org/wiki/File:AFG_Arena_27.jpg) | Filzstift | CC BY-SA 2.5 |
+| [CH-SG-St. Gallen-Kybunpark - Borussia Dortmund vs Athletic Bilbao 001.jpg](https://commons.wikimedia.org/wiki/File:CH-SG-St._Gallen-Kybunpark_-_Borussia_Dortmund_vs_Athletic_Bilbao_001.jpg) | UNTERMVIERENBERGE-2 | CC BY-SA 4.0 |
+| [CSIO Stimmungsbild mit AFG Arena.JPG](https://commons.wikimedia.org/wiki/File:CSIO_Stimmungsbild_mit_AFG_Arena.JPG) | PaterMcFly | CC BY 4.0 |
+| [Christuskirche St. Gallen.jpg](https://commons.wikimedia.org/wiki/File:Christuskirche_St._Gallen.jpg) | Markus Diethelm | CC BY-SA 4.0 |
+| [Dufourstrasse 77 - Christlich-katholische Christuskirche Nordostseiten.jpg](https://commons.wikimedia.org/wiki/File:Dufourstrasse_77_-_Christlich-katholische_Christuskirche_Nordostseiten.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Dufourstrasse 77 - Christlich-katholische Christuskirche Ostseite 3.jpg](https://commons.wikimedia.org/wiki/File:Dufourstrasse_77_-_Christlich-katholische_Christuskirche_Ostseite_3.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Evang. ref. Kirche Linsenbühl - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Evang._ref._Kirche_Linsenb%C3%BChl_-_panoramio.jpg) | Rene Nueesch | CC BY 3.0 |
+| [Evangelische Kirche Linsebühl, St. GAllen.jpg](https://commons.wikimedia.org/wiki/File:Evangelische_Kirche_Linseb%C3%BChl,_St._GAllen.jpg) | EtschPat | CC BY-SA 4.0 |
+| [HSG Learning Center SQUARE im Oktober 2021.jpg](https://commons.wikimedia.org/wiki/File:HSG_Learning_Center_SQUARE_im_Oktober_2021.jpg) | HSGStGallen | CC BY-SA 4.0 |
+| [HSG-Aussenanlagen 1999 HSGH 022-001457-01.jpg](https://commons.wikimedia.org/wiki/File:HSG-Aussenanlagen_1999_HSGH_022-001457-01.jpg) | University of St. Gallen | CC BY-SA 4.0 |
+| [HSG-Aussenanlagen 1999 HSGH 022-001457-02.jpg](https://commons.wikimedia.org/wiki/File:HSG-Aussenanlagen_1999_HSGH_022-001457-02.jpg) | University of St. Gallen | CC BY-SA 4.0 |
+| [HSG-Aussenanlagen 1999 HSGH 022-001457-10.jpg](https://commons.wikimedia.org/wiki/File:HSG-Aussenanlagen_1999_HSGH_022-001457-10.jpg) | University of St. Gallen | CC BY-SA 4.0 |
+| [HSG-SQUARE-2000x1125.jpg](https://commons.wikimedia.org/wiki/File:HSG-SQUARE-2000x1125.jpg) | HSGStGallen | CC BY-SA 4.0 |
+| [Kirche St. Maria.jpg](https://commons.wikimedia.org/wiki/File:Kirche_St._Maria.jpg) | Memoria St. Gallen | CC BY-SA 3.0 |
+| [Kirchhoferhaus 1.jpg](https://commons.wikimedia.org/wiki/File:Kirchhoferhaus_1.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Kunstmuseum, St. Gallen (1Y7A2319).jpg](https://commons.wikimedia.org/wiki/File:Kunstmuseum,_St._Gallen_(1Y7A2319).jpg) | Matti Blume | CC BY-SA 4.0 |
+| [Kybunpark Nordseite.jpg](https://commons.wikimedia.org/wiki/File:Kybunpark_Nordseite.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Kybunpark und Westcenter St. Gallen Winkeln.jpg](https://commons.wikimedia.org/wiki/File:Kybunpark_und_Westcenter_St._Gallen_Winkeln.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Luftaufnahmen Juli 2011 HSG-Campus von Nordosten, im Hintergrund die Altstadt von Stadt St.Gallen und der Alpstein HSGH 022-002393-08.jpg](https://commons.wikimedia.org/wiki/File:Luftaufnahmen_Juli_2011_HSG-Campus_von_Nordosten,_im_Hintergrund_die_Altstadt_von_Stadt_St.Gallen_und_der_Alpstein_HSGH_022-002393-08.jpg) | Hannes Thalmann | CC BY-SA 4.0 |
+| [Luftaufnahmen Juli 2011 HSG-Campus von Osten HSGH 022-002394-03.jpg](https://commons.wikimedia.org/wiki/File:Luftaufnahmen_Juli_2011_HSG-Campus_von_Osten_HSGH_022-002394-03.jpg) | Hannes Thalmann | CC BY-SA 4.0 |
+| [Luftaufnahmen Juli 2011 HSG-Campus, Ansicht von Südosten HSGH 022-002394-04.jpg](https://commons.wikimedia.org/wiki/File:Luftaufnahmen_Juli_2011_HSG-Campus,_Ansicht_von_S%C3%BCdosten_HSGH_022-002394-04.jpg) | Hannes Thalmann | CC BY-SA 4.0 |
+| [Marienkirche im Neudorf - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Marienkirche_im_Neudorf_-_panoramio.jpg) | Rene Nueesch | CC BY 3.0 |
+| [Naturmuseum St. Gallen und Kirche St. Maria Neudorf.jpg](https://commons.wikimedia.org/wiki/File:Naturmuseum_St._Gallen_und_Kirche_St._Maria_Neudorf.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Neues Naturmuseum St. Gallen, Ost- und Südfassade.jpg](https://commons.wikimedia.org/wiki/File:Neues_Naturmuseum_St._Gallen,_Ost-_und_S%C3%BCdfassade.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Pfarrkirche St. Otmar (St. Gallen).jpg](https://commons.wikimedia.org/wiki/File:Pfarrkirche_St._Otmar_(St._Gallen).jpg) | Plutowiki | CC0 |
+| [Reformierte Linsebuehlkirche St Gallen.jpg](https://commons.wikimedia.org/wiki/File:Reformierte_Linsebuehlkirche_St_Gallen.jpg) | Sponge606 | CC BY-SA 3.0 |
+| [Sankt Gallen Theater 2003.jpg](https://commons.wikimedia.org/wiki/File:Sankt_Gallen_Theater_2003.jpg) | Andreas Praefcke | CC BY 3.0 |
+| [St Gallen Interimstheater 2022 1.jpg](https://commons.wikimedia.org/wiki/File:St_Gallen_Interimstheater_2022_1.jpg) | User:Anvilaquarius | CC0 |
+| [St Gallen-FC Zuerich.JPG](https://commons.wikimedia.org/wiki/File:St_Gallen-FC_Zuerich.JPG) | Brian Kohn | CC BY-SA 3.0 |
+| [St. Gallen -WikiCon- 2018 by-RaBoe 109.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-WikiCon-_2018_by-RaBoe_109.jpg) | ©  Ra Boe / Wikipedia | CC BY-SA 3.0 de |
+| [St. Gallen -WikiCon- 2018 by-RaBoe 110.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_-WikiCon-_2018_by-RaBoe_110.jpg) | ©  Ra Boe / Wikipedia | CC BY-SA 3.0 de |
+| [St. Leonhard - St. Gallen - HDR (8648734583).jpg](https://commons.wikimedia.org/wiki/File:St._Leonhard_-_St._Gallen_-_HDR_(8648734583).jpg) | Norlando Pobre  from Sankt Gallen, Switzerland | CC BY 2.0 |
+| [St.Gallen Stadttheater - panoramio.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Stadttheater_-_panoramio.jpg) | Rene Nueesch | CC BY 3.0 |
+| [St.Gallen Tonhalle 01.jpg](https://commons.wikimedia.org/wiki/File:St.Gallen_Tonhalle_01.jpg) | albinfo | CC BY-SA 3.0 |
+| [St.LeonhardskircheSt.GallenNachRenovation.jpg](https://commons.wikimedia.org/wiki/File:St.LeonhardskircheSt.GallenNachRenovation.jpg) | PaterMcFly | CC BY-SA 3.0 |
+| [StGallen asv2022-10 Blick von StLaurenzen img5.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Blick_von_StLaurenzen_img5.jpg) | A.Savin | FAL |
+| [StGallen asv2022-10 Kunstmuseum img2.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Kunstmuseum_img2.jpg) | A.Savin | FAL |
+| [StGallen asv2022-10 Pfarrkirche StOtmar img1.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Pfarrkirche_StOtmar_img1.jpg) | A.Savin | FAL |
+| [StGallen asv2022-10 Pfarrkirche StOtmar img3.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Pfarrkirche_StOtmar_img3.jpg) | A.Savin | FAL |
+| [StGallen asv2022-10 Pfarrkirche StOtmar img5.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Pfarrkirche_StOtmar_img5.jpg) | A.Savin | FAL |
+| [StGallen asv2022-10 StLeonhardskirche.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_StLeonhardskirche.jpg) | A.Savin | FAL |
+| [StGallen asv2022-10 Tonhalle.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Tonhalle.jpg) | A.Savin | FAL |
+| [University of St. Gallen Central Institute Building.jpg](https://commons.wikimedia.org/wiki/File:University_of_St._Gallen_Central_Institute_Building.jpg) | Maxi86ch | CC0 |
+| [Universitätsbibliothek St. Gallen.jpg](https://commons.wikimedia.org/wiki/File:Universit%C3%A4tsbibliothek_St._Gallen.jpg) | Sternli26 | CC BY-SA 4.0 |
+
+## Bridges
+
+| Photo | Author | Licence |
+|---|---|---|
+| [Fürstenlandbrücke über die Sitter, St. Gallen SG 20190720-jag9889.jpg](https://commons.wikimedia.org/wiki/File:F%C3%BCrstenlandbr%C3%BCcke_%C3%BCber_die_Sitter,_St._Gallen_SG_20190720-jag9889.jpg) | Jag9889 | CC BY-SA 4.0 |
+| [St. Gallen Bahnhof (Rail Station) (Ank Kumar, Infosys Limited) 07.jpg](https://commons.wikimedia.org/wiki/File:St._Gallen_Bahnhof_(Rail_Station)_(Ank_Kumar,_Infosys_Limited)_07.jpg) | Ank Kumar | CC BY-SA 4.0 |
+| [UntereKräzernbrücke.jpg](https://commons.wikimedia.org/wiki/File:UntereKr%C3%A4zernbr%C3%BCcke.jpg) | PaterMcFly | CC BY-SA 3.0 |
+
+## Buses, trains and cars
+
+| Photo | Author | Licence |
+|---|---|---|
+| [210er Bus (MB Citaro 2. Gen.) nach Arbon am Bahnhof St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:210er_Bus_(MB_Citaro_2._Gen.)_nach_Arbon_am_Bahnhof_St._Gallen_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [4-achsiger Hess Trolleybus am Bahnhof St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:4-achsiger_Hess_Trolleybus_am_Bahnhof_St._Gallen_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [511112 - Genève-Cornavin.jpg](https://commons.wikimedia.org/wiki/File:511112_-_Gen%C3%A8ve-Cornavin.jpg) | SmoIchopper | CC BY 2.0 |
+| [7 der VBSG in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:7_der_VBSG_in_St._Gallen_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Bahnhof Gossau mit Thurbo-GTW.jpg](https://commons.wikimedia.org/wiki/File:Bahnhof_Gossau_mit_Thurbo-GTW.jpg) | Plutowiki | CC0 |
+| [Bahnhof St. Gallen (10228).jpg](https://commons.wikimedia.org/wiki/File:Bahnhof_St._Gallen_(10228).jpg) | Sevku | CC BY-SA 4.0 |
+| [Bahnsteighalle St. Gallen HB mit SOB-IR 13 nach Chur (2026).jpg](https://commons.wikimedia.org/wiki/File:Bahnsteighalle_St._Gallen_HB_mit_SOB-IR_13_nach_Chur_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Doppelgelenktrolleybus Hess lighTram 5 25 DC in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Doppelgelenktrolleybus_Hess_lighTram_5_25_DC_in_St._Gallen_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Hess lightTram 19 DC VBSG 3.jpg](https://commons.wikimedia.org/wiki/File:Hess_lightTram_19_DC_VBSG_3.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Postauto an der Haltestelle Marktplatz Bohl in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Postauto_an_der_Haltestelle_Marktplatz_Bohl_in_St._Gallen_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [SOB RABe 526 045 Sargans 20250812.jpg](https://commons.wikimedia.org/wiki/File:SOB_RABe_526_045_Sargans_20250812.jpg) | Moliva | CC BY-SA 4.0 |
+| [St. Georgen bei der Mühleggbahn in St. Gallen - St-Georgen près du funiculaire Mühleggbahn à St-Gall.jpg](https://commons.wikimedia.org/wiki/File:St._Georgen_bei_der_M%C3%BChleggbahn_in_St._Gallen_-_St-Georgen_pr%C3%A8s_du_funiculaire_M%C3%BChleggbahn_%C3%A0_St-Gall.jpg) | Pablodbds | CC0 |
+| [St. gallerbus Hess Trolleybatteriebus in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:St._gallerbus_Hess_Trolleybatteriebus_in_St._Gallen_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [St. gallerbus MAN Lion's City mit Anhänger in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:St._gallerbus_MAN_Lion's_City_mit_Anh%C3%A4nger_in_St._Gallen_(2026).jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [StGallen asv2022-10 Trolley bei Mühlegg.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Trolley_bei_M%C3%BChlegg.jpg) | A.Savin | FAL |
+| [Stadler GTW der THURBO als S5 im Bahnhof Rorschach.jpg](https://commons.wikimedia.org/wiki/File:Stadler_GTW_der_THURBO_als_S5_im_Bahnhof_Rorschach.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [VBSG 104 20210917E225.jpg](https://commons.wikimedia.org/wiki/File:VBSG_104_20210917E225.jpg) | Markus Giger | CC BY-SA 4.0 |
+| [VBSG 135 20210917E236.jpg](https://commons.wikimedia.org/wiki/File:VBSG_135_20210917E236.jpg) | Markus Giger | CC BY-SA 4.0 |
+| [VBSG 216 20210917E309.jpg](https://commons.wikimedia.org/wiki/File:VBSG_216_20210917E309.jpg) | Markus Giger | CC BY-SA 4.0 |

@@ -12,3 +12,9 @@
 #info dd{min-width:0;margin:0;color:#c2d0cf;line-height:1.35}
 #closeInfo{float:right;background:#ffffff0b;border:1px solid #fff2;border-radius:6px;color:#fff;cursor:pointer;font:600 14px Arial;padding:10px 12px}
 #info,#guide{touch-action:pan-y}
+#placeCard{position:absolute;top:5vh;left:50%;transform:translateX(-50%);width:min(430px,54vw);box-sizing:border-box;padding:13px 18px 14px;background:#102022e8;border:1px solid #ffffff29;border-left:3px solid #cafa76;border-radius:11px;color:#fff;cursor:pointer;text-shadow:none;box-shadow:0 8px 30px #0005;animation:placeCard .35s ease-out}
+#placeCard b{font:600 15px Arial;letter-spacing:0}
+#placeCard p{margin:5px 0 0;font:13px/1.45 Arial;color:#d5dfdd}
+#big:not([hidden])~#placeCard{display:none}
+@keyframes placeCard{from{opacity:0;transform:translate(-50%,-12px)}}
+@media(max-width:600px){#placeCard{top:auto;bottom:38vh;width:86vw}}

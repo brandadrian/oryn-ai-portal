@@ -275,7 +275,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 ## The man with the dog
 
-**Role:** **Proposed**, not in the game yet. An invented, friendly homeless man who asks for five francs. He is a figure of his own, not the man with the «Stutz».
+**Role:** **Planned**, not in the game yet. An invented, friendly homeless man who asks for five francs. He is a figure of his own, not the man with the «Stutz».
 
 **Looks**
 - Standard height, an older man with a grey beard.

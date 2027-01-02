@@ -941,7 +941,7 @@ Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow
 
 ### <a id="proposed-fr-111"></a>FR-111 People off the streets, more people in the old town
 
-Status: **Proposed**, waits for Adrian's confirmation. Adrian asked on 2 January 2027 that people cross streets instead of walking on them, and for more people at Marktplatz, Bärenplatz, Multergasse and the lanes between. It adds to [FR-062](#fr-062).
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked on 2 January 2027 that people cross streets instead of walking on them, and for more people at Marktplatz, Bärenplatz, Multergasse and the lanes between. It adds to [FR-062](#fr-062).
 
 A street here is a carriageway on which vehicles drive.
 

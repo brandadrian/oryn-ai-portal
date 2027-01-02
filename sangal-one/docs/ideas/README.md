@@ -39,7 +39,7 @@ An idea is built only after it has a requirement in the [Software Requirements S
 | Mühleggbahn as a means of transport | Valley station next to the abbey district, new area at the top |
 | Late VBSG buses | Bus traffic, stage 5 |
 | HSG students with luxury cars | Traffic, stage 5 |
-| Random Rega helicopter flyovers | Helicopter model, sound |
+| Random Rega helicopter flyovers over the whole city (flights to the hospital are FR-047) | Helicopter of FR-047 |
 
 ## People and animals
 

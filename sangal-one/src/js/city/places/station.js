@@ -307,7 +307,7 @@ gridHouse('117850189',{wall:plasterWhite,axis:2.6,fascia:0x4a1e24,sign:metroLett
 
 // ---- Aufbau je Kachel ----
 const PARTS={'-1,2':[mainBuilding,arrivalHall,townHall,squareHouses,platforms,overhead,trains,square],'-2,2':[college,platforms,overhead,trains],'-2,3':[platforms,overhead,trains,annex,square],'-1,3':[postOffice,square],'-1,1':[platforms,overhead],'-3,3':[roundhouse]}
-const FINE=SMALL_SCREEN?90:150,CENTRE={'-1,2':[-520,130],'-2,2':[-600,130],'-2,3':[-630,230],'-1,3':[-535,225],'-1,1':[-450,-20],'-3,3':[-825,320]}
+const FINE=DETAIL.walls,CENTRE={'-1,2':[-520,130],'-2,2':[-600,130],'-2,3':[-630,230],'-1,3':[-535,225],'-1,1':[-450,-20],'-3,3':[-825,320]}
 for(let key in PARTS)landmark(key,(tile,group)=>{t=tile;let held=[];rand2=dice(tile.i*71+tile.j*13+400);mine=(X,Z)=>X>=t.x0&&X<t.x0+200&&Z>=t.z0&&Z<t.z0+200;gy=(X,Z)=>tileHeight(t,X,Z);rods=[];fine=[];prepare()
 let main=collect(t.key+'/bahnhof',()=>{for(let f of PARTS[key])f()});flushRods(main);rods=[];held=fine
 // Sprossen, Geländer und Schienen nur in der Nähe

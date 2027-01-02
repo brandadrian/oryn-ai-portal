@@ -120,7 +120,7 @@ function landmark(key,fn){if(!landmarksOf.has(key))landmarksOf.set(key,[]);landm
 // Genauigkeit nach Abstand; höchstens ein aufwendiger Schritt je Aufruf, damit nichts ruckelt
 let detailTurn=0
 function detailTile(t,d){let now=performance.now(),free=now>detailTurn
-if(d<30&&!t.fine&&free){t.fine=paintGround(t,SMALL_SCREEN?1024:1536);t.groundMat.map=t.fine;detailTurn=now+60;free=false}
+if(d<30&&!t.fine&&free){t.fine=paintGround(t,DETAIL.ground);t.groundMat.map=t.fine;detailTurn=now+60;free=false}
 else if(d>90&&t.fine){t.groundMat.map=t.coarse;t.fine.dispose();t.fine=null}
 if(t.leaves){let near=d<VIEW.tree;t.leaves.near.visible=t.leaves.stem.visible=near;t.leaves.far.visible=!near}
 t.quarters.forEach((q,i)=>{let l=hypot(Math.max(0,Math.abs(x-q.cx)-50),Math.max(0,Math.abs(z-q.cz)-50))

@@ -13,7 +13,7 @@ return best}
 function lineGap(a,b,c,d,X,Z){let u=c-a,w=d-b,k=Math.max(0,Math.min(1,((X-a)*u+(Z-b)*w)/(u*u+w*w||1)));return hypot(a+u*k-X,b+w*k-Z)}
 
 {const DRIVABLE={primary:9,secondary:9,tertiary:9,unclassified:7.5,residential:7.5,primary_link:7.5,secondary_link:7.5,tertiary_link:7.5},MAJOR=new Set(['primary','secondary','tertiary'])
-const NET=250,CROWD=ON_TOUCH?14:28,LIGHTS=ON_TOUCH?[110,150]:[160,210]
+const NET=250,CROWD=DETAIL.crowd,LIGHTS=DETAIL.lights
 const width=kind=>(ROAD_STYLE[kind.replace('_link','')]||[3])[0],turned=(e,f)=>Math.abs(atan2(sin(f-e),cos(f-e))),heading=(p,q)=>atan2(q[0]-p[0],-(q[1]-p[1]))
 const coreSegs=[...segs],coreRing=[...RING]
 // Ab hier gilt die Spielfigur als draussen; am Rand der Altstadt sind beide Netze in Betrieb
@@ -121,7 +121,7 @@ RING[0]=m=='in'?coreRing[0]:60;RING[1]=m=='in'?coreRing[1]:165}
 function trafficNet(){
 if(!leaving()){building=null;pickSegs();return}
 if(!building&&(!net||hypot(x-net.x,z-net.z)>70)&&tilesAround(x,z,NET).every(k=>districts.tiles.get(k)?.ground))building=makeNet(x,z)
-if(building){let end=performance.now()+(ON_TOUCH?3:4),r;do r=building.next();while(!r.done&&performance.now()<end)
+if(building){let end=performance.now()+DETAIL.build,r;do r=building.next();while(!r.done&&performance.now()<end)
 if(r.done){building=null;useNet(r.value)}}
 pickSegs()
 // Nach einem Sprung sofort wieder Verkehr
@@ -171,7 +171,7 @@ for(let s=Math.min(15,L/2);L>18&&s<L-3;s+=30){side=-side
 for(let o of [side,-side]){let [X,Z]=spot(s,o*(w+1.95));if(!mine(X,Z)||districtGap(X,Z)<.35||all.some(e=>lineGap(e[0],e[1],e[2],e[3],X,Z)<(CARS.has(e[5])||e[5]=='service'?e[4]+.6:.5))||lamps.some(q=>hypot(q[0]-X,q[1]-Z)<16))continue
 lamps.push([X,Z]);break}}
 if(kind=='residential'&&r()<.6){let o=(r()<.5?1:-1)*3.35
-for(let s=8;s<L-8&&cars.length<(ON_TOUCH?8:16);s+=6.3){if(r()>.5)continue
+for(let s=8;s<L-8&&cars.length<DETAIL.cars;s+=6.3){if(r()>.5)continue
 let [X,Z,A]=spot(s,o);if(r()<.5)A+=PI;let dx=sin(A),dz=-cos(A),three=[-1.05,0,1.05].map(q=>[X+dx*q,Z+dz*q,.84])
 if(!mine(X,Z)||three.some(([u,v])=>districtGap(u,v)<.95||lamps.some(q=>hypot(q[0]-u,q[1]-v)<1.2)||all.some(e=>lineGap(e[0],e[1],e[2],e[3],u,v)<(e[5]==kind&&e[6]==name?3.2:e[4]+(DRIVABLE[e[5]]?3.5:1.1)))))continue
 cars.push([X,Z,A,three])}}}

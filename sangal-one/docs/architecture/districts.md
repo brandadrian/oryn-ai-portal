@@ -71,8 +71,10 @@ One deck in `DECK_DATA`: `[kind, half width, thickness, flags, style, name, poin
 
 Another underpass: `underpass({name, tile, floor, high, rooms, ways, cuts, shops, line})`, see the comments and the two at the station.
 
-## Speed on phones
+## Quality levels and speed
 
-`core/quality/quality.js` measures the time per picture. If the device cannot keep up, it lowers the resolution and the distance of fine parts step by step (`QUALITY`), and returns to the nicer picture if that does not help. Phones also draw a smaller shadow map, redrawn every 1.2 seconds at most, and show fine parts at shorter distances (`facadeDetail` in `facades.js`, `VIEW` in `districts.js`).
+`core/quality/levels.js` is the only place that defines the levels good, medium and low (`LEVELS`): resolution, shadows, distances of fine parts, tiles and trees, number of people and cars. All other files read the chosen level from `DETAIL` and do not ask whether the device is a phone. A PC starts with good, a phone with low. The info window holds the switch, the choice is kept in the browser. `?qualitaet=gut`, `mittel` or `niedrig` in the address sets a level for a test.
+
+At good and medium nothing changes by itself. At low, `core/quality/quality.js` measures the time per picture. If the device cannot keep up, it lowers the resolution and the distance of fine parts step by step (`QUALITY`), and returns to the nicer picture if that does not help.
 
 The scene does not recompute positions by itself (`S.matrixAutoUpdate = false`). Parts built with `put` and `box` are fixed: after moving such an instanced mesh, call `updateMatrix()` and set `matrixWorldNeedsUpdate = true`. Figures are only computed while visible (`batchCrowd`).

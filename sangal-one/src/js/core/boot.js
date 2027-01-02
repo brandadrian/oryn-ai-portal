@@ -1,6 +1,7 @@
 // Lädt die Stadtdaten und danach die Spielskripte in fester Reihenfolge.
 // Die Skripte sind klassische Skripte und teilen sich den globalen Gültigkeitsbereich.
 const SCRIPTS=[
+ "js/core/quality/levels.js",
  "js/core/renderer.js",
  "js/city/terrain.js",
  "js/core/parts.js",

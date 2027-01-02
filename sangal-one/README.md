@@ -29,7 +29,7 @@ sangal-one/
     ├── js/
     │   ├── vendor/        three.js r160
     │   ├── core/          boot (loads data, then the scripts in order), assets (image paths), renderer, parts, merge, loop
-    │   │   └── quality/   picture quality suited to the device
+    │   │   └── quality/   levels good, medium, low and the adaptation of low
     │   ├── city/          terrain, facades (facade kit), trees, street, measured, districts, district-build, decks (bridges, underpasses), water
     │   │   ├── old-town/  houses by street, abbey, market, oldtown-details, landmarks (current city)
     │   │   └── places/    hand-built places: station, centre, lounge (Roter Platz), espenmoos, south, muehlegg, stadium, places, churches
@@ -86,4 +86,4 @@ Live: `docker compose up -d` in this folder. Because `src/` is mounted, changes 
 ## Controls
 
 PC: WASD walk/drive, drag the mouse to look around, Shift sprint, space bar hop (brake in the car), E enter/leave vehicles, next to a bus E rides along and F drives it, F changes the view in the bus, H horn, T radio station, N sound on/off,
-M map (click a place to jump there), L hotspots, I all controls, 1–9 places, R restart. Phone: joystick on the right (walks in the pushed direction), buttons on the left, swipe to look around, tap the small map to open the large one, tap a place to jump there.
+M map (click a place to jump there), L hotspots, I all controls and picture quality, 1–9 places, R restart. Phone: joystick on the right (walks in the pushed direction), buttons on the left, swipe to look around, tap the small map to open the large one, tap a place to jump there.

@@ -161,7 +161,7 @@ for(let a=X+110;a<X+1000;a+=200){f(a-1,top,3,26,'#3a3d3e');glow(a,top+34,90,'#ff
 g.globalAlpha=.1;g.fillStyle='#fff';for(let a of [120,520,800]){g.beginPath();g.moveTo(X+a,Y+512);g.lineTo(X+a+210,top);g.lineTo(X+a+290,top);g.lineTo(X+a+80,Y+512);g.fill()}g.globalAlpha=1
 f(X,Y,1024,92,bg);f(X,Y+86,1024,6,'#00000030');g.fillStyle=fg;g.font='bold 62px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(name,X+512,Y+47,940);g.restore()}
 function materials(){if(pics)return
-let basic=(map,more)=>new T.MeshBasicMaterial({map,side:T.DoubleSide,vertexColors:true,...more}),K=SMALL_SCREEN?.5:1
+let basic=(map,more)=>new T.MeshBasicMaterial({map,side:T.DoubleSide,vertexColors:true,...more}),K=DETAIL.big?1:.5
 pics=basic(tex(2048*K,2048*K,(g,f)=>{g.scale(K,K);FRONTS.forEach((n,i)=>front(g,f,n,i%2*1024,(i>>1)*512))}));pics.map.anisotropy=8
 signs=new Map
 // Bodenplatten in versetzten Bahnen, Decke und Stützen aus Sichtbeton

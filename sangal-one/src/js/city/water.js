@@ -43,9 +43,9 @@ let c=new T.BufferGeometry;for(let k of ['position','normal','uv'])c.setAttribut
 let copy=o=>{if(o.isInstancedMesh){let c=new T.InstancedMesh(o.geometry,mirrorMat(o.material,L),0);c.instanceMatrix=o.instanceMatrix;c.instanceColor=o.instanceColor;c.count=o.count;add(c)}else if(o.isMesh)add(new T.Mesh(o.geometry,mirrorMat(o.material,L)))}
 // Häuser der Kachel und alles von Hand Gebaute
 for(let o of t.group.children){if(o===t.floor||o.isInstancedMesh||o.userData.water)continue
-if(o.isGroup){if(!o.userData.mirror)for(let c of o.children)if(c.isMesh)copy(c)}else if(!SMALL_SCREEN)copy(o)}
+if(o.isGroup){if(!o.userData.mirror)for(let c of o.children)if(c.isMesh)copy(c)}else if(DETAIL.big)copy(o)}
 // Bäume: am Ufer mit Laub, weiter weg die einfachen
-if(t.leaves){let near=[],far=[],M=new T.Matrix4,c=new T.Color;t.trees.forEach(([a,d],i)=>{let D=edgeDist(w.outer,t.cx+a/100,t.cz+d/100);(D<(SMALL_SCREEN?14:45)?near:far).push(i)})
+if(t.leaves){let near=[],far=[],M=new T.Matrix4,c=new T.Color;t.trees.forEach(([a,d],i)=>{let D=edgeDist(w.outer,t.cx+a/100,t.cz+d/100);(D<DETAIL.mirror?near:far).push(i)})
 for(let [o,list] of [[t.leaves.near,near],[t.leaves.stem,near],[t.leaves.far,far]])if(list.length){let n=new T.InstancedMesh(o.geometry,mirrorMat(o.material,L),list.length);list.forEach((i,k)=>{o.getMatrixAt(i,M);n.setMatrixAt(k,M);if(o.instanceColor){o.getColorAt(i,c);n.setColorAt(k,c)}});add(n)}}
 g.userData.mirror=true;t.group.add(g);let e={g,b,level:L};mirrors.push(e);t.coarse.addEventListener('dispose',()=>mirrors.splice(mirrors.indexOf(e),1))}
 // Uferrand: gemauert am Mannenweier, sonst niedrige Erdkante; folgt dem vermessenen Ring, an Kachelgrenzen offen

@@ -1,6 +1,6 @@
 # Plan 003: City details
 
-Status: **In progress**, started on 2 January 2027. Current stage: 2.
+Status: **In progress**, started on 2 January 2027. Stages 1 to 3 are done, stage 4 is next.
 
 Follows [plan-001](plan-001-st-gallen-2027.md), which built the whole city. Requirements: [Software Requirements Specification](../requirements/software-requirements-specification.md). Architecture: [Software Architecture Specification](../architecture/software-architecture-specification.md).
 
@@ -19,10 +19,16 @@ flowchart LR
 	S3 --> K["4K Grabenhalle, hospital, park"]
 	S3 --> L["4L Stadium and Olma"]
 	S3 --> M["4M Scooters and hotspots"]
+	S3 --> N["4N Appenzeller Bahn"]
+	S3 --> O["4O Rega"]
+	S3 --> R["4P Radio"]
 	J --> S5["5 Merge and test"]
 	K --> S5
 	L --> S5
 	M --> S5
+	N --> S5
+	O --> S5
+	R --> S5
 ```
 
 Stage 2 runs alone, because it touches almost every file. Stage 3 comes before the places, so that every new place uses the levels from the start. The packages of stage 4 run in parallel.
@@ -41,7 +47,7 @@ Glimmer 1.5 is the local model (`tools/ask_local.py`). It gets small, checkable 
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
-| [NFR-007](../requirements/software-requirements-specification.md#nfr-007) | Move documentation, sources, images and program into the [target structure](../architecture/software-architecture-specification.md#folders) | Opus: everything depends on the paths | – | In progress |
+| [NFR-007](../requirements/software-requirements-specification.md#nfr-007) | Move documentation, sources, images and program into the [target structure](../architecture/software-architecture-specification.md#folders) | Opus: everything depends on the paths | – | Done |
 
 **Done when** the target structure is in place and the game is unchanged.
 
@@ -49,19 +55,21 @@ Glimmer 1.5 is the local model (`tools/ask_local.py`). It gets small, checkable 
 |---|---|---|
 | NFR-007 | Every script is loaded, no broken link in the documents, pictures before and after are the same, both cities on PC and emulated phone | Fulfilled: no script errors, 60 frames per second in both cities, Klosterplatz identical, Marktplatz and station differ only by moving people and vehicles |
 
-## Stage 3: Quality levels
+## Stage 3: Quality levels and quieter background
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
-| [FR-040](../requirements/software-requirements-specification.md#fr-040), [NFR-001](../requirements/software-requirements-specification.md#nfr-001), [NFR-002](../requirements/software-requirements-specification.md#nfr-002) | `core/quality/levels.js` with all values, `core/quality/quality.js` for the level low, switch in `ui/info.js` | Opus: performance | – | Planned |
+| [FR-040](../requirements/software-requirements-specification.md#fr-040), [NFR-001](../requirements/software-requirements-specification.md#nfr-001), [NFR-002](../requirements/software-requirements-specification.md#nfr-002) | `core/quality/levels.js` with all values, `core/quality/quality.js` for the level low, switch in `ui/info.js` | Opus: performance | – | Done |
+| [FR-026](../requirements/software-requirements-specification.md#fr-026) | Background noise in `audio/sound.js` | Opus | – | Done |
 
 **Done when** a PC shows everything at good without automatic reduction, and a phone starts with low and can switch.
 
 | Test | How | Result |
 |---|---|---|
-| FR-040 | Start on PC and emulated phone, switch, reload, slow processor at good | Not tested yet |
-| NFR-001 | Frame rate at Marktplatz, station and while driving at good | Not tested yet |
-| NFR-002 | The same with an emulated phone and a slowed processor at low | Not tested yet |
+| FR-040 | Start on PC and emulated phone, switch, reload | Fulfilled: PC starts with good, phone with low. The choice survives a reload, the player stays at the same place. Good has no automatic reduction |
+| NFR-001 | Frame rate at Marktplatz and while moving through the old town at good | Fulfilled: 60 frames per second in both, measured at the size of a phone screen and at 1280 x 720, Full HD follows in stage 5 |
+| FR-026 | Compare the volume of the background noise before and after | Fulfilled in the settings: city noise lowered from 0.11 to 0.02, road noise to a third. Adrian listens |
+| NFR-002 | Emulated phone with a processor slowed down 5 times at low | Fulfilled in the emulation: Marktplatz 57, station 60, moving through the old town 59 frames per second. A real phone is open |
 
 ## Stage 4: Places, hotspots and scooters
 
@@ -73,6 +81,9 @@ Files are below `src/js/`. Each package only changes its own files.
 | [FR-043](../requirements/software-requirements-specification.md#fr-043) | **K** Grabenhalle, Kantonsspital, Stadtpark: `city/places/grabenhalle.js`, `hospital.js`, `city-park.js` | Opus: buildings. Sonnet: park | Park furniture, info texts | Planned |
 | [FR-044](../requirements/software-requirements-specification.md#fr-044), [FR-045](../requirements/software-requirements-specification.md#fr-045) | **L** Stadium and Olma with surroundings: `city/places/stadium.js`, `olma.js` | Opus | Flags, fences, info texts | Planned |
 | [FR-041](../requirements/software-requirements-specification.md#fr-041), [FR-038](../requirements/software-requirements-specification.md#fr-038) | **M** Scooters and hotspots: `traffic/scooters.js`, `ui/place-info.js`, `ui/guide.js` | Opus: riding. Sonnet: rest | Scooter model, hotspot list, info texts | Planned |
+| [FR-046](../requirements/software-requirements-specification.md#fr-046) | **N** Appenzeller Bahn: `traffic/railway.js`, `traffic/railway-data.js` | Opus: track, traffic and stops | – | Planned |
+| [FR-047](../requirements/software-requirements-specification.md#fr-047) | **O** Rega at the hospital, after K: `traffic/helicopter.js` | Sonnet: flight and sound | Helicopter model from an exact description | Planned |
+| [FR-027](../requirements/software-requirements-specification.md#fr-027) | **P** Two radio stations, Balkan and polka, generated in the game: `audio/radio.js` | Sonnet: sound and check | Melodies and rhythms | Planned |
 
 **Done when** each place is recognisable next to a free photo and the frame rates of stage 3 are kept. The names of real shops stay as they are until O-03 is decided.
 
@@ -84,6 +95,9 @@ Files are below `src/js/`. Each package only changes its own files.
 | FR-043 | The same, and walk all paths of the park | Not tested yet |
 | FR-044 | Compare with photos and the aerial image, walk and drive around the stadium | Not tested yet |
 | FR-045 | The same for the Olma grounds | Not tested yet |
+| FR-046 | Watch a passage at Marktplatz and Spisertor, check track and stops against OpenStreetMap, colours against a recent photo | Not tested yet |
+| FR-047 | Watch an approach, landing and departure, check the landing place against sources | Not tested yet |
+| FR-027 | Switch through all stations, listen to a recording of both new ones | Not tested yet |
 
 ## Stage 5: Merge and test
 

@@ -85,8 +85,8 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-023"></a>FR-023 | Traffic | Vehicles drive along the streets and brake for obstacles, pedestrians and other vehicles. | Shall | S-01 | UC-01, UC-02 |
 | <a id="fr-024"></a>FR-024 | Reacting pedestrians | Pedestrians step aside for vehicles and react to the horn. | Shall | S-01 | UC-01, UC-02 |
 | <a id="fr-025"></a>FR-025 | Driving feel | Vehicles slide slightly in fast turns, and the camera follows with a slight delay. | Shall | S-01 | UC-02 |
-| <a id="fr-026"></a>FR-026 | Engine sound | The engine sound follows the speed. All sounds can be switched off. | Shall | S-01 | UC-02 |
-| <a id="fr-027"></a>FR-027 | Car radio | In vehicles of 2027 the player can switch the radio on and off and change the station. | Shall | S-01 | UC-02 |
+| <a id="fr-026"></a>FR-026 | Engine sound | The engine sound follows the speed. All sounds can be switched off. Background noise of city and road stays far quieter than the other sounds. | Shall | S-01 | UC-02 |
+| <a id="fr-027"></a>FR-027 | Car radio | In vehicles of 2027 the player can switch the radio on and off and change the station. One station plays Balkan music and one plays polkas. | Shall | S-01 | UC-02 |
 | <a id="fr-028"></a>FR-028 | Measured buildings | Every building of the old town stands at its real place with its real height and roof shape. | Shall | S-01 | UC-01, UC-02 |
 | <a id="fr-029"></a>FR-029 | Real terrain | Streets and squares have the real slope, and characters and vehicles follow it. | Shall | S-01 | UC-01, UC-02 |
 | <a id="fr-030"></a>FR-030 | Recognisable facades | Facades have windows, colours and ground floors matching their street. Important buildings are individually modelled. | Shall | S-01 | UC-01, UC-05 |
@@ -105,6 +105,8 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-043"></a>FR-043 | Grabenhalle, hospital and park | Grabenhalle, Kantonsspital and Stadtpark are modelled by hand with their surroundings. The park has its paths, trees, benches and lawns. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-044"></a>FR-044 | Stadium surroundings | The football stadium in Winkeln and the area around it are detailed: shopping arena, squares, access roads, parking and stops. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-045"></a>FR-045 | Olma surroundings | The Olma grounds are detailed: halls, entrances, open areas and the neighbouring streets. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-046"></a>FR-046 | Appenzeller Bahn | A train of the Appenzeller Bahnen in its current colours passes through the city every few minutes on its real track, from the station over Marktplatz and Spisertor, and stops at its stops. Traffic and pedestrians keep clear of it. | Shall | S-01 | UC-01, UC-02 |
+| <a id="fr-047"></a>FR-047 | Rega at the hospital | From time to time a Rega helicopter flies to Kantonsspital, lands there and leaves again. The rotor is only heard nearby. | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 

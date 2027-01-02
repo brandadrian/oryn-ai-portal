@@ -36,7 +36,7 @@ if(!p){say('Hier geht es gerade nicht. Bitte nochmals versuchen.');return}
 
 if(wide){
 // Start mit #x,z in der Adresse (zum Teilen und Testen)
-let spot=/^#(-?\d+),(-?\d+)(?:,(-?[\d.]+))?$/.exec(location.hash);if(spot)travelFar(+spot[1],+spot[2],()=>{if(spot[3])a=+spot[3]})
+let spot=savedSpot||/^#(-?\d+),(-?\d+)(?:,(-?[\d.]+))?$/.exec(location.hash);if(spot)travelFar(+spot[1],+spot[2],()=>{if(spot[3])a=+spot[3]})
 loadAround(x,z,VIEW.load)
 big.style.touchAction='none'
 let open=map.onclick;map.onclick=()=>{mapView.x=x;mapView.z=z;open()}

@@ -1,11 +1,11 @@
-// SANGAL ONE · Flüssig auf dem Handy: weniger Bildpunkte und weniger feine Bauteile, sobald das Gerät nicht nachkommt
-// Stufen: Bildpunkte je CSS-Pixel und Faktor für die Sichtweite der feinen Teile
-const QUALITY=ON_TOUCH?[[1.5,1],[1.25,.8],[1,.65],[.85,.5]]:[[1.5,1],[1.25,1],[1,.8]]
-let quality=ON_TOUCH?1:0
+// SANGAL ONE · Flüssiges Bild: nur die Stufe niedrig passt sich an, wenn das Gerät nicht nachkommt. Gut und mittel bleiben, wie sie sind
+// Schritte: Bildpunkte je CSS-Pixel und Faktor für die Sichtweite der feinen Teile
+const QUALITY=LEVEL=='niedrig'?[[1.5,1],[1.25,1],[1,.8],[.85,.6]]:[[DETAIL.pixels,1]]
+let quality=LEVEL=='niedrig'?1:0
 {
 const frames=[];let warm=0,tried=null,rest=0,ceiling=0,calm=0
 function setQuality(n){quality=n;let [p,d]=QUALITY[n];detailScale.value=d;R.setPixelRatio(Math.min(p,window.devicePixelRatio));R.setSize(innerWidth,innerHeight)}
-window.qualityStep=ms=>{
+window.qualityStep=ms=>{if(QUALITY.length<2)return
 // Ladepausen und Wechsel zwischen Fenstern zählen nicht
 if(ms>400){frames.length=0;warm=0;return}
 if(warm<90){warm++;return}
@@ -22,10 +22,10 @@ else if(time<17.2&&quality>ceiling&&++calm>12){calm=0;setQuality(quality-1);rest
 // Drehen des Handys: gleiche Stufe behalten
 onresize=()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();setQuality(quality)}
 onresize()
-// Schatten höchstens alle 1,2 Sekunden neu zeichnen
+// Schatten in den leichteren Stufen seltener neu zeichnen
 let drawn=-1e9,waiting=false
-window.shadowTurn=now=>{if(!ON_TOUCH)return
-if(R.shadowMap.needsUpdate||waiting){if(now-drawn<1200){waiting=true;R.shadowMap.needsUpdate=false}else{drawn=now;waiting=false;R.shadowMap.needsUpdate=true}}}
+window.shadowTurn=now=>{if(!DETAIL.gap)return
+if(R.shadowMap.needsUpdate||waiting){if(now-drawn<DETAIL.gap){waiting=true;R.shadowMap.needsUpdate=false}else{drawn=now;waiting=false;R.shadowMap.needsUpdate=true}}}
 // Alles einmal zeichnen, auch was hinter der Kamera liegt: so sind Formen, Bilder und Programme schon auf der Grafikkarte, und beim ersten Blick hängt nichts
 if(wide){let culled=[];S.traverse(o=>{if(o.isMesh&&o.frustumCulled){culled.push(o);o.frustumCulled=false}});R.render(S,C);for(let o of culled)o.frustumCulled=true}
 // Figuren: batchCrowd rechnet nur die sichtbaren, die übrigen kosten so nichts
@@ -33,3 +33,4 @@ if(wide){let culled=[];S.traverse(o=>{if(o.isMesh&&o.frustumCulled){culled.push(
 S.matrixAutoUpdate=false
 for(let p of [...people,hero])p.group.matrixWorldAutoUpdate=false
 }
+if(savedSpot&&!wide)[,x,z,a]=savedSpot

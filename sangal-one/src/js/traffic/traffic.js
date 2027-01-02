@@ -99,7 +99,7 @@ px_=s.x[i]+(s.x[i+1]-s.x[i])*f;pz_=s.z[i]+(s.z[i+1]-s.z[i])*f}
 buildStreets()
 
 // Fahrzeuge setzen
-const ON_TOUCH=document.documentElement.classList.contains('touch'),TRAFFIC_MIX=ON_TOUCH?['klein','gelenk','van','klein','klein','bus','klein']:['klein','gelenk','van','klein','klein','bus','klein','doppel','klein','van','klein','post','klein']
+const TRAFFIC_MIX=!DETAIL.big?['klein','gelenk','van','klein','klein','bus','klein']:['klein','gelenk','van','klein','klein','bus','klein','doppel','klein','van','klein','post','klein']
 const AHEAD=34,RING=[28,150]
 let trafficOn=true,lastSpot=[x,z],trafficMade=0
 // Sichtlinie von der Kamera: im Bild und nicht von Häusern verdeckt?

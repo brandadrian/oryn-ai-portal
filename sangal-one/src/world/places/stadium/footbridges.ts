@@ -22,7 +22,6 @@ const BAY_M = 4.2;
 const HANDRAILS_M = [1.1, 0.6];
 const PIER_WIDTH_M = 0.7;
 const STEP_RISE_M = 0.18;
-const BELOW_GROUND_M = 1;
 const GLASS = { color: 0xcfe0e2, above: 0.25, ribsPerBay: 3 };
 
 /** Places on one bridge, with the height above its floor */
@@ -121,10 +120,9 @@ function drawGlassRoof(bowl: Bowl, span: Span): void {
 
 function drawPiers(bowl: Bowl, bridge: Footbridge): void {
   const top = DECK_Y - DECK_THICKNESS_M;
-  for (const { x, z } of pierPlaces(bridge)) {
-    const foot = bowl.tools.groundAt(x, z) - BELOW_GROUND_M;
+  const foot = bridge.pierFootY;
+  for (const { x, z } of pierPlaces(bridge))
     bowl.part([x, (foot + top) / 2, z], [PIER_WIDTH_M, top - foot, PIER_WIDTH_M], CONCRETE);
-  }
 }
 
 function drawStair(bowl: Bowl, bridge: Footbridge): void {
@@ -152,7 +150,7 @@ function drawStair(bowl: Bowl, bridge: Footbridge): void {
     }
   }
   const middle = frame.at(length / 2, 0, heightAt(0.5) - 0.4);
-  const foot = bowl.tools.groundAt(middle[0], middle[2]) - BELOW_GROUND_M;
+  const foot = bridge.pierFootY;
   bowl.part([middle[0], (foot + middle[1]) / 2, middle[2]], [0.5, middle[1] - foot, 0.5], CONCRETE);
 }
 

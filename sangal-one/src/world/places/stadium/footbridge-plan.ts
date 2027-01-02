@@ -21,6 +21,8 @@ export interface Footbridge {
   hasGlassRoof?: boolean;
   /** How far along the bridge its piers stand, clear of the lanes below */
   piersAt: readonly number[];
+  /** Below the ground everywhere. The neighbouring tile with its heights may not be there yet */
+  pierFootY: number;
   stair: {
     /** Where its upper end is: this far before the end of the bridge and this far to the right */
     before: number;
@@ -43,6 +45,7 @@ export const FOOTBRIDGES: readonly Footbridge[] = [
     halfWidth: 3.6,
     floor: BROWN,
     piersAt: [16, 64, 79],
+    pierFootY: -24,
     stair: { before: 0, right: 0, toward: { x: -0.39, z: -0.92 }, width: 4, groundY: -18.4 },
   },
   {
@@ -52,6 +55,7 @@ export const FOOTBRIDGES: readonly Footbridge[] = [
     halfWidth: 4,
     floor: GREY,
     piersAt: [17, 66.5],
+    pierFootY: -26.5,
     stair: { before: 1.8, right: -4, toward: { x: -0.92, z: 0.39 }, width: 3, groundY: -23.2 },
   },
   {
@@ -62,6 +66,7 @@ export const FOOTBRIDGES: readonly Footbridge[] = [
     floor: BROWN,
     hasGlassRoof: true,
     piersAt: [11, 46.5],
+    pierFootY: -19,
     stair: { before: 2, right: 3.6, toward: { x: -0.97, z: -0.24 }, width: 3, groundY: -17.4 },
   },
   {
@@ -71,6 +76,7 @@ export const FOOTBRIDGES: readonly Footbridge[] = [
     halfWidth: 3.2,
     floor: BROWN,
     piersAt: [18, 34],
+    pierFootY: -19,
     stair: { before: 1.5, right: -3.2, toward: { x: 0.98, z: 0.2 }, width: 2.6, groundY: -17.2 },
   },
 ];

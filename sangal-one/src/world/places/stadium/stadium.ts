@@ -4,6 +4,7 @@ import type { Group } from 'three';
 import type { StadiumContent } from '../../../content/schemas/stadium';
 import type { CityBatch } from '../../building-kit/city-batch';
 import type { PlaceTools } from '../../building-kit/place-tools';
+import { drawMeasuredRoof } from '../place-kit/measured-walls';
 import { ColoredFaces } from '../place-kit/colored-faces';
 import { Bowl } from './bowl';
 import { drawBenches, drawBoards, drawCornerFlags, drawGoals, drawPitch } from './pitch';
@@ -32,6 +33,13 @@ export { levelTerraceGround, paintTerraceGround, removeWaysAtDeck } from './terr
 export const STADIUM_TILES = ['-26,11', '-26,10', '-25,10', '-25,11'];
 const BUILD_TILE = '-26,11';
 const HALL_TILE = '-25,10';
+/** Halls with roofs of sheet metal, by their tile */
+export const METAL_ROOFS: Record<string, readonly string[]> = {
+  '-26,11': ['317513237'],
+  '-27,12': ['392992041', '392992042', '392992038'],
+};
+const METAL_COLOR = 0xa3a5a8;
+const METAL_PICTURE_M = 5;
 
 /** What the stadium needs from the running city around it */
 export interface StadiumCity {
@@ -70,6 +78,17 @@ export class Stadium {
       drawFurnitureHall(tile, { batch, faces, materials: this.#materialsFor(tools) });
       faces.addTo(group);
     }
+  }
+
+  /** Halls south of the street have roofs of sheet metal, not of bricks */
+  drawMetalRoofs(tools: PlaceTools, tile: StadiumTile, group: Group): void {
+    const { roofM } = this.#materialsFor(tools);
+    const faces = new ColoredFaces();
+    const ids = METAL_ROOFS[tile.key] ?? [];
+    // Halls with several parts are several houses with the same number
+    for (const house of tile.houses.filter(({ id }) => ids.includes(id)))
+      drawMeasuredRoof(tile, house, faces, () => [roofM, METAL_COLOR, METAL_PICTURE_M]);
+    faces.addTo(group);
   }
 
   #materialsFor(tools: PlaceTools): StadiumMaterials {

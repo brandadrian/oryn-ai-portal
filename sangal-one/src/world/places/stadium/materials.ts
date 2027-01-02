@@ -11,6 +11,7 @@ import type { StadiumContent } from '../../../content/schemas/stadium';
 import type { Random } from '../../../shared/random';
 import { createPlaceSurface } from '../place-kit/place-surface';
 import * as field from './field-pictures';
+import { paintPylon } from './pylon-picture';
 import * as stand from './stand-pictures';
 
 export interface StadiumMaterials {
@@ -81,13 +82,13 @@ function createFlatPictures(content: StadiumContent): FlatPictures {
   });
   return {
     lamp,
-    gateSign: flat(field.paintSign(gate, '#0b7a3e', '#f4f4ef')),
+    gateSign: flat(field.paintSign(gate, '#0b7a3e', '#f4f4ef', 512)),
     shop: cutOut(shopName, '#1f4fa0'),
     hallNameBlue: cutOut(hallName, '#1a56a8'),
     hallNameYellow: cutOut(hallName, '#f2c230'),
     roofLetters: cutOut(roofName, '#f4f4ef'),
     roofShade: cutOut(roofName, '#6a7276'),
-    pylon: flat(field.paintPylon(content)),
+    pylon: flat(paintPylon(content)),
   };
 }
 

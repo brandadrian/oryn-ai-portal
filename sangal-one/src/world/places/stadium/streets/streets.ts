@@ -57,6 +57,8 @@ const middleOf = (corners: readonly Place[]): Place => [
   corners.reduce((sum, [x]) => sum + x, 0) / corners.length,
   corners.reduce((sum, [, z]) => sum + z, 0) / corners.length,
 ];
+const keepWithin = (value: number, middle: number): number =>
+  Math.min(middle + HALF_TILE_M - 0.01, Math.max(middle - HALF_TILE_M, value));
 const isOnTile = ({ cx, cz }: DistrictTile, [x, z]: Place): boolean =>
   x >= cx - HALF_TILE_M && x < cx + HALF_TILE_M && z >= cz - HALF_TILE_M && z < cz + HALF_TILE_M;
 
@@ -88,7 +90,9 @@ export class StadiumStreets {
     context.restore();
   }
 
-  draw(tile: DistrictTile, group: Group, batch: CityBatch, groundAt: GroundHeight): void {
+  draw(tile: DistrictTile, group: Group, batch: CityBatch, heightAt: GroundHeight): void {
+    // The neighbouring tile may not be there yet, so what reaches over the border takes the height at the border
+    const groundAt: GroundHeight = (x, z) => heightAt(keepWithin(x, tile.cx), keepWithin(z, tile.cz));
     this.#drawMarks(tile, group, groundAt);
     for (const { kind, points } of this.#content.barriers)
       drawBarrier(batch, BARRIERS[kind], points, groundAt, (at) => isOnTile(tile, at));

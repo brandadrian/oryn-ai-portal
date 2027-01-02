@@ -6,6 +6,7 @@ import { createStrip } from '../../../domain/levels/level-map';
 import type { Bowl } from './bowl';
 import { isAtFootbridge } from './footbridge-plan';
 import { addOutline, type StadiumTile } from './ground';
+import { fieldCorners } from './pylon-picture';
 import { point, toWorld, type Plan, type Spot } from './plan';
 import {
   CLOSED_EDGES,
@@ -26,7 +27,11 @@ const RAIL_HEIGHT_M = 1.1;
 const LIGHT_CONCRETE = 0xd4d2cb;
 const WALL_CONCRETE = 0xa39d90;
 const RAIL_COLOR = 0xb9bfc1;
-const SHOP_SIGN_COLORS = [0xf2f2ee, 0xb3202c, 0x1f7f8c, 0xf2f2ee, 0x22282b, 0xe0701f, 0xf2f2ee, 0x3f7a3a];
+/** Sign of a shop: `share` of the width of its window */
+const SIGN = { share: 0.44, height: 0.66, out: 0.12, y: BAND.bottom - 0.4 };
+/** Small fields of the advertising column */
+const FIRST_SHOP_FIELD = 2;
+const SHOP_FIELDS = 22;
 const COLUMN_RADIUS_M = 0.35;
 const WALL = { height: 1.15, thickness: 0.35 };
 /** Piece of the edge beside which the stair goes up, and its width */
@@ -114,6 +119,29 @@ function drawRailing(bowl: Bowl, { from, to, length, inward }: EdgePiece): void 
   }
 }
 
+/** Name of a shop in the dark strip above its window, a field from the picture of the advertising column */
+function drawShopSign(
+  bowl: Bowl,
+  { from, to, inward }: Pick<EdgePiece, 'from' | 'to' | 'inward'>,
+  kind: number,
+): void {
+  const outward: Spot = [-inward[0], -inward[1]];
+  const [left, right] = [0.5 - SIGN.share / 2, 0.5 + SIGN.share / 2].map((share) =>
+    moved(between(from, to, share), outward, SIGN.out),
+  ) as [Spot, Spot];
+  bowl.bar(point(...left, SIGN.y), point(...right, SIGN.y), [0.16, SIGN.height + 0.06], 0x2b3033);
+  const front = (spot: Spot): Spot => moved(spot, outward, 0.1);
+  bowl.quad(bowl.materials.pylon, 0xffffff, {
+    corners: upright({
+      from: front(left),
+      to: front(right),
+      bottom: SIGN.y - SIGN.height / 2,
+      top: SIGN.y + SIGN.height / 2,
+    }),
+    uvs: fieldCorners(FIRST_SHOP_FIELD + (kind % SHOP_FIELDS)),
+  });
+}
+
 /** Windows in pieces of about 5 m, above each one the sign of the shop */
 function drawShops(bowl: Bowl, { from, to, length, inward }: EdgePiece, seed: number): void {
   const windows = bowl.tools.kit.materials.shopWindows;
@@ -126,17 +154,7 @@ function drawShops(bowl: Bowl, { from, to, length, inward }: EdgePiece, seed: nu
       bowl.quad(material, 0xffffff, {
         corners: upright({ from: first, to: second, bottom: STREET_Y + 0.1, top: BAND.bottom - 0.75 }),
       });
-    const outward: Spot = [-inward[0], -inward[1]];
-    const [left, right] = [
-      moved(between(first, second, 0.14), outward, 0.12),
-      moved(between(first, second, 0.86), outward, 0.12),
-    ];
-    bowl.bar(
-      point(...left, BAND.bottom - 0.4),
-      point(...right, BAND.bottom - 0.4),
-      [0.14, 0.55],
-      SHOP_SIGN_COLORS[kind % SHOP_SIGN_COLORS.length] ?? LIGHT_CONCRETE,
-    );
+    drawShopSign(bowl, { from: first, to: second, inward }, kind);
   }
   bowl.quad(bowl.materials.concrete, 0x33393c, {
     corners: upright({ from, to, bottom: BAND.bottom - 0.8, top: BAND.bottom }),

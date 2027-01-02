@@ -134,20 +134,3 @@ export const paintFreeLetters = (
       at += (widths[i] ?? 0) + gap;
     });
   });
-
-export const paintPylon = ({ pylonTitle, pylonShops }: StadiumContent): CanvasTexture =>
-  paintTexture(128, 1024, (base9, floor7) => {
-    floor7(0, 0, 128, 1024, '#f1f1ec');
-    floor7(0, 0, 128, 150, '#ffffff');
-    base9.fillStyle = '#1f4fa0';
-    base9.textAlign = 'center';
-    base9.font = 'bold 27px Arial';
-    base9.fillText(pylonTitle[0], 64, 64, 118);
-    base9.fillText(pylonTitle[1], 64, 104, 118);
-    pylonShops.forEach(([tile2, second3, third3], i) => {
-      floor7(10, 170 + i * 78, 108, 62, second3);
-      base9.fillStyle = third3;
-      base9.font = 'bold 27px Arial';
-      base9.fillText(tile2, 64, 211 + i * 78, 96);
-    });
-  });

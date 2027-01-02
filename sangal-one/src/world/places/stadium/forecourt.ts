@@ -3,6 +3,7 @@ import type { Position } from '../../../shared/geometry';
 import type { StadiumTile } from './ground';
 import type { Bowl } from './bowl';
 import { ANG, Y0, point, type Spot } from './plan';
+import { TITLE_SHARE } from './pylon-picture';
 import { edgePieces, STREET_Y, TERRACE_EDGE, TERRACE_Y } from './terrace-plan';
 
 const PLAIN_UVS = [
@@ -39,8 +40,6 @@ export function drawShopSigns(bowl: Bowl): void {
   }
 }
 
-/** Share of the picture that belongs to the title on top */
-const TITLE_SHARE = 150 / 1024;
 const PYLON = { x: -5307, z: 1864, width: 3, depth: 0.6, column: 14.5, gap: 0.5, title: 2.9, turn: 0.1 };
 
 export function addPylonSolid(tile: StadiumTile): void {

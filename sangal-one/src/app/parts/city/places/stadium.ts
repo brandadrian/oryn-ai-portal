@@ -2,6 +2,7 @@
 import { createRandomFor } from '../../../../shared/random';
 import {
   FURNITURE_HALL,
+  METAL_ROOFS,
   HOUSE,
   levelTerraceGround,
   paintTerraceGround,
@@ -10,7 +11,12 @@ import {
   Stadium,
   WESTCENTER,
 } from '../../../../world/places/stadium/stadium';
+import {
+  addUnderpassSolids,
+  drawUnderpassEnds,
+} from '../../../../world/places/stadium/streets/underpass-ends';
 import { STREET_TILES, StadiumStreets } from '../../../../world/places/stadium/streets/streets';
+import { hexNumber } from '../../../../world/places/place-kit/house-looks';
 import { content } from '../../core/loaded-data';
 import { game } from '../../core/state';
 import { parts } from '../../parts';
@@ -25,14 +31,18 @@ function setupStreets(): void {
   for (const key of STREET_TILES)
     landmark(key, (tile, group, batch) => {
       streets.draw(tile, group, batch, game.ground);
+      drawUnderpassEnds(tile, batch);
+      addUnderpassSolids(tile);
     });
 }
 
 export function setup(): void {
   const { landmark, paintHooks, QUARTER_HOUSES, tileHooks } = parts.districtBuild;
   QUARTER_HOUSES[HOUSE] = { hide: true };
-  QUARTER_HOUSES[WESTCENTER] = { wall: 0x8ea6b6, roof: 0x6c767c };
+  QUARTER_HOUSES[WESTCENTER] = { wall: 0x8ea6b6, roof: 0x5d584e };
   QUARTER_HOUSES[FURNITURE_HALL] = { wall: 0x1a56a8, roof: 0x8a8f5c };
+  for (const [id, { wall, roof }] of Object.entries(content.stadium.halls))
+    QUARTER_HOUSES[id] = { wall: hexNumber(wall), roof: hexNumber(roof) };
   const stadium = new Stadium(
     {
       grid: () => parts.districts.districts,
@@ -56,6 +66,10 @@ export function setup(): void {
     if (phase && STADIUM_TILES.includes(tile.key)) paintTerraceGround(tile, context);
   });
   setupStreets();
+  for (const key of Object.keys(METAL_ROOFS))
+    landmark(key, (tile, group) => {
+      stadium.drawMetalRoofs(parts.placeTools.placeTools(), tile, group);
+    });
   for (const key of STADIUM_TILES)
     landmark(key, (tile, group, batch) => {
       stadium.draw(parts.placeTools.placeTools(), batch, tile, group);

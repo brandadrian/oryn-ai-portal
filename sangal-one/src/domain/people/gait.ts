@@ -74,9 +74,9 @@ export function raiseArms(pose: Pose): Pose {
   return pose;
 }
 
-/** The right hand holds a glass in front of the body. */
-export function holdGlass(pose: Pose): Pose {
-  Object.assign(pose.right, { shoulder: -0.3, elbow: -1.1 });
+/** The right hand holds a glass in front of the body, above the table for somebody who sits. */
+export function holdGlass(pose: Pose, sits = false): Pose {
+  Object.assign(pose.right, sits ? { shoulder: -0.7, elbow: -1.2 } : { shoulder: -0.3, elbow: -1.1 });
   return pose;
 }
 

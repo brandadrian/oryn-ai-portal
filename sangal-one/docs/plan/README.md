@@ -23,6 +23,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-017](plan-017-displays.md) | Departure boards, one style for the screen, posters | In progress |
 | [plan-022](plan-022-lively-places.md) | People off the streets, lively places | In progress |
 | [plan-018](plan-018-continue-after-reload.md) | Go on at the last place after a reload | Built, browser tests open |
+| [plan-026](plan-026-beer-gardens.md) | Restaurants with guests outside | Sample built, Adrian looks at it |
 
 **Order of work** (Adrian, 2 January 2027): plan-005, then the training at Espenmoos ([FR-070](../software-requirements-specification.md#proposed-fr-070), [FR-082](../software-requirements-specification.md#proposed-fr-082)), the phone at the bottom right and the faster first load ([FR-095](../software-requirements-specification.md#proposed-fr-095)), then light and people with the Marktplatz as the sample, buses and trains, and after that the HSG.
 

@@ -19,10 +19,12 @@ import muehlegg from '../../content/2027/muehlegg.json';
 import landmarks from '../../content/2027/landmarks.json';
 import espenmoos from '../../content/2027/espenmoos.json';
 import football from '../../content/2027/football.json';
+import beerGardens from '../../content/2027/beer-gardens.json';
 import grabenhalle from '../../content/2027/grabenhalle.json';
 import loading from '../../content/2027/loading.json';
 import lounge from '../../content/2027/lounge.json';
 import bridges from '../../content/2027/bridges.json';
+import type { BeerGardensContent } from '../../content/schemas/beer-gardens';
 import type { StreetThingsContent } from '../../content/schemas/street-things';
 import oldTownFurniture from '../../content/2027/old-town-furniture.json';
 import streetThings from '../../content/2027/street-things.json';
@@ -61,6 +63,7 @@ export const year: CityYear = {
   dataFolder: 'data/2027/',
   // The build checks every file against its schema, which is stricter than the types of the JSON import
   content: {
+    beerGardens: beerGardens as BeerGardensContent,
     campusPeople,
     controls,
     credits,

@@ -52,6 +52,23 @@ export function spawnPasser(
   return passer;
 }
 
+/** Standing people need a path to have a direction of view */
+const NO_STEP_M = 0.001;
+
+/** Somebody who stays at one spot of a busy place, hidden until the first look at the distance. */
+export function spawnStill(
+  shapes: PasserShapes,
+  scene: Scene,
+  people: CityPasser[],
+  { x, z, angle }: { x: number; z: number; angle: number },
+  random: Random,
+): CityPasser {
+  const path = { x, z, u: x + Math.sin(angle) * NO_STEP_M, v: z + Math.cos(angle) * NO_STEP_M };
+  const person = spawnPasser(shapes, scene, people, path, random);
+  person.group.visible = false;
+  return Object.assign(person, { offset: 0, speed: 0, isPlaced: true });
+}
+
 /** Puts people into the scene who stand in one place, such as visitors before a hall. */
 export function spawnStanding(
   shapes: PasserShapes,

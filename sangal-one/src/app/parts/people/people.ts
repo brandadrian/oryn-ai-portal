@@ -3,6 +3,7 @@ import { Group, type BufferGeometry, type Material, type Object3D } from 'three'
 import { parts } from '../parts';
 import { gameModels } from '../core/game-models';
 import { NearFigures } from '../../people/near-figures';
+import { BeerGardens } from '../../people/beer-gardens';
 import { PlaceCrowds, type Place } from '../../people/place-crowds';
 import { carriageways, isOnStreet, type Carriageway } from '../../../domain/people/street-rule';
 import { spawnGroups, spawnPasser, spawnStanding, type CityPasser } from '../../people/passers';
@@ -10,6 +11,8 @@ import type { Hero } from '../../people/player-wardrobe';
 import { addBlobShadow } from '../../../world/people/passer';
 import { createPasserShapes, paintSoftShadow, type PasserShapes } from '../../../world/people/passer-shapes';
 import { CrowdBatch } from '../../../world/people/crowd-batch';
+import { colorNumber } from '../../../world/building-kit/wall-frame';
+import { createBeerGarden } from '../../../world/city/furniture/beer-garden';
 import { content, data } from '../core/loaded-data';
 import { game } from '../core/state';
 import { standingSpots } from '../../../domain/people/standing-groups';
@@ -57,9 +60,12 @@ function createNearFigures(): NearFigures | null {
 /** Room a person needs to a house, a tree or a stand, in metres */
 const ROOM_M = 0.8;
 let places: PlaceCrowds;
+let gardens: BeerGardens;
 
 export function fillPlaces(): void {
-  if (!parts.start.starting) places.update();
+  if (parts.start.starting) return;
+  places.update();
+  gardens.update();
 }
 
 function freeAround(streets: readonly Carriageway[], { x, z, radius }: Place) {
@@ -89,6 +95,18 @@ function createPlaces(scene: Parameters<typeof spawnGroups>[1]): PlaceCrowds {
   });
 }
 
+function createGardens(scene: Parameters<typeof spawnGroups>[1]): BeerGardens {
+  const { gardens: list } = content.beerGardens;
+  const { shapes: bodies } = parts.placeTools.placeTools();
+  const settings = { gardens: list, level: parts.levels.DETAIL.name.toLowerCase() };
+  return new BeerGardens(scene, shapes, people, settings, {
+    player: () => game,
+    groundAt: (x, z) => game.ground(x, z),
+    draw: (tables, { umbrella }) =>
+      createBeerGarden(bodies, parts.street.umbrella, tables, colorNumber(umbrella)),
+  });
+}
+
 export function batchCrowd(): void {
   crowd.batch(people, hero);
 }
@@ -103,6 +121,7 @@ export function setup(): void {
   crowd = new CrowdBatch(scene, [portraitMat], blob);
   nearFigures = createNearFigures();
   places = createPlaces(scene);
+  gardens = createGardens(scene);
 
   const { passerGroups, slowPasser } = content.people;
   spawnGroups(shapes, scene, people, passerGroups, random);

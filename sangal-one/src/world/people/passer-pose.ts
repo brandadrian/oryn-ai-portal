@@ -37,7 +37,7 @@ export function sitLimbs(limbs: readonly PasserLimbs[]): void {
   }
 }
 
-/** The right forearm comes forward to hold a glass. */
-export function holdUp(limbs: readonly PasserLimbs[]): void {
-  for (const { arm, s } of limbs) if (s > 0) arm.rotation.x = -0.6;
+/** The right forearm comes forward to hold a glass, above the table for somebody who sits. */
+export function holdUp(limbs: readonly PasserLimbs[], sits = false): void {
+  for (const { arm, s } of limbs) if (s > 0) arm.rotation.x = sits ? -1.25 : -0.6;
 }

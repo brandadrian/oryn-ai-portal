@@ -128,6 +128,11 @@
       "files": ["murmur-foyer", "murmur-group"],
       "gain": 0.3
     },
+    "gardenLaughter": {
+      "files": ["laughter"],
+      "gain": 0.05,
+      "range": 28
+    },
     "splash": {
       "files": ["splash-water", "splash-jump", "swim"],
       "gain": 0.14,

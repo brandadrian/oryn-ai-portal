@@ -12,13 +12,11 @@ import {
 import { createRandom } from '../../shared/random';
 import { createBench, createGlass } from '../../world/people/bench';
 import type { PasserShapes } from '../../world/people/passer-shapes';
-import { spawnPasser, type CityPasser } from './passers';
+import { spawnPasser, spawnStill, type CityPasser } from './passers';
 
 /** A place is filled and its benches are shown up to this distance */
 const FILL_M = 120;
 const FIRST_SEED = 4100;
-/** Standing people need a path to have a direction of view */
-const NO_STEP_M = 0.001;
 
 export type Place = BusyPlace & { pc: number; phone: number; glass?: boolean };
 
@@ -84,9 +82,8 @@ export class PlaceCrowds {
     return person;
   }
 
-  #stand({ x, z, angle }: Seated, random: () => number): CityPasser {
-    const path = { x, z, u: x + Math.sin(angle) * NO_STEP_M, v: z + Math.cos(angle) * NO_STEP_M };
-    return Object.assign(this.#add(path, random), { offset: 0, speed: 0 });
+  #stand(spot: Seated, random: () => number): CityPasser {
+    return spawnStill(this.shapes, this.scene, this.people, spot, random);
   }
 
   #bench({ x, z, angle }: Seated): ReturnType<typeof createBench> {

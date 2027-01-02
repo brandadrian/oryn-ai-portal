@@ -1305,7 +1305,7 @@ Why: Adrian asked on 2 January 2027 that the last position is kept in the browse
 
 ### <a id="proposed-fr-128"></a>FR-128 Restaurants with guests outside
 
-Status: **Proposed**, waits for Adrian.
+Status: **Confirmed** by Adrian on 2 January 2027. Sample Wirtschaft zur alten Post built, see [plan-026](plan/plan-026-beer-gardens.md). Adrian has not seen it yet.
 
 Why: Adrian asked on 2 January 2027 for the gardens of Gasthof Schwanen, Splügen and Wirtschaft zur alten Post, with sunshades, guests and the sound of a restaurant (clinking, talking, laughing), and for the restaurants at US-Mex and Blumenbergplatz. His measure: «einfach dezent belebter». Only 2027 ([NFR-013](#nfr-013)).
 

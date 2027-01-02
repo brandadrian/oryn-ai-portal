@@ -19,9 +19,13 @@ import {
 import { drawStreetThings } from '../../../world/city/furniture/street-things';
 import { addOldTownMeshes } from '../../../world/city/old-town-meshes';
 import { plantOldTownTrees } from '../../../world/city/trees';
+import { gardenTables } from '../../../domain/people/beer-garden';
 import { content, measured } from '../core/loaded-data';
 import { game } from '../core/state';
 import { parts } from '../parts';
+
+/** The chairs stay outside of it, otherwise their guests count as built over */
+const TABLE_ROOM_M = 0.5;
 
 /** Body of all umbrellas */
 export let umbrella: BufferGeometry;
@@ -48,6 +52,8 @@ export function setup(): void {
     isHouse: parts.terrain.footprint,
     large: furniture.fountains,
   });
+  for (const table of content.beerGardens.gardens.flatMap(gardenTables))
+    tools.addObstacle(table, TABLE_ROOM_M);
   parts.market.marketFurniture();
   const lines = content.buses.lines;
   const colorOf = (line: string) => lines.find(({ ref }) => ref === line)?.colour ?? '#c9ced4';

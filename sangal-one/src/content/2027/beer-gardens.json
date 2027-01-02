@@ -1,0 +1,20 @@
+{
+  "source": "FR-128. Places and numbers of tables are assumptions, the front of the house is from OpenStreetMap. No logo and no photo is used",
+  "gardens": [
+    {
+      "name": "Wirtschaft zur alten Post",
+      "at": [-27.9, 38.3],
+      "angle": 0.665,
+      "umbrella": "#efe6d0",
+      "taken": { "pc": 0.34, "phone": 0.17 },
+      "tables": [
+        [-3.1, 2.7],
+        [0, 2.7],
+        [3.1, 2.7],
+        [-3.1, 5.7],
+        [0, 5.7],
+        [3.1, 5.7]
+      ]
+    }
+  ]
+}

@@ -958,6 +958,39 @@ Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked o
 
 Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
 
+### <a id="proposed-fr-124"></a>FR-124 Cyclists passing by
+
+Status: **Confirmed** by Adrian on 2 January 2027.
+
+Why: Adrian wishes that a cyclist comes by now and then. Only 2027. This is other traffic: the bicycle the player rides is not part of it, and Beat Breu ([FR-069](#fr-069)) stays as before.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Cyclists ride on streets and cycle lanes, on the right, in the direction of traffic. They do not ride through people, vehicles or houses. | Browser test, picture |
+| 2 | Now and then one comes by: on average about one a minute is seen in a busy street. | Play |
+| 3 | Riders and bicycles differ: several people, clothes, helmets and bicycle types. Legs and wheels move with the speed. | Picture side by side, play |
+| 4 | Somebody standing in the way is passed or waited for. The cyclist rings the bell once. | Browser test |
+| 5 | Cars and buses treat a cyclist like other traffic and do not drive through them. | Browser test |
+| 6 | At most 4 at a time on a PC and 2 on a phone. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
+
+### <a id="proposed-fr-122"></a>FR-122 Cars as in reality
+
+Status: **Confirmed** by Adrian on 2 January 2027.
+
+Why: Adrian wants buses and cars to look more real, with windows. Buses are [FR-087](#proposed-fr-087). Cars are still simple shapes with painted windows. Only 2027. Extends [FR-035](#fr-035).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Driving and parked cars use several shapes: small car, hatchback, saloon, estate, SUV and van. They carry no brand sign and copy no particular model. | Picture of all shapes side by side |
+| 2 | Bodies are rounded, with see-through tinted windows, and seats and a steering wheel behind them. A driving car has a driver. | Picture from outside |
+| 3 | Wheels have tyre, rim and wheel arch and turn while driving. | Browser test, picture |
+| 4 | Head lights, tail lights, indicators, mirrors and number plate are there. | Picture from front and back |
+| 5 | The colours stay the mix seen on local roads ([FR-035](#fr-035)). The own car keeps its colour and plate. | Picture |
+| 6 | Near the player a car is shown in full, far away and on a phone in a simpler form. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
+| 7 | One sample car comes first. The other shapes follow after Adrian has confirmed the look. | Adrian looks at the sample |
+| 8 | Shapes and pictures are made by our own scripts, no foreign model or picture. | Review of the source list |
+| 9 | Delivery vans, panel vans and small lorries look as real as the cars, without brand signs. Added on Adrian's wish on 2 January 2027; they follow the car sample. The Schützengarten lorry is a later topic of its own. | Picture of each |
+
 ### <a id="proposed-fr-108"></a>FR-108 Murmur, Drei Weieren and organ
 
 Status: **Confirmed** by Adrian on 2 January 2027. Built, tests in [plan-011](plan/plan-011-ambient-sounds.md).

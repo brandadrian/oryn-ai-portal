@@ -1,4 +1,5 @@
-import type { Facade } from './facade';
+import { PlaceWall } from '../place-kit/place-wall';
+import { Facade } from './facade';
 import { facadesOf, type Site } from './site';
 import { drawClassicWindow, drawNiche } from './windows';
 
@@ -131,7 +132,38 @@ function drawWall(measured: Facade, site: Site): void {
   }
 }
 
+/** Middle of the park side: the survey left it open. Above it stands a gable of glass. */
+const PARK_SIDE = new PlaceWall({
+  from: { x: 344.1, z: -353.6 },
+  to: { x: 361.1, z: -367.3 },
+  base: -6.8,
+  eave: 5.5,
+});
+const GLASS_GABLE_M = 1.9;
+
+function drawParkSide(site: Site): void {
+  const facade = new Facade(PARK_SIDE, site);
+  drawWall(facade, site);
+  const { length, eave, base } = facade;
+  const foot = eave - base;
+  site.faces.triangle(
+    site.materials.glass,
+    0xffffff,
+    [
+      facade.at(-length / 2, foot, 0.1),
+      facade.at(length / 2, foot, 0.1),
+      facade.at(0, foot + GLASS_GABLE_M, 0.1),
+    ],
+    [
+      [0, 0],
+      [8, 0],
+      [4, 1],
+    ],
+  );
+}
+
 /** Art museum of 1877: neo-renaissance with rusticated base, pilasters, statues and pediment */
 export function drawArtMuseum(site: Site): void {
   for (const facade of facadesOf(site, '125066644')) drawWall(facade, site);
+  drawParkSide(site);
 }

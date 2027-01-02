@@ -7,6 +7,9 @@ import { ORDER_OUT_M, SHAFT, type MuseumColors } from './museum-look';
 const WINDOW = { width: 1.3, lower: 2.6, upper: 2.3 } as const;
 const PEDIMENT_TILT = 0.5;
 const GUTTER_OUT_M = 1.2;
+/** The east side is lower than the entrance front */
+const SIDE_BEAM_M = 0.9;
+const SIDE_LOWER_M = 0.9;
 const SIDES = [-1, 1] as const;
 
 /** Window with a stone surround, a sill on small brackets and a pediment or a flat cornice */
@@ -142,4 +145,43 @@ export function drawMuseumFront(
   drawBays(facade, museum, colors);
   for (const side of SIDES) drawWing(facade, side, museum, colors);
   drawEaves(facade, museum, colors);
+}
+
+/** East side: the same columns on a tall base of stone, with windows between them and plain fields beside */
+export function drawColumnedSide(
+  facade: Facade,
+  site: Site,
+  museum: CultureMuseumContent,
+  colors: MuseumColors,
+): void {
+  const { base, eave, length } = facade;
+  const { columns, axisM, heights } = museum;
+  const beam = eave - SIDE_BEAM_M;
+  const side: CultureMuseumContent = { ...museum, heights: { ...heights, beam } };
+  const half = ((columns.count - 1) * columns.stepM) / 2;
+  const { rustication, plaster } = site.materials;
+  const stone = { material: rustication, color: colors.base, out: 0.12, across: 2.6, up: 1.3 };
+  facade.skin([base, heights.floor], stone);
+  facade.skin([heights.floor, eave], { material: plaster, color: colors.plaster });
+  const width = half * 2 + columns.widthM * 2;
+  facade.put(
+    'part',
+    [0, (base + heights.floor) / 2, ORDER_OUT_M + 0.2],
+    [width, heights.floor - base, ORDER_OUT_M + 0.2],
+    colors.base,
+  );
+  for (let i = 0; i < columns.count; i++) drawColumn(facade, i * columns.stepM - half, side, colors.stone);
+  facade.put(
+    'part',
+    [0, beam + SIDE_BEAM_M / 2, ORDER_OUT_M + 0.1],
+    [width, SIDE_BEAM_M, ORDER_OUT_M],
+    colors.stone,
+  );
+  drawEaves(facade, side, colors);
+  const windows = (middle: number): void => {
+    drawStoneWindow(facade, [middle, heights.lowerWindow], WINDOW.lower, colors, false);
+    drawStoneWindow(facade, [middle, heights.upperWindow - SIDE_LOWER_M], WINDOW.upper, colors, false);
+  };
+  for (let bay = 0.5; bay < columns.count - 1; bay++) windows(bay * columns.stepM - half);
+  for (let out = half + axisM; out < length / 2 - 1; out += axisM) for (const at of SIDES) windows(at * out);
 }

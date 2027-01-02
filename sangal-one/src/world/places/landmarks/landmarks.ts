@@ -6,8 +6,9 @@ import { setHouseLooks } from '../place-kit/house-looks';
 import { tileKeyAt } from '../place-kit/place-surface';
 import { drawArtMuseum } from './art-museum';
 import { arenaObstacles, drawArena } from './arena';
+import { drawAviary } from './aviary';
 import { drawBenches } from './benches';
-import { drawCultureMuseum } from './culture-museum/culture-museum';
+import { addShaft, drawCultureMuseum } from './culture-museum/culture-museum';
 import { terraceObstacles } from './culture-museum/terrace-floor';
 import { drawExhibitionHall } from './exhibition-hall';
 import { paintGrounds, plantYoungTrees } from './grounds';
@@ -19,6 +20,7 @@ import { drawLibraryAndSquare } from './library';
 import { createLandmarkMaterials, type LandmarkMaterials } from './materials';
 import { addObstacles } from './obstacles';
 import { drawHall } from './olma';
+import { drawFurniture, footbridgeStages, furniturePerTile } from './props';
 import { drawRoofFields } from './roof-fields';
 import type { Site } from './site';
 import { drawTheatre } from './theatre';
@@ -53,7 +55,7 @@ function addUniversity(onTile: OnTile, content: LandmarksContent): void {
   onTile({ x: -47, z: -928 }, drawInstitute);
 }
 
-function addOlma(onTile: OnTile, { halls, exhibitionHall, roofs, arena }: LandmarksContent): void {
+function addOlma(onTile: OnTile, { halls, exhibitionHall, arena }: LandmarksContent): void {
   for (const { at, halls: near } of halls)
     onTile(at, (site) => {
       for (const one of near) drawHall(site, one);
@@ -61,13 +63,20 @@ function addOlma(onTile: OnTile, { halls, exhibitionHall, roofs, arena }: Landma
   onTile(exhibitionHall.at, (site) => {
     drawExhibitionHall(site, exhibitionHall);
   });
-  for (const roof of roofs)
-    onTile(roof.at, (site) => {
-      drawRoofFields(site, roof);
-    });
   onTile(arena.at, (site) => {
     drawArena(site, arena);
   });
+}
+
+function addPark(onTile: OnTile, content: LandmarksContent): void {
+  onTile(content.aviary.at, (site) => {
+    drawAviary(site, content.aviary);
+  });
+  for (const furniture of furniturePerTile(content).values())
+    onTile(furniture.at, (site) => {
+      addShaft(site);
+      drawFurniture(site, furniture);
+    });
 }
 
 /** Landmarks in the west, north and east of the old town */
@@ -101,6 +110,12 @@ export function setUpLandmarks(
     onTile(block.at, (site) => {
       drawHospital(site, block);
     });
+  for (const roof of content.roofs)
+    onTile(roof.at, (site) => {
+      drawRoofFields(site, roof);
+    });
+  addPark(onTile, content);
+  addObstacles(districts, footbridgeStages(content.footbridges));
   addObstacles(districts, arenaObstacles(content.arena));
   addObstacles(districts, terraceObstacles(content.cultureMuseum));
   onTile({ x: 264, z: -278 }, drawTheatre);

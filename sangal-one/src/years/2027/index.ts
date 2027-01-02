@@ -33,6 +33,7 @@ import multergasse from '../../content/2027/multergasse.json';
 import mustard from '../../content/2027/mustard.json';
 import neumarkt from '../../content/2027/neumarkt.json';
 import blumenbergplatz from '../../content/2027/blumenbergplatz.json';
+import stationParks from '../../content/2027/station-parks.json';
 import station from '../../content/2027/station.json';
 import oldTownShops from '../../content/2027/old-town-shops.json';
 import oldTownLandmarks from '../../content/2027/old-town-landmarks.json';
@@ -93,6 +94,7 @@ export const year: CityYear = {
     neumarkt,
     blumenbergplatz,
     station,
+    stationParks,
     tibits,
     kantonalbank,
     bridges,

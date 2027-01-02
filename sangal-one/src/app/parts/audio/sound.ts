@@ -178,11 +178,14 @@ function ground(): Ground {
 
 const placesOf = (list: readonly { x: number; z: number }[]): Place[] => list.map(({ x, z }) => [x, z]);
 
+/** The measured ones and those of the parks at the station, which the survey of the old town does not reach */
+let fountains: readonly Place[] = [];
+
 const ambience: AmbienceWorld = {
   ground,
   isBusPassenger: () => Boolean(game.passenger && !game.passenger.rail),
   trains: () => parts.railway.passingTrains(),
-  fountains: () => measured.fountains,
+  fountains: () => fountains,
   sausageStands: () => placesOf(content.mustard.stands),
   people: () => parts.people.people.filter(({ group }) => group.visible).map(({ group }) => group.position),
   walkers: () =>
@@ -198,6 +201,7 @@ function update(): void {
 }
 
 export function setup(): void {
+  fountains = [...measured.fountains, ...content.stationParks.parks.map(({ fountain }) => fountain.at)];
   phone = !parts.menuHost.hasKeyboard();
   memory = new SoundMemory(localStorage);
   volume = memory.volumes(USUAL_VOLUMES);

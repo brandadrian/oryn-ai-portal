@@ -1,0 +1,47 @@
+{
+  "source": "Places and things of FR-129. Outline, paths and trees of the Bahnhofpärkli: OpenStreetMap. Gravel, high beds, seats, fountain and figure: brochure of the city on the station square, page 23. Where exactly they stand is chosen by eye and still has to be compared with a photo. The ice cream stand is invented.",
+  "stand": {
+    "name": "Glace am Brunne",
+    "question": "E Glace hole?",
+    "goods": [
+      { "key": "J", "text": "Vanille", "kind": "glace", "color": "#f3e2a8" },
+      { "key": "K", "text": "Erdbeer", "kind": "glace", "color": "#e8737f" },
+      { "key": "L", "text": "Pistache", "kind": "glace", "color": "#a9c47f" }
+    ],
+    "sellerLine": "Do isch dini Glace. Hock doch echli ane!",
+    "colors": {
+      "body": "#e9efe6",
+      "stripe": "#c8505a",
+      "cloth": "#f7f2e6",
+      "counter": "#a97c50",
+      "sign": "#2f6f66",
+      "letters": "#fff8e8"
+    }
+  },
+  "parks": [
+    {
+      "name": "Bahnhofpärkli",
+      "tile": "-1,2",
+      "gravel": [
+        [-409.7, -10.2],
+        [-424.2, 32.4],
+        [-394.1, 16.5]
+      ],
+      "fountain": {
+        "at": [-404.8, 10.6],
+        "turn": 20,
+        "length": 2.3,
+        "width": 1.15,
+        "height": 0.72,
+        "stone": "#a8a59b"
+      },
+      "statue": { "at": [-409.2, -3.6], "turn": 20, "height": 1.9, "bronze": "#5b5a45" },
+      "beds": [
+        { "from": [-403.5, 2.3], "to": [-400.1, 8.3], "width": 1.3 },
+        { "from": [-407.4, 21.0], "to": [-413.2, 24.1], "width": 1.3 },
+        { "from": [-415.9, 14.2], "to": [-417.2, 18.2], "width": 1.2 }
+      ],
+      "stand": { "at": [-414.2, 10.6], "turn": 90 }
+    }
+  ]
+}

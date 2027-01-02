@@ -30,6 +30,7 @@ import * as water from './city/water';
 import * as south from './city/places/south';
 import * as muehlegg from './city/places/muehlegg';
 import * as station from './city/places/station';
+import * as stationParks from './city/places/station-parks';
 import * as tibits from './city/places/tibits';
 import * as kantonalbank from './city/places/kantonalbank';
 import * as centre from './city/places/centre';
@@ -122,6 +123,7 @@ const IN_ORDER = {
   south,
   muehlegg,
   station,
+  stationParks,
   tibits,
   kantonalbank,
   centre,

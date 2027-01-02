@@ -30,6 +30,7 @@ import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
 import type { BlumenbergplatzContent } from '../content/schemas/blumenbergplatz';
+import type { StationParksContent } from '../content/schemas/station-parks';
 import type { StationContent } from '../content/schemas/station';
 import type { StreetHousesContent } from '../content/schemas/houses';
 import type { OldTownShopsContent } from '../content/schemas/old-town-shops';
@@ -99,6 +100,7 @@ export interface YearContent {
   neumarkt?: NeumarktContent;
   blumenbergplatz?: BlumenbergplatzContent;
   station?: StationContent;
+  stationParks?: StationParksContent;
   /** Former bank at the station square */
   tibits?: TibitsContent;
   kantonalbank?: KantonalbankContent;

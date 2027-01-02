@@ -1,0 +1,50 @@
+// Small parks at the station with fountain, high beds and ice cream stand (FR-129). Benches and people: people.json
+import { z } from 'zod';
+import { color, keyLetter, pair, text } from './basics';
+
+const metres = z.number().positive('must be a length in metres above 0');
+/** Direction of the front in degrees: 0 looks south, 90 east */
+const turn = z.number();
+
+const stand = z.strictObject({
+  name: text,
+  question: text,
+  goods: z
+    .array(z.strictObject({ key: keyLetter, text, kind: z.enum(['coffee', 'glace', 'croissant']), color }))
+    .min(1),
+  sellerLine: text,
+  colors: z.strictObject({
+    body: color,
+    stripe: color,
+    cloth: color,
+    counter: color,
+    sign: color,
+    letters: color,
+  }),
+});
+
+const park = z.strictObject({
+  name: text,
+  /** Tile of the districts on which everything of the park stands */
+  tile: text,
+  /** Outline of the gravel, without it the ground stays as measured */
+  gravel: z.array(pair).min(3).optional(),
+  /** Block of stone with a basin and a spout */
+  fountain: z.strictObject({
+    at: pair,
+    turn,
+    length: metres,
+    width: metres,
+    height: metres,
+    stone: color,
+  }),
+  /** Striding figure with raised arms */
+  statue: z.strictObject({ at: pair, turn, height: metres, bronze: color }).optional(),
+  /** High flower beds: middle line and width */
+  beds: z.array(z.strictObject({ from: pair, to: pair, width: metres })),
+  stand: z.strictObject({ at: pair, turn }),
+});
+
+export const stationParks = z.strictObject({ source: text, stand, parks: z.array(park).min(1) });
+export type StationParksContent = z.infer<typeof stationParks>;
+export type ParkContent = StationParksContent['parks'][number];

@@ -10,7 +10,12 @@ export interface BusyPlace {
   sitting: number;
   /** Circles that stay empty, such as the way to a door */
   clear?: readonly { x: number; z: number; radius: number }[] | undefined;
+  /** Benches with a fixed place; without them they are put up where there is room */
+  benches?: readonly Bench[] | undefined;
 }
+
+/** Direction of view in degrees: 0 looks to +z, 90 to +x */
+export type Bench = readonly [x: number, z: number, degrees: number];
 
 export interface Seated {
   x: number;
@@ -79,18 +84,19 @@ export function planCrowd(
     return null;
   };
 
-  while (plan.sitting.length < count.sitting) {
+  if (place.benches) {
+    plan.benches.push(...place.benches.map(fixedBench));
+    taken.push(...plan.benches);
+    plan.sitting.push(...seatsInTurn(plan.benches).slice(0, count.sitting));
+  }
+  while (!place.benches && plan.sitting.length < count.sitting) {
     const bench = find(() => benchAt(spot(), random() * 2 * Math.PI, isOpen, isFree));
     if (!bench) break;
     taken.push(bench);
     plan.benches.push(bench);
     for (const side of [-1, 1]) {
       if (plan.sitting.length >= count.sitting) break;
-      plan.sitting.push({
-        x: bench.x + Math.cos(bench.angle) * side * SEAT_M,
-        z: bench.z - Math.sin(bench.angle) * side * SEAT_M,
-        angle: bench.angle,
-      });
+      plan.sitting.push(seatOf(bench, side));
     }
   }
   while (plan.standing.length < count.standing) {
@@ -107,6 +113,20 @@ export function planCrowd(
     plan.walks.push(walk);
   }
   return plan;
+}
+
+const fixedBench = ([x, z, degrees]: Bench): Seated => ({ x, z, angle: (degrees * Math.PI) / 180 });
+
+const seatOf = ({ x, z, angle }: Seated, side: number): Seated => ({
+  x: x + Math.cos(angle) * side * SEAT_M,
+  z: z - Math.sin(angle) * side * SEAT_M,
+  angle,
+});
+
+/** One seat on every bench before the second ones. The last bench always stays empty. */
+function seatsInTurn(benches: readonly Seated[]): Seated[] {
+  const used = benches.slice(0, -1);
+  return [-1, 1].flatMap((side) => used.map((bench) => seatOf(bench, side)));
 }
 
 /** A bench with room for its two seats and the legs in front of them */

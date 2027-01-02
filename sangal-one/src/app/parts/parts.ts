@@ -33,6 +33,7 @@ export interface Parts {
   south: typeof import('./city/places/south');
   muehlegg: typeof import('./city/places/muehlegg');
   station: typeof import('./city/places/station');
+  stationParks: typeof import('./city/places/station-parks');
   tibits: typeof import('./city/places/tibits');
   kantonalbank: typeof import('./city/places/kantonalbank');
   centre: typeof import('./city/places/centre');

@@ -939,6 +939,36 @@ Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked o
 
 Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
 
+### <a id="proposed-fr-111"></a>FR-111 People off the streets, more people in the old town
+
+Status: **Proposed**, waits for Adrian's confirmation. Adrian asked on 2 January 2027 that people cross streets instead of walking on them, and for more people at Marktplatz, Bärenplatz, Multergasse and the lanes between. It adds to [FR-062](#fr-062).
+
+A street here is a carriageway on which vehicles drive.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | People walk and stand only on pavements, squares, paths and in pedestrian zones, never along a street. | Test of all walks against the street surfaces |
+| 2 | They cross a street on a short straight way, at a zebra crossing if one is within 30 m, and never stand still on it. | Same test, and watching a crossing |
+| 3 | Cars and buses stop while someone crosses. | Watch a crossing |
+| 4 | Exceptions: parade and fan march on closed streets, and the player's figure. | Start the parade, walk onto a street |
+| 5 | On a PC at high quality there are about twice as many people at these places as today (table below), as walkers, standing groups and seated people. | Count per place, Adrian looks |
+| 6 | Quality low shows fewer, about as many as today. | Compare both levels |
+| 7 | The numbers per place and quality level are content, not program code ([NFR-009](#nfr-009)). | Change one entry |
+| 8 | A PC keeps 60 frames per second at high quality, and the phone goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). If not, the numbers go down. | `tools/test.sh speed` and `memory`, measured on the PC |
+| 9 | 2027 only ([NFR-013](#nfr-013)). | Test of the years |
+
+Numbers of people within 35 m of a place, on a PC at high quality. Today's values are averages calculated from the walks; all of these people walk.
+
+| Place | Today | Proposed | Walking | Standing in groups | Seated |
+|---|---:|---:|---:|---:|---:|
+| Marktplatz | 11 | 26 | 14 | 8 | 4 |
+| Bärenplatz | 13 | 24 | 16 | 6 | 2 |
+| Multergasse | 5 | 18 | 12 | 4 | 2 |
+
+The lanes between these places get about twice as many walkers. The old town as a whole has 106 walkers today.
+
+Findings for point 1: according to the map data, about 15 of the 105 walkers in groups walk along a street today (Marktplatz and Marktgasse, Goliathgasse and Magnihalden, Augustinergasse). About 2 more only cross one. Bus lanes were not checked yet. Walkers outside the old town already keep off the roads.
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |

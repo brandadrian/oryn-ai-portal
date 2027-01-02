@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { text } from './basics';
+import { improvisedStation } from './radio';
 
 const hertz = z.number().positive();
 
@@ -19,13 +20,16 @@ export const sounds = z.strictObject({
   /** Folder of the files, relative to the page */
   folder: text,
   recordings: z.record(text, recording),
-  /** Music of a radio station: muffled behind a door, or from a loudspeaker in the open */
+  /**
+   * Music of a place: muffled behind a door or out of a hall, or from a loudspeaker in the open. `station`
+   * is the number of a radio station or an own band that only plays here.
+   */
   music: z.array(
     z.strictObject({
       name: text,
       place,
-      station: z.number().int().positive(),
-      from: z.enum(['door', 'loudspeaker']),
+      station: z.union([z.number().int().positive(), improvisedStation]),
+      from: z.enum(['door', 'hall', 'loudspeaker']),
     }),
   ),
   /** An organ that is heard through the walls of a church, clearest at the portal */

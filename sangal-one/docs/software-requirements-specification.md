@@ -1051,7 +1051,7 @@ Status: **Confirmed** by Adrian on 2 January 2027: draft A, two towers, in the d
 
 ### <a id="proposed-fr-115"></a>FR-115 Grabenhalle alive outside
 
-Status: **Confirmed** by Adrian on 2 January 2027. Sample built, not yet seen by Adrian. 2027 only ([NFR-013](#nfr-013)). It adds to [FR-043](#fr-043). Sources: [interiors.md](assets/sources/interiors.md#grabenhalle-unterer-graben-17).
+Status: **Confirmed** by Adrian on 2 January 2027. Sample confirmed by Adrian on 2 January 2027, who asked for rock music. Rock music and the full number of people are built. 2027 only ([NFR-013](#nfr-013)). It adds to [FR-043](#fr-043). Sources: [interiors.md](assets/sources/interiors.md#grabenhalle-unterer-graben-17).
 
 Why: Adrian, 2 January 2027: something is always going on at the Grabenhalle. Everything outside is finished first; going inside comes later ([FR-118](#proposed-fr-118)).
 
@@ -1063,6 +1063,7 @@ Why: Adrian, 2 January 2027: something is always going on at the Grabenhalle. Ev
 | 4 | Muffled music, made in the game, is heard near the hall and gets clearer at the door (FR-096 point 6, [pull request 65](https://github.com/brandadrian/oryn-ai-portal/pull/65)). It follows the volume settings. No real song or band. | Walk to the door |
 | 5 | A PC keeps 60 frames per second, the phone goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` |
 | 6 | The existing texts of the place stay. | Review |
+| 7 | The music is rock of an invented band, made in the game: drums, bass and distorted guitar, no known song. From far away it is quiet and muffled, near the entrance louder and clear. | Adrian listens, unit test |
 
 Sample first: the entrance front with ten people. The rest after Adrian has confirmed the look.
 

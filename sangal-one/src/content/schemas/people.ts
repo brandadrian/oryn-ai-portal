@@ -36,6 +36,8 @@ export const people = z.object({
       sitting: z.number().min(0).max(1),
       /** The standing people hold a glass, as in front of a bar */
       glass: z.boolean().optional(),
+      /** Circles that stay empty, such as the way to a door */
+      clear: z.array(place.extend({ radius: z.number().positive() })).optional(),
     }),
   ),
   /** The one slow walker near the abbey square. */

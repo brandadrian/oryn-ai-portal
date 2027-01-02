@@ -9,7 +9,7 @@ Numbers per place are in `src/content/2027/people.json` under `places` (`pc`, `p
 | FR-111 1 to 4 | Street rule with test, fixed walks moved off the streets and bus lanes (one walk in the Goliathgasse removed) | Built |
 | FR-111 5 to 9, 10, 11, 14 | Places as content (numbers PC and phone): walkers, groups, benches. Marktplatz, Bärenplatz, Multergasse first, then station and Bohl, then the rest | Built |
 | FR-111 15 | Groups in front of bars with clear glasses, beer and spritz | Built |
-| FR-089 | Heads seen from close: hair lies on the head, knitted collar and cuffs, friendlier faces | Built |
+| FR-089 | Heads seen from close: hair lies on the head, knitted collar and cuffs, friendlier faces; arms and legs hang closer, loose hem instead of a cut at the belt | Built |
 | FR-089 | Near people with a skeleton everywhere, 24 on high and 12 on medium | Built |
 | FR-111 12 | Guests on restaurant terraces and at entrances | Planned |
 | FR-111 11 | Bathers at the Drei Weieren, after the Mannenweiher sample (FR-110) is merged | Planned |

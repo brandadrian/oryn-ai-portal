@@ -2,7 +2,7 @@
 // Dateiformat und Ablauf: docs/districts.md. Die Altstadt selbst bleibt in measured.js
 import { travelTarget } from '../ui/citymap.js';
 import { game } from '../core/state.js';
-import { measured } from '../core/loaded-data.js';
+import { measured, dataFolder } from '../core/loaded-data.js';
 import { DETAIL } from '../core/quality/levels.js';
 import { S, cos, floor, hypot, sin, sky } from '../core/renderer.js';
 import { collisions } from './trees.js';
@@ -106,7 +106,7 @@ export function loadTile(key) {
   t.cx = t.x0 + s / 2;
   t.cz = t.z0 + s / 2;
   districts.tiles.set(key, t);
-  return (t.ready = fetch('data/2027/tiles/t' + i + '_' + j + '.tile')
+  return (t.ready = fetch(dataFolder + 'tiles/t' + i + '_' + j + '.tile')
     .then((r) => {
       if (!r.ok) throw new Error(r.status);
       return r.arrayBuffer();

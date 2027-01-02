@@ -1,4 +1,5 @@
 // SANGAL ONE · Karte der ganzen Stadt: verschieben, zoomen, hinspringen; und der Sprung in ein noch nicht geladenes Quartier
+import { dataFolder } from '../core/loaded-data.js';
 import { game } from '../core/state.js';
 import { SMALL_SCREEN, VIEW, districtStep, districts, loadAround, tilesAround } from '../city/districts.js';
 import { session } from '../../app/browser-session';
@@ -24,7 +25,7 @@ export const MAP_MAX = 2.4;
 export function mapPic(n) {
   if (!mapPics[n]) {
     let i = new Image();
-    i.src = 'data/2027/tiles/' + n + '.webp';
+    i.src = dataFolder + 'tiles/' + n + '.webp';
     i.onload = () => (game.lastUI = -999);
     mapPics[n] = i;
     // Nur die zuletzt gebrauchten Blätter behalten, jedes braucht 4 MB

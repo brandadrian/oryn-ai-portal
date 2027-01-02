@@ -710,7 +710,7 @@ export function setup() {
     },
     311107313: { color: 0xd9d2c2, stone: 0xa39c8c, axis: 2.2, shops: ['Papagei'], signColor: '#3d4a41' }, // 4
     404569239: { color: 0xcfd5d3, stone: 0xb5b8b4, shutter: 0x8b8a7c, axis: 2.4, shop: false }, // corner of Marktgasse
-    // Multergasse, south side from east to west. The shop fronts are in data/content/multergasse.json, hence shop:false
+    // Multergasse, south side from east to west. The shop fronts are in data/content/2027/multergasse.json, hence shop:false
     404569178: {
       kind: 'city',
       color: 0xd6b88e,

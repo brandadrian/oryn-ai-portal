@@ -1,5 +1,5 @@
 // SANGAL ONE · Multergasse: paving, shop fronts, balconies, hanging name signs and things in front of the shops.
-// All shops, colours and positions: data/content/multergasse.json
+// All shops, colours and positions: data/content/2027/multergasse.json
 import * as T from 'three';
 import { game } from '../../core/state.js';
 import { content, measured } from '../../core/loaded-data.js';

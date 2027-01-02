@@ -1,4 +1,5 @@
 // SANGAL ONE · Infotexte: wer bei einem bekannten Ort ankommt, liest kurz, was er sieht
+import { dataFolder } from '../core/loaded-data.js';
 import { game } from '../core/state.js';
 import { hypot } from '../core/renderer.js';
 import { archive } from './guide.js';
@@ -21,7 +22,7 @@ export function setup() {
       next = 0,
       hide = 0,
       now = null;
-    fetch('data/2027/place-texts.json')
+    fetch(dataFolder + 'place-texts.json')
       .then((r) => (r.ok ? r.json() : []))
       .then((l) => (list = l))
       .catch(() => {});

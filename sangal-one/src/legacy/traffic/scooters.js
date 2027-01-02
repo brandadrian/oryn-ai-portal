@@ -1,6 +1,6 @@
 // SANGAL ONE · Rental scooters: model, parking places in the whole city, renting and riding while standing.
 // A scooter is a vehicle type like the others, so steering, obstacles, bridges and pedestrians come from vehicles.js.
-// All sizes, colours, positions and texts are in data/content/scooters.json.
+// All sizes, colours, positions and texts are in data/content/2027/scooters.json.
 import * as T from 'three';
 import { game } from '../core/state.js';
 import { content, data } from '../core/loaded-data.js';

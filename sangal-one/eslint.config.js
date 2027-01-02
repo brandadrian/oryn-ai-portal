@@ -38,6 +38,22 @@ export default tseslint.config(
       'no-useless-assignment': 'off',
     },
   },
+  {
+    // Which year is played is decided in one place only, docs/adr/0020-one-module-per-year.md
+    files: ['src/**/*.{js,ts}'],
+    ignores: ['src/years/**', 'src/app/choose-year.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          // Numbers are only forbidden where something is compared, 1910 can also be a coordinate
+          selector:
+            ':matches(BinaryExpression, SwitchCase) > Literal[raw=/^.?(1910|2027).?$/], Literal[value=/(^|\\D)(1910|2027)(\\D|$)/]',
+          message: 'The program does not ask for the year. Put it into src/years/, see ADR 0020.',
+        },
+      ],
+    },
+  },
   { files: ['**/*.cjs', 'tests/browser/*.mjs'], languageOptions: { globals: globals.node } },
   prettier,
 );

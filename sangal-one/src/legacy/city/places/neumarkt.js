@@ -1,5 +1,5 @@
 // SANGAL ONE · Neumarkt: shopping centre Neumarkt 1 to 5, Vadianplatz with the fountain and the bus stop Bleicheli.
-// Shops, signs, colours and positions: data/content/neumarkt.json. The walls come from the survey in the tile.
+// Shops, signs, colours and positions: data/content/2027/neumarkt.json. The walls come from the survey in the tile.
 import * as T from 'three';
 import { game } from '../../core/state.js';
 import { content } from '../../core/loaded-data.js';

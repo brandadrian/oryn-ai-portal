@@ -1,4 +1,5 @@
 // SANGAL ONE · Suche in den Hotspots: bekannte Orte zuerst, dann Läden, Lokale, Haltestellen und Strassen der ganzen Stadt
+import { dataFolder } from '../core/loaded-data.js';
 import { game } from '../core/state.js';
 import { archive, spotButton } from './guide.js';
 import { HOTSPOTS } from './hotspots.js';
@@ -59,7 +60,7 @@ export function setup() {
         })),
       loading = null;
     function fetchPlaces() {
-      loading ||= fetch('data/2027/search.json')
+      loading ||= fetch(dataFolder + 'search.json')
         .then((r) => (r.ok ? r.json() : []))
         .then((l) => {
           let [w, e, n, s] = districts.area;

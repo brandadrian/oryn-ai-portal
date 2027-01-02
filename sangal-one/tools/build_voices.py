@@ -21,7 +21,7 @@ IMAGE = 'sangal-voices'
 MODELS = {'thorsten': 'thorsten/medium', 'emotion': 'thorsten_emotional/medium', 'kerstin': 'kerstin/low', 'lj': 'en_US/ljspeech/medium'}
 MOOD = dict(amused=0, angry=1, disgusted=2, drunk=3, neutral=4, sleepy=5, surprised=6, whisper=7)
 
-# Figur, Kennung, angezeigter Text, gesprochener Text, Stimme[:Stimmung], Tonhöhe, Tempo
+# Figur, Kennung, angezeigter Text, gesprochener Text, Stimme[:Stimmung], Tonhöhe, Tempo[, Melodie aus voice_melody.py, der gesprochene Text ist dann mit | in Stücke geteilt]
 # Der gesprochene Text ist so geschrieben, dass die deutsche Stimme schweizerisch klingt; [[...]] sind Lautzeichen
 TABLE = [
  ('sales', 'sales_1', 'Ich bin mega busy, lass mal connecten!', 'Ich bin meega bisi! Lass mal konnekten!', 'emotion:amused', 1.06, 1.0),
@@ -48,7 +48,7 @@ TABLE = [
  ('jakob', 'jakob_2', 'Mini Uhr isch grösser als dini Wohnig!', '[[mˈiːni ˈuːɾ ɪʃ ɡrˈøːsɜ, als dˈiːni vˈoːnɪɡ!]]', 'thorsten', 0.88, 0.85),
  ('jakob', 'jakob_3', 'I ha drü Jacht. Eini nume für d Badtüecher!', '[[iː han drˈyː jˈaxtə! ˈaɪni nˈʊmə fyːɾ t bˈaːttyːəxɜ!]]', 'thorsten', 0.88, 0.85),
  ('jakob', 'jakob_4', 'De Koffer? Randvoll mit Erfolg!', 'De Koffer? Randvoll, mit Erfolg!', 'thorsten', 0.88, 0.9),
- ('pipo', 'pipo_hoi', 'Hoi mitänaaaand!', '[[hˈɔɪ! mɪtɛnaːˈaːaːˈaːant!]]', 'emotion:amused', 1.2, .5),
+ ('pipo', 'pipo_hoi', 'Hoi mitänaaaand!', '[[hhˈɔɪ mˈɪt]]|[[tɛnːˈaːːnt!]]', 'emotion:amused', 1.2, .7, 'greeting'),
  ('pipo', 'pipo_lueg', 'Lueg, d Rega!', '[[lˈuːəɡ! d rˈeːɡa!]]', 'emotion:surprised', 1.2, 0.82),
  ('pipo', 'pipo_rega', 'D Rega! D Rega!', '[[d rˈeːɡa! d rˈeːɡa!]]', 'emotion:amused', 1.2, 0.8),
  ('pipo', 'pipo_flug', 'Hüt fliegt si no!', '[[hˈyːt flˈiːkt siː nˈoː!]]', 'emotion:amused', 1.2, 0.78),
@@ -132,9 +132,9 @@ TABLE = [
 
 
 def write_index():
-    """data/content/voices.json: displayed line -> file, so that figures find their voice by the line itself."""
+    """data/content/2027/voices.json: displayed line -> file, so that figures find their voice by the line itself."""
     index = {shown: key for figure, key, shown, *_ in TABLE if figure != 'saba'}
-    (HERE.parent / 'src/content/voices.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
+    (HERE.parent / 'src/content/2027/voices.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
 
 
 def container(args):
@@ -173,7 +173,7 @@ def build(only, takes=6):
     from piper import PiperVoice, SynthesisConfig
     voices, hear, plain = {}, whisper(), lambda t: re.sub(r'[^a-zäöü ]', '', t.lower())
     raw, tmp = CACHE / 'raw.wav', CACHE / 'take.mp3'
-    for figure, key, shown, spoken, voice, pitch, speed in TABLE:
+    for figure, key, shown, spoken, voice, pitch, speed, *melody in TABLE:
         if only and key not in only: continue
         name, _, mood = voice.partition(':'); v = voices.get(name)
         if v is None: v = voices[name] = PiperVoice.load(str(model(name)))
@@ -181,9 +181,18 @@ def build(only, takes=6):
         # asetrate verändert Höhe und Tempo zugleich, darum spricht Piper um den gleichen Faktor langsamer oder schneller
         config = SynthesisConfig(length_scale=pitch / speed, noise_scale=.5, noise_w_scale=.4, speaker_id=MOOD[mood] if mood else None)
         trim = 'silenceremove=start_periods=1:start_threshold=-45dB'
-        chain = f'asetrate={int(rate * pitch)},aresample=24000,{trim},areverse,{trim},areverse,highpass=f=70,loudnorm=I=-17:TP=-1.5:LRA=7,aresample=24000,apad=pad_dur=0.06'
-        for _ in range(1 if figure == 'saba' else takes):
-            with wave.open(str(raw), 'wb') as w: v.synthesize_wav(spoken, w, syn_config=config)
+        raised = f'asetrate={int(rate * pitch)},aresample=24000,'
+        # Ein gesungener Ruf ist heller als gesprochene Sprache
+        chain = f'{"equalizer=f=2600:t=q:w=0.7:g=9," if melody else raised}{trim},areverse,{trim},areverse,highpass=f=70,loudnorm=I=-17:TP=-1.5:LRA=7,aresample=24000,apad=pad_dur=0.06'
+        for _ in range(1 if figure == 'saba' else takes * 3 if melody else takes):
+            for part, text in enumerate(spoken.split('|')):
+                with wave.open(str(raw), 'wb') as w: v.synthesize_wav(text, w, syn_config=config)
+                if melody: subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', raised.rstrip(','), str(CACHE / f'part{part}.wav')])
+            if melody:
+                from voice_melody import sing
+                parts = [CACHE / f'part{i}.wav' for i in range(len(spoken.split('|')))]
+                sing(parts, raw, melody[0])
+                for p in parts: p.unlink()
             subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', chain, '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '40k', '-write_xing', '0', '-map_metadata', '-1', str(tmp)])
             score = SequenceMatcher(None, plain(shown), plain(hear(tmp, figure))).ratio()
             if score > best: best = score; shutil.copyfile(tmp, OUT / f'{key}.mp3')

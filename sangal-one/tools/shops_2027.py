@@ -15,7 +15,7 @@ def game(lon, lat):
     n = 1200147.07 + 308807.95 * a + 3745.25 * b * b + 76.63 * a * a - 194.56 * b * b * a + 119.79 * a ** 3
     e, n = e - C[0], n - C[1]
     return e * M[0][0] + n * M[0][1] + M[0][2], e * M[1][0] + n * M[1][1] + M[1][2]
-polys = {str(b[0]): b[1] for b in json.load(open('public/data/city.json'))['buildings_roads'] if b[2]}
+polys = {str(b[0]): b[1] for b in json.load(open('public/data/2027/old-town.json'))['buildings_roads'] if b[2]}
 def distance(x, z, p):
     inside, best = False, 99
     for (a, b), (u, v) in zip(p, p[1:] + p[:1]):

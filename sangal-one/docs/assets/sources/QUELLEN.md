@@ -23,7 +23,7 @@ The facades are built from geometry in `src/legacy/city/facades.js` and use no p
 ## Data and libraries
 | What | Source | Licence |
 |---|---|---|
-| `public/data/city.json` (buildings, streets, trees) | © OpenStreetMap contributors | ODbL |
+| `public/data/2027/old-town.json` (buildings, streets, trees) | © OpenStreetMap contributors | ODbL |
 | `public/data/2027/terrain.bin` (swissALTI3D) | © swisstopo | Free geodata, attribution mandatory |
 | `public/data/2027/buildings.bin`, `footprints.png` (swissBUILDINGS3D 3.0) | © swisstopo | Free geodata, attribution mandatory |
 | `public/data/2027/city.json`, trees (swissSURFACE3D) | © swisstopo | Free geodata, attribution mandatory |
@@ -34,7 +34,7 @@ The facades are built from geometry in `src/legacy/city/facades.js` and use no p
 | `public/data/2027/shop-kinds.json` (shop names and kinds) | © OpenStreetMap contributors, sorted for the game | ODbL |
 | `public/data/2027/place-texts.json` (facts about known places) | German Wikipedia, read on 1 January 2027, rewritten in our own words | Facts, no text taken over |
 | `node_modules/three` | three.js r160 | MIT |
-| `src/content/scooters.json` (zones and positions of Dott scooters) | [sharedmobility.ch](https://api.sharedmobility.ch), Federal Office of Energy, 2 January 2027 | Open data, source must be named |
+| `src/content/2027/scooters.json` (zones and positions of Dott scooters) | [sharedmobility.ch](https://api.sharedmobility.ch), Federal Office of Energy, 2 January 2027 | Open data, source must be named |
 | `src/legacy/traffic/railway-data.js` (track, stops) | © OpenStreetMap contributors | ODbL |
 | Bus lines, stops and termini | OpenStreetMap routes, January 2027, compared with the line timetables on vbsg.ch | ODbL |
 
@@ -49,6 +49,7 @@ Spoken lines in `public/assets/voices/` are generated with Piper by `tools/build
 | kerstin | [dataset-voice-kerstin](https://github.com/rhasspy/dataset-voice-kerstin) | CC0 |
 | ljspeech | [LJ Speech](https://keithito.com/LJ-Speech-Dataset/) | Public domain |
 | Models | [piper-voices](https://huggingface.co/rhasspy/piper-voices) | MIT |
+| Melody of calls | [pyworld](https://github.com/JeremyCCHsu/Python-Wrapper-for-World-Vocoder), runs only in `tools/build_voices.py` | MIT |
 
 Beat Breu, who can be called on the phone, is a friendly parody of the racing cyclist. His face is the plain one of all passers-by, his voice a neutral computer voice, his sentences are invented and only about cycling. One refers to a documented fact: on 20 July 1982 he won the stage of the Tour de France to Alpe d'Huez ([Swiss National Museum](https://blog.nationalmuseum.ch/en/2022/07/beat-breus-magnificent-victory-alpe-dhuez/)).
 

@@ -17,6 +17,18 @@ module.exports = {
       to: { path: '^src/', pathNot: `^src/(${allowed.join('|')})/` },
     })),
     {
+      name: 'years-do-not-know-each-other',
+      severity: 'error',
+      from: { path: '^src/(?:years|content)/([0-9]+)/' },
+      to: { path: '^src/(?:years|content)/[0-9]+/', pathNot: '^src/(?:years|content)/$1/' },
+    },
+    {
+      name: 'only-the-choice-loads-a-year',
+      severity: 'error',
+      from: { pathNot: '^src/(years/|app/choose-year)' },
+      to: { path: '^src/(years|content)/[0-9]+/' },
+    },
+    {
       name: 'three-only-in-world',
       severity: 'error',
       from: { path: '^src/(shared|content|domain|audio|ui)/' },

@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import phone from '../../src/content/phone.json' with { type: 'json' };
+import phone from '../../src/content/2027/phone.json' with { type: 'json' };
 import { test } from './game-page';
 
 const QUIET_PLACE = { x: -100, z: -140 };

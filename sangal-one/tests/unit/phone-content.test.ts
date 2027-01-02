@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import phone from '../../src/content/phone.json';
-import voices from '../../src/content/voices.json';
+import phone from '../../src/content/2027/phone.json';
+import voices from '../../src/content/2027/voices.json';
 
 const spokenLines = phone.contacts.flatMap(({ greeting, replies, alreadyHere, busy, visit }) => [
   greeting,

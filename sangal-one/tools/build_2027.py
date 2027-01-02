@@ -11,7 +11,7 @@ T = json.load(open('tools/lv95_to_game.json')); C = np.array(T['centre']); M = n
 def game(p): p = np.asarray(p, float); return (p[..., :2] - C) @ M[:, :2].T + M[:, 2]
 def lv95(q): return (np.asarray(q, float) - M[:, 2]) @ np.linalg.inv(M[:, :2]).T + C
 os.makedirs(OUT, exist_ok=True)
-city = json.load(open('public/data/city.json'))['buildings_roads']
+city = json.load(open('public/data/2027/old-town.json'))['buildings_roads']
 
 # ---------- terrain: 2 m grid of swissALTI3D, sampled on a 3 m grid in game coordinates
 E0, N0 = 2745000, 1253000; dem = np.full((1000, 1000), np.nan)

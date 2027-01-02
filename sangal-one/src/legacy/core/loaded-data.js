@@ -1,17 +1,11 @@
-// City data and content files, available after loadCity()
-import mustard from '../../content/mustard.json';
-import voices from '../../content/voices.json';
-import scooters from '../../content/scooters.json';
-import multergasse from '../../content/multergasse.json';
-import neumarkt from '../../content/neumarkt.json';
-import phone from '../../content/phone.json';
-
-export const content = { mustard, voices, scooters, multergasse, neumarkt, phone };
+// City data and content of the year that is played, available after loadCity(year)
+export let content;
+export let dataFolder;
 export let data;
 export let measured;
 
 async function load(path, kind) {
-  const response = await fetch('data/' + path);
+  const response = await fetch(dataFolder + path);
   if (!response.ok) throw new Error(`${response.status} ${path}`);
   return response[kind]();
 }
@@ -30,17 +24,18 @@ async function readFootprints(blob) {
   return { grid, w: image.width, h: image.height };
 }
 
-export async function loadCity() {
+export async function loadCity(year) {
+  ({ content, dataFolder } = year);
   const [oldTown, city, names, terrain, shapes, foot, index, far, kinds] = await Promise.all([
+    load('old-town.json', 'json'),
     load('city.json', 'json'),
-    load('2027/city.json', 'json'),
-    load('2027/houses.json', 'json'),
-    load('2027/terrain.bin', 'arrayBuffer'),
-    load('2027/buildings.bin', 'arrayBuffer'),
-    load('2027/footprints.png', 'blob').then(readFootprints),
-    load('2027/tiles/index.json', 'json'),
-    load('2027/tiles/far.bin', 'arrayBuffer'),
-    load('2027/shop-kinds.json', 'json'),
+    load('houses.json', 'json'),
+    load('terrain.bin', 'arrayBuffer'),
+    load('buildings.bin', 'arrayBuffer'),
+    load('footprints.png', 'blob').then(readFootprints),
+    load('tiles/index.json', 'json'),
+    load('tiles/far.bin', 'arrayBuffer'),
+    load('shop-kinds.json', 'json'),
   ]);
   data = oldTown.buildings_roads;
   names.kinds = { ...kinds, ...names.kinds };

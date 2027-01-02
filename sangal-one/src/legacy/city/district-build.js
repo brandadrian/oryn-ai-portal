@@ -26,7 +26,7 @@ import {
   tex,
 } from '../core/renderer.js';
 import { KIT, dice, facade, houseStyle, plasterTex, put, signMat } from './facades.js';
-import { measured } from '../core/loaded-data.js';
+import { measured, dataFolder } from '../core/loaded-data.js';
 import { SIGNS, churchPart } from './measured.js';
 import { crownGeo, leafMat } from './trees.js';
 import { DETAIL } from '../core/quality/levels.js';
@@ -684,7 +684,7 @@ export function setup() {
     g.setAttribute('uv', new T.BufferAttribute(u, 2));
     g.setIndex(ix);
     g.computeVertexNormals();
-    let map = loadPicture('data/2027/tiles/map_all.webp', { maxWidth: DETAIL.picture });
+    let map = loadPicture(dataFolder + 'tiles/map_all.webp', { maxWidth: DETAIL.picture });
     let m = new T.MeshLambertMaterial({ map, color: 0xffffff });
     m.onBeforeCompile = (s) => {
       s.uniforms.horizonFrom = horizonFrom;

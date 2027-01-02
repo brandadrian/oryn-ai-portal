@@ -5,7 +5,7 @@ def get(u):
     for k in range(5):
         try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60))
         except Exception as e: print('retry', e); time.sleep(3 * (k + 1))
-city = json.load(open('public/data/city.json'))['buildings_roads']
+city = json.load(open('public/data/2027/old-town.json'))['buildings_roads']
 byid = {str(b[0]): b[1] for b in city if b[2]}
 ids = ['310560133', '99877754', '404569239', '311107303', '309961308', '310025500', '729386769', '396666851']
 src, dst = [], []

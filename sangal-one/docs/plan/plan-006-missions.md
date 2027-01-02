@@ -29,7 +29,7 @@ flowchart LR
 
 ## Missions as content
 
-Missions are in `src/content/missions.json`, checked by `src/content/schemas/missions.ts`. The list `jobs` in `phone.json` is empty today and is removed: the app gets its jobs from the missions.
+Missions are in `src/content/2027/missions.json`, checked by `src/content/schemas/missions.ts`. The list `jobs` in `phone.json` is empty today and is removed: the app gets its jobs from the missions.
 
 | Step | The player has to | Done when |
 |---|---|---|

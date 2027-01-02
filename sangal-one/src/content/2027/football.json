@@ -1,0 +1,57 @@
+{
+  "goal": { "x": 1481.62, "z": -1476.05, "facing": -2.1039 },
+  "passer": { "x": -2, "z": 13.5 },
+  "spareBalls": [
+    { "x": -3.6, "z": 14.3 },
+    { "x": -4.1, "z": 14.1 },
+    { "x": -3.9, "z": 14.7 },
+    { "x": -4.5, "z": 14.6 },
+    { "x": -4.2, "z": 15.2 }
+  ],
+  "cones": [
+    { "x": -6, "z": 4 },
+    { "x": -6, "z": 6.5 },
+    { "x": -6, "z": 9 },
+    { "x": -6, "z": 11.5 },
+    { "x": 6.5, "z": 5 },
+    { "x": 7.5, "z": 8 },
+    { "x": 6.5, "z": 11 }
+  ],
+  "names": { "keeper": "Marc Zellweger", "passer": "Tranquillo Barnetta" },
+  "note": "Parodie",
+  "lines": {
+    "greeting": [
+      { "by": "keeper", "text": "Hoi! Hüt stoh i emol im Goal." },
+      { "by": "keeper", "text": "517 Spiel für Grüen-wiss, und jetz stoh i im Goal!" },
+      { "by": "passer", "text": "Hoi! Schö, dass du mitmachsch!" },
+      { "by": "passer", "text": "Chum, stell di ane. I spil der de Ball zue!" }
+    ],
+    "passToPlayer": [
+      { "by": "passer", "text": "Achtung, de Ball chunt flach zu dir!" },
+      { "by": "passer", "text": "Do chunt din Pass. Zieh ab!" },
+      { "by": "passer", "text": "I leg der de Ball uf!" }
+    ],
+    "save": [
+      { "by": "keeper", "text": "Dä han i! Und das als Verteidiger!" },
+      { "by": "keeper", "text": "Starche Schuss, aber i bi wach!" },
+      { "by": "keeper", "text": "Guete Versuech, aber s Goal bliibt zue!" },
+      { "by": "passer", "text": "De Goalie isch schneller gsi als de Ball!" }
+    ],
+    "goal": [
+      { "by": "keeper", "text": "Dä isch dinne. De nöchscht heb i!" },
+      { "by": "keeper", "text": "Ui, do bin i en Schritt z spoot gsi." },
+      { "by": "passer", "text": "Was für es Goal! Super gschosse!" },
+      { "by": "passer", "text": "Dinne! Dä isch richtig schö gsi!" }
+    ],
+    "post": [{ "by": "passer", "text": "Aluminium! Das tönt jo wie e Glocke." }],
+    "miss": [
+      { "by": "passer", "text": "Knapp dernebet! Grad nomol!" },
+      { "by": "passer", "text": "De nöchscht Schuss sitzt!" }
+    ],
+    "waiting": [
+      { "by": "keeper", "text": "I bi parat, schüss emol!" },
+      { "by": "keeper", "text": "Als Verteidiger han i meh müese springe." },
+      { "by": "passer", "text": "Bim letschte Heimspiel han i gege YB no troffe!" }
+    ]
+  }
+}

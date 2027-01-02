@@ -1,3 +1,6 @@
+import { football } from './football';
+import { radio } from './radio';
+import { sounds } from './sounds';
 // Shape of the content files. The build checks every file against its schema, the types are derived from it
 import { multergasse } from './multergasse';
 import { mustard } from './mustard';
@@ -7,4 +10,15 @@ import { phone } from './phone';
 import { underpasses } from './underpasses';
 import { voices } from './voices';
 
-export const schemas = { multergasse, mustard, neumarkt, phone, scooters, underpasses, voices };
+export const schemas = {
+  football,
+  multergasse,
+  mustard,
+  neumarkt,
+  phone,
+  radio,
+  scooters,
+  sounds,
+  underpasses,
+  voices,
+};

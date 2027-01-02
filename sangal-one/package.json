@@ -24,6 +24,8 @@
     "test:phone": "playwright test --config tests/browser/playwright.config.ts phone.spec",
     "test:trudi": "playwright test --config tests/browser/playwright.config.ts trudi.spec",
     "test:menus": "playwright test --config tests/browser/playwright.config.ts menus.spec",
+    "test:football": "playwright test --config tests/browser/playwright.config.ts football.spec",
+    "test:sound": "playwright test --config tests/browser/playwright.config.ts sound.spec",
     "test:years": "playwright test --config tests/browser/playwright.config.ts years.spec",
     "test:play": "playwright test --config tests/browser/playwright.config.ts play.spec",
     "test:session": "playwright test --config tests/browser/playwright.config.ts session.spec",

@@ -17,6 +17,7 @@ import { districtLife } from '../traffic/district-life.js';
 import { railwayStep } from '../traffic/railway.js';
 import { moveHero, placeCamera } from '../ui/camera.js';
 import { playerPhone } from '../people/called-people.js';
+import { footballTraining } from '../people/football-training.js';
 import { mustard } from '../people/mustard/mustard.js';
 import { facadeDetail } from '../city/facades.js';
 import { roads } from './parts.js';
@@ -92,6 +93,7 @@ export function step(now) {
   game.heroStep(dt);
   mustard.update(dt);
   playerPhone?.update(dt);
+  footballTraining?.update(dt);
   placeCamera(dt, now - lastLook < 1500);
   if (starting) startCamera(now);
   if (hypot(game.x - game.sx, game.z - game.sz) > 42) {

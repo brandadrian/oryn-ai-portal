@@ -164,6 +164,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="nfr-011"></a>NFR-011 | No interruption on phones | On a phone the game uses at most 850 MB for textures, shapes, painted pictures and scripts together, also after many jumps. If the browser still throws the page away, the game goes on at the last place. | Shall | S-02 |
 | <a id="nfr-012"></a>NFR-012 | Missions as content | A new mission made of known kinds of steps is only content: a JSON entry with a checked schema, no new program code. | Shall | S-03 |
 | <a id="nfr-013"></a>NFR-013 | Years kept apart | In 2027 nothing of 1910 exists and in 1910 nothing of 2027: no phone, scooter, car, radio, shop, person, hotspot or start place of the other year. Every year is its own module with its own content, the program never asks for the year. An automatic test per year reports anything that belongs to the other one. | Shall | S-01, S-03 |
+| <a id="nfr-014"></a>NFR-014 | New things easy to add | A shop, sentence, phone contact, stand, vehicle or place can be added by following one short guide per kind: exact files, one complete example, the allowed values. Adrian and Claude write the finished specification with all texts and values, a small local model such as Glimmer 1.5 only builds it. One command checks the result and says in plain words what is wrong and in which file. Requirements, decisions and plans have templates. | Shall | S-03 |
 
 ## Assumptions and open issues
 

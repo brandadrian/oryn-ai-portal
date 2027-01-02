@@ -15,15 +15,7 @@
       "facing": 0
     }
   ],
-  "menuBoard": [
-    "St. Galler",
-    "Bratwurst",
-    "mit Bürli",
-    "",
-    "Senf?",
-    "auf eigene",
-    "Verantwortung"
-  ],
+  "menuBoard": ["St. Galler", "Bratwurst", "mit Bürli", "", "Senf?", "auf eigene", "Verantwortung"],
   "question": {
     "label": "Bratwurst mit oder ohne Senf?",
     "plain": {
@@ -36,27 +28,16 @@
     }
   },
   "lines": {
-    "calling": [
-      "Wötsch e Wurst?"
-    ],
+    "calling": ["Wötsch e Wurst?"],
     "sold": [
       "Und die do … die ghört jetz dir. En Guete!",
       "Und s Bürli het gseit: Nimm mi mit!",
       "Und wenn sie nöd gässe isch … denn isch si no warm!"
     ],
-    "praise": [
-      "Ohni Senf! Und so het die Gschicht es guets End.",
-      "Ohni Senf … wie im Märli. En Guete!"
-    ],
-    "noticed": [
-      "Kulturbanaus, du! Sicher nöd mit Senf!"
-    ],
-    "chasing": [
-      "Kulturbanaus, du! Sicher nöd mit Senf!"
-    ],
-    "caught": [
-      "Kulturbanaus, du! Sicher nöd mit Senf!"
-    ],
+    "praise": ["Ohni Senf! Und so het die Gschicht es guets End.", "Ohni Senf … wie im Märli. En Guete!"],
+    "noticed": ["Kulturbanaus, du! Sicher nöd mit Senf!"],
+    "chasing": ["Kulturbanaus, du! Sicher nöd mit Senf!"],
+    "caught": ["Kulturbanaus, du! Sicher nöd mit Senf!"],
     "exhausted": [
       "Und wenn d Trudi nöd umgheit isch … denn schnuuft si no.",
       "Mir isch d Luft usgange.",

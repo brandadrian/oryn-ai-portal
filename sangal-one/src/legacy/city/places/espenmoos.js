@@ -7,6 +7,8 @@ import { plasterTex, put } from '../facades.js';
 import { DETAIL } from '../../core/quality/levels.js';
 import { tileHeight } from '../districts.js';
 import { slat } from '../../core/parts.js';
+import { trainingObstacles } from '../../../app/football/training-feature';
+import { content } from '../../core/loaded-data.js';
 
 export function setup() {
   {
@@ -412,6 +414,7 @@ export function setup() {
         for (let s of [-1, 1]) teil(m + s * 3, -3.9, BODEN + 1.15, 0.08, 2.1, 1, 0x9fb0ad);
         for (let s = -2; s < 3; s++) fest(...[0, 2].map((k) => punkt(m + s * 1.3, -3.7, 0)[k]), 0.7);
       }
+      for (const { x, z, radius } of trainingObstacles(content.football)) fest(x, z, radius);
       // Tore mit Netz
       for (let f of FELDER)
         for (let s of [-1, 1]) {

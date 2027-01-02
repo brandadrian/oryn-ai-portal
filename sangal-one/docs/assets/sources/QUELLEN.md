@@ -53,6 +53,8 @@ Spoken lines in `public/assets/voices/` are generated with Piper by `tools/build
 
 Beat Breu, who can be called on the phone, is a friendly parody of the racing cyclist. His face is the plain one of all passers-by, his voice a neutral computer voice, his sentences are invented and only about cycling. One refers to a documented fact: on 20 July 1982 he won the stage of the Tour de France to Alpe d'Huez ([Swiss National Museum](https://blog.nationalmuseum.ch/en/2022/07/beat-breus-magnificent-victory-alpe-dhuez/)).
 
+The footballers at Espenmoos are a parody of Marc Zellweger and Tranquillo Barnetta, see [football-training.md](football-training.md).
+
 The figure at the lectern of the university is a parody of Magdalena Martullo-Blocher. It only says sentences reported by the press about the SRF documentary of 2010, with a neutral computer voice:
 
 | Sentence | Reported by |

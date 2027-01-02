@@ -1,3 +1,6 @@
+import type { SoundsContent } from '../content/schemas/sounds';
+import type { RadioContent } from '../content/schemas/radio';
+import type { FootballContent } from '../content/schemas/football';
 import type { MultergasseContent } from '../content/schemas/multergasse';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
@@ -20,6 +23,9 @@ export interface CityYear {
 export interface YearContent {
   voices: Record<string, string>;
   mustard?: MustardContent;
+  sounds?: SoundsContent;
+  radio?: RadioContent;
+  football?: FootballContent;
   underpasses?: UnderpassesContent;
   scooters?: ScootersContent;
   multergasse?: MultergasseContent;

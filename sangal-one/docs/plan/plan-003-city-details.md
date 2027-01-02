@@ -182,3 +182,20 @@ Confirmed by Adrian on 2 January 2027 ([FR-092](../software-requirements-specifi
 
 Measured before the plan, on 2 January 2027 on the live version with a Mac with M2 Pro: 14 MB up to the start screen, «Los gehts» ready after 5.8 s. Choosing another place: ready after 0.5 to 0.9 s, everything loaded after 2.9 to 3.7 s with 0.7 to 1.6 MB. Phone: not measured.
 
+## Stage 9: Fast first load
+
+Proposed, waits for Adrian's confirmation of [FR-095](../software-requirements-specification.md#proposed-fr-095). Comes after the conversion of [plan-005](plan-005-code-structure.md), together with stage 8. The packages are in the order of their effect, each one is measured before and after.
+
+| Spec | Package | Claude | Glimmer 1.5 | Status |
+|---|---|---|---|---|
+| [FR-095](../software-requirements-specification.md#proposed-fr-095) 5 | **9A** Pictures as WebP, `public/assets/images/` and `src/legacy/core/assets.js` | Sonnet: clear and checkable | – | Planned |
+| [FR-095](../software-requirements-specification.md#proposed-fr-095) 6, 7 | **9B** Compression and cache rules in `nginx.conf` and `docker-compose.yml`, find out why the live server sends none. Publishing only with Adrian's yes | Sonnet: small, checked on the live address | – | Planned |
+| [FR-095](../software-requirements-specification.md#proposed-fr-095) 1, 2 | **9C** Loading screen in `index.html`, progress of the start in `src/main.js` | Sonnet: small and clear | Sayings | Planned |
+| [FR-095](../software-requirements-specification.md#proposed-fr-095) 8, 9 | **9D** Near surroundings first, walkable places and textures later or in a worker | Opus: order of the start, performance | – | Planned |
+
+**Done when** the test below has a result on the preview.
+
+| Test | How | Result |
+|---|---|---|
+| FR-095 | All checks of the requirement, start time before and after each package | Not tested yet |
+

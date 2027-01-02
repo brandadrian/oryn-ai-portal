@@ -154,6 +154,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-090"></a>FR-090 | Rega flight with Pipo | The player calls the Rega by phone or starts it at Kantonsspital, flies it over the city and takes Pipo along, also as a mission. Checks: [details](#proposed-fr-090). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01, UC-10 |
 | <a id="fr-092"></a>FR-092 | Loading screen at the start place | After the choice of the start place, a loading screen with a picture of the place, real progress and a St. Gallen saying stays until the surroundings are built. Checks: [detail](#proposed-fr-092). | Should | S-01 | UC-01 |
 | <a id="fr-093"></a>FR-093 | Swimming and wading | Where there is water, the figure swims if it is deep and wades if it is shallow. Nobody can drown. Extends FR-078 to all waters, in both years. Checks: [detail](#proposed-fr-093). | Should | S-01 | UC-01 |
+| <a id="fr-095"></a>FR-095 | Fast first load | At the first visit a loading screen is visible at once and the player can walk sooner, on PC and phone. Checks: [detail](#proposed-fr-095). | Should | S-02 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -580,6 +581,39 @@ flowchart LR
 | 9 | No vehicle goes into water. Cars and scooters stop at the edge. Bridges and fords that are roads stay passable. | Browser test at a pond, at the Sitter and across a bridge |
 | 10 | The movement uses the skeleton of the people ([FR-089](#proposed-fr-089), point 10, [pull request 41](https://github.com/brandadrian/oryn-ai-portal/pull/41)). Until it exists, the simple figure moves its arms, and the change to the skeleton needs no new rules. | Review, picture |
 | 11 | The rules are the same in 2027 and 1910. The waters and their depth belong to one year each ([NFR-013](#nfr-013)). | Test of the years |
+
+### <a id="proposed-fr-095"></a>FR-095 Fast first load
+
+Status: **Proposed** on 2 January 2027. No game code and no server change before Adrian has confirmed it.
+
+Why: the first load of the live address takes too long for Adrian, on PC and on the phone.
+
+**Measured** on 2 January 2027:
+
+| What | Value |
+|---|---|
+| Live address, Mac with M2 Pro, first visit | «Los gehts» ready after 5.8 s, 14.4 MB |
+| Live address, same Mac, everything in the browser cache | Nothing is downloaded, but the browser is still busy for about 2.5 to 3 s, most of it in one block of 1.8 s |
+| Live server | Sends no compression and no cache rule, also not the one in `nginx.conf` |
+| Largest part | Pictures: 6.7 MB. As WebP with quality 80: 1.9 MB |
+| Code, city data and first tiles | About 5.9 MB, about 2.4 MB with gzip |
+| Download of 14.4 MB, calculated | 2.3 s at 50 Mbit/s, 5.8 s at 20 Mbit/s |
+| What is seen while waiting | Only the title. The start screen appears when code, data and city are ready |
+| Expensive computing at the start | Finding all walkable places, grain of the painted textures, preparing shaders and textures for the graphics card |
+
+Not measured: a real phone and Adrian's Windows PC. A test with an emulated phone had no graphics card, so its times are not usable.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Within 1 second after opening the page a loading screen with a progress bar and a saying is visible. It is part of `index.html` and needs no other file. It goes over into the start screen and has the look of [FR-092](#proposed-fr-092). | Browser test with limited connection |
+| 2 | The progress is real (downloaded and built parts), never goes back, and an error offers «Nomol probiere». | Unit test, browser test with blocked files |
+| 3 | First visit, «Los gehts» pressed at once: the player can walk after at most 5 seconds on a PC with 50 Mbit/s and at most 10 seconds on the iPhone 15 Pro with 20 Mbit/s. This sharpens [NFR-003](#nfr-003). The times are goals that still have to be proven. | Browser test for the download, Adrian times phone and PC |
+| 4 | Up to walking at most 7 MB are downloaded. | Browser test |
+| 5 | Pictures are WebP and look the same. | Pictures side by side, Adrian looks |
+| 6 | The server compresses code, data and tiles. | `curl` on the live address |
+| 7 | At the second visit unchanged files are not downloaded again, and a new version is there at once. | Browser test, check after publishing |
+| 8 | At the first visit the game opens when the surroundings within 150 m of the start place are built. The rest of the city comes in the background and may appear in the distance. This replaces the view range in point 1 of [FR-092](#proposed-fr-092). | Browser test |
+| 9 | Computing that is not needed to start (walkable places, painted textures) happens later or in a worker, without visible stutter. | Start time before and after, `tools/test.sh speed` |
 
 ## Assumptions and open issues
 

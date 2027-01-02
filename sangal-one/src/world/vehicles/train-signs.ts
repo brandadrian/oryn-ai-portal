@@ -68,13 +68,16 @@ function sideCard(
   ];
 }
 
+type Nose = readonly (readonly [height: number, back: number])[];
+
 /** A sign on the front of the head part */
 function frontCard(
   half: number,
   spec: { width: number; low: number; high: number; area: PictureArea; x?: number },
+  nose: Nose | undefined,
 ): Card {
   const { width, low, high, area, x = 0 } = spec;
-  const z = (height: number): number => -half + setBack(height) - 0.03;
+  const z = (height: number): number => -half + setBack(height, nose) - 0.03;
   return [
     [x + width / 2, low, z(low)],
     [x - width / 2, low, z(low)],
@@ -84,8 +87,8 @@ function frontCard(
   ];
 }
 
-/** Lettering of a part: line and name on the sides, destination and number on the front. */
-export function createTrainSigns(part: number, yellow: boolean): BufferGeometry {
+/** Lettering of a part: line and name on the sides, destination and number on the front `nose`. */
+export function createTrainSigns(part: number, yellow: boolean, nose?: Nose): BufferGeometry {
   const info = PARTS[part];
   if (!info) throw new Error('No such part of the train');
   const half = info.len / 2;
@@ -102,16 +105,20 @@ export function createTrainSigns(part: number, yellow: boolean): BufferGeometry 
       cards.push(sideCard(half, side, { along: 2.35, height: 0.98, length: 0.95, size: 0.23, area: NAME }));
   }
   if (!part) {
-    cards.push(frontCard(half, { width: 1.35, low: 2.84, high: 3.1, area: FRONT }));
-    cards.push(frontCard(half, { width: 0.58, low: 0.62, high: 0.9, area: MARK }));
+    cards.push(frontCard(half, { width: 1.35, low: 2.84, high: 3.1, area: FRONT }, nose));
+    cards.push(frontCard(half, { width: 0.58, low: 0.62, high: 0.9, area: MARK }, nose));
     cards.push(
-      frontCard(half, {
-        width: 0.34,
-        low: 0.74,
-        high: 0.94,
-        area: NUMBERS[Number(yellow)] ?? FRONT,
-        x: 0.74,
-      }),
+      frontCard(
+        half,
+        {
+          width: 0.34,
+          low: 0.74,
+          high: 0.94,
+          area: NUMBERS[Number(yellow)] ?? FRONT,
+          x: 0.74,
+        },
+        nose,
+      ),
     );
   }
   return createCards(cards);

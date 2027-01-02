@@ -10,6 +10,7 @@ import type {
 } from 'three';
 import type { Track } from '../../domain/transit/track';
 import type { BodyBuilder } from './train-model';
+import type { TangoCar } from './tango-model';
 
 /** A vehicle record of the road traffic: one piece of the train counts as a vehicle */
 export interface TrainVehicle {
@@ -56,6 +57,9 @@ export interface TrainCarMesh {
   text: Mesh;
   doors: Mesh[] | null;
   ve: TrainVehicle;
+  /** Stands in for body and glass once it is loaded */
+  model?: TangoCar;
+  isYellow?: boolean;
 }
 
 export interface TrainModel {
@@ -86,4 +90,6 @@ export interface TrainKit {
   rideText: (run: ModelRun) => string;
   vehicleType: Record<string, unknown>;
   driverAi: unknown;
+  /** Loads the model of a look, null if a file is missing */
+  loadModel?: (look: string) => Promise<Object3D | null>;
 }

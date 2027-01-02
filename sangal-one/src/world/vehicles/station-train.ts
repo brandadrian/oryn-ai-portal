@@ -19,17 +19,24 @@ function dress(object: Object3D): void {
   object.userData.shared = true;
 }
 
-export function createRailCar(model: Object3D, { near, hasPeople, hasPantograph }: RailCarDetail): LOD {
+/** Gives the meshes of a rail car their materials; returns its full and its simple form */
+export function paintRailCar(model: Object3D): { full: Object3D; far: Object3D } {
   const [full, far, body] = ['near', 'far', 'body'].map((name) => model.getObjectByName(name));
   if (!full || !far || !(body instanceof Mesh)) throw new Error('The rail car lacks a part');
   const map = body.material instanceof MeshStandardMaterial ? body.material.map : null;
   if (!map) throw new Error('The rail car has no picture');
   const { trim, glass, lamp } = materialsOf(map);
-  const looks: Record<string, MeshStandardMaterial | undefined> = { glass, lamp };
   model.traverse((object) => {
     dress(object);
-    if (object instanceof Mesh) object.material = looks[object.name] ?? trim;
+    if (!(object instanceof Mesh)) return;
+    if (object.name === 'glass') object.material = glass;
+    else object.material = object.name.startsWith('lamp') ? lamp : trim;
   });
+  return { full, far };
+}
+
+export function createRailCar(model: Object3D, { near, hasPeople, hasPantograph }: RailCarDetail): LOD {
+  const { full, far } = paintRailCar(model);
   for (const [name, isShown] of [
     ['people', hasPeople],
     ['pantograph', hasPantograph],

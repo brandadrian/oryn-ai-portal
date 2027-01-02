@@ -122,4 +122,4 @@ Shapes and pictures in `public/assets/models/2027/bus/` are made by our own scri
 
 Shape and picture in `public/assets/models/2027/car/` are made by our own script `tools/models/car.py`. Five cars, two vans and a small lorry of no particular make, no foreign picture or model.
 
-Shapes and picture in `public/assets/models/2027/train/` are made by our own script `tools/models/trains.py`: SBB FV-Dosto, Thurbo GTW and SOB Traverso. Photos on Wikimedia Commons served only to compare shape and colours. Names are written, no logo file is used.
+Shapes and picture in `public/assets/models/2027/train/` are made by our own script `tools/models/trains.py`: SBB FV-Dosto, Thurbo GTW, SOB Traverso and the Stadler Tango of the Appenzeller Bahnen. Photos on Wikimedia Commons served only to compare shape and colours. Names are written, no logo file is used.

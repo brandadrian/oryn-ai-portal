@@ -131,7 +131,7 @@ const world: SoundWorld = {
       vehicle: soundOf(game.ride.type),
       speed: game.v,
       slide: game.slide,
-      isPedalPressed: Boolean(parts.input.key('KeyW', 'ArrowUp', 'KeyS', 'ArrowDown')),
+      isPedalPressed: Boolean(parts.input.key('KeyW', 'KeyS')),
     },
   traffic,
   walk: () => ({

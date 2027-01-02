@@ -39,7 +39,7 @@ interface Moving {
 function movePlayer(dt: number, move: number): number {
   const { key } = parts.input;
   const stick = parts.touch.touchMove;
-  const turn = key('KeyD', 'ArrowRight') - key('KeyA', 'ArrowLeft') || stick[0];
+  const turn = key('KeyD') - key('KeyA') || stick[0];
   if (game.drive) {
     parts.vehicles.driveVehicle(dt, move, turn);
     return 0;
@@ -75,7 +75,7 @@ function advance(dt: number, now: number): void {
   const { camera, input, start } = parts;
   if (start.starting) game.keys = {};
   const { x, z } = game;
-  const move = input.key('KeyW', 'ArrowUp') - input.key('KeyS', 'ArrowDown');
+  const move = input.key('KeyW') - input.key('KeyS');
   const side = movePlayer(dt, move);
   parts.decks.levelStep();
   parts.vehicles.lifeStep(dt);

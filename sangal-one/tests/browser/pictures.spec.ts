@@ -19,6 +19,21 @@ interface View extends Position {
   walk?: [x: number, z: number][];
 }
 
+interface MovingThings {
+  railway: { runs: Map<string, { model: { root: { visible: boolean } } | null }> };
+  streetPeople: { pipos: { group?: { visible: boolean }; figure?: { group: { visible: boolean } } }[] };
+}
+
+/** Trains and Pipo stand somewhere else in every picture. Runs in the page. */
+function hideMovingThings(): void {
+  const { railway, streetPeople } = window as unknown as MovingThings;
+  for (const { model } of railway.runs.values()) if (model) model.root.visible = false;
+  for (const pipo of streetPeople.pipos) {
+    const group = pipo.figure?.group ?? pipo.group;
+    if (group) group.visible = false;
+  }
+}
+
 test.use({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 });
 
 // Random numbers and clock are fixed, so that two runs of the same code give the same picture
@@ -41,6 +56,7 @@ for (const view of views as View[]) {
     await game.jumpTo(start ? { x: start[0], z: start[1] } : view);
     await page.waitForTimeout(SETTLE_MS);
 
+    await page.evaluate(hideMovingThings);
     const picture = await page.evaluate(
       ([{ x, z, angle, pitch, walk = [] }, distance]) => {
         const way = [...walk, [x, z] as const];

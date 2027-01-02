@@ -1,3 +1,4 @@
+import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
 import type { HotspotsContent } from '../content/schemas/hotspots';
@@ -5,12 +6,19 @@ import type { MenusContent } from '../content/schemas/menus';
 import type { StartContent } from '../content/schemas/start';
 import type { SoundsContent } from '../content/schemas/sounds';
 import type { RadioContent } from '../content/schemas/radio';
+import type { CentreContent } from '../content/schemas/centre';
 import type { FootballContent } from '../content/schemas/football';
+import type { GrabenhalleContent } from '../content/schemas/grabenhalle';
+import type { LoungeContent } from '../content/schemas/lounge';
+import type { BridgesContent } from '../content/schemas/bridges';
+import type { OldTownFurnitureContent } from '../content/schemas/old-town-furniture';
 import type { MultergasseContent } from '../content/schemas/multergasse';
 import type { TalkContent } from '../content/schemas/talk';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
+import type { BlumenbergplatzContent } from '../content/schemas/blumenbergplatz';
+import type { StationContent } from '../content/schemas/station';
 import type { StreetHousesContent } from '../content/schemas/houses';
 import type { OldTownShopsContent } from '../content/schemas/old-town-shops';
 import type { PeopleContent } from '../content/schemas/people';
@@ -20,6 +28,7 @@ import type { BusesContent } from '../content/schemas/buses';
 import type { RoadTrafficContent } from '../content/schemas/road-traffic';
 import type { RoadVehiclesContent } from '../content/schemas/road-vehicles';
 import type { ScootersContent } from '../content/schemas/scooters';
+import type { WatersContent } from '../content/schemas/waters';
 
 /**
  * Everything that makes up one year of the city. What a year does not list does not exist in it,
@@ -41,14 +50,22 @@ export interface YearContent {
   credits: CreditsContent;
   hotspots: HotspotsContent;
   start: StartContent;
+  campusPeople?: CampusPeopleContent;
   mustard?: MustardContent;
   sounds?: SoundsContent;
   radio?: RadioContent;
+  centre?: CentreContent;
   football?: FootballContent;
+  grabenhalle?: GrabenhalleContent;
+  lounge?: LoungeContent;
   underpasses?: UnderpassesContent;
   scooters?: ScootersContent;
   multergasse?: MultergasseContent;
   neumarkt?: NeumarktContent;
+  blumenbergplatz?: BlumenbergplatzContent;
+  station?: StationContent;
+  bridges?: BridgesContent;
+  oldTownFurniture?: OldTownFurnitureContent;
   oldTownShops?: OldTownShopsContent;
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
@@ -59,4 +76,5 @@ export interface YearContent {
   buses?: BusesContent;
   roadTraffic?: RoadTrafficContent;
   roadVehicles?: RoadVehiclesContent;
+  waters?: WatersContent;
 }

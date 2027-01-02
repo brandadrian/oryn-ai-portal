@@ -9,7 +9,10 @@ interface TransitWindow {
     PERIOD: number;
     START: [number, number];
     PLAN: { halts: { s: number; h: { name: string } }[]; arrive: Float32Array; leave: Float32Array }[];
-    runs: Map<string, { halt: { h: { name: string } } | null; v: number; model: { lead: unknown } | null }>;
+    runs: Map<
+      string,
+      { halt: { stop: { name: string } } | null; v: number; model: { lead: unknown } | null }
+    >;
     clock: number;
   };
   busLines: { ref: string; dest: string; stops: { name: string }[] }[];
@@ -54,7 +57,7 @@ test('a train stands at Marktplatz and the player rides it and steps out', async
   await game.page.waitForFunction(
     () => {
       const run = (window as unknown as TransitWindow).railway.runs.get('0|0');
-      return run?.halt?.h.name === 'Marktplatz' && run.model !== null;
+      return run?.halt?.stop.name === 'Marktplatz' && run.model !== null;
     },
     null,
     { timeout: 20_000 },

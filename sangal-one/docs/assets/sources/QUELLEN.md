@@ -114,6 +114,10 @@ Base body, shape changes, skeleton and skin weights: [MakeHuman / MPFB](https://
 
 Plants and animals ([FR-104](../software-requirements-specification.md#proposed-fr-104)): facts and proposed models in [flora-and-fauna.md](flora-and-fauna.md).
 
+## Buses of 2027 (FR-087): MAN, PostAuto, Hess lighTram
+
+Shapes and pictures in `public/assets/models/2027/bus/` are made by our own scripts `tools/models/buses.py` and `bus_pictures.py`. No foreign picture, logo or model is used. The photos looked at are listed under «Buses, trains and cars» in [photo-references.md](photo-references.md). Measures follow the photos by eye, not a data sheet.
+
 ## Sample car of 2027 (FR-122)
 
 Shape and picture in `public/assets/models/2027/car/` are made by our own script `tools/models/car.py`. A compact hatchback of no particular make, no foreign picture or model.

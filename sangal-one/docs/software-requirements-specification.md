@@ -146,6 +146,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-081"></a>FR-081 | Mission «Ziitreis 1910» | The Textilmuseum misses a valuable embroidery. The player goes to 1910, follows clues at the same places in both eras and returns it in 2027. The story is marked as invented, facts about the embroidery age have a source. | Should | S-01 | UC-04, UC-10 |
 | <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player has to play five passes and score three goals. Direction and power are chosen with mouse or touch by aiming and holding. | Should | S-01 | UC-10 |
 | <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. | Should | S-01 | UC-09 |
+| <a id="fr-090"></a>FR-090 | Rega flight with Pipo | The player calls the Rega by phone or starts it at Kantonsspital, flies it over the city and takes Pipo along, also as a mission. Checks: [details](#proposed-fr-090). Proposed. | Should | S-01 | UC-01, UC-10 |
 
 ## Non Functional Requirements
 
@@ -273,6 +274,39 @@ Decided by Adrian on 2 January 2027 as proposed.
 | 1 | Should the way lead through the famous hall of the main building, as the real way does, or straight into the library building? | Both doors work, the signpost leads through the main building |
 | 2 | What stands at the places of the art works? | A plain placeholder without motif, for example a band of plain coloured tiles where Miró's frieze is, so that the wall is not empty |
 | 3 | Are the upper floors of the main building walkable? | No, only up to the first landing of the stair |
+
+### <a id="proposed-fr-090"></a>FR-090 Rega flight with Pipo
+
+Status: **Proposed** on 2 January 2027. Nothing is built before Adrian has confirmed it.
+
+Why: Adrian wants to call the Rega, fly it himself and have Pipo on board.
+
+**Depends on**, none of it built yet: the helicopter of [FR-047](#fr-047) (model and rotor sound, `legacy/traffic/helicopter.js` is an empty stub), a landing place at Kantonsspital from [FR-043](#fr-043) (`hospital.js` is an empty stub, a plain marked pad is enough to start), and for point 11 the mission system ([FR-071](#fr-071), [FR-072](#fr-072), [NFR-012](#nfr-012)). It uses the phone of [FR-069](#fr-069), which exists. Pipo is described in [FR-052](#fr-052) and in his profile (pull request 32). The photo from the hospital roof stays [FR-080](#fr-080).
+
+```mermaid
+flowchart LR
+	Phone["Phone: call the Rega"] --> Land["Helicopter lands<br/>near the player"]
+	Hospital["Walk to the pad<br/>at Kantonsspital"] --> Wait["Helicopter and Pipo<br/>wait there"]
+	Land --> Board["E or button: get in,<br/>Pipo gets in too"]
+	Wait --> Board
+	Board --> Fly["Fly freely"] --> Down["Land on a free place"] --> Out["Get out"]
+```
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The phone has the contact «Rega». After the call the helicopter flies in and lands on the nearest free place within 150 m of the player, and Pipo comes along. Where there is none, or underground, the call says so and nothing happens. | Browser test in a square, a narrow lane and the underpass |
+| 2 | At Kantonsspital the helicopter stands on its landing place with Pipo beside it. No call is needed. | Browser test |
+| 3 | Beside the helicopter, the key E or the button gets the player in, and Pipo always flies along. | Browser test on PC and phone |
+| 4 | PC: W and S fly forwards and backwards, A and D turn, Space climbs, Shift descends, the mouse looks around. Without a key the helicopter hovers. | Browser test |
+| 5 | Touch: the joystick flies and turns, two large buttons climb and descend, a finger looks around. Buttons without a use in the air are hidden. | Browser test, picture upright and sideways |
+| 6 | It lands only on free, flat ground: the hospital pad, squares, parks, meadows and sports grounds. Over a roof, water, tracks, trees or people it stops above them and says in one sentence why. | Unit test, browser test of each case |
+| 7 | It cannot crash. In front of a house it rises over it by itself. At the edge of the map it stops gently and says so. It flies at most 150 m above the ground. | Unit test, browser test at all four edges |
+| 8 | From above the whole playable area is recognisable: houses near the helicopter are modelled, far ones may be simpler, without holes in the ground or houses appearing right below. | Pictures at 150 m over the old town and Winkeln |
+| 9 | During a flight at full speed across the city, [NFR-001](#nfr-001) and [NFR-002](#nfr-002) are kept. The top speed is set so that the city can load in time, starting with 30 m/s. | Frame rate measured on PC and phone |
+| 10 | Pipo sits visibly beside the player and now and then says something cheerful about what he sees or takes a photo. He is never scared or hurt. | Browser test, Adrian reads the lines |
+| 11 | Mission «Rundflug mit Pipo» in «Aufträge»: fly to the abbey district, the university and the football stadium, hover there so that Pipo can take a photo, then land at Kantonsspital. It is done when the player gets out there. Stopping costs nothing, the photos taken stay counted. | Browser test from the call to the end |
+| 12 | The Rega is shown friendly and with respect: only sightseeing flights, no emergency, patient or accident, not as a joke either. The real name is used, the model is our own, no logo file or foreign picture is in the repository ([NFR-005](#nfr-005)). | Review of all texts and files |
+| 13 | It exists only in 2027 ([NFR-013](#nfr-013)). After a reload the player stands at the last place of take-off or landing. | Test of the years, browser test |
 
 ## Assumptions and open issues
 

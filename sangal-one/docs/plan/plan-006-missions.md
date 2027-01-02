@@ -264,6 +264,7 @@ Stage 1 and 2 come first and go live together. The packages of stage 4 are indep
 | [FR-082](../software-requirements-specification.md#fr-082) | **4A** Passes and goals | M | Opus: ball, aiming | First JSON | Planned |
 | [FR-078](../software-requirements-specification.md#fr-078) | **4B** Swimming | M | Opus: movement, water | First JSON | Planned |
 | [FR-079](../software-requirements-specification.md#fr-079), [FR-080](../software-requirements-specification.md#fr-080) | **4C** Camera and Rega photo | M | Opus: is the helicopter in the picture | First JSON | Planned |
+| [FR-090](../software-requirements-specification.md#proposed-fr-090) | **4F** Rega flight with Pipo, after the conversion of [plan-005](plan-005-code-structure.md). First a test: take off and fly over the city with a simple model and measure the frame rate. Then landing rules, hospital pad, phone contact, mission. Needs FR-047, the pad of FR-043, stage 1 | L, about 1 to 2 days (estimate) | Opus: flying, loading, performance | Lines of Pipo | Proposed |
 | [FR-076](../software-requirements-specification.md#fr-076), [FR-077](../software-requirements-specification.md#fr-077) | **4D** OpenAir and piglet race, with plan-004 | M | Sonnet, Opus for the race | First JSON | Planned |
 | [FR-081](../software-requirements-specification.md#fr-081) | **4E** Ziitreis, with plan-002 | L | Opus: two eras | First JSON | Planned |
 
@@ -287,6 +288,7 @@ Each mission has a browser test that plays it from the call to the end on PC and
 | FR-078 | Enter and leave the water everywhere along the shore of all three ponds | Not tested yet |
 | FR-079 | Take, look at and delete photos, without storage too, memory on the phone | Not tested yet |
 | FR-080 | Photo during the landing, too early, too far, behind a wall. Only the first counts | Not tested yet |
+| FR-090 | All checks of the requirement, on PC and phone | Not tested yet |
 | FR-081 | Switch the era at every step, reload in both eras | Not tested yet |
 | FR-082 | Passes and goals with mouse and touch, miss on purpose | Not tested yet |
 | NFR-012 | A test mission with every kind of step is only JSON. A wrong place, figure or field stops the build | Not tested yet |

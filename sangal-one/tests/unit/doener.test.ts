@@ -4,8 +4,11 @@ import content from '../../src/content/2027/doener.json';
 import voices from '../../src/content/2027/voices.json';
 import { schemas } from '../../src/content/schemas';
 import { cutOpening } from '../../src/domain/city/wall-opening';
-import { ShopHost, type ShopVisit } from '../../src/domain/people/shop-host';
+import { CUTTING_SECONDS, DoenerOrder } from '../../src/domain/people/doener-order';
+import { ShopHost, type HostLines, type ShopVisit } from '../../src/domain/people/shop-host';
 import { CityBatch } from '../../src/world/building-kit/city-batch';
+import { createHeldDoener, heightAfterBites } from '../../src/world/people/doener-snack';
+import { createPartShapes, createPartsBuilder } from '../../src/world/people/figure-builder';
 import { openFront } from '../../src/world/places/doener/front';
 import { FURNITURE, OPENING, ROOM, ShopPlace } from '../../src/world/places/doener/layout';
 
@@ -91,20 +94,28 @@ test('the way from the door along the counter to the back is free', () => {
   expect(OPENING.right).toBeGreaterThan(ROOM.right);
 });
 
+const LINES = {
+  greetings: ['Hoi Chef!', 'Sali Chef!'],
+  questions: ['Was dörfs si, Chef?'],
+  working: ['Füf Sekunde, Chef!'],
+  handing: ['Bitte sehr, Chef!', 'En Guete, Chef!'],
+  goodbyes: ['Tschau Chef!', "Mach's guet, Chef!"],
+};
+
 describe('the man behind the counter', () => {
-  const lines = ['Hoi Chef!', 'Sali Chef!'];
-  const visit = (over: Partial<ShopVisit>[], greetings = lines) => {
+  const visit = (over: Partial<ShopVisit>[], lines: HostLines = { ...LINES, goodbyes: [] }) => {
     const said: string[] = [];
-    const host = new ShopHost(greetings, (line) => said.push(line));
+    const host = new ShopHost(lines, (line) => said.push(line));
     for (const part of over)
-      for (let i = 0; i < 20; i++)
-        host.update(STEP, { isInside: false, distance: 20, canSpeak: true, ...part });
+      for (let i = 0; i < 50; i++)
+        host.update(STEP, { isInside: false, isAtCounter: false, distance: 20, canSpeak: true, ...part });
     return said;
   };
   const inside = { isInside: true, distance: 3 };
+  const atDoor = { distance: 2 };
 
   test('greets once per visit', () => {
-    expect(visit([inside, { distance: 2 }, inside])).toEqual(['Hoi Chef!']);
+    expect(visit([inside, atDoor, inside])).toEqual(['Hoi Chef!']);
   });
 
   test('uses the next greeting for the next visit', () => {
@@ -116,10 +127,87 @@ describe('the man behind the counter', () => {
     expect(visit([{ ...inside, canSpeak: false }, inside])).toEqual(['Hoi Chef!']);
   });
 
-  test('says «Chef» in every greeting and has a voice for it', () => {
-    for (const line of shop.host.greetings) {
+  test('asks once at the counter, after the greeting', () => {
+    const atCounter = { ...inside, isAtCounter: true };
+    expect(visit([atCounter, inside, atCounter])).toEqual(['Hoi Chef!', 'Was dörfs si, Chef?']);
+  });
+
+  test('says goodbye once, also without an order, and not to somebody far away', () => {
+    expect(visit([inside, atDoor, {}], LINES)).toEqual(['Hoi Chef!', 'Tschau Chef!']);
+    expect(visit([inside, {}], LINES)).toEqual(['Hoi Chef!']);
+    expect(visit([atDoor], LINES)).toEqual([]);
+  });
+
+  test('never says the same greeting twice in a row', () => {
+    const said = visit(
+      Array.from({ length: 16 }, (_, i) => (i % 2 ? {} : inside)),
+      {
+        ...shop.host,
+        goodbyes: [],
+      },
+    );
+    expect(said).toHaveLength(8);
+    said.forEach((line, i) => {
+      expect(line).not.toBe(said[i - 1]);
+    });
+  });
+
+  test('says «Chef» in every line and has a voice for it', () => {
+    for (const line of Object.values(shop.host).flat()) {
       expect(line).toContain('Chef');
       expect(Object.keys(voices)).toContain(line);
     }
+  });
+});
+
+describe('the order', () => {
+  const near = { isInside: true, isInReach: true };
+  const started = (): DoenerOrder => {
+    const order = new DoenerOrder();
+    order.start(2);
+    return order;
+  };
+
+  test('is handed over once, within 4 seconds', () => {
+    const order = started();
+    expect(order.update(CUTTING_SECONDS - 0.1, near)).toBe(null);
+    expect(order.isCutting).toBe(true);
+    expect(order.update(0.2, near)).toBe(2);
+    expect(order.update(1, near)).toBe(null);
+    expect(CUTTING_SECONDS).toBeLessThan(4);
+  });
+
+  test('waits for a guest who walks around, and ends when they leave', () => {
+    const order = started();
+    expect(order.update(5, { isInside: true, isInReach: false })).toBe(null);
+    expect(order.isRunning).toBe(true);
+    expect(order.update(0.1, near)).toBe(2);
+    const left = started();
+    expect(left.update(5, { isInside: false, isInReach: true })).toBe(null);
+    expect(left.isRunning).toBe(false);
+  });
+});
+
+describe('the Döner in the hand', () => {
+  const { rod, round } = createPartShapes();
+  const held = createHeldDoener(
+    { parts: createPartsBuilder(rod), shapes: { rod, ball: round, cube: rod } },
+    shop.order.kinds.map(({ fillings }) => fillings),
+  );
+
+  test('is hidden until it is bought, and only the bought kind is shown', () => {
+    expect(held.group.visible).toBe(false);
+    held.show(1);
+    expect(held.group.visible).toBe(true);
+    expect(held.group.children.map(({ visible }) => visible)).toEqual([false, true, false, true]);
+    held.group.traverse((part) => {
+      expect(part.userData.own).toBe(true);
+    });
+  });
+
+  test('gets smaller with the bites', () => {
+    const heights = [1, 0.7, 0.4, 0.1].map(heightAfterBites);
+    expect(heights[0]).toBe(1);
+    for (let i = 1; i < heights.length; i++) expect(heights[i]).toBeLessThan(heights[i - 1] ?? 0);
   });
 });

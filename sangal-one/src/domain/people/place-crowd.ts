@@ -88,7 +88,6 @@ export function planCrowd(
   ground: Ground,
   random: Random,
 ): CrowdPlan {
-  const { isBuilt } = ground;
   const isFree: IsFree = (x, z) => !isInClearing(place, x, z) && ground.isFree(x, z);
   const plan: CrowdPlan = { walks: [], standing: [], sitting: [], looking: [], benches: [] };
   const taken: { x: number; z: number }[] = [];
@@ -107,12 +106,16 @@ export function planCrowd(
     return null;
   };
 
-  if (place.benches) {
-    const benches = place.benches.map(fixedBench);
-    plan.benches.push(...benches.filter((_, index) => !place.benches?.[index]?.isBuilt));
-    taken.push(...benches);
-    plan.sitting.push(...seatsInTurn(benches).slice(0, count.sitting));
-  }
+  const lookAtWindows = () => {
+    while (plan.looking.length < count.looking) {
+      const looker = find(() => atWindow(spot(), isOpen, ground.isBuilt));
+      if (!looker) break;
+      taken.push(looker);
+      plan.looking.push(looker);
+    }
+  };
+
+  if (place.benches) taken.push(...seatOnFixedBenches(place.benches, count.sitting, plan));
   while (!place.benches && plan.sitting.length < count.sitting) {
     const bench = find(() => benchAt(spot(), random() * 2 * Math.PI, isOpen, isFree));
     if (!bench) break;
@@ -131,18 +134,21 @@ export function planCrowd(
     taken.push(group.middle);
     plan.standing.push(...group.members);
   }
-  while (plan.looking.length < count.looking) {
-    const looker = find(() => atWindow(spot(), isOpen, isBuilt));
-    if (!looker) break;
-    taken.push(looker);
-    plan.looking.push(looker);
-  }
+  lookAtWindows();
   while (plan.walks.length < count.walking) {
     const walk = find(() => walkFrom(spot(), random, isFree));
     if (!walk) break;
     plan.walks.push(walk);
   }
   return plan;
+}
+
+/** Fills the seats of the benches with a fixed place, returns all benches */
+function seatOnFixedBenches(fixed: readonly Bench[], sitting: number, plan: CrowdPlan): Seated[] {
+  const benches = fixed.map(fixedBench);
+  plan.benches.push(...benches.filter((_, index) => !fixed[index]?.isBuilt));
+  plan.sitting.push(...seatsInTurn(benches).slice(0, sitting));
+  return benches;
 }
 
 const fixedBench = ({ x, z, turn }: Bench): Seated => ({ x, z, angle: (turn * Math.PI) / 180 });

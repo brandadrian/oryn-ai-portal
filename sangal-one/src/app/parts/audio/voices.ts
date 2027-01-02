@@ -15,6 +15,11 @@ export const isSomebodySpeaking = (): boolean => voices.isSpeaking;
 
 export const loadVoice = (id: string): Promise<AudioBuffer | null> => voices.load(id);
 
+/** Frees the memory of the voices for these lines. */
+export const forgetLines = (lines: readonly string[]): void => {
+  voices.forget(lines.flatMap((line) => content.voices[line] ?? []));
+};
+
 /** Returns the length in seconds as soon as the voice starts, 0 if nothing can be heard. */
 export const sayVoice = (
   id: string,

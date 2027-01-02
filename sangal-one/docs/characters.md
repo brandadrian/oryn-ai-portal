@@ -322,7 +322,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 ## <a id="doener-man"></a>The Döner man
 
-Status: confirmed by Adrian on 2 January 2027. Built: looks, one greeting, working at the counter. **Planned:** everything else.
+Status: confirmed by Adrian on 2 January 2027. Built: everything but the work while nobody is at the counter, where he only cuts on the board. **Planned:** sharpening the knife, wiping the counter.
 
 **Role:** Runs the Haus des Döners in the game. Invented, without any relation to the real owners of the shop. He has no name.
 

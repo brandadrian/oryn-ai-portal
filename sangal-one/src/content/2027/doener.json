@@ -1,7 +1,12 @@
 {
   "source": "Haus des Döners, Spisergasse 41 (FR-133). Front und Innenraum frei gestaltet, siehe docs/assets/sources/interiors.md",
   "name": "Haus des Döners",
-  "front": { "from": [161.73, 0.36], "to": [177.85, 3.4], "base": -1.06, "eave": 14 },
+  "front": {
+    "from": [161.73, 0.36],
+    "to": [177.85, 3.4],
+    "base": -1.06,
+    "eave": 14
+  },
   "floor": -0.58,
   "menu": {
     "title": "MENÜ",
@@ -10,6 +15,37 @@
   "neon": "En Guete, Chef!",
   "drinks": ["#b3262b", "#e0a526", "#3f7f46", "#c8ccd0", "#3a5f93"],
   "host": {
-    "greetings": ["Hoi Chef! Schö bisch do!"]
+    "greetings": [
+      "Hoi Chef! Schö bisch do!",
+      "Sali Chef, chum ine!",
+      "Chef! Du chunsch grad richtig!",
+      "Hoi Chef, hüt gsehsch guet us!",
+      "Ah, de Chef persönlich!",
+      "Hunger, Chef? Do bisch richtig!"
+    ],
+    "questions": ["Was dörfs si, Chef?"],
+    "working": ["Füf Minute? Nei Chef, füf Sekunde!"],
+    "handing": ["Bitte sehr, Chef. En Guete!", "Extra vill dri, Chef!"],
+    "goodbyes": ["Tschau Chef, bis morn!", "Mach's guet, Chef!"]
+  },
+  "order": {
+    "label": "E Döner bstelle",
+    "kinds": [
+      {
+        "key": "J",
+        "text": "Mit allem",
+        "fillings": ["#6fa03e", "#c3301f", "#efe7df", "#6c2450"]
+      },
+      {
+        "key": "K",
+        "text": "Ohni Zwieble",
+        "fillings": ["#6fa03e", "#c3301f", "#86bd4b", "#6c2450"]
+      },
+      {
+        "key": "L",
+        "text": "Mit Scharf",
+        "fillings": ["#d8261a", "#6fa03e", "#efe7df", "#b3160f"]
+      }
+    ]
   }
 }

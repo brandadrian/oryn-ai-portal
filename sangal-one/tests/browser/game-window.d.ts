@@ -71,6 +71,7 @@ declare global {
     jumpTo: (x: number, z: number, then?: () => void) => void;
     toggleRide: () => void;
     levelStep: () => void;
+    heroStep: (seconds: number) => void;
     placeCamera: (dt: number, hold: boolean) => void;
     hit: (x: number, z: number) => boolean;
     blocked: (x: number, z: number) => boolean;

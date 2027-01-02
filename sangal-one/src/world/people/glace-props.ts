@@ -1,5 +1,5 @@
 // What the player holds after buying at a kiosk, and the sellers
-import { Group } from 'three';
+import { Group, type Object3D } from 'three';
 import type { Figure, FigureKit, PartList } from './figure-kit';
 
 const CONE = 0xc9924e;
@@ -31,26 +31,40 @@ const SHAPES: Record<GoodKind, (list: PartList, shapes: FigureKit['shapes'], col
   },
 };
 
-/** The goods in the hand of an arm, one of them is shown */
-export function createHeldGoods(kit: Pick<FigureKit, 'parts' | 'shapes'>, goods: readonly Good[]) {
+/** Things for the hand of the player, one of them is shown */
+export interface HeldThing {
+  group: Group;
+  show: (index: number) => void;
+  /** Called while it is eaten, with the share that is left */
+  shrinkTo?: (share: number) => void;
+}
+
+export const HELD_THING = 'held-thing';
+
+/** Hidden until something is bought. */
+export function createHand(items: readonly Object3D[]): Group {
   const group = new Group();
+  group.add(...items);
+  // The crowd batch would draw it without its colours and even when it is hidden
+  group.traverse((part) => (part.userData.own = true));
+  group.name = HELD_THING;
+  group.visible = false;
+  return group;
+}
+
+/** The goods of the kiosks */
+export function createHeldGoods(kit: Pick<FigureKit, 'parts' | 'shapes'>, goods: readonly Good[]): HeldThing {
   const items = goods.map(({ kind, color }) => {
     const item = new Group();
     const list = kit.parts();
     SHAPES[kind](list, kit.shapes, Number.parseInt(color.slice(1), 16));
     list.mesh(item);
-    group.add(item);
     return item;
   });
-  // The crowd batch would draw it without its colours and even when it is hidden
-  group.traverse((part) => (part.userData.own = true));
-  // In the left hand, upright while the arm is bent
-  group.position.set(0, -0.57, 0.08);
-  group.rotation.x = 1.2;
-  group.visible = false;
+  const group = createHand(items);
   return {
     group,
-    show(index: number): void {
+    show(index) {
       group.visible = true;
       items.forEach((item, i) => {
         item.visible = i === index;

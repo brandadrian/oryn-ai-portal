@@ -106,6 +106,19 @@ function wear(model: Object3D, features: Group, eyes: Eyes): void {
   model.getObjectByName('head')?.attach(features);
 }
 
+/** Name of the place in the left palm of the model where a held thing hangs */
+export const LEFT_PALM = 'left-palm';
+
+/** While the arm hangs down, the axes in the palm are those of the whole figure. Call before the model stands anywhere. */
+function addPalm(model: Object3D, { shoulder, upper, lower }: Reach): void {
+  const palm = new Group();
+  palm.name = LEFT_PALM;
+  palm.position.copy(shoulder).add(upper).add(lower);
+  model.add(palm);
+  model.updateMatrixWorld(true);
+  model.getObjectByName('hand_l')?.attach(palm);
+}
+
 export function createModelFigure(
   model: Object3D,
   figure: FollowedFigure,
@@ -131,6 +144,8 @@ export function createModelFigure(
   });
   const idle = idling && new IdlePose(model, idling);
   wear(model, features, eyes);
+  const left = sides.find(({ limbs }) => limbs.s > 0);
+  if (left) addPalm(model, left.reach);
   model.traverse((object) => {
     // The crowd batch leaves pieces with this mark alone
     object.userData.own = true;

@@ -225,8 +225,10 @@ function paintMeat({ context, fill, random }: Painter, [x, y, width, height]: Bo
   context.globalAlpha = 1;
 }
 
-export const paintRoomPicture = (content: DoenerContent, random: Random): CanvasTexture =>
-  paintTexture(SIZE_PX, SIZE_PX, (context, fill) => {
+/** `scale` below 1 saves memory on a phone. */
+export const paintRoomPicture = (content: DoenerContent, random: Random, scale: number): CanvasTexture =>
+  paintTexture(SIZE_PX * scale, SIZE_PX * scale, (context, fill) => {
+    context.scale(scale, scale);
     const painter = { context, fill, random };
     fill(0, 0, SIZE_PX, SIZE_PX, '#4a3323');
     fill(0, 0, 64, 64, '#ffffff');

@@ -54,6 +54,11 @@ export class Voices {
     return loading;
   }
 
+  /** Frees the memory of these voices, the next time they are loaded again. */
+  forget(ids: readonly string[]): void {
+    for (const id of ids) this.#loaded.delete(id);
+  }
+
   get isSpeaking(): boolean {
     return [...this.#speaking].some(({ gain }) => gain.gain.value > 0.02);
   }

@@ -63,13 +63,15 @@ New files must be listed in `boot.js` after `district-build.js`. Use own names o
 
 ## Bridges and underpasses
 
-`tools/build_decks.py` joins the ways flagged as bridge, gives them heights and writes `src/legacy/city/deck-data.js` (run it after `build_city.py`). `src/legacy/city/decks.js` draws them and decides which height applies.
+`tools/build_decks.py` joins the ways flagged as bridge, gives them heights and writes `src/legacy/city/deck-data.js` (run it after `build_city.py`). `src/legacy/city/decks.js` draws them.
 
 `ground(x, z)` stays the height of the terrain. `levelY` is the height of the feet or wheels, `levelOn` the bridge or underpass under them (null on the ground). `feet()` gives the height of the player. `levelPick(x, z, from)` gives the height of the surface reached from the height `from`, `deckTop(x, z)` the topmost one. Vehicles carry their height in `ve.y`; set it to `deckTop(x, z)` when placing one on a bridge, otherwise the ground applies.
 
 One deck in `DECK_DATA`: `[kind, half width, thickness, flags, style, name, points, railings, piers, extent]`, decimetres, heights of the points in centimetres. Flags: 1 covered, 2 no centre line, 4 beside a main deck. Railings per piece: 1 left, 2 right. Piers `[x, z, ground, deck, angle]`. Extent: left and right edge of all decks the piers carry. Styles: `arch`, `stone`, `viaduct`, `truss`.
 
-Another underpass: `underpass({name, tile, floor, high, rooms, ways, cuts, shops, line})`, see the comments and the two at the station.
+Underpasses: `src/content/2027/underpasses.json` holds rooms, ways, openings, beams, furniture, shops and guide lines, the schema beside it explains the fields. `src/domain/underpass/` turns this into surfaces and obstacles and finds the gaps in the walls, `src/world/places/underpass/` draws it. Another underpass is one more entry in the JSON file. The rules for heights are in `src/domain/levels/level-map.ts`, `decks.js` keeps the former names for the scripts that are not converted yet.
+
+Pictures below the ground: a view in `tests/browser/views.json` gets there with `walk`, the corners of the way down.
 
 ## Quality levels and speed
 

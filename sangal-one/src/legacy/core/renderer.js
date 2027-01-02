@@ -1,6 +1,7 @@
 // SANGAL ONE · Szene, Kamera, Licht, Hilfsfunktionen und Grundmaterialien
 import { loadPicture } from '../../world/rendering/picture-loader';
-import { releaseCanvasAfterUpload } from '../../world/rendering/canvas-memory';
+import { addGrain, paintTexture } from '../../world/rendering/canvas-texture';
+import { CITY_SEED, createRandom } from '../../shared/random';
 import * as T from 'three';
 import { game } from './state.js';
 import { DETAIL } from './quality/levels.js';
@@ -13,7 +14,6 @@ export let S,
   cos,
   hypot,
   atan2,
-  seed,
   sky,
   sun,
   stone,
@@ -29,38 +29,11 @@ export let S,
   cells,
   shade;
 export const PI = Math.PI;
-export const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+export const rand = createRandom(CITY_SEED);
 export const pick = (a) => a[Math.floor(rand() * a.length)];
 // keepCanvas: for pictures that are painted again later
-export function tex(w, h, fn, keepCanvas = false) {
-  let c = document.createElement('canvas');
-  c.width = w;
-  c.height = h;
-  let g = c.getContext('2d');
-  fn(
-    g,
-    (x, y, u, v, col) => {
-      g.fillStyle = col;
-      g.fillRect(x, y, u, v);
-    },
-    w,
-    h,
-  );
-  let t = new T.CanvasTexture(c);
-  t.wrapS = t.wrapT = T.RepeatWrapping;
-  t.colorSpace = T.SRGBColorSpace;
-  t.anisotropy = 4;
-  return keepCanvas ? t : releaseCanvasAfterUpload(t);
-}
-export function grain(g, k) {
-  let m = g.getImageData(0, 0, g.canvas.width, g.canvas.height),
-    a = m.data;
-  for (let j = 0; j < a.length; j += 4) {
-    let f = (rand() - 0.5) * k;
-    for (let l = 0; l < 3; l++) a[j + l] += f;
-  }
-  g.putImageData(m, 0, 0);
-}
+export const tex = (w, h, fn, keepCanvas = false) => paintTexture(w, h, fn, { keepCanvas });
+export const grain = (g, k) => addGrain(g, k, rand);
 export function mat(map, color = 0xffffff) {
   return new T.MeshStandardMaterial({ map, color, side: T.DoubleSide });
 }
@@ -126,7 +99,6 @@ export function setup() {
     R.setSize(innerWidth, innerHeight);
   };
   window.onresize();
-  seed = 98;
   sky = mesh(
     new T.SphereGeometry(870, 48, 36),
     new T.MeshBasicMaterial({

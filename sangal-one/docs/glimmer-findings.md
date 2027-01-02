@@ -9,6 +9,7 @@ Glimmer 1.5 runs on our own computer and is asked with `tools/ask_local.py`. Thi
 | Sort and assign lists | Fast and mostly right | Yes |
 | Lists to JSON after a schema and an example | The form is right, the content needs reading | Yes, with a check by script |
 | Many similar pieces of code after one example | Saves about 30 % per shop front of the Multergasse, pays off from about 12 pieces | Yes, from about 12 pieces |
+| Rows of test cases after a pattern | 40 of 40 expected values right | Yes |
 | Short factual texts | Good drafts | Yes, compare the facts with the source |
 | Describe photos | Colours and signs good, counts of windows or floors unreliable | Only for colours and signs |
 | Lines in dialect | Mostly need correction | Only as a collection of ideas |
@@ -55,6 +56,7 @@ New uses are added at the top. «Not measured» means that nobody wrote the numb
 
 | Date | Task | Items | Duration | Right at first try | Rework | Conclusion |
 |---|---|---:|---|---|---|---|
+| 2 January 2027 | Unit test cases for levels and random numbers of the underpass ([plan-005](plan/plan-005-code-structure.md)), rows of input and expected value after a pattern | 40 | 25 s in two requests | Expected values 40 of 40 | Two names of cases, one of them misleading. A script turned the rows into code | Yes, for rows of cases. Pattern and planted mistakes come from Claude |
 | 2 January 2027 | First JSON of the follow-up missions of [plan-006](plan/plan-006-missions.md) | 7 | 54 s, 6 to 12 s each | Form, order of steps and references 7 of 7. Texts 0 of 7 | Not done, drafts are not used: in all 7 the figure Jakob from the example speaks for the player, and the dialect has to be written again | Good to test a schema, not for the final texts |
 | 2 January 2027 | Shop fronts of the Multergasse | not measured | about 30 % less per front | not measured | not measured | Pays off from about 12 similar pieces |
 | 2 January 2027 | Describe photos of Marktplatz, Oberer Graben and Blumenbergplatz ([plan-003](plan/plan-003-city-details.md)) | not measured | not measured | Colours and signs good, counts unreliable | not measured | Count yourself |

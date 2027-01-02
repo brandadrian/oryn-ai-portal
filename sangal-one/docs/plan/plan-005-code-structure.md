@@ -52,25 +52,7 @@ sangal-one/
 └── tools/                  data preparation
 ```
 
-Example for content and its use:
-
-```json
-{ "name": "Brezelkönig", "signColor": "#f4efe4", "textColor": "#a8232e", "interior": "bakery" }
-```
-
-```ts
-import shops from '../../../content/station-underpass.json'
-import type { Shop } from '../../../content/types'
-import { createShopFront } from '../../building-kit/shop-front'
-
-export function createUnderpassShops(): Group {
-  const group = new Group()
-  for (const shop of shops as Shop[]) {
-    group.add(createShopFront(shop))
-  }
-  return group
-}
-```
+The station underpass is the model for every other part: content in `content/2027/underpasses.json`, rules without Three.js in `domain/underpass/` and `domain/levels/`, drawing in `world/places/underpass/` with one file per kind of thing and one entry function that returns a `Group`, shared tools in `world/building-kit/`.
 
 ## Allowed dependencies
 
@@ -97,11 +79,36 @@ The game keeps running after every stage and looks the same. Every stage is its 
 | **1 Safety net** (done) | Twenty fixed views as reference pictures, regression for PC and emulated phone, frame rates | Two runs of the old code give the same pictures |
 | **2 Tools** (done) | npm, Vite, TypeScript, linter, formatter, build in Docker, Three.js from npm. Format everything once | The built game looks like the old one |
 | **3 Modules** (done) | Every script becomes a module with imports and exports, the list in `boot.js` and all globals disappear. Code stays JavaScript | The linter finds no undefined names. Circular imports are only left inside `src/legacy/` and disappear with it |
-| **4 One place as a model** | Station underpass completely in the new form: JSON, types, small functions, tests | It passes all checks and looks the same. Adrian can look at it, the work goes on meanwhile |
+| **4 One place as a model** (done) | Station underpass completely in the new form: JSON, types, small functions, tests | It passes all checks and looks the same. Adrian can look at it, the work goes on meanwhile |
 | **5 Domain by domain** | The former scripts become the module of the year 2027 ([ADR 0020](../adr/0020-one-module-per-year.md)). `shared`, `domain`, `world`, `people`, `traffic`, `audio`, `ui` to strict TypeScript, content to JSON. Independent folders in parallel. Glimmer 1.5 converts lists to JSON, the compiler and a script check them | No JavaScript left in `src/`, dependency rules active, also between the years |
 | **6 Finish** | Architecture document, README and preview script updated, old files removed | All checks run with one command |
 
 **Tests belong to every part:** whoever converts or builds a part adds its unit tests and, where it can be seen or played, a browser test. Glimmer 1.5 writes similar cases after a pattern, Claude writes the frame and checks that a planted mistake makes the tests fail ([findings](../glimmer-findings.md)).
+
+### Parts of stage 5
+
+Every part owns its former scripts and works in its own copy. Fixed between the parts:
+
+- A former script becomes a thin adapter. It keeps its exported names and `setup()`, builds the new code and hands in what that needs. So the other former scripts and the tests keep working until the last part is done.
+- New code never imports `src/legacy`. What it needs from the running game comes in through an interface, as in `app/phone/game-world.ts`. Random numbers come in as a function, the order of calls stays.
+- Content of a year goes to `content/2027/` with a schema and is listed in `years/2027/index.ts` and `years/city-year.ts`.
+- `createX` returns something, `drawX` adds to a batch, `paintX` paints on a canvas, `isX` is true or false.
+- Before the change a fingerprint of the old geometry is taken (positions, colours, materials, order) and compared afterwards.
+
+| Part | Former scripts | New folders | After | State |
+|---|---|---|---|---|
+| Underpass | `city/decks.js` (underpasses) | `domain/levels`, `domain/underpass`, `world/building-kit`, `world/places/underpass` | | Done |
+| Sound | `audio/*` | `audio` | | In progress |
+| Menus and controls | `ui/*` | `ui`, `app` | | In progress |
+| Rail and bus | `traffic/railway*.js`, `bus-*.js` | `domain/transit`, `world/vehicles`, `content/2027` | | In progress |
+| Road traffic | `traffic/vehicles.js`, `traffic.js`, `district-life.js`, `scooters.js` | `domain/traffic`, `world/vehicles` | | In progress |
+| People | `people/*` | `domain/people`, `domain/chase`, `world/people` | | In progress |
+| City kit | `core/*`, `city/*.js`, `old-town/houses.js` | `world/rendering`, `world/building-kit`, `world/city`, `domain/city` | | In progress |
+| Old town, west and market | `old-town/market*.js`, `multergasse.js`, `houses-*.js` | `world/places/old-town` | City kit | Planned |
+| Old town, east and abbey | `old-town/graben.js`, `abbey.js`, `oldtown-details.js` | `world/places/old-town` | City kit | Planned |
+| Places in the valley | `places/station.js`, `neumarkt.js`, `blumenbergplatz.js`, `grabenhalle.js`, `lounge.js`, `centre.js` | `world/places` | City kit | Planned |
+| Places around the city | `places/south.js`, `stadium.js`, `muehlegg.js`, `university.js`, `churches.js`, `places.js`, `hospital.js`, `olma.js`, `espenmoos.js`, `city-park.js` | `world/places` | City kit | Planned |
+| Start of the game | `setup-all.js`, adapters | `app`, `years/2027` | all | Planned |
 
 **When to test:** while a part is being converted, compiler, linter, folder rules and build are enough. When it is finished, its requirements are checked once with the tests that belong to it. All browser tests and the check of the public address run before the live version changes. Two copies can be tested at the same time with `GAME_PORT=4176 tools/test.sh …`.
 
@@ -109,7 +116,7 @@ The game keeps running after every stage and looks the same. Every stage is its 
 
 ## Effort and risks
 
-Rough guess: one working day of Claude, including tests. Writing the roughly 860 KB of own code again is the smaller part, comparing and correcting is the larger one. Stage 4 gives a measured value, the estimate for stage 5 is corrected afterwards.
+Rough guess: one working day of Claude, including tests. Writing the roughly 860 KB of own code again is the smaller part, comparing and correcting is the larger one. Measured with the underpass: 15 minutes for 1700 lines until the geometry was identical, one hour with all tests, of which most was waiting for a free browser. At this speed stage 5 takes 4 to 6 hours with four parts at the same time.
 
 | Risk | Answer |
 |---|---|

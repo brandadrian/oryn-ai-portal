@@ -18,5 +18,64 @@
   { "name": "st. georgen", "x": 368, "z": 908, "angle": 1.4, "pitch": 0.05 },
   { "name": "sitterviadukt", "x": -3972, "z": 2551, "angle": 2.73, "pitch": 0.05 },
   { "name": "kantonsspital", "x": 760, "z": -560, "angle": 0.85, "pitch": 0.1 },
-  { "name": "notkersegg", "x": 1185, "z": -128, "angle": 1.15, "pitch": -0.05 }
+  { "name": "notkersegg", "x": 1185, "z": -128, "angle": 1.15, "pitch": -0.05 },
+  { "name": "unterführung treppe", "x": -508.5, "z": 118, "angle": -0.87, "pitch": -0.2 },
+  {
+    "name": "unterführung rathaus",
+    "x": -518.5,
+    "z": 109.4,
+    "angle": -0.87,
+    "pitch": 0,
+    "walk": [
+      [-508.5, 118],
+      [-519, 109]
+    ]
+  },
+  {
+    "name": "unterführung mitte",
+    "x": -536,
+    "z": 88.5,
+    "angle": 2.27,
+    "pitch": 0,
+    "walk": [
+      [-508.5, 118],
+      [-519, 109]
+    ]
+  },
+  {
+    "name": "unterführung rosenberg",
+    "x": -549.5,
+    "z": 79.5,
+    "angle": -0.87,
+    "pitch": 0,
+    "walk": [
+      [-508.5, 118],
+      [-519, 109]
+    ]
+  },
+  {
+    "name": "unterführung rampe",
+    "x": -571,
+    "z": 78.2,
+    "angle": -2.42,
+    "pitch": 0.05,
+    "walk": [
+      [-508.5, 118],
+      [-519, 109],
+      [-551, 78],
+      [-562, 70],
+      [-567.2, 73.9]
+    ]
+  },
+  {
+    "name": "unterführung west",
+    "x": -634,
+    "z": 214.8,
+    "angle": -0.87,
+    "pitch": 0,
+    "walk": [
+      [-619.5, 208.5],
+      [-626.5, 216.7]
+    ]
+  }
 ]

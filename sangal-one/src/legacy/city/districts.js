@@ -8,6 +8,7 @@ import { S, cos, floor, hypot, sin, sky } from '../core/renderer.js';
 import { collisions } from './trees.js';
 import { buildTile, detailTile, dropTile } from './district-build.js';
 import { levelOn } from './decks.js';
+import { isInOutline } from '../../shared/geometry';
 
 export let districts, SMALL_SCREEN, VIEW, coreParts, coreShown, coreSolids;
 export function tileKey(X, Z) {
@@ -40,15 +41,7 @@ export function tileHeight(t, X, Z) {
   );
 }
 // Häuser sind Vielecke; ausserhalb geladener Kacheln ist alles gesperrt
-export function inRing(r, X, Z) {
-  let c = false;
-  for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
-    let z = r[i + 1],
-      w = r[j + 1];
-    if (z > Z != w > Z && X < ((r[j] - r[i]) * (Z - z)) / (w - z) + r[i]) c = !c;
-  }
-  return c;
-}
+export { isInOutline as inRing };
 export function outside(X, Z) {
   let [a, b, c, d] = districts.area;
   return (
@@ -224,7 +217,7 @@ export function setup() {
     let t = districts.tiles.get(tileKey(X, Z));
     if (!t || !t.ground) return true;
     for (let b of t.solids)
-      if (X > b[0] && X < b[1] && Z > b[2] && Z < b[3] && inRing(b[4], X, Z)) return true;
+      if (X > b[0] && X < b[1] && Z > b[2] && Z < b[3] && isInOutline(b[4], X, Z)) return true;
     return false;
   };
   game.districtGround = function districtGround(X, Z) {

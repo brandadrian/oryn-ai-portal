@@ -1,4 +1,5 @@
 import type { MultergasseContent } from '../content/schemas/multergasse';
+import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
 import type { PhoneContent } from '../content/schemas/phone';
@@ -19,6 +20,7 @@ export interface CityYear {
 export interface YearContent {
   voices: Record<string, string>;
   mustard?: MustardContent;
+  underpasses?: UnderpassesContent;
   scooters?: ScootersContent;
   multergasse?: MultergasseContent;
   neumarkt?: NeumarktContent;

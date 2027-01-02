@@ -16,6 +16,7 @@ import {
   drawFountain,
   drawPlanter,
 } from '../../../world/city/furniture/street-furniture';
+import { drawStreetThings } from '../../../world/city/furniture/street-things';
 import { addOldTownMeshes } from '../../../world/city/old-town-meshes';
 import { plantOldTownTrees } from '../../../world/city/trees';
 import { content, measured } from '../core/loaded-data';
@@ -48,6 +49,9 @@ export function setup(): void {
     large: furniture.fountains,
   });
   parts.market.marketFurniture();
+  const lines = content.buses.lines;
+  const colorOf = (line: string) => lines.find(({ ref }) => ref === line)?.colour ?? '#c9ced4';
+  scene.add(drawStreetThings(content.streetThings, tools, colorOf));
   parts.facades.buildFacades();
   addOldTownMeshes(scene, batch, game.ground, [street, grass, abbeyPaving]);
 }

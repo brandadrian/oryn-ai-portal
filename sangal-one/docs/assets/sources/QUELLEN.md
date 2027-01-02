@@ -169,3 +169,16 @@ Shapes and pictures in `public/assets/models/2027/bus/` are made by our own scri
 ## Sample car of 2027 (FR-122)
 
 Shape and picture in `public/assets/models/2027/car/` are made by our own script `tools/models/car.py`. A compact hatchback of no particular make, no foreign picture or model.
+
+## Small things on the streets (FR-089 12, 2027)
+
+`src/content/2027/street-things.json`. Fetched on 2 January 2027 from Overture Maps, release 2026-12-16.0, theme `base/infrastructure`, which holds the entries of OpenStreetMap (© OpenStreetMap contributors, ODbL).
+
+| Entry | From |
+|---|---|
+| Post box at the Marktplatz, one bench west of the market stalls, black benches without backrest at the Vadian fountain | OpenStreetMap |
+| Places of the other benches, bins and bollards | As drawn in the game before |
+| Stop signs «Marktplatz Bohl»: places | Stops from OpenStreetMap, moved about 2 m so that they do not stand inside the departure displays |
+| Stop signs: line numbers and colours | `buses.json` (OpenStreetMap) |
+
+The look of the things is our own, not copied from a photo or a logo.

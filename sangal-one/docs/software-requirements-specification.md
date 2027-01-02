@@ -539,7 +539,7 @@ flowchart LR
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 1 | After «Los gehts» a loading screen covers the game until everything within the view range of the quality level around the start place is built. The player cannot move behind it. | Browser test on PC and phone: no new part of the city appears after it closes, as long as the player stands |
+| 1 | After «Los gehts» a loading screen covers the game until everything within 150 m of the start place is built, the rest comes in the background ([FR-095](#proposed-fr-095) point 8). The player cannot move behind it. | Browser test on PC and phone: no new part of the city appears within 150 m after it closes |
 | 2 | If everything is already built, the game opens at once. There is no minimum time and no artificial wait. | Browser test: choose, wait, start |
 | 3 | The screen shows a picture of the start place taken from the game, its name, a progress bar and one saying. There is one picture per start place, at most 150 KB each. | Browser test at all six places, size check |
 | 4 | The progress is real: finished parts of all needed parts. It never goes back. | Unit test, browser test with a slow connection |
@@ -584,7 +584,7 @@ flowchart LR
 
 ### <a id="proposed-fr-095"></a>FR-095 Fast first load
 
-Status: **Proposed** on 2 January 2027. No game code and no server change before Adrian has confirmed it.
+Status: **Confirmed** by Adrian on 2 January 2027, with the change to FR-092 and the goals. Server settings are changed for the preview first, live only after Adrian's yes.
 
 Why: the first load of the live address takes too long for Adrian, on PC and on the phone.
 
@@ -612,7 +612,7 @@ Not measured: a real phone and Adrian's Windows PC. A test with an emulated phon
 | 5 | Pictures are WebP and look the same. | Pictures side by side, Adrian looks |
 | 6 | The server compresses code, data and tiles. | `curl` on the live address |
 | 7 | At the second visit unchanged files are not downloaded again, and a new version is there at once. | Browser test, check after publishing |
-| 8 | At the first visit the game opens when the surroundings within 150 m of the start place are built. The rest of the city comes in the background and may appear in the distance. This replaces the view range in point 1 of [FR-092](#proposed-fr-092). | Browser test |
+| 8 | At the first visit the game opens when the surroundings within 150 m of the start place are built. The rest of the city comes in the background and may appear in the distance. The same applies to [FR-092](#proposed-fr-092) point 1. | Browser test |
 | 9 | Computing that is not needed to start (walkable places, painted textures) happens later or in a worker, without visible stutter. | Start time before and after, `tools/test.sh speed` |
 
 ## Assumptions and open issues

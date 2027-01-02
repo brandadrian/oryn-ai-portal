@@ -184,7 +184,7 @@ Measured before the plan, on 2 January 2027 on the live version with a Mac with 
 
 ## Stage 9: Fast first load
 
-Proposed, waits for Adrian's confirmation of [FR-095](../software-requirements-specification.md#proposed-fr-095). Comes after the conversion of [plan-005](plan-005-code-structure.md), together with stage 8. The packages are in the order of their effect, each one is measured before and after.
+Confirmed by Adrian on 2 January 2027 ([FR-095](../software-requirements-specification.md#proposed-fr-095)). Comes after the conversion of [plan-005](plan-005-code-structure.md), together with stage 8. The packages are in the order of their effect, each one is measured before and after.
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|

@@ -107,7 +107,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-042"></a>FR-042 | Shopping streets | Neumarkt, the whole Multergasse and Marktplatz have detailed facades, shop fronts with windows, signs and goods, and street furniture. Marktplatz comes as close to reality as possible, with Rondelle, cinema Scala, McDonald's, Waaghaus, Coop City and US-Mex. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-043"></a>FR-043 | Grabenhalle, hospital and park | Grabenhalle, Kantonsspital and Stadtpark are modelled by hand with their surroundings. The park has its paths, trees, benches and lawns. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-044"></a>FR-044 | Stadium surroundings | The football stadium in Winkeln and the area around it are detailed: shopping arena, squares, access roads, parking and stops. | Shall | S-01 | UC-01, UC-05 |
-| <a id="fr-045"></a>FR-045 | Olma surroundings | The Olma grounds are detailed: halls, entrances, open areas and the neighbouring streets. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-045"></a>FR-045 | Olma surroundings | The Olma grounds are detailed: halls, entrances, open areas and the neighbouring streets. Layout: [FR-064 detail](#proposed-fr-064). | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-046"></a>FR-046 | Appenzeller Bahn | A train of the Appenzeller Bahnen in its current colours passes through the city every few minutes on its real track, from the station over Marktplatz and Spisertor, and stops at its stops. Traffic and pedestrians keep clear of it. | Shall | S-01 | UC-01, UC-02 |
 | <a id="fr-047"></a>FR-047 | Rega at the hospital | From time to time a Rega helicopter flies to Kantonsspital, lands there and leaves again. The rotor is only heard nearby. | Should | S-01 | UC-01 |
 | <a id="fr-048"></a>FR-048 | Choose the start | At the start the player chooses where to begin: Marktplatz (default), railway station, university, Olma, Drei Weieren or stadium. | Shall | S-01 | UC-01 |
@@ -126,7 +126,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-061"></a>FR-061 | Event layer | An event adds stalls, decoration and crowds to existing places. Its objects are loaded only when the event is active and are gone when it ends. A normal day is as fast as before. | Shall | S-01 | UC-09 |
 | <a id="fr-062"></a>FR-062 | Crowds | Audience, parades and fans consist of many simple figures that walk on set paths or stand at set places. Vehicles do not drive through them. | Shall | S-01 | UC-09 |
 | <a id="fr-063"></a>FR-063 | Match day | Fans in green and white walk from Bahnhof Winkeln to the stadium, with flags, scarves and invented chants. The stands are full and there are food stands outside. | Shall | S-01 | UC-09 |
-| <a id="fr-064"></a>FR-064 | OLMA | The Olma grounds show market stalls, animals, fairground rides and the piglet race. The food stands sell bratwurst, without mustard. | Shall | S-01 | UC-09 |
+| <a id="fr-064"></a>FR-064 | OLMA | The Olma grounds show market stalls, animals, fairground rides and the piglet race. The food stands sell bratwurst, without mustard. Checks: [detail](#proposed-fr-064). | Shall | S-01 | UC-09 |
 | <a id="fr-065"></a>FR-065 | Kinderfest | Children in white with flower wreaths walk in a parade through the old town. There are stands with bratwurst. | Should | S-01 | UC-09 |
 | <a id="fr-066"></a>FR-066 | Aufgetischt | Jugglers, acrobats and musicians perform at several places in the old town. The audience stands around them in circles, and a hat collects coins. | Should | S-01 | UC-09 |
 | <a id="fr-067"></a>FR-067 | Event sounds | All sounds of the events are generated in the game. Real chants, songs or recordings are not used. | Shall | S-01 | UC-09 |
@@ -140,6 +140,8 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-075"></a>FR-075 | Mission «Bsuech bim Pipo» | The player visits Pipo and brings him his lost binoculars. | Should | S-01 | UC-10 |
 | <a id="fr-076"></a>FR-076 | Mission «Uf a s OpenAir» | The player goes to the OpenAir (FR-083) and finds the lost things of a tent neighbour. Checks: [detail](#proposed-fr-083-mission). | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-077"></a>FR-077 | Mission «Söilirenne» | At the Olma (FR-064) the player cheers a piglet to the finish. There are no bets with money. | Should | S-01 | UC-09, UC-10 |
+| <a id="fr-076"></a>FR-076 | Mission «Uf a s OpenAir» | The player goes to the OpenAir (FR-083) and finds the lost things of a tent neighbour. | Should | S-01 | UC-09, UC-10 |
+| <a id="fr-077"></a>FR-077 | Mission «Söilirenne» | At the Olma (FR-064) the player cheers a piglet to the finish. There are no bets with money. Checks: [detail](#proposed-fr-077). | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-078"></a>FR-078 | Swimming and mission «Bade i de Drei Weiere» | The player can swim in the ponds of Drei Weieren and get out at the jetties and the shore. Nobody can drown. In the mission the player swims a round. | Should | S-01 | UC-01, UC-10 |
 | <a id="fr-079"></a>FR-079 | Camera | The phone has a camera. The player takes photos with it and looks at the last ones. They stay on the device. | Should | S-01 | UC-01, UC-10 |
 | <a id="fr-080"></a>FR-080 | Mission «D Rega landet» | With Pipo on the roof of Kantonsspital the player photographs the Rega (FR-047) while it lands. The photo counts if the helicopter is well in the picture. | Should | S-01 | UC-10 |
@@ -385,6 +387,47 @@ Why: Adrian described the figures on 2 January 2027, see [characters.md](charact
 | 7 | Jakob | FR-058 | Outside the mission too, his boasts fall apart in the picture, as in the examples of [plan-007](plan/plan-007-hsg-audimax.md#lines-of-jakob-examples): the watch has stopped, the briefcase springs open with only a sandwich inside, his yacht is a pedalo. Afterwards he says «Das isch … geplant gsi.» | Browser test |
 | 8 | Beat Breu | FR-069 | Now and then he rides through the city on his bike, also without a call. | Browser test |
 | 9 | Marc Zellweger | FR-070 | He has long hair. The face stays the plain one. | Picture |
+
+### <a id="proposed-fr-064"></a>FR-064 OLMA (detail)
+
+Status: **Proposed**, waits for Adrian's confirmation. Not built. It applies while the event «OLMA» is chosen ([FR-060](#fr-060)) and refines [FR-064](#fr-064), [FR-045](#fr-045) and the sounds of [FR-067](#fr-067). Facts, sources and measured space: [olma.md](assets/sources/olma.md). 2027 only ([NFR-013](#nfr-013)).
+
+Why: Adrian wants the Olma fully specified before it is built.
+
+![Layout of the Olma in the game](assets/images/olma-layout.png)
+
+Which building of the game is which hall is matched by eye against the official site plan and is checked in the running game before building.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The halls stand as in the plan above, each with its number on a sign. The building of the arena is replaced by an open oval with stands around sand. | Walk around, compare with the [site plan](assets/sources/olma.md#site) |
+| 2 | The player can walk into two halls: Halle 7 (animals) and Halle 4/5 (tasting). The others are seen from outside, with doors, signs and flags. | Walk into both |
+| 3 | Halle 7: at least 6 cows, 2 calves, 4 pigs with piglets, 4 goats and 4 sheep in clean pens with straw, water and feed. Near an animal the player can stroke it or give a kid a bottle. No animal is hurt, chased or shown for slaughter. | Walk through, Adrian listens and looks |
+| 4 | Halle 4/5: at least 6 stalls with invented names, visitors with glasses, and a table of regulars. The player can taste cheese or apple juice. Nobody is shown drunk. | Walk through |
+| 5 | Outside between the halls (F2, F3) there are at least 12 stalls: bratwurst, cheese, Magenbrot, candyfloss, cider, vegetable peeler demonstrator and farm machines. All names are invented, no logo of an exhibitor is used. | Walk, content check |
+| 6 | The bratwurst stalls sell sausage with a Bürli and no mustard. Whoever asks for mustard gets an outraged answer from the seller and two bystanders. Nobody is chased or hurt. | Buy a sausage, ask for mustard |
+| 7 | The fun fair is at Spelteriniplatz: a Ferris wheel, a free-fall tower, a carousel, bumper cars, a shooting booth and a children's ride. All of them move. The player can ride the Ferris wheel and get off after one turn. | Walk there, ride |
+| 8 | Market stalls line the way from the fun fair along the street to the south-west entrance, at least 30 of them, and the way stays walkable. | Walk from Spelteriniplatz to the entrance |
+| 9 | Visitors walk on set paths and stand at stalls ([FR-062](#fr-062)): families with pushchairs, farmers in Edelweiss shirts, some in traditional costume, children with balloons. No real person is copied. | Look, content check |
+| 10 | A parade with invented groups (cows with bells, costume groups, a brass band, whip crackers, a large pig float) walks from Brühltor along Museumstrasse, Parkstrasse, Notkerstrasse and Sonnenstrasse to the grounds. It starts when the player comes near its way, and again at the earliest 5 minutes after it ends. | Watch it pass |
+| 11 | Sounds are generated in the game: murmur of the crowd, cowbells, pig grunts, rides, calls of stallholders with invented sentences. No real song or recording ([FR-067](#fr-067)). | Adrian listens |
+| 12 | A normal day is as fast as before ([FR-061](#fr-061)). During the event the speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | Measurement on PC and phone |
+
+Not part of this: buying tickets, exhibitors, the opening ceremony, a guest canton with its own show, the rope park and the other halls inside.
+
+### <a id="proposed-fr-077"></a>FR-077 Mission «Söilirenne» (detail)
+
+Status: **Proposed**, waits for Adrian's confirmation. Not built. The race itself runs also without the mission. Facts: [olma.md](assets/sources/olma.md#pig-race).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Five piglets with invented names, race numbers 1 to 5 and coats in five colours wait in start boxes. | Look |
+| 2 | While the player is at the arena a race starts about every 2 minutes: a horn sounds, the boxes open, the piglets run a left turn over sand and one small hurdle to a feed trough. A race lasts 20 to 40 seconds. | Watch three races |
+| 3 | Any of the five can win. A piglet may stop, sniff or turn round for a moment. At the trough all of them eat. | Unit test of the race, watch |
+| 4 | An invented announcer comments in speech bubbles and voice. He jokes about the race, not about people. | Adrian listens, content check |
+| 5 | Without the mission the player can watch from the stands. | Browser test |
+| 6 | Mission: the player picks one piglet and cheers by tapping in rhythm (key or touch). Good rhythm makes it faster, but does not guarantee the win. The mission is done when the chosen piglet finishes in the first two. Otherwise the player can try again. | Browser test on PC and phone |
+| 7 | No money, no bets, no prizes in francs. | Review |
 
 ### <a id="proposed-fr-084"></a>FR-084 The man with the dog
 

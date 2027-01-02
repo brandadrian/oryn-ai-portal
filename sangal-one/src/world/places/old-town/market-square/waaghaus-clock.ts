@@ -15,15 +15,18 @@ const HANDS = [
   [2.45, 140, 18],
 ] as const;
 
+/** Three leaves that fan out into the corner. Mirrored shapes only: turned hooks would look like a swastika. */
 function paintCorners(context: Context): void {
-  context.lineWidth = 7;
-  context.strokeStyle = '#ecd6b4';
-  for (const [x, y] of CORNERS)
-    for (let i = 0; i < 4; i++) {
+  context.fillStyle = '#ecd6b4';
+  for (const [x, y] of CORNERS) {
+    const outwards = Math.atan2(y - 256, x - 256);
+    for (const spread of [-0.9, 0, 0.9]) {
+      const angle = outwards + spread;
       context.beginPath();
-      context.arc(x + (i % 2 ? 18 : -18), y + (i > 1 ? 18 : -18), 15, i, i + 5);
-      context.stroke();
+      context.ellipse(x + 14 * Math.cos(angle), y + 14 * Math.sin(angle), 17, 7, angle, 0, 7);
+      context.fill();
     }
+  }
 }
 
 function paintDisc(context: Context, radius: number, color: string): void {

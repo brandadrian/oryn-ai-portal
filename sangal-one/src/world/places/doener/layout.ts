@@ -19,6 +19,8 @@ export const WINDOW = { from: 1.96, to: 5.24, sill: 0.45 };
 export const COUNTER = { along: 3.5, width: 0.68, from: 1.5, to: 6.3, height: 1.08 };
 export const SPIT = { along: 4.86, depth: 1.35 };
 export const HOST: { along: number; depth: number } = { along: 4.52, depth: 2.55 };
+/** Before the counter, where the Döner is ordered */
+export const GUEST: { along: number; depth: number } = { along: 2.95, depth: 2.55 };
 export const TABLES = { along: 1.36, depths: [3.1, 4.5, 5.9] };
 export const LOUNGE = { along: 2.9, depth: 8.1 };
 

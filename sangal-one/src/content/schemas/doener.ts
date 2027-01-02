@@ -1,6 +1,9 @@
 // Haus des Döners, Spisergasse 41: front, room and the man behind the counter (FR-133)
 import { z } from 'zod';
-import { color, pair, text } from './basics';
+import { color, keyLetter, pair, text } from './basics';
+
+/** He calls everybody «Chef» */
+const linesWithChef = z.array(text.refine((line) => line.includes('Chef'), 'must say «Chef»')).min(1);
 
 export const doener = z.strictObject({
   source: text,
@@ -16,12 +19,22 @@ export const doener = z.strictObject({
   neon: text,
   /** Colours of the cans in the fridge */
   drinks: z.array(color).min(1),
+  /** Said in turn, each needs a voice file */
   host: z.strictObject({
-    /** Said in turn, each needs a voice file */
-    greetings: z
-      .array(text)
+    greetings: linesWithChef.min(6),
+    /** At the counter */
+    questions: linesWithChef,
+    /** While he cuts */
+    working: linesWithChef,
+    handing: linesWithChef,
+    goodbyes: linesWithChef,
+  }),
+  order: z.strictObject({
+    label: text,
+    kinds: z
+      .array(z.strictObject({ key: keyLetter, text, fillings: z.array(color).min(1) }))
       .min(1)
-      .refine((lines) => lines.every((line) => line.includes('Chef')), 'must say «Chef» in every greeting'),
+      .max(4),
   }),
 });
 

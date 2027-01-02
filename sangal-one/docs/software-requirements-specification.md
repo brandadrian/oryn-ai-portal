@@ -1527,7 +1527,7 @@ Sample first: Wirtschaft zur alten Post, because its side to the street is known
 
 ### <a id="proposed-fr-133"></a>FR-133 Haus des Döners
 
-Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. The sample is built, the rest is not. Order of work and tests: [plan-031](plan/plan-031-haus-des-doeners.md).
+Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. Adrian liked the sample on the same day: «haus des döners ist cool ja mach den so». Ordering, eating and all lines are built, guests (#4) and sounds (#10) are not. Order of work and tests: [plan-031](plan/plan-031-haus-des-doeners.md).
 
 Why: Adrian asked on 2 January 2027: «mach noch haus der döners in der spisergasse möglichst realistisch, man kann rein und einen döner bestellen. der inhaber ist immer gut gelaunt und begrüsst jeden mit "Chef"». Figure: [the Döner man](characters.md#doener-man). Facts and sources: [interiors.md](assets/sources/interiors.md#haus-des-döners-spisergasse-41). Only 2027.
 

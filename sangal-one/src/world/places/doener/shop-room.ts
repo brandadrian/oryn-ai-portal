@@ -62,9 +62,9 @@ export class ShopRoom {
   readonly #spit: Mesh;
   readonly #release: (() => void)[] = [];
 
-  constructor(content: DoenerContent, place: ShopPlace) {
+  constructor(content: DoenerContent, place: ShopPlace, pictureScale: number) {
     const random = createRandomFor(SEED);
-    const map = paintRoomPicture(content, random);
+    const map = paintRoomPicture(content, random, pictureScale);
     const material = new MeshBasicMaterial({ map, vertexColors: true, side: DoubleSide });
     const still = new LitShapes(LAMPS, ([along, depth, up]) => place.at(along, depth, up));
     drawRoom(still, random);

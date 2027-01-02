@@ -1,10 +1,18 @@
-// Something to eat or drink from a kiosk: Milchhüsli (FR-110) and Kiosk Georg in St. Georgen (FR-109).
+// Something to eat or drink in the hand of the player, and the kiosks that sell it: Milchhüsli (FR-110) and
+// Kiosk Georg in St. Georgen (FR-109). The Döner (FR-133) uses the same hand.
 // Rules: src/domain/people/glace.ts, figures: src/world/people/glace-props.ts
 import { isInWater } from '../../../domain/city/water';
-import { COUNTER_REACH_M, Glace } from '../../../domain/people/glace';
+import { COUNTER_REACH_M, EATING_SECONDS, Glace } from '../../../domain/people/glace';
 import { readingSeconds } from '../../../domain/phone/phone-call';
 import type { Point } from '../../../shared/geometry';
-import { createHeldGoods, createSeller, type Good, type SellerLook } from '../../../world/people/glace-props';
+import {
+  createHeldGoods,
+  createSeller,
+  type Good,
+  type HeldThing,
+  type SellerLook,
+} from '../../../world/people/glace-props';
+import { PlayerHand } from '../../people/player-hand';
 import { content } from '../core/loaded-data';
 import { game } from '../core/state';
 import { isAnyWindowOpen } from '../open-windows';
@@ -34,6 +42,13 @@ interface Counter {
 
 /** There is one hand, so there is one thing to eat at a time */
 export const glace = new Glace();
+const hand = new PlayerHand(() => parts.people.hero);
+
+/** The player starts to eat the thing with this number */
+export function takeInHand(held: HeldThing, index: number): void {
+  glace.take();
+  hand.take(held, index);
+}
 
 const pointOf = ([x, z]: readonly [number, number]): Point => ({ x, z });
 
@@ -68,10 +83,8 @@ function isInPond(x: number, z: number): boolean {
 
 const distanceTo = ({ x, z }: Point): number => Math.hypot(game.x - x, game.z - z);
 
-type Held = ReturnType<typeof createHeldGoods>;
-
 /** Seller and question of a counter. Returns its step; `first` is the place of its goods among all */
-function openCounter(counter: Counter, held: Held, first: number): () => void {
+function openCounter(counter: Counter, held: HeldThing, first: number): () => void {
   const { question, sellerLine, goods, guest, seller: place, lift, turn, look } = counter;
   const { kit, plainFace } = parts.streetPeople.streetPeople;
   const shapes = { ...kit.shapes, ball: kit.shapes.round };
@@ -82,8 +95,7 @@ function openCounter(counter: Counter, held: Held, first: number): () => void {
     options: goods.map(({ key, text }, index) => ({ id: String(index), key, text })),
     onPick: (id) => {
       choice.open = false;
-      glace.take();
-      held.show(first + Number(id));
+      takeInHand(held, first + Number(id));
       kit.talk(seller, sellerLine, readingSeconds(sellerLine) * 1000);
     },
   });
@@ -99,18 +111,7 @@ function openCounter(counter: Counter, held: Held, first: number): () => void {
 }
 
 /** In a vehicle both hands are needed, in the funicular they are not seen */
-const isSeated = (): boolean => game.drive || parts.funicular.riding;
-
-/** The arm with the thing in the hand, now and then it goes to the mouth */
-function raiseArm(held: Held): void {
-  const arm = parts.people.hero.limbs[1]?.arm;
-  if (!arm || glace.secondsLeft <= 0) {
-    held.group.visible = false;
-    return;
-  }
-  if (held.group.parent !== arm) arm.add(held.group);
-  arm.rotation.x = -1.2 - 0.6 * Math.max(0, Math.sin(glace.secondsLeft * 1.6) - 0.4);
-}
+export const isSeated = (): boolean => game.drive || parts.funicular.riding;
 
 export function setup(): void {
   const { kit } = parts.streetPeople.streetPeople;
@@ -132,7 +133,7 @@ export function setup(): void {
     before(seconds);
     const isAtCounter = counters.some(({ guest }) => distanceTo(guest) <= COUNTER_REACH_M);
     glace.update(seconds, { isDriving: isSeated(), isInWater: !isAtCounter && isInPond(game.x, game.z) });
-    raiseArm(held);
+    hand.update(glace.secondsLeft, EATING_SECONDS);
     for (const step of steps) step();
   };
 }

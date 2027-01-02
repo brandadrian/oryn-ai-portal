@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import content from '../../src/content/2027/dreiweieren.json' with { type: 'json' };
 import muehlegg from '../../src/content/2027/muehlegg.json' with { type: 'json' };
 import { test } from './game-page';
+import { isHolding, passTime } from './held-thing';
 
 const { at, turn, question, flavours, sellerLine } = content.kiosk;
 const [houseX = 0, houseZ = 0] = at;
@@ -13,8 +14,8 @@ const counter = {
   z: houseZ + FRONT_M * Math.cos(turn) - ALONG_M * Math.sin(turn),
 };
 const LOAD_MS = 20_000;
-/** Eating takes 28 s of the game, a slow computer needs longer */
-const EATEN_MS = 60_000;
+/** Eating takes 28 s */
+const EATEN_S = 30;
 
 test('fetch a Glace at the Milchhüsli and eat it', async ({ game }) => {
   test.setTimeout(150_000);
@@ -29,23 +30,18 @@ test('fetch a Glace at the Milchhüsli and eat it', async ({ game }) => {
   await expect(game.page.getByText(sellerLine)).toBeVisible();
 
   // Nothing new while eating, and a new one afterwards
-  await game.page.waitForTimeout(5000);
+  await passTime(game.page, EATEN_S / 2);
+  expect(await isHolding(game.page)).toBe(true);
   await expect(offer).toBeHidden();
-  await expect(offer).toBeVisible({ timeout: EATEN_MS });
+  await passTime(game.page, EATEN_S / 2);
+  await expect(offer).toBeVisible();
+  expect(await isHolding(game.page)).toBe(false);
 });
-
-/** Everything of the Glace is drawn with the arm of the player, it must not stay behind in the crowd */
-const drawnGlace = (): boolean[] => {
-  const arm = (
-    window.hero as unknown as { limbs: { arm: { children: { type: string; visible: boolean }[] } }[] }
-  ).limbs[1]?.arm;
-  return (arm?.children ?? []).filter(({ type }) => type === 'Group').map(({ visible }) => visible);
-};
 
 test('the player starts without a Glace in the hand', async ({ game }) => {
   await game.begin();
   await game.page.waitForTimeout(1000);
-  expect(await game.page.evaluate(drawnGlace)).toEqual([]);
+  expect(await isHolding(game.page)).toBe(false);
 });
 
 test('buy a nut croissant at Kiosk Georg in St. Georgen (FR-109)', async ({ game }) => {
@@ -59,5 +55,5 @@ test('buy a nut croissant at Kiosk Georg in St. Georgen (FR-109)', async ({ game
   await offer.getByRole('button', { name: goods[2]?.text }).click();
   await expect(offer).toBeHidden();
   await expect(game.page.getByText(thanks)).toBeVisible();
-  expect(await game.page.evaluate(drawnGlace)).toEqual([true]);
+  expect(await isHolding(game.page)).toBe(true);
 });

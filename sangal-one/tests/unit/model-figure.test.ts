@@ -1,7 +1,7 @@
 import { Bone, Group, Vector3, type Object3D } from 'three';
 import { describe, expect, it } from 'vitest';
 import models from '../../src/content/2027/models.json';
-import { createModelFigure } from '../../src/world/people/player/model-figure';
+import { createModelFigure, LEFT_PALM } from '../../src/world/people/player/model-figure';
 import type { Idling } from '../../src/world/people/player/idle-pose';
 import type { PlayerLimbs } from '../../src/world/people/player/limbs';
 
@@ -88,6 +88,15 @@ describe('the modelled figure of the player (FR-125)', () => {
     const grip = new Vector3(0, -0.57, 0).applyEuler(left.arm.rotation).add(left.arm.position);
     // The wrist is a little short of the palm
     expect(placeOf('hand_l').distanceTo(grip)).toBeLessThan(0.12);
+  });
+
+  it('has a place for a thing in the left palm, which goes up with the arm', () => {
+    const { model, left, placeOf } = createFigure();
+    expect(model.getObjectByName(LEFT_PALM)?.parent).toBe(model.getObjectByName('hand_l'));
+    const resting = placeOf(LEFT_PALM);
+    expect(resting.distanceTo(placeOf('hand_l'))).toBeLessThan(0.12);
+    left.arm.rotation.x = -1.4;
+    expect(placeOf(LEFT_PALM).y).toBeGreaterThan(resting.y + 0.3);
   });
 
   it('wears hair and glasses on the head', () => {

@@ -1,4 +1,4 @@
-import type { BufferGeometry, Material } from 'three';
+import type { BufferGeometry, MeshStandardMaterial } from 'three';
 import { paintTexture, type Context, type Fill } from '../rendering/canvas-texture';
 import { createSurface } from '../rendering/materials';
 import { showPictureFromFront } from './pipo-face';
@@ -105,14 +105,33 @@ function paintSmile(pen: Context, fill: Fill): void {
     curve(pen, [128 + side * 27, 148, 128 + side * 54, 158, 128 + side * 54, 184], 3, '#b07a5e');
 }
 
-/** A painted laughing face that belongs to nobody. `shape` is the plain face that all figures share. */
-export function createLaughingFace(shape: BufferGeometry): [BufferGeometry, Material] {
-  const picture = paintTexture(256, 256, (pen, fill) => {
+const paintFace = () =>
+  paintTexture(256, 256, (pen, fill) => {
     pen.lineCap = 'round';
     paintSkin(pen, fill);
     for (const side of [-1, 1]) paintEye(pen, side);
     paintNose(pen, fill);
     paintSmile(pen, fill);
   });
-  return [showPictureFromFront(shape), createSurface(picture)];
+
+/** A painted laughing face that belongs to nobody. Its picture is only in memory between `paint` and `release`. */
+export class LaughingFace {
+  readonly parts: [BufferGeometry, MeshStandardMaterial];
+
+  /** `shape` is the plain face that all figures share. */
+  constructor(shape: BufferGeometry) {
+    this.parts = [showPictureFromFront(shape), createSurface(null)];
+  }
+
+  paint(): void {
+    const [, material] = this.parts;
+    material.map ??= paintFace();
+    material.needsUpdate = true;
+  }
+
+  release(): void {
+    const [, material] = this.parts;
+    material.map?.dispose();
+    material.map = null;
+  }
 }

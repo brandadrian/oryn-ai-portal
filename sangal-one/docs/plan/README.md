@@ -32,7 +32,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-024](plan-024-drei-weieren.md) | Drei Weieren as in reality: water, shore, baths | In preview |
 | [plan-035](plan-035-simple-touch.md) | Simple touch controls with few buttons | In progress |
 | [plan-026](plan-026-beer-gardens.md) | Restaurants with guests outside | Built at all places. Speed, memory and sound to be tested |
-| [plan-031](plan-031-haus-des-doeners.md) | Haus des Döners to walk into | Sample built, Adrian has not seen it yet |
+| [plan-031](plan-031-haus-des-doeners.md) | Haus des Döners to walk into | Look confirmed. Order and eating built, guests and sounds open |
 
 **Order of work** (Adrian, 2 January 2027): plan-005, then the training at Espenmoos ([FR-070](../software-requirements-specification.md#proposed-fr-070), [FR-082](../software-requirements-specification.md#proposed-fr-082)), the phone at the bottom right and the faster first load ([FR-095](../software-requirements-specification.md#proposed-fr-095)), then light and people with the Marktplatz as the sample, buses and trains, and after that the HSG.
 

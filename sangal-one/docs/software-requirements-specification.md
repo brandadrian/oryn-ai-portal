@@ -175,6 +175,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-118"></a>FR-118 | Walk into buildings | Later: a list of buildings the player can walk into, see [list](#proposed-fr-118). | Could | S-01 | UC-05 |
 | <a id="fr-105"></a>FR-105 | Displays, signs and posters | In 2027 the departure boards show the buses and trains that really come in the game, map, tasks, hints and buttons look alike and are easy to read, and the city has invented posters. Three parts, each built on its own. Checks: [detail](#proposed-fr-105). | Should | S-01 | UC-01, UC-02 |
 | <a id="fr-120"></a>FR-120 | Continue after a reload | After the page is reloaded, the player stands where they were, without the start screen. Checks: [detail](#proposed-fr-120). | Should | S-01 | UC-01 |
+| <a id="fr-137"></a>FR-137 | Market crier, chestnut seller and Pipo's greeting | In 2027 a crier sells Magenbrot at Marktplatz, a seller offers hot chestnuts at the station, and Pipo greets at every start of the game. Checks: [detail](#proposed-fr-137). | Could | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -1220,6 +1221,26 @@ Why: Adrian asked on 2 January 2027 that the last position is kept in the browse
 | 5 | If the saved place cannot be read or lies outside the city, the start screen is shown. If it is inside a house, for example after an update, the player stands at the nearest free place. | Unit test |
 | 6 | A place in the address has priority over the saved place. The start screen stays reachable from the game. | Browser test |
 | 7 | If the page is interrupted several times in a row, the start screen is shown, as today. | Unit test |
+
+### <a id="proposed-fr-137"></a>FR-137 Market crier, chestnut seller and Pipo's greeting
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet.
+
+Why: Adrian asked on 2 January 2027 for more life through voices: somebody who cries «Rohner Magebrot!» as on a market, hot chestnuts at the station, and a greeting of Pipo at the start. Only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | An invented market crier stands at a Magenbrot stand on Marktplatz. The stand says «Rohner Magenbrot» in plain letters, not a copied logo, and the figure stands for nobody of the company. It blocks no way. Only in 2027. | Unit test of the place, picture |
+| 2 | The crier calls only «Rohner Magebrot!», drawn out as on a market, in three slightly different intonations in turn. | Unit test, Adrian listens |
+| 3 | The call is only heard near the stand, comes from its place and has pauses in between, so that it does not get on one's nerves. | Unit test of distance and pause, Adrian walks around |
+| 4 | An invented chestnut seller with a stall and an oven stands all year on Bahnhofplatz, outside at the main entrance and not on the platforms. The wooden stall with a roof is also the market stall at the entrance of FR-130, no second one is built. It overlaps nothing and leaves ways and entrances free. Its place is one value in the content. | Unit test of the place, look in the running game |
+| 5 | The seller calls «Heissi Maroni!» when the player is near, with pauses. | Unit test |
+| 6 | With E, on a phone with the button, the player buys a bag of chestnuts, in the same way as at Wurst-Trudi's sausage stand ([FR-068](#fr-068)). | Unit test, browser test on PC and phone |
+| 7 | At every start of the game, after «Los gehts», Pipo says «Hoi mitenand», once per start. Away from him it comes as a short radio call with subtitle, near him he waves and says it directly. | Unit test, Adrian listens |
+| 8 | When the game goes on after a reload ([FR-120](#proposed-fr-120)), the greeting comes after the first click or key press, when the browser allows sound. | Unit test, browser test |
+| 9 | The call «Hoi mitänaaaand» of [FR-052](#fr-052) stays, but never follows the greeting directly. | Unit test |
+| 10 | Voices are made with the free voice generator of the game, never after a real person, and sounds are CC0, CC BY with the author named or own ([NFR-005](#nfr-005)). They follow the volume settings ([FR-054](#fr-054)) and never start before the first input. | Check of the source list, unit test |
+| 11 | Both figures look like the new people of [FR-089](#proposed-fr-089). | Picture, Adrian compares |
 
 ## Assumptions and open issues
 

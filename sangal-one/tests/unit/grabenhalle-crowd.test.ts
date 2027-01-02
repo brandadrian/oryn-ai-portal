@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import blumenbergplatz from '../../src/content/2027/blumenbergplatz.json';
 import buses from '../../src/content/2027/buses.json';
 import grabenhalle from '../../src/content/2027/grabenhalle.json';
 import people from '../../src/content/2027/people.json';
 import traffic from '../../src/content/2027/road-traffic.json';
-import { crowdOf, planCrowd } from '../../src/domain/people/place-crowd';
+import { crowdOf, planCrowd, type BusyPlace } from '../../src/domain/people/place-crowd';
 import { carriageways, isOnStreet } from '../../src/domain/people/street-rule';
 import { createRandom } from '../../src/shared/random';
 
@@ -26,8 +27,9 @@ const isInside = (x: number, z: number, outline: Outline): boolean =>
 const isFree = (x: number, z: number): boolean =>
   !isOnStreet([x, z], streets) && !houses.some((outline) => isInside(x, z, outline));
 
+const road = blumenbergplatz.asphalt[5]?.slice(3, 12) as Outline;
 const index = people.places.findIndex(({ name }) => name === 'Grabenhalle');
-const place = people.places[index];
+const place = people.places[index] as (BusyPlace & { pc: number; phone: number }) | undefined;
 const atTheDoor = grabenhalle.visitors.reduce((sum, { count }) => sum + count, 0);
 
 describe('people in front of the Grabenhalle (FR-115)', () => {
@@ -39,5 +41,10 @@ describe('people in front of the Grabenhalle (FR-115)', () => {
     const plan = planCrowd(place, crowdOf(place, number, 0), isFree, createRandom(4100 + index));
     const placed = plan.walks.length + plan.standing.length + plan.sitting.length;
     expect(placed + atTheDoor).toBe(total);
+    // The kerb in front of the hall, from the painted road of the Blumenbergplatz
+    const onRoad = [...plan.benches, ...plan.standing, ...plan.sitting].filter(({ x, z }) =>
+      isInside(x, z, road),
+    );
+    expect(onRoad).toEqual([]);
   });
 });

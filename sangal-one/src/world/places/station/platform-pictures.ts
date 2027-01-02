@@ -15,7 +15,7 @@ const GROUND_PX = { width: 512, height: 1024 };
 /** Metres along the tracks until the ground repeats */
 export const GROUND_REPEAT_M = 4;
 /** Metres across the tracks that the whole picture shows */
-const GROUND_ACROSS_M = 6.4;
+const GROUND_ACROSS_M = 9.6;
 /** The flat top with its lines, measured from the edge; above it only asphalt */
 const TOP_M = 3.3;
 const SLAB_M = 0.48;
@@ -24,6 +24,8 @@ const RIBS_M = [0.6, 0.71, 0.82, 0.93];
 const RIB_M = 0.06;
 const FIELD_M = 0.56;
 const FIELD_FROM_M = 5.8;
+/** Ballast with its sleepers, the top part of the picture */
+const BED_M = { from: 6.6, to: 9.5, sleepers: 7, sleeper: 0.26, length: 2.5, gauge: 1.48 };
 const SEED = { ground: 1301, poster: 1302, boards: 1303 };
 
 const shareUp = (metres: number): number => metres / GROUND_ACROSS_M;
@@ -46,6 +48,9 @@ export const KNOBS: PicturePart = [
 ];
 /** The ribs alone, for guide lines: bottom and top */
 export const RIBS: readonly [number, number] = [shareUp(0.5), shareUp(0.97)];
+
+/** Ballast with sleepers: bottom and top */
+export const BED: readonly [number, number] = [shareUp(BED_M.from), shareUp(BED_M.to)];
 
 function paintAsphalt(context: Context, fill: Fill, random: Random): void {
   const { width, height } = GROUND_PX;
@@ -100,12 +105,42 @@ function paintKnobs(context: Context): void {
     }
 }
 
+function paintBed(fill: Fill, random: Random): void {
+  const { width } = GROUND_PX;
+  const top = pxDown(BED_M.to + 0.1);
+  const height = pxDown(BED_M.from - 0.1) - top;
+  fill(0, top, width, height, '#6f675d');
+  for (let stone = 0; stone < 6000; stone++) {
+    const size = 3 + random() * 6;
+    const tone = Math.floor(70 + random() * 90);
+    const color = `rgb(${tone + 6},${tone},${tone - 9})`;
+    fill(random() * width, top + random() * (height - size), size, size * 0.8, color);
+  }
+  const middle = (BED_M.from + BED_M.to) / 2;
+  const step = width / BED_M.sleepers;
+  const thick = (BED_M.sleeper / GROUND_REPEAT_M) * width;
+  const start = pxDown(middle + BED_M.length / 2);
+  const long = BED_M.length * PX_PER_M;
+  for (let sleeper = 0; sleeper < BED_M.sleepers; sleeper++) {
+    const left = (sleeper + 0.5) * step - thick / 2;
+    fill(left - 2, start - 3, thick + 5, long + 6, '#3b3631');
+    fill(left, start, thick, long, '#a39d92');
+    fill(left, start, 3, long, '#bdb7ab');
+    for (const side of [-1, 1]) {
+      const rail = pxDown(middle + (side * BED_M.gauge) / 2);
+      fill(left + 2, rail - 0.15 * PX_PER_M, thick - 4, 0.3 * PX_PER_M, '#8a7461');
+      fill(left + thick / 2 - 6, rail - 0.12 * PX_PER_M, 12, 0.24 * PX_PER_M, '#4b4038');
+    }
+  }
+}
+
 const paintGround = (random: Random): Texture =>
   paintTexture(GROUND_PX.width, GROUND_PX.height, (context, fill) => {
     paintAsphalt(context, fill, random);
     paintEdgeSlabs(fill);
     paintRibs(fill);
     paintKnobs(context);
+    paintBed(fill, random);
     addGrain(context, 20, random);
   });
 

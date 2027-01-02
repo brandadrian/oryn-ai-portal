@@ -5,7 +5,10 @@ export interface PlatformSlab {
   /** Across the tracks: where the slope begins, where the top begins, where the edge is */
   foot: number;
   level: number;
+  /** May lie on either side of the top */
   edge: number;
+  /** Between two other slabs: nothing juts out, no lines */
+  isInside?: boolean;
   /** Absolute heights of foot and top along the tracks; straight in between */
   profile: readonly (readonly [along: number, foot: number, top: number])[];
 }
@@ -53,12 +56,13 @@ export function slabPieces({ profile }: PlatformSlab, longest = Infinity): SlabP
 /** Height of the platform at a place, null beside it */
 export function slabHeight(slab: PlatformSlab, along: number, across: number): number | null {
   const { foot, level, edge } = slab;
-  if (across < foot || across > edge) return null;
+  if (across < Math.min(foot, edge) || across > Math.max(foot, edge)) return null;
   const piece = slabPieces(slab).find(({ from, to }) => along >= from && along <= to);
   if (!piece) return null;
   const share = (along - piece.from) / (piece.to - piece.from);
   const top = mix(...piece.top, share);
-  return across >= level ? top : mix(mix(...piece.foot, share), top, (across - foot) / (level - foot));
+  const isOnTop = across >= Math.min(level, edge) && across <= Math.max(level, edge);
+  return isOnTop ? top : mix(mix(...piece.foot, share), top, (across - foot) / (level - foot));
 }
 
 const SLOPE_STRIP_M = 2.5;
@@ -71,7 +75,7 @@ export function slabStrips(slab: PlatformSlab): SlabStrip[] {
     to: [to, (level + edge) / 2] as const,
     startHeight: top[0],
     endHeight: top[1],
-    halfWidth: (edge - level) / 2 + OVERLAP_M,
+    halfWidth: Math.abs(edge - level) / 2 + OVERLAP_M,
   }));
   if (foot === level) return tops;
   const slopes = slabPieces(slab, SLOPE_STRIP_M).map(({ from, to, foot: low, top }) => ({

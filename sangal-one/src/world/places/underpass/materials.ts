@@ -109,6 +109,6 @@ export function createMaterials(
       depthWrite: false,
     }),
     plain: new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }),
-    signs: new SignPictures(content.departures),
+    signs: new SignPictures(content.departures, hasBigPictures ? 1 : 0.5),
   };
 }

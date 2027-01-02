@@ -3,7 +3,7 @@ import type { StationContent } from '../../../../content/schemas/station';
 import { GROUND_COLORS } from '../../../../world/city/district/ground-picture';
 import { readDistrictHouse } from '../../../../world/places/place-kit/house-looks';
 import { Station } from '../../../../world/places/station/station';
-import { slabsOf } from '../../../../world/places/station/platform-slab-view';
+import { allSlabs } from '../../../../world/places/station/platform-slab-view';
 import { TrackGrid } from '../../../../world/places/station/track-grid';
 import { waitingGroups, type WaitingGroup } from '../../../../world/places/station/waiting-groups';
 import { slabStrips } from '../../../../domain/levels/platform-slab';
@@ -51,7 +51,7 @@ const createGrid = ({ axes, openings }: StationContent): TrackGrid => new TrackG
 /** The raised platforms can be walked on. */
 function addPlatforms(place: StationContent): void {
   const grid = createGrid(place);
-  for (const strip of place.platforms.flatMap(slabsOf).flatMap(slabStrips)) {
+  for (const strip of allSlabs(place).flatMap(slabStrips)) {
     const { from, to, startHeight, endHeight, halfWidth } = strip;
     parts.decks.addStrip(...grid.spot(...from), ...grid.spot(...to), startHeight, endHeight, halfWidth, {});
   }

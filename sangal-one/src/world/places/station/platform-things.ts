@@ -3,6 +3,7 @@ import type { PlatformThing } from '../../../content/schemas/station';
 import type { Position } from '../../../shared/geometry';
 import { signPart, type PicturePart } from './platform-pictures';
 import { pictureFace, platformTop } from './platform-slab-view';
+import { holdSign } from './sign-support';
 import type { StationLook } from './station-look';
 import type { StationSite } from './station-site';
 
@@ -17,28 +18,40 @@ const SPEAKER_UP_M = 3.5;
 
 type Size = [number, number, number];
 
-/** Draws one thing around its middle on the floor: aside along the tracks, up, out towards them */
+/** Draws one thing around its middle on the floor: aside along the tracks, up, out to its front */
 class Place {
   readonly look: StationLook;
   readonly #site: StationSite;
   readonly #at: readonly [number, number];
   readonly #floor: number;
+  /** -1 if the thing is turned around */
+  readonly #turned: 1 | -1;
 
-  constructor(site: StationSite, look: StationLook, at: readonly [number, number]) {
+  constructor(site: StationSite, look: StationLook, { at, turned }: Pick<PlatformThing, 'at' | 'turned'>) {
     this.look = look;
     this.#site = site;
     this.#at = at;
+    this.#turned = turned ? -1 : 1;
     this.#floor = platformTop(site, look, at);
   }
 
   spot(aside: number, up: number, out: number): Position {
     const [along, across] = this.#at;
-    return this.#site.grid.position(along + aside, across + out, this.#floor + up);
+    return this.#site.grid.position(
+      along + this.#turned * aside,
+      across + this.#turned * out,
+      this.#floor + up,
+    );
+  }
+
+  /** Holds what hangs here, `up` is where it is fixed */
+  hold(up: number): void {
+    holdSign(this.#site, this.look, this.#at, { top: this.#floor + up });
   }
 
   box(at: Position, size: Size, color: number, tilt = 0): void {
     const { turn } = this.#site.grid;
-    this.#site.part('stBox', this.spot(...at), size, tilt ? [turn, tilt] : turn, color);
+    this.#site.part('stBox', this.spot(...at), size, tilt ? [turn, this.#turned * tilt] : turn, color);
   }
 
   /** Upright face: middle, width, height. `side` 1 looks to the tracks, -1 to the building */
@@ -138,12 +151,12 @@ function drawPoster(place: Place): void {
 
 function drawSector(place: Place, letter: string): void {
   place.box([0, SECTOR_UP_M, 0], [0.08, 0.5, 0.5], BLUE);
-  place.box([0, SECTOR_UP_M + 0.75, 0], [0.04, 1, 0.04], IRON);
+  place.hold(SECTOR_UP_M + 0.25);
   place.faceAlong(place.look.materials.platformSigns, SECTOR_UP_M, 0.46, signPart.sector(letter));
 }
 
 function drawLoudspeaker(place: Place): void {
-  place.box([0, SPEAKER_UP_M + 0.45, 0], [0.04, 0.9, 0.04], IRON);
+  place.hold(SPEAKER_UP_M);
   for (const side of [-1, 1]) {
     place.box([side * 0.14, SPEAKER_UP_M, 0], [0.24, 0.16, 0.2], WHITE, side * 0.35);
     place.box([side * 0.26, SPEAKER_UP_M - 0.045, 0], [0.02, 0.2, 0.26], IRON, side * 0.35);
@@ -182,7 +195,7 @@ export function drawPlatformThings(site: StationSite, look: StationLook): void {
     if (!site.isMine(x, z)) continue;
     if (thing.kind in OBSTACLE_M) site.addObstacle(x, z, OBSTACLE_M[thing.kind as keyof typeof OBSTACLE_M]);
     site.later(() => {
-      drawThing(new Place(site, look, thing.at), thing);
+      drawThing(new Place(site, look, thing), thing);
     });
   }
 }

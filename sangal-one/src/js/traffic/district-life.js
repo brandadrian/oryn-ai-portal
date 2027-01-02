@@ -162,7 +162,7 @@ const lampGeo=(()=>{let pos=[],nor=[],col=[],c=new T.Color;for(let [y,w,h,color]
 let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));return g})()
 let parkedGeo=null
 function furnish(t){
-let r=dice(t.i*613+t.j*71+9000),all=linesOf(t),lamps=[],cars=[],half=districts.tile/2,mine=(X,Z)=>Math.abs(X-t.cx)<half&&Math.abs(Z-t.cz)<half&&!inCore(X,Z)
+let r=dice(t.i*613+t.j*71+9000),all=linesOf(t),lamps=[],cars=[],half=districts.tile/2,mine=(X,Z)=>Math.abs(X-t.cx)<half&&Math.abs(Z-t.cz)<half&&!inCore(X,Z)&&!onRails(X,Z)
 for(let [name,kind,bridge,,p] of t.roads){if(bridge||!SIDEWALK.has(kind))continue
 let w=width(kind)/2,pts=[],L=0;for(let i=0;i<p.length;i+=2)pts.push([t.cx+p[i]/100,t.cz+p[i+1]/100]);for(let i=1;i<pts.length;i++)L+=hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])
 let spot=(s,o)=>{for(let i=1;i<pts.length;i++){let [a,b]=pts[i-1],[c,d]=pts[i],l=hypot(c-a,d-b);if(s<=l||i==pts.length-1){let k=s/l;return [a+(c-a)*k-(d-b)/l*o,b+(d-b)*k+(c-a)/l*o,heading(pts[i-1],pts[i])]}s-=l}}

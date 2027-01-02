@@ -749,3 +749,30 @@ Photos from Wikimedia Commons that were looked at for stages 4 and 9, to choose 
 | [Luftaufnahmen Sommer 1983 Campus der Universität St. Gallen auf dem Rosenberg (Postkarte) HSGH 022-001312-01.jpg](https://commons.wikimedia.org/wiki/File:Luftaufnahmen_Sommer_1983_Campus_der_Universität_St._Gallen_auf_dem_Rosenberg_%28Postkarte%29_HSGH_022-001312-01.jpg) | Q122955873 | CC BY 4.0 |
 | [Winterstimmung Campus, Hauptgebäude Blick vom oberen Bibliothekseingang Richtung Hauptgebäude HSGH 022-002537-03.jpg](https://commons.wikimedia.org/wiki/File:Winterstimmung_Campus,_Hauptgebäude_Blick_vom_oberen_Bibliothekseingang_Richtung_Hauptgebäude_HSGH_022-002537-03.jpg) | Hannes Thalmann | CC BY-SA 4.0 |
 | [unisg.ch/fileadmin/user_upload/HSG_ROOT/_Kernauftritt_HSG/Universitaet/Ueber_uns/Kunst/hsg_kunstambau_bro_150x235_2025_de_zusammen.pdf](https://www.unisg.ch/fileadmin/user_upload/HSG_ROOT/_Kernauftritt_HSG/Universitaet/Ueber_uns/Kunst/hsg_kunstambau_bro_150x235_2025_de_zusammen.pdf) | HSG, Kunst am Bau 2025 (nur gelesen und angeschaut, nichts übernommen) |  |
+
+## Rental scooters
+
+| Photo or page | Author | Licence |
+|---|---|---|
+| [20260102 xl 0754-umgeworfene E-Scooter.jpg](https://commons.wikimedia.org/wiki/File:20260102_xl_0754-umgeworfene_E-Scooter.jpg) | Molgreen | CC BY-SA 4.0 |
+| [Dott scooter and bicycle.jpg](https://commons.wikimedia.org/wiki/File:Dott_scooter_and_bicycle.jpg) | Tiia Monto | CC BY-SA 4.0 |
+| [Dott scooters.jpg](https://commons.wikimedia.org/wiki/File:Dott_scooters.jpg) | Tiia Monto | CC BY-SA 4.0 |
+| [Dott scooters in Nottingham - 16 July 2025.jpg](https://commons.wikimedia.org/wiki/File:Dott_scooters_in_Nottingham_-_16_July_2025.jpg) | Aethonatic | CC0 |
+| [ridedott.com/press-release/tier-becomes-dott](https://ridedott.com/press-release/tier-becomes-dott/) | press photo, Dott | all rights reserved, only looked at |
+
+## Appenzeller Bahn
+
+| Photo or page | Author | Licence |
+|---|---|---|
+| [AB ABe 8-12 Tango auf dem Bahnhofplatz in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:AB_ABe_8-12_Tango_auf_dem_Bahnhofplatz_in_St._Gallen_%282026%29.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [AB Tango Hirschberg.jpg](https://commons.wikimedia.org/wiki/File:AB_Tango_Hirschberg.jpg) | Plutowiki | CC0 |
+| [AB Tango Übergang.jpg](https://commons.wikimedia.org/wiki/File:AB_Tango_%C3%9Cbergang.jpg) | Plutowiki | CC0 |
+| [Abfahrender Zug, Haltestelle Marktplatz Bohl in St. Gallen (2026).jpg](https://commons.wikimedia.org/wiki/File:Abfahrender_Zug,_Haltestelle_Marktplatz_Bohl_in_St._Gallen_%282026%29.jpg) | JoachimKohler-HB | CC BY-SA 4.0 |
+| [Appenzeller Bahnen St. Gallen Spisertor.jpg](https://commons.wikimedia.org/wiki/File:Appenzeller_Bahnen_St._Gallen_Spisertor.jpg) | Sevku | CC BY-SA 4.0 |
+| [Appenzeller Bahnen St Gallen 2024a.jpg](https://commons.wikimedia.org/wiki/File:Appenzeller_Bahnen_St_Gallen_2024a.jpg) | Whgler | CC BY 4.0 |
+| [StGallen asv2022-10 Burggraben AB-Zug.jpg](https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Burggraben_AB-Zug.jpg) | A.Savin | FAL |
+| [Station Riethüsli Appenzeller Bahnen.jpg](https://commons.wikimedia.org/wiki/File:Station_Rieth%C3%BCsli_Appenzeller_Bahnen.jpg) | EtschPat | CC BY-SA 4.0 |
+| [Tango 4001 Burggraben.jpg](https://commons.wikimedia.org/wiki/File:Tango_4001_Burggraben.jpg) | Plutowiki | CC0 |
+| [Tango 4011 Marktplatz.jpg](https://commons.wikimedia.org/wiki/File:Tango_4011_Marktplatz.jpg) | Plutowiki | CC0 |
+| [Tango 4011 Waaghaus.jpg](https://commons.wikimedia.org/wiki/File:Tango_4011_Waaghaus.jpg) | Plutowiki | CC0 |
+| [Typenskizze AB ABe 8-12.jpg](https://commons.wikimedia.org/wiki/File:Typenskizze_AB_ABe_8-12.jpg) | Appenzeller Bahnen, Plutowiki | CC0 |

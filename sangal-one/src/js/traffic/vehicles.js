@@ -177,7 +177,7 @@ if(passenger)return rideAlong(dt)
 let t=ride.type,braking=key('Space')
 steerNow+=Math.max(-dt*t.quick,Math.min(dt*t.quick,turn-steerNow))
 v+=move*dt*t.acc*(move<0&&v<.5?.55:1)
-v*=Math.exp(-dt*(braking?t.brake:move?t.acc/t.top:1.7));if(!move&&Math.abs(v)<.05)v=0
+v*=Math.exp(-dt*(braking?t.brake:move?t.acc/t.top:1.7));if(!move&&Math.abs(v)<.05)v=0;if(t.maxReverse)v=Math.max(v,-t.maxReverse)
 let d=steerNow*dt*t.turn*Math.min(1,Math.abs(v)*t.bite)*Math.sign(v),A=a+d,w=v*cos(d)+slide*sin(d)
 slide=(slide*cos(d)-v*sin(d))*Math.exp(-dt*t.grip*(braking?.55:1));v=w
 if(!dt)return
@@ -213,12 +213,12 @@ if(passenger)return askOff()
 if(drive){let ve=ride||ownCar,{hl,hw}=ve.type;drive=false;leaveRide()
 // Zuerst links hinaus (Fahrertür), sonst rechts, hinten oder vorne
 stepOut([[hl*.3,-hw-.75],[hl*.3,hw+.75],[-hl*.5,-hw-.6],[-hl*.5,hw+.6],[-hl-.8,0],[hl+.8,0]])
-pitch=0;v=0;say(ve.type.name+' parkiert');if(typeof sfxDoor==='function')sfxDoor();return}
+pitch=0;v=0;say(ve.type.name+' parkiert');if(ve.type.standing)rentalScooters.lockSound(false);else if(typeof sfxDoor==='function')sfxDoor();return}
 let ve=nearVehicle();if(!ve)return
 if(ve.type.bit==4&&ve.ai&&!wheel)return boardBus(ve)
 if(ve.ai)releaseTraffic(ve)
-ride=ve;drive=true;x=ve.x;z=ve.z;a=ve.a;v=slide=steerNow=0;pitch=-.24
-say(ve===ownCar?'Dein Wagen':ve.type.name+' ausgeliehen');if(typeof sfxDoor==='function')sfxDoor()}
+ride=ve;drive=true;x=ve.x;z=ve.z;a=ve.a;v=slide=steerNow=0;pitch=ve.type.standing?-.2:-.24
+say(ve===ownCar?'Dein Wagen':ve.type.name+' ausgeliehen');if(ve.type.standing)rentalScooters.lockSound(true);else if(typeof sfxDoor==='function')sfxDoor()}
 
 // Kurze Meldung oben im Bild
 const sayBox=document.createElement('div');sayBox.id='say';document.body.append(sayBox)
@@ -234,6 +234,7 @@ if(ride!==ownCar){ownCar.x=cx;ownCar.z=cz;ownCar.a=ca}else{ownCar.x=x;ownCar.z=z
 document.documentElement.classList.toggle('driving',!!ride)
 trafficStep(dt)
 if(!drive)for(let ve of fleet)if(ve.ai&&sameHeight(ve.y)&&rectDistance(ve,x,z)<.25){let s=sin(ve.a),c=cos(ve.a),q=(x-ve.x)*c+(z-ve.z)*s,m=(q<0?-1:1)*(ve.type.hw+.28)-q,X=x+c*m,Z=z+s*m;if(!hit(X,Z)){x=X;z=Z}}
+rentalScooters.update()
 for(let ve of fleet)if(ve.tails)pullTails(ve)
 for(let ve of fleet)placeVehicle(ve)
 foldBellows()}

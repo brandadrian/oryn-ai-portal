@@ -34,6 +34,8 @@ The facades are built from geometry in `src/js/city/facades.js` and use no photo
 | `src/data/2027/shop-kinds.json` (shop names and kinds) | © OpenStreetMap contributors, sorted for the game | ODbL |
 | `src/data/2027/place-texts.json` (facts about known places) | German Wikipedia, read on 1 January 2027, rewritten in our own words | Facts, no text taken over |
 | `src/js/vendor/three.min.js` | three.js r160 | MIT |
+| `src/data/content/scooters.json` (zones and positions of Dott scooters) | [sharedmobility.ch](https://api.sharedmobility.ch), Federal Office of Energy, 2 January 2027 | Open data, source must be named |
+| `src/js/traffic/railway-data.js` (track, stops) | © OpenStreetMap contributors | ODbL |
 | Bus lines, stops and termini | OpenStreetMap routes, January 2027, compared with the line timetables on vbsg.ch | ODbL |
 
 ## Sound

@@ -213,9 +213,7 @@ for(let [k,e] of [[1,e1],[-1,e2]]){quad(e?S.nose:S.roof,P(k*L,lo,k*h),P(k*L,lo,-
 put('stBox',...P(k*(L-3.4),.45,0),rot,3.2,.6,wide-.5,0x2a2c2e)}
 put('stBox',...P(0,.5,0),rot,l*.45,.5,wide-.3,0x3d4144);for(let m of [-.28,.05,.3])put('stBox',...P(m*l,tall+.12,0),rot,l*.14,.3,wide*.55,0x7c8183)
 if(pan){rod(P(-1.2,tall+.1,0),P(.6,tall+.8,0),.07,0x33383a);rod(P(.6,tall+.8,0),P(-.5,5.3,0),.06,0x33383a);rod(P(-.5,5.3,-.8),P(-.5,5.3,.8),.07,0x33383a)}}
-function trains(){let row=(s0,len,k,n,kind,wide,tall)=>{for(let i=0;i<k;i++)railCar(W(s0+i*len,n),W(s0+(i+1)*len,n),kind,wide,tall,i==k-1,i==0,i==1||i==k-2)};row(-172,24.5,7,37.35,'fern',2.9,4.05);row(-96,19,4,63.1,'regio',2.85,4.1)
-// Appenzeller Bahnen am Nebenbahnhof
-let p=[[-604.8,250.7],[-615,262],[-625.3,273.1],[-635.6,284.1],[-645.6,294.8]];for(let i=0;i<4;i++)railCar(p[i+1],p[i],'berg',2.5,3.75,i==0,i==3,i==1)}
+function trains(){let row=(s0,len,k,n,kind,wide,tall)=>{for(let i=0;i<k;i++)railCar(W(s0+i*len,n),W(s0+(i+1)*len,n),kind,wide,tall,i==k-1,i==0,i==1||i==k-2)};row(-172,24.5,7,37.35,'fern',2.9,4.05);row(-96,19,4,63.1,'regio',2.85,4.1)}
 
 // ---- Bahnhofplatz ----
 function busRoof(s0,s1,n,dir=1){let w=2.7,y=s=>4.15+.9*Math.pow(Math.max(0,(s-s0)/(s1-s0)*2-1),2),N=Math.round((s1-s0)/4)

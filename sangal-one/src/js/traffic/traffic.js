@@ -142,7 +142,7 @@ function meeting(ve){let s=sin(ve.a),c=cos(ve.a);return fleet.some(o=>{if(o===ve
 let scanHit=null
 function freeAhead(ve,reach,goal){
 let ai=ve.ai,{hl,hw}=ve.type,near=goal===undefined?0:.2,from=ai.from,to=ai.to,at=ai.at;scanHit=null;if(goal!==undefined){from=sideways(ai.s,from,to,at);to=goal;at=ai.s+hl-.3}
-for(let d=hl*.55;d<hl+reach;d+=1){onLine(ai,ai.s+d,from,to,at);let X=px_,Z=pz_
+for(let d=hl*.55;d<hl+reach;d+=1){onLine(ai,ai.s+d,from,to,at);let X=px_,Z=pz_;if(railAhead(ve,X,Z)){scanHit='rail';return Math.max(0,d-hl)}
 if((from||to)&&gapAt(X,Z)<hw+.1){scanHit='wall';return Math.max(0,d-hl)}
 for(let e of fleet){if(e===ve)continue;let far=e===ride&&e.v>1?e.v*.6:0,ex=e.x-X,ez=e.z-Z;if(ex*ex+ez*ez>120)continue
 let side=hw+near+(e.ai&&Math.abs(e.v)>.3?.22:.3);if(rectDistance(e,X,Z)<side||far&&rectDistance(e,X-sin(e.a)*far,Z+cos(e.a)*far)<side){

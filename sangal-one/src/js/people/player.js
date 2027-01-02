@@ -10,4 +10,4 @@ function blocked(X,Z){let r=drive?.9:.27;if(collisions.some(([u,v,k])=>hypot(u-X
 function drawMap(c,large){if(large)return drawCityMap(c);let g=c.getContext('2d');g.fillStyle='#293940';g.fillRect(0,0,c.width,c.height);g.save();g.translate(79-x*1.1,79-z*1.1);g.scale(1.1,1.1);mapPieces(g,x-80,x+80,z-80,z+80,1)
 function dot(X,Z,col){g.fillStyle=col;g.beginPath();g.arc(X,Z,6,0,7);g.fill()}
 if(!exploring&&idx<targets.length){let [X,Z]=targets[idx],s=Math.min(1,62/hypot(X-x,Z-z));dot(x+(X-x)*s,z+(Z-z)*s,'#cafa76')}
-if(!drive)dot(cx,cz,'#6bd8ff');g.translate(x,z);g.rotate(a);g.fillStyle='white';g.beginPath();g.moveTo(0,-10);g.lineTo(7,8);g.lineTo(0,5);g.lineTo(-7,8);g.fill();g.restore()}
+rentalScooters.drawOnMap(g);if(!drive)dot(cx,cz,'#6bd8ff');g.translate(x,z);g.rotate(a);g.fillStyle='white';g.beginPath();g.moveTo(0,-10);g.lineTo(7,8);g.lineTo(0,5);g.lineTo(-7,8);g.fill();g.restore()}

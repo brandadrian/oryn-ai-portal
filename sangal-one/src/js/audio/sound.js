@@ -44,7 +44,7 @@ g.connect(to);s.start(at);s.stop(end+.02)}
 function burst(to,at,dur,vol,type,f,q=.8){let s=audio.createBufferSource(),b=audio.createBiquadFilter(),g=audio.createGain();s.buffer=hiss;b.type=type;b.frequency.value=f;b.Q.value=q;g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(.0004,at+dur);s.connect(b);b.connect(g);g.connect(to);s.start(at,Math.random()*1.8,dur+.02)}
 const playing=()=>audio&&soundOn&&audio.state=='running'
 function nearness(X,Z,range){return Math.max(0,1-hypot(X-x,Z-z)/range)**2}
-function sfxHorn(ve){if(!playing())return;let own=ve===ride,vol=own?.16:.13*nearness(ve.x,ve.z,70),t=audio.currentTime,d=own?.42:.3,k=ve.type.key,f=k=='bus'?[185,233]:k=='van'?[311,392]:k=='klein'?[466,587]:[392,494];if(vol<.004)return
+function sfxHorn(ve){if(!playing())return;if(ve.type.standing)return rentalScooters.ring();let own=ve===ride,vol=own?.16:.13*nearness(ve.x,ve.z,70),t=audio.currentTime,d=own?.42:.3,k=ve.type.key,f=k=='bus'?[185,233]:k=='van'?[311,392]:k=='klein'?[466,587]:[392,494];if(vol<.004)return
 for(let q of f){tone(sfxBus,'sawtooth',q,t,d,vol*.5,{hold:1,lp:2100,a:.015});tone(sfxBus,'square',q,t,d,vol*.28,{hold:1,lp:1500,a:.015})}}
 function sfxDoor(){if(!playing())return;let t=audio.currentTime;burst(sfxBus,t,.12,.3,'lowpass',420);tone(sfxBus,'sine',110,t,.1,.25,{to:55});burst(sfxBus,t+.03,.05,.08,'highpass',2500)}
 let bumpLast=0
@@ -57,17 +57,18 @@ function soundTick(){
 if(!audio)return
 let still=archive.open||starting||settings.open||!big.hidden,at=audio.currentTime
 if(audio.state!='running')return
-if(ride&&!still)setEngine(engine,ride.type,v,key('KeyW','ArrowUp','KeyS','ArrowDown')?1:0,1);else hush(engine)
+let quiet=!!ride?.type.standing;rentalScooters.hum(quiet&&!still)
+if(ride&&!still&&!quiet)setEngine(engine,ride.type,v,key('KeyW','ArrowUp','KeyS','ArrowDown')?1:0,1);else hush(engine)
 tyreHum.g.gain.setTargetAtTime(ride&&!still?Math.min(.06,Math.max(0,Math.abs(slide)-1.6)*.03):0,at,.06);roadHum.g.gain.setTargetAtTime(ride&&!still?Math.min(.03,Math.abs(v)*.002):0,at,.1)
 // Das nächste fremde Fahrzeug leise mitbrummen lassen
-let best=null,loud=0;if(!still)for(let ve of fleet)if(ve.ai){let l=nearness(ve.x,ve.z,55);if(l>loud){loud=l;best=ve}}
+let best=null,loud=0;if(!still)for(let ve of fleet)if(ve.ai&&!ve.rail){let l=nearness(ve.x,ve.z,55);if(l>loud){loud=l;best=ve}}
 if(best)setEngine(others,best.type,best.v*1.3,0,loud*(ride?.4:.85));else hush(others)
 // Schritte im Takt der Beine
 if(!ride&&!still&&!hop&&swingLeg>.2){let m=Math.floor(stride/PI);if(m!==stepMark){stepMark=m;burst(sfxBus,at,.06,.05+swingLeg*.05,'bandpass',500+Math.random()*350,1.1);burst(sfxBus,at+.02,.03,.018,'highpass',2400)}}
 // Glocken im Stiftsbezirk, Vögel am Tag
 let far=hypot(x-66,z-112);if(far<175&&at>bellNext&&!still){let vol=.17*(1-far/190)**1.5+.012,n=6+Math.floor(Math.random()*5),low=Math.random()<.5;for(let i=0;i<n;i++)bell(low?[147,175][i%2]:[175,220,147][i%3],at+.4+i*(low?1.5:1.05),vol*(.8+Math.random()*.2));bellNext=at+n*1.5+40+Math.random()*35}
 if(at>birdNext&&!still){birdNext=at+2+Math.random()*9;chirp()}
-if(typeof radioTick==='function')radioTick(still)}
+if(typeof radioTick==='function')radioTick(still||quiet)}
 setInterval(soundTick,70)
 function setSound(on){soundOn=on;localStorage.setItem('sangal.ton',on?'an':'aus');soundLabel();if(on)startAudio();if(audio)on?audio.resume():audio.suspend()}
 soundButton.onclick=()=>{setSound(!soundOn);say(soundOn?'Ton an':'Ton aus');soundButton.blur()}

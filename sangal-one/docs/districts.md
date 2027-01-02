@@ -11,9 +11,9 @@ How the city from St. Fiden to Winkeln is stored, loaded and drawn, and how to a
 | `src/world/city/district/` | Drawing a tile: ground, houses, trees, horizon |
 | `src/world/city/bridges/`, `src/world/city/water/` | Drawing bridges and water |
 | `src/app/` | State of the game, loop and quality levels |
-| `districts.js`, `district-build.js`, `decks.js`, `water.js` in `src/legacy/city/` | Thin files that keep the former names for the scripts that are not converted yet |
-| `src/legacy/ui/citymap.js` | Large map with zoom, jumping into a district |
-| `src/legacy/city/places/*.js` | One file per hand-built place |
+| `districts.ts`, `district-build.ts`, `decks.ts`, `water.ts` in `src/app/parts/city/` | Connect the files above with the running game |
+| `src/ui/map/`, connected in `src/app/parts/ui/citymap.ts` | Large map with zoom, jumping into a district |
+| `src/world/places/` | One folder per hand-built place, connected in `src/app/parts/city/places/` |
 
 ## Coordinates
 
@@ -40,29 +40,19 @@ Kinds of houses: `town` (tall, sloped roof), `villa`, `block` (flat, tall), `mod
 
 ## Adding things
 
-**One house:** add an entry to `QUARTER_HOUSES` in a file below `src/legacy/city/places/`: `QUARTER_HOUSES['12345'] = {wall: 0xe8dcc0, roof: 0x8a5a48, shutter: 0x3f5b49, floors: 3, shops: ['Name']}`. `hide: true` leaves the house out, so that a hand-built one can replace it. Its footprint stays an obstacle.
+**One house:** add an entry under `houses` in the content file of its quarter, for example `src/content/2027/centre.json`. The key is the OpenStreetMap id. Colours, floors, shop names and hidden houses are explained in `src/content/schemas/district-houses.ts`. A hidden house makes room for a hand-built one, its footprint stays an obstacle.
 
-**A hand-built place:** `landmark('i,j', (t, group) => { ... })`. It runs every time the tile is loaded. Everything drawn inside with the shared helpers ends up in the tile and is removed with it:
+**A hand-built place:** see the [guide](guides/place.md). Its drawing function runs every time the tile is loaded. What it adds to the batch or the group of the tile is removed together with the tile.
 
-- `put(kind, x, y, z, rot, width, height, depth, colour)`: part of the facade kit, `y` is absolute. Kinds: `part` (box, the origin is the centre of its front), `pane`, `frame`, `sash`, `shutter`, `hood`, `arch`, `ring`, `hip` and others, see `KIT` in `facades.js`.
-- `box(x, y, z, width, height, depth, colour, angle, geometry)`: `y` is the height of the centre **above the ground**.
-- `quad(material, a, b, c, d, u, v)`, `tri(...)`: surfaces with absolute heights.
-- `mesh(geometry, material, x, y, z, group)`: anything else. Pass `group`.
-- `ground(x, z)` gives the height. Obstacles: `t.trunks.push([x, z, radius])` for circles, `t.solids.push([x0, x1, z0, z1, [x1, z1, x2, z2, ...]])` for polygons.
-
-New files must be listed in `boot.js` after `district-build.js`. Use own names only inside `{ ... }`, all scripts share one scope.
-
-**Several tiles at once:** `tileHooks.push((t, phase) => ...)` runs for every tile, phase 0 before the houses are drawn and phase 1 after the hand-built places. `paintHooks.push((t, g, phase) => ...)` paints on the ground picture of a tile (canvas `g`, metres, origin in the centre), phase 0 below the streets, phase 1 on top. `QUARTER_HOUSES` also knows `shingle: true` for walls with wooden shingles.
-
-**Hotspots and texts:** `ui/place-info.js` holds the list of hotspots `[name, area, x, z, look x, look z]`. `data/2027/place-texts.json` holds the texts `[name, x, z, text]` that appear within 38 m.
+**Hotspots and texts:** `src/content/2027/hotspots.json` holds the list of hotspots, see the [guide](guides/hotspot.md). `data/2027/place-texts.json` holds the texts `[name, x, z, text]` that appear within 38 m.
 
 **Test address:** `#x,z,angle` starts at a place.
 
 ## Traffic and buses
 
-`traffic/district-life.js` builds the lanes around the player from the streets of the loaded tiles, in small steps. Streets with a bus line are open to buses even if they are narrow. Living streets such as Bahnhofplatz are open to buses only. Lanes on bridges carry `deck: true`, vehicles placed there start at `deckTop`.
+`src/domain/traffic/district-*.ts` builds the lanes around the player from the streets of the loaded tiles, in small steps. Streets with a bus line are open to buses even if they are narrow. Living streets such as Bahnhofplatz are open to buses only. Lanes on bridges carry `deck: true`, vehicles placed there start at `deckTop`.
 
-`traffic/bus-data.js` holds lines, termini and stops. `traffic/bus-rides.js` writes line, destination and plates on the buses, moves the joints, lets buses stop, and handles riding along. `passenger` is the bus the player rides in, or null. A bus that cannot follow its line shows `Umleitung`. Liveries are in `BUS_LOOKS` in `vehicles.js`, paint of cars in `CAR_PAINTS`, trains in `STOCK` in `city/places/station.js`.
+`src/content/2027/buses.json` holds lines, termini and stops. `src/app/transit/` and `src/world/vehicles/bus-fit.ts` write line, destination and plates on the buses, move the joints, let buses stop, and handle riding along. `passenger` is the bus the player rides in, or null. A bus that cannot follow its line shows `Umleitung`. Liveries and paints of cars are in `src/content/2027/road-vehicles.json`, trains in `src/content/2027/rail.json`.
 
 ## Bridges and underpasses
 
@@ -72,7 +62,7 @@ New files must be listed in `boot.js` after `district-build.js`. Use own names o
 
 The schema `src/content/schemas/bridges.ts` explains the fields of a bridge, lengths are in metres. Styles: `arch`, `stone`, `viaduct`, `truss`, left out for plain concrete.
 
-Underpasses: `src/content/2027/underpasses.json` holds rooms, ways, openings, beams, furniture, shops and guide lines, the schema beside it explains the fields. `src/domain/underpass/` turns this into surfaces and obstacles and finds the gaps in the walls, `src/world/places/underpass/` draws it. Another underpass is one more entry in the JSON file. The rules for heights are in `src/domain/levels/level-map.ts`, `decks.js` keeps the former names for the scripts that are not converted yet.
+Underpasses: `src/content/2027/underpasses.json` holds rooms, ways, openings, beams, furniture, shops and guide lines, the schema beside it explains the fields. `src/domain/underpass/` turns this into surfaces and obstacles and finds the gaps in the walls, `src/world/places/underpass/` draws it. Another underpass is one more entry in the JSON file. The rules for heights are in `src/domain/levels/level-map.ts`, `src/app/parts/city/decks.ts` connects them with the game.
 
 Pictures below the ground: a view in `tests/browser/views.json` gets there with `walk`, the corners of the way down.
 

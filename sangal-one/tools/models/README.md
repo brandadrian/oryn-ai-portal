@@ -1,0 +1,42 @@
+# Models (FR-089)
+
+A model is a shape (`.glb`) made by a script in this folder. A look is a shape with one picture (`.webp`).
+Both are named in `src/content/<year>/models.json` and lie below `public/assets/models/<year>/`.
+
+```json
+{
+  "models": [{ "id": "man", "file": "assets/models/2027/people/man.glb" }],
+  "looks": [{ "id": "man-navy", "model": "man", "picture": "assets/models/2027/people/man-navy.webp" }]
+}
+```
+
+A new look of a known shape is a picture and one line in `looks`. The build checks that every file exists.
+
+## Rules for shapes
+
+| Topic | Rule |
+|---|---|
+| Units | Metres, real size |
+| Origin | On the ground, in the middle of the model |
+| Front in the exported file | People face +Z. Vehicles face -Z, like the bodies of the game |
+| Front in Blender (export with «Y up», the default) | People face -Y, vehicles face +Y |
+| Materials | None in the file. The game puts the picture of the look on every mesh |
+| Glass | Name of the mesh starts with `glass`: the game makes it see-through |
+| Parts that move | Own objects with clear names, for example `wheel-front-left`, `door-1-a`. The code that moves them finds them with `getObjectByName` |
+| Picture | Square `.webp`, at most 2048 px. The quality level scales it down (`modelPicture` in `src/app/quality/levels.ts`) |
+
+## Use in the game
+
+```ts
+import { gameModels } from '../models/game-models';
+
+const model = await gameModels().create('man-navy'); // null: keep the former shape
+if (model) group.add(model);
+```
+
+Call it only when the model is needed, never during the start.
+
+## Scripts
+
+Blender as a Python package, no window needed: `pip install bpy==5.3.1 numpy pillow` with Python 3.13.
+Each kind has its own script. `build_people.py` describes its call at the top.

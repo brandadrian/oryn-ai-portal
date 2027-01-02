@@ -1,3 +1,4 @@
+import { easeLook } from './ease-look';
 import type { BusesContent } from '../../content/schemas/buses';
 import { describeRide } from '../../domain/transit/bus-riding';
 import { exitSpots } from '../../domain/transit/bus-riding';
@@ -157,12 +158,12 @@ export class BusRide {
   }
 
   /** The camera at the windscreen of the bus the player rides */
-  insideCamera(): void {
+  insideCamera(dt: number): void {
     const { player } = this.#world;
     const bus = player.ride as BusCar;
     player.carLook = Math.max(-LOOK_LIMIT, Math.min(LOOK_LIMIT, player.carLook));
     const calm = this.#world.now() - this.#world.lastLook() > CALM_AFTER_LOOK;
-    if (Math.abs(player.v) > 1 && calm) player.carLook *= 0.96;
+    if (Math.abs(player.v) > 1 && calm) player.carLook = easeLook(player.carLook, dt);
     const pitch = Math.max(-0.7, Math.min(0.5, player.pitch + 0.16));
     this.#world.placeCamera(
       bus,

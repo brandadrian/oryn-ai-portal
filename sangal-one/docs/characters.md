@@ -40,6 +40,7 @@ Each year is its own module ([ADR 0020](adr/0020-one-module-per-year.md), [NFR-0
 | [Ueli](#ueli) | Player character | Everywhere | FR-049 |
 | [Pipo](#pipo) | Rega spotter, phone contact | Marktplatz, station, Kantonsspital | FR-052, FR-069, FR-075, FR-080 |
 | [Wurst-Trudi](#wurst-trudi) | Bratwurst seller, phone contact | Stands at station and Marktplatz | FR-068, FR-069 |
+| [Walti](#walti) | Regular at the sausage stand, proposed | Marktplatz | FR-102 |
 | [The man with the «Stutz»](#the-man-with-the-stutz) | Passer-by | City centre | FR-053 |
 | [The man with the dog](#the-man-with-the-dog) | Homeless man, planned | Station, Marktplatz | FR-084 |
 | [Sales guy](#sales-guy) | Parody, phone contact | University terrace | FR-058, FR-069, FR-074 |
@@ -100,7 +101,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** speaks whole sentences, hurts anybody, punches from a vehicle.
 
-**Requirements:** [FR-049](software-requirements-specification.md#fr-049), [FR-013](software-requirements-specification.md#fr-013). Built in `src/legacy/people/characters.js`.
+**Requirements:** [FR-049](software-requirements-specification.md#fr-049), [FR-013](software-requirements-specification.md#fr-013). Built in `src/app/parts/people/characters.ts` and `src/world/people/`.
 
 ---
 
@@ -140,7 +141,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** punches, curses, jumps a queue.
 
-**Requirements:** [FR-049](software-requirements-specification.md#fr-049). Built in `src/legacy/people/characters.js`.
+**Requirements:** [FR-049](software-requirements-specification.md#fr-049). Built in `src/app/parts/people/characters.ts` and `src/world/people/`.
 
 ---
 
@@ -185,7 +186,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** flies himself, gossips about others, says anything against the Rega, is sad or annoyed.
 
-**Requirements:** [FR-052](software-requirements-specification.md#fr-052), [FR-069](software-requirements-specification.md#fr-069), [FR-075](software-requirements-specification.md#fr-075), [FR-080](software-requirements-specification.md#fr-080). Built in `src/legacy/people/street-people.js`, phone in `src/content/2027/phone.json`.
+**Requirements:** [FR-052](software-requirements-specification.md#fr-052), [FR-069](software-requirements-specification.md#fr-069), [FR-075](software-requirements-specification.md#fr-075), [FR-080](software-requirements-specification.md#fr-080). Built in `src/app/parts/people/street-people.ts` and `src/world/people/`, phone in `src/content/2027/phone.json`.
 
 ---
 
@@ -233,7 +234,45 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** sells mustard, really hits anybody (the handbag never touches), is unfriendly to customers without mustard, is named after a real person.
 
-**Requirements:** [FR-068](software-requirements-specification.md#fr-068), [FR-069](software-requirements-specification.md#fr-069). Built in `src/legacy/people/mustard/`, content in `src/content/2027/mustard.json`.
+**Requirements:** [FR-068](software-requirements-specification.md#fr-068), [FR-069](software-requirements-specification.md#fr-069). Built in `src/app/parts/people/mustard/` and `src/world/people/`, content in `src/content/2027/mustard.json`.
+
+---
+
+## Walti
+
+**Role:** **Proposed**, not in the game yet. An invented regular at Wurst-Trudi's stand who is always hungry.
+
+**Looks**
+- About 1.72 m, round, with a comfortable belly.
+- Grey-brown flat cap (`#6f6a5f`), bushy moustache, red cheeks.
+- Checked red shirt (`#a8433a`), dark braces, brown corduroy trousers (`#6b4a32`), brown shoes.
+- A white paper napkin tucked into his collar.
+- **Recognised by:** flat cap, braces, napkin.
+
+**Nature and behaviour**
+- Cosy, patient and always in a good mood.
+- Looks forward to every sausage, sniffs the air and rubs his hands.
+
+**Triggers and reactions**
+
+| Trigger | Reaction |
+|---|---|
+| The player comes near, once per visit | Asks «Hets no Würst?», Trudi answers ([FR-102](software-requirements-specification.md#proposed-fr-102)). |
+| The player stays near | Now and then says another line and rubs his hands. |
+
+**Voice and way of speaking:** a warm, rather deep male voice, slow and contented. Own synthesised voice.
+
+**Typical lines:** «Hets no Würst?», «Sowieso ohni!», «Mmh, das schmöckt bis an Bahnhof!», «Nume no eini. Oder zwei.», «Uf e gueti Wurst wart i au füf Minute.»
+
+**Places:** stand of Metzgerei Rietmann at Marktplatz.
+
+**Phone and missions:** none.
+
+**Relations and running gags:** Trudi knows him well. Like her, he would never take mustard.
+
+**Never:** is the butt of a joke about his body or his appetite, orders mustard, is pushy, follows the player.
+
+**Requirements:** [FR-102](software-requirements-specification.md#fr-102).
 
 ---
 
@@ -269,7 +308,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** asks twice in a row, insists, is rude, follows the player after the answer.
 
-**Requirements:** [FR-053](software-requirements-specification.md#fr-053). Built in `src/legacy/people/street-people.js`.
+**Requirements:** [FR-053](software-requirements-specification.md#fr-053). Built in `src/app/parts/people/street-people.ts` and `src/world/people/`.
 
 ---
 
@@ -348,7 +387,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** names a real fund, provider or company, gives real investment advice, uses the name, face, voice or catchphrases of his model.
 
-**Requirements:** [FR-058](software-requirements-specification.md#fr-058), [FR-069](software-requirements-specification.md#fr-069), [FR-074](software-requirements-specification.md#fr-074). Built in `src/legacy/people/campus-people.js`.
+**Requirements:** [FR-058](software-requirements-specification.md#fr-058), [FR-069](software-requirements-specification.md#fr-069), [FR-074](software-requirements-specification.md#fr-074). Built in `src/app/parts/people/campus-people.ts` and `src/world/people/`.
 
 ---
 
@@ -389,7 +428,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** is mean to others, names a real company, says how he earns his money, does business with the player, appears with a surname. No hint of debts or other people's money.
 
-**Requirements:** [FR-058](software-requirements-specification.md#fr-058), [FR-074](software-requirements-specification.md#fr-074). Built in `src/legacy/people/campus-people.js`.
+**Requirements:** [FR-058](software-requirements-specification.md#fr-058), [FR-074](software-requirements-specification.md#fr-074). Built in `src/app/parts/people/campus-people.ts` and `src/world/people/`.
 
 ---
 
@@ -433,7 +472,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** new invented sentences, politics, anything private, anything about her company or family, a copy of her real voice or face.
 
-**Requirements:** [FR-058](software-requirements-specification.md#fr-058), [FR-074](software-requirements-specification.md#fr-074). Built in `src/legacy/people/campus-people.js`.
+**Requirements:** [FR-058](software-requirements-specification.md#fr-058), [FR-074](software-requirements-specification.md#fr-074). Built in `src/app/parts/people/campus-people.ts` and `src/world/people/`.
 
 ---
 
@@ -459,7 +498,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** speak to the player from far away, have a real name or a real model.
 
-**Requirements:** [FR-058](software-requirements-specification.md#fr-058). Built in `src/legacy/people/campus-people.js`.
+**Requirements:** [FR-058](software-requirements-specification.md#fr-058). Built in `src/app/parts/people/campus-people.ts` and `src/world/people/`.
 
 ---
 

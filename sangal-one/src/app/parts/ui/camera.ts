@@ -118,7 +118,7 @@ export function aimCamera(
 /** `isLooking`: the player looks around in the vehicle and the view does not go back to the front. */
 export function placeCamera(dt: number, isLooking: boolean): void {
   if (game.passenger && game.busInside) {
-    game.insideCamera();
+    game.insideCamera(dt);
     return;
   }
   const vehicle = currentVehicle();

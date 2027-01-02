@@ -1,5 +1,5 @@
 {
-  "source": "Moved without changes from the former script src/legacy/city/places/grabenhalle.js. Posters and the stickers of the logo are invented",
+  "source": "Moved without changes from the former script city/places/grabenhalle.js. Posters and the stickers of the logo are invented",
   "houseId": "308388008",
   "sign": { "text": "Grabenhalle", "color": "#17191b", "textColor": "#f4f1e8" },
   "posters": [

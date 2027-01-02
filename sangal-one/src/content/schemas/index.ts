@@ -8,6 +8,7 @@ import { centre } from './centre';
 import { churches } from './churches';
 import { controls } from './controls';
 import { credits } from './credits';
+import { daylight } from './daylight';
 import { espenmoos } from './espenmoos';
 import { football } from './football';
 import { graben } from './graben';
@@ -16,6 +17,7 @@ import { hotspots } from './hotspots';
 import { landmarks } from './landmarks';
 import { lounge } from './lounge';
 import { menus } from './menus';
+import { models } from './models';
 import { muehlegg } from './muehlegg';
 import { multergasse } from './multergasse';
 import { mustard } from './mustard';
@@ -65,6 +67,7 @@ export const schemas = {
   churches,
   controls,
   credits,
+  daylight,
   espenmoos,
   football,
   graben,
@@ -73,6 +76,7 @@ export const schemas = {
   landmarks,
   lounge,
   menus,
+  models,
   muehlegg,
   multergasse,
   mustard,

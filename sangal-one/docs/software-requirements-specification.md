@@ -162,6 +162,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). | Should | S-01 | UC-01 |
 | <a id="fr-103"></a>FR-103 | Choose the season | Later, the player chooses spring, summer (default), autumn or winter in the settings. Checks: [detail](#proposed-fr-103). | Could | S-01 | UC-08 |
 | <a id="fr-102"></a>FR-102 | Hungry guest at the sausage stand | A friendly regular at Wurst-Trudi's stand on Marktplatz asks «Hets no Würst?» when the player comes near, and Trudi answers. Checks: [detail](#proposed-fr-102). | Could | S-01 | UC-01 |
+| <a id="fr-112"></a>FR-112 | Appenzeller Bahn whistles | The train whistles when the player or their vehicle stands on the track in front of it. Checks: [detail](#proposed-fr-112). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -857,6 +858,23 @@ Why: Adrian asked on 2 January 2027 for one more figure: a somewhat fat man at t
 | 4 | Their lines never overlap, and Trudi's «Wötsch e Wurst?» to the player comes after this exchange. | Unit test, Adrian listens |
 | 5 | While the player stays near, he now and then says one of the other lines of his profile, at most once every 20 seconds. | Unit test |
 | 6 | He has his own generated voice, different from the other figures. The joke is never about his body. | Adrian listens, review of the lines |
+
+### <a id="proposed-fr-112"></a>FR-112 Appenzeller Bahn whistles
+
+Status: **Proposed**. Nothing is built.
+
+Why: Adrian asked on 2 January 2027: «wenn die appenzellerbahn kommt und man steht davor dann soll sie pfeiffen».
+
+Today: a drawn train brakes for the player on foot and for vehicles on the track, waits, and rings its bell when the obstacle is closer than 16 m.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | When the player, on foot or in their vehicle, stands on the track ahead of an approaching train, the train whistles, early enough to be heard before it stops. | Unit test |
+| 2 | While the player stays there, it whistles again after 6 seconds, never more often. | Unit test |
+| 3 | The whistle comes from the place of the train, is quieter with distance and follows the volume «city». | Unit test, Adrian listens |
+| 4 | The train brakes and waits as today, nobody is run over. The bell stays as it is. | Unit test |
+| 5 | Other vehicles and passers-by on the track do not make it whistle. Only 2027. | Unit test |
+| 6 | Sound: [«Trainwhistle SBB Re 420» by euroblues](https://freesound.org/people/euroblues/sounds/20065/), CC0, 5 s. It is the whistle of an SBB locomotive: no free recording of the Appenzeller Bahnen was found. | Adrian listens |
 
 ## Assumptions and open issues
 

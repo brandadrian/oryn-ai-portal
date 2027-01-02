@@ -4,7 +4,7 @@ import { PhoneCall, type CallStep, type Obstacle } from '../../domain/phone/phon
 import { PhoneScreen } from '../../ui/phone/phone-screen';
 import { Cyclist } from '../../world/people/cyclist';
 import type { VisitorFigure } from '../../world/people/figure-kit';
-import { createButcher, createSalesGuy } from '../../world/people/visitor-looks';
+import { createSalesGuy } from '../../world/people/visitor-looks';
 import { WalkingFigure } from '../../world/people/walking-figure';
 import type { GameWorld } from './game-world';
 import { handlePhoneKeys, PHONE_KEY } from './phone-keys';
@@ -117,14 +117,15 @@ export class PhoneFeature {
     this.#sounds.hangUp();
     this.#call = null;
     if (call.result !== 'comes') return;
-    this.#invite(call.contact);
+    this.#invite(call);
     this.screen.toggle(false);
   }
 
-  #invite(contact: Contact): void {
+  #invite({ contact, visit }: PhoneCall): void {
     const start = Visitor.startPlace(contact, this.#world, this.#around);
     if (!start || this.#isVisiting(contact)) return;
-    this.#visitors.push(new Visitor(contact, this.#figureOf(contact), start, this.#world, this.#around));
+    const settings = { contact, visit, shape: this.#figureOf(contact), start };
+    this.#visitors.push(new Visitor(settings, this.#world, this.#around));
   }
 
   /** Built at the first call, kept for the next one. */
@@ -136,8 +137,7 @@ export class PhoneFeature {
       pipo: () => new WalkingFigure(kit, this.#world.createPipo()),
       sales: () => new WalkingFigure(kit, createSalesGuy(kit)),
       breu: () => new Cyclist(kit),
-      rietmann: () => new WalkingFigure(kit, createButcher(kit)),
-      grandmother: () => this.#world.createGrandmother(),
+      trudi: () => this.#world.createTrudi(),
     };
     const figure = create[id]();
     this.#figures.set(id, figure);

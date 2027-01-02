@@ -1,0 +1,6 @@
+{
+  "texts": { "on": "Ton an", "off": "Ton aus" },
+  "horns": { "usual": [392, 494], "bus": [185, 233], "van": [311, 392], "klein": [466, 587] },
+  "gears": { "usual": 5, "bus": 4 },
+  "churchBells": { "x": 66, "z": 112, "low": [147, 175], "high": [175, 220, 147] }
+}

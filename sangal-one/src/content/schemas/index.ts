@@ -1,9 +1,96 @@
 // Shape of the content files. The build checks every file against its schema, the types are derived from it
+import { abbey } from './abbey';
+import { blumenbergplatz } from './blumenbergplatz';
+import { bridges } from './bridges';
+import { buses } from './buses';
+import { campusPeople } from './campus-people';
+import { centre } from './centre';
+import { churches } from './churches';
+import { controls } from './controls';
+import { credits } from './credits';
+import { espenmoos } from './espenmoos';
+import { football } from './football';
+import { graben } from './graben';
+import { grabenhalle } from './grabenhalle';
+import { hotspots } from './hotspots';
+import { landmarks } from './landmarks';
+import { lounge } from './lounge';
+import { menus } from './menus';
+import { muehlegg } from './muehlegg';
 import { multergasse } from './multergasse';
 import { mustard } from './mustard';
 import { neumarkt } from './neumarkt';
-import { scooters } from './scooters';
+import { oldTownFurniture } from './old-town-furniture';
+import { oldTownHouses } from './old-town-houses';
+import { oldTownLandmarks } from './old-town-landmarks';
+import { oldTownPaving } from './old-town-paving';
+import { oldTownShops } from './old-town-shops';
+import { people } from './people';
 import { phone } from './phone';
+import { radio } from './radio';
+import { rail } from './rail';
+import { roadTraffic } from './road-traffic';
+import { roadVehicles } from './road-vehicles';
+import { scooters } from './scooters';
+import { sounds } from './sounds';
+import { south } from './south';
+import { stadium } from './stadium';
+import { start } from './start';
+import { station } from './station';
+import { streetHouses } from './houses';
+import { streetPeople } from './street-people';
+import { talk } from './talk';
+import { underpasses } from './underpasses';
+import { university } from './university';
 import { voices } from './voices';
+import { waters } from './waters';
 
-export const schemas = { multergasse, mustard, neumarkt, phone, scooters, voices };
+export const schemas = {
+  'campus-people': campusPeople,
+  'east-lanes': oldTownHouses,
+  'market-square': oldTownHouses,
+  'old-town-furniture': oldTownFurniture,
+  'old-town-landmarks': oldTownLandmarks,
+  'old-town-paving': oldTownPaving,
+  'old-town-shops': oldTownShops,
+  'road-traffic': roadTraffic,
+  'road-vehicles': roadVehicles,
+  'street-people': streetPeople,
+  'west-lanes': oldTownHouses,
+  abbey,
+  blumenbergplatz,
+  bridges,
+  buses,
+  centre,
+  churches,
+  controls,
+  credits,
+  espenmoos,
+  football,
+  graben,
+  grabenhalle,
+  hotspots,
+  landmarks,
+  lounge,
+  menus,
+  muehlegg,
+  multergasse,
+  mustard,
+  neumarkt,
+  people,
+  phone,
+  radio,
+  rail,
+  scooters,
+  sounds,
+  south,
+  spisergasse: streetHouses,
+  stadium,
+  start,
+  station,
+  talk,
+  underpasses,
+  university,
+  voices,
+  waters,
+};

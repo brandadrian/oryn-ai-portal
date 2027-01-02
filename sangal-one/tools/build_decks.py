@@ -1,9 +1,9 @@
-"""Bridges of the districts: joins the ways flagged as bridge, gives them heights and writes src/legacy/city/deck-data.js.
+"""Bridges of the districts: joins the ways flagged as bridge, gives them heights and writes src/content/2027/bridges.json.
 Run after tools/build_city.py, from the root of the project. Options: --osm FILE --tiles DIR --frame FILE --out FILE.
-Format of a deck: docs/districts.md (one list per piece between two junctions, decimetres)."""
+Format: src/content/schemas/bridges.ts (one entry per piece between two junctions, metres)."""
 import argparse, collections, glob, json, math, re, struct
 import numpy as np
-A = argparse.ArgumentParser(); A.add_argument('--osm', default='material/2027/osm_city.json'); A.add_argument('--tiles', default='public/data/2027/tiles/'); A.add_argument('--frame', default='tools/lv95_to_game.json'); A.add_argument('--out', default='src/legacy/city/deck-data.js'); A = A.parse_args()
+A = argparse.ArgumentParser(); A.add_argument('--osm', default='material/2027/osm_city.json'); A.add_argument('--tiles', default='public/data/2027/tiles/'); A.add_argument('--frame', default='tools/lv95_to_game.json'); A.add_argument('--out', default='src/content/2027/bridges.json'); A = A.parse_args()
 T = json.load(open(A.frame)); C = np.array(T['centre']); M = np.array(T['matrix'])
 def game(lon, lat):     # same formulas as in build_city.py
     a, b = (np.asarray(lat) * 3600 - 169028.66) / 10000, (np.asarray(lon) * 3600 - 26782.5) / 10000
@@ -233,5 +233,17 @@ for p in pieces:
     d = lambda v: round(float(v) * 10)
     out.append([KINDS.index(w['k']), d(p['half']), d(p['thick']), (1 if w['cover'] else 0) | (2 if w['one'] or w['k'] not in ('trunk', 'primary', 'secondary', 'tertiary') else 0) | (0 if p['main'] else 4), style, w['n'], [v for k in keep for v in (d(P[ids[k]][0]), d(P[ids[k]][1]), round(float(H[ids[k]]) * 100))], flag, [[d(x), d(z), d(g), d(h), round(a, 2)] for x, z, g, h, a in piers], [d(v) for v in (extent(p) if piers else (0, 0))]])
     if style: print(style, w['n'], round(L), 'height', round(p['tall']), 'ends', round(H[ids[0]], 1), round(H[ids[-1]], 1), 'from', P[ids[0]], 'to', P[ids[-1]])
-open(A.out, 'w').write('// SANGAL ONE · Brücken der Quartiere, erzeugt von tools/build_decks.py (nicht von Hand ändern)\nconst DECK_KINDS=' + json.dumps(KINDS, separators=(',', ':')) + '\nconst DECK_DATA=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('],[[', '],\n[[') .replace(']],[', ']],\n[') + '\n')
+def bridge(deck):     # one list of decimetres as readable JSON, schema: src/content/schemas/bridges.ts
+    kind, half, thick, flags, style, name, line, railings, piers, reach = deck
+    b = {'kind': KINDS[kind], 'name': name}
+    if style: b['style'] = style
+    b.update(halfWidth=half / 10, thickness=thick / 10)
+    if flags & 1: b['hasRoof'] = True
+    if not flags & 2: b['hasCentreLine'] = True
+    if flags & 4: b['isBeside'] = True
+    b.update(line=[[line[i] / 10, line[i + 1] / 10, line[i + 2] / 100] for i in range(0, len(line), 3)], railings=railings, piers=[[x / 10, z / 10, g / 10, h / 10, a] for x, z, g, h, a in piers], reach=[v / 10 for v in reach])
+    return json.dumps(b, ensure_ascii=False, separators=(',', ':'))
+def write(decks, path):
+    open(path, 'w').write('{"source":"OpenStreetMap contributors, swisstopo, written by tools/build_decks.py",\n"bridges":[\n' + ',\n'.join(map(bridge, decks)) + '\n]}\n')
+write(out, A.out)
 print(len(out), 'decks', round(total), 'm', posts, 'piers')

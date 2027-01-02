@@ -21,7 +21,7 @@ IMAGE = 'sangal-voices'
 MODELS = {'thorsten': 'thorsten/medium', 'emotion': 'thorsten_emotional/medium', 'kerstin': 'kerstin/low', 'lj': 'en_US/ljspeech/medium'}
 MOOD = dict(amused=0, angry=1, disgusted=2, drunk=3, neutral=4, sleepy=5, surprised=6, whisper=7)
 
-# Figur, Kennung, angezeigter Text, gesprochener Text, Stimme[:Stimmung], Tonhöhe, Tempo
+# Figur, Kennung, angezeigter Text, gesprochener Text, Stimme[:Stimmung], Tonhöhe, Tempo[, Melodie aus voice_melody.py, der gesprochene Text ist dann mit | in Stücke geteilt]
 # Der gesprochene Text ist so geschrieben, dass die deutsche Stimme schweizerisch klingt; [[...]] sind Lautzeichen
 TABLE = [
  ('sales', 'sales_1', 'Ich bin mega busy, lass mal connecten!', 'Ich bin meega bisi! Lass mal konnekten!', 'emotion:amused', 1.06, 1.0),
@@ -48,7 +48,7 @@ TABLE = [
  ('jakob', 'jakob_2', 'Mini Uhr isch grösser als dini Wohnig!', '[[mˈiːni ˈuːɾ ɪʃ ɡrˈøːsɜ, als dˈiːni vˈoːnɪɡ!]]', 'thorsten', 0.88, 0.85),
  ('jakob', 'jakob_3', 'I ha drü Jacht. Eini nume für d Badtüecher!', '[[iː han drˈyː jˈaxtə! ˈaɪni nˈʊmə fyːɾ t bˈaːttyːəxɜ!]]', 'thorsten', 0.88, 0.85),
  ('jakob', 'jakob_4', 'De Koffer? Randvoll mit Erfolg!', 'De Koffer? Randvoll, mit Erfolg!', 'thorsten', 0.88, 0.9),
- ('pipo', 'pipo_hoi', 'Hoi mitänaaaand!', '[[hˈɔɪ! mɪtɛnaːˈaːaːˈaːant!]]', 'emotion:amused', 1.2, .5),
+ ('pipo', 'pipo_hoi', 'Hoi mitänaaaand!', '[[hhˈɔɪ mˈɪt]]|[[tɛnːˈaːːnt!]]', 'emotion:amused', 1.2, .7, 'greeting'),
  ('pipo', 'pipo_lueg', 'Lueg, d Rega!', '[[lˈuːəɡ! d rˈeːɡa!]]', 'emotion:surprised', 1.2, 0.82),
  ('pipo', 'pipo_rega', 'D Rega! D Rega!', '[[d rˈeːɡa! d rˈeːɡa!]]', 'emotion:amused', 1.2, 0.8),
  ('pipo', 'pipo_flug', 'Hüt fliegt si no!', '[[hˈyːt flˈiːkt siː nˈoː!]]', 'emotion:amused', 1.2, 0.78),
@@ -62,30 +62,26 @@ TABLE = [
  ('passant', 'aua_3', 'Aua, mini Nase!', '[[ˈaʊa! mˈiːni nˈaːzə!]]', 'emotion:surprised', 1.1, 0.85),
  ('ueli', 'ueli_hoi', 'Hoi zäme!', '[[hˈɔɪ tsˈɛmə!]]', 'emotion:amused', 0.95, 0.82),
  ('ueli', 'ueli_gruezi', 'Grüezi!', '[[ɡrˈyətsiː!]]', 'thorsten', .95, .75),
- ('oma', 'oma_1', 'Halt! Isch das öppe Senf?!', 'Halt! Isch das öppe Sämf?!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_2', 'Sapperlott, du hesch Senf gno!', 'Sapperlott! Du hesch Sämf gnoo!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_3', 'So öppis han i no nie gseh!', 'So öppis hann i noo nie gseh!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_4', 'Chum sofort zrugg, gäll!', 'Chumm sofort zrugg, gäll!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_5', 'Bratwurscht mit Senf? Spinnsch?!', 'Brootwurscht mit Sämf? Spinnsch?!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_6', 'Schäm di!', 'Schääm di!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_7', 'Halt, du Senfbueb!', 'Halt! Du Sämfbueb!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_8', 'Chum zrugg!', 'Chumm zrugg!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_9', 'I verwütsch di scho no!', 'Ii verwütsch di scho noo!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_10', 'D Bratwurscht isch heilig!', 'D Brootwurscht isch heilig!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_11', 'Senf ghört do nöd druf!', 'Sämf ghört doo nöd druuf!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_12', 'Renn nu, i chum noch!', 'Renn nuu, ii chumm nooch!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_13', 'Mini Grossmuetter draiht sich im Grab um!', 'Miini Groossmuetter dreiht sich im Graab um!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_14', 'Das säg i em Metzger!', 'Das sääg i em Metzger!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_15', 'I bi no guet z Fuess, gäll!', 'Ii bi noo guet z Fuess, gäll!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_16', 'Gib de Senf here!', 'Gib de Sämf heere!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_17', 'Nüt isch mit Senf!', 'Nüüt isch mit Sämf!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_18', 'So, jetzt häsch e Predigt verdient!', 'Soo, jetzt häsch e Predigt verdient!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_19', 'Senf! Uf e St. Galler Bratwurscht!', 'Sämf! Uf e Sankt Galler Brootwurscht!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_20', 'Versprich mer: nie meh Senf!', 'Versprich mer, nie meh Sämf!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_21', 'Puh … i mag nüme.', 'Puuh! Ii maag nümme.', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_22', 'Mir isch d Luft usgange.', 'Mir isch d Luft uusgange.', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_23', 'Wart nu, mir gsehnd üs wieder!', 'Wart nuu, mir gsehnd üs wieder!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_24', 'Nögscht Mol ohni Senf, versproche?', 'Nögscht Mool ooni Sämf, versproche?', 'kerstin', 0.92, 1.0),
+ ('trudi', 'trudi_11', 'Mir isch d Luft usgange.', 'Mir isch d Luft uusgange.', 'kerstin', 0.92, 1.0),
+ ('trudi', 'trudi_12', 'Nögscht Mol ohni Senf, versproche?', 'Nögscht Mool ooni Sämf, versproche?', 'kerstin', 0.92, 1.0),
+ ('trudi', 'trudi_13', 'I stand scho hinder dir, gäll!', 'Ii stand schoo hinder dir, gäll!', 'kerstin', 0.92, 1.0),
+ ('trudi', 'trudi_15', 'Wötsch e Wurst?', 'Wötsch e Wurscht?', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_16', 'Kulturbanaus, du! Sicher nöd mit Senf!', 'Kulturbanaus, duu! Sicher nöd mit Sämf!', 'kerstin', 0.95, .95),
+ ('trudi', 'trudi_19', 'Und die do … die ghört jetz dir. En Guete!', 'Und die do. Die ghört jetz dir. En Guete!', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_20', 'Und s Bürli het gseit: Nimm mi mit!', 'Und s Bürli het gseit: Nimm mi mit!', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_21', 'Und wenn sie nöd gässe isch … denn isch si no warm!', 'Und wenn sie nöd gässe isch. Denn isch si noo warm!', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_22', 'Ohni Senf! Und so het die Gschicht es guets End.', 'Ooni Sämf! Und so het die Gschicht es guets End.', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_23', 'Ohni Senf … wie im Märli. En Guete!', 'Ooni Sämf. Wie im Märli. En Guete!', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_30', 'Und wenn d Trudi nöd umgheit isch … denn schnuuft si no.', 'Und wenn d Trudi nöd umgheit isch. Denn schnuuft si no.', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_31', 'Fortsetzig folgt … wart nu!', 'Fortsetzig folgt. Wart nu!', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_32', 'Metzgerei Rietmann, do isch d Wurst-Trudi! Mit oder ohni Senf?', 'Metzgerei Rietmann, doo isch d Wurst-Trudi! Mit oder ooni Sämf?', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_33', 'Jetz nöd! I renn grad öpperem mit Senf noch!', 'Jetz nöd! I renn grad öpperem mit Sämf noch!', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_34', 'So söll s sii! Und d Trudi … macht sich uf de Weg.', 'So söll s sii! Und d Trudi. Macht sich uf de Weg.', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_36', 'Es isch emol e Bratwurscht gsi … Fortsetzig am Stand!', 'Es isch emol e Brootwurscht gsi. Fortsetzig am Stand!', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_37', 'Dur sibe Gasse isch si cho … dini Bratwurscht!', 'Dur sibe Gasse isch si choo. Dini Brootwurscht!', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_38', 'D Trudi muess zrugg an Grill. Und wenn sie nöd gässe isch …', 'D Trudi muess zrugg an Grill. Und wenn sie nöd gässe isch.', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_39', 'Und? Schmöckt si, wie im Märli?', 'Und? Schmöckt si, wie im Märli?', 'kerstin', 0.95, .88),
+ ('trudi', 'trudi_40', 'Merksch? Die bruucht kei Senf.', 'Merksch? Die bruucht kei Sämf.', 'kerstin', 0.95, .88),
  ('pipo', 'pipo_tel_1', 'Hoi, do isch de Pipo!', 'Hoi! Doo isch de Piipo!', 'emotion:amused', 1.2, .8),
  ('pipo', 'pipo_tel_2', 'I chume! De Feldstecher nimm i mit!', 'Ii chumme! De Feldstecher nimm i mit!', 'emotion:amused', 1.2, .8),
  ('pipo', 'pipo_tel_3', 'No nöd. Aber i los ganz guet!', 'Noo nöd. Aber ii loos ganz guet!', 'emotion:amused', 1.2, .8),
@@ -113,28 +109,34 @@ TABLE = [
  ('breu', 'breu_tel_9', 'Hesch gnueg Luft i de Reife?', 'Hesch gnueg Luft i de Reife?', 'thorsten', 1.0, .92),
  ('breu', 'breu_tel_10', 'Im chliine Gang chunt mer überall ue!', 'Im chliine Gang chunnt mer überall ue!', 'thorsten', 1.0, .92),
  ('breu', 'breu_tel_11', 'I fahr no gschwind en Hoger. Tschau!', 'Ii faar noo gschwind en Hooger. Tschau!', 'thorsten', 1.0, .92),
- ('rietmann', 'rietmann_tel_1', 'Metzgerei Rietmann, grüezi! Mit oder ohni Senf?', 'Metzgerei Rietmann, grüezi! Mit oder ooni Sämf?', 'emotion:neutral', .9, .9),
- ('rietmann', 'rietmann_tel_2', 'So isch recht! I bring der eini.', 'Soo isch recht! Ii bring der eini.', 'emotion:neutral', .9, .9),
- ('rietmann', 'rietmann_tel_3', 'I stand vor dir, mit de Bratwurscht!', 'Ii stand vor dir, mit de Brootwurscht!', 'emotion:neutral', .9, .9),
- ('rietmann', 'rietmann_tel_4', 'Mir händ grad vill z tue!', 'Mir händ grad vill z tue!', 'emotion:neutral', .9, .9),
- ('rietmann', 'rietmann_tel_5', 'Do isch dini Bratwurscht. En Guete!', 'Doo isch diini Brootwurscht. En Guete!', 'emotion:neutral', .9, .9),
- ('rietmann', 'rietmann_tel_6', 'Und? Schmöckt s?', 'Und? Schmöckts?', 'emotion:neutral', .9, .9),
- ('rietmann', 'rietmann_tel_7', 'Merksch? Die bruucht kei Senf.', 'Merksch? Die bruucht kei Sämf.', 'emotion:neutral', .9, .9),
- ('rietmann', 'rietmann_tel_8', 'I muess zrugg an Grill. Uf Wiederluege!', 'Ii muess zrugg an Grill. Uf Wiederluege!', 'emotion:neutral', .9, .9),
- ('rietmann', 'rietmann_tel_9', 'Mit Senf?! Uf Wiederlose!', 'Mit Sämf?! Uf Wiederloose!', 'emotion:angry', .9, .95),
- ('oma', 'oma_tel_1', 'Jo, wer isch do? I ha grad d Bratwurscht im Ofe!', 'Joo, wer isch doo? Ii ha grad d Brootwurscht im Oofe!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_tel_2', 'Senf?! Blib stoh, i chum sofort!', 'Sämf?! Bliib stoo, ii chumm sofort!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_tel_3', 'Brav! So het mer di erzoge.', 'Braav! Soo het mer di erzooge.', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_tel_4', 'I stand scho hinder dir, gäll!', 'Ii stand schoo hinder dir, gäll!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_tel_5', 'Kei Ziit! I renn grad öpperem mit Senf noch!', 'Kei Ziit! Ii renn grad öpperem mit Sämf nooch!', 'kerstin', 0.92, 1.0),
- ('oma', 'oma_tel_6', 'So! Wo isch de Senf?!', 'So! Wo isch de Sämf?!', 'kerstin', 0.92, 1.0),
+ ('zellweger', 'zellweger_1', 'Hoi! Hüt stoh i emol im Goal.', 'Hoi! Hüt schtoo i emool im Gool.', 'thorsten', 0.94, 0.95),
+ ('zellweger', 'zellweger_2', '517 Spiel für Grüen-wiss, und jetz stoh i im Goal!', 'Füüfhundert siibezee Schpiil für Grüen wiss, und jetz schtoo i im Gool!', 'thorsten', 0.94, 0.95),
+ ('barnetta', 'barnetta_1', 'Hoi! Schö, dass du mitmachsch!', 'Hoi! Schöö, dass du mitmachsch!', 'emotion:neutral', 1.04, 0.95),
+ ('barnetta', 'barnetta_2', 'Chum, stell di ane. I spil der de Ball zue!', 'Chumm, schtell di aane. Ii schpiil der de Ball zue!', 'emotion:neutral', 1.04, 0.95),
+ ('barnetta', 'barnetta_3', 'Achtung, de Ball chunt flach zu dir!', 'Achtung, de Ball chunnt flach zu dir!', 'emotion:neutral', 1.04, 0.95),
+ ('barnetta', 'barnetta_4', 'Do chunt din Pass. Zieh ab!', 'Doo chunnt diin Pass. Zie ab!', 'emotion:neutral', 1.04, 0.95),
+ ('barnetta', 'barnetta_5', 'I leg der de Ball uf!', 'Ii leeg der de Ball uuf!', 'emotion:neutral', 1.04, 0.95),
+ ('zellweger', 'zellweger_3', 'Dä han i! Und das als Verteidiger!', 'Dää han i! Und das als Verteidiger!', 'thorsten', 0.94, 0.95),
+ ('zellweger', 'zellweger_4', 'Starche Schuss, aber i bi wach!', 'Schtarche Schuss, aber ii bi wach!', 'thorsten', 0.94, 0.95),
+ ('zellweger', 'zellweger_5', 'Guete Versuech, aber s Goal bliibt zue!', 'Guete Versuech, aber s Gool bliibt zue!', 'thorsten', 0.94, 0.95),
+ ('barnetta', 'barnetta_6', 'De Goalie isch schneller gsi als de Ball!', 'De Gooli isch schneller gsii als de Ball!', 'emotion:neutral', 1.04, 0.95),
+ ('zellweger', 'zellweger_6', 'Dä isch dinne. De nöchscht heb i!', 'Dää isch dinne. De nööchscht heeb i!', 'thorsten', 0.94, 0.95),
+ ('zellweger', 'zellweger_7', 'Ui, do bin i en Schritt z spoot gsi.', 'Ui, doo bin i en Schritt z schpoot gsii.', 'thorsten', 0.94, 0.95),
+ ('barnetta', 'barnetta_7', 'Was für es Goal! Super gschosse!', 'Was für es Gool! Super gschosse!', 'emotion:neutral', 1.04, 0.95),
+ ('barnetta', 'barnetta_8', 'Dinne! Dä isch richtig schö gsi!', 'Dinne! Dää isch richtig schöö gsii!', 'emotion:neutral', 1.04, 0.95),
+ ('barnetta', 'barnetta_9', 'Aluminium! Das tönt jo wie e Glocke.', 'Aluminium! Das töönt joo wie e Glocke.', 'emotion:neutral', 1.04, 0.95),
+ ('barnetta', 'barnetta_10', 'Knapp dernebet! Grad nomol!', 'Knapp dernebet! Graad nomool!', 'emotion:neutral', 1.04, 0.95),
+ ('barnetta', 'barnetta_11', 'De nöchscht Schuss sitzt!', 'De nööchscht Schuss sitzt!', 'emotion:neutral', 1.04, 0.95),
+ ('zellweger', 'zellweger_8', 'I bi parat, schüss emol!', 'Ii bi paraat, schüss emool!', 'thorsten', 0.94, 0.95),
+ ('zellweger', 'zellweger_9', 'Als Verteidiger han i meh müese springe.', 'Als Verteidiger han i mee müese schpringe.', 'thorsten', 0.94, 0.95),
+ ('barnetta', 'barnetta_12', 'Bim letschte Heimspiel han i gege YB no troffe!', 'Bim letschte Heimschpiil han i geege Üpsilon Bee noo troffe!', 'emotion:neutral', 1.04, 0.95),
 ]
 
 
 def write_index():
-    """data/content/voices.json: displayed line -> file, so that figures find their voice by the line itself."""
+    """data/content/2027/voices.json: displayed line -> file, so that figures find their voice by the line itself."""
     index = {shown: key for figure, key, shown, *_ in TABLE if figure != 'saba'}
-    (HERE.parent / 'src/content/voices.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
+    (HERE.parent / 'src/content/2027/voices.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
 
 
 def container(args):
@@ -173,7 +175,7 @@ def build(only, takes=6):
     from piper import PiperVoice, SynthesisConfig
     voices, hear, plain = {}, whisper(), lambda t: re.sub(r'[^a-zäöü ]', '', t.lower())
     raw, tmp = CACHE / 'raw.wav', CACHE / 'take.mp3'
-    for figure, key, shown, spoken, voice, pitch, speed in TABLE:
+    for figure, key, shown, spoken, voice, pitch, speed, *melody in TABLE:
         if only and key not in only: continue
         name, _, mood = voice.partition(':'); v = voices.get(name)
         if v is None: v = voices[name] = PiperVoice.load(str(model(name)))
@@ -181,9 +183,18 @@ def build(only, takes=6):
         # asetrate verändert Höhe und Tempo zugleich, darum spricht Piper um den gleichen Faktor langsamer oder schneller
         config = SynthesisConfig(length_scale=pitch / speed, noise_scale=.5, noise_w_scale=.4, speaker_id=MOOD[mood] if mood else None)
         trim = 'silenceremove=start_periods=1:start_threshold=-45dB'
-        chain = f'asetrate={int(rate * pitch)},aresample=24000,{trim},areverse,{trim},areverse,highpass=f=70,loudnorm=I=-17:TP=-1.5:LRA=7,aresample=24000,apad=pad_dur=0.06'
-        for _ in range(1 if figure == 'saba' else takes):
-            with wave.open(str(raw), 'wb') as w: v.synthesize_wav(spoken, w, syn_config=config)
+        raised = f'asetrate={int(rate * pitch)},aresample=24000,'
+        # Ein gesungener Ruf ist heller als gesprochene Sprache
+        chain = f'{"equalizer=f=2600:t=q:w=0.7:g=9," if melody else raised}{trim},areverse,{trim},areverse,highpass=f=70,loudnorm=I=-17:TP=-1.5:LRA=7,aresample=24000,apad=pad_dur=0.06'
+        for _ in range(1 if figure == 'saba' else takes * 3 if melody else takes):
+            for part, text in enumerate(spoken.split('|')):
+                with wave.open(str(raw), 'wb') as w: v.synthesize_wav(text, w, syn_config=config)
+                if melody: subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', raised.rstrip(','), str(CACHE / f'part{part}.wav')])
+            if melody:
+                from voice_melody import sing
+                parts = [CACHE / f'part{i}.wav' for i in range(len(spoken.split('|')))]
+                sing(parts, raw, melody[0])
+                for p in parts: p.unlink()
             subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', chain, '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '40k', '-write_xing', '0', '-map_metadata', '-1', str(tmp)])
             score = SequenceMatcher(None, plain(shown), plain(hear(tmp, figure))).ratio()
             if score > best: best = score; shutil.copyfile(tmp, OUT / f'{key}.mp3')

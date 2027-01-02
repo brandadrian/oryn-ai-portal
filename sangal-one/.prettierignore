@@ -5,5 +5,4 @@ material
 docs
 *.md
 tools/.venv
-src/legacy/city/deck-data.js
-src/legacy/traffic/*-data.js
+src/content/2027/bridges.json

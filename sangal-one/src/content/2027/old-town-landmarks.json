@@ -1,0 +1,31 @@
+{
+  "source": "Moved without changes from the former script src/legacy/city/old-town/oldtown-details.js",
+  "bearSquare": {
+    "compassRose": { "x": -40.2, "z": -48.6, "radius": 6.2 },
+    "bear": { "x": -45.3, "z": -44, "turn": -0.35 },
+    "benches": {
+      "radius": 7.1,
+      "arcs": [
+        [-1.15, -0.35],
+        [-0.05, 0.75]
+      ]
+    }
+  },
+  "broderFountain": { "x": -236.1, "z": 65.5, "turn": -0.52 },
+  "gallusFountain": { "x": -107.1, "z": 83.4, "turn": 0.9 },
+  "wiboradaFountain": { "x": -57.3, "z": -328.3, "turn": 2.4 },
+  "stMangen": { "houseId": "109648925", "weathercock": { "x": -68.2, "z": -344.8, "turn": 0.6 } },
+  "ubsPalace": {
+    "houseId": "290512542",
+    "towerCorners": [
+      [-203, 54.8],
+      [-202.5, 62.3],
+      [-199.1, 62.1],
+      [-199.6, 54.6]
+    ]
+  },
+  "businessHouse": { "houseId": "295062461" },
+  "textileMuseum": { "houseId": "295062463", "doorX": -252.9 },
+  "flags": { "area": { "fromX": -178, "toX": -49, "slope": 0.85, "offset": 72, "reach": 12 }, "apart": 11 },
+  "lanterns": { "area": { "fromX": 0, "toX": 130, "slope": 0, "offset": 40, "reach": 14 }, "apart": 15 }
+}

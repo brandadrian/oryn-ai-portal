@@ -4,7 +4,6 @@ const HATS: Record<PortraitLook['hat'], (color: string) => string> = {
   none: () => '',
   cap: (color) =>
     `<path d="M12 17a12 11 0 0 1 24 0z" fill="${color}"/><path d="M11 16.5h28a3 2 0 0 1 0 3H11z" fill="${color}"/><path d="M12 15.5h24v1.8H12z" fill="#c8202b"/>`,
-  butcher: (color) => `<path d="M13 9h22v8H13z" fill="${color}"/>`,
   bun: (color) => `<circle cx="24" cy="6" r="5" fill="${color}"/>`,
 };
 

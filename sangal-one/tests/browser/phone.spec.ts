@@ -1,7 +1,9 @@
 import { expect, type Page } from '@playwright/test';
-import phone from '../../src/content/phone.json' with { type: 'json' };
+import phoneContent from '../../src/content/2027/phone.json' with { type: 'json' };
+import type { PhoneContent } from '../../src/content/schemas/phone';
 import { test } from './game-page';
 
+const phone = phoneContent as PhoneContent;
 const QUIET_PLACE = { x: -100, z: -140 };
 const ARRIVAL_TIMEOUT_MS = 30_000;
 
@@ -34,31 +36,40 @@ test.beforeEach(async ({ sharedGame: game }) => {
 });
 
 for (const contact of phone.contacts) {
-  const invitation = contact.replies.find((reply) => reply.comes);
+  const invitations = contact.replies.filter((reply) => reply.comes);
   const refusal = contact.replies.find((reply) => !reply.comes);
 
-  test(`${contact.name} comes when asked`, async ({ sharedGame: game }, { outputDir }) => {
-    await call(game.page, contact.name, invitation?.say ?? '');
-    await expect.poll(() => visitorCount(game.page), { timeout: 10_000 }).toBeGreaterThan(0);
-    const visitor = () =>
-      game.page.evaluate((id) => {
-        const found = window.playerPhone.visitors.find((entry) => entry.contact.id === id);
-        if (!found) return null;
-        return {
-          state: found.state,
-          distance: Math.hypot(found.place.x - window.x, found.place.z - window.z),
-        };
+  for (const [index, { say, visit = contact.visit }] of invitations.entries())
+    test(`${contact.name} comes when told «${say}»`, async ({ sharedGame: game }, { outputDir }) => {
+      // Whoever is still here from the call before goes first
+      await game.page.evaluate((id) => {
+        const earlier = window.playerPhone.visitors.find((entry) => entry.contact.id === id);
+        earlier?.sendAway();
+        for (let i = 0; i < 600 && earlier && earlier.state !== 'gone'; i++) earlier.update(0.25, false);
       }, contact.id);
-    await expect.poll(async () => (await visitor())?.state, { timeout: ARRIVAL_TIMEOUT_MS }).toBe('staying');
-    expect((await visitor())?.distance).toBeLessThan(contact.visit.stopDistance + 0.2);
-    await game.page.evaluate((id) => {
-      const found = window.playerPhone.visitors.find((entry) => entry.contact.id === id);
-      if (found) window.a = Math.atan2(found.place.x - window.x, window.z - found.place.z);
-    }, contact.id);
-    await game.page.waitForTimeout(900);
-    await game.page.screenshot({ path: `${outputDir}/../visitor-${contact.id}.png` });
-    game.expectNoErrors();
-  });
+      await call(game.page, contact.name, say);
+      await expect.poll(() => visitorCount(game.page), { timeout: 10_000 }).toBeGreaterThan(0);
+      const visitor = () =>
+        game.page.evaluate((id) => {
+          const found = window.playerPhone.visitors.find((entry) => entry.contact.id === id);
+          if (!found) return null;
+          return {
+            state: found.state,
+            distance: Math.hypot(found.place.x - window.x, found.place.z - window.z),
+          };
+        }, contact.id);
+      await expect
+        .poll(async () => (await visitor())?.state, { timeout: ARRIVAL_TIMEOUT_MS })
+        .toBe('staying');
+      expect((await visitor())?.distance).toBeLessThan(visit.stopDistance + 0.2);
+      await game.page.evaluate((id) => {
+        const found = window.playerPhone.visitors.find((entry) => entry.contact.id === id);
+        if (found) window.a = Math.atan2(found.place.x - window.x, window.z - found.place.z);
+      }, contact.id);
+      await game.page.waitForTimeout(900);
+      await game.page.screenshot({ path: `${outputDir}/../visitor-${contact.id}-${index}.png` });
+      game.expectNoErrors();
+    });
 
   test(`${contact.name} stays away otherwise`, async ({ sharedGame: game }) => {
     const before = await visitorCount(game.page);
@@ -74,6 +85,52 @@ for (const contact of phone.contacts) {
     game.expectNoErrors();
   });
 }
+
+test('the phone always looks out at the right edge and covers nothing', async ({ sharedGame: game }, {
+  outputDir,
+  project,
+}) => {
+  const { page } = game;
+  const size = page.viewportSize() ?? { width: 0, height: 0 };
+  const isPhone = Boolean(project.use.hasTouch);
+  const sizes = isPhone ? [size, { width: size.height, height: size.width }] : [size];
+  await page.evaluate(() => {
+    window.playerPhone.screen.toggle(false);
+  });
+  for (const [index, viewport] of sizes.entries()) {
+    await page.setViewportSize(viewport);
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `${outputDir}/../phone-pocket-${index}.png` });
+    const found = await page.evaluate(() => {
+      const box = (node: Element) => node.getBoundingClientRect();
+      const pocket = box(document.querySelector('#phoneTrigger') ?? document.body);
+      const others = [...document.querySelectorAll('button, .stick, aside, #help, #map')].filter(
+        (node) => node.id !== 'phoneTrigger' && !node.closest('#phone') && box(node).width > 0,
+      );
+      const covered = others.filter((node) => {
+        const other = box(node);
+        return (
+          other.right > pocket.left &&
+          other.left < pocket.right &&
+          other.bottom > pocket.top &&
+          other.top < pocket.bottom
+        );
+      });
+      const names = covered.map((node) => node.id || node.className || node.tagName);
+      return { visible: window.innerWidth - pocket.left, bottom: pocket.bottom, names };
+    });
+    expect(found.names, 'covered controls').toEqual([]);
+    expect(found.visible).toBeGreaterThan(44);
+    expect(found.bottom).toBeLessThan(viewport.height);
+  }
+  await page.setViewportSize(size);
+  await page.locator('#phoneTrigger').click();
+  await expect(page.locator('#phone .apps')).toBeVisible();
+  await expect(page.locator('#phoneTrigger')).not.toBeInViewport();
+  await page.locator('#phone .navigation button').last().click();
+  await expect(page.locator('#phoneTrigger')).toBeInViewport();
+  game.expectNoErrors();
+});
 
 test('the list of jobs is still empty', async ({ sharedGame: game }) => {
   await openContacts(game.page);

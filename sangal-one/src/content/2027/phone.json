@@ -1,0 +1,196 @@
+{
+  "labels": {
+    "open": "Telefon",
+    "close": "Telefon weglegen",
+    "back": "Zurück",
+    "contacts": "Kontakte",
+    "jobs": "Aufträge",
+    "noJobs": "No kei Uufträg. Sobald öpper öppis vo dir bruucht, stoht s do.",
+    "ringing": "Es lüütet …",
+    "talking": "Am Telefon",
+    "hangUp": "Auflegen",
+    "onTheWay": "unterwegs zu dir",
+    "noSignal": "Kei Netz do unde. Gang mol wieder a d Luft!"
+  },
+  "contacts": [
+    {
+      "id": "pipo",
+      "name": "Pipo",
+      "role": "Rega-Fan",
+      "portrait": {
+        "background": "#8fc7e8",
+        "skin": "#e0a985",
+        "hair": "#7b5a3c",
+        "top": "#d3202b",
+        "hat": "cap",
+        "hatColor": "#f6f4ee",
+        "glasses": true
+      },
+      "greeting": "Hoi, do isch de Pipo!",
+      "replies": [
+        {
+          "say": "Chunsch zu mir?",
+          "answer": "I chume! De Feldstecher nimm i mit!",
+          "comes": true
+        },
+        {
+          "say": "Hesch d Rega gseh?",
+          "answer": "No nöd. Aber i los ganz guet!",
+          "comes": false
+        }
+      ],
+      "alreadyHere": "I stand doch scho bi dir!",
+      "busy": "Jetz nöd, i lueg grad ue!",
+      "visit": {
+        "arrival": "Hoi mitänaaaand!",
+        "chat": [
+          "Vo do us gseht mer de Himmel super!",
+          "Lueg, d Rega! … Ah nei, e Taube.",
+          "I ha scho drü Föteli gmacht!",
+          "Losed emol … nei, no nüt."
+        ],
+        "farewell": "I muess wieder go luege. Tschau zäme!",
+        "staySeconds": 55,
+        "speed": 3.4,
+        "stopDistance": 1.9
+      }
+    },
+    {
+      "id": "sales",
+      "name": "Sales Guy",
+      "role": "mega busy",
+      "portrait": {
+        "background": "#c9d7a0",
+        "skin": "#dba886",
+        "hair": "#3a2618",
+        "top": "#1d2b45",
+        "hat": "none",
+        "hatColor": "#3a2618",
+        "glasses": true
+      },
+      "greeting": "Hoi, bi grad im Call. Was lauft?",
+      "replies": [
+        {
+          "say": "Chasch verbi cho?",
+          "answer": "Mega! I ha es Slot, i fünf Minute bini do!",
+          "comes": true
+        },
+        {
+          "say": "I ha kei Ziit.",
+          "answer": "Perfekt, denn mached mer es Meeting!",
+          "comes": false
+        }
+      ],
+      "alreadyHere": "I stand näbed dir. Das isch Premium-Support!",
+      "busy": "Sorry, i han grad en Call i de Pipeline.",
+      "visit": {
+        "arrival": "So, lass mal connecten!",
+        "chat": [
+          "Das sind easy multiple Hundert!",
+          "Das isch e Win-win, hundert Prozent!",
+          "Mir closed da no hüt, versproche!",
+          "I bruuch en Kafi. Triple Shot. As soon as possible!"
+        ],
+        "farewell": "Sorry, nögschte Call. Mir ghöred üs!",
+        "staySeconds": 50,
+        "speed": 3.2,
+        "stopDistance": 1.8
+      }
+    },
+    {
+      "id": "breu",
+      "name": "Beat Breu",
+      "role": "Bergfloh, Parodie",
+      "portrait": {
+        "background": "#f0c75a",
+        "skin": "#d9a27e",
+        "hair": "#4a3323",
+        "top": "#c8102e",
+        "hat": "cap",
+        "hatColor": "#f6f4ee",
+        "glasses": false
+      },
+      "greeting": "Hoi, do isch de Beat! I sitz grad ufem Velo.",
+      "replies": [
+        {
+          "say": "Fahrsch zu mir?",
+          "answer": "Jo klar! Am liebschte bergauf.",
+          "comes": true
+        },
+        {
+          "say": "Wie isch s Wetter?",
+          "answer": "Ruggewind! Besser gohts nöd.",
+          "comes": false
+        }
+      ],
+      "alreadyHere": "I bi scho do. Uf em Velo goht das schnell!",
+      "busy": "Jetz grad nöd, i bi im Aastieg!",
+      "visit": {
+        "arrival": "So, do bin i! Nöd emol gschwitzt.",
+        "chat": [
+          "Chunsch mit? Mir fahred gmüetlich uf Drei Weiere.",
+          "D Alp d Huez isch no chli stiler gsi.",
+          "Hesch gnueg Luft i de Reife?",
+          "Im chliine Gang chunt mer überall ue!"
+        ],
+        "farewell": "I fahr no gschwind en Hoger. Tschau!",
+        "staySeconds": 50,
+        "speed": 7,
+        "stopDistance": 2.6
+      }
+    },
+    {
+      "id": "trudi",
+      "name": "Wurst-Trudi",
+      "role": "Metzgerei Rietmann",
+      "portrait": {
+        "background": "#c5b3dd",
+        "skin": "#e8b99b",
+        "hair": "#d9d6d1",
+        "top": "#6b4f8a",
+        "hat": "bun",
+        "hatColor": "#d9d6d1",
+        "glasses": true
+      },
+      "greeting": "Metzgerei Rietmann, do isch d Wurst-Trudi! Mit oder ohni Senf?",
+      "replies": [
+        {
+          "say": "E Bratwurscht, ohni Senf.",
+          "answer": "So söll s sii! Und d Trudi … macht sich uf de Weg.",
+          "comes": true
+        },
+        {
+          "say": "Mit Senf, bitte.",
+          "answer": "Kulturbanaus, du! Sicher nöd mit Senf!",
+          "comes": true,
+          "visit": {
+            "arrival": "Kulturbanaus, du! Sicher nöd mit Senf!",
+            "chat": ["Kulturbanaus, du! Sicher nöd mit Senf!"],
+            "farewell": "Nögscht Mol ohni Senf, versproche?",
+            "staySeconds": 28,
+            "speed": 4.4,
+            "stopDistance": 1.4,
+            "isAngry": true
+          }
+        },
+        {
+          "say": "Verzellsch mer e Gschicht?",
+          "answer": "Es isch emol e Bratwurscht gsi … Fortsetzig am Stand!",
+          "comes": false
+        }
+      ],
+      "alreadyHere": "I stand scho hinder dir, gäll!",
+      "busy": "Jetz nöd! I renn grad öpperem mit Senf noch!",
+      "visit": {
+        "arrival": "Dur sibe Gasse isch si cho … dini Bratwurscht!",
+        "chat": ["Und? Schmöckt si, wie im Märli?", "Merksch? Die bruucht kei Senf."],
+        "farewell": "D Trudi muess zrugg an Grill. Und wenn sie nöd gässe isch …",
+        "staySeconds": 24,
+        "speed": 3.4,
+        "stopDistance": 1.6,
+        "brings": "bratwurst"
+      }
+    }
+  ],
+  "jobs": []
+}

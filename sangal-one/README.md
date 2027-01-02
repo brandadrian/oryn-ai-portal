@@ -35,9 +35,35 @@ sangal-one/
 
 The structure is explained in the [architecture](docs/software-architecture-specification.md#folders), the move to TypeScript in [plan-005](docs/plan/plan-005-code-structure.md).
 
+## Run it locally
+
+Everything is in the repository, including the city data (about 100 MB). Either [Node.js](https://nodejs.org) 22.12 or newer is installed, or Docker.
+
+**With Node.js**, the same on Linux, Mac and Windows:
+
+```
+git clone https://github.com/brandadrian/oryn-ai-portal.git
+cd oryn-ai-portal/sangal-one
+npm install
+npm run dev
+```
+
+The game is then at **http://localhost:5173** and reloads after every change of a file. Ctrl+C stops it.
+
+`npm run build` writes the finished game into the folder `dist/`, `npx vite preview` shows it at http://localhost:4173. `dist/` can be served by any web server. Opening `index.html` directly does not work, the browser only loads the city over http.
+
+**With Docker only**, in the folder `sangal-one`:
+
+| System | Command |
+|---|---|
+| Linux, Mac | `docker run --rm -it -p 5173:5173 -v "$PWD:/app" -w /app node:22-alpine sh -c "npm install && npm run dev -- --host"` |
+| Windows (PowerShell) | `docker run --rm -it -p 5173:5173 -v "${PWD}:/app" -w /app node:22-alpine sh -c "npm install && npm run dev -- --host"` |
+
+For the build, end the command with `npm install && npm run build`. The scripts in `tools/` below need a shell, on Windows in WSL.
+
 ## Work on the game
 
-Everything runs in containers, only Docker is needed.
+The checks run in containers, only Docker is needed.
 
 | Command | What it does |
 |---|---|
@@ -51,13 +77,13 @@ Everything runs in containers, only Docker is needed.
 
 ## The city
 
-The old town comes from measured data (`measured.js` with real slopes, building heights and roofs). The districts from St. Fiden to Winkeln are loaded in tiles around the player, see [docs/districts.md](docs/districts.md). Hand-built places are in `src/legacy/city/places/`. `ground(x,z)` in `terrain.js` gives the height of the ground.
+The old town comes from measured data (`src/world/city/` with real slopes, building heights and roofs). The districts from St. Fiden to Winkeln are loaded in tiles around the player, see [docs/districts.md](docs/districts.md). Hand-built places are in `src/legacy/city/places/`. `ground(x,z)` in `src/legacy/city/terrain.js` gives the height of the ground.
 
 New states are shown at `/vorschau/` before they go live. The simplified first city was removed on 2 January 2027, the tag `sangal-one-first-city` holds the last live version with it.
 
-Individual houses are described in `city/old-town/houses.js`, `houses-east.js`, `houses-west.js` and `market-houses.js`: colour, windows, oriel, shop names, `face` for the main side. The key is the OSM building id. All other houses get a random but stable style with their real shop names from `data/2027/houses.json`.
+Individual houses are described in `city/old-town/houses.js` and in `content/2027/` (`west-lanes.json`, `east-lanes.json`, `market-square.json`): colour, windows, oriel, shop names, `face` for the main side. The key is the OSM building id. All other houses get a random but stable style with their real shop names from `data/2027/houses.json`.
 
-All sounds and the four radio stations are generated in the browser (`audio/sound.js`, `audio/radio.js`), only the voices of the figures are prepared files. Traffic finds its lanes from the OSM streets and the free space at start (`traffic/traffic.js`).
+All sounds and the six radio stations are generated in the browser (`src/audio/`, rules and songs in `src/domain/audio/` and `src/content/2027/radio.json`), only the voices of the figures are prepared files. Traffic finds its lanes from the OSM streets and the free space at start (`traffic/traffic.js`).
 
 To rebuild the measured data:
 

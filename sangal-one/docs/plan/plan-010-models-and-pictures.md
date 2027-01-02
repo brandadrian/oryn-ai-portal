@@ -1,0 +1,57 @@
+# plan-010: Nicer details with pictures and models
+
+Status: **Confirmed** by Adrian on 2 January 2027, together with [FR-089](../software-requirements-specification.md#proposed-fr-089) and [ADR 0021](../adr/0021-models-with-picture-textures.md).
+
+Starts after the conversion of [plan-005](plan-005-code-structure.md), the mission «Probetraining im Espenmoos», the phone at the bottom right and the faster first load. Adrian moved it before [plan-007](plan-007-hsg-audimax.md) on 2 January 2027. It builds the shapes for [plan-009](https://github.com/brandadrian/oryn-ai-portal/pull/39), which is adjusted to this.
+
+## Sample first
+
+Stage 1 (new light and people on the Marktplatz) and stage 2 (MAN standard bus). Stage 3 starts with one surface of each kind on the Marktplatz, stage 4 with the small things there, stage 7 with one train. Adrian confirms the look in the preview ([rule](README.md#sample-first)).
+
+## Pictures or real shape
+
+| Done with pictures | Needs real shape |
+|---|---|
+| Paint, red stripe, door lines, lettering, grilles, vents, roof covers, clothes, faces | Outline and rounded front, see-through glass, seats and handrails, wheels and wheel arches, current collectors, arms, legs, hair |
+
+## Budgets (estimates, to be measured on the samples)
+
+| Thing | Near | Far | Picture |
+|---|---|---|---|
+| Bus | 30 000 triangles with interior | 3 000 | 2048 px on good, 1024 px on medium and low |
+| Person | 12 000 triangles, about 12 figures on good, 6 on medium, 0 on low | today's figure | 1024 px shared by all |
+
+## Stages
+
+| Stage | Spec | Package and files | Claude | Glimmer 1.5 | Time (estimate) | Status |
+|---|---|---|---|---|---|---|
+| 1 Sample square | FR-089 1, 5, 7, 8 | **1A** Loader and catalogue: `world/models/`, `content/2027/models.json`, its schema | Opus: structure | None | 1-2 h | Planned |
+| 1 Sample square | FR-089 3, 6, 9 | **1B** Light and colours: `legacy/core/renderer.js`, `legacy/core/quality/levels.js` | Opus: changes every surface | None | 1-2 h | Planned |
+| 1 Sample square | FR-089 4, 10 | **1C** A few new people on one square (Marktplatz): `tools/models/`, `public/assets/models/2027/`, `world/people/` | Opus: skeleton and performance | None | 4-6 h | Planned |
+| 2 Bus sample | FR-089 1, FR-087 | MAN standard bus, connected in `legacy/traffic/vehicles.js` | Opus: shape | None | 2-4 h | Planned |
+| 3 Surfaces | FR-089 11 | Grain of asphalt and slabs, leaf crowns, glass and paint: `world/rendering/`, trees | Opus: performance | None | 2-4 h | Planned |
+| 4 Small things | FR-089 12 | Wires, masts, stop signs, kerbs, rails, positions from content files, first on the sample square | Sonnet: described parts | Entries for signs | 3-5 h | Planned |
+| 5 People everywhere | FR-089 4, 10 | All near figures, far figures stay in `crowd-batch.ts` | Opus: performance | Looks as entries | 2-4 h | Planned |
+| 6 Buses | FR-087 | Trolleybuses and PostAuto, replaces `world/vehicles/bus-*.ts` | Opus: joints | Entries for further looks | 3-5 h | Planned |
+| 7 Trains | FR-088 | `world/vehicles/train-*.ts`, `world/places/station/rolling-stock.ts` | Opus: four shapes | None | 4-6 h | Planned |
+| 8 Guide | FR-089 2 | `docs/guides/adding-a-model.md` with template and example, checks in `tools/content-check.ts` | Sonnet: described part | Tried with one new look | 1 h | Planned |
+
+Order: 1A before 1C, 1B can run beside them. Every stage ends with the speed and memory test (FR-089 13). After stage 1 Adrian compares and decides whether the rest follows.
+
+## Photos Adrian can take
+
+Per bus type: left side, right side, front and back, straight on, from far with zoom, in overcast light, without people in front. Number plates are removed before a photo is used. The original photos are not committed, only the pictures made from them.
+
+## Tests
+
+| Test | How | Result |
+|---|---|---|
+| FR-089 1, 2 | Add a second bus look with the guide, break an entry | Not tested yet |
+| FR-089 3 | Pictures of six places before and after, Adrian compares | Not tested yet |
+| FR-089 4 | Watch passers-by near and far | Not tested yet |
+| FR-089 5 | Remove a model file, measure the folder and the start | Not tested yet |
+| FR-089 6 | `tools/test.sh speed` and `memory` on PC and phone | Not tested yet |
+| FR-089 7, 8 | Review of the source list, `tools/test.sh years` | Not tested yet |
+| FR-089 9, 10 | Pictures of the sample square and of the six places, Adrian compares | Not tested yet |
+| FR-089 11, 12 | Pictures from close and far next to own photos | Not tested yet |
+| FR-089 13 | `tools/test.sh speed` and `memory` after each stage | Not tested yet |

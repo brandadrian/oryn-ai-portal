@@ -1,12 +1,6 @@
 import { z } from 'zod';
 import { color, text } from './basics';
 
-const reply = z.strictObject({
-  say: text,
-  answer: text,
-  comes: z.boolean(),
-});
-
 const visit = z.strictObject({
   arrival: text,
   chat: z.array(text).min(1),
@@ -14,6 +8,17 @@ const visit = z.strictObject({
   staySeconds: z.number().positive(),
   speed: z.number().positive(),
   stopDistance: z.number().positive(),
+  /** What the visitor hands over on arrival. */
+  brings: z.enum(['bratwurst']).optional(),
+  isAngry: z.boolean().optional(),
+});
+
+const reply = z.strictObject({
+  say: text,
+  answer: text,
+  comes: z.boolean(),
+  /** Only if this answer leads to another visit than the usual one of the contact. */
+  visit: visit.optional(),
 });
 
 const portrait = z.strictObject({
@@ -21,13 +26,13 @@ const portrait = z.strictObject({
   skin: color,
   hair: color,
   top: color,
-  hat: z.enum(['none', 'cap', 'butcher', 'bun']),
+  hat: z.enum(['none', 'cap', 'bun']),
   hatColor: color,
   glasses: z.boolean(),
 });
 
 const contact = z.strictObject({
-  id: z.enum(['pipo', 'sales', 'breu', 'rietmann', 'grandmother']),
+  id: z.enum(['pipo', 'sales', 'breu', 'trudi']),
   name: text,
   role: text,
   portrait,

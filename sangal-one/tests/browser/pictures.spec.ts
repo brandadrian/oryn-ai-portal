@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import { rmSync } from 'node:fs';
-import { test } from './game-page';
+import { test, type Position } from './game-page';
 import views from './views.json' with { type: 'json' };
 
 const SUMMER_AFTERNOON = new Date(2027, 6, 2, 14, 20).getTime();
@@ -10,6 +10,29 @@ const CAMERA_DISTANCE_M = 5;
 const ALLOWED_DIFFERENCE = 0.03;
 /** Between 0 (exact) and 1 */
 const COLOR_TOLERANCE = 0.05;
+
+interface View extends Position {
+  name: string;
+  angle: number;
+  pitch: number;
+  /** The way down to a view below the ground, a jump always ends on the ground */
+  walk?: [x: number, z: number][];
+}
+
+interface MovingThings {
+  railway: { runs: Map<string, { model: { root: { visible: boolean } } | null }> };
+  streetPeople: { pipos: { group?: { visible: boolean }; figure?: { group: { visible: boolean } } }[] };
+}
+
+/** Trains and Pipo stand somewhere else in every picture. Runs in the page. */
+function hideMovingThings(): void {
+  const { railway, streetPeople } = window as unknown as MovingThings;
+  for (const { model } of railway.runs.values()) if (model) model.root.visible = false;
+  for (const pipo of streetPeople.pipos) {
+    const group = pipo.figure?.group ?? pipo.group;
+    if (group) group.visible = false;
+  }
+}
 
 test.use({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 });
 
@@ -26,14 +49,26 @@ test.beforeEach(async ({ page }) => {
   }, SUMMER_AFTERNOON);
 });
 
-for (const view of views) {
+for (const view of views as View[]) {
   test(view.name, async ({ page, game }, testInfo) => {
     await game.begin();
-    await game.jumpTo(view);
+    const [start] = view.walk ?? [];
+    await game.jumpTo(start ? { x: start[0], z: start[1] } : view);
     await page.waitForTimeout(SETTLE_MS);
 
+    await page.evaluate(hideMovingThings);
     const picture = await page.evaluate(
-      ([{ x, z, angle, pitch }, distance]) => {
+      ([{ x, z, angle, pitch, walk = [] }, distance]) => {
+        const way = [...walk, [x, z] as const];
+        for (const [i, [toX, toZ]] of way.entries()) {
+          const [fromX, fromZ] = way[i - 1] ?? [toX, toZ];
+          const steps = Math.ceil(Math.hypot(toX - fromX, toZ - fromZ) * 4) || 1;
+          for (let step = 1; walk.length && step <= steps; step++) {
+            window.x = fromX + ((toX - fromX) * step) / steps;
+            window.z = fromZ + ((toZ - fromZ) * step) / steps;
+            window.levelStep();
+          }
+        }
         Object.assign(window, { x, z, a: angle, pitch, v: 0, camDistance: distance });
         for (const { group } of [...window.people, ...window.fleet]) if (group) group.visible = false;
         window.S.traverse((object) => {

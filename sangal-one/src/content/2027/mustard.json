@@ -1,0 +1,47 @@
+{
+  "stands": [
+    {
+      "name": "Wurst-Trudi",
+      "butcher": "Metzgerei Rietmann",
+      "x": -63,
+      "z": -160,
+      "facing": -1.9
+    },
+    {
+      "name": "Wurst-Trudi",
+      "butcher": "Metzgerei Schmid",
+      "x": -521,
+      "z": 107,
+      "facing": 0
+    }
+  ],
+  "menuBoard": ["St. Galler", "Bratwurst", "mit Bürli", "", "Senf?", "auf eigene", "Verantwortung"],
+  "question": {
+    "label": "Bratwurst mit oder ohne Senf?",
+    "plain": {
+      "key": "J",
+      "text": "Bratwurst ohni Senf"
+    },
+    "mustard": {
+      "key": "K",
+      "text": "Mit Senf"
+    }
+  },
+  "lines": {
+    "calling": ["Wötsch e Wurst?"],
+    "sold": [
+      "Und die do … die ghört jetz dir. En Guete!",
+      "Und s Bürli het gseit: Nimm mi mit!",
+      "Und wenn sie nöd gässe isch … denn isch si no warm!"
+    ],
+    "praise": ["Ohni Senf! Und so het die Gschicht es guets End.", "Ohni Senf … wie im Märli. En Guete!"],
+    "noticed": ["Kulturbanaus, du! Sicher nöd mit Senf!"],
+    "chasing": ["Kulturbanaus, du! Sicher nöd mit Senf!"],
+    "caught": ["Kulturbanaus, du! Sicher nöd mit Senf!"],
+    "exhausted": [
+      "Und wenn d Trudi nöd umgheit isch … denn schnuuft si no.",
+      "Mir isch d Luft usgange.",
+      "Fortsetzig folgt … wart nu!"
+    ]
+  }
+}

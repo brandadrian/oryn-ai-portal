@@ -26,6 +26,8 @@ Architecture Decision Records (ADRs) document significant decisions of the syste
 | [0018](0018-spec-driven-development.md) | Spec-driven development | Accepted |
 | [0019](0019-browser-tests-as-scripts.md) | Browser tests as scripts with short output | Accepted |
 | [0020](0020-one-module-per-year.md) | One module per year | Accepted |
+| [0021](0021-models-with-picture-textures.md) | Models with picture textures | Accepted |
+| [0022](0022-recorded-ambient-sounds.md) | Recorded ambient sounds | Accepted |
 
 ## Creating a new ADR
 

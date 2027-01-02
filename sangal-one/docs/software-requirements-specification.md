@@ -125,18 +125,18 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-060"></a>FR-060 | Choose the event | The player chooses between normal day, match day, OLMA, Kinderfest, Aufgetischt and OpenAir in the settings and on the start screen. Normal day is the default. Only one event is active at a time. | Shall | S-01 | UC-09 |
 | <a id="fr-061"></a>FR-061 | Event layer | An event adds stalls, decoration and crowds to existing places. Its objects are loaded only when the event is active and are gone when it ends. A normal day is as fast as before. | Shall | S-01 | UC-09 |
 | <a id="fr-062"></a>FR-062 | Crowds | Audience, parades and fans consist of many simple figures that walk on set paths or stand at set places. Vehicles do not drive through them. | Shall | S-01 | UC-09 |
-| <a id="fr-063"></a>FR-063 | Match day | Fans in green and white walk from the station and the old town to the stadium, with flags, scarves and invented chants. The stands are full and there are food stands outside. | Shall | S-01 | UC-09 |
+| <a id="fr-063"></a>FR-063 | Match day | Fans in green and white walk from Bahnhof Winkeln to the stadium, with flags, scarves and invented chants. The stands are full and there are food stands outside. | Shall | S-01 | UC-09 |
 | <a id="fr-064"></a>FR-064 | OLMA | The Olma grounds show market stalls, animals, fairground rides and the piglet race. The food stands sell bratwurst, without mustard. | Shall | S-01 | UC-09 |
 | <a id="fr-065"></a>FR-065 | Kinderfest | Children in white with flower wreaths walk in a parade through the old town. There are stands with bratwurst. | Should | S-01 | UC-09 |
 | <a id="fr-066"></a>FR-066 | Aufgetischt | Jugglers, acrobats and musicians perform at several places in the old town. The audience stands around them in circles, and a hat collects coins. | Should | S-01 | UC-09 |
 | <a id="fr-067"></a>FR-067 | Event sounds | All sounds of the events are generated in the game. Real chants, songs or recordings are not used. | Shall | S-01 | UC-09 |
-| <a id="fr-068"></a>FR-068 | Bratwurst and mustard | Two bratwurst stands, Metzgerei Schmid at the station and Metzgerei Rietmann at Marktplatz, sell a bratwurst with or without mustard. Whoever takes mustard is chased on foot through the street by an outraged grandmother who scolds in dialect, until the player is far enough away or she gives up. Nobody is hurt. | Shall | S-01 | UC-01, UC-05 |
-| <a id="fr-069"></a>FR-069 | Phone | A phone slides into the picture with the key C or a button, the game goes on meanwhile. It shows the time and the apps «Kontakte» and «Aufträge», and works with arrow keys and Enter or by touch. Pipo, the sales guy, Beat Breu, Metzgerei Rietmann and the mustard grandmother answer calls. Depending on the answer of the player they walk, run or cycle to the player, talk, follow for a while and leave. Beat Breu is a friendly parody: marked as such, with a plain face, a neutral voice and invented lines only about cycling. | Shall | S-01 | UC-01 |
+| <a id="fr-068"></a>FR-068 | Bratwurst and mustard | Wurst-Trudi sells bratwursts of Metzgerei Schmid at the station and of Metzgerei Rietmann at Marktplatz, with or without mustard. She stands behind the counter of the stand the player is closer to. Whoever comes near is simply asked «Wötsch e Wurst?», once per visit. After the order she talks like a teller of fairy tales: melodious, with long pauses and sudden changes of tone. Whoever takes mustard hears «Kulturbanaus, du! Sicher nöd mit Senf!» and is chased by her on foot through the street, until the player is far enough away or she gives up. Her sentences are invented. Nobody is hurt. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-069"></a>FR-069 | Phone | The phone in the pocket always looks out a little at the right edge of the picture, with the key C on it, so that everybody sees there is one. It covers no button and no other display, also on phones. A press or the key C takes it out, closing it puts it back, the game goes on meanwhile. It shows the time and the apps «Kontakte» and «Aufträge», and works with arrow keys and Enter or by touch. Pipo, the sales guy, Beat Breu and Wurst-Trudi of Metzgerei Rietmann answer calls. Wurst-Trudi brings a bratwurst, or comes to scold if the player asks for mustard. Depending on the answer of the player they walk, run or cycle to the player, talk, follow for a while and leave. Beat Breu is a friendly parody: marked as such, with a plain face, a neutral voice and invented lines only about cycling. Confirmed change: [bottom right, operated with the arrow keys](#proposed-fr-069-bottom-right). | Shall | S-01 | UC-01 |
 | <a id="fr-070"></a>FR-070 | Training at Espenmoos | Marc Zellweger stands in goal and Tranquillo Barnetta passes the ball, also to the player. Both are friendly parodies with the same rules as Beat Breu in FR-069, their lines are only about football. | Shall | S-01 | UC-01 |
 | <a id="fr-071"></a>FR-071 | Missions | Missions arrive in the app «Aufträge» of the phone. The player accepts them there and can stop them at any time. A mission has a goal, steps and an end. A finished mission unlocks others. A mission cannot be lost: after a mistake the player tries the step again. | Shall | S-01 | UC-10 |
 | <a id="fr-072"></a>FR-072 | Way and progress | During a mission the next step stands on the screen and a signpost points to the next place, also on both maps. The progress is saved after every step and survives a reload and a change of the era. | Shall | S-01 | UC-10 |
-| <a id="fr-073"></a>FR-073 | Lecture hall | The player can enter a lecture hall of the university and leave it again. It has rising rows of seats, a lectern, a screen and a beamer. | Shall | S-01 | UC-05, UC-10 |
-| <a id="fr-074"></a>FR-074 | Mission «Management-Seminar an der HSG» | The player gets rid of the sales guy without signing anything and repairs the beamer in a short game with mouse or touch. Then the seminar starts. The rules of FR-058 apply to all figures in the hall. | Shall | S-01 | UC-10 |
+| <a id="fr-073"></a>FR-073 | Audimax of the HSG | The player walks through the hall of the main building 01 and a passage into the foyer of the library building 09 and into the Audimax 09-010, built after photos and the values of [hsg-interior.md](assets/sources/hsg-interior.md). Art works are plain placeholders, upper floors are closed. Checks: [details](#proposed-fr-073). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-05, UC-10 |
+| <a id="fr-074"></a>FR-074 | Mission «Management-Seminar an der HSG» | After the training at Espenmoos. The player gets rid of the sales guy in front of the Audimax without signing anything and repairs the beamer. Then Martullo-Blocher, a marked parody, starts the seminar. The rules of FR-058 apply. Checks: [details](#proposed-fr-074). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-10 |
 | <a id="fr-075"></a>FR-075 | Mission «Bsuech bim Pipo» | The player visits Pipo and brings him his lost binoculars. | Should | S-01 | UC-10 |
 | <a id="fr-076"></a>FR-076 | Mission «Uf a s OpenAir» | The player goes to the OpenAir (FR-083) and finds the lost things of a tent neighbour. | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-077"></a>FR-077 | Mission «Söilirenne» | At the Olma (FR-064) the player cheers a piglet to the finish. There are no bets with money. | Should | S-01 | UC-09, UC-10 |
@@ -146,6 +146,19 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-081"></a>FR-081 | Mission «Ziitreis 1910» | The Textilmuseum misses a valuable embroidery. The player goes to 1910, follows clues at the same places in both eras and returns it in 2027. The story is marked as invented, facts about the embroidery age have a source. | Should | S-01 | UC-04, UC-10 |
 | <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player has to play five passes and score three goals. Direction and power are chosen with mouse or touch by aiming and holding. | Should | S-01 | UC-10 |
 | <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. | Should | S-01 | UC-09 |
+| <a id="fr-084"></a>FR-084 | The man with the dog | A friendly homeless man with a dog appears mainly at the station and at Marktplatz and asks once per visit «Hoi, hettsch mer vilicht füf Stutz?». Whatever the answer, he stays kind and is never the butt of a joke. Checks [below](#proposed-fr-084). | Should | S-01 | UC-01 |
+| <a id="fr-086"></a>FR-086 | Schützengarten truck | In 2027 a delivery truck of the Brauerei Schützengarten passes the player now and then in the normal traffic. | Should | S-01 | UC-01 |
+| <a id="fr-085"></a>FR-085 | Passages through houses | In the old town and the abbey district the player can walk through the small passages through and under houses, for example between Marktplatz and Neugasse and at the Klosterhof. Checks in [Changes in detail](#proposed-fr-085). | Should | S-01 | UC-01 |
+| <a id="fr-087"></a>FR-087 | Buses as in reality | Buses look like those of today, with see-through windows and an interior. They can only be boarded while they stand. Checks: [details](#proposed-fr-087). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-02 |
+| <a id="fr-088"></a>FR-088 | Trains as in reality | The Appenzeller Bahn and the trains of SBB, Thurbo and SOB at the station look like those of today, with see-through windows and seats. Checks: [details](#proposed-fr-088). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-02, UC-05 |
+| <a id="fr-090"></a>FR-090 | Rega flight with Pipo | The player calls the Rega by phone or starts it at Kantonsspital, flies it over the city and takes Pipo along, also as a mission. Checks: [details](#proposed-fr-090). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01, UC-10 |
+| <a id="fr-092"></a>FR-092 | Loading screen at the start place | After the choice of the start place, a loading screen with a picture of the place, real progress and a St. Gallen saying stays until the surroundings are built. Checks: [detail](#proposed-fr-092). | Should | S-01 | UC-01 |
+| <a id="fr-093"></a>FR-093 | Swimming and wading | Where there is water, the figure swims if it is deep and wades if it is shallow. Nobody can drown. Extends FR-078 to all waters, in both years. Checks: [detail](#proposed-fr-093). | Should | S-01 | UC-01 |
+| <a id="fr-094"></a>FR-094 | Natural ambient sounds | City and vehicles sound natural through recordings that fit the place, the distance and the speed. Checks: [detail](#proposed-fr-094). | Should | S-01 | UC-01, UC-02 |
+| <a id="fr-096"></a>FR-096 | More ambient sounds | Footsteps that fit the ground, echo in narrow places and typical sounds of St. Gallen add to [FR-094](#proposed-fr-094). Checks: [detail](#proposed-fr-096). | Could | S-01 | UC-01 |
+| <a id="fr-095"></a>FR-095 | Fast first load | At the first visit a loading screen is visible at once and the player can walk sooner, on PC and phone. Checks: [detail](#proposed-fr-095). | Should | S-02 | UC-01 |
+| <a id="fr-097"></a>FR-097 | Start screen tells who and where | The start screen says who each figure is instead of how it looks, and what there is at each start place. Checks: [detail](#proposed-fr-097). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
+| <a id="fr-098"></a>FR-098 | Running match at the stadium | Whoever goes to the stadium finds a running game of FC St. Gallen in front of full stands. Checks: [detail](#proposed-fr-098). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -164,6 +177,538 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="nfr-011"></a>NFR-011 | No interruption on phones | On a phone the game uses at most 850 MB for textures, shapes, painted pictures and scripts together, also after many jumps. If the browser still throws the page away, the game goes on at the last place. | Shall | S-02 |
 | <a id="nfr-012"></a>NFR-012 | Missions as content | A new mission made of known kinds of steps is only content: a JSON entry with a checked schema, no new program code. | Shall | S-03 |
 | <a id="nfr-013"></a>NFR-013 | Years kept apart | In 2027 nothing of 1910 exists and in 1910 nothing of 2027: no phone, scooter, car, radio, shop, person, hotspot or start place of the other year. Every year is its own module with its own content, the program never asks for the year. An automatic test per year reports anything that belongs to the other one. | Shall | S-01, S-03 |
+| <a id="nfr-014"></a>NFR-014 | New things easy to add | A shop, sentence, phone contact, stand, vehicle or place can be added by following one short guide per kind: exact files, one complete example, the allowed values. Adrian and Claude write the finished specification with all texts and values, a small local model such as Glimmer 1.5 only builds it. One command checks the result and says in plain words what is wrong and in which file. Requirements, decisions and plans have templates. | Shall | S-03 |
+
+## <a id="characters"></a>Characters
+
+The figures of the game are described in [characters.md](characters.md), an appendix to this document and binding like it. A profile says who a figure is and how it looks, sounds and behaves. What happens in the game stays in the requirement. Each year has its own cast ([ADR 0020](adr/0020-one-module-per-year.md)). New figures follow the [guide for new characters](guides/adding-a-character.md).
+
+| Figure | Role | Year | Requirements | Profile |
+|---|---|---|---|---|
+| Saba | Player character | 2027 | FR-049, FR-013 | [Saba](characters.md#saba) |
+| Ueli | Player character | 2027 | FR-049 | [Ueli](characters.md#ueli) |
+| Pipo | Rega spotter, phone contact | 2027 | FR-052, FR-069, FR-075, FR-080 | [Pipo](characters.md#pipo) |
+| Wurst-Trudi | Bratwurst seller, phone contact | 2027 | FR-068, FR-069 | [Wurst-Trudi](characters.md#wurst-trudi) |
+| The man with the «Stutz» | Passer-by | 2027 | FR-053 | [Profile](characters.md#the-man-with-the-stutz) |
+| The man with the dog | Homeless man, planned | 2027 | [FR-084](#fr-084) | [Profile](characters.md#the-man-with-the-dog) |
+| Sales guy | Parody, phone contact | 2027 | FR-058, FR-069, FR-074 | [Sales guy](characters.md#sales-guy) |
+| Jakob | Boaster | 2027 | FR-058, FR-074 | [Jakob](characters.md#jakob) |
+| Lecturer | Parody | 2027 | FR-058, FR-074 | [Lecturer](characters.md#lecturer) |
+| Business students | Background figures | 2027 | FR-058 | [Profile](characters.md#business-students) |
+| Students from Germany | Background figures, planned | 2027 | FR-074 | [Profile](characters.md#students-from-germany) |
+| Beat Breu | Parody, phone contact | 2027 | FR-069 | [Beat Breu](characters.md#beat-breu) |
+| Tranquillo Barnetta | Parody | 2027 | FR-070, FR-082 | [Barnetta](characters.md#tranquillo-barnetta) |
+| Marc Zellweger | Parody | 2027 | FR-070, FR-082 | [Zellweger](characters.md#marc-zellweger) |
+| none yet | | 1910 | | |
+
+## Changes in detail
+
+Nothing here is built before Adrian has confirmed it. Each one has its own status.
+
+### <a id="proposed-fr-089"></a>FR-089 Nicer details with pictures and models
+
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-010](plan/plan-010-models-and-pictures.md), decision in [ADR 0021](adr/0021-models-with-picture-textures.md).
+
+Why: buses, people and other details should look better and be easy to add. Today they are made of plain coloured shapes in the program. The detail comes mainly from pictures. What buses and trains must look like is in FR-087 and FR-088 ([pull request 39](https://github.com/brandadrian/oryn-ai-portal/pull/39)), the figures are described in [pull request 32](https://github.com/brandadrian/oryn-ai-portal/pull/32). This requirement only says how they are built in.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | A vehicle or figure can be a model file (shape) with one picture file (paint, lettering, clothes), named by one entry in the content of its year. A new look of a known shape is only a new picture and an entry, no program code ([NFR-014](#nfr-014)). | A second bus look is added without program code |
+| 2 | A guide says how to add one, with the template of the picture, the allowed sizes and one example. The content check names a missing file or a wrong value. | Content check with a broken entry |
+| 3 | Glass and paint reflect the sky, shadows are soft and colours keep their contrast, on the levels good and medium. | Pictures of the same six places before and after, Adrian compares |
+| 4 | People near the player have joints and walk smoothly, with differences in clothes, hair and height. Far away the simple figure stays. | Picture, Adrian plays |
+| 5 | Until a model is loaded, or if it is missing, the present shape is shown. The start is not slower ([NFR-003](#nfr-003)) and all model and picture files together are at most 8 MB. | Browser test with a removed file, size of the folder |
+| 6 | Each quality level has its own values: picture size, number of detailed figures and vehicles, reflections. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
+| 7 | Every picture and model is an own photo, self-made or CC0, and listed with its source. No recognisable face or real number plate. Logos only as drawn by the game. | Review of the change against the list ([NFR-005](#nfr-005)) |
+| 8 | Models and pictures belong to one year. 2027 never uses a file of 1910 and the other way round ([NFR-013](#nfr-013)). | Test of the years |
+
+#### Additions: light first, then people
+
+Status: points 9 to 13, the new order and the Marktplatz as the sample square are **Confirmed** by Adrian on 2 January 2027.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 9 | Light and colours: one clear sun with one direction of shadows, soft shadow edges on good and medium, calm and natural colours without burnt-out or pure black areas. | Pictures of the six places of the speed test before and after, Adrian compares |
+| 10 | People have real proportions (head about one seventh to one eighth of the height of an adult), folds in their clothes, a relaxed standing pose and natural walking without sliding feet. They are built on a free base body with a skeleton. | Picture from the front and the side, Adrian watches them walk |
+| 11 | Surfaces: asphalt and paving slabs have a fine grain, trees have crowns of real leaf shapes, glass and paint each reflect in their own way. | Pictures from close and far |
+| 12 | Small things on the squares, only where they exist in St. Gallen: overhead wires, masts, stop signs with readable line numbers and names, kerbs, rails. | Pictures next to own photos or the map data, Adrian compares |
+| 13 | Points 9 to 12 keep the limits of the speed test (at least 50 frames per second; at most 1800 draw calls and 3.5 million triangles on PC, 1200 and 1.8 million on the phone) and of [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` after each stage |
+
+The first sample is one square with the new light and a few new people. The MAN standard bus follows after it.
+
+Not part of this: gameplay, map, traffic rules, missions, and photos on the fronts of houses.
+
+### Open questions for FR-089
+
+Decided by Adrian on 2 January 2027 as proposed.
+
+| # | Question | Decision |
+|---:|---|---|
+| 1 | Does «mainly with pictures» mean: simple clean shapes, with the details painted on them as pictures? | Yes. Shape stays real where pictures cannot do it: outline, glass, interior, wheels, collectors, arms and legs |
+| 2 | Where do the pictures come from? | Own photos of Adrian for the buses, painted by a script where no photo exists, CC0 for people |
+| 3 | What is the first sample? | Changed on 2 January 2027: one square with new light and new people first, then the MAN standard bus. Everything else only after Adrian likes it |
+
+### <a id="proposed-fr-069"></a>FR-069 Phone always in sight
+
+Status: **Confirmed** by Adrian on 2 January 2027.
+
+Why: everybody should see at once that there is a phone and that it can be used.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | During the whole game, also in a vehicle, the phone looks out at the right edge of the picture. At least 44 pixels of its width can be seen, with the time and a green receiver on it. | Picture and measurement on PC and phone, upright and sideways |
+| 2 | On a PC the key C stands on it. On a phone it does not. | Picture |
+| 3 | A click, a tap or the key C takes it out completely. Putting it away brings it back to the edge. | Browser test |
+| 4 | It covers no button, not the joystick, no map and no text. | The test compares the areas of all controls |
+| 5 | It replaces the round green phone button. | Picture |
+| 6 | It is hidden while the large map or a menu is open. In 1910 it does not exist. | Browser test, test of the years |
+
+### <a id="proposed-fr-069-bottom-right"></a>FR-069 Phone at the bottom right, operated with the arrow keys (change)
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of [plan-005](plan/plan-005-code-structure.md). Where it differs from the version above, this one applies.
+
+Why: Adrian wants the phone at the bottom right and taken out and operated with the arrow keys. Look, icons and sounds stay our own ([NFR-006](#nfr-006)).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | On a PC the pocket phone looks out of the bottom edge at the bottom right, at least 44 pixels high, with the key C and an arrow up on it. | Picture and measurement |
+| 2 | On a phone it looks out at the right edge just above the joystick, because the joystick is in the corner. A tap takes it out. | Picture and measurement, upright and sideways |
+| 3 | Arrow up or C takes the phone out. It slides up from below at the bottom right. | Browser test |
+| 4 | While it is out, the arrow keys choose, Enter confirms, Backspace or Escape goes one step back and on the first screen puts it away. C puts it away at once. | Browser test |
+| 5 | The player walks and drives with W A S D only. The arrow keys move neither figure nor vehicle, and the walking goes on while the phone is out. The overview of the keys says so. | Browser test, unit test of the content |
+| 6 | Pocket phone and open phone cover no button, not the joystick, no map and no text, also not the help line at the bottom right of a narrow PC window. | The test compares the areas of all controls |
+| 7 | All other controls stay as they are. | Existing browser tests |
+
+### <a id="proposed-fr-070"></a>FR-070 Play along at Espenmoos
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of [plan-005](plan/plan-005-code-structure.md).
+
+Why: whoever arrives at the pitch should know at once what can be done there, and should need only one button.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Whoever comes on foot within 15 metres of the goal or of Barnetta is asked «Mitspielen?» with the answers «Ja» and «Nein», in the same way as at the sausage stand. The question comes once per visit. | Browser test |
+| 2 | After «Ja» the player stands about 14 metres in front of the goal and looks at it. Barnetta passes the ball within 5 seconds. | Browser test |
+| 3 | When the ball is near the player, one large button «Schiessen» appears. On a PC the space bar stands on it, on a phone it is tapped. It disappears after the shot. No other key is needed. | Browser test on PC and phone |
+| 4 | The ball waits for the player. It is never shot without pressing the button. | Unit test |
+| 5 | The shot goes where the player looks. Whoever looks at the goal always hits the frame, the post or the goalkeeper, never far beside it. | Unit test with many shots |
+| 6 | Whoever only presses the button scores with about every second shot. | Unit test with 1000 shots, 45 to 65 % |
+| 7 | Whoever walks more than 25 metres away stops playing. The normal keys and buttons are back at once. | Browser test |
+| 8 | On a phone the buttons for hopping, sprinting, boxing, «Prcc» and «E» are hidden while playing, so that Barnetta can be seen. The joystick stays. | Picture |
+| 9 | After «Nein» the two practise alone. Nobody passes the ball to the player. | Browser test |
+
+### <a id="proposed-fr-082"></a>FR-082 Mission «Probetraining im Espenmoos»
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built after FR-070.
+
+Why: the first mission in the phone, and the pattern for all others. It replaces aiming and holding for power with the one button of FR-070.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The app «Aufträge» shows «Probetraining im Espenmoos» from the first start, with the sender Tranquillo Barnetta, one sentence on what to do, and the state: open, running or done. | Browser test |
+| 2 | It is started in the app or with «Ja» at the pitch. Both lead to the same game. | Browser test of both ways |
+| 3 | At the start in the app the phone asks «Direkt hin» or «Selber hingehen». «Direkt hin» puts the player at the edge of the pitch. After «Selber hingehen», one sentence on the screen says where to go, and a signpost with the distance and a mark on both maps lead to the pitch. | Browser test, picture |
+| 4 | One round has five passes. The screen shows goals and passes, for example «2 Tore, 3 von 5 Zuspiel». | Browser test |
+| 5 | With three goals the mission is done: Barnetta says so, and the app shows a tick. With fewer goals the next five passes follow, nothing is lost. | Unit test, browser test |
+| 6 | The mission can be stopped in the app at any time. Walking away ends the round, the mission stays open. | Browser test |
+| 7 | The state is kept after a reload. | Browser test |
+| 8 | A finished mission can be played again. | Browser test |
+| 9 | Title, sentences, place, number of passes and goals are content in `missions.json`. Another mission made of the same kinds of steps needs no program code ([NFR-012](#nfr-012)). | Unit test with an invented mission |
+
+The other missions of [plan-006](plan/plan-006-missions.md) are not part of this.
+
+### Decisions
+
+Adrian confirmed on 2 January 2027: the phone is also at the edge while driving, one button is enough for the shot, the mission is there from the start, and its reward is praise and a tick.
+
+### <a id="proposed-fr-073"></a>FR-073 Audimax of the HSG (new version)
+
+Status: **Confirmed** by Adrian on 2 January 2027, the short text is in the table above. The checks below stay here until the plan is done.
+
+Why: Adrian wants the university as real as possible. The research in [hsg-interior.md](assets/sources/hsg-interior.md) shows that the Audimax is not in the main building but in the library building (room 09-010, 642 seats). This version replaces the «lecture hall» of the table above. Values marked there as estimates may change once own photos exist.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The player can walk into the main building 01 through its door on the side of the terrace, and into the library building 09 through its sliding door. Going out the same way puts them outside in front of that door. | Browser test, both doors |
+| 2 | The entrance hall of the main building has raw board-marked concrete, square columns, a grey polished stone floor, the angular stair with dark treads, massive parapets, red-brown handrails and small wooden light boxes, the floating concrete body in the middle, a square skylight, the info desk and the cafeteria, with the values of the source file. The stair can be climbed to the first landing. | Picture next to Adrian's photo P0b and photo P1, browser test |
+| 3 | A passage leads from the hall to the foyer of the library building. Green signs «Audimax 09-010» with an arrow show the way at every turn. | Browser test, picture |
+| 4 | The foyer of the library building is bright and low, with concrete ribs on the ceiling, a radial floor, round columns, the cafeteria in a window niche with a long bench, and the curved rear wall of the Audimax with the cloakroom under it. | Picture next to photo P7 |
+| 5 | The Audimax is a quarter circle with rising curved rows around a low stage and a raised gallery at the back, two aisles with steps, grey desks with a light wooden edge, shell chairs of light wood, about 650 seats, a ceiling of wooden slats between concrete beams with round downlights, a lighting truss, board-marked concrete walls, a band of windows behind the gallery, a wooden lectern with the white sign of the university, three screens side by side with a dark curtain below. Sizes and colours as in the source file. | Picture next to Adrian's photo P0 and photo P8, count of seats 620 to 680 |
+| 6 | The player can walk up and down both aisles and along every row and stand at the lectern. No wall, desk or step can be walked through, nobody falls out of the room. | Browser test along every wall |
+| 7 | At the places of the art works listed in the source file there is no copy of any work. A spot stays plain or gets a neutral placeholder without motif. | Picture check against the list |
+| 8 | All sizes, colours, texts of signs and positions of the rooms are in one content file, so that they can be changed without program code ([NFR-014](#nfr-014)). | Unit test: a changed value changes the room |
+| 9 | The rooms are loaded when the player enters and removed when they leave ([NFR-011](#nfr-011)). | Enter and leave ten times, memory stays the same |
+| 10 | The info menu names the photos that were looked at, as for the other places. | Picture |
+
+### <a id="proposed-fr-074"></a>FR-074 Mission «Management-Seminar an der HSG» (new version)
+
+Status: **Confirmed** by Adrian on 2 January 2027, the short text is in the table above. The checks below stay here until the plan is done.
+
+Why: the mission now plays in the real Audimax, comes after the training at Espenmoos, and the sales guy stands in front of the door. Replaces the text of the table above.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The mission arrives when «Probetraining im Espenmoos» ([FR-082](#proposed-fr-082)) is done. The seminar office calls with the text of the mission. | Browser test, unit test of `after` |
+| 2 | The signpost leads to the door of the main building 01, then through the hall and the passage to the Audimax. | Browser test, picture |
+| 3 | The sales guy stands in the foyer in front of the door of the Audimax and lets nobody through. He sells ETFs, only in general: no real fund, no real provider, no advice. He is never offended. Three rounds of answers as in [plan-007](plan/plan-007-hsg-audimax.md). No answer leads to a signature, the pen is always empty. After three clear answers he leaves for his next call, and the door opens. | Browser test of all answers, every line compared with these rules |
+| 4 | During the mission Jakob and the three students stand in the foyer and talk to the player. Jakob boasts, but his stories never fit together. When the door opens they go into the Audimax and sit down. | Browser test, picture |
+| 5 | The beamer is repaired in three parts: choose the right cable among four, choose the right source, turn the picture sharp. Mouse, touch and keys work. A wrong choice only shows «No signal», there is no time limit. Order and right answers change every game. | Browser test with each input, each with a wrong choice |
+| 6 | When the beamer works, the screen lights up, the lecturer at the lectern starts the seminar, the students applaud, and the app shows a tick. | Browser test |
+| 7 | The lecturer of the seminar in the Audimax is a parody of Magdalena Martullo-Blocher as in [FR-058](#fr-058): marked in the info menu, a plain face. She speaks English with a Swiss accent, in a freely generated voice that is clearly not her own. She only says the sentences listed in [QUELLEN.md](assets/sources/QUELLEN.md) or a harmless greeting. No politics. | Every sentence compared with the list, the voice heard by Adrian |
+| 8 | After the mission the figures return to the terrace. The Audimax stays open and can be visited at any time. | Browser test |
+| 9 | All texts, places and figures of the mission are content in `missions.json`. Only the game `beamer` is new program code. | Review of the change |
+
+### Open questions for FR-073 and FR-074
+
+Decided by Adrian on 2 January 2027 as proposed.
+
+| # | Question | Decision |
+|---:|---|---|
+| 1 | Should the way lead through the famous hall of the main building, as the real way does, or straight into the library building? | Both doors work, the signpost leads through the main building |
+| 2 | What stands at the places of the art works? | A plain placeholder without motif, for example a band of plain coloured tiles where Miró's frieze is, so that the wall is not empty |
+| 3 | Are the upper floors of the main building walkable? | No, only up to the first landing of the stair |
+
+### <a id="proposed-characters"></a>Character changes
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet, it waits until the conversion of [plan-005](plan/plan-005-code-structure.md) is done.
+
+Why: Adrian described the figures on 2 January 2027, see [characters.md](characters.md). Where the game differs from his description, the change is listed here. The accent of the lecturer, the ETFs of the sales guy and the stories of Jakob in the mission are already confirmed in [FR-074](#proposed-fr-074).
+
+| # | Figure | Requirement | Change | Checked by |
+|---:|---|---|---|---|
+| 1 | Saba | FR-049 | The «Prcc» becomes a deep, throaty grumble with a closed mouth and lips that flutter slightly at the end, 0.5 to 1 s long, in several variants (short, long, annoyed), never the same one twice in a row. Adrian sends a recording as a model, it goes into the repository only with his permission. | Listening, unit test of the order |
+| 2 | Ueli | FR-049 | Ueli is tall and slim, about 1.88 m, with a high voice. | Picture next to Saba, listening |
+| 3 | Ueli | FR-049 | Now and then he looks at his watch and says «Scho Viertel ab, gäll!» or a similar line. | Browser test |
+| 4 | Pipo | FR-052 | Pipo also stands at the Rega landing place of Kantonsspital. | Browser test at the three places |
+| 5 | Sales guy | FR-058 | He becomes a friendly parody of a finance influencer, with the rules of the parodies: marked «Parodie», plain face, a voice that is not the model's, invented lines, no name, no link. That he sells ETFs only in general is already confirmed in [FR-074](#proposed-fr-074). | Info menu, picture |
+| 6 | Sales guy | FR-069 | «i fünf Minute» becomes «i füf Minute». | Content check |
+| 7 | Jakob | FR-058 | Outside the mission too, his boasts fall apart in the picture, as in the examples of [plan-007](plan/plan-007-hsg-audimax.md#lines-of-jakob-examples): the watch has stopped, the briefcase springs open with only a sandwich inside, his yacht is a pedalo. Afterwards he says «Das isch … geplant gsi.» | Browser test |
+| 8 | Beat Breu | FR-069 | Now and then he rides through the city on his bike, also without a call. | Browser test |
+| 9 | Marc Zellweger | FR-070 | He has long hair. The face stays the plain one. | Picture |
+
+### <a id="proposed-fr-084"></a>FR-084 The man with the dog
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet, it waits until the conversion of [plan-005](plan/plan-005-code-structure.md) is done.
+
+Why: Adrian wants a friendly homeless man who asks for five francs, as a figure of his own next to the man with the «Stutz» ([FR-053](#fr-053)). His profile is in [characters.md](characters.md#the-man-with-the-dog).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | An older man with a dog appears mainly at the station and at Marktplatz. | Browser test |
+| 2 | Whoever comes near is asked «Hoi, hettsch mer vilicht füf Stutz?» with the answers «Ja» and «Nein», once per visit. | Browser test |
+| 3 | After «Ja» he beams, the dog wags its tail and he gives a tip about the city. After «Nein» he says «Kei Problem, en schöne Tag!». | Browser test |
+| 4 | He is never pushy, does not follow the player and is never the butt of a joke. | Review of the lines |
+### <a id="proposed-fr-086"></a>FR-086 Schützengarten truck in the traffic
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of [plan-005](plan/plan-005-code-structure.md).
+
+Why: Adrian wants a truck of the Brauerei Schützengarten, the St. Gallen brewery founded in 1779, to pass by now and then, as in the real city. Sources are in [brewery-truck.md](assets/sources/brewery-truck.md).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | In 2027 a delivery truck of the Brauerei Schützengarten drives in the normal traffic. It follows the same rules as all other vehicles: lanes, right of way, traffic lights, gaps and collisions. | Browser test, unit test of the traffic rules with the truck |
+| 2 | It is a two-axle beverage truck of about 9 metres length, 2.55 metres width and 3.6 metres height, with a cab and a box body. It is slower and steers more slowly than the van. | Picture, unit test of the values |
+| 3 | Both sides of the box carry the word «Schützengarten» as large painted text, and a small line «St. Gallen seit 1779». The text is drawn by the game. No logo file and no photo of the brewery is used. | Picture |
+| 4 | Colours and layout of the truck follow a photo of a real Schützengarten truck (see decision 1). Until then it is white with dark lettering. | Picture next to the photo |
+| 5 | On average one truck passes the player about every 3 minutes of play, at most one is in sight at the same time. On foot, on the scooter and in the car. | Browser test: count over 15 minutes, 3 to 8 passes |
+| 6 | It has a deep engine sound and a horn like the bus. | Heard by Adrian |
+| 7 | In 1910 it does not exist ([NFR-013](#nfr-013)). | Test of the years |
+| 8 | Size, speed, colours, texts and frequency are content in `road-vehicles.json` and `road-traffic.json`, not program code ([NFR-014](#nfr-014)). | Review of the change, unit test: a changed value changes the truck |
+
+Not part of this: the truck stops and unloads crates at restaurants, the historical Saurer of 1917, horse carts of the brewery in 1910. These go to [ideas](ideas/README.md) if Adrian wants them.
+
+### Decisions for FR-086
+
+Adrian confirmed on 2 January 2027 as proposed.
+
+| # | Question | Decision |
+|---:|---|---|
+| 1 | How does a truck of today really look? No free photo of the current fleet was found, only that about 50 vehicles deliver every day. | White with dark lettering until there is a photo of one truck (point 4) |
+| 2 | How often should it come? | About every 3 minutes near the player, at most one in sight (point 5) |
+| 3 | Only driving, or also stopping at restaurants to unload? | Only driving for now, unloading is an idea for later |
+### <a id="proposed-fr-085"></a>FR-085 Passages through houses
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built after [plan-005](plan/plan-005-code-structure.md), the training at Espenmoos and the HSG, see [plan-008](plan/plan-008-passages.md).
+
+Why: Adrian wants to walk through the small passages of the city, as people do in the real St. Gallen. The letters mean the passages of [passages.md](assets/sources/passages.md).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | On foot the player can walk through the passages A to I in both directions, from street to street or square. | Browser test per passage and direction |
+| 2 | The Karlstor (K) stays open. | Browser test |
+| 3 | Each end shows an opening in the facade with an arch or lintel. Inside there are floor, side walls and ceiling, nobody looks into an empty house. | Pictures of both ends and from inside |
+| 4 | A passage is at least 2.2 m wide and 2.8 m high in the game. Its side walls cannot be walked through and nobody gets stuck. | Browser test along both walls |
+| 5 | Vehicles and scooters cannot drive in. | Browser test |
+| 6 | Shop signs and shop windows of the houses stay. None is cut by an opening. | Picture comparison before and after |
+| 7 | Place, width, height and shape of every passage are content in one file, a new passage needs no program code ([NFR-014](#nfr-014)). | Unit test with an invented passage |
+
+Not part of this: underground passages, corridors inside shops, houses as rooms to enter.
+
+#### Decisions
+
+Decided by Adrian on 2 January 2027 as proposed.
+
+| # | Question | Decision |
+|---:|---|---|
+| 1 | Are A to I and K the passages meant, or is one missing? | These. A missing one is added when Adrian names or photographs it |
+| 2 | On foot only? | Yes, no scooter and no car |
+| 3 | Shop corridors between Neugasse and Hinterlauben too? | No, they belong to shops |
+### <a id="proposed-fr-087"></a>FR-087 Buses as in reality
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of rail and bus in [plan-005](plan/plan-005-code-structure.md), see [plan-009](plan/plan-009-vehicles.md).
+
+Why: the buses should look better and more real. Only 2027. Extends [FR-035](#fr-035) to [FR-037](#fr-037). The electric buses ordered for mid-2028 are not part of the game. Types and sources are in [vehicles-2027.md](assets/sources/vehicles-2027.md).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Articulated and double-articulated trolleybuses look like the Hess lighTram of today: rounded front and roof, one large curved windscreen, dark window band down low, red stripe, covered roof, LED head and tail lights. | Picture next to the photos, Adrian compares |
+| 2 | Their two current collectors stand up to the overhead wire, with red and white poles. | Picture |
+| 3 | The standard bus looks like the MAN Lion's City and the yellow bus like a PostAuto, each with its own front and lights. | Picture next to the photos |
+| 4 | All windows and door windows are see-through tinted glass with a light reflection. | Picture: the street behind can be seen through the bus |
+| 5 | Inside there are floor, ceiling with light, seats, handrails, the driver's place with a driver and a few passengers. No one of them sticks out of the bus. | Picture from outside on both sides |
+| 6 | Wheels have tyre, rim and wheel arch and turn while driving. Doors open at stops and show the inside. | Browser test, picture |
+| 7 | On a PC everything is shown near the player. On a phone and far away a simpler form is used without handrails and passengers. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
+| 8 | No foreign picture or logo file is added. Names are written by the game. | Review of the change |
+| 9 | A bus can only be boarded while it stands, as a passenger and to take the wheel. While it drives, no button to get on is shown. | Browser test with a driving and a standing bus |
+| 10 | While riding along, the player can sit inside on a seat and look out through the windows. This is a second view next to the outside view and the view from the front. | Browser test, picture |
+
+### <a id="proposed-fr-088"></a>FR-088 Appenzeller Bahn and trains at the station as in reality
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built after FR-087 and the conversion of rail and station in [plan-005](plan/plan-005-code-structure.md).
+
+Why: the trains should be as real as the buses. Today the Appenzeller Bahn already has glass and simple seats, the two trains at the station are plain boxes with painted windows. Only 2027. Extends [FR-046](#fr-046) and [FR-050](#fr-050).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The Appenzeller Bahn looks like the Stadler Tango of today outside: front, windows, doors, roof, current collector, joints. | Picture next to photos, Adrian compares |
+| 2 | Inside it has seats, handrails, lights, a driver and a few passengers behind see-through glass. | Picture |
+| 3 | The long-distance train at the station is the double-deck SBB FV-Dosto of line IC1: white with red doors, two rows of windows, rounded head. | Picture next to photos |
+| 4 | The regional train is a Thurbo GTW with its short drive unit in the middle part. | Picture next to photos |
+| 5 | A copper-coloured SOB Traverso stands at a third track. | Picture next to the photo of the station hall |
+| 6 | All three have see-through windows with seats behind them, on both floors of the FV-Dosto. | Picture from the platform |
+| 7 | The trains at the station stay parked and cannot be walked through. | Browser test |
+| 8 | Performance and rights as in points 7 and 8 of [FR-087](#proposed-fr-087). | `tools/test.sh speed` and `memory`, review |
+| 9 | While riding along in the Appenzeller Bahn, the player can sit inside on a seat and look out, as in point 10 of [FR-087](#proposed-fr-087). | Browser test, picture |
+
+### Decisions for FR-087 and FR-088
+
+Adrian confirmed on 2 January 2027: SBB, Thurbo and SOB all stand at the station. A few people sit in buses and trains on a PC, on a phone only the driver. Riding along has a seat view inside. A bus can only be boarded while it stands.
+### <a id="proposed-fr-090"></a>FR-090 Rega flight with Pipo
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of [plan-005](plan/plan-005-code-structure.md): first the helicopter and free flight, then the mission.
+
+Why: Adrian wants to call the Rega, fly it himself and have Pipo on board.
+
+**Depends on**, none of it built yet: the helicopter of [FR-047](#fr-047) (model and rotor sound, `legacy/traffic/helicopter.js` is an empty stub), a landing place at Kantonsspital from [FR-043](#fr-043) (`hospital.js` is an empty stub, a plain marked pad is enough to start), and for point 11 the mission system ([FR-071](#fr-071), [FR-072](#fr-072), [NFR-012](#nfr-012)). It uses the phone of [FR-069](#fr-069), which exists. Pipo is described in [FR-052](#fr-052) and in his profile (pull request 32). The photo from the hospital roof stays [FR-080](#fr-080).
+
+```mermaid
+flowchart LR
+	Phone["Phone: call the Rega"] --> Land["Helicopter lands<br/>near the player"]
+	Hospital["Walk to the pad<br/>at Kantonsspital"] --> Wait["Helicopter and Pipo<br/>wait there"]
+	Land --> Board["E or button: get in,<br/>Pipo gets in too"]
+	Wait --> Board
+	Board --> Fly["Fly freely"] --> Down["Land on a free place"] --> Out["Get out"]
+```
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | The phone has the contact «Rega». After the call the helicopter flies in and lands on the nearest free place within 150 m of the player, and Pipo comes along. Where there is none, or underground, the call says so and nothing happens. | Browser test in a square, a narrow lane and the underpass |
+| 2 | At Kantonsspital the helicopter stands on its landing place with Pipo beside it. No call is needed. | Browser test |
+| 3 | Beside the helicopter, the key E or the button gets the player in, and Pipo always flies along. | Browser test on PC and phone |
+| 4 | PC: W and S fly forwards and backwards, A and D turn, Space climbs, Shift descends, the mouse looks around. Without a key the helicopter hovers. | Browser test |
+| 5 | Touch: the joystick flies and turns, two large buttons climb and descend, a finger looks around. Buttons without a use in the air are hidden. | Browser test, picture upright and sideways |
+| 6 | It lands only on free, flat ground: the hospital pad, squares, parks, meadows and sports grounds. Over a roof, water, tracks, trees or people it stops above them and says in one sentence why. | Unit test, browser test of each case |
+| 7 | It cannot crash. In front of a house it rises over it by itself. At the edge of the map it stops gently and says so. It flies at most 150 m above the ground. | Unit test, browser test at all four edges |
+| 8 | From above the whole playable area is recognisable: houses near the helicopter are modelled, far ones may be simpler, without holes in the ground or houses appearing right below. | Pictures at 150 m over the old town and Winkeln |
+| 9 | During a flight at full speed across the city, [NFR-001](#nfr-001) and [NFR-002](#nfr-002) are kept. The top speed is set so that the city can load in time, starting with 30 m/s. | Frame rate measured on PC and phone |
+| 10 | Pipo sits visibly beside the player and now and then says something cheerful about what he sees or takes a photo. He is never scared or hurt. | Browser test, Adrian reads the lines |
+| 11 | Mission «Rundflug mit Pipo» in «Aufträge»: fly to the abbey district, the university and the football stadium, hover there so that Pipo can take a photo, then land at Kantonsspital. It is done when the player gets out there. Stopping costs nothing, the photos taken stay counted. | Browser test from the call to the end |
+| 12 | The Rega is shown friendly and with respect: only sightseeing flights, no emergency, patient or accident, not as a joke either. The real name is used, the model is our own, no logo file or foreign picture is in the repository ([NFR-005](#nfr-005)). | Review of all texts and files |
+| 13 | It exists only in 2027 ([NFR-013](#nfr-013)). After a reload the player stands at the last place of take-off or landing. | Test of the years, browser test |
+
+### <a id="proposed-fr-092"></a>FR-092 Loading screen at the start place
+
+Status: **Confirmed** by Adrian on 2 January 2027.
+
+Why: Adrian wants a loading screen when the start place is chosen. Today the button «Los gehts» is ready after under a second on a PC, but parts of the city still appear for about three seconds.
+
+```mermaid
+flowchart LR
+	Choose["Start screen:<br/>choose the place"] --> Go["«Los gehts»"]
+	Go -->|"surroundings built"| Game["Game"]
+	Go -->|"still loading"| Load["Loading screen:<br/>picture, progress, saying"]
+	Load -->|"all built"| Game
+	Load -->|"error"| Error["«Nomol probiere»<br/>or back to the choice"]
+```
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | After «Los gehts» a loading screen covers the game until everything within 150 m of the start place is built, the rest comes in the background ([FR-095](#proposed-fr-095) point 8). The player cannot move behind it. | Browser test on PC and phone: no new part of the city appears within 150 m after it closes |
+| 2 | If everything is already built, the game opens at once. There is no minimum time and no artificial wait. | Browser test: choose, wait, start |
+| 3 | The screen shows a picture of the start place taken from the game, its name, a progress bar and one saying. There is one picture per start place, at most 150 KB each. | Browser test at all six places, size check |
+| 4 | The progress is real: finished parts of all needed parts. It never goes back. | Unit test, browser test with a slow connection |
+| 5 | With a 50 Mbit/s connection the player who presses «Los gehts» at once can walk within 10 seconds after opening the page ([NFR-003](#nfr-003)). | Browser test with limited connection, Adrian tries it on the phone |
+| 6 | After 10 seconds of waiting a button «Trotzdem los» appears, as soon as the ground around the player is there. | Browser test with a very slow connection |
+| 7 | If a part cannot be loaded, the screen says so and offers «Nomol probiere» and «Zrugg», which leads back to the choice. It never stays without a way out. | Browser test with blocked files |
+| 8 | A jump on the large map or to a hotspot shows the same screen with progress and saying, without a picture, only if the jump takes longer than half a second. | Browser test: near jump, far jump |
+| 9 | The sayings are friendly, in St. Gallen dialect and stored in `src/content/2027/`. A new one is one line, described in the [guide for sentences](guides/sentence.md) ([NFR-014](#nfr-014)). | Content check, Adrian reads the sayings |
+| 10 | Pictures and sayings belong to the year. The screen of 2027 never shows anything of 1910 and the other way round ([NFR-013](#nfr-013)). | `tools/test.sh years` |
+
+Decided by Adrian on 2 January 2027 as proposed: the screen appears after «Los gehts», jumps on the map get it without a picture and only after half a second, and there is no artificial wait, also if the screen is then seen only briefly or not at all.
+
+### <a id="proposed-fr-093"></a>FR-093 Swimming and wading
+
+Status: **Confirmed** by Adrian on 2 January 2027, with these decisions: only the three ponds and the Sitter are deep, cars and scooters stop at the shore, no diving and no current. Built after the conversion of [plan-005](plan/plan-005-code-structure.md).
+
+Why: Adrian wants the figure to be able to swim wherever there is water. [FR-078](#fr-078) only covers the three ponds of Drei Weieren and stays as it is. This requirement adds the rules for all waters and for both years.
+
+Today, according to the code and not yet tried in the game: water is no obstacle. The ground below a water area is lowered to 0.8 m under the surface, so the figure and also cars go into it and move on the bottom. Streams drawn as lines are only painted on the ground. No real depth is known.
+
+```mermaid
+flowchart LR
+	Land["On land"] -->|"walk in"| Wade["Wading"]
+	Wade -->|"deep water"| Swim["Swimming"]
+	Swim -->|"shore or jetty"| Wade
+	Wade --> Land
+```
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Which waters are deep is content of the year: at first the three ponds of Drei Weieren and the Sitter. All other water is shallow. | Content check, unit test |
+| 2 | In shallow water (streams, Steinach, small ponds and pools) the figure wades, at most knee-deep and a little slower than on land. Fountains stay obstacles. | Browser test at the Steinach and at a pool |
+| 3 | In deep water the figure starts to swim by itself, without a button, once it is more than about 2 m from the shore. Head and shoulders stay above the surface. | Browser test at all three ponds and the Sitter |
+| 4 | It gets out by swimming to the shore or a jetty, everywhere along the shore. It never gets stuck at a wall or a steep bank. | Browser test around the whole shore of all three ponds |
+| 5 | Swimming is about half as fast as walking. Sprint makes it a little faster. There is no diving. | Measurement |
+| 6 | The controls are those of walking: keys and mouse on a PC, joystick and swiping on a phone. While swimming, hopping, punching and the camera of the phone are not offered. | Browser test on PC and phone |
+| 7 | Nobody drowns: there is no breath, no energy and no damage. The figure can stay in the water as long as it likes. | Unit test, browser test |
+| 8 | Splashes and swimming strokes are heard. The sounds are generated in the game and follow its volume setting. | Adrian listens |
+| 9 | No vehicle goes into water. Cars and scooters stop at the edge. Bridges and fords that are roads stay passable. | Browser test at a pond, at the Sitter and across a bridge |
+| 10 | The movement uses the skeleton of the people ([FR-089](#proposed-fr-089), point 10, [pull request 41](https://github.com/brandadrian/oryn-ai-portal/pull/41)). Until it exists, the simple figure moves its arms, and the change to the skeleton needs no new rules. | Review, picture |
+| 11 | The rules are the same in 2027 and 1910. The waters and their depth belong to one year each ([NFR-013](#nfr-013)). | Test of the years |
+
+### <a id="proposed-fr-094"></a>FR-094 Natural ambient sounds
+
+Status: **Confirmed** by Adrian on 2 January 2027, 2027 first, 1910 later. The recordings come from Adrian later ([O-07, O-08](#assumptions-and-open-issues)), until then the generated sounds stay.
+
+Why: Adrian asked on 2 January 2027 for more natural surroundings, cars too, with recordings from free sources. Candidates: [ambient-sounds.md](assets/sources/ambient-sounds.md). Decision: [ADR 0022](adr/0022-recorded-ambient-sounds.md). Once confirmed, the noises of [FR-067](#fr-067) may be recordings too, chants, songs and music stay generated.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Recordings are heard for: car outside and inside, bus, train, footsteps, voices, church bells, birds, wind and water. Where no good recording exists, the generated sound stays. | Adrian listens at each |
+| 2 | Each place has its own mix (for example old town, Marktplatz, park, station, water). Moving changes it smoothly. A sound with a source gets quieter with distance. | Walk through five places, unit test of the mix |
+| 3 | Loops have no click or gap. Nobody notices a repetition within two minutes at one place. | Adrian listens, unit test of the random order |
+| 4 | The engine follows the speed in at least three steps (idle, slow, fast) without a jump. Inside and outside sound different. | Drive from standing to top speed |
+| 5 | Ambient sound stays far quieter than the other sounds ([FR-026](#fr-026)) and follows the volume «city» in the settings. The radio is unchanged. | Measured level, Adrian listens |
+| 6 | The sounds do not delay the start ([NFR-003](#nfr-003)): they load after the player can walk and only when needed. Together at most 6 MB per year. Decoded at most 40 MB of memory. | Size check in the build, `tools/test.sh memory` |
+| 7 | They play on PC and on an iPhone, after the first touch. A file that fails to load does not stop the game. | Browser test with a missing file, Adrian's iPhone |
+| 8 | 2027 and 1910 have their own files and entries. In 1910 no car, electric train or modern voice is heard ([NFR-013](#nfr-013)). | `tools/test.sh years`, Adrian listens |
+| 9 | A new sound needs only a file and an entry with a short guide ([NFR-014](#nfr-014)). | Add one sound by the guide |
+| 10 | Every file is CC0, public domain, CC BY or Adrian's own, is listed with source, author, licence and changes, CC BY authors are named in the game, and nothing is loaded from other servers ([NFR-005](#nfr-005), [NFR-008](#nfr-008)). | Test that every file has an entry |
+
+### <a id="proposed-fr-096"></a>FR-096 More ambient sounds
+
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-011](plan/plan-011-ambient-sounds.md).
+
+Why: Adrian downloaded more recordings on 2 January 2027. Candidates and licences: [ambient-sounds.md](assets/sources/ambient-sounds.md#more-candidates-fr-096). The rules of [FR-094](#proposed-fr-094) apply too (size, licence, volume, years). 2027 first.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Footsteps sound different on cobblestones, asphalt, gravel and grass. | Walk over each |
+| 2 | In underpasses and narrow lanes, steps and voices echo, on open squares they do not. | Walk from Marktplatz into an underpass |
+| 3 | Sausages sizzle at Wurst-Trudi's stand and get louder when coming closer. | Walk to the stand |
+| 4 | The funicular is heard near the valley station of the Mühleggbahn. Riding it is not part of this requirement. | Walk there |
+| 5 | Near the stadium a crowd is heard from far away, louder on match day. No real chants ([FR-067](#fr-067)). | Walk to the stadium |
+| 6 | Music from Grabenhalle and Südbar is muffled and gets clear at the door. The music is generated in the game. | Walk to both doors |
+| 7 | An own voice announces the next stop in the bus ([ADR 0016](adr/0016-own-sounds-and-prepared-voices.md)). | Ride two stops |
+| 8 | Pipo is heard singing two lanes away, with an own song and voice. | Come near Pipo |
+| 9 | Someone grumbles quietly when the player passes with mustard, at most once a minute. | Buy mustard and walk |
+| 10 | Rain on the car roof and the moods of morning, evening and night (birds, bar, crickets) come only once the game has rain and times of day. Today it has neither. | With that later requirement |
+### <a id="proposed-fr-095"></a>FR-095 Fast first load
+
+Status: **Confirmed** by Adrian on 2 January 2027, with the change to FR-092 and the goals. Server settings are changed for the preview first, live only after Adrian's yes.
+
+Why: the first load of the live address takes too long for Adrian, on PC and on the phone.
+
+**Measured** on 2 January 2027:
+
+| What | Value |
+|---|---|
+| Live address, Mac with M2 Pro, first visit | «Los gehts» ready after 5.8 s, 14.4 MB |
+| Live address, same Mac, everything in the browser cache | Nothing is downloaded, but the browser is still busy for about 2.5 to 3 s, most of it in one block of 1.8 s |
+| Live server | Sends no compression and no cache rule, also not the one in `nginx.conf` |
+| Largest part | Pictures: 6.7 MB. As WebP with quality 80: 1.9 MB |
+| Code, city data and first tiles | About 5.9 MB, about 2.4 MB with gzip |
+| Download of 14.4 MB, calculated | 2.3 s at 50 Mbit/s, 5.8 s at 20 Mbit/s |
+| What is seen while waiting | Only the title. The start screen appears when code, data and city are ready |
+| Expensive computing at the start | Finding all walkable places, grain of the painted textures, preparing shaders and textures for the graphics card |
+
+Not measured: a real phone and Adrian's Windows PC. A test with an emulated phone had no graphics card, so its times are not usable.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Within 1 second after opening the page a loading screen with a progress bar and a saying is visible. It is part of `index.html` and needs no other file. It goes over into the start screen and has the look of [FR-092](#proposed-fr-092). | Browser test with limited connection |
+| 2 | The progress is real (downloaded and built parts), never goes back, and an error offers «Nomol probiere». | Unit test, browser test with blocked files |
+| 3 | First visit, «Los gehts» pressed at once: the player can walk after at most 5 seconds on a PC with 50 Mbit/s and at most 10 seconds on the iPhone 15 Pro with 20 Mbit/s. This sharpens [NFR-003](#nfr-003). The times are goals that still have to be proven. | Browser test for the download, Adrian times phone and PC |
+| 4 | Up to walking at most 7 MB are downloaded. | Browser test |
+| 5 | Pictures are WebP and look the same. | Pictures side by side, Adrian looks |
+| 6 | The server compresses code, data and tiles. | `curl` on the live address |
+| 7 | At the second visit unchanged files are not downloaded again, and a new version is there at once. | Browser test, check after publishing |
+| 8 | At the first visit the game opens when the surroundings within 150 m of the start place are built. The rest of the city comes in the background and may appear in the distance. The same applies to [FR-092](#proposed-fr-092) point 1. | Browser test |
+| 9 | Computing that is not needed to start (walkable places, painted textures) happens later or in a worker, without visible stutter. | Start time before and after, `tools/test.sh speed` |
+
+### <a id="proposed-fr-097"></a>FR-097 Start screen tells who and where
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet, it waits until the conversion of [plan-005](plan/plan-005-code-structure.md) is done.
+
+Why: Adrian wants the figures to be described more personally, who they are and not how they look, and a few words for every start place about what is there and what is special. Today the figure texts mostly describe looks. A place card shows the short hint of the hotspot (for example «FC St. Gallen, Winkeln»), and phones show only the name.
+
+Texts, in German as in the game. The names stay.
+
+| Figure | Text |
+|---|---|
+| Saba | Die Ruhe selbst. Sagt wenig, brummt lieber. Wirkt grummlig, meint es aber nie böse. Und kann boxen. |
+| Ueli | Grüsst alle und jeden, ist immer pünktlich und würde sich nie vordrängeln. |
+
+| Place | Text |
+|---|---|
+| Marktplatz | Rondelle und Vadian. Wurst-Trudi grilliert, Pipo wartet auf die Rega. |
+| Bahnhof | Züge und Appenzeller Bahn. Dazu eine Bratwurst bei Wurst-Trudi. |
+| Universität | Die HSG auf dem Rosenberg, mit Studis, Sales Guy und Jakob. |
+| Olma | Die grossen Messehallen. Scooter stehen bereit. |
+| Drei Weieren | Drei Weiher mit Badehäusern, hoch über der Stadt. |
+| Stadion | FC St. Gallen im Kybunpark: Spieler auf dem Rasen, 2:1 in der 78. Minute. |
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Each figure card shows the text above, without a description of looks. | Content check |
+| 2 | Each of the six places has the text above, stored in `src/content/2027/start.json` and checked by its schema. | Content check, unit test |
+| 3 | On a PC the text stands on the place card, below the existing short description. On a phone the cards show only the names, and the text of the chosen place stands below them. | Browser test on PC and phone |
+| 4 | On a phone in portrait and landscape all figures, places and «Los gehts» can still be reached, and no text is cut off. | Browser test, picture |
+| 5 | A text names only what is in the game at that place on a normal day. | Review |
+| 6 | The texts belong to 2027 ([NFR-013](#nfr-013)). | `tools/test.sh years` |
+| 7 | All existing descriptions of places (old town, stadium, squares, hotspot list, map, short description on the place cards) stay unchanged. The new texts are only added on the start screen. | Review: `hotspots.json` unchanged |
+
+Not part of this: a match with spectators at the stadium. Today the players are standing figures and the stands are empty, the match day is [FR-063](#fr-063).
+
+
+### <a id="proposed-fr-098"></a>FR-098 Running match at the stadium
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Low priority: Adrian decided on 2 January 2027 that it comes later, at the end, together with the stadium surroundings ([FR-044](#fr-044)).
+
+Why: Adrian wants fans on the stands and a running match of FC St. Gallen, always, not only on a chosen match day (Adrian on 2 January 2027). Decided by Adrian on 2 January 2027: the stadium is built first, the march of the fans from Bahnhof Winkeln comes later ([FR-063](#fr-063)), and the opponent is the city rival SC Brühl (changed by Adrian the same day). Players of both teams are invented, both clubs and their fans are shown in a friendly way. Home colours of SC Brühl: green, white and red ([Football Kit Archive, home kit 2024/25](https://www.footballkitarchive.com/id/sc-bruhl-st-gallen-2024-25-home-kit), a collector's site, to be checked against the club before building). [FR-063](#fr-063) already asks for the way of the fans, full stands, food stands and invented chants, but not for a match on the pitch. Today 22 standing figures are on the pitch and the stands are empty. [FR-044](#fr-044) covers only the building and its surroundings.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | There is no choice to make: whenever the player comes to the stadium, a match is running. | Browser test |
+| 2 | Two teams of eleven move and pass the ball, the goalkeepers stay at their goals, now and then there is a shot and a goal. | Browser test, Adrian watches it |
+| 3 | The video walls show the real score and minute of this match. A match lasts about 5 minutes, then the next one starts. | Unit test, browser test |
+| 4 | The stands are full ([FR-063](#fr-063)). The fans jump and cheer at a goal of FC St. Gallen. | Browser test, picture |
+| 5 | Sounds of the crowd are generated in the game and follow the volume setting ([FR-067](#fr-067)). | Adrian listens |
+| 6 | The player can get into the stadium and watch. The pitch is closed during the match. | Browser test |
+| 7 | No real player is copied: no names, no faces. The opponent is SC Brühl in its colours, with a neutral placeholder instead of the crest. | Content check |
+| 8 | Players and spectators are loaded and computed only near the stadium. The rest of the city runs as fast as before, and the speed goals still hold at the stadium on PC and phone ([NFR-001](#nfr-001)). | Measurement, browser test |
+
+Not part of this: taking part in the match. The training at Espenmoos ([FR-070](#fr-070), [FR-082](#fr-082)) stays as it is.
 
 ## Assumptions and open issues
 
@@ -176,3 +721,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | O-02 | Should missions be included from the start? | FR-020 | S-01 | Decided by Adrian on 1 January 2027: not for now. Delivery missions come later. A draft is kept in the branch `delivery-missions-draft`. Other missions follow in [plan-006](plan/plan-006-missions.md) |
 | O-03 | Should real brand names and logos stay in the public game? Proposal: replace them with invented names. | FR-016, NFR-005 | S-01 | Decided by Adrian on 2 January 2027: real names stay, the game is only for himself. The address and the repository are public, a password was offered |
 | O-04 | Usage rights for the city map of 1911. | FR-010 | S-03 | Open |
+| O-05 | Adrian sends a recording of Saba's grumble as a model. May it be stored in the public repository? | FR-049 | S-01 | Open |
+| O-08 | Download the chosen originals from Freesound (needs an account), see the [list](assets/sources/ambient-sounds.md#to-download). | FR-094 | S-01 | Open, Adrian does it later |
+| O-07 | Record the bells of the abbey and a VBSG bus with the phone. | FR-094 | S-01 | Open, Adrian does it later |
+| O-06 | How do the students from Germany look? | FR-074 | S-01 | Decided by Adrian on 2 January 2027: boat shoes, polo shirt, pullover over the shoulders, sunglasses, see [characters.md](characters.md#students-from-germany) |

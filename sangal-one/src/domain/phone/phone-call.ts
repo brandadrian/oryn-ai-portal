@@ -1,4 +1,4 @@
-import type { Contact, PhoneReply } from '../../content/schemas/phone';
+import type { Contact, PhoneReply, VisitSettings } from '../../content/schemas/phone';
 
 export type CallStep = 'ringing' | 'greeting' | 'choosing' | 'replying' | 'ended';
 /** Why somebody cannot come. `free` means that nothing stands in the way. */
@@ -26,9 +26,11 @@ export class PhoneCall {
   #step: CallStep = 'ringing';
   #secondsLeft = RINGING_SECONDS;
   #result: CallResult = 'staysAway';
+  #visit: VisitSettings;
 
   constructor(contact: Contact, obstacle: Obstacle, noSignalText: string) {
     this.contact = contact;
+    this.#visit = contact.visit;
     this.#obstacle = obstacle;
     this.#noSignalText = noSignalText;
   }
@@ -40,6 +42,11 @@ export class PhoneCall {
   /** Only final once the call has ended. */
   get result(): CallResult {
     return this.#result;
+  }
+
+  /** How the visit goes that was agreed on. */
+  get visit(): VisitSettings {
+    return this.#visit;
   }
 
   get replies(): readonly PhoneReply[] {
@@ -58,6 +65,7 @@ export class PhoneCall {
     const reply = this.replies[index];
     if (!reply) return;
     this.spoken.push({ speaker: 'player', text: reply.say });
+    this.#visit = reply.visit ?? this.contact.visit;
     this.#result = reply.comes ? 'comes' : 'staysAway';
     this.#speak('replying', { speaker: 'contact', text: reply.answer });
   }

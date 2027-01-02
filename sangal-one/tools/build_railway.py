@@ -1,5 +1,6 @@
-# Erzeugt src/legacy/traffic/railway-data.js: Mittellinien beider Gleise der Appenzeller Bahn mit Höhe, Art und Haltestellen.
-# Quelle: OpenStreetMap (rail-2027.txt, Wege der Relationen S20 bis S22). Aufruf: python build_railway.py
+# Writes the track of the Appenzeller Bahn into src/content/2027/rail.json: both tracks with height and kind, stops, crossings.
+# The timetable and the texts (service) in the same file are kept. Afterwards: tools/node.sh npx prettier --write src/content/2027/rail.json
+# Source: OpenStreetMap (rail-2027.txt, ways of the relations S20 to S22). Call: python build_railway.py
 from common import *
 WAY={}
 for l in open(S+'/rail-2027.txt'):
@@ -63,10 +64,10 @@ def build(ids):
     near=np.convolve(kind==3,np.ones(33),'same')>0;bad=np.isnan(y)|(kind>=2)|near # am Tunnelmund springt das Gelände
     i=np.arange(len(y));y[bad]=np.interp(i[bad],i[~bad],y[~bad])
     y=gauss(y,np.where(kind==0,2.,12.));return q,y,raw,kind
-# Brücke Ruckhalde: Höhe der Fahrbahn aus deck-data.js
-DK=json.JSONDecoder().raw_decode((lambda t:t[t.index('DECK_DATA=')+10:])(open(W+'/src/legacy/city/deck-data.js').read()))[0]
+# Brücke Ruckhalde: Höhe der Fahrbahn aus bridges.json
+DK=json.load(open(W+'/src/content/2027/bridges.json'))['bridges']
 def bridge(q,y,kind):
-    d=next(k[6] for k in DK if k[0]==14 and abs(k[6][0]+13136)<9 and abs(k[6][1]-10449)<9);z=[v/10 for v in d[1::3]];h=[v/100 for v in d[2::3]]
+    d=next(k['line'] for k in DK if k['kind']=='rail' and abs(k['line'][0][0]+1313.6)<.9 and abs(k['line'][0][1]-1044.9)<.9);z=[v[1] for v in d];h=[v[2] for v in d]
     y=y.copy();w=np.interp(q[:,1],[z[0]-30,z[0],z[-1],z[-1]+30],[0,1,1,0])*((np.abs(q[:,0]+1315)<16)&(q[:,1]>980)&(q[:,1]<1130)&(kind!=3));return y*(1-w)+np.interp(q[:,1],z,h)*w
 # Abstand zu Häusern
 from PIL import Image
@@ -98,6 +99,10 @@ def thin(q,y,tol=.03): # Punkte weglassen, solange die Linie stimmt
             b+=1
         keep.append(b)
     return keep
+def write_rail(path,lines,cross):
+    rail=json.load(open(path))
+    rail.update(lines=lines,stops=[{'name':n,'x':c[0],'z':c[1],'outer':o,'kind':t} for n,c,o,t in STOPS],crossings=cross)
+    with open(path,'w') as f:json.dump(rail,f,ensure_ascii=False,indent=2);f.write('\n')
 if __name__=='__main__':
     out=[]
     for nm,ids in (('E',E_),('W',W_)):
@@ -112,7 +117,6 @@ if __name__=='__main__':
         if nm=='E': # Bahnübergänge: Knoten level_crossing auf eigenem Trassee
             cross=sorted({int(np.hypot(*(q-np.array(c)).T).argmin())//4*4 for e in json.load(open(W+'/ref/osm.json'))['elements'] if e['type']=='node' and e.get('tags',{}).get('railway') in('level_crossing','crossing') for c in [game(e['lon'],e['lat'])] if np.hypot(*(q-np.array(c)).T).min()<6})
             cross=[[round(float(v)) for v in q[i]] for i in cross if k[i]==1];print('  Übergänge',cross)
-        out.append('['+','.join(map(str,P[0]))+','+','.join(str(v) for r in D for v in r)+']');out.append(json.dumps(runs).replace(' ',''))
-    js='// SANGAL ONE · Appenzeller Bahn: Gleis und Haltestellen, erzeugt von tools/build_railway.py aus OpenStreetMap (nicht von Hand ändern)\n// Je Richtung [x, z, y des ersten Punktes, danach Schritte] in Zentimetern; Arten ab Punkt: 0 Strasse, 1 eigenes Trassee, 2 Brücke, 3 Tunnel\n'
-    js+='const RAIL_DATA={trogen:'+out[0]+',trogenKind:'+out[1]+',\nappenzell:'+out[2]+',appenzellKind:'+out[3]+',\n// Name, x, z der Zugmitte, Perron zwischen den Gleisen oder aussen, Art\nstops:'+json.dumps([[n,*c,o,t] for n,c,o,t in STOPS],ensure_ascii=False).replace(' ','').replace('St.Gallen','St. Gallen')+',\n// Übergänge von Strassen und Wegen auf dem eigenen Trassee\ncrossings:'+json.dumps(cross).replace(' ','')+'}\n'
-    open(W+'/src/legacy/traffic/railway-data.js','w').write(js);print(len(js),'Bytes')
+        # First point [x, z, y], then the steps, in centimetres; kinds: [from this point on, kind]
+        out.append({'id':{'E':'trogen','W':'appenzell'}[nm],'points':[int(v) for v in P[0]]+[int(v) for r in D for v in r],'kinds':runs})
+    write_rail(W+'/src/content/2027/rail.json',out,cross)

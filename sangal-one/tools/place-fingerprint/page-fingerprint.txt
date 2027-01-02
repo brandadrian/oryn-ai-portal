@@ -1,0 +1,75 @@
+// Runs inside the page: fingerprint of everything the places draw
+async (keys) => {
+  const h = (arr) => { let x = 2166136261 >>> 0; for (let i = 0; i < arr.length; i++) { const v = Math.round(arr[i] * 1000) | 0; x ^= v & 0xffff; x = Math.imul(x, 16777619); x ^= v >>> 16; x = Math.imul(x, 16777619); } return (x >>> 0).toString(16); };
+  const texCache = new Map();
+  const texHash = (t) => {
+    if (!t) return null;
+    if (texCache.has(t)) return texCache.get(t);
+    let s = 'tex';
+    const img = t.image;
+    try {
+      if (img && img.getContext) { const d = img.getContext('2d').getImageData(0, 0, img.width, img.height).data; s = img.width + 'x' + img.height + ':' + h(d); }
+      else if (img && img.width) { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0); s = 'img' + img.width + 'x' + img.height + ':' + h(g.getImageData(0,0,img.width,img.height).data); }
+      else if (img && img.data) s = 'data' + img.width + ':' + h(img.data);
+    } catch (e) { s = 'err' + e.message; }
+    s += ` r${t.repeat.x},${t.repeat.y} o${t.offset.x},${t.offset.y} w${t.wrapS},${t.wrapT} cs${t.colorSpace} f${t.magFilter},${t.minFilter} a${t.anisotropy} rot${t.rotation}`;
+    texCache.set(t, s);
+    return s;
+  };
+  const matSig = (m) => {
+    if (!m) return 'none';
+    if (Array.isArray(m)) return '[' + m.map(matSig).join('|') + ']';
+    const p = [m.type, m.color?.getHexString(), m.emissive?.getHexString(), m.emissiveIntensity, m.roughness, m.metalness, m.transparent, m.opacity, m.alphaTest, m.side, m.depthWrite, m.vertexColors, m.polygonOffset, m.polygonOffsetFactor, m.polygonOffsetUnits, m.toneMapped, m.fog, m.flatShading, JSON.stringify(m.userData)];
+    for (const k of ['map', 'emissiveMap', 'alphaMap', 'roughnessMap', 'normalMap', 'bumpMap', 'envMap']) if (m[k]) p.push(k + '=' + texHash(m[k]));
+    return p.join(',');
+  };
+  const geoSig = (g) => {
+    if (!g) return '';
+    const p = [g.type];
+    for (const [n, a] of Object.entries(g.attributes)) p.push(n + a.itemSize + ':' + a.count + ':' + h(a.array));
+    if (g.index) p.push('i' + g.index.count + ':' + h(g.index.array));
+    p.push('dr' + g.drawRange.start + ',' + g.drawRange.count, 'gr' + JSON.stringify(g.groups));
+    return p.join(' ');
+  };
+  const lines = [];
+  const walk = (o, path) => {
+    const e = o.matrix.elements;
+    let s = `${path} ${o.type} n=${o.name} v=${o.visible} cs=${o.castShadow} rs=${o.receiveShadow} ro=${o.renderOrder} fc=${o.frustumCulled} m=${h(e)} p=${h(o.position.toArray())} r=${h(o.rotation.toArray().slice(0,3))} s=${h(o.scale.toArray())} ud=${JSON.stringify(o.userData).slice(0,200)}`;
+    if (o.isMesh || o.isLine || o.isPoints) s += ' G ' + geoSig(o.geometry) + ' M ' + matSig(o.material);
+    if (o.isInstancedMesh) s += ` IC${o.count} im=${h(o.instanceMatrix.array.slice(0, o.count * 16))} ic=${o.instanceColor ? h(o.instanceColor.array.slice(0, o.count * 3)) : '-'}`;
+    if (o.isLOD) s += ' lod=' + o.levels.map((l) => l.distance).join(',');
+    if (o.isLight) s += ` L ${o.color.getHexString()} ${o.intensity} ${o.distance ?? ''}`;
+    lines.push(s);
+    o.children.forEach((c, i) => walk(c, path + '/' + i));
+  };
+  const W = window;
+  const tileGroups = new Set([...W.districts.tiles.values()].map((t) => t.group).filter(Boolean));
+  // 1) core scene built in setup
+  W.S.children.forEach((c, i) => { if (!tileGroups.has(c) && c.type !== 'Group' || !tileGroups.has(c)) { if (!tileGroups.has(c)) walk(c, 'S' + i); } });
+  // 2) QUARTER_HOUSES, collisions, ground
+  const sortKeys = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortKeys(v[k])])) : Array.isArray(v) ? v.map(sortKeys) : v);
+  for (const k of Object.keys(W.QUARTER_HOUSES).sort()) lines.push('QH ' + k + ' ' + JSON.stringify(sortKeys(W.QUARTER_HOUSES[k]), (kk, vv) => (typeof vv === 'function' ? 'fn' : vv && vv.isMaterial ? matSig(vv) : vv)));
+  lines.push('collisions ' + W.collisions.length);
+  lines.push('hooks ' + W.tileHooks.length + ' ' + W.paintHooks.length);
+  const gs = [];
+  for (let x = -900; x <= 300; x += 7.3) for (let z = -450; z <= 450; z += 7.3) gs.push(W.game?.ground ? W.game.ground(x, z) : W.ground(x, z));
+  lines.push('ground ' + h(gs));
+  // 3) tiles, built fresh in one block
+  const d = W.districts, s = d.tile; keys = keys.filter((k) => d.known.has(k)); lines.push('keys ' + keys.join(' '));
+  const bufs = await Promise.all(keys.map((key) => fetch(W.dataFolder + 'tiles/t' + key.split(',').join('_') + '.tile').then((r) => r.arrayBuffer())));
+  const tiles = keys.map((key, n) => {
+    const [i, j] = key.split(',').map(Number);
+    const t = { key, i, j, x0: d.origin[0] + i * s, z0: d.origin[1] + j * s, parts: [] };
+    t.cx = t.x0 + s / 2; t.cz = t.z0 + s / 2;
+    W.readTile(t, bufs[n]);
+    W.buildTile(t);
+    t.quarters.forEach((q, qi) => { if (t.houses.some((hh) => hh.q == qi)) W.buildKit(t, qi); });
+    return t;
+  });
+  for (const t of tiles) {
+    walk(t.group, 'T' + t.key);
+    lines.push('floor ' + t.key + ' ' + texHash(t.coarse) + ' trunks ' + h(t.trunks.flat()) + ' solids ' + t.solids.length);
+    t.quarters.forEach((q, qi) => q.kit && walk(q.kit, 'K' + t.key + '/' + qi));
+  }
+  return lines.join('\n');
+}

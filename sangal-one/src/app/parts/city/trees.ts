@@ -1,0 +1,14 @@
+// Round obstacles and leaves. The trees themselves: world/city/trees.ts
+import type { MeshLambertMaterial } from 'three';
+import type { Trunk } from '../../../domain/city/tile';
+import { createLeafMaterial } from '../../../world/city/tree-crown';
+import { parts } from '../parts';
+
+export let leafMat: MeshLambertMaterial;
+export const collisions: Trunk[] = [];
+/** Leaves nearer to the camera than this are left out */
+export const leafClear = { value: 0 };
+
+export function setup(): void {
+  leafMat = createLeafMaterial(parts.renderer.rand, leafClear);
+}

@@ -1,0 +1,502 @@
+{
+  "source": "Moved without changes from the former script src/legacy/city/old-town/houses.js",
+  "houses": {
+    "311107303": {
+      "address": "Spisergasse 1",
+      "color": "#b9b7a8",
+      "stone": "#8f8e86",
+      "axis": 2.9,
+      "shops": ["Bäckerei Kuhn"],
+      "signColor": "#7d1f26",
+      "lamp": -0.46
+    },
+    "311107322": {
+      "address": "Spisergasse 2",
+      "color": "#c4bda9",
+      "stone": "#aaa28e",
+      "axis": 2.8,
+      "shops": ["ONLY"],
+      "signColor": "#1c1c1e",
+      "signText": "#ffffff"
+    },
+    "338276005": {
+      "address": "Spisergasse 3",
+      "color": "#e9e8e4",
+      "stone": "#85908f",
+      "shutter": "#21463c",
+      "axis": 3.2,
+      "group": 2,
+      "shops": ["Tiefenbacher"],
+      "awning": "#d8d4c8",
+      "lamp": 0.47,
+      "oriel": {
+        "at": 0.06,
+        "width": 3,
+        "floors": 2,
+        "body": "#6f8086",
+        "trim": "#7d8d92",
+        "accent": "#2f6e58",
+        "panel": ["ranken", "#31586b", "#3a8a68"],
+        "roof": "balcony",
+        "console": "#b5703f"
+      }
+    },
+    "349195658": {
+      "address": "Spisergasse 34",
+      "color": "#eee8d8",
+      "stone": "#a9a496",
+      "shutter": "#3f5b49",
+      "axis": 2.4,
+      "shops": ["Spisergass Drogerie"],
+      "signColor": "#2f6a4a"
+    },
+    "349195659": {
+      "address": "Spisergasse 32",
+      "color": "#d8b9a2",
+      "stone": "#b5ab98",
+      "axis": 2.4,
+      "shops": ["EF Reisen"],
+      "signColor": "#2b2e33"
+    },
+    "349195660": {
+      "address": "Spisergasse 30",
+      "color": "#e9e5da",
+      "stone": "#a5a195",
+      "axis": 2.5,
+      "shops": ["Keramik"],
+      "signColor": "#6a5a48"
+    },
+    "349195662": {
+      "address": "Spisergasse 28",
+      "color": "#d9c7a8",
+      "stone": "#aea590",
+      "shutter": "#5d6b5c",
+      "axis": 2.6,
+      "shops": ["Schneiderei"],
+      "awning": "#d9d3c4",
+      "lamp": 0.4
+    },
+    "349195663": {
+      "address": "Spisergasse 26",
+      "color": "#e2ddd0",
+      "stone": "#a8a396",
+      "axis": 2.6,
+      "shops": ["Venus Beauty"],
+      "signColor": "#7b5a66"
+    },
+    "349195667": {
+      "address": "Spisergasse 24",
+      "color": "#e9d59c",
+      "stone": "#aaa79c",
+      "axis": 2.5,
+      "shops": ["Viu Optik"],
+      "signColor": "#4d5258",
+      "oriel": {
+        "at": 0.1,
+        "width": 2,
+        "floors": 1,
+        "windows": 2,
+        "body": "#8f9592",
+        "trim": "#9da39f",
+        "panel": ["feld", "#8f9592", "#c9cdc6"],
+        "roof": "bell",
+        "roofColor": "#7d868a",
+        "hasSpire": true
+      }
+    },
+    "349195672": {
+      "address": "Spisergasse 40",
+      "color": "#dcd7cb",
+      "stone": "#a29d90",
+      "axis": 2.6,
+      "shops": ["tarzan"],
+      "signColor": "#2f2f2c",
+      "lamp": 0.45
+    },
+    "404540461": {
+      "address": "Spisergasse 41, 43",
+      "color": "#e6dcc6",
+      "stone": "#b0a891",
+      "axis": 2.7,
+      "shops": ["Haus des Döners", "Burgermeister", "Kultkosmetik"],
+      "signColor": "#383c40"
+    },
+    "404540464": {
+      "address": "Spisergasse 27",
+      "color": "#b98a62",
+      "stone": "#cbb79a",
+      "axis": 2.3,
+      "shops": ["Atelier"],
+      "awning": "#e9e4d6"
+    },
+    "404540468": {
+      "address": "Spisergasse 25",
+      "color": "#eecab2",
+      "stone": "#94948e",
+      "sash": "#b23a24",
+      "axis": 3.2,
+      "group": 2,
+      "shops": ["Foldini"],
+      "signColor": "#e9cdb6",
+      "signText": "#7a2a1c",
+      "oriel": {
+        "at": 0.02,
+        "width": 2.2,
+        "floors": 1,
+        "body": "#8b8d88",
+        "trim": "#989a94",
+        "accent": "#d9b84a",
+        "panel": ["blumen", "#dfe3d4", "#4f7a44"],
+        "roof": "bell",
+        "roofColor": "#4a5054",
+        "sash": "#b23a24"
+      }
+    },
+    "404540469": {
+      "address": "Spisergasse 17",
+      "color": "#dcdad2",
+      "stone": "#9f9d94",
+      "axis": 2.4,
+      "dormers": 3,
+      "shops": ["AHOI"],
+      "signColor": "#2f6f8a"
+    },
+    "404540473": {
+      "address": "Spisergasse 15",
+      "color": "#cfcfca",
+      "stone": "#a9a79f",
+      "axis": 2.3,
+      "hasHoods": true,
+      "kind": "city",
+      "dormers": 3,
+      "shops": ["Papeterie"],
+      "awning": "#dedbd2"
+    },
+    "404540475": {
+      "address": "Spisergasse 29",
+      "color": "#e6cf94",
+      "stone": "#b9b09a",
+      "shutter": "#54695c",
+      "axis": 2.4,
+      "shops": ["Blum Kaffee"],
+      "awning": "#e9e4d6",
+      "plate": "Blum Kaffee",
+      "lamp": 0.45
+    },
+    "404540476": {
+      "address": "Spisergasse 21",
+      "color": "#86a9b0",
+      "stone": "#e6d9ae",
+      "sash": "#f6efd8",
+      "axis": 2.5,
+      "hasMural": true,
+      "dormers": 1,
+      "dormerColor": "#c98a68",
+      "shops": ["Baumann Mode"],
+      "awning": "#b9b5aa",
+      "plate": "Baumann",
+      "lamp": 0.44
+    },
+    "404540490": {
+      "address": "Spisergasse 13",
+      "color": "#d3d1c8",
+      "stone": "#8a8880",
+      "axis": 3.1,
+      "group": 2,
+      "hasBands": true,
+      "dormers": 3,
+      "shops": ["Reformhaus"],
+      "signColor": "#c9692a",
+      "lamp": -0.47,
+      "oriel": {
+        "at": 0.02,
+        "width": 2.8,
+        "floors": 1,
+        "body": "#8f8b74",
+        "trim": "#9a967e",
+        "accent": "#c2b88f",
+        "panel": ["baeren", "#5d7a6c", "#8aa06a"],
+        "roof": "bell",
+        "roofColor": "#6fa08a",
+        "console": "#6a5148"
+      }
+    },
+    "404540495": {
+      "address": "Spisergasse 31",
+      "color": "#dcd6c8",
+      "stone": "#a39d8f",
+      "axis": 2.5,
+      "shops": ["Mewis"],
+      "signColor": "#3a3f4a"
+    },
+    "404540501": {
+      "address": "Spisergasse 11",
+      "color": "#efeeec",
+      "stone": "#8c8c85",
+      "shutter": "#a82a38",
+      "axis": 3.3,
+      "group": 2,
+      "hasBands": true,
+      "shops": ["Stadtlandkind", "Rrrevolve"],
+      "awning": "#e9e7e0",
+      "plate": "Rrrevolve",
+      "oriel": {
+        "at": -0.2,
+        "width": 2.6,
+        "floors": 1,
+        "body": "#4c211f",
+        "trim": "#58282a",
+        "accent": "#7a2f2c",
+        "panel": ["girlande", "#a32f2a", "#d9ac45"],
+        "roof": "hip",
+        "roofColor": "#4a5054"
+      }
+    },
+    "404540503": {
+      "address": "Spisergasse 23",
+      "color": "#f1f0ec",
+      "stone": "#b4b6b6",
+      "axis": 1.75,
+      "shops": ["Gold und Uhren"],
+      "awning": "#dfe0de"
+    },
+    "404540508": {
+      "address": "Spisergasse 19 zum Sternen",
+      "color": "#f0efeb",
+      "stone": "#aaa79c",
+      "axis": 3.2,
+      "group": 2,
+      "shops": ["Herrenmode"],
+      "lamp": -0.47,
+      "oriel": {
+        "at": 0.06,
+        "width": 2.7,
+        "floors": 1,
+        "body": "#aeb0b2",
+        "trim": "#b9bbbd",
+        "accent": "#c25a4e",
+        "panel": ["stern", "#2f6fa8", "#5f9a78"],
+        "roof": "bell",
+        "roofColor": "#6fa08a",
+        "console": "#96938c"
+      }
+    },
+    "404547791": {
+      "address": "Spisergasse 18",
+      "color": "#c9b9a9",
+      "stone": "#d6d3ca",
+      "axis": 2.7,
+      "hasHoods": true,
+      "shops": ["Buchhandlung Opal"],
+      "signColor": "#33363a",
+      "signText": "#e6d23c"
+    },
+    "404547793": {
+      "address": "Spisergasse 14",
+      "color": "#bfb7a0",
+      "stone": "#8f8878",
+      "axis": 2.8,
+      "group": 2,
+      "shops": ["Goldschmied"],
+      "signColor": "#4a463c"
+    },
+    "404547797": {
+      "address": "Spisergasse 22 mit dem geschnitzten Erker",
+      "color": "#f0efec",
+      "stone": "#8f8f88",
+      "sash": "#7a5236",
+      "axis": 3,
+      "shops": ["Chicorée"],
+      "signColor": "#55605a",
+      "signText": "#b8e04a",
+      "plate": "Chicorée",
+      "lamp": 0.47,
+      "oriel": {
+        "at": 0,
+        "width": 2.9,
+        "floors": 2,
+        "depth": 1.05,
+        "body": "#8a5220",
+        "trim": "#9a6228",
+        "accent": "#c08a3e",
+        "panel": ["schnitzwerk", "#7a4418", "#a9692a", "#c8923f"],
+        "roof": "bell",
+        "roofColor": "#7d868a",
+        "hasSpire": true,
+        "console": "#4a2a16",
+        "sash": "#7a4a22"
+      }
+    },
+    "404547798": {
+      "address": "Spisergasse 4 zum Disteli",
+      "color": "#9ca78a",
+      "stone": "#b0b2aa",
+      "sash": "#7a2f2a",
+      "axis": 2.9,
+      "shops": ["Atelier Distel"],
+      "signColor": "#4b5553",
+      "oriel": {
+        "at": 0.12,
+        "width": 2.7,
+        "floors": 3,
+        "body": "#a5a9a6",
+        "trim": "#b4b7b3",
+        "accent": "#9a3a34",
+        "panel": ["blumen", "#f0eee4", "#4f7a44"],
+        "roof": "flat"
+      }
+    },
+    "404547800": {
+      "address": "Spisergasse 8",
+      "color": "#cbb9ac",
+      "stone": "#9c9a95",
+      "axis": 2.6,
+      "shops": [""],
+      "awning": "#bdb9ae",
+      "oriel": {
+        "at": 0.1,
+        "width": 2,
+        "floors": 2,
+        "windows": 2,
+        "body": "#8d9da8",
+        "trim": "#9aaab4",
+        "panel": ["feld", "#8d9da8", "#2f74b5"],
+        "roof": "hip",
+        "roofColor": "#4a5054"
+      }
+    },
+    "404547801": {
+      "address": "Spisergasse 20",
+      "color": "#e3c4d0",
+      "stone": "#8fa0b2",
+      "axis": 3,
+      "group": 2,
+      "shops": ["Boutique Späti"],
+      "signColor": "#55616e",
+      "oriel": {
+        "at": -0.02,
+        "width": 3.6,
+        "floors": 1,
+        "windows": 4,
+        "depth": 0.8,
+        "body": "#93a5b8",
+        "trim": "#a0b1c2",
+        "panel": ["feld", "#93a5b8", "#e9ecee"],
+        "roof": "flat"
+      }
+    },
+    "404547802": {
+      "address": "Spisergasse 9",
+      "color": "#e3cc8a",
+      "stone": "#b0aca0",
+      "sash": "#8a3a34",
+      "axis": 2.9,
+      "group": 2,
+      "shops": ["Haus zur Nachtigall"],
+      "awning": "#d9a92a",
+      "oriel": {
+        "at": 0.2,
+        "width": 2.1,
+        "floors": 1,
+        "windows": 2,
+        "body": "#6e2529",
+        "trim": "#7a2c2e",
+        "accent": "#d0a548",
+        "panel": ["ranken", "#d6b14c", "#2c5a44"],
+        "roof": "hip",
+        "roofColor": "#4a5054",
+        "sash": "#8a3a34"
+      }
+    },
+    "404547804": {
+      "address": "Spisergasse 9a",
+      "color": "#eeece6",
+      "stone": "#9a9a92",
+      "shutter": "#2b5548",
+      "axis": 2.7,
+      "shops": ["Restaurant Bierfalken"],
+      "awning": "#4a4d4c",
+      "plate": "Bierfalken",
+      "signText": "#e8c66a",
+      "hasTurret": true
+    },
+    "404547806": {
+      "address": "Spisergasse 10",
+      "color": "#dcd3c0",
+      "stone": "#a39f92",
+      "axis": 2.6,
+      "group": 2,
+      "shops": ["Alja Stoffe", "Mercerie"],
+      "awning": "#d6d0c0",
+      "lamp": -0.46,
+      "oriel": {
+        "at": 0.15,
+        "width": 2.1,
+        "floors": 2,
+        "windows": 2,
+        "body": "#c9bda4",
+        "trim": "#d6cbb3",
+        "panel": ["feld", "#c9bda4", "#b3a68a"],
+        "roof": "balcony"
+      }
+    },
+    "404547808": {
+      "address": "Spisergasse 12",
+      "color": "#e8e1d0",
+      "stone": "#aba698",
+      "axis": 2.6,
+      "shops": ["Café Olé"],
+      "awning": "#6b3d2a",
+      "plate": "Café Olé"
+    },
+    "404547809": {
+      "address": "Spisergasse 6",
+      "color": "#dba284",
+      "stone": "#9a9c98",
+      "axis": 2.2,
+      "hasHoods": true,
+      "shops": ["Dampfelix"],
+      "awning": "#e2ded2",
+      "lamp": 0.46
+    },
+    "404547811": {
+      "address": "Spisergasse 7",
+      "color": "#e2bdb4",
+      "stone": "#d9d2c8",
+      "axis": 2.2,
+      "hasHoods": true,
+      "shops": ["Second Season"],
+      "awning": "#e6e2d8",
+      "plate": "Second Season"
+    },
+    "404547812": {
+      "address": "Spisergasse 5",
+      "color": "#e8e2d0",
+      "stone": "#626d72",
+      "axis": 3.1,
+      "group": 2,
+      "shops": ["Schuhe"],
+      "awning": "#cfcabc",
+      "oriel": {
+        "at": 0.1,
+        "width": 2.2,
+        "floors": 2,
+        "windows": 2,
+        "body": "#65727a",
+        "trim": "#65727a",
+        "accent": "#d9a95a",
+        "panel": ["wappen", "#dcb36a", "#2f6a4a"],
+        "roof": "hip",
+        "roofColor": "#4a5054"
+      }
+    },
+    "404547813": {
+      "address": "Spisergasse 16",
+      "color": "#d6d1c4",
+      "stone": "#a09c90",
+      "axis": 2.6,
+      "shops": ["Werkstatt 9000"],
+      "signColor": "#2f3f46"
+    }
+  }
+}

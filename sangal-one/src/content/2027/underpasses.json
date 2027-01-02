@@ -1,0 +1,467 @@
+{
+  "source": "Moved without changes from the former script src/legacy/city/decks.js",
+  "shopFronts": [
+    { "name": "Brezelkönig", "signColor": "#f4efe4", "textColor": "#a8232e", "interior": "bakery" },
+    { "name": "Starbucks", "signColor": "#0e5a3c", "textColor": "#ffffff", "interior": "cafe" },
+    { "name": "Drinks of the world", "signColor": "#20262b", "textColor": "#f0b73c", "interior": "shelves" },
+    { "name": "Schwyter", "signColor": "#f6f1e6", "textColor": "#8a4a22", "interior": "bakery" },
+    { "name": "Dunkin’", "signColor": "#f5f2ee", "textColor": "#e5601f", "interior": "bakery" },
+    { "name": "k kiosk", "signColor": "#1e4fa0", "textColor": "#ffffff", "interior": "kiosk" },
+    { "name": "Acento Argentino", "signColor": "#2f6f94", "textColor": "#ffffff", "interior": "cafe" }
+  ],
+  "posters": [
+    { "title": "Olma", "color": "#c9402f", "motifColor": "#f4e3c3", "textColor": "#f4e3c3", "motif": "sun" },
+    {
+      "title": "Säntis",
+      "color": "#2f6f9f",
+      "motifColor": "#eef4f6",
+      "textColor": "#ffffff",
+      "motif": "mountains"
+    },
+    {
+      "title": "Stiftsbibliothek",
+      "color": "#e2b23a",
+      "motifColor": "#35302a",
+      "textColor": "#35302a",
+      "motif": "books"
+    }
+  ],
+  "departures": [
+    {
+      "time": "12.04",
+      "line": "IC 1",
+      "destinations": "Winterthur  Zürich HB  Genève-Aéroport",
+      "track": "1"
+    },
+    { "time": "12.06", "line": "S 2", "destinations": "Rorschach  Altstätten SG", "track": "3" },
+    { "time": "12.10", "line": "S 1", "destinations": "Wil SG  Gossau SG", "track": "4" },
+    { "time": "12.14", "line": "S 4", "destinations": "Herisau  Wattwil  Uznach", "track": "5" },
+    { "time": "12.25", "line": "IR 13", "destinations": "Rorschach  Sargans  Chur", "track": "2" },
+    { "time": "12.28", "line": "EC", "destinations": "Bregenz  München Hbf", "track": "3" },
+    { "time": "12.33", "line": "S 5", "destinations": "Weinfelden  Romanshorn", "track": "6" }
+  ],
+  "underpasses": [
+    {
+      "name": "Rathausunterführung",
+      "tile": "-2,2",
+      "floor": -3.5,
+      "height": 2.5,
+      "returnSign": { "left": "Gleise 1–7", "right": "Rathaus" },
+      "rooms": [
+        {
+          "outline": [
+            [-574.9, 51.6],
+            [-559.6, 64.6],
+            [-541.7, 80.2],
+            [-540.9, 79.3],
+            [-536.2, 82.9],
+            [-535.3, 83.8],
+            [-535.9, 85.3],
+            [-525.1, 94.4],
+            [-524.1, 93.7],
+            [-514.3, 103.6],
+            [-515.2, 106],
+            [-521.4, 113.2],
+            [-523.4, 114.4],
+            [-530.8, 108.1],
+            [-532.6, 108.1],
+            [-533.5, 107.3],
+            [-534.9, 106.3],
+            [-533.5, 104.4],
+            [-542.2, 96.9],
+            [-549.4, 105],
+            [-555.9, 107.8],
+            [-562.4, 115.3],
+            [-563.4, 114.5],
+            [-564.4, 113.7],
+            [-557.3, 105.7],
+            [-552.9, 104.2],
+            [-545.6, 95.8],
+            [-546.6, 95],
+            [-547.5, 94.2],
+            [-546.4, 91.9],
+            [-555.1, 84.3],
+            [-564.8, 95],
+            [-565.7, 94.1],
+            [-566.6, 93.3],
+            [-556.8, 81.4],
+            [-564.7, 75],
+            [-565.8, 75.4],
+            [-567.4, 74],
+            [-568.7, 72.8],
+            [-566.7, 68.5],
+            [-579.4, 57.8],
+            [-580, 55.3],
+            [-578.3, 54],
+            [-576.5, 52.8]
+          ]
+        },
+        {
+          "floor": -1.15,
+          "outline": [
+            [-581.9, 46.9],
+            [-586.4, 50.4],
+            [-587.8, 48.6],
+            [-583.3, 45.1]
+          ]
+        }
+      ],
+      "ways": [
+        {
+          "kind": "stairs",
+          "from": [-578.3, 54],
+          "to": [-583, 47.9],
+          "width": 2.5,
+          "bottom": -3.5,
+          "top": -1.15,
+          "openFrom": 7.7,
+          "edgeHeight": 1.5,
+          "sign": { "left": "↑  Rosenberg" }
+        },
+        {
+          "kind": "stairs",
+          "from": [-585.4, 49.6],
+          "to": [-580.7, 55.7],
+          "width": 2.5,
+          "bottom": -1.15,
+          "top": 1.35,
+          "openFrom": 0.39,
+          "edgeHeight": 1.71,
+          "sign": { "left": "↑  Gleise 1–6" }
+        },
+        {
+          "kind": "ramp",
+          "from": [-567.4, 74],
+          "to": [-597.9, 108.9],
+          "width": 2.6,
+          "bottom": -3.5,
+          "top": 0.24,
+          "openFrom": 18.1,
+          "edgeHeight": 0.8,
+          "sign": { "left": "↑  Gleis 6" }
+        },
+        {
+          "kind": "ramp",
+          "from": [-565.7, 94.1],
+          "to": [-586.5, 118.5],
+          "width": 2.6,
+          "bottom": -3.5,
+          "top": 0.2,
+          "openFrom": 7.4,
+          "edgeHeight": 0.18,
+          "sign": { "left": "↑  Gleis 4/5" }
+        },
+        {
+          "kind": "ramp",
+          "from": [-563.4, 114.5],
+          "to": [-581.8, 136],
+          "width": 2.6,
+          "bottom": -3.5,
+          "top": 0.17,
+          "openFrom": 6.8,
+          "edgeHeight": 0.2,
+          "sign": { "left": "↑  Gleis 2/3" }
+        },
+        {
+          "kind": "ramp",
+          "from": [-533.5, 107.3],
+          "to": [-550.8, 127.5],
+          "width": 2.6,
+          "bottom": -3.5,
+          "top": -0.03,
+          "openFrom": 1.6,
+          "edgeHeight": -0.46,
+          "sign": { "left": "↑  Gleis 1" }
+        },
+        {
+          "kind": "stairs",
+          "from": [-546.6, 95],
+          "to": [-553.8, 103.4],
+          "width": 2.5,
+          "bottom": -3.5,
+          "top": 0.18,
+          "openFrom": 2.66,
+          "edgeHeight": 0.2,
+          "sign": { "left": "↑  Gleis 2/3" }
+        },
+        {
+          "kind": "stairs",
+          "from": [-536.2, 82.9],
+          "to": [-529.2, 74.6],
+          "width": 2.6,
+          "bottom": -3.5,
+          "top": 0,
+          "openFrom": 0.65,
+          "edgeHeight": -0.49,
+          "sign": { "left": "↑  Gleis 2/3" }
+        },
+        {
+          "kind": "mainStairs",
+          "from": [-518.3, 109.6],
+          "to": [-510.9, 115.9],
+          "width": 9.4,
+          "bottom": -3.5,
+          "top": -0.55,
+          "openFrom": 0.58,
+          "edgeHeight": -0.47,
+          "sign": { "left": "↑  Bahnhofplatz" }
+        }
+      ],
+      "openings": [],
+      "beams": [
+        { "from": [-545.3, 76.8], "to": [-553, 87] },
+        { "from": [-527.5, 92.1], "to": [-536.3, 102.1] },
+        { "from": [-561.5, 63], "to": [-568, 70.5] }
+      ],
+      "furniture": [
+        { "type": "column", "x": -537.6, "z": 92.6 },
+        { "type": "column", "x": -533.1, "z": 96.6 },
+        { "type": "column", "x": -528.6, "z": 100.6 },
+        { "type": "column", "x": -542.2, "z": 88.6 },
+        { "type": "clock", "x": -530.9, "z": 98.6, "turn": -0.87 },
+        { "type": "roundSeat", "x": -537.6, "z": 92.6 },
+        {
+          "type": "sign",
+          "x": -531,
+          "z": 92.5,
+          "turn": 2.27,
+          "front": { "left": "←  Gleise 2/3", "right": "Bahnhofplatz  ↑" },
+          "back": { "left": "↑  Rosenberg", "right": "Gleise 1–7" }
+        },
+        {
+          "type": "sign",
+          "x": -551,
+          "z": 79,
+          "turn": 2.27,
+          "front": { "left": "↑  Bahnhofplatz", "right": "Gleise 1–7" },
+          "back": { "left": "↑  Rosenberg", "right": "Gleis 6  ←" }
+        },
+        {
+          "type": "sign",
+          "x": -566,
+          "z": 65,
+          "turn": 2.27,
+          "front": { "left": "↑  Bahnhofplatz", "right": "Gleise 1–7" },
+          "back": { "left": "↑  Rosenberg", "right": "" }
+        },
+        { "type": "ticketMachine", "x": -526.8, "z": 107.8, "turn": 0.7 },
+        { "type": "departureBoard", "x": -522, "z": 100.2, "turn": 0.7 },
+        { "type": "plant", "x": -518.8, "z": 103.6 },
+        { "type": "recyclingBins", "x": -545, "z": 84.4, "turn": 2.27 },
+        { "type": "table", "x": -519.9, "z": 100.2, "turn": 0.4 },
+        { "type": "table", "x": -523.3, "z": 96.9, "turn": 1.2 },
+        { "type": "infoPillar", "x": -568.3, "z": 57.8, "turn": -2.43 },
+        { "type": "lockers", "x": -556.5, "z": 69.5, "turn": 3.84 },
+        {
+          "type": "exitSign",
+          "x": -520.9,
+          "z": 106.4,
+          "turn": 2.27,
+          "front": { "left": "↑  Gleise 1–7" },
+          "back": { "left": "Ausgang  ↑", "isExit": true }
+        },
+        {
+          "type": "exitSign",
+          "x": -575.9,
+          "z": 56,
+          "turn": -0.87,
+          "front": { "left": "↑  Gleise 1–7" },
+          "back": { "left": "Ausgang  ↑", "isExit": true }
+        }
+      ],
+      "shops": [
+        { "front": "Brezelkönig", "from": [-535.9, 85.3], "to": [-530.7, 89.7] },
+        { "front": "posters", "from": [-530.5, 89.85], "to": [-525.1, 94.4] },
+        { "front": "Starbucks", "from": [-523.9, 93.9], "to": [-518.9, 98.95] },
+        { "front": "Drinks of the world", "from": [-533.7, 104.25], "to": [-537.8, 100.7] },
+        { "front": "Schwyter", "from": [-538, 100.55], "to": [-542.1, 97] },
+        { "front": "Dunkin’", "from": [-546.5, 91.8], "to": [-550.7, 88.15] },
+        { "front": "k kiosk", "from": [-550.9, 88], "to": [-555, 84.4] },
+        { "front": "Acento Argentino", "from": [-556.9, 81.3], "to": [-562, 77.2] },
+        { "front": "posters", "from": [-556, 67.7], "to": [-550.6, 72.4] },
+        { "front": "posters", "from": [-572, 64.1], "to": [-567.3, 68] }
+      ],
+      "guideLines": [
+        [
+          [-577.6, 55],
+          [-551, 77.5],
+          [-520.3, 107.3]
+        ]
+      ]
+    },
+    {
+      "name": "Bahnhofunterführung West",
+      "tile": "-2,2",
+      "floor": -3.05,
+      "height": 2.4,
+      "returnSign": { "left": "Gleise 1–7" },
+      "rooms": [
+        {
+          "outline": [
+            [-706.9, 199.9],
+            [-705, 201.4],
+            [-702.7, 203.2],
+            [-687.3, 186.6],
+            [-676.6, 183.2],
+            [-668.2, 190.4],
+            [-656.5, 200.5],
+            [-647.9, 207.9],
+            [-650.5, 211.1],
+            [-650.6, 214.6],
+            [-649.9, 215.3],
+            [-649, 216],
+            [-645.7, 215.2],
+            [-642.9, 212.3],
+            [-636.4, 217.7],
+            [-639.3, 222],
+            [-634.2, 226.4],
+            [-625, 218.2],
+            [-624.7, 217.6],
+            [-626.2, 216.3],
+            [-639.3, 204.9],
+            [-640.3, 204.1],
+            [-641.3, 203.2],
+            [-650.3, 195.4],
+            [-651.4, 194.4],
+            [-652.4, 193.5],
+            [-661.4, 184.8],
+            [-662.4, 183.9],
+            [-663.4, 183],
+            [-671.4, 177.1],
+            [-673.4, 170.2],
+            [-667, 166.5],
+            [-675.4, 152.6],
+            [-683.3, 154.4],
+            [-677.5, 164],
+            [-682.1, 166.3],
+            [-685.1, 167.8],
+            [-681.6, 174.9]
+          ]
+        }
+      ],
+      "ways": [
+        {
+          "kind": "stairs",
+          "from": [-683.6, 167.1],
+          "to": [-688.9, 156.5],
+          "width": 2.8,
+          "bottom": -3.05,
+          "top": 1.59,
+          "openFrom": 1.66,
+          "edgeHeight": 0.27,
+          "sign": { "left": "↑  Lokremise" }
+        },
+        {
+          "kind": "stairs",
+          "from": [-662.4, 183.9],
+          "to": [-656.3, 176.9],
+          "width": 2.6,
+          "bottom": -3.05,
+          "top": 0.11,
+          "openFrom": 1.3,
+          "edgeHeight": 0.12,
+          "sign": { "left": "↑  Gleis 6/7" }
+        },
+        {
+          "kind": "stairs",
+          "from": [-651.4, 194.4],
+          "to": [-645.8, 187.8],
+          "width": 2.6,
+          "bottom": -3.05,
+          "top": 0.17,
+          "openFrom": 1.3,
+          "edgeHeight": 0.16,
+          "sign": { "left": "↑  Gleis 4/5" }
+        },
+        {
+          "kind": "stairs",
+          "from": [-640.3, 204.1],
+          "to": [-634.7, 197.4],
+          "width": 2.6,
+          "bottom": -3.05,
+          "top": 0.16,
+          "openFrom": 1.31,
+          "edgeHeight": 0.16,
+          "sign": { "left": "↑  Gleis 2/3" }
+        },
+        {
+          "kind": "stairs",
+          "from": [-626.2, 216.3],
+          "to": [-621.2, 210.5],
+          "width": 2.6,
+          "bottom": -3.05,
+          "top": -0.36,
+          "openFrom": 0,
+          "edgeHeight": -0.34,
+          "sign": { "left": "↑  Bahnhofplatz" }
+        },
+        {
+          "kind": "stairs",
+          "from": [-649.9, 215.3],
+          "to": [-654.8, 220.8],
+          "width": 2.6,
+          "bottom": -3.05,
+          "top": 0.15,
+          "openFrom": 1.1,
+          "edgeHeight": 0.16,
+          "sign": { "left": "↑  Gleis 2/3" }
+        },
+        {
+          "kind": "ramp",
+          "from": [-705, 201.4],
+          "to": [-724.7, 224.3],
+          "width": 2.8,
+          "bottom": -3.05,
+          "top": -0.2,
+          "openFrom": 0,
+          "edgeHeight": -2,
+          "sign": { "left": "↑  Velos" }
+        }
+      ],
+      "openings": [{ "from": [-701, 197], "to": [-705, 201.5], "width": 5.2 }],
+      "beams": [
+        { "from": [-669.9, 178.7], "to": [-675.4, 184.2] },
+        { "from": [-648.3, 197], "to": [-654.2, 202.5] }
+      ],
+      "furniture": [
+        {
+          "type": "sign",
+          "x": -635.5,
+          "z": 213.2,
+          "turn": 2.27,
+          "front": { "left": "↑  Bahnhofplatz", "right": "Gleise 1" },
+          "back": { "left": "↑  Lokremise", "right": "Gleise 2–7" }
+        },
+        {
+          "type": "sign",
+          "x": -661,
+          "z": 192.3,
+          "turn": 2.27,
+          "front": { "left": "↑  Bahnhofplatz", "right": "Gleise 1–5" },
+          "back": { "left": "↑  Lokremise", "right": "Velos" }
+        },
+        { "type": "clock", "x": -640.2, "z": 209.9, "turn": 2.27 },
+        { "type": "ticketMachine", "x": -636.5, "z": 219.8, "turn": 0.7 },
+        { "type": "recyclingBins", "x": -647.5, "z": 213.6, "turn": 0.1 },
+        { "type": "infoPillar", "x": -677, "z": 176, "turn": 2.9 },
+        { "type": "departureBoard", "x": -690, "z": 183.5, "turn": -0.87 }
+      ],
+      "shops": [
+        { "front": "posters", "from": [-660.2, 197.3], "to": [-655.2, 201.6] },
+        { "front": "posters", "from": [-667.4, 191.1], "to": [-662.4, 195.4] },
+        { "front": "posters", "from": [-636.2, 207.6], "to": [-630.6, 212.4] }
+      ],
+      "guideLines": [
+        [
+          [-682.5, 167.5],
+          [-676.5, 179.8],
+          [-632, 216.2]
+        ],
+        [
+          [-676.5, 179.8],
+          [-704, 200.5]
+        ]
+      ]
+    }
+  ]
+}

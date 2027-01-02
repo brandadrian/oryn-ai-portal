@@ -2,6 +2,8 @@
 
 Status: **Draft**. Nothing is built before Adrian has approved this plan. Adrian chose mission 1 on 2 January 2027.
 
+Mission «Probetraining im Espenmoos» goes first, as the pattern for all others. Its requirements are [proposed](../software-requirements-specification.md#proposed-fr-082), it is built after the conversion of [plan-005](plan-005-code-structure.md) and after Adrian's confirmation. The other missions wait.
+
 Requirements: [FR-071](../software-requirements-specification.md#fr-071) to [FR-082](../software-requirements-specification.md#fr-082) and [NFR-012](../software-requirements-specification.md#nfr-012). The phone is [FR-069](../software-requirements-specification.md#fr-069), the training at Espenmoos [FR-070](../software-requirements-specification.md#fr-070), the OpenAir [FR-083](../software-requirements-specification.md#fr-083) in [plan-004](plan-004-events.md).
 
 ## Goal
@@ -29,7 +31,7 @@ flowchart LR
 
 ## Missions as content
 
-Missions are in `src/content/missions.json`, checked by `src/content/schemas/missions.ts`. The list `jobs` in `phone.json` is empty today and is removed: the app gets its jobs from the missions.
+Missions are in `src/content/2027/missions.json`, checked by `src/content/schemas/missions.ts`. The list `jobs` in `phone.json` is empty today and is removed: the app gets its jobs from the missions.
 
 | Step | The player has to | Done when |
 |---|---|---|
@@ -137,7 +139,7 @@ A unit test also checks what the schema cannot express: every place and figure e
               "question": "Was bruuchts, dass mir hüt no closed?",
               "answers": [
                 { "say": "En Kafi. Für di. Dusse.", "reply": "Triple Shot? I bi scho weg!", "goesOn": true },
-                { "say": "I frog mini Grossmuetter.", "reply": "Die mit em Senf?! Sorry, nögschte Call!", "goesOn": true },
+                { "say": "I frog d Wurst-Trudi.", "reply": "Die mit em Senf?! Sorry, nögschte Call!", "goesOn": true },
                 { "say": "E besseri Offerte.", "reply": "Mega! I ha no 48 Slides!", "goesOn": false }
               ]
             }
@@ -239,6 +241,10 @@ Progress and found things are kept when the era changes. If the player switches 
 
 For the building of 1910: the middle part got another floor only in 1956, and the sign shows the old name (same source).
 
+## Sample first
+
+The app «Aufträge» with one mission and its signpost. Each follow-up mission with new places or figures starts with one of them. Adrian confirms the look in the preview ([rule](README.md#sample-first)).
+
 ## Order and packages
 
 ```mermaid
@@ -256,12 +262,14 @@ Stage 1 and 2 come first and go live together. The packages of stage 4 are indep
 | Spec | Package | Size | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|---|
 | [FR-071](../software-requirements-specification.md#fr-071), [FR-072](../software-requirements-specification.md#fr-072), [NFR-012](../software-requirements-specification.md#nfr-012) | **1** Rules in `domain/missions/`, content and schema, app «Aufträge» in `ui/phone/`, hint in `ui/missions/`, signpost in `world/missions/`, connected in `app/missions/` | L | Opus: everything else builds on it | Test cases after a pattern | Planned |
-| [FR-073](../software-requirements-specification.md#fr-073) | **2A** Lecture hall: `world/places/lecture-hall/` | M | Opus: first new room | – | Planned |
-| [FR-074](../software-requirements-specification.md#fr-074) | **2B** Dialogue and beamer game: `domain/mini-games/`, `ui/mini-games/`, lines and voices | M | Opus | – | Planned |
+| [FR-073](../software-requirements-specification.md#fr-073) | **2A** Lecture hall: moved to [plan-007](plan-007-hsg-audimax.md), the real Audimax | M | Opus: first new room | – | Planned |
+| [FR-074](../software-requirements-specification.md#fr-074) | **2B** Moved to [plan-007](plan-007-hsg-audimax.md). Dialogue and beamer game: `domain/mini-games/`, `ui/mini-games/`, lines and voices | M | Opus | – | Planned |
 | [FR-075](../software-requirements-specification.md#fr-075) | **3** Pipo, content only: proves [NFR-012](../software-requirements-specification.md#nfr-012) | S | Sonnet | First JSON | Planned |
 | [FR-082](../software-requirements-specification.md#fr-082) | **4A** Passes and goals | M | Opus: ball, aiming | First JSON | Planned |
 | [FR-078](../software-requirements-specification.md#fr-078) | **4B** Swimming | M | Opus: movement, water | First JSON | Planned |
+| [FR-093](../software-requirements-specification.md#proposed-fr-093) | **4B** Rules for all waters, built together with FR-078 after the conversion of [plan-005](plan-005-code-structure.md): depth per water in `src/content/`, wading and swimming in `src/domain/`, sound, vehicles stop at the shore. Confirmed by Adrian on 2 January 2027 | M | Opus: movement, water | – | Planned |
 | [FR-079](../software-requirements-specification.md#fr-079), [FR-080](../software-requirements-specification.md#fr-080) | **4C** Camera and Rega photo | M | Opus: is the helicopter in the picture | First JSON | Planned |
+| [FR-090](../software-requirements-specification.md#proposed-fr-090) | **4F** Rega flight with Pipo, after the conversion of [plan-005](plan-005-code-structure.md). First a test: take off and fly over the city with a simple model and measure the frame rate. Then landing rules, hospital pad, phone contact, mission. Needs FR-047, the pad of FR-043, stage 1 for the mission, which comes last | L, about 1 to 2 days (estimate) | Opus: flying, loading, performance | Lines of Pipo | Planned |
 | [FR-076](../software-requirements-specification.md#fr-076), [FR-077](../software-requirements-specification.md#fr-077) | **4D** OpenAir and piglet race, with plan-004 | M | Sonnet, Opus for the race | First JSON | Planned |
 | [FR-081](../software-requirements-specification.md#fr-081) | **4E** Ziitreis, with plan-002 | L | Opus: two eras | First JSON | Planned |
 
@@ -283,8 +291,10 @@ Each mission has a browser test that plays it from the call to the end on PC and
 | FR-076 | Find the things in every order | Not tested yet |
 | FR-077 | Win and lose a race | Not tested yet |
 | FR-078 | Enter and leave the water everywhere along the shore of all three ponds | Not tested yet |
+| FR-093 | All checks of the requirement on PC and phone | Not tested yet |
 | FR-079 | Take, look at and delete photos, without storage too, memory on the phone | Not tested yet |
 | FR-080 | Photo during the landing, too early, too far, behind a wall. Only the first counts | Not tested yet |
+| FR-090 | All checks of the requirement, on PC and phone | Not tested yet |
 | FR-081 | Switch the era at every step, reload in both eras | Not tested yet |
 | FR-082 | Passes and goals with mouse and touch, miss on purpose | Not tested yet |
 | NFR-012 | A test mission with every kind of step is only JSON. A wrong place, figure or field stops the build | Not tested yet |

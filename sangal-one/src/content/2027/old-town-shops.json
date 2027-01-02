@@ -1,0 +1,40 @@
+{
+  "source": "Moved without changes from the former script src/legacy/city/facades.js",
+  "signs": {
+    "311107303:2": { "text": "Bäckerei Kuhn", "color": "#7d1f26", "textColor": "#fff3dc" },
+    "404569227:1": { "text": "Confiserie Roggwiller", "color": "#2c2a27", "textColor": "#e7cf9a" },
+    "311107328:7": { "text": "Orell Füssli", "color": "#8e1d24", "textColor": "#ffffff" },
+    "311107322:1": { "text": "ONLY", "color": "#1c1c1e", "textColor": "#ffffff" },
+    "311107322:3": { "text": "ONLY", "color": "#1c1c1e", "textColor": "#ffffff" },
+    "310025499:2": { "text": "Läderach", "color": "#3b2417", "textColor": "#ecd9b0" },
+    "396666851:2": { "text": "Praliné Scherrer", "color": "#5b2b3a", "textColor": "#f4dfc7" },
+    "311107310:3": { "text": "Starbucks", "color": "#0f4a38", "textColor": "#ffffff" },
+    "311107333:2": { "text": "H&M", "color": "#f3eee6", "textColor": "#b3202c" },
+    "404569192:1": { "text": "Sprüngli", "color": "#20344f", "textColor": "#f3e6c4" },
+    "404569179:1": { "text": "Bucherer", "color": "#12382f", "textColor": "#e6d3a0" },
+    "404569178:2": { "text": "Dosenbach", "color": "#c8102e", "textColor": "#ffffff" },
+    "311107327:1": { "text": "Blue Tomato", "color": "#16222e", "textColor": "#58b6e8" },
+    "404569224:1": { "text": "Rituals", "color": "#e9e1d2", "textColor": "#3a332c" },
+    "310025500:1": { "text": "Coop City", "color": "#e8590c", "textColor": "#ffffff" },
+    "404569239:2": { "text": "Rösslitor Bücher", "color": "#26323d", "textColor": "#f1e6cf" },
+    "729386769:3": { "text": "Falken Drogerie", "color": "#20503a", "textColor": "#f6ecd2" }
+  },
+  "trades": [
+    { "name": "Apotheke", "color": "#1f7a45" },
+    { "name": "Mode", "color": "#54402f" },
+    { "name": "Sport", "color": "#c99a2b" },
+    { "name": "Papeterie", "color": "#31506b" },
+    { "name": "Optik", "color": "#2b3b46" },
+    { "name": "Blumen", "color": "#4b6b3a" },
+    { "name": "Uhren", "color": "#33302c" },
+    { "name": "Café", "color": "#6b3d2a" },
+    { "name": "Schuhe", "color": "#73323a" },
+    { "name": "Textil", "color": "#8a6a4a" },
+    { "name": "Bücher", "color": "#2f4858" },
+    { "name": "Spielwaren", "color": "#a33b2b" },
+    { "name": "Käse", "color": "#8b6b1f" },
+    { "name": "Coiffeur", "color": "#3f3a4f" },
+    { "name": "Haushalt", "color": "#4a5a5a" },
+    { "name": "Stickerei", "color": "#7c5a6b" }
+  ]
+}

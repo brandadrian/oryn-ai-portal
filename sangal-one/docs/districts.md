@@ -1,14 +1,17 @@
 # Districts around the old town
 
-How the city from St. Fiden to Winkeln is stored, loaded and drawn, and how to add to it. The old town itself is built by `measured.js` and its neighbours and is not touched by this.
+How the city from St. Fiden to Winkeln is stored, loaded and drawn, and how to add to it. The old town itself is built by the `old-town-*` and `furniture/` files in `src/world/city/` and is not touched by this.
 
 ## Files
 
 | File | Content |
 |---|---|
 | `tools/fetch_city.sh`, `tools/build_city.py` | Download the raw data and write the tiles. The tiles are in Git (42 MB). Run both scripts only to rebuild them (a few minutes, limit the memory to 5 GB with `systemd-run --user --scope -p MemoryMax=5G`) |
-| `src/legacy/city/districts.js` | Loading and forgetting tiles, height, obstacles, street names |
-| `src/legacy/city/district-build.js` | Drawing a tile: ground, houses, trees, horizon |
+| `src/domain/city/` | Rules without drawing: tiles and their loading, heights, obstacles, street names, water, shape of the bridges |
+| `src/world/city/district/` | Drawing a tile: ground, houses, trees, horizon |
+| `src/world/city/bridges/`, `src/world/city/water/` | Drawing bridges and water |
+| `src/app/` | State of the game, loop and quality levels |
+| `districts.js`, `district-build.js`, `decks.js`, `water.js` in `src/legacy/city/` | Thin files that keep the former names for the scripts that are not converted yet |
 | `src/legacy/ui/citymap.js` | Large map with zoom, jumping into a district |
 | `src/legacy/city/places/*.js` | One file per hand-built place |
 
@@ -63,18 +66,20 @@ New files must be listed in `boot.js` after `district-build.js`. Use own names o
 
 ## Bridges and underpasses
 
-`tools/build_decks.py` joins the ways flagged as bridge, gives them heights and writes `src/legacy/city/deck-data.js` (run it after `build_city.py`). `src/legacy/city/decks.js` draws them and decides which height applies.
+`tools/build_decks.py` joins the ways flagged as bridge, gives them heights and writes `src/content/2027/bridges.json` (run it after `build_city.py`). `src/domain/city/bridge.ts` works out the shape, `src/world/city/bridges/` draws it.
 
 `ground(x, z)` stays the height of the terrain. `levelY` is the height of the feet or wheels, `levelOn` the bridge or underpass under them (null on the ground). `feet()` gives the height of the player. `levelPick(x, z, from)` gives the height of the surface reached from the height `from`, `deckTop(x, z)` the topmost one. Vehicles carry their height in `ve.y`; set it to `deckTop(x, z)` when placing one on a bridge, otherwise the ground applies.
 
-One deck in `DECK_DATA`: `[kind, half width, thickness, flags, style, name, points, railings, piers, extent]`, decimetres, heights of the points in centimetres. Flags: 1 covered, 2 no centre line, 4 beside a main deck. Railings per piece: 1 left, 2 right. Piers `[x, z, ground, deck, angle]`. Extent: left and right edge of all decks the piers carry. Styles: `arch`, `stone`, `viaduct`, `truss`.
+The schema `src/content/schemas/bridges.ts` explains the fields of a bridge, lengths are in metres. Styles: `arch`, `stone`, `viaduct`, `truss`, left out for plain concrete.
 
-Another underpass: `underpass({name, tile, floor, high, rooms, ways, cuts, shops, line})`, see the comments and the two at the station.
+Underpasses: `src/content/2027/underpasses.json` holds rooms, ways, openings, beams, furniture, shops and guide lines, the schema beside it explains the fields. `src/domain/underpass/` turns this into surfaces and obstacles and finds the gaps in the walls, `src/world/places/underpass/` draws it. Another underpass is one more entry in the JSON file. The rules for heights are in `src/domain/levels/level-map.ts`, `decks.js` keeps the former names for the scripts that are not converted yet.
+
+Pictures below the ground: a view in `tests/browser/views.json` gets there with `walk`, the corners of the way down.
 
 ## Quality levels and speed
 
-`core/quality/levels.js` is the only place that defines the levels good, medium and low (`LEVELS`): resolution, shadows, distances of fine parts, tiles and trees, number of people and cars. All other files read the chosen level from `DETAIL` and do not ask whether the device is a phone. A PC starts with good, a phone with low. The info window holds the switch, the choice is kept in the browser. `?qualitaet=gut`, `mittel` or `niedrig` in the address sets a level for a test.
+`src/app/quality/levels.ts` is the only place that defines the levels good, medium and low (`LEVELS`): resolution, shadows, distances of fine parts, tiles and trees, number of people and cars. All other files read the chosen level from `DETAIL` and do not ask whether the device is a phone. A PC starts with good, a phone with low. The info window holds the switch, the choice is kept in the browser. `?qualitaet=gut`, `mittel` or `niedrig` in the address sets a level for a test.
 
-At good and medium nothing changes by itself. At low, `core/quality/quality.js` measures the time per picture. If the device cannot keep up, it lowers the resolution and the distance of fine parts step by step (`QUALITY`), and returns to the nicer picture if that does not help.
+At good and medium nothing changes by itself. At low, `src/app/quality/pixel-control.ts` measures the time per picture. If the device cannot keep up, it lowers the resolution and the distance of fine parts step by step (`LOW_STEPS`), and returns to the nicer picture if that does not help.
 
 The scene does not recompute positions by itself (`S.matrixAutoUpdate = false`). Parts built with `put` and `box` are fixed: after moving such an instanced mesh, call `updateMatrix()` and set `matrixWorldNeedsUpdate = true`. Figures are only computed while visible (`batchCrowd`).

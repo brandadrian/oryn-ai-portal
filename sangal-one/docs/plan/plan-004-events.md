@@ -29,6 +29,10 @@ flowchart LR
 
 Files are below `src/js/events/`.
 
+## Sample first
+
+One stall and a few figures of the first event, before the event and the others are built. Adrian confirms the look in the preview ([rule](README.md#sample-first)).
+
 ## Stages
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
@@ -50,7 +54,7 @@ Files are below `src/js/events/`.
 | FR-60 | Choose each event in both menus, reload, check that only one is active | Not tested yet |
 | FR-61 | Start and end each event, compare number of objects, memory and frame rate with a normal day | Not tested yet |
 | FR-62 | Walk through the crowd, drive a bus towards it | Not tested yet |
-| FR-63 | Walk with the fans from the station to the stadium | Not tested yet |
+| FR-63 | Walk with the fans from Bahnhof Winkeln to the stadium | Not tested yet |
 | FR-64 | Walk over the grounds, watch a piglet race | Not tested yet |
 | FR-65 | Watch the whole parade pass | Not tested yet |
 | FR-66 | Visit each circle | Not tested yet |

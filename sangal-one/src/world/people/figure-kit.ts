@@ -1,4 +1,4 @@
-import type { BufferGeometry, Group, Material, Mesh, Object3D } from 'three';
+import type { BufferGeometry, Group, Material, Mesh, Object3D, Vector3 } from 'three';
 
 type Numbers3 = readonly [number, number, number];
 
@@ -37,6 +37,7 @@ export interface BodyLook {
   wide?: number;
   face: [BufferGeometry, Material];
   torso?: (torso: PartList) => void;
+  arm?: (upper: PartList) => void;
   fore?: (forearm: PartList) => void;
   head: (head: PartList) => void;
 }
@@ -51,6 +52,10 @@ export interface Figure {
   head: Group;
   arms: { arm: Group; elbow: Group; s: number }[];
   legs: { hip: Group; knee: Group; s: number }[];
+  /** The pose it is bending towards */
+  pose: [number[], number[], number[]];
+  /** A stand-in that bubbles and sounds can follow */
+  stand: { group: { position: Vector3; readonly visible: boolean } };
 }
 
 /** The building kit for people. It still lives in the former scripts and is handed in by the app. */
@@ -70,6 +75,7 @@ export interface FigurePose {
   direction: number;
   speed: number;
   isTalking: boolean;
+  isAngry: boolean;
 }
 
 /** A figure that can be sent through the city. */

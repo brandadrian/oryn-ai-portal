@@ -1017,57 +1017,62 @@ export function setup() {
     roughness: 0.38,
     metalness: 0.08,
   });
-  paintwork.map = tex(1024, 1024, (g, f) => {
-    f(0, 0, 1024, 1024, '#fff');
-    g.textBaseline = 'middle';
-    g.textAlign = 'center';
-    for (let i = 0; i < PLATES; i++) {
-      let x = (i % 2) * 512,
-        y = (i >> 1) * 64,
-        k = i % 5 == 2 ? 'TG' : i % 5 == 4 ? 'AR' : 'SG',
-        n = String(k == 'AR' ? 61e3 + i * 313 : 712345 + i * 8317).replace(/(...)$/, ' $1'),
-        shield = (x, draw) => {
-          g.save();
-          g.beginPath();
-          g.moveTo(x, y + 12);
-          g.lineTo(x + 32, y + 12);
-          g.lineTo(x + 32, y + 34);
-          g.quadraticCurveTo(x + 30, y + 46, x + 16, y + 52);
-          g.quadraticCurveTo(x + 2, y + 46, x, y + 34);
-          g.closePath();
-          g.clip();
-          draw(x);
-          g.restore();
-          g.stroke();
-        };
-      g.lineWidth = 2.5;
-      g.strokeStyle = '#26282a';
-      g.strokeRect(x + 3, y + 2, 284, 60);
-      g.strokeRect(x + 295, y + 2, 210, 60);
-      g.lineWidth = 1;
-      shield(x + 9, (x) => {
-        f(x, y, 40, 64, '#d8161f');
-        f(x + 13, y + 17, 7, 24, '#fff');
-        f(x + 5, y + 25, 23, 7, '#fff');
-      });
-      shield(x + 249, (x) => {
-        f(x, y, 40, 64, k == 'AR' ? '#fff' : '#0f8a43');
-        if (k == 'SG') f(x + 12, y + 16, 9, 30, '#fff');
-        else if (k == 'TG') {
-          g.fillStyle = '#fff';
-          g.beginPath();
-          g.moveTo(x, y + 10);
-          g.lineTo(x + 34, y + 10);
-          g.lineTo(x, y + 48);
-          g.fill();
-        } else f(x + 9, y + 20, 15, 20, '#111');
-      });
-      g.fillStyle = '#101214';
-      g.font = 'bold 42px Arial';
-      g.fillText(k + ' ' + n, x + 146, y + 34, 190);
-      g.fillText(k + ' ' + n, x + 400, y + 34, 194);
-    }
-  });
+  paintwork.map = tex(
+    1024,
+    1024,
+    (g, f) => {
+      f(0, 0, 1024, 1024, '#fff');
+      g.textBaseline = 'middle';
+      g.textAlign = 'center';
+      for (let i = 0; i < PLATES; i++) {
+        let x = (i % 2) * 512,
+          y = (i >> 1) * 64,
+          k = i % 5 == 2 ? 'TG' : i % 5 == 4 ? 'AR' : 'SG',
+          n = String(k == 'AR' ? 61e3 + i * 313 : 712345 + i * 8317).replace(/(...)$/, ' $1'),
+          shield = (x, draw) => {
+            g.save();
+            g.beginPath();
+            g.moveTo(x, y + 12);
+            g.lineTo(x + 32, y + 12);
+            g.lineTo(x + 32, y + 34);
+            g.quadraticCurveTo(x + 30, y + 46, x + 16, y + 52);
+            g.quadraticCurveTo(x + 2, y + 46, x, y + 34);
+            g.closePath();
+            g.clip();
+            draw(x);
+            g.restore();
+            g.stroke();
+          };
+        g.lineWidth = 2.5;
+        g.strokeStyle = '#26282a';
+        g.strokeRect(x + 3, y + 2, 284, 60);
+        g.strokeRect(x + 295, y + 2, 210, 60);
+        g.lineWidth = 1;
+        shield(x + 9, (x) => {
+          f(x, y, 40, 64, '#d8161f');
+          f(x + 13, y + 17, 7, 24, '#fff');
+          f(x + 5, y + 25, 23, 7, '#fff');
+        });
+        shield(x + 249, (x) => {
+          f(x, y, 40, 64, k == 'AR' ? '#fff' : '#0f8a43');
+          if (k == 'SG') f(x + 12, y + 16, 9, 30, '#fff');
+          else if (k == 'TG') {
+            g.fillStyle = '#fff';
+            g.beginPath();
+            g.moveTo(x, y + 10);
+            g.lineTo(x + 34, y + 10);
+            g.lineTo(x, y + 48);
+            g.fill();
+          } else f(x + 9, y + 20, 15, 20, '#111');
+        });
+        g.fillStyle = '#101214';
+        g.font = 'bold 42px Arial';
+        g.fillText(k + ' ' + n, x + 146, y + 34, 190);
+        g.fillText(k + ' ' + n, x + 400, y + 34, 194);
+      }
+    },
+    true,
+  );
   WHEEL = new T.CylinderGeometry(0.5, 0.5, 1, 22);
   BUS_LOOKS = {
     hess: {

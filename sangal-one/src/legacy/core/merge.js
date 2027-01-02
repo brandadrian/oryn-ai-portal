@@ -1,19 +1,24 @@
 // SANGAL ONE · Die fertige Altstadt in wenige Netze zusammenfassen: gleiche Wandbilder mit Farbe je Ecke, Schilder auf gemeinsamen Bildtafeln
 import * as T from 'three';
+import { releaseCanvasAfterUpload } from '../../world/rendering/canvas-memory';
+import { releaseSigns } from '../city/facades.js';
+import { DETAIL } from './quality/levels.js';
 import { S, floor, mesh, sky } from './renderer.js';
 
 export function setup() {
   {
     const CELL = 110,
-      SIZE = 4096,
+      SIZE = DETAIL.big ? 4096 : 2048,
       lots = new Map(),
       sheets = [],
       gone = [];
     // Platz auf einer Bildtafel, Schilder gleicher Höhe nebeneinander
     let sheet = null;
     function slot(img) {
-      let w = img.width + 4,
-        h = img.height + 4,
+      let wide = Math.round(img.width * DETAIL.signs),
+        high = Math.round(img.height * DETAIL.signs),
+        w = wide + 4,
+        h = high + 4,
         row = sheet?.rows.find((r) => r.h === h && r.x + w <= SIZE);
       if (!row) {
         if (!sheet || sheet.y + h > SIZE) {
@@ -21,7 +26,7 @@ export function setup() {
           c.width = c.height = SIZE;
           sheet = { c, g: c.getContext('2d'), y: 0, rows: [] };
           sheets.push(sheet);
-          let t = (sheet.t = new T.CanvasTexture(c));
+          let t = (sheet.t = releaseCanvasAfterUpload(new T.CanvasTexture(c)));
           t.colorSpace = T.SRGBColorSpace;
           t.anisotropy = 4;
           sheet.m = new T.MeshStandardMaterial({ map: t, vertexColors: true, side: T.DoubleSide });
@@ -34,14 +39,14 @@ export function setup() {
         y = row.y + 2;
       row.x += w;
       // Rand verdoppeln, damit beim Verkleinern nichts vom Nachbarn hineinläuft
-      sheet.g.drawImage(img, x - 2, y - 2, img.width + 4, img.height + 4);
-      sheet.g.drawImage(img, x, y);
+      sheet.g.drawImage(img, x - 2, y - 2, wide + 4, high + 4);
+      sheet.g.drawImage(img, x, y, wide, high);
       return {
         m: sheet.m,
         x: x / SIZE,
-        y: 1 - (y + img.height) / SIZE,
-        w: img.width / SIZE,
-        h: img.height / SIZE,
+        y: 1 - (y + high) / SIZE,
+        w: wide / SIZE,
+        h: high / SIZE,
       };
     }
     const slots = new Map(),
@@ -125,6 +130,10 @@ export function setup() {
       S.remove(o);
       o.geometry.dispose();
     }
+    // Die einzelnen Schilder sind jetzt auf den Tafeln. Ihre Leinwände brauchten auf dem Handy über 100 MB
+    const inUse = new Set();
+    S.traverse((o) => [o.material].flat().forEach((m) => m?.map && inUse.add(m.map)));
+    releaseSigns((t) => inUse.has(t));
     for (let l of lots.values()) {
       let g = new T.BufferGeometry();
       for (let [n, a, k] of [

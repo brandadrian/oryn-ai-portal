@@ -241,7 +241,7 @@ export function setup() {
       if ([2, 4].includes(ve.plate % 5)) ve.plate++;
       ve.number = String({ doppel: 131, gelenk: 104, bus: 218, post: 0 }[t.kind] + n || '');
       ve.sign = new T.MeshBasicMaterial({
-        map: tex(1024, 512, () => {}),
+        map: tex(1024, 512, () => {}, true),
         transparent: true,
         depthWrite: false,
       });

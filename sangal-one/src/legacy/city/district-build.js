@@ -1,4 +1,6 @@
 // SANGAL ONE · Quartiere zeichnen: Boden mit gemalten Strassen, Häuser fern mit Fenstertextur und nah mit dem Fassaden-Baukasten, Bäume, Horizont
+import { loadPicture } from '../../world/rendering/picture-loader';
+import { releaseCanvasAfterUpload } from '../../world/rendering/canvas-memory';
 import * as T from 'three';
 import { game } from '../core/state.js';
 import { VIEW, districts, tileHeight } from './districts.js';
@@ -143,7 +145,7 @@ export function paintGround(t, size) {
   let m = new T.CanvasTexture(c);
   m.colorSpace = T.SRGBColorSpace;
   m.anisotropy = 8;
-  return m;
+  return releaseCanvasAfterUpload(m);
 }
 export function withGrit(m) {
   m.onBeforeCompile = (s) => {
@@ -682,8 +684,7 @@ export function setup() {
     g.setAttribute('uv', new T.BufferAttribute(u, 2));
     g.setIndex(ix);
     g.computeVertexNormals();
-    let map = loader.load('data/2027/tiles/map_all.webp');
-    map.colorSpace = T.SRGBColorSpace;
+    let map = loadPicture('data/2027/tiles/map_all.webp', { maxWidth: DETAIL.picture });
     let m = new T.MeshLambertMaterial({ map, color: 0xffffff });
     m.onBeforeCompile = (s) => {
       s.uniforms.horizonFrom = horizonFrom;

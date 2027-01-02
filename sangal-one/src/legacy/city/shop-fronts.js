@@ -1,5 +1,6 @@
 // SANGAL ONE · Shop fronts: goods in the windows, lettering, awnings and hanging signs.
 // Shared by the streets that describe their ground floors in data/content/
+import { releaseCanvasAfterUpload } from '../../world/rendering/canvas-memory';
 import * as T from 'three';
 import { placed } from './facades.js';
 import { quad, tex, tri } from '../core/renderer.js';
@@ -591,7 +592,7 @@ export function setup() {
       canvas.width = widthPx;
       canvas.height = heightPx;
       const g = canvas.getContext('2d');
-      const texture = new T.CanvasTexture(canvas);
+      const texture = releaseCanvasAfterUpload(new T.CanvasTexture(canvas));
       texture.colorSpace = T.SRGBColorSpace;
       texture.anisotropy = 4;
       const material = placed(texture);

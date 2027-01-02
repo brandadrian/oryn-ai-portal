@@ -1,5 +1,6 @@
 // SANGAL ONE · Qualität gut, mittel, niedrig: die Wahl gilt ab dem Laden. Am Desktop startet das Spiel mit gut, auf dem Handy mit niedrig
 // near, hood, far, part, small: Sichtweite der feinen Fassadenteile in Metern · view: Kacheln, feine Häuser und Bäume · gap: Abstand zwischen zwei Schattenbildern in Millisekunden
+import { session } from '../../../app/browser-session';
 import { game } from '../state.js';
 
 export let LEVELS, LEVEL, DETAIL, savedSpot;
@@ -38,6 +39,8 @@ export function setup() {
       walls: 150,
       ground: 1536,
       mirror: 45,
+      picture: 8192,
+      signs: 1,
       big: true,
       crowd: 28,
       lights: [160, 210],
@@ -61,6 +64,8 @@ export function setup() {
       walls: 120,
       ground: 1024,
       mirror: 25,
+      picture: 8192,
+      signs: 1,
       big: true,
       crowd: 20,
       lights: [130, 175],
@@ -84,6 +89,8 @@ export function setup() {
       walls: 90,
       ground: 1024,
       mirror: 14,
+      picture: 2200,
+      signs: 0.6,
       big: false,
       crowd: 14,
       lights: [110, 150],
@@ -110,4 +117,7 @@ export function setup() {
     sessionStorage.removeItem('ort');
     if (s) savedSpot = [0, ...s.split(',').map(Number)];
   } catch {}
+  // Hat der Browser die Seite mitten im Spiel verworfen, geht es am gleichen Ort weiter
+  let lost = session.takeInterrupted();
+  if (lost) savedSpot ||= [0, lost.x, lost.z, lost.angle];
 }

@@ -1,4 +1,5 @@
 // SANGAL ONE · Marktplatz, Bohl, Waaghaus und Karlstor von Hand in der vermessenen Stadt
+import { releaseCanvasAfterUpload } from '../../../world/rendering/canvas-memory';
 import * as T from 'three';
 import { game } from '../../core/state.js';
 import {
@@ -1045,7 +1046,7 @@ export function setup() {
         c = document.createElement('canvas');
       c.width = c.height = N;
       let g = c.getContext('2d'),
-        t = new T.CanvasTexture(c),
+        t = releaseCanvasAfterUpload(new T.CanvasTexture(c)),
         m = placed(t),
         x = 0,
         y = 0,

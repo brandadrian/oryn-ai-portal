@@ -1,4 +1,6 @@
 // SANGAL ONE · Szene, Kamera, Licht, Hilfsfunktionen und Grundmaterialien
+import { loadPicture } from '../../world/rendering/picture-loader';
+import { releaseCanvasAfterUpload } from '../../world/rendering/canvas-memory';
 import * as T from 'three';
 import { game } from './state.js';
 import { DETAIL } from './quality/levels.js';
@@ -29,7 +31,8 @@ export let S,
 export const PI = Math.PI;
 export const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 export const pick = (a) => a[Math.floor(rand() * a.length)];
-export function tex(w, h, fn) {
+// keepCanvas: for pictures that are painted again later
+export function tex(w, h, fn, keepCanvas = false) {
   let c = document.createElement('canvas');
   c.width = w;
   c.height = h;
@@ -47,7 +50,7 @@ export function tex(w, h, fn) {
   t.wrapS = t.wrapT = T.RepeatWrapping;
   t.colorSpace = T.SRGBColorSpace;
   t.anisotropy = 4;
-  return t;
+  return keepCanvas ? t : releaseCanvasAfterUpload(t);
 }
 export function grain(g, k) {
   let m = g.getImageData(0, 0, g.canvas.width, g.canvas.height),
@@ -69,8 +72,10 @@ export function mesh(geo, m, x = 0, y = 0, z = 0, parent = S) {
   return o;
 }
 export function picture(n) {
-  let t = loader.load(images[n], () => (R.shadowMap.needsUpdate = true));
-  t.colorSpace = T.SRGBColorSpace;
+  let t = loadPicture(images[n], {
+    maxWidth: DETAIL.picture,
+    onLoad: () => (R.shadowMap.needsUpdate = true),
+  });
   t.wrapS = t.wrapT = T.RepeatWrapping;
   t.anisotropy = DETAIL.sharp;
   return t;

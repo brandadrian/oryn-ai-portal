@@ -720,7 +720,7 @@ export function setup() {
     // Ein Zug aus sechs Teilen; die hintere Hälfte ist die gedrehte vordere. Jedes Teil gilt dem Verkehr und den Passanten als Fahrzeug (fleet)
     function newModel() {
       let sign = new T.MeshBasicMaterial({
-          map: tex(1024, 512, () => {}),
+          map: tex(1024, 512, () => {}, true),
           transparent: true,
           depthWrite: false,
         }),

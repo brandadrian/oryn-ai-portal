@@ -1,4 +1,5 @@
 // SANGAL ONE · Oberer Graben: Seeger, südbar, News im Tagblatt-Haus, Union, Häuserzeilen, Pärkli, Strasse und Möblierung
+import { releaseCanvasAfterUpload } from '../../../world/rendering/canvas-memory';
 import * as T from 'three';
 import { game } from '../../core/state.js';
 import {
@@ -45,7 +46,7 @@ export function setup() {
     sheet.width = 2048;
     sheet.height = 1024;
     const pen = sheet.getContext('2d'),
-      letters = placed(new T.CanvasTexture(sheet));
+      letters = placed(releaseCanvasAfterUpload(new T.CanvasTexture(sheet)));
     letters.map.colorSpace = T.SRGBColorSpace;
     letters.map.anisotropy = 8;
     letters.alphaTest = 0.42;

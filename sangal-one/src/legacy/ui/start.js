@@ -3,7 +3,9 @@ import { game } from '../core/state.js';
 import { hotspot } from './hotspots.js';
 import { CHARACTERS, character, chooseCharacter } from '../people/characters.js';
 import { jumpTo } from './travel.js';
-import { C, atan2, cos, sin, sky } from '../core/renderer.js';
+import { keepSession } from '../../app/browser-session';
+import { travelTarget } from './citymap.js';
+import { C, R, atan2, cos, sin, sky } from '../core/renderer.js';
 import { toggleRide } from '../traffic/vehicles.js';
 import { feet } from '../city/decks.js';
 import { leafClear } from '../city/trees.js';
@@ -105,5 +107,9 @@ export function setup() {
     };
     // Mit Ort in der Adresse oder nach dem Umschalten der Qualität geht es direkt weiter
     if (!savedSpot && !/^#-?\d/.test(location.hash)) showStart();
+    keepSession(
+      () => (starting ? null : { x: game.x, z: game.z, ...travelTarget, angle: game.a }),
+      R.domElement,
+    );
   }
 }

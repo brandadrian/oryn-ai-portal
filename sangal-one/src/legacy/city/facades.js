@@ -1,4 +1,5 @@
 // SANGAL ONE · Fassaden-Baukasten: gebaute Häuser aus Putz, Fenstern, Läden, Erkern, Balkonen und Ladenfronten (keine Fotos)
+import { releaseCanvas } from '../../world/rendering/canvas-memory';
 import * as T from 'three';
 import { game } from '../core/state.js';
 import { C, PI, S, atan2, cos, grain, hypot, mat, quad, rand, sin, tex } from '../core/renderer.js';
@@ -240,6 +241,15 @@ export function signMat(text, bg, fg = '#fff4dc') {
       g.fillText(text, 256, 46, 490);
     }),
   ));
+}
+// Leinwände der Schilder freigeben, die keine eigene Fläche mehr haben, weil sie auf eine Tafel kopiert sind. Beim nächsten Gebrauch entstehen sie neu
+export function releaseSigns(isInUse) {
+  for (let k of Object.keys(signMat)) {
+    let t = signMat[k].map;
+    if (isInUse(t)) continue;
+    delete signMat[k];
+    releaseCanvas(t.image);
+  }
 }
 // Zufall je Haus, damit es bei jedem Laden gleich aussieht
 export function dice(n) {
@@ -826,8 +836,7 @@ export function shopWindow(l, gh, st, sign, add, pt, wallQuad, side) {
   add('part', 0, gh - 0.55, 0.14, l - 0.1, 0.62, 0.22, new T.Color(bg).getHex());
   add('part', 0, gh - 0.2, 0.2, l + 0.06, 0.12, 0.4, pier);
   let W = Math.min(l * 0.8, sign ? 5.2 : 3.2),
-    y = gh - 0.55,
-    m = signMat(sign ? sign[0] : trade[0], bg, sign?.[2]);
+    y = gh - 0.55;
   if (own)
     (side.main || l > 5) &&
       (side.main || st.own ? own : own.slice(0, 1)).forEach((t, i) => {
@@ -846,7 +855,7 @@ export function shopWindow(l, gh, st, sign, add, pt, wallQuad, side) {
       });
   else
     quad(
-      m,
+      signMat(sign ? sign[0] : trade[0], bg, sign?.[2]),
       pt(-W / 2, y - 0.28, 0.256),
       pt(W / 2, y - 0.28, 0.256),
       pt(W / 2, y + 0.28, 0.256),

@@ -1,7 +1,9 @@
 // SANGAL ONE · Karte der ganzen Stadt: verschieben, zoomen, hinspringen; und der Sprung in ein noch nicht geladenes Quartier
 import { game } from '../core/state.js';
 import { SMALL_SCREEN, VIEW, districtStep, districts, loadAround, tilesAround } from '../city/districts.js';
+import { session } from '../../app/browser-session';
 import { HOTSPOTS } from './hotspots.js';
+import { starting } from './start.js';
 import { onGround } from '../city/decks.js';
 import { hit } from '../people/player.js';
 import { collisions } from '../city/trees.js';
@@ -11,8 +13,12 @@ import { jumpTo, land } from './travel.js';
 import { savedSpot } from '../core/quality/levels.js';
 
 export let travelTurn;
+// Ziel eines laufenden Sprungs, sonst null
+export let travelTarget = null;
 export const mapView = { x: 0, z: 0, k: 1.1 };
 export const mapPics = {};
+// Aus der Nähe sind höchstens zwölf Blätter zugleich zu sehen
+export const MAP_SHEETS = 16;
 export const MAP_MIN = 0.075;
 export const MAP_MAX = 2.4;
 export function mapPic(n) {
@@ -21,6 +27,9 @@ export function mapPic(n) {
     i.src = 'data/2027/tiles/' + n + '.webp';
     i.onload = () => (game.lastUI = -999);
     mapPics[n] = i;
+    // Nur die zuletzt gebrauchten Blätter behalten, jedes braucht 4 MB
+    let sheets = Object.keys(mapPics).filter((name) => name != 'map_all');
+    if (sheets.length > MAP_SHEETS) delete mapPics[sheets[0]];
   }
   return mapPics[n];
 }
@@ -191,6 +200,8 @@ export async function travelFar(X, Z, then) {
     [a0, b0, c0, d0] = districts.area;
   X = Math.max(a0 + 240, Math.min(b0 - 240, X));
   Z = Math.max(c0 + 240, Math.min(d0 - 240, Z));
+  travelTarget = { x: X, z: Z };
+  if (!starting) session.remember({ ...travelTarget, angle: game.a });
   document.getElementById('big').hidden = true;
   say('Lade das Quartier …');
   let p = null;
@@ -200,6 +211,7 @@ export async function travelFar(X, Z, then) {
     if (turn != travelTurn) return;
     p = nearestOutside(X, Z);
   }
+  travelTarget = null;
   if (!p) {
     say('Hier geht es gerade nicht. Bitte nochmals versuchen.');
     return;

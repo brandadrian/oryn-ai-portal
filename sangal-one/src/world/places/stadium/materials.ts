@@ -33,6 +33,9 @@ export interface StadiumMaterials {
   roofLetters: Material;
   roofShade: Material;
   pylon: Material;
+  solar: Material;
+  hallNameBlue: Material;
+  hallNameYellow: Material;
 }
 
 type Surfaces = Pick<
@@ -41,7 +44,7 @@ type Surfaces = Pick<
 >;
 type FlatPictures = Pick<
   StadiumMaterials,
-  'gateSign' | 'shop' | 'roofLetters' | 'roofShade' | 'pylon' | 'lamp'
+  'gateSign' | 'shop' | 'roofLetters' | 'roofShade' | 'pylon' | 'lamp' | 'hallNameBlue' | 'hallNameYellow'
 >;
 
 const flat = (map: Texture): MeshBasicMaterial => new MeshBasicMaterial({ map, side: DoubleSide });
@@ -63,13 +66,18 @@ function createSurfaces(random: Random, plaster: Texture | null, content: Stadiu
 
 function createFlatPictures(content: StadiumContent): FlatPictures {
   const lamp = new MeshBasicMaterial({ color: 0xfffbe8, side: DoubleSide });
-  const { gate, shop, roof } = content.signs;
+  const { gate, shop, roof, hall } = content.signs;
+  const small = { width: 512, font: 'bold 130px Arial' };
   return {
     lamp,
     gateSign: flat(field.paintSign(gate, '#0b7a3e', '#f4f4ef')),
-    shop: flat(field.paintSign(shop, '#1f4fa0', '#ffffff')),
+    shop: cutOut(
+      field.paintFreeLetters(shop, '#1f4fa0', { width: 1024, font: 'italic bold 112px Arial', baseline: 96 }),
+    ),
+    hallNameBlue: cutOut(field.paintFreeLetters(hall, '#1a56a8', small)),
+    hallNameYellow: cutOut(field.paintFreeLetters(hall, '#f2c230', small)),
     roofLetters: cutOut(field.paintFreeLetters(roof, '#f4f4ef')),
-    roofShade: cutOut(field.paintFreeLetters(roof, '#3a4246')),
+    roofShade: cutOut(field.paintFreeLetters(roof, '#6a7276')),
     pylon: flat(field.paintPylon(content)),
   };
 }
@@ -82,6 +90,7 @@ export function createStadiumMaterials(
 ): StadiumMaterials {
   const seats = createPlaceSurface(stand.paintSeats(random), { roughness: 0.75 });
   const surfaces = createSurfaces(random, plaster(), content);
+  const solar = createPlaceSurface(stand.paintSolar(), { roughness: 0.3, metalness: 0.2 });
   const pitch = new MeshStandardMaterial({
     roughness: 0.95,
     side: DoubleSide,
@@ -101,5 +110,5 @@ export function createStadiumMaterials(
   const ends = createPlaceSurface(stand.paintSeatLetters(random, content.seatLetters.ends), {
     roughness: 0.75,
   });
-  return { ...surfaces, ...flatPictures, seats, south, ends, pitch, net, screen };
+  return { ...surfaces, ...flatPictures, seats, south, ends, pitch, net, screen, solar };
 }

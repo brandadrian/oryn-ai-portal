@@ -99,7 +99,7 @@ function removeOld(tile: StadiumTile): void {
   );
 }
 
-function addOutline(tile: StadiumTile, radius2: number[]): void {
+export function addOutline(tile: StadiumTile, radius2: number[]): void {
   const xs = radius2.filter((_, i) => !(i & 1));
   const zs = radius2.filter((_, i) => i & 1);
   tile.solids.push([Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs), radius2]);
@@ -124,7 +124,7 @@ function addStandSolids(tile: StadiumTile, plan: Plan, isMain: (i: number) => bo
       ...toWorld(...innerAt(i)),
     ]);
   }
-  addOutline(tile, [...toWorld(-140, -61), ...toWorld(-86, -61), ...toWorld(-86, 14), ...toWorld(-140, 14)]);
+  addOutline(tile, [...toWorld(-140, -61), ...toWorld(-99, -61), ...toWorld(-99, 14), ...toWorld(-140, 14)]);
 }
 
 function clearGreen(tile: StadiumTile): void {

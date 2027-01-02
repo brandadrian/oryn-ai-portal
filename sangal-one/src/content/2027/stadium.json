@@ -12,8 +12,8 @@
     ["BODENSEE", "#ffffff", "#1d3f73"]
   ],
   "pylonShops": [
-    ["MÖBEL", "#1f4fa0", "#f0c32c"],
-    ["MARKT", "#e0701f", "#ffffff"],
+    ["IKEA", "#1f4fa0", "#f0c32c"],
+    ["coop", "#ffffff", "#e0701f"],
     ["SPORT", "#ffffff", "#b3202c"],
     ["MODE", "#22282b", "#ffffff"],
     ["BUECH", "#ffffff", "#22282b"],
@@ -24,6 +24,6 @@
     ["BANK", "#ffffff", "#22282b"]
   ],
   "pylonTitle": ["Shopping", "Arena"],
-  "signs": { "gate": "ST. GALLEN", "shop": "SHOPPING ARENA", "roof": "ST. GALLEN" },
+  "signs": { "gate": "ST. GALLEN", "shop": "Shopping Arena", "roof": "BERIT SITTERSTADION", "hall": "IKEA" },
   "screen": { "club": "SANGAL ONE", "city": "ST. GALLEN", "score": "2 : 1", "minute": "78'" }
 }

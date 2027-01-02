@@ -14,7 +14,8 @@ export const stadium = z.strictObject({
   /** Fields of the advertising column: text, ground, letters */
   pylonShops: z.array(painted),
   pylonTitle: pair,
-  signs: z.strictObject({ gate: text, shop: text, roof: text }),
+  /** `roof` stands on the edge of the roof, `hall` on the furniture hall */
+  signs: z.strictObject({ gate: text, shop: text, roof: text, hall: text }),
   screen: z.strictObject({ club: text, city: text, score: text, minute: text }),
 });
 

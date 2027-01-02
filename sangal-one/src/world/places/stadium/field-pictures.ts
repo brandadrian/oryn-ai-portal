@@ -115,15 +115,23 @@ export const paintSign = (text: string, bg: string, fg: string, deep2 = 1024): C
     base7.fillText(text, deep2 / 2, 94, deep2 - 40);
   });
 
-/** Single letters on clear ground */
-export const paintFreeLetters = (text: string, fg: string): CanvasTexture =>
-  paintTexture(2048, 128, (base8) => {
+/** Single letters on clear ground, spread over the whole width with the same gap between them */
+export const paintFreeLetters = (
+  text: string,
+  fg: string,
+  { width = 2048, font = 'bold 150px Arial', baseline = 117 } = {},
+): CanvasTexture =>
+  paintTexture(width, 128, (base8) => {
     base8.fillStyle = fg;
-    base8.font = 'bold 128px Arial';
-    base8.textAlign = 'center';
-    const count = text.length;
-    Array.from(text).forEach((third2, i) => {
-      base8.fillText(third2, (2048 * (i + 0.5)) / count, 110);
+    base8.font = font;
+    const letters = Array.from(text);
+    const widths = letters.map((letter) => base8.measureText(letter).width);
+    const free = width - widths.reduce((sum, one) => sum + one, 0);
+    const gap = free / letters.length;
+    let at = gap / 2;
+    letters.forEach((letter, i) => {
+      base8.fillText(letter, at, baseline);
+      at += (widths[i] ?? 0) + gap;
     });
   });
 

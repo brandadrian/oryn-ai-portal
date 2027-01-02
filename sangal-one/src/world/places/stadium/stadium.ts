@@ -7,23 +7,29 @@ import type { PlaceTools } from '../../building-kit/place-tools';
 import { ColoredFaces } from '../place-kit/colored-faces';
 import { Bowl } from './bowl';
 import { drawBenches, drawBoards, drawCornerFlags, drawGoals, drawPitch } from './pitch';
-import { drawAnnexes, drawPylon, drawShopSigns } from './forecourt';
+import { addPylonSolid, drawAnnexes, drawPylon, drawShopSigns } from './forecourt';
 import { changeSolids, flatten, type Grid, type StadiumTile } from './ground';
 import { createStadiumMaterials, type StadiumMaterials } from './materials';
 import { createPlan, type Plan } from './plan';
 import { drawFloods, drawRoofLetters, drawScreens } from './roof-top';
 import { drawSquad, type SquadShapes } from './squad';
 import { drawStands } from './stands';
-import { drawRailings, drawStructure } from './structure';
+import { drawEdgeLamps, drawStructure } from './structure';
+import { addTerraceLevels, addTerraceSolids, drawTerrace } from './terrace';
+import type { LevelMap } from '../../../domain/levels/level-map';
+import { drawFurnitureHall } from './furniture-hall';
 import { drawWestcenter } from './westcenter';
 import type { Random } from '../../../shared/random';
 
 export { HOUSE } from './ground';
 export { WESTCENTER } from './westcenter';
+export { FURNITURE_HALL } from './furniture-hall';
+export { levelTerraceGround, paintTerraceGround, removeWaysAtDeck } from './terrace-ground';
 
 /** Tiles of the districts the stadium stands on; it is built with the first one */
 export const STADIUM_TILES = ['-26,11', '-26,10', '-25,10', '-25,11'];
 const BUILD_TILE = '-26,11';
+const HALL_TILE = '-25,10';
 
 /** What the stadium needs from the running city around it */
 export interface StadiumCity {
@@ -41,6 +47,11 @@ export class Stadium {
     private readonly content: StadiumContent,
   ) {}
 
+  /** Makes the terrace passable, once for the whole game */
+  addLevels(levels: LevelMap): void {
+    addTerraceLevels(levels, this.#plan);
+  }
+
   /** Called for every tile of the stadium */
   draw(tools: PlaceTools, batch: CityBatch, tile: StadiumTile, group: Group): void {
     flatten(tile, this.city.grid());
@@ -48,7 +59,14 @@ export class Stadium {
     const isMain = (i: number): boolean =>
       (plan.outline[i]?.[1] ?? 0) < -62 && (plan.outline[(i + 1) % plan.count]?.[1] ?? 0) < -62;
     changeSolids(tile, plan, isMain);
+    addTerraceSolids(tile, plan);
+    addPylonSolid(tile);
     if (tile.key === BUILD_TILE) this.#build(tools, batch, tile, group);
+    if (tile.key === HALL_TILE) {
+      const faces = new ColoredFaces();
+      drawFurnitureHall(tile, { batch, faces, materials: this.#materialsFor(tools) });
+      faces.addTo(group);
+    }
   }
 
   #materialsFor(tools: PlaceTools): StadiumMaterials {
@@ -65,14 +83,15 @@ export class Stadium {
     const faces = new ColoredFaces();
     const bowl = new Bowl(tools, batch, faces, this.#plan, materials);
     drawStands(bowl);
-    drawStructure(bowl, tile);
+    drawStructure(bowl);
+    drawTerrace(bowl);
     const lamps = new ColoredFaces();
-    drawRailings(bowl, lamps);
+    drawEdgeLamps(bowl, lamps);
     drawFloods(bowl, lamps);
     lamps.addTo(group, false);
     drawRoofLetters(bowl);
     drawShopSigns(bowl);
-    drawPylon(bowl, tile);
+    drawPylon(bowl);
     drawWestcenter(tile, { batch, faces, materials });
     drawAnnexes(bowl);
     faces.addTo(group);

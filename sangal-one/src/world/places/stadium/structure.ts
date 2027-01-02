@@ -1,9 +1,8 @@
 // Supporting frame on every axis, stairs in the stands, railings, lamps under the roof edge
 import type { Position } from '../../../shared/geometry';
 import { ColoredFaces } from '../place-kit/colored-faces';
-import type { StadiumTile } from './ground';
-import { DECK, EDGE, LOGE, MESH, ROOF_I, ROOF_O, SLAB, STEEL, rake, type Bowl } from './bowl';
-import { Y0, isGateEdge } from './plan';
+import { DECK, EDGE, GAP, LOGE, MESH, ROOF_I, ROOF_O, STEEL, rake, type Bowl } from './bowl';
+import { isGateEdge } from './plan';
 
 const isGateAt = (bowl: Bowl, i: number): boolean => {
   const [along, value, base] = bowl.outer(i);
@@ -16,21 +15,26 @@ const rotOf = (bowl: Bowl, i: number): number => {
   return Math.atan2(-(second[2] - first[2]), second[0] - first[0]);
 };
 
-/** Roof beams and posts in the open gap, columns under the terrace */
-function drawFrame(bowl: Bowl, tile: StadiumTile, i: number, isMain: boolean): void {
+const GIRDER = 0x6e7479;
+const FIN = 0x8b9195;
+
+/** Steel girder with a fin up to the roof, and a second strut that leans to the side */
+function drawFrame(bowl: Bowl, i: number, isMain: boolean): void {
   if (isMain) {
     bowl.bar(bowl.pt(i, 0.985, 20.9), bowl.pt(i, 1.02, ROOF_O), [0.3, 0.3], 0x5b6266);
     return;
   }
-  bowl.bar(bowl.pt(i, 0.735, DECK + 0.1), bowl.pt(i, 1.045, MESH + 0.3), [0.6, 1.3], 0x54595d);
-  bowl.bar(bowl.pt(i, 1.03, MESH - 0.3), bowl.pt(i, 1.03, ROOF_O), [0.34, 0.3], 0xa9aeb0);
+  const head = bowl.pt(i, 1.045, MESH + 0.3);
+  bowl.bar(bowl.pt(i, 0.735, DECK + 0.1), head, [0.6, 1.3], GIRDER);
+  const foot = bowl.pt(i, 0.76, DECK + 0.1);
+  const nextFoot = bowl.pt(i + 1, 0.76, DECK + 0.1);
+  const aside = (share: number): number =>
+    (foot[share] ?? 0) + ((nextFoot[share] ?? 0) - (foot[share] ?? 0)) * 0.5;
+  bowl.bar([aside(0), foot[1], aside(2)], bowl.pt(i, 1.03, MESH - 0.9), [0.32, 0.5], GIRDER);
+  bowl.bar(bowl.pt(i, 1.045, MESH - 0.3), bowl.pt(i, 1.045, ROOF_O + 0.4), [0.3, 0.75], FIN);
   bowl.bar(bowl.pt(i, 0.86, 12.6), bowl.pt(i, 0.99, ROOF_O - 0.5), [0.24, 0.28], 0x6a7073);
-  const [x, z] = bowl.world(...bowl.uv(i, 1));
-  const rise = Y0 + SLAB - bowl.tools.groundAt(x, z);
-  if (rise > 1) {
-    bowl.batch.box([x, rise / 2, z], [0.62, rise, 0.62], 0xaeada6, 0, bowl.tools.shapes.cylinder);
-    tile.trunks.push([x, z, 0.32]);
-  }
+  for (const height of [MESH, GAP + 0.9])
+    bowl.bar(bowl.pt(i, 1.03, height), bowl.pt(i + 1, 1.03, height), [0.16, 0.16], FIN);
 }
 
 /** Stairs in the stands, or the mouth of a stairway */
@@ -55,14 +59,14 @@ function drawStairs(bowl: Bowl, i: number): void {
   bowl.bar(bowl.pt(i, 0.3, rake(0.3) + 0.03), bowl.pt(i, top, rake(top) + 0.03), [1, 0.16], 0xb9bbb6);
 }
 
-export function drawStructure(bowl: Bowl, tile: StadiumTile): void {
+export function drawStructure(bowl: Bowl): void {
   const { count } = bowl;
   for (let i = 0; i < count; i++) {
     const isMain = bowl.isMain(i) && bowl.isMain((i + count - 1) % count);
     const isEdge = isGateAt(bowl, i);
     bowl.bar(bowl.pt(i, 1.03, ROOF_O - 0.3), bowl.pt(i, EDGE + 0.01, ROOF_I - 0.3), [0.32, 0.6], STEEL);
     if (isEdge) continue;
-    drawFrame(bowl, tile, i, isMain);
+    drawFrame(bowl, i, isMain);
     drawStairs(bowl, i);
   }
   drawLogeSides(bowl);
@@ -90,8 +94,8 @@ function drawLogeSides(bowl: Bowl): void {
   }
 }
 
-/** Railing of the terrace and the rows of lamps at the edge of the roof */
-export function drawRailings(bowl: Bowl, lamps: ColoredFaces): void {
+/** Rows of lamps at the edge of the roof */
+export function drawEdgeLamps(bowl: Bowl, lamps: ColoredFaces): void {
   for (let i = 0; i < bowl.count; i++) {
     if (bowl.plan.gateAt.has(i)) continue;
     const count2 = Math.max(2, Math.round((bowl.alongInner(i + 1) - bowl.alongInner(i)) / 1.7));
@@ -99,8 +103,6 @@ export function drawRailings(bowl: Bowl, lamps: ColoredFaces): void {
     const second2 = bowl.pt(i + 1, EDGE + 0.035, ROOF_I - 0.32);
     const a2 = bowl.pt(i, EDGE + 0.012, ROOF_I - 0.14);
     const b2 = bowl.pt(i + 1, EDGE + 0.012, ROOF_I - 0.14);
-    if (!bowl.isMain(i))
-      bowl.bar(bowl.pt(i, 1.05, DECK + 1.35), bowl.pt(i + 1, 1.05, DECK + 1.35), [0.07, 0.07], 0xb9bfc1);
     if (i % 3 !== 2)
       for (let j = 0; j < count2; j++) {
         const between = (point: Position, item: Position, floor: number): Position => [

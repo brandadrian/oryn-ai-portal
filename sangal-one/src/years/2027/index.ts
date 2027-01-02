@@ -1,5 +1,6 @@
 import sounds from '../../content/2027/sounds.json';
 import radio from '../../content/2027/radio.json';
+import centre from '../../content/2027/centre.json';
 import football from '../../content/2027/football.json';
 import multergasse from '../../content/2027/multergasse.json';
 import mustard from '../../content/2027/mustard.json';
@@ -17,6 +18,7 @@ export const year: CityYear = {
   dataFolder: 'data/2027/',
   // The build checks every file against its schema, which is stricter than the types of the JSON import
   content: {
+    centre,
     football,
     multergasse,
     mustard,

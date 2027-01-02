@@ -1,3 +1,4 @@
+import { centre } from './centre';
 import { football } from './football';
 import { radio } from './radio';
 import { sounds } from './sounds';
@@ -13,6 +14,7 @@ import { underpasses } from './underpasses';
 import { voices } from './voices';
 
 export const schemas = {
+  centre,
   football,
   multergasse,
   mustard,

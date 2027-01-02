@@ -1,4 +1,5 @@
 import type { Position } from '../../../shared/geometry';
+import { sharedLiveBoard } from '../../transit/live-board';
 import type { StationLook } from './station-look';
 import type { StationSite } from './station-site';
 
@@ -8,10 +9,15 @@ export interface BusRoofLine {
   to: number;
   across: number;
   side?: number;
+  /** Kerbs of the bus stop at this roof, east and south in metres */
+  kerbs: readonly (readonly [x: number, z: number])[];
 }
 
 const HALF_WIDTH_M = 2.7;
 const BENCH = 0x8d6840;
+/** As in content/2027/buses.json */
+const STOP_NAME = 'St. Gallen Bahnhof';
+const BOARD = { width: 1.6, height: 0.8, depth: 0.14, middle: 3.2 } as const;
 
 interface Bay {
   site: StationSite;
@@ -36,11 +42,24 @@ function drawShelter({ site, look, line, ground }: Bay, middle: number): void {
     site.box([middle + 3 + leg, across + side * 0.65, 0.23], [0.1, 0.45, 0.4], 0x6d7477);
 }
 
-function drawDisplayAndPoster({ site, look, line, ground }: Bay, middle: number, index: number): void {
+/** Departure board under the roof, across the platform and readable from both sides */
+function drawBoard({ site, line, ground }: Bay, [along, across]: readonly [number, number]): void {
+  const { width, height, depth, middle } = BOARD;
+  site.box([along, across, middle], [depth, height + 0.08, width + 0.08], 0x22282b);
+  const { material } = sharedLiveBoard(STOP_NAME, { bus: STOP_NAME, kerbs: line.kerbs });
+  for (const face of [-1, 1]) {
+    const at = (aside: number, up: number): Position => {
+      const [x, z] = site.grid.spot(along + face * (depth / 2 + 0.01), across + face * aside * width);
+      return [x, ground + middle + up * height, z];
+    };
+    site.quad(material, [at(-0.5, -0.5), at(0.5, -0.5), at(0.5, 0.5), at(-0.5, 0.5)]);
+  }
+}
+
+function drawDisplayAndPoster(bay: Bay, middle: number, index: number): void {
+  const { site, look, line, ground } = bay;
   const { across, side } = line;
-  site.box([middle, across - side * 0.2, 3.3], [0.14, 0.42, 1.5], 0x22282b);
-  for (const face of [-1, 1])
-    site.box([middle + face * 0.08, across - side * 0.2, 3.3], [0.02, 0.26, 1.3], 0xffa02e);
+  drawBoard(bay, [middle, across - side * 0.2]);
   site.box([middle + 0.9, across + side * 1.1, 1.35], [1.25, 2, 0.14], 0x3b4347);
   for (const face of [-1, 1]) {
     const at = (along: number, y: number): Position => {
@@ -99,7 +118,7 @@ function drawSegment(bay: Bay, [start, end, index, count]: [number, number, numb
 export function drawBusRoof(
   site: StationSite,
   look: StationLook,
-  { from, to, across, side = 1 }: BusRoofLine,
+  { from, to, across, side = 1, kerbs }: BusRoofLine,
 ): void {
   const rise = (along: number): number =>
     4.15 + 0.9 * Math.pow(Math.max(0, ((along - from) / (to - from)) * 2 - 1), 2);
@@ -114,7 +133,7 @@ export function drawBusRoof(
       const [pointX, pointZ] = site.grid.spot(along, across + share * HALF_WIDTH_M);
       return [pointX, ground + rise(along) + share * side * 0.3 + lift, pointZ];
     };
-    drawSegment({ site, look, line: { from, to, across, side }, ground, at }, [start, end, i, count]);
+    drawSegment({ site, look, line: { from, to, across, side, kerbs }, ground, at }, [start, end, i, count]);
   }
   // Kerb of light concrete
   for (let along = from - 3; along < to + 3; along += 4)

@@ -20,6 +20,24 @@ export interface Departure {
   isHere: boolean;
 }
 
+/** A stop on the line of a bus, in both directions and at all kerbs under the same name */
+export interface ServedStop {
+  name: string;
+  x: number;
+  z: number;
+}
+export type IsStop = (stop: ServedStop) => boolean;
+
+/** A stop this near to a place given for a board belongs to it */
+const SAME_KERB_M = 10;
+
+/** The stop of a board by its name, or only its kerbs at `places` */
+export const stopOf =
+  (name: string, places?: readonly (readonly [x: number, z: number])[]): IsStop =>
+  (stop) =>
+    stop.name === name &&
+    (!places || places.some(([x, z]) => Math.hypot(stop.x - x, stop.z - z) < SAME_KERB_M));
+
 /** A bus on its line, as far as a board needs it */
 export interface BusOnWay {
   /** The vehicle, to tell the buses apart */
@@ -33,20 +51,20 @@ export interface BusOnWay {
   at: number;
   /** Seconds it still waits at the stop it served last */
   wait: number;
-  served: { name: string } | null;
-  stops: readonly { name: string; at: number }[];
+  served: ServedStop | null;
+  stops: readonly (ServedStop & { at: number })[];
 }
 
 export function busDepartures(
   buses: readonly BusOnWay[],
-  stop: string,
+  isStop: IsStop,
 ): (Departure & { bus: object; number: number })[] {
   return buses.flatMap((bus) => {
     const departure = { line: bus.ref, destination: bus.destination, bus: bus.bus, number: bus.number };
-    if (bus.served?.name === stop && bus.wait > 0) return [{ ...departure, seconds: 0, isHere: true }];
+    if (bus.served && isStop(bus.served) && bus.wait > 0) return [{ ...departure, seconds: 0, isHere: true }];
     const front = bus.at + bus.halfLength;
     const ahead = bus.stops.filter((item) => item !== bus.served && item.at > front - STOP_SLACK);
-    const index = ahead.findIndex((item) => item.name === stop);
+    const index = ahead.findIndex(isStop);
     const found = ahead[index];
     if (!found) return [];
     const way = Math.max(0, found.at - front);

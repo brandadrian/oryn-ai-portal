@@ -86,6 +86,52 @@ for (const contact of phone.contacts) {
   });
 }
 
+test('the phone always looks out at the right edge and covers nothing', async ({ sharedGame: game }, {
+  outputDir,
+  project,
+}) => {
+  const { page } = game;
+  const size = page.viewportSize() ?? { width: 0, height: 0 };
+  const isPhone = Boolean(project.use.hasTouch);
+  const sizes = isPhone ? [size, { width: size.height, height: size.width }] : [size];
+  await page.evaluate(() => {
+    window.playerPhone.screen.toggle(false);
+  });
+  for (const [index, viewport] of sizes.entries()) {
+    await page.setViewportSize(viewport);
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `${outputDir}/../phone-pocket-${index}.png` });
+    const found = await page.evaluate(() => {
+      const box = (node: Element) => node.getBoundingClientRect();
+      const pocket = box(document.querySelector('#phoneTrigger') ?? document.body);
+      const others = [...document.querySelectorAll('button, .stick, aside, #help, #map')].filter(
+        (node) => node.id !== 'phoneTrigger' && !node.closest('#phone') && box(node).width > 0,
+      );
+      const covered = others.filter((node) => {
+        const other = box(node);
+        return (
+          other.right > pocket.left &&
+          other.left < pocket.right &&
+          other.bottom > pocket.top &&
+          other.top < pocket.bottom
+        );
+      });
+      const names = covered.map((node) => node.id || node.className || node.tagName);
+      return { visible: window.innerWidth - pocket.left, bottom: pocket.bottom, names };
+    });
+    expect(found.names, 'covered controls').toEqual([]);
+    expect(found.visible).toBeGreaterThan(44);
+    expect(found.bottom).toBeLessThan(viewport.height);
+  }
+  await page.setViewportSize(size);
+  await page.locator('#phoneTrigger').click();
+  await expect(page.locator('#phone .apps')).toBeVisible();
+  await expect(page.locator('#phoneTrigger')).not.toBeInViewport();
+  await page.locator('#phone .navigation button').last().click();
+  await expect(page.locator('#phoneTrigger')).toBeInViewport();
+  game.expectNoErrors();
+});
+
 test('the list of jobs is still empty', async ({ sharedGame: game }) => {
   await openContacts(game.page);
   await game.page.locator('#phone .navigation button').first().click();

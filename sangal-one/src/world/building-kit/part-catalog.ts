@@ -32,6 +32,7 @@ type StandardPart =
   | 'hip'
   | 'pane'
   | 'curtain'
+  | 'lit'
   | 'part'
   | 'trim'
   | 'arch'
@@ -90,7 +91,7 @@ const BELL_ROOF = [[1.16, 0], [1.12, 0.1], [0.96, 0.24], [0.8, 0.5], [0.66, 0.75
 // prettier-ignore
 const HIP_ROOF = [[1.3, 0], [1.3, 0.08], [0.5, 0.72], [0.3, 0.8], [0, 1]] as const;
 
-export function createPartCatalog({ painted, plain, pane, curtain }: FacadeMaterials): PartCatalog {
+export function createPartCatalog({ painted, plain, pane, curtain, lit }: FacadeMaterials): PartCatalog {
   const catalog: Record<StandardPart, CatalogPart> = {
     frame: [createBoxes(FRAME), painted],
     sash: [createBoxes(SASH), painted],
@@ -101,6 +102,7 @@ export function createPartCatalog({ painted, plain, pane, curtain }: FacadeMater
     hip: [createOrielRoof(HIP_ROOF), plain],
     pane: [new PlaneGeometry(1, 1), pane],
     curtain: [new PlaneGeometry(1, 1), curtain],
+    lit: [new PlaneGeometry(1, 1), lit],
     shutter: [createBoxes(SHUTTER), painted],
     part: [createBoxes(BLOCK), plain],
     trim: [createBoxes(BLOCK), plain],

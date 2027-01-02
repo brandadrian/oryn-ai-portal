@@ -1,5 +1,6 @@
 // Marktplatz, Bohl, Waaghaus and Karlstor by hand in the measured city, see world/places/old-town/market-square/
 import { drawFacade } from '../../../../world/building-kit/facade/facade';
+import { forEachTriangle, type Triangle } from '../../../../world/city/measured-triangles';
 import { drawBicycle } from '../../../../world/city/furniture/bicycle';
 import { drawMarketStall } from '../../../../world/city/furniture/market-stall';
 import { drawCafeTable } from '../../../../world/city/furniture/street-furniture';
@@ -13,7 +14,7 @@ import {
 } from '../../../../world/places/old-town/market-square/market-square';
 import { wallsBehindFronts } from '../../../../world/places/old-town/market-square/rest-walls';
 import { ownerOf, type MeasuredHouse } from '../../../../world/places/old-town/measured-city';
-import { measured } from '../../core/loaded-data';
+import { content, measured } from '../../core/loaded-data';
 import { game } from '../../core/state';
 import { parts } from '../../parts';
 
@@ -54,6 +55,21 @@ function wallOf(id: string): ReturnType<MarketSite['city']['wallOf']> {
   return wall;
 }
 
+/** Triangles of the walls of the houses with their own front */
+function wallsAtSquare(): Triangle[] {
+  const walls: Triangle[] = [];
+  let first = measured.roofs;
+  for (const house of measured.houses) {
+    const count = house[5];
+    if (isAtSquare(house))
+      forEachTriangle(measured.shapes, [first, count], (triangle) => {
+        walls.push(triangle);
+      });
+    first += count;
+  }
+  return walls;
+}
+
 function createFurniture(): Parameters<ReturnType<typeof drawMarketSquare>>[0] {
   const { batch } = game;
   const tools = parts.placeTools.placeTools();
@@ -79,7 +95,11 @@ export function setup(): void {
     wallOf,
     footprints: () => measured,
   });
-  const drawLater = drawMarketSquare(site, { materials: parts.marketHouses.materials, drawRestWalls });
+  const drawLater = drawMarketSquare(site, {
+    materials: parts.marketHouses.materials,
+    drawRestWalls,
+    facades: { houses: content.facades.houses, walls: wallsAtSquare() },
+  });
   marketFurniture = () => {
     drawLater(createFurniture());
   };

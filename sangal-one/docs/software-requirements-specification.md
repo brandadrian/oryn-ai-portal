@@ -175,6 +175,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-118"></a>FR-118 | Walk into buildings | Later: a list of buildings the player can walk into, see [list](#proposed-fr-118). | Could | S-01 | UC-05 |
 | <a id="fr-105"></a>FR-105 | Displays, signs and posters | In 2027 the departure boards show the buses and trains that really come in the game, map, tasks, hints and buttons look alike and are easy to read, and the city has invented posters. Three parts, each built on its own. Checks: [detail](#proposed-fr-105). | Should | S-01 | UC-01, UC-02 |
 | <a id="fr-120"></a>FR-120 | Continue after a reload | After the page is reloaded, the player stands where they were, without the start screen. Checks: [detail](#proposed-fr-120). | Should | S-01 | UC-01 |
+| <a id="fr-134"></a>FR-134 | Lived-in facades | In 2027 plastered fronts look used: rough plaster, light stains, shutters, flower boxes and light behind single windows. Checks: [detail](#proposed-fr-134). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -1220,6 +1221,27 @@ Why: Adrian asked on 2 January 2027 that the last position is kept in the browse
 | 5 | If the saved place cannot be read or lies outside the city, the start screen is shown. If it is inside a house, for example after an update, the player stands at the nearest free place. | Unit test |
 | 6 | A place in the address has priority over the saved place. The start screen stays reachable from the game. | Browser test |
 | 7 | If the page is interrupted several times in a row, the start screen is shown, as today. | Unit test |
+
+### <a id="proposed-fr-134"></a>FR-134 Lived-in facades
+
+Status: **Confirmed** by Adrian on 2 January 2027. Sample built, not yet seen by Adrian. The rest of the city waits for his yes to the look.
+
+Why: proposed on 2 January 2027, because the facades look smooth and clean. Adrian: «ja mach mal 1 bis 4», this is point 2. It adds to [FR-030](#fr-030) and [FR-042](#fr-042).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Plastered walls show rough plaster from close by. The colour of the house stays recognisable. | Picture before and after, Adrian compares |
+| 2 | Light stains: dirt below the eave and at the foot, streaks below some windows, a few pale patches. No house looks run down. | Picture, Adrian compares |
+| 3 | Some old houses have shutters beside the windows. Shutters never overlap and are left out where the wall is too narrow. | Unit test, picture |
+| 4 | Some windows have boxes with leaves and blossoms. | Picture |
+| 5 | Light is seen behind single windows, at most 3 of 10 per house. | Unit test, picture |
+| 6 | Which house gets what is content of 2027 and can be changed without code ([NFR-014](#nfr-014)). Nothing changes in 1910 ([NFR-013](#nfr-013)). | Content check, review |
+| 7 | All pictures are painted by the game. Real photos are only a model, none is used in the game ([NFR-005](#nfr-005)). | Review |
+| 8 | At most 1800 draw calls and 3.5 million triangles on a PC, 1200 and 1.8 million on a phone, and the memory goal holds ([NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` |
+
+Sample first: the row of houses on the north side of Marktplatz, from number 24 to Ryser Optik. Shutters, flower boxes, stains and lit windows are invented there; the models drawn after the photos of the city had none, except the boxes at Ryser Optik. The banks, Tibits, Neumarkt and the hotspots belong to FR-119 and are not touched.
+
+Order of work and test results: [plan-032](plan/plan-032-facades.md).
 
 ## Assumptions and open issues
 

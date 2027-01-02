@@ -1,8 +1,11 @@
 import type { MeshStandardMaterial } from 'three';
+import type { FacadesContent } from '../../../../content/schemas/facades';
 import { createRandomFor, type Random } from '../../../../shared/random';
 import { LetterSheet, type Lettering } from '../../../building-kit/letter-sheet';
 import { drawPicture, type PictureArea } from '../../../building-kit/picture-area';
+import type { Triangle } from '../../../city/measured-triangles';
 import type { Corners } from '../../../building-kit/face-batch';
+import { createFinishMaterials, type FinishMaterials } from './finish-pictures';
 import type { FaceLine, MarketFace } from './market-face';
 import type { MarketSite } from './market-site';
 
@@ -17,14 +20,27 @@ export interface PhotoKit {
   slateRoof: MeshStandardMaterial;
   /** Walls that have a front of their own and get none of the building kit */
   fronts: FaceLine[];
+  finish?: MarketFacades & FinishMaterials;
 }
 
-export const createPhotoKit = (site: MarketSite, slateRoof: MeshStandardMaterial): PhotoKit => ({
+/** Looks of the fronts by name */
+export interface MarketFacades {
+  houses: Partial<FacadesContent['houses']>;
+  /** Triangles of the measured walls, which the plaster has to follow */
+  walls: readonly Triangle[];
+}
+
+export const createPhotoKit = (
+  site: MarketSite,
+  slateRoof: MeshStandardMaterial,
+  facades?: MarketFacades,
+): PhotoKit => ({
   site,
   sheet: new LetterSheet(),
   random: createRandomFor(2026),
   slateRoof,
   fronts: [],
+  finish: facades && { ...createFinishMaterials(), ...facades },
 });
 
 /** Text with its height in metres; `longest` keeps it narrow enough */

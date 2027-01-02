@@ -1,3 +1,4 @@
+import { finishFront } from './front-finish';
 import { PhotoFront } from './photo-front';
 import type { PhotoKit } from './photo-kit';
 import { drawAwning, drawGable } from './photo-trim';
@@ -68,6 +69,7 @@ function drawTop(front: PhotoFront): void {
 /** Nr. 18: Frischknecht, green-grey stone with an oriel and loggias */
 export function drawNr18(kit: PhotoKit): void {
   const front = new PhotoFront(kit, {
+    look: 'nr18',
     line: [-144.7, -181.3, -135.1, -187.8],
     base: -0.7,
     eave: 16.4,
@@ -82,4 +84,5 @@ export function drawNr18(kit: PhotoKit): void {
   drawAwning(front, [1487, 1816], [484, 520], 1.4, ['#e7e0d3']);
   front.sign({ text: 'FRISCHKNECHT', color: '#2b3236' }, [1744, 471], 0.72, 0.2);
   front.sign({ text: 'IWC', color: '#2b3236' }, [1508, 471], 0.7, 0.2);
+  finishFront(front);
 }

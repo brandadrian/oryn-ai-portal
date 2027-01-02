@@ -1,5 +1,8 @@
 import type { BufferGeometry, Material } from 'three';
+import type { FacadeLook } from '../../../../content/schemas/facades';
+import type { Opening } from '../../../../domain/city/front-openings';
 import type { Position } from '../../../../shared/geometry';
+import { createRandomFor, type Random } from '../../../../shared/random';
 import type { Size } from '../../../building-kit/shape-builder';
 import { MarketFace, type FaceLine, type FacePlace, type Step } from './market-face';
 import { drawSign, type PhotoKit, type SignText } from './photo-kit';
@@ -13,6 +16,8 @@ export interface FrontPlan {
   eave: number;
   photo: Photo;
   step?: Step;
+  /** Name of its look in content/facades.json */
+  look?: string;
 }
 /** From and to, both in pixels of the photo */
 export type Pixels = readonly [from: number, to: number];
@@ -25,25 +30,40 @@ export interface ShopLook {
 /** A front drawn after a photo: places are given in pixels of the photo */
 export class PhotoFront {
   readonly kit: PhotoKit;
+  readonly line: FaceLine;
   readonly face: MarketFace;
   readonly length: number;
   /** Height from the foot to the eave */
   readonly height: number;
   /** Metres per pixel, across and up */
   readonly scale: readonly [number, number];
+  /** Plaster, stains and lit windows. A front without it stays clean */
+  readonly look: FacadeLook | undefined;
+  /** Own sequence, so that the look does not change any other house */
+  readonly random: Random;
+  /** Windows drawn so far, row by row */
+  readonly rows: Opening[][] = [];
   readonly #photo: Photo;
   readonly #step: Step | undefined;
 
-  constructor(kit: PhotoKit, { line, base, eave, photo, step }: FrontPlan) {
+  constructor(kit: PhotoKit, { line, base, eave, photo, step, look }: FrontPlan) {
     const [left, right, foot, top] = photo;
     this.kit = kit;
+    this.line = line;
     this.face = new MarketFace(kit.site, line, base, 'platz', step);
     this.length = this.face.length;
     this.height = eave - base;
     this.scale = [this.length / (right - left), this.height / (foot - top)];
+    this.look = look ? kit.finish?.houses[look] : undefined;
+    this.random = createRandomFor(line[0] * 10);
     this.#photo = photo;
     this.#step = step;
     kit.fronts.push(line);
+  }
+
+  /** Is there light behind the next window? */
+  isNextLit(): boolean {
+    return this.look !== undefined && this.random() < this.look.lit;
   }
 
   /** Metres to the right of the middle for a pixel across */

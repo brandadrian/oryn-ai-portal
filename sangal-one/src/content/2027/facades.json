@@ -1,0 +1,41 @@
+{
+  "source": "FR-134, sample on the north side of the Marktplatz. Stains, lit windows, shutters and flower boxes are invented, the real houses were only a model for the style",
+  "houses": {
+    "nr24": { "hasPlaster": true, "stains": 4, "streaks": 0.45, "lit": 0.12 },
+    "nr22": { "hasPlaster": true, "stains": 4, "streaks": 0.5, "lit": 0.12 },
+    "nr20": { "stains": 3, "streaks": 0.5, "lit": 0.15 },
+    "nr18": { "stains": 4, "streaks": 0.5, "lit": 0.12 },
+    "nr16": {
+      "hasPlaster": true,
+      "stains": 3,
+      "streaks": 0.45,
+      "lit": 0.15,
+      "flowers": { "colors": ["#c22f2f", "#d8556b"], "rows": [0, 3] }
+    },
+    "nr14": {
+      "hasPlaster": true,
+      "stains": 4,
+      "streaks": 0.5,
+      "lit": 0.12,
+      "shutters": { "color": "#4f6b57", "rows": [0, 1, 2, 3] },
+      "flowers": { "colors": ["#c22f2f", "#e2e0dc"], "rows": [1, 3] }
+    },
+    "nr12": {
+      "hasPlaster": true,
+      "stains": 3,
+      "streaks": 0.5,
+      "lit": 0.15,
+      "flowers": { "colors": ["#d8556b", "#a8466f"], "rows": [2] }
+    },
+    "nr10": {
+      "hasPlaster": true,
+      "stains": 3,
+      "streaks": 0.45,
+      "lit": 0.15,
+      "shutters": { "color": "#6d7468", "rows": [0, 1, 2] },
+      "flowers": { "colors": ["#c22f2f"], "rows": [1] }
+    },
+    "nr4": { "stains": 4, "streaks": 0.5, "lit": 0.15 },
+    "ryser": { "hasPlaster": true, "stains": 3, "streaks": 0.4, "lit": 0.15 }
+  }
+}

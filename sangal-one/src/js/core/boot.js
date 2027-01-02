@@ -73,11 +73,15 @@ const SCRIPTS=[
  "js/core/quality/quality.js",
  "js/core/loop.js"
 ]
+// Content without logic: shops, signs, lines and positions. Each file in data/content/ becomes content.<name>
+const CONTENT_FILES=[]
+const content={}
 let data,measured
 const load=(u,as)=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status+' '+u);return r[as]()})
 async function footprintGrid(blob){let i=await createImageBitmap(blob),c=document.createElement('canvas');c.width=i.width;c.height=i.height;let g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0)
 let d=g.getImageData(0,0,i.width,i.height).data,grid=new Uint8Array(i.width*i.height);for(let k=0;k<grid.length;k++)grid[k]=d[k*4]>127;return {grid,w:i.width,h:i.height}}
-Promise.all([load('data/city.json','json'),load('data/2027/city.json','json'),load('data/2027/houses.json','json'),load('data/2027/terrain.bin','arrayBuffer'),load('data/2027/buildings.bin','arrayBuffer'),load('data/2027/footprints.png','blob').then(footprintGrid),load('data/2027/tiles/index.json','json'),load('data/2027/tiles/far.bin','arrayBuffer'),load('data/2027/shop-kinds.json','json')]).then(([j,city,names,terrain,shapes,foot,index,far,kinds])=>{
+const loadContent=()=>Promise.all(CONTENT_FILES.map(async name=>{content[name]=await load('data/content/'+name+'.json','json')}))
+Promise.all([load('data/city.json','json'),load('data/2027/city.json','json'),load('data/2027/houses.json','json'),load('data/2027/terrain.bin','arrayBuffer'),load('data/2027/buildings.bin','arrayBuffer'),load('data/2027/footprints.png','blob').then(footprintGrid),load('data/2027/tiles/index.json','json'),load('data/2027/tiles/far.bin','arrayBuffer'),load('data/2027/shop-kinds.json','json'),loadContent()]).then(([j,city,names,terrain,shapes,foot,index,far,kinds])=>{
 data=j.buildings_roads
 names.kinds={...kinds,...names.kinds};measured={...city,names,terrain:new Float32Array(terrain),shapes:new Int16Array(shapes),foot,index,far:new Int16Array(far)}
 for(const src of SCRIPTS){const s=document.createElement('script');s.src=src;s.async=false;document.body.append(s)}

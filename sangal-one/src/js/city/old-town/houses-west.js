@@ -124,7 +124,24 @@ const HOUSES_WEST={
 '3154359272':{color:0xece8dc,stone:0xaeb0a8,shutter:0x2c463c,sash:0x8c2f33,axis:2.3,shop:false}, // 8, Gartenseite
 // Oberer Graben
 '242696319':{color:0xefeee8,stone:0xb0aea4,shutter:0x3b4a42,axis:2.5,shops:['Stars and Stripes'],signColor:'#2f3f5a',face:[-181,158.5]}, // 27
-'242696292':{color:0xcb7a5c,stone:0xd9cdb8,shutter:0x3f5b49,axis:2.4,shops:[''],signColor:'#5a3a2f',face:[-176.5,170]} // 31
+'242696292':{color:0xcb7a5c,stone:0xd9cdb8,shutter:0x3f5b49,axis:2.4,shops:[''],signColor:'#5a3a2f',face:[-176.5,170]}, // 31
+'117856059':{color:0xf1eee6,shop:false}, // 2, Seegerhaus und Häuserzeile an der Bahnhofstrasse, Fassaden in graben.js
+'117856083':{color:0xf0ede5,shop:false}, // 4, 6, graben.js
+'1344773920':{color:0xf3f1ea,shop:false}, // 8, Tagblatt mit News, graben.js
+'1344773919':{color:0xf1efe9,shop:false}, // Poststrasse, graben.js
+'1344773918':{color:0xf3f1ec,shop:false}, // Poststrasse, graben.js
+'1344773917':{color:0xf0eee8,stone:0xaeb0aa,shutter:0xa4aca8,axis:2.3,hood:true,floors:2,dormers:4,shop:false}, // Poststrasse, weisse Zeile
+'1344773916':{color:0xf3f1ec,stone:0xaeb0aa,axis:2.4,hood:true,floors:2,dormers:4,shop:false},
+'1344773915':{color:0xf0eee8,stone:0xaeb0aa,shutter:0xb4bab7,axis:2.4,hood:true,floors:2,dormers:4,shop:false},
+'117856200':{color:0xe8ebec,stone:0xa9b0b3,axis:2.9,w:1.25,group:1,floors:5,shops:['Golfyr','Altin Gold','Najib Coiffeur & Barber','Goldhaus'],signColor:'#7d9098',face:[-241.3,-176.4]}, // Bahnhofstrasse 2, Ecke Graben
+'1285':{color:0xd9d0bb,shop:false}, // 3, Geschäftshaus Union, graben.js
+'1066':{color:0xd6cdb9,shop:false}, // Anbau mit dem Blumenmarkt, graben.js
+'117856053':{color:0xe3e1da,shop:false}, // 12 bis 16, Bürohaus am Pärkli, graben.js
+'4045691842':{color:0xebe6da,stone:0xb9b4a6,shutter:0x8d9a96,axis:2.6,shop:false,face:[-175,-63]}, // Grabenseite Neugasse 30
+'2905125372':{color:0xcfd3d6,stone:0xf0f1f0,axis:2.5,w:1.05,shops:[''],signColor:'#2f3336',face:[-183.5,-46.5]}, // Grabenseite Neugasse 34, graues Giebelhaus
+'2905125402':{color:0xe6b8a0,stone:0xf0e6dc,axis:2.7,group:2,shops:['Neugass'],signColor:'#4a4f4e',signText:'#f0e6d2',face:[-188,-38]}, // Grabenseite Neugasse 36, lachsfarbenes Giebelhaus
+'2905125362':{color:0xeae1c9,stone:0xd8cfb8,axis:2.9,group:2,shops:[''],signColor:'#e9e6df',awning:0xf3f1ea,face:[-193,-26]}, // 9, cremefarben
+'2905125352':{color:0xe9dfc5,stone:0xd4cab2,axis:2.3,balcony:true,shops:['haircut by krystina'],signColor:'#26282a',signText:'#f2efe6',face:[-197,-17]} // 11
 }
 Object.assign(HOUSES,HOUSES_WEST)
 {
@@ -147,7 +164,14 @@ for(let [id,to,...at] of [
 ['242791355','2427913552',[-98,238.6]],
 ['242696308','2426963082',[-90.6,247.3],[-89.7,249.7]],
 ['242696306','2426963062',[-115.5,217]],
-['315435927','3154359272',[-189,139]]])for(let [x,z] of at){let q=wall(id,x,z);if(q&&near(q[0],x,z)<1.2)assign(q[0],to)}
+['315435927','3154359272',[-189,139]],
+['404569184','4045691842',[-174.9,-63],[-177.6,-58.3]],
+['290512537','2905125372',[-183.5,-46.5],[-179.2,-48.8]],
+['290512540','2905125402',[-188.1,-38.1]],
+['290512536','2905125362',[-192,-30.3],[-194.6,-22.8]],
+['290512535','2905125352',[-197,-16.8]]])for(let [x,z] of at){let q=wall(id,x,z);if(q&&near(q[0],x,z)<1.2)assign(q[0],to)}
+// Grabenseiten zählen als Strassenseiten
+for(let [w] of walls)if(/^(40456918|29051253|29051254)\d2$/.test(w[10]||''))w[7]=1
 // Oberkante einer Wand aus den vermessenen Dreiecken, für Giebel
 const tris=new Map;{let s=measured.shapes,o=measured.roofs;for(let h of measured.houses){tris.set(h,[o,h[5]]);o+=h[5]}}
 const topOf=(w,h)=>{let l=hypot(w[2]-w[0],w[3]-w[1]),ux=(w[2]-w[0])/l,uz=(w[3]-w[1])/l,s=measured.shapes,[o,n]=tris.get(h),T3=[]
@@ -228,4 +252,8 @@ blob(360,318,86,15,-.05,'#e9c4a0');blob(282,312,13,12,0,'#d9a884');blob(330,330,
 g.strokeStyle='#8a5a3a';g.lineWidth=4;for(let x of [420,466]){g.beginPath();g.moveTo(x,140);g.lineTo(x-8,330);g.stroke()}}))
 tri(pic,...[[-.04,.5],[.46,.5],[.46,.93]].map(([a,y])=>pt(a*l,y*H,.075)),[0,0,1,0,1,1]);tri(pic,...[[-.04,.5],[.46,.93],[-.04,.93]].map(([a,y])=>pt(a*l,y*H,.075)),[0,0,1,1,0,1])}
 let g=new T.BufferGeometry;for(let [k,a] of [['position',P],['normal',N],['color',K]])g.setAttribute(k,new T.Float32BufferAttribute(a,3));let towers=mesh(g,painted);towers.receiveShadow=true
+// Oberer Graben: diese Wände zeichnet graben.js von Hand
+measured.graben={}
+for(let h of measured.houses){let id=h[0],mine=w=>!w[10]&&(['117856059','117856083','1344773920','1344773919','1344773918','1285','1066','117856053'].includes(id)||id=='290512538'&&w[0]< -198)
+for(let w of h[6])if(mine(w))(measured.graben[id]||=[]).push(w);h[6]=h[6].filter(w=>!mine(w))}
 }

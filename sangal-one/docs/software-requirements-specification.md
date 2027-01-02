@@ -146,6 +146,8 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-081"></a>FR-081 | Mission «Ziitreis 1910» | The Textilmuseum misses a valuable embroidery. The player goes to 1910, follows clues at the same places in both eras and returns it in 2027. The story is marked as invented, facts about the embroidery age have a source. | Should | S-01 | UC-04, UC-10 |
 | <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player has to play five passes and score three goals. Direction and power are chosen with mouse or touch by aiming and holding. | Should | S-01 | UC-10 |
 | <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. | Should | S-01 | UC-09 |
+| <a id="fr-087"></a>FR-087 | Buses as in reality | Buses look like those of today, with see-through windows and an interior. They can only be boarded while they stand. Checks: [details](#proposed-fr-087). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-02 |
+| <a id="fr-088"></a>FR-088 | Trains as in reality | The Appenzeller Bahn and the trains of SBB, Thurbo and SOB at the station look like those of today, with see-through windows and seats. Checks: [details](#proposed-fr-088). Confirmed by Adrian on 2 January 2027. | Shall | S-01 | UC-02, UC-05 |
 
 ## Non Functional Requirements
 
@@ -276,7 +278,7 @@ Decided by Adrian on 2 January 2027 as proposed.
 
 ### <a id="proposed-fr-087"></a>FR-087 Buses as in reality
 
-Status: **Proposed** on 2 January 2027. Built after the conversion of rail and bus in [plan-005](plan/plan-005-code-structure.md), see [plan-009](plan/plan-009-vehicles.md).
+Status: **Confirmed** by Adrian on 2 January 2027. Built after the conversion of rail and bus in [plan-005](plan/plan-005-code-structure.md), see [plan-009](plan/plan-009-vehicles.md).
 
 Why: the buses should look better and more real. Only 2027. Extends [FR-035](#fr-035) to [FR-037](#fr-037). The electric buses ordered for mid-2028 are not part of the game. Types and sources are in [vehicles-2027.md](assets/sources/vehicles-2027.md).
 
@@ -290,10 +292,12 @@ Why: the buses should look better and more real. Only 2027. Extends [FR-035](#fr
 | 6 | Wheels have tyre, rim and wheel arch and turn while driving. Doors open at stops and show the inside. | Browser test, picture |
 | 7 | On a PC everything is shown near the player. On a phone and far away a simpler form is used without handrails and passengers. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
 | 8 | No foreign picture or logo file is added. Names are written by the game. | Review of the change |
+| 9 | A bus can only be boarded while it stands, as a passenger and to take the wheel. While it drives, no button to get on is shown. | Browser test with a driving and a standing bus |
+| 10 | While riding along, the player can sit inside on a seat and look out through the windows. This is a second view next to the outside view and the view from the front. | Browser test, picture |
 
 ### <a id="proposed-fr-088"></a>FR-088 Appenzeller Bahn and trains at the station as in reality
 
-Status: **Proposed** on 2 January 2027. Built after FR-087 and the conversion of rail and station in [plan-005](plan/plan-005-code-structure.md).
+Status: **Confirmed** by Adrian on 2 January 2027. Built after FR-087 and the conversion of rail and station in [plan-005](plan/plan-005-code-structure.md).
 
 Why: the trains should be as real as the buses. Today the Appenzeller Bahn already has glass and simple seats, the two trains at the station are plain boxes with painted windows. Only 2027. Extends [FR-046](#fr-046) and [FR-050](#fr-050).
 
@@ -307,14 +311,11 @@ Why: the trains should be as real as the buses. Today the Appenzeller Bahn alrea
 | 6 | All three have see-through windows with seats behind them, on both floors of the FV-Dosto. | Picture from the platform |
 | 7 | The trains at the station stay parked and cannot be walked through. | Browser test |
 | 8 | Performance and rights as in points 7 and 8 of [FR-087](#proposed-fr-087). | `tools/test.sh speed` and `memory`, review |
+| 9 | While riding along in the Appenzeller Bahn, the player can sit inside on a seat and look out, as in point 10 of [FR-087](#proposed-fr-087). | Browser test, picture |
 
-### Open questions for FR-087 and FR-088
+### Decisions for FR-087 and FR-088
 
-| # | Question | Proposal |
-|---:|---|---|
-| 1 | Only the SBB train, or also Thurbo and SOB at the station? | All three, as in the real station |
-| 2 | Should people sit in the buses and trains? | Yes, a few on a PC, only the driver on a phone |
-| 3 | Should the player sit inside while riding along and look out through the windows? | Yes, in bus and Appenzeller Bahn, as a second view next to the outside view. It would be added as a point of both requirements |
+Adrian confirmed on 2 January 2027: SBB, Thurbo and SOB all stand at the station. A few people sit in buses and trains on a PC, on a phone only the driver. Riding along has a seat view inside. A bus can only be boarded while it stands.
 
 ## Assumptions and open issues
 

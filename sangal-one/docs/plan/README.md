@@ -11,7 +11,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-005](plan-005-code-structure.md) | Modules, TypeScript, clear folders and dependency rules | In progress, stages 1 to 3 done |
 | [plan-006](plan-006-missions.md) | Missions on the phone, first the management seminar at the university | Draft, waits for Adrian's approval |
 | [plan-007](plan-007-hsg-audimax.md) | HSG as real as possible: hall, foyer and Audimax, mission «Management-Seminar» there | Confirmed, starts after the training at Espenmoos |
-| [plan-009](plan-009-vehicles.md) | Buses and trains as in reality | Draft, waits for Adrian's approval |
+| [plan-009](plan-009-vehicles.md) | Buses and trains as in reality | Confirmed, starts after the conversion of rail and bus |
 
 This folder only holds plans for the implementation. Ideas that are not planned yet are in [Ideas for later](../ideas/README.md).
 

@@ -904,7 +904,7 @@ Decided by Adrian on 2 January 2027 as proposed.
 
 ### <a id="proposed-fr-106"></a>FR-106 Natural grass
 
-Status: **Proposed**. Nothing is built. Adrian asked on 2 January 2027 for more natural grass. Today meadows are one flat, evenly tinted picture. The other surfaces are covered by [FR-089](#proposed-fr-089), point 11.
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked on 2 January 2027 for more natural grass. Today meadows are one flat, evenly tinted picture. The other surfaces are covered by [FR-089](#proposed-fr-089), point 11.
 
 | # | Requirement | Checked by |
 |---:|---|---|

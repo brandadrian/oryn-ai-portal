@@ -941,7 +941,7 @@ Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow
 
 ### <a id="proposed-fr-122"></a>FR-122 Cars as in reality
 
-Status: **Proposed** on 2 January 2027.
+Status: **Confirmed** by Adrian on 2 January 2027.
 
 Why: Adrian wants buses and cars to look more real, with windows. Buses are [FR-087](#proposed-fr-087). Cars are still simple shapes with painted windows. Only 2027. Extends [FR-035](#fr-035).
 

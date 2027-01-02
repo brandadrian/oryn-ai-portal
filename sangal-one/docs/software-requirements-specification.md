@@ -162,6 +162,9 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). | Should | S-01 | UC-01 |
 | <a id="fr-103"></a>FR-103 | Choose the season | Later, the player chooses spring, summer (default), autumn or winter in the settings. Checks: [detail](#proposed-fr-103). | Could | S-01 | UC-08 |
 | <a id="fr-102"></a>FR-102 | Hungry guest at the sausage stand | A friendly regular at Wurst-Trudi's stand on Marktplatz asks «Hets no Würst?» when the player comes near, and Trudi answers. Checks: [detail](#proposed-fr-102). | Could | S-01 | UC-01 |
+| <a id="fr-107"></a>FR-107 | Mission «Uf a d Olma» | A phone call invites the player to the OLMA, and accepting it switches the event on. Checks: [detail](#proposed-fr-107). | Should | S-01 | UC-09, UC-10 |
+| <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
+| <a id="fr-106"></a>FR-106 | Natural grass | Lawns and meadows look natural, with blades, flowers and patches near the player. Checks: [detail](#proposed-fr-106). | Could | S-01 | UC-01 |
 | <a id="fr-105"></a>FR-105 | Displays, signs and posters | In 2027 the departure boards show the buses and trains that really come in the game, map, tasks, hints and buttons look alike and are easy to read, and the city has invented posters. Three parts, each built on its own. Checks: [detail](#proposed-fr-105). | Should | S-01 | UC-01, UC-02 |
 
 ## Non Functional Requirements
@@ -224,7 +227,7 @@ Why: buses, people and other details should look better and be easy to add. Toda
 | 4 | People near the player have joints and walk smoothly, with differences in clothes, hair and height. Far away the simple figure stays. | Picture, Adrian plays |
 | 5 | Until a model is loaded, or if it is missing, the present shape is shown. The start is not slower ([NFR-003](#nfr-003)) and all model and picture files together are at most 8 MB. | Browser test with a removed file, size of the folder |
 | 6 | Each quality level has its own values: picture size, number of detailed figures and vehicles, reflections. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
-| 7 | Every picture and model is an own photo, self-made or CC0, and listed with its source. No recognisable face or real number plate. Logos only as drawn by the game. | Review of the change against the list ([NFR-005](#nfr-005)) |
+| 7 | Every picture and model is an own photo, self-made or CC0, and listed with its source. Models of animals and plants ([FR-104](#proposed-fr-104)) may also be CC BY, with the author named in the info menu. No recognisable face or real number plate. Logos only as drawn by the game. | Review of the change against the list ([NFR-005](#nfr-005)) |
 | 8 | Models and pictures belong to one year. 2027 never uses a file of 1910 and the other way round ([NFR-013](#nfr-013)). | Test of the years |
 
 #### Additions: light first, then people
@@ -394,7 +397,7 @@ Why: Adrian described the figures on 2 January 2027, see [characters.md](charact
 
 ### <a id="proposed-fr-064"></a>FR-064 OLMA (detail)
 
-Status: **Proposed**, waits for Adrian's confirmation. Not built. It applies while the event «OLMA» is chosen ([FR-060](#fr-060)) and refines [FR-064](#fr-064), [FR-045](#fr-045) and the sounds of [FR-067](#fr-067). Facts, sources and measured space: [olma.md](assets/sources/olma.md). 2027 only ([NFR-013](#nfr-013)).
+Status: **Confirmed** by Adrian on 2 January 2027. Not built. It applies while the event «OLMA» is chosen ([FR-060](#fr-060)) and refines [FR-064](#fr-064), [FR-045](#fr-045) and the sounds of [FR-067](#fr-067). Facts, sources and measured space: [olma.md](assets/sources/olma.md). 2027 only ([NFR-013](#nfr-013)).
 
 Why: Adrian wants the Olma fully specified before it is built. Decided by Adrian on 2 January 2027: Halle 4, 5 and the Kantonalbank Halle can be entered, with food to try in the latter, and it looks like autumn.
 
@@ -423,7 +426,7 @@ Not part of this: buying tickets, exhibitors, the opening ceremony, a guest cant
 
 ### <a id="proposed-fr-077"></a>FR-077 Mission «Söilirenne» (detail)
 
-Status: **Proposed**, waits for Adrian's confirmation. Not built. The race itself runs also without the mission. Facts: [olma.md](assets/sources/olma.md#pig-race).
+Status: **Confirmed** by Adrian on 2 January 2027. Not built. The race itself runs also without the mission. Facts: [olma.md](assets/sources/olma.md#pig-race).
 
 | # | Requirement | Checked by |
 |---:|---|---|
@@ -447,6 +450,19 @@ Why: Adrian named the four seasons as a possible wish on 2 January 2027.
 | 2 | Spring: blossoms and light green. Summer: as today. Autumn: coloured and fallen leaves, low sun, light haze. Winter: bare trees, snow on ground and roofs, pale light. | One picture per season at the same place |
 | 3 | While the OLMA is chosen it is autumn. After it ends, the chosen season is back. | Browser test |
 | 4 | The speed and memory goals hold in every season ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | Measurement |
+
+### <a id="proposed-fr-107"></a>FR-107 Mission «Uf a d Olma» (detail)
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built. Decided by Adrian on 2 January 2027: a mission leads to the OLMA, in addition to the choice in the menus ([FR-060](#fr-060)). It needs the OLMA ([FR-064](#proposed-fr-064)), the phone ([FR-069](#fr-069)) and the missions ([FR-071](#fr-071)).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | While no event is chosen, an invented friend calls and asks the player to come to the OLMA. The player accepts or declines. A declined mission stays under «Aufträge». | Browser test |
+| 2 | Accepting switches the event to OLMA, with its autumn look, without reloading the page. The settings show OLMA. | Browser test |
+| 3 | The signpost leads to the south-west entrance. The friend waits there. | Browser test |
+| 4 | Together they taste at 3 stalls of the Kantonalbank Halle and eat a bratwurst without mustard. The mission is then done. | Browser test on PC and phone |
+| 5 | The OLMA stays on after the mission. The player ends it in the settings. | Browser test |
+| 6 | Afterwards the friend points to the pig race ([FR-077](#proposed-fr-077)). | Browser test |
 
 ### <a id="proposed-fr-084"></a>FR-084 The man with the dog
 
@@ -725,7 +741,7 @@ Not measured: a real phone and Adrian's Windows PC. A test with an emulated phon
 
 ### <a id="proposed-fr-097"></a>FR-097 Start screen tells who and where
 
-Status: **Confirmed** by Adrian on 2 January 2027. Not built yet, it waits until the conversion of [plan-005](plan/plan-005-code-structure.md) is done.
+Status: **Confirmed** by Adrian on 2 January 2027. Built on 2 January 2027, not yet in the preview.
 
 Why: Adrian wants the figures to be described more personally, who they are and not how they look, and a few words for every start place about what is there and what is special. Today the figure texts mostly describe looks. A place card shows the short hint of the hotspot (for example «FC St. Gallen, Winkeln»), and phones show only the name.
 
@@ -755,6 +771,14 @@ Texts, in German as in the game. The names stay.
 | 6 | The texts belong to 2027 ([NFR-013](#nfr-013)). | `tools/test.sh years` |
 | 7 | All existing descriptions of places (old town, stadium, squares, hotspot list, map, short description on the place cards) stay unchanged. The new texts are only added on the start screen. | Review: `hotspots.json` unchanged |
 
+Test results of 2 January 2027:
+
+| Points | Result |
+|---|---|
+| 1, 2, 5, 6, 7 | Fulfilled: content check, unit tests, `hotspots.json` unchanged |
+| 3, 4 | Fulfilled in a browser without graphics card: texts on PC and phone, pictures of phone portrait and landscape checked. On the phone the screen scrolls, the text and «Los gehts» stay in sight |
+| Picture comparison | Open, to be done on Adrian's PC. The start screen looks different on purpose |
+
 Not part of this: a match with spectators at the stadium. Today the players are standing figures and the stands are empty, the match day is [FR-063](#fr-063).
 
 
@@ -779,7 +803,7 @@ Not part of this: taking part in the match. The training at Espenmoos ([FR-070](
 
 ### <a id="proposed-fr-083"></a>FR-083 OpenAir St. Gallen in detail
 
-Status: **Proposed**. Nothing is built. Adrian asked on 2 January 2027 to have the event fully specified from what can be found online. Facts and links: [openair.md](assets/sources/openair.md).
+Status: **Confirmed** by Adrian on 2 January 2027. Nothing is built. Adrian asked on 2 January 2027 to have the event fully specified from what can be found online. Facts and links: [openair.md](assets/sources/openair.md).
 
 The festival lies on the flat meadow inside the bend of the Sitter near Bruggen. According to the map data it is inside the measured area, about 3.8 km west of Marktplatz, around x -3800, z 1200. The ground there is nearly flat and rises to the west. This has not been tried in the game.
 
@@ -798,24 +822,24 @@ flowchart TB
 |---:|---|---|
 | 1 | The event exists in 2027 only ([NFR-013](#nfr-013)). It uses the real ground, river, paths, bridge and farm houses of the place. | Test of the years, walk |
 | 2 | The places stand as on the festival's site plan of 2026: main entrance in the west, Sitterbühne at the river near the bridge, Sternenbühne north of it, Intro on the river bank, Plaza on the rise opposite the Sitterbühne, Campo in the south-west, Day Dance at the southern tip. | Compare a view from above with the plan |
-| 3 | Sitterbühne and Sternenbühne are large roofed stages with light, two screens and figures playing. The Intro is a tent, Campo and Plaza are small open stages, Day Dance is a dance floor with a DJ. | Visit all six |
+| 3 | The stages carry their real names, without logos. Sitterbühne and Sternenbühne are large roofed stages with light, two screens and figures playing. The Intro is a tent, Campo and Plaza are small open stages, Day Dance is a dance floor with a DJ. | Visit all six |
 | 4 | At least 600 tents stand on the meadows and up to the edge of the forest, in many colours, with pavilions, tarps, camp chairs and fire places. Paths between them stay free. A phone may show fewer. | Walk through, count of the content |
 | 5 | Camp life can be seen: sausages over a fire, home-made bars, people playing Jass, people lying on straw, someone washing in the Sitter. | Walk through |
 | 6 | At least eight food and drink stands with own invented names: sausage, cheese, burger, pizza from a three-wheeler, Asian, Mexican, bar, milk bar. | Read all signs |
 | 7 | Also there: info stand, Sanität, toilets, showers, deposit stand, merch tent, lockers and a raised wheelchair platform at both large stages. | Find each |
-| 8 | Paths at the entrance, before the stages and between the tents are muddy with puddles and straw. Footsteps sound wet there. Most figures wear rubber boots, rain jackets or ponchos, and all wear a wristband. | Walk, Adrian looks and listens |
+| 8 | Paths at the entrance, before the stages and between the tents are muddy with puddles and straw. The mud is there in any weather. Footsteps sound wet there. Most figures wear rubber boots, rain jackets or ponchos, and all wear a wristband. | Walk, Adrian looks and listens |
 | 9 | A large crowd stands before a playing stage and moves to the music, others walk between the places ([FR-062](#fr-062)). At least 150 figures are seen before the Sitterbühne, fewer on a phone. | Count, speed test |
 | 10 | Invented bands play music generated in the game ([FR-067](#fr-067)). The two large stages take turns, the screens show the name of the band. Music gets louder near a stage and is heard faintly on the whole meadow. No name belongs to a real band, which is checked by a web search. | Adrian listens, search per name |
 | 11 | Sponsor places are neutral («Bank-Lounge», «Festivalshop»). No logo, no real person, no photo or recording of the real festival is used. | Review of all signs and files |
 | 12 | While the event is active no car, bus or scooter drives on the festival ground. Without the event the meadow and its roads are as before ([FR-061](#fr-061)). | Drive to the edge, normal day |
-| 13 | When the event is chosen, the start screen offers «Haupteingang OpenAir» as start place, and the large map marks the ground. | Start there |
+| 13 | When the event is chosen, the start screen offers «Haupteingang OpenAir» as start place, and the large map marks the ground. The ground can also be reached on foot over the bridge across the Sitter. | Start there, walk over the bridge |
 | 14 | A phone keeps the same frame rate as at Marktplatz on a normal day, with an allowance of 10 % ([NFR-002](#nfr-002)). | Measurement |
 
 Sample first: one corner before the Sitterbühne with the stage, ten tents, one food stand, ten figures and a muddy path. The rest is built after Adrian has confirmed the look.
 
 ### <a id="proposed-fr-083-mission"></a>FR-076 Mission «Uf a s OpenAir» in detail
 
-Status: **Proposed**.
+Status: **Confirmed** by Adrian on 2 January 2027.
 
 | # | Requirement | Checked by |
 |---:|---|---|
@@ -832,15 +856,15 @@ Why: Adrian asked on 2 January 2027 whether 50 pictures per second are noticeabl
 
 | # | Requirement | Checked by |
 |---:|---|---|
-| 1 | Next to the picture quality, the settings offer «Bilder pro Sekunde» with 30, 40, 50, 60 and «Unbegrenzt». | Browser test |
-| 2 | The default is «Unbegrenzt»: as today, one picture for each refresh of the screen. | Unit test |
+| 1 | Next to the picture quality, the settings offer «Bilder pro Sekunde» with 30, 40, 50 and 60. 60 is the most (Adrian, 2 January 2027). | Browser test |
+| 2 | The default is 60. A former choice «Unbegrenzt» becomes 60. | Unit test |
 | 3 | A change works at once, without reloading, and is kept after a restart. | Unit test, browser test |
 | 4 | A switch next to it shows the measured pictures per second in the game, off by default. | Browser test |
 | 5 | With a limit, the average rate is at most 1 picture per second off the chosen one, if the screen and the device are fast enough. A screen refreshing at 60 Hz cannot space 40 or 50 pictures evenly, the settings say so in one line. | Unit test, Adrian tries it |
 | 6 | Walking, driving, traffic and the camera are equally fast at every step. | Unit test |
-| 7 | A limit does not lower the picture size of the level «niedrig» ([FR-040](#fr-040)). | Unit test |
+| 7 | A limit below 60 does not lower the picture size of the level «niedrig» ([FR-040](#fr-040)). | Unit test |
 | 8 | Available on PC and phone, in both years. | Browser test |
-| 9 | The speed tests for [NFR-001](#nfr-001) run without a limit. | `tools/test.sh speed` |
+| 9 | The speed tests for [NFR-001](#nfr-001) run with the default of 60. | `tools/test.sh speed` |
 
 Found in the code: movement and traffic are computed from the elapsed time. One exception: in a bus or train the view swings back to straight ahead by a fixed step per picture, so it would do so more slowly at 30. This is fixed as part of point 6.
 
@@ -858,6 +882,63 @@ Why: Adrian asked on 2 January 2027 for one more figure: a somewhat fat man at t
 | 4 | Their lines never overlap, and Trudi's «Wötsch e Wurst?» to the player comes after this exchange. | Unit test, Adrian listens |
 | 5 | While the player stays near, he now and then says one of the other lines of his profile, at most once every 20 seconds. | Unit test |
 | 6 | He has his own generated voice, different from the other figures. The joke is never about his body. | Adrian listens, review of the lines |
+
+### <a id="proposed-fr-104"></a>FR-104 Plants and animals of St. Gallen
+
+Status: **Confirmed** by Adrian on 2 January 2027, with the proposals for the open questions. Not built yet. Adrian asked on 2 January 2027 to define the flora and fauna of St. Gallen. Facts, models and licences: [flora-and-fauna.md](assets/sources/flora-and-fauna.md).
+
+Today the districts have about 112,000 trees at measured places, all with the same two kinds of crown. There are flower beds and tubs, birds can be heard, and no animal is visible.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Every kind of plant and animal, and every area with its kinds and numbers, is an entry in the content of 2027. A new kind or area needs no program code ([NFR-014](#nfr-014)). A short guide says how. | Add one kind by the guide, content check with a broken entry |
+| 2 | Trees stay where they were measured and keep their height and crown width. Only their look depends on the area. Bushes and flowers stand where the map shows parks, gardens, forest or water banks. | Compare six places before and after |
+| 3 | Animals appear in the areas of the table below, in about these numbers. | Visit each area |
+| 4 | Animals move as in the table. They avoid the player and the traffic, nobody can hurt or run over them. | Walk and drive towards them |
+| 5 | Animals are computed and drawn only near the player. A phone shows about half. The speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). All files for plants and animals are at most 3 MB, part of the 8 MB of [FR-089](#proposed-fr-089). | `tools/test.sh speed` and `memory` before and after, size of the folder |
+| 6 | Nothing of it appears in 1910 ([NFR-013](#nfr-013)). | Test of the years |
+| 7 | Every model is listed with its source and licence ([NFR-005](#nfr-005)). | Review against the list |
+
+The numbers are the animals visible around the player. The choice of kinds per area is an estimate until it is checked against data or by Adrian.
+
+| Area | Plants | Animals, about | Behaviour |
+|---|---|---|---|
+| Old town, Klosterhof | Single limes, flower tubs | 12 pigeons, 6 sparrows, 10 swifts, 1 dog, 1 cat | Pigeons and sparrows peck and fly up, swifts circle high above the abbey, the dog walks with its owner |
+| Stadtpark | Large old limes, beeches, chestnuts, flower beds | 8 pigeons, 4 crows, 2 dogs, no squirrel | Crows walk on the grass |
+| Drei Weieren | Willows, alders, reeds, bushes | 8 ducks, 2 crows, 1 squirrel | Ducks swim and dive |
+| Rosenberg | Garden trees, hedges, blooming shrubs | 2 squirrels, 2 cats, 1 dog | Squirrels run up trunks, cats sit on walls |
+| Sitter valley | Alders, willows, maples, firs, thick undergrowth | 4 ducks, 1 fox, 2 crows | The fox runs away early |
+| Residential quarters | Fruit trees, maples, hedges, front gardens | 2 cats, 2 dogs, 4 sparrows | Dogs walk with their owners |
+| Edge of the town | Meadows with fruit trees, forest edge | 6 cows, 1 fox | Cows graze and stay on their pasture |
+
+Sample first: the jetty at Drei Weieren with three kinds of trees, one bush, reeds and six ducks. The rest is built after Adrian has confirmed the look. It starts after the samples for bus, light and people ([FR-089](#proposed-fr-089)).
+
+Not part of this: swans (not documented for these places), the Wildpark Peter und Paul, and the dog of [FR-084](#fr-084). Seasons ([FR-103](#proposed-fr-103)) would only change the colour of the leaves.
+
+### Open questions for FR-104
+
+Decided by Adrian on 2 January 2027 as proposed.
+
+| # | Question | Decision |
+|---:|---|---|
+| 1 | Duck, sparrow, crow and squirrel were only found with the licence CC BY, but [FR-089](#proposed-fr-089), point 7, allows only CC0 or self-made. Allow CC BY with the author named in the info menu? | Yes, for models of animals and plants |
+| 2 | Is the jetty at Drei Weieren the right sample? | Yes |
+| 3 | If the city publishes no tree data with species, is the estimate per area enough? | Yes |
+
+### <a id="proposed-fr-106"></a>FR-106 Natural grass
+
+Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked on 2 January 2027 for more natural grass. Today meadows are one flat, evenly tinted picture. The other surfaces are covered by [FR-089](#proposed-fr-089), point 11.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | On a PC, single blades and a few flowers stand near the player (about 25 m) and move lightly in the wind. Farther away only the picture is seen, without a visible edge. | Walk over a meadow |
+| 2 | Meadows have several shades of green and patches instead of one even colour. | Pictures before and after, Adrian compares |
+| 3 | Lawns in parks such as the Stadtpark are short. Meadows at Drei Weieren and at the edge of the town are high. Which is which is content, not program code ([NFR-014](#nfr-014)). | Visit the places, change one entry |
+| 4 | A phone shows only the better picture of points 2 and 3, without blades. | Compare on the phone |
+| 5 | The speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). | `tools/test.sh speed` and `memory` before and after |
+| 6 | 2027 only ([NFR-013](#nfr-013)). Pictures are self-made or CC0 and listed ([NFR-005](#nfr-005)). | Test of the years, review |
+
+Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
 
 ### <a id="proposed-fr-105"></a>FR-105 Displays, signs and posters
 

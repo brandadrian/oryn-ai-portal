@@ -24,11 +24,15 @@ function createStore(kept: Record<string, string> = {}) {
 }
 
 describe('frame rate', () => {
-  it.each([60, 75, 120, 144])('meets the limit on a %i Hz screen', (screen) => {
+  it.each([50, 60, 75, 120, 144])('meets the limit on a %i Hz screen', (screen) => {
     for (const limit of FRAME_LIMITS) {
-      const wanted = limit === 0 ? screen : Math.min(screen, limit);
+      const wanted = Math.min(screen, limit);
       expect(Math.abs(picturesPerSecond(screen, limit) - wanted)).toBeLessThanOrEqual(1);
     }
+  });
+
+  it('shows every refresh of a screen that is a little faster than 60 Hz', () => {
+    expect(picturesPerSecond(61, 60)).toBe(61);
   });
 
   it('does not catch up after a break', () => {
@@ -45,15 +49,16 @@ describe('frame rate', () => {
     expect(rate).toBe(50);
   });
 
-  it('starts without a limit and keeps the choice', () => {
+  it('starts with 60, also after a former choice without a limit, and keeps the choice', () => {
     const store = createStore();
     const first = new FrameRate(store);
-    expect([first.limit, first.isShown]).toEqual([0, false]);
+    expect([first.limit, first.isShown]).toEqual([60, false]);
     first.setLimit(50);
     first.setShown(true);
     const second = new FrameRate(store);
     expect([second.limit, second.isShown]).toEqual([50, true]);
-    expect(new FrameRate(createStore({ bilderProSekunde: '7' })).limit).toBe(0);
+    for (const former of ['0', '7'])
+      expect(new FrameRate(createStore({ bilderProSekunde: former })).limit).toBe(60);
   });
 
   it('works without storage', () => {

@@ -5,8 +5,9 @@
 #guide nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px}
 #guide button{background:#ffffff0b;border:1px solid #fff2;border-radius:6px;color:white;cursor:pointer;text-align:left;font:600 15px Arial;padding:12px}
 #guide button:hover{background:#344d40;border-color:#cafa76}
-#guide button small{letter-spacing:.65px;color:#cafa76;margin:5px 0 0;font-size:11px}
+#guide button small{letter-spacing:0;font-weight:400;color:#cafa76;margin:5px 0 0;font-size:11px}
 #guide #exitGuide{float:right}#help{font-size:clamp(10px,1vw,14px)}
 #guideTrigger{position:absolute;top:calc(5vh + 64px);right:3vw;color:#fff;background:#142221da;border:1px solid #fff5;padding:9px 14px;font:600 12px Arial;border-radius:24px;cursor:pointer}
 #guideTrigger:hover{background:#253e34}
 #big{z-index:8}
+#guide h3{font:600 14px Arial;color:#cafa76;margin:20px 0 9px}

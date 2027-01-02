@@ -62,6 +62,7 @@ const SCRIPTS=[
  "js/ui/camera.js",
  "js/ui/travel.js",
  "js/ui/citymap.js",
+ "js/ui/hotspots.js",
  "js/ui/guide.js",
  "js/ui/info.js",
  "js/ui/settings.js",

@@ -10,7 +10,7 @@ let g=c.getContext('2d'),{width:W,height:H}=c,{x:X,z:Z,k}=mapView,sx=q=>W/2+(q-X
 g.fillStyle='#293940';g.fillRect(0,0,W,H);g.save();g.translate(W/2,H/2);g.scale(k,k);g.translate(-X,-Z);mapPieces(g,X-W/2/k,X+W/2/k,Z-H/2/k,Z+H/2/k,k);g.restore()
 g.textAlign='center';g.shadowColor='#000';g.shadowBlur=4;let used=[]
 let text=(t,px,pz,size,col='#fff')=>{g.font='bold '+size*big+'px Arial';let w=g.measureText(t).width/2+4,h=size*big;if(px<-20||pz<0||px>W+20||pz>H||used.some(([a,b,c,d])=>Math.abs(a-px)<c+w&&Math.abs(b-pz)<(d+h)*.6))return;used.push([px,pz,w,h]);g.fillStyle=col;g.fillText(t,px,pz)}
-if(k>.45)for(let p of guideStops){let px=sx(p.X),pz=sz(p.Z);g.fillStyle='#cafa76';g.beginPath();g.arc(px,pz,3.5*big,0,7);g.fill();text(p.name,px,pz-8,12,'#e9f6d2')}
+if(k>.45)for(let [name,,X,Z] of Object.values(HOTSPOTS).flat()){let px=sx(X),pz=sz(Z);g.fillStyle='#cafa76';g.beginPath();g.arc(px,pz,3.5*big,0,7);g.fill();text(name,px,pz-8,12,'#e9f6d2')}
 for(let [n,kind,U,V] of districts.places)if(kind=='suburb'||k>.35)text(n,sx(U),sz(V),kind=='suburb'?14:11)
 g.shadowBlur=0
 if(!drive){g.fillStyle='#6bd8ff';g.beginPath();g.arc(sx(cx),sz(cz),4.5,0,7);g.fill()}

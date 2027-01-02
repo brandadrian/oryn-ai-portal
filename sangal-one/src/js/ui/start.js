@@ -1,6 +1,5 @@
 // SANGAL ONE · Startbildschirm: Spielfigur und Startort wählen. Dahinter steht die Figur schon am gewählten Ort
-// [Name, Gegend, Standort, Blickziel]
-const START_PLACES=[['Marktplatz','Altstadt',-151,-153,-143,-157.5],['Bahnhof','Bahnhofplatz',-488,120,-562,125],['Olma','Messegelände',480,-800,440,-822],['Drei Weieren','Mannenweier',598,406,594,466],['Stadion','FC St. Gallen, Winkeln',-5320,1890,-5372,1810]]
+const START_PLACES=['Marktplatz','Bahnhof','Universität','Olma','Drei Weieren','Stadion'].map(hotspot)
 let starting=false,showStart,beginGame,startCamera
 {
 const root=document.documentElement,panel=document.createElement('main');panel.id='start';panel.hidden=true

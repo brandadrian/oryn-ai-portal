@@ -21,9 +21,20 @@ Match day, OLMA, Kinderfest and Aufgetischt are planned in [plan-004](../plan/pl
 
 | Idea | Needs |
 |---|---|
-| Outraged pedestrians when you order mustard with your bratwurst | Bratwurst stand, reactions |
 | Secret mustard black market | Missions |
 | OLMA bratwurst as a legendary item | Items |
+
+## Running gags
+
+| Idea | Needs |
+|---|---|
+| The man with the «Stutz» remembers the player and wants more each time, at the end he asks «Nimmsch au Twint?» | FR-053 |
+| Pipo already stands wherever the Rega flies, even on a roof | FR-047, FR-052 |
+| Saba grumbles uphill, Ueli says «Exgüsi» to lamp posts | FR-049 |
+| The sales guy passes on a scooter and calls «Bin im Call!» | FR-041, FR-058 |
+| Jakob's millions grow with each meeting, but he asks for money to park | FR-058 |
+| An escaped Olma piglet runs through the city. Whoever catches it gets a bratwurst | Animal, FR-068 |
+| The bus closes its door right in front of the player | FR-037 |
 
 ## Missions and action
 
@@ -57,7 +68,8 @@ Match day, OLMA, Kinderfest and Aufgetischt are planned in [plan-004](../plan/pl
 |---|---|
 | Inside the Stiftsbibliothek with felt slippers | Interior, sources |
 | Wildpark Peter und Paul | Map data in the north, animals |
-| A Beizli to go inside | Interior |
+| An Erststockbeizli to go inside | Interior |
+| A Biberladen and a shop with embroidery | Interior, goods |
 | Säntispark in Abtwil: go inside for bathing, slides and sport. Adrian wants the city to look good first | Map data west of Winkeln, interior, swimming and sliding |
 
 ## Weather and atmosphere

@@ -91,13 +91,14 @@ Files are below `src/js/`. Each package works in its own copy and only changes i
 | [FR-050](../requirements/software-requirements-specification.md#fr-050), [FR-043](../requirements/software-requirements-specification.md#fr-043) | **Blumenbergplatz and Grabenhalle:** `city/places/blumenbergplatz.js`, `grabenhalle.js` | Opus | Describes photos | In progress |
 | [FR-046](../requirements/software-requirements-specification.md#fr-046) | **Appenzeller Bahn:** `traffic/railway.js`, `railway-data.js`, `tools/build_railway.py` | Opus: track, traffic, stops | – | In progress |
 | [FR-057](../requirements/software-requirements-specification.md#fr-057), [FR-058](../requirements/software-requirements-specification.md#fr-058), [FR-059](../requirements/software-requirements-specification.md#fr-059) | **University, its figures and spoken lines:** `city/places/university.js`, `people/campus-people.js`, `audio/voices.js` | Opus | Lines of the students | In progress |
+| [FR-068](../requirements/software-requirements-specification.md#fr-068) | **Bratwurst stands and the grandmother:** `people/mustard.js` | Opus | Her lines | Planned |
 | [FR-050](../requirements/software-requirements-specification.md#fr-050) | **Station and surroundings:** `city/places/station.js` | Opus | Assigns shops | Planned |
 | [FR-042](../requirements/software-requirements-specification.md#fr-042) | **Neumarkt and Multergasse:** `city/places/neumarkt.js`, `city/old-town/multergasse.js` | Opus | Assigns shops | Planned |
 | [FR-043](../requirements/software-requirements-specification.md#fr-043), [FR-047](../requirements/software-requirements-specification.md#fr-047) | **Kantonsspital, Rega, Stadtpark:** `city/places/hospital.js`, `city-park.js`, `traffic/helicopter.js` | Opus | Park furniture | Planned |
 | [FR-044](../requirements/software-requirements-specification.md#fr-044), [FR-045](../requirements/software-requirements-specification.md#fr-045) | **Stadium and Olma:** `city/places/stadium.js`, `olma.js` | Opus | Flags, fences | Planned |
 | [FR-051](../requirements/software-requirements-specification.md#fr-051) | **Drei Weieren:** `city/places/south.js` | Opus | Info texts | Planned |
 | [FR-027](../requirements/software-requirements-specification.md#fr-027) | **Two radio stations, Balkan and polka:** `audio/radio.js` | Sonnet: sound and check | Melodies and rhythms | Planned |
-| [FR-038](../requirements/software-requirements-specification.md#fr-038) | **Hotspots and info texts:** `ui/guide.js`, `ui/place-info.js` | Opus | Info texts | Planned |
+| [FR-038](../requirements/software-requirements-specification.md#fr-038) | **Hotspots and info texts:** `ui/hotspots.js`, `ui/guide.js` | Opus | – | Done |
 
 **Done when** each place is recognisable next to a free photo and the frame rates of stage 3 are kept. Shops keep their real names (O-03).
 
@@ -118,7 +119,7 @@ Decisions made on the way:
 | FR-046 | Watch a passage at Marktplatz and Spisertor, check track and stops against OpenStreetMap, colours against a recent photo | Not tested yet |
 | FR-047 | Watch an approach, landing and departure, check the landing place against sources | Not tested yet |
 | FR-027 | Switch through all stations, listen to a recording of both new ones | Not tested yet |
-| FR-048 | Start at each of the five places, on PC and emulated phone | Not tested yet |
+| FR-048 | Start at each of the six places, on PC and emulated phone | Not tested yet |
 | FR-049 | Play both characters, punch a pedestrian with Saba, check that Ueli cannot | Not tested yet |
 | FR-050 | Compare with photos side by side, walk around | Not tested yet |
 | FR-051 | Compare with photos side by side, walk around all three ponds | Not tested yet |
@@ -130,6 +131,7 @@ Decisions made on the way:
 | FR-057 | The same, arrive through the hotspot | Not tested yet |
 | FR-058 | Arrive through the hotspot, listen to all lines, check the sources of the quotes | Not tested yet |
 | FR-059 | Recognise the recordings again with speech recognition | Not tested yet |
+| FR-068 | Buy with and without mustard at both stands, run away, give up, with keys and touch | Not tested yet |
 
 ## Stage 5: Merge and test
 

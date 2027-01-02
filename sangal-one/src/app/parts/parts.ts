@@ -74,6 +74,7 @@ export interface Parts {
   search: typeof import('./ui/search');
   info: typeof import('./ui/info');
   settings: typeof import('./ui/settings');
+  touchMenu: typeof import('./ui/touch-menu');
   placeInfo: typeof import('./ui/place-info');
   start: typeof import('./ui/start');
   input: typeof import('./ui/input');

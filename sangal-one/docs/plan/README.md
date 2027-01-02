@@ -21,7 +21,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-015](plan-015-muehleggbahn.md) | Ride the Mühleggbahn to St. Georgen | Sample built, waits for the look |
 | [plan-014](plan-014-logo.md) | Logo of the game | Implemented, look in the running game open |
 | [plan-017](plan-017-displays.md) | Departure boards, one style for the screen, posters | In progress |
-| [plan-022](plan-022-simple-touch.md) | Simple touch controls with few buttons | In progress |
+| [plan-024](plan-024-simple-touch.md) | Simple touch controls with few buttons | In progress |
 
 **Order of work** (Adrian, 2 January 2027): plan-005, then the training at Espenmoos ([FR-070](../software-requirements-specification.md#proposed-fr-070), [FR-082](../software-requirements-specification.md#proposed-fr-082)), the phone at the bottom right and the faster first load ([FR-095](../software-requirements-specification.md#proposed-fr-095)), then light and people with the Marktplatz as the sample, buses and trains, and after that the HSG.
 

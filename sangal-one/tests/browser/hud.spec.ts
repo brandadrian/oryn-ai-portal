@@ -14,12 +14,15 @@ const PARTS = [
   '#soundTrigger',
   '#settingsTrigger',
   '#infoTrigger',
+  '#moreTrigger',
   '#tc .stick',
   '#tc .bE',
   '#tc .bS',
-  '#tc .bH',
+  '#tc .bP',
+  '#tc .bN',
+  '#tc .bF',
 ];
-const BUTTONS = ['#guideTrigger', '#soundTrigger', '#settingsTrigger', '#infoTrigger', '#tc .btns button'];
+const BUTTONS = ['#moreTrigger', '#more button', '#tc .btns button'];
 
 const faults = (page: Page): Promise<string[]> =>
   page.evaluate((parts) => {

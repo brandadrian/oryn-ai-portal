@@ -1150,7 +1150,7 @@ All three parts: only 2027, 1910 stays unchanged ([NFR-013](#nfr-013)).
 
 ### <a id="proposed-fr-127"></a>FR-127 Simple touch controls
 
-Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-022](plan/plan-022-simple-touch.md). Changes [FR-014](#fr-014), [FR-049](#fr-049) and [FR-114](#proposed-fr-114).
+Status: **Confirmed** by Adrian on 2 January 2027. Order of work in [plan-024](plan/plan-024-simple-touch.md). Changes [FR-014](#fr-014), [FR-049](#fr-049) and [FR-114](#proposed-fr-114).
 
 Why: Adrian finds the controls on the phone too complicated, with too many buttons. Today nine buttons are visible on foot with Saba. Five of them cover the figure, one is only called «E» and one «Prcc».
 
@@ -1160,7 +1160,7 @@ Why: Adrian finds the controls on the phone too complicated, with too many butto
 |---:|---|---|
 | 1 | The joystick stays at the bottom right. Pulled a little the figure walks, pulled to the edge it runs, and the ring lights up. There is no sprint button. | Unit test, browser test |
 | 2 | One wide action button at the bottom left names what is possible right now, for example «Einsteigen», «Ausleihen», «Mitfahren» or «Aussteigen». Without anything to do it is not there. No button is called «E». | Browser test on foot, beside and in a vehicle |
-| 3 | Below it are two small buttons, always at the same two places: on foot «Hüpfen» and, with Saba, «Boxen», in a vehicle «Bremsen» and «Hupe». | Browser test |
+| 3 | Below it are two small buttons, always at the same two places: on foot «Hüpfen» and, with Saba, «Boxen», in a vehicle «Bremse» and «Hupe». | Browser test |
 | 4 | A second way to ride («Selber fahren», «Ansicht») takes the place of «Boxen». So there are never more than three buttons at the bottom left. | Browser test beside a bus |
 | 5 | There is no button for «Prcc». Saba still grumbles on his own, on a PC also with the key P. | Browser test |
 | 6 | One menu button at the top right opens a short list: Hotspots, sound, settings, controls, and the radio in a vehicle that has one. A tap beside the list closes it. The city goes on meanwhile. | Browser test |

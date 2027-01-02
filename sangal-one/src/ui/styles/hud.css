@@ -18,7 +18,6 @@
 /* A finger needs more room than a mouse */
 html.touch {
   --hud-button: 44px;
-  --hud-right: max(3vw, env(safe-area-inset-right));
 }
 
 /* Surfaces: the sentence of a mission, hints, the line of a bus and the help line */
@@ -130,7 +129,7 @@ html.touch {
   display: none;
 }
 
-/* Round buttons for the thumb */
+/* Buttons for the thumb */
 #tc button {
   color: var(--hud-text);
   background: var(--hud-surface);
@@ -138,7 +137,7 @@ html.touch {
   box-shadow: var(--hud-shadow);
   font: 700 14px/1.1 Arial;
 }
-#tc button.on {
+#tc .btns button.on {
   color: var(--hud-on-accent);
   background: var(--hud-accent);
 }
@@ -151,49 +150,102 @@ body:has(#mission:not([hidden])):has(#busLine:not([hidden])) #say {
   top: calc(5vh + 176px);
 }
 
-/* On a phone the small line below the logo would be too small to read */
-html.touch header small {
-  display: none;
+/* On a phone: map at the top left, menu at the top right, the name of the place between them */
+html.touch {
+  --hud-corner: calc(12px + env(safe-area-inset-top));
+  --hud-left: calc(12px + env(safe-area-inset-left));
+  --hud-right: calc(12px + env(safe-area-inset-right));
 }
 html.touch footer {
-  top: calc(5vh + 42px);
+  top: var(--hud-corner);
+  bottom: auto;
+  left: var(--hud-left);
 }
 html.touch #map {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 html.touch #loc {
   padding: 2px 10px;
 }
-html.touch #msg {
-  font-size: 17px;
+html.touch aside {
+  top: var(--hud-corner);
+  right: calc(var(--hud-right) + var(--hud-row));
 }
-/* The phone in the hand needs the room of the buttons, they come back when it is put away */
-html.touch:has(#phone.open) :is(#guideTrigger, #soundTrigger, #settingsTrigger, #infoTrigger) {
+html.touch #msg {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: var(--hud-button);
+  font-size: 17px;
+  line-height: 1.2;
+}
+html.touch #count:empty {
+  display: none;
+}
+#moreTrigger {
+  position: absolute;
+  top: var(--hud-corner);
+  right: var(--hud-right);
+  display: grid;
+  place-items: center;
+  width: var(--hud-button);
+  height: var(--hud-button);
+  padding: 0;
+  color: var(--hud-text);
+  background: var(--hud-surface);
+  border: 1px solid var(--hud-line);
+  border-radius: var(--hud-radius);
+  box-shadow: var(--hud-shadow);
+  font: var(--hud-font);
+  touch-action: manipulation;
+}
+#moreTrigger[aria-expanded='true'] {
+  color: var(--hud-on-accent);
+  background: var(--hud-accent);
+}
+/* Above the phone in the hand */
+#more {
+  position: absolute;
+  z-index: 9;
+  top: calc(var(--hud-corner) + var(--hud-row));
+  right: var(--hud-right);
+  min-width: 180px;
+  overflow: hidden;
+  background: #102022fa;
+  border: 1px solid var(--hud-accent);
+  border-radius: var(--hud-radius);
+  box-shadow: var(--hud-shadow);
+}
+#more > button {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 18px;
+  color: var(--hud-text);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font: 600 16px Arial;
+  text-align: left;
+}
+#more > button + button {
+  border-top: 1px solid var(--hud-line);
+}
+#more > button.on {
+  color: var(--hud-on-accent);
+  background: var(--hud-accent);
+}
+#more[hidden],
+html:not(.driving) #more > .bT,
+html.riding #more > .bT,
+#big:not([hidden]) ~ :is(#moreTrigger, #more) {
   display: none;
 }
 
 @media (orientation: landscape) {
-  /* Little height: two rows beside the phone in the pocket, above the joystick */
-  html.touch {
-    --hud-top: calc(5vh + 42px);
-  }
-  html.touch:has(#phoneTrigger) {
-    --hud-right: calc(62px + env(safe-area-inset-right));
-  }
-  html.touch #infoTrigger {
-    top: var(--hud-top);
-  }
-  html.touch #guideTrigger {
-    right: calc(var(--hud-right) + var(--hud-row));
-  }
-  html.touch #settingsTrigger {
-    right: var(--hud-right);
-    top: calc(var(--hud-top) + var(--hud-row));
-  }
-  html.touch #soundTrigger {
-    right: calc(var(--hud-right) + var(--hud-row));
-  }
-  /* Between the logo and the name of the place */
+  /* Between the map and the name of the place */
   html.touch:not(.training) #mission {
     max-width: min(300px, 40vw);
   }
@@ -203,18 +255,20 @@ html.touch:has(#phone.open) :is(#guideTrigger, #soundTrigger, #settingsTrigger, 
   html.touch #say {
     max-width: min(320px, 42vw);
   }
+  /* Between the map and the phone in the hand */
+  html.touch:has(#phone.open) #say {
+    left: calc(50vw - 155px);
+    max-width: calc(100vw - 540px);
+  }
   /* A long name of a place would reach under the phone in the hand */
   html.touch:has(#phone.open) aside {
     display: none;
   }
-  html.touch aside {
-    right: max(3vw, env(safe-area-inset-right));
-  }
 }
 @media (orientation: portrait) {
-  /* Logo, map and buttons fill the top: texts come below them, one under the other, left of the phone */
+  /* Map and menu fill the top: texts come below them, one under the other, left of the phone */
   html.touch {
-    --hud-below: calc(5vh + 212px + env(safe-area-inset-top));
+    --hud-below: calc(var(--hud-corner) + 128px);
     --hud-between: calc(100vw - 124px);
   }
   html.touch #msg {

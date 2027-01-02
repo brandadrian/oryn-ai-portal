@@ -1,5 +1,5 @@
-// The standard bus as a loaded model (FR-087): glass, lacquer and lamps, doors, wheels and the form far away.
-// The shape and the names of its parts: tools/models/man_bus.py
+// A bus or a part of one as a loaded model (FR-087): glass, lacquer and lamps, doors, wheels, current collectors
+// and the form far away. The shapes and the names of their parts: tools/models/buses.py
 import { Mesh, MeshStandardMaterial, type Object3D, type Texture } from 'three';
 
 const DOOR_SECONDS = 1.1;
@@ -7,8 +7,8 @@ const DOOR_SECONDS = 1.1;
 const DOOR_SLIDE = 0.5;
 const DOOR_OUT = 0.09;
 const WHEEL_RADIUS_M = 0.48;
-const WINGS = ['1-a', '1-b', '2-a', '2-b', '3-a', '3-b'];
-const WHEELS = ['front-left', 'front-right', 'rear-left', 'rear-right'];
+const DOOR = /^door-\d-([ab])$/;
+const WHEEL = /^(far-)?wheel-/;
 
 const LACQUER = { roughness: 0.34, metalness: 0.1 };
 const GLASS = { roughness: 0.05, metalness: 0.4, transparent: true, depthWrite: false };
@@ -56,6 +56,8 @@ export interface BusModelDetail {
   hasExtras: boolean;
   /** Up to this distance the whole bus is shown, farther away the simple form */
   near: number;
+  /** The current collectors stand on this part */
+  hasPoles?: boolean;
 }
 
 function part(model: Object3D, name: string): Object3D {
@@ -86,7 +88,8 @@ export class BusModel {
   readonly #detail: BusModelDetail;
   readonly #near: Object3D;
   readonly #far: Object3D;
-  readonly #driver: Object3D;
+  /** Only the first part of a bus has one */
+  readonly #driver: Object3D | undefined;
   readonly #doors: { door: Object3D; x: number; z: number; way: number }[];
   readonly #wheels: Object3D[];
   #open = 0;
@@ -97,14 +100,19 @@ export class BusModel {
     this.#detail = detail;
     this.#near = part(model, 'near');
     this.#far = part(model, 'far');
-    this.#driver = part(model, 'driver');
+    this.#driver = model.getObjectByName('driver');
+    const poles = model.getObjectByName('poles');
+    if (poles) poles.visible = detail.hasPoles ?? false;
     part(model, 'extras').visible = detail.hasExtras;
-    this.#doors = WINGS.map((name) => {
-      const door = part(model, `door-${name}`);
+    this.#doors = [];
+    this.#wheels = [];
+    model.traverse((object) => {
+      const wing = DOOR.exec(object.name)?.[1];
       // Wing a is the front one, the front of a vehicle is towards -z
-      return { door, x: door.position.x, z: door.position.z, way: name.endsWith('a') ? -1 : 1 };
+      const way = wing === 'a' ? -1 : 1;
+      if (wing) this.#doors.push({ door: object, x: object.position.x, z: object.position.z, way });
+      if (WHEEL.test(object.name)) this.#wheels.push(object);
     });
-    this.#wheels = WHEELS.flatMap((name) => [part(model, `wheel-${name}`), part(model, `far-wheel-${name}`)]);
     this.#showForm(0);
   }
 
@@ -120,7 +128,7 @@ export class BusModel {
 
   update({ distance, speed, seconds, isAtStop, hasDriver }: BusState): void {
     this.#showForm(distance);
-    this.#driver.visible = hasDriver;
+    if (this.#driver) this.#driver.visible = hasDriver;
     const turn = (speed * seconds) / WHEEL_RADIUS_M;
     for (const wheel of this.#wheels) wheel.rotation.x -= turn;
     const step = seconds / DOOR_SECONDS;

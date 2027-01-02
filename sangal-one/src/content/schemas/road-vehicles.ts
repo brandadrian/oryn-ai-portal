@@ -22,6 +22,10 @@ const vehicleType = z.strictObject({
   front: z.number().optional(),
   /** Parts behind the joints: [length, joint to axle] */
   tails: z.array(pair).optional(),
+  /** Fastest speed in traffic in metres per second, where it is slower than the other vehicles */
+  cruise: z.number().optional(),
+  /** A bicycle of the traffic (FR-124): no engine, rings a bell once instead of honking, not boarded */
+  pedals: z.boolean().optional(),
 });
 
 const busLook = z.strictObject({

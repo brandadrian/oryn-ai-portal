@@ -118,7 +118,7 @@ export class South {
     const { signs } = this.content;
     const key = site.tile.key;
     if (key === '4,4') {
-      drawWestBath(site, this.#bathPictures);
+      drawWestBath(site, this.#bathPictures, signs.firstAid);
       drawWalks(site, BATH_LEVEL_M);
       drawWaterPolo(site);
     }

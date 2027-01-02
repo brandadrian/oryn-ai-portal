@@ -162,6 +162,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-101"></a>FR-101 | Frame rate control | In the settings the player can limit the pictures per second and show the real rate, to try out which difference is noticeable. Checks: [detail](#proposed-fr-101). | Should | S-01 | UC-01 |
 | <a id="fr-103"></a>FR-103 | Choose the season | Later, the player chooses spring, summer (default), autumn or winter in the settings. Checks: [detail](#proposed-fr-103). | Could | S-01 | UC-08 |
 | <a id="fr-102"></a>FR-102 | Hungry guest at the sausage stand | A friendly regular at Wurst-Trudi's stand on Marktplatz asks «Hets no Würst?» when the player comes near, and Trudi answers. Checks: [detail](#proposed-fr-102). | Could | S-01 | UC-01 |
+| <a id="fr-108"></a>FR-108 | Murmur of people and summer at Drei Weieren | Where people stand, a quiet murmur is heard. At Drei Weieren there are music from loudspeakers, splashing and far laughter. Checks: [detail](#proposed-fr-108). | Could | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -857,6 +858,38 @@ Why: Adrian asked on 2 January 2027 for one more figure: a somewhat fat man at t
 | 4 | Their lines never overlap, and Trudi's «Wötsch e Wurst?» to the player comes after this exchange. | Unit test, Adrian listens |
 | 5 | While the player stays near, he now and then says one of the other lines of his profile, at most once every 20 seconds. | Unit test |
 | 6 | He has his own generated voice, different from the other figures. The joke is never about his body. | Adrian listens, review of the lines |
+
+### <a id="proposed-fr-108"></a>FR-108 Murmur of people and summer at Drei Weieren
+
+Status: **Proposed**, waits for Adrian.
+
+Why: Adrian asked on 2 January 2027 for quiet conversations in the city where there are people, and at the ponds for background music from loudspeakers and splashing people. Only 2027.
+
+What exists: [FR-094](#proposed-fr-094) plays a crowd at fixed places of the old town, whether figures stand there or not. [FR-093](#proposed-fr-093) covers the splashes of the own swimming only. This requirement adds the other people and does not change these.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | A quiet murmur is heard where figures really stand or walk. It grows with their number and closeness. Without figures there is none. | Walk to a busy and to an empty street, unit test of the level |
+| 2 | No word can be understood, or it sounds Swiss German. | Adrian listens |
+| 3 | At Drei Weieren quiet music comes from loudspeakers on the lawns. It has a direction and gets quieter with distance. The music is made in the game like the radio, with a calm style. | Walk around the ponds |
+| 4 | At the water people are heard splashing, and now and then laughter from further away. | Walk to all three ponds |
+| 5 | It follows the volume «city», stays far quieter than the other sounds ([FR-026](#fr-026)) and stays within the limits of [FR-094](#proposed-fr-094): 40 MB of memory, loaded after the start, only CC0, CC BY or own. | Measurement, check of the source list |
+
+The game is always a summer day, so no switch for season or time of day is needed.
+
+#### Recordings
+
+Licences read on 2 January 2027 from the Freesound pages. Nobody has listened to them.
+
+| For | Recording | Licence | Length | State |
+|---|---|---|---:|---|
+| Murmur | [Talking in a theatre foyer](https://freesound.org/people/trezz77/sounds/546676/), trezz77 | CC0 | 1:03 | To download |
+| Murmur, second | [Small crowd in a room](https://freesound.org/people/Breviceps/sounds/457043/), Breviceps | CC0 | 0:16 | To download |
+| Splashing | [Splashing in a lake](https://freesound.org/people/vero.marengere/sounds/524524/), vero.marengere | CC0 | 0:15 | To download |
+| Swimming | [Jumping into a lake and swimming](https://freesound.org/people/lurpsis/sounds/444015/), lurpsis | CC0 | 0:42 | To download |
+| Swimming, second | [Swimming and paddling](https://freesound.org/people/tbsounddesigns/sounds/530158/), tbsounddesigns | CC0 | 0:17 | To download |
+| Laughter | [Women laughing outdoors](https://freesound.org/people/Martina_Leitschuh/sounds/582757/), Martina_Leitschuh | CC BY 4.0 | 0:02 | To download, credit in the game |
+| Music | none | own | | Made in the game |
 
 ## Assumptions and open issues
 

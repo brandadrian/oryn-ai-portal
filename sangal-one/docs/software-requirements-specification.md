@@ -165,6 +165,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-107"></a>FR-107 | Mission «Uf a d Olma» | A phone call invites the player to the OLMA, and accepting it switches the event on. Checks: [detail](#proposed-fr-107). | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
 | <a id="fr-106"></a>FR-106 | Natural grass | Lawns and meadows look natural, with blades, flowers and patches near the player. Checks: [detail](#proposed-fr-106). | Could | S-01 | UC-01 |
+| <a id="fr-120"></a>FR-120 | Continue after a reload | After the page is reloaded, the player stands where they were, without the start screen. Checks: [detail](#proposed-fr-120). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -938,6 +939,22 @@ Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked o
 | 6 | 2027 only ([NFR-013](#nfr-013)). Pictures are self-made or CC0 and listed ([NFR-005](#nfr-005)). | Test of the years, review |
 
 Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
+
+### <a id="proposed-fr-120"></a>FR-120 Continue after a reload
+
+Status: **Proposed**, waits for Adrian's confirmation. Not built.
+
+Why: Adrian asked on 2 January 2027 that the last position is kept in the browser. Today the place is only kept if the browser takes the page away, a reload by the player starts at the start screen.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | A reload of the same browser tab shows no start screen. The player stands at the same place (at most 3 m away) and looks in the same direction. The saved place is at most 2 seconds old. | Browser test on PC and phone |
+| 2 | Figure and settings are as before (already kept today). The place is kept per year, so 2027 and 1910 never use each other's place ([NFR-013](#nfr-013)). | Unit test |
+| 3 | A new tab, or a visit after the tab was closed, starts with the start screen as today. | Unit test, browser test |
+| 4 | On a scooter or bike the player continues on foot at the same place. In a bus or train the player stands where they last were on foot. A mission in progress is not kept and can be started again. | Unit test, browser test |
+| 5 | If the saved place cannot be read or lies outside the city, the start screen is shown. If it is inside a house, for example after an update, the player stands at the nearest free place. | Unit test |
+| 6 | A place in the address has priority over the saved place. The start screen stays reachable from the game. | Browser test |
+| 7 | If the page is interrupted several times in a row, the start screen is shown, as today. | Unit test |
 
 ## Assumptions and open issues
 

@@ -1232,7 +1232,7 @@ What exists: café tables at several places of the old town, among them four in 
 | # | Requirement | Checked by |
 |---:|---|---|
 | 1 | Every place of the first table below has tables, chairs or benches and sunshades outside, on the side where they are in reality. Trees or a pergola only where a photo or Adrian confirms them. | Picture per place, Adrian compares |
-| 2 | On a PC a third to a half of the tables are taken, with two to four guests each. They sit, talk and have drinks. On a phone about half as many guests. | Count per place |
+| 2 | On a PC about a third of the tables are taken, with two to four guests each. They sit, talk and have drinks. On a phone about half as many guests. | Count per place |
 | 3 | The guests are the new people of [FR-089](#proposed-fr-089). They look different from each other and do not all move at the same time. | Adrian looks |
 | 4 | Talking, clinking glasses and now and then a laugh are heard, quietly and only nearby: not louder than the terraces of today, silent beyond 28 m. It gets quieter with fewer visible guests. No word can be understood. No new recording. | Unit test of the level, Adrian listens |
 | 5 | The way to the door, the pavement and the carriageway stay free, and the player can walk past. | Walk to each door |
@@ -1241,7 +1241,7 @@ What exists: café tables at several places of the old town, among them four in 
 | 8 | The speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). If not, the number of guests goes down first. | `tools/test.sh speed` and `memory` |
 | 9 | Nothing of it appears in 1910. | Test of the years |
 
-Point 2 would replace point 12 of FR-111 («more than half of their tables», confirmed by Adrian on 2 January 2027, not built), also for the tables that are already in the game.
+Point 2 replaces point 12 of FR-111 («more than half of their tables»), also for the tables that are already in the game. Decided by Adrian on 2 January 2027: «ein drittel der tische besetzt ja».
 
 #### Places
 
@@ -1250,7 +1250,7 @@ Asked for by Adrian. The numbers of tables are assumptions.
 | Place | Address | Outside according to | In the game today | Tables |
 |---|---|---|---|---:|
 | Gasthof Schwanen | Webergasse 23 | [Cvent](https://www.cvent.com/venues/st-gallen/hotel/schwanen-hotel-restaurant/venue-fc8a3b53-9fe6-424d-8ee4-fa5f99775bb6): 80 seats outside. [Closed since October 2023](https://stgallen24.ch/articles/334610-der-schwanen-soll-zu-neuem-leben-erwachen), future open (August 2025) | House and name | 12 |
-| Restaurant Splügen | St. Georgen-Strasse 4 | [Own website](https://www.xn--restaurantsplgen-vzb.ch/about): summer garden | House | 8 |
+| Restaurant Splügen | St. Georgen-Strasse 4 | [Own website](https://www.xn--restaurantsplgen-vzb.ch/about): summer garden | House. The garden lies at the car park, on the side away from the abbey (Adrian, 2 January 2027) | 8 |
 | Wirtschaft zur alten Post | Gallusstrasse 4 | [MySwitzerland](https://www.myswitzerland.com/de-de/erlebnisse/essen-trinken/restaurant/wirtschaft-zur-alten-post/): terrace, street café in summer | House | 6 |
 | US-Mex | Bohl 4 | [Restaurant Guru](https://restaurantguru.com/US-Mex-Saint-Gallen): outdoor seating | House, name, 4 tables | 4, as today |
 | Restaurant at Blumenbergplatz 6 | Blumenbergplatz 6 | [Speisekarte.menu](https://speisekarte.menu/restaurants/st-gallen/blumenberg): seats outside on the square, under the name Blumenberg. [Lunchgate](https://www.lunchgate.ch/restaurant/paparazzo-bar/) and the map data name Paparazzo Bar there | House | 4 |
@@ -1273,8 +1273,7 @@ Sample first: Wirtschaft zur alten Post, because its side to the street is known
 | # | Question | Proposal |
 |---:|---|---|
 | 1 | Schwanen is closed in reality. Show it open with guests? | Yes |
-| 2 | On which side of the house are the gardens of Schwanen and Splügen, and are there trees? No plan or free photo was found that shows it. A newspaper places Schwanen [at Gallusplatz](https://www.businessclassost.ch/article/228156-wqlbmhch). | Schwanen on the side of Gallusplatz; for Splügen Adrian says it or sends a photo |
-| 3 | A third to a half of the tables taken instead of «more than half» (FR-111)? | Yes, everywhere |
+| 2 | On which side of the house is the garden of Schwanen? No plan or free photo was found that shows it. A newspaper places the house [at Gallusplatz](https://www.businessclassost.ch/article/228156-wqlbmhch). | On the side of Gallusplatz |
 
 ## Assumptions and open issues
 

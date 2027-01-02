@@ -942,6 +942,23 @@ Sample first: the jetty at Drei Weieren with three kinds of trees, one bush, ree
 
 Not part of this: swans (not documented for these places), the Wildpark Peter und Paul, and the dog of [FR-084](#fr-084). Seasons ([FR-103](#proposed-fr-103)) would only change the colour of the leaves.
 
+### <a id="proposed-fr-104-leaves"></a>FR-104 addition: leaves and wind
+
+Status: **Confirmed** by Adrian on 2 January 2027. Adrian accepted the sample on the Marktplatz on the same day, built for all trees: `world/city/leaves.ts`. Frame rate not tested yet. Asked for by Adrian on 2 January 2027, after he was shown that leaves look too large and too bright and that nothing moves in the wind.
+
+Today one leaf of a tree is about 30 cm wide, several times its real size. The green is light and nearly the same on every tree, and the crowns stand still. Only the grass moves ([FR-106](#proposed-fr-106)).
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 8 | A leaf near the player is at most about 15 cm long, half of today. Crowns stay as dense as now and keep their measured size. | Pictures of the same place before and after, Adrian compares |
+| 9 | The green is darker and less saturated, a little different from tree to tree, and darker inside and below the crown than at the top. | Same pictures |
+| 10 | Near the player the leaves and the ends of the branches move lightly and not all together. Trunks stand still. It is the same wind as in the grass. | Watch a tree for ten seconds |
+| 11 | Far trees do not move. The switch from near to far is not noticeable. | Walk towards a tree |
+| 12 | Draw calls and triangles do not grow compared with pull request 98, above all at the Neumarkt. A phone gets the new size and colour, and no wind on the level low. | `tools/test.sh speed`, same view before and after |
+| 13 | 2027 only ([NFR-013](#nfr-013)). Pictures are self-made or CC0 and listed ([NFR-005](#nfr-005)). | Test of the years, review |
+
+Sample first: the trees of the Marktplatz. The rest of the city is built after Adrian has confirmed the look.
+
 ### Open questions for FR-104
 
 Decided by Adrian on 2 January 2027 as proposed.

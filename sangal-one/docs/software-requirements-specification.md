@@ -1538,7 +1538,7 @@ Why: Adrian asked on 2 January 2027 to make the museum quarter more realistic, f
 | 4 | Kunstmuseum | Facade by hand, good from afar | Compare with photos: steps, doors, window depth, the curved terrace on the park side | Picture from the park |
 | 5 | Theatre and forecourt | Folded concrete with planted walkway | State since 2023: board-marked concrete, small canopy, extension at the north-west corner, gravel forecourt with new trees and fountain | Picture from the forecourt |
 | 6 | Tonhalle | Facade with round bay | Compare with photos: steps, iron and glass canopy over the door, lamps, grooves in the plaster | Picture from the steps |
-| 7 | Kantonsschule am Burggraben | Front of the old town kit | Main building begun around 1855 by Kubly with cornices, window surrounds and portal; the annexe of 1964 as a building of its own time; the small Kantonsschulpark | Picture from the Burggraben |
+| 7 | Kantonsschule am Burggraben | Front of the old town kit | Main building of 1856 by Kubly with cornices, window surrounds and portal; the annexe of 1964 as a building of its own time; the small Kantonsschulpark | Picture from the Burggraben |
 | 8 | Museumstrasse and the way to the Olma | Streets of the map | Kerbs, parking bays, trees and lamps up to the edge of the grounds of [FR-138](#proposed-fr-138) | Walk along the street |
 
 For all parts:

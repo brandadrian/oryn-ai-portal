@@ -11,6 +11,8 @@ import {
 } from '../../domain/chase/chase';
 import { readingSeconds } from '../../domain/phone/phone-call';
 import type { MustardContent } from '../../content/schemas/mustard';
+import { HungryGuest, type GuestSpeaker } from '../../domain/people/hungry-guest';
+import type { PosedFigure } from '../../world/people/figure-builder';
 import type { Trudi } from '../../world/people/wurst-trudi';
 import type { StandEntry } from '../../world/people/mustard-props';
 
@@ -26,6 +28,14 @@ const ASKING_DISTANCE = 7;
 const FORGET_DISTANCE = 12;
 const PAUSE_BETWEEN_SCOLDINGS = 4;
 const WALK_TO_COUNTER_SPEED = 1.5;
+
+/** The figure of the hungry guest at one of the stands. */
+export interface GuestFigure {
+  stand: Stand;
+  place: Spot;
+  figure: PosedFigure;
+  update: (seconds: number) => void;
+}
 
 export interface Stand extends StandEntry {
   group: Group;
@@ -46,13 +56,14 @@ export interface MustardWorld {
   groundAt: (x: number, z: number) => number;
   createStand: (entry: MustardContent['stands'][number]) => Stand;
   createTrudi: () => Trudi;
+  createGuest: (stands: readonly Stand[]) => GuestFigure;
   createBratwurst: () => { wurst: Group; mustardStripe: Group };
   createChoice: (pick: (withMustard: boolean) => void) => { open: boolean };
   /** A full-screen view or the start screen covers the game. */
   isCovered: () => boolean;
   isAsking: () => boolean;
   heroArm: () => Group;
-  talk: (figure: Trudi['figure'], text: string, milliseconds: number) => void;
+  talk: (figure: PosedFigure, text: string, milliseconds: number) => void;
   /** `at` follows the speaker while the line is heard. */
   sayLine: (text: string, at: () => [number, number]) => void;
   playSizzle: (withMustard: boolean) => void;
@@ -80,6 +91,9 @@ export class MustardStands {
   /** Metres she has walked from the grill around the counter. */
   #metresOut = 0;
   #isTrudiAway = false;
+  #guest: GuestFigure;
+  #guestRules: HungryGuest;
+  #talkingUntil = 0;
 
   constructor(world: MustardWorld) {
     this.#world = world;
@@ -91,6 +105,12 @@ export class MustardStands {
     this.#wayOutMetres =
       distanceBetween(first.wayOut[0], first.wayOut[1]) + distanceBetween(first.wayOut[1], first.wayOut[2]);
     this.#trudi = world.createTrudi();
+    this.#guest = world.createGuest(this.stands);
+    this.#guestRules = new HungryGuest({
+      lines: world.content.guest.lines,
+      say: (speaker, line) => this.#sayAs(speaker, line),
+      random: world.random,
+    });
     this.#parts = world.createBratwurst();
     this.#choice = world.createChoice((withMustard) => {
       this.order(withMustard);
@@ -142,6 +162,7 @@ export class MustardStands {
       );
     }
     for (const stand of this.stands) this.#updateStand(stand);
+    this.#updateGuest(dt);
     this.#updateTrudi(dt);
     this.#updateEating(dt);
     this.#choice.open = this.#canOrder();
@@ -149,11 +170,37 @@ export class MustardStands {
 
   #say(list: readonly string[]): void {
     const line = list[Math.floor(this.#world.random() * list.length)] ?? '';
-    const seconds = readingSeconds(line);
-    this.#world.talk(this.#trudi.figure, line, seconds * 1000);
+    const seconds = this.#sayAs('seller', line);
     this.#nextLineAt = this.#clock + seconds + PAUSE_BETWEEN_SCOLDINGS * (0.8 + this.#world.random() * 0.6);
-    const { position } = this.#trudi.figure.group;
+  }
+
+  #sayAs(speaker: GuestSpeaker, line: string): number {
+    const figure = speaker === 'seller' ? this.#trudi.figure : this.#guest.figure;
+    const seconds = readingSeconds(line);
+    this.#world.talk(figure, line, seconds * 1000);
+    if (speaker === 'seller') this.#talkingUntil = this.#clock + seconds;
+    const { position } = figure.group;
     this.#world.sayLine(line, () => [position.x, position.z]);
+    return seconds;
+  }
+
+  #updateGuest(dt: number): void {
+    const { stand, place, figure, update } = this.#guest;
+    figure.group.visible = stand.group.visible;
+    // The rules run even far away, so that an unfinished exchange is forgotten
+    if (stand.group.visible) update(dt);
+    if (this.#world.isCovered()) return;
+    const player = this.#world.player();
+    this.#guestRules.update(
+      {
+        distance: distanceBetween(place, player),
+        isDriving: player.isDriving,
+        isSellerThere:
+          stand === this.#nearest && !this.#chaser && !this.#isTrudiAway && this.#metresOut === 0,
+        isSellerTalking: this.#clock < this.#talkingUntil,
+      },
+      dt,
+    );
   }
 
   #placeOnWayOut(): Spot {
@@ -238,7 +285,8 @@ export class MustardStands {
     const look = 0.5 * Math.sin(Math.atan2(player.x - place.x, player.z - place.z) - nearest.turn);
     this.#trudi.update(place, nearest.turn + (distance < ASKING_DISTANCE ? look : 0), 'selling', 0, dt);
     if (distance > FORGET_DISTANCE) this.#hasAsked = false;
-    if (distance > ASKING_DISTANCE || this.#hasAsked || player.isDriving) return;
+    if (distance > ASKING_DISTANCE || this.#hasAsked || player.isDriving || this.#guestRules.isTalking)
+      return;
     this.#say(this.#lines.calling);
     this.#hasAsked = true;
   }

@@ -22,6 +22,21 @@ Room codes: «A 09-010» means campus A (Rosenberg), building 09, floor 0, room 
 
 The two buildings are connected: a covered walk and outdoor seating lie between the main building and the cafeteria of the library building, and inside a passage leads from the main building to the library building (sources 3, 9). In the library building the central corridor is called the «Avenue» since the renovation of 2019–2021 (sources 6, 10).
 
+## Campus plan
+
+Adrian sent the campus plan of the HSG (P0c, not in the repository). It shows no SQUARE, so it is older than 2022; where it differs, the state of 2027 applies.
+
+| No. | Building | Position on the plan |
+|---|---|---|
+| 01 | Main building | Middle of the campus, the information desk «i» at its entrance |
+| 02 | Aula | Next to the main building, towards Dufourstrasse |
+| 07 | Mensa | Beside 05 and 08, west of the main building |
+| 08 | Service building | Between Mensa and Aula |
+| 09 | Library building | North-east of the main building along Guisanstrasse, with the glass pyramid and the quarter circle of the Audimax on its west side, the side facing the main building |
+| 23 | Classroom pavilion | South of the main building towards Dufourstrasse |
+
+This confirms the way: from the entrance of 01 the library building lies north-east, the Audimax at the end of 09 that is nearest to the main building. Whether the game places these outer buildings the same way ([FR-057](../../software-requirements-specification.md#fr-057)) is to be checked when building, one point of plan-007.
+
 ## Way from the door to the Audimax
 
 ```mermaid
@@ -47,6 +62,7 @@ Both ways are real. Whoever comes from the terrace can go through the main build
 | Stair | Free-standing sculptural concrete stair in the middle of the hall, strong diagonals, goes up to the 1st, 2nd and 3rd floor | Documented | 3, 5, P1–P4 |
 | Stair parapet | Solid board-marked concrete, about 1.1 m high and 0.25 m thick, red-brown wooden handrail on top. Small red-brown wooden boxes with a light sit in the parapets and walls at about knee height | Seen | P0b, P1 |
 | Stair form | Angular flights of about 12 steps, turning at landings. In the middle a large closed concrete body floats above the hall and carries the upper flights | Seen | P0b |
+| P0c | Campus plan of the HSG, sent by Adrian on 2 January 2027, before 2022 | Numbers and positions of the buildings | University of St. Gallen | Not in the repository |
 | Stair treads | Dark grey, about 1.8 m wide per run, rise 0.16 m, tread 0.30 m | Seen / estimate | P0b, P1 |
 | Columns | Square, board-marked concrete, about 0.8 × 0.8 m, in a grid of about 7 m | Seen / estimate | P1 |
 | Ceiling | Board-marked concrete, about 4.5 m above the floor in the ground floor, square recessed lights about 0.6 × 0.3 m | Seen / estimate | P1 |

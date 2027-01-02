@@ -52,7 +52,7 @@ All numbers come from [hsg-interior.md](../assets/sources/hsg-interior.md):
 | Signs | «Signs» |
 | Places of art, with placeholders | «Art in the buildings» |
 
-The position of both doors and of the quarter circle is taken from the footprints of swissBUILDINGS3D that the game already loads. The axes of the main building are those of `campusAt` in `src/legacy/city/places/university.js`.
+The position of both doors and of the quarter circle is taken from the footprints of swissBUILDINGS3D that the game already loads. Compare the outer buildings 01, 02, 07, 08, 09 and 23 with the campus plan in the source file; a difference is only noted, not fixed in this plan. The axes of the main building are those of `campusAt` in `src/legacy/city/places/university.js`.
 
 ## Changes to the mission of plan-006
 

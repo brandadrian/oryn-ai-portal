@@ -437,7 +437,7 @@ export function setup() {
       ];
     })();
     // Feldstecher und Kamera hängen vor der Brust, oder er hält sie vor die Augen
-    function makePipo(X, Z, home) {
+    function createPipo() {
       let f = body({
         coat: RED,
         pants: 0x2c3a4e,
@@ -511,6 +511,10 @@ export function setup() {
           .add(rod, 0x2d3033, s * 0.04, 0, 0.07, 0.066, 0.04, 0.066, PI / 2)
           .add(rod, 0x31485e, s * 0.04, 0, 0.0905, 0.05, 0.002, 0.05, PI / 2);
       glass = glass.add(cube, BLACK, 0, 0.006, 0.01, 0.04, 0.025, 0.05).mesh(f.group);
+      return { f, strap, cam, glass };
+    }
+    function makePipo(X, Z, home) {
+      let { f, strap, cam, glass } = createPipo();
       // Klappstuhl mit Thermoskanne, steht neben ihm
       let stool = new T.Group(),
         c = cos(home),
@@ -531,7 +535,8 @@ export function setup() {
         .add(rod, 0x4a2c18, 0.09, 0.489, -0.03, 0.058, 0.002, 0.058);
       let side = [X + 0.82 * c - 0.1 * s, Z - 0.82 * s - 0.1 * c];
       q.mesh(stool);
-      MONUMENTS.push([X, Z, 0.36], [...side, 0.22]);
+      let post = [X, Z, 0.36];
+      MONUMENTS.push(post, [...side, 0.22]);
       // Fahrzeuge: Abstandsraster der Altstadt nachführen, ausserhalb zählt die Liste der Kachel
       if (inCore(X, Z)) {
         let R = 12;
@@ -574,12 +579,17 @@ export function setup() {
         peer: 0,
         flash: 0,
         rega: 0,
+        // Unterwegs zur Spielfigur: nur der Klappstuhl bleibt stehen
+        leave(gone) {
+          f.gone = gone;
+          post[2] = gone ? 0 : 0.36;
+        },
       });
       return f;
     }
 
     // Sprüche: [Text, Lautschrift, Haltung]
-    const HELLO = ['Hoiii mitenaaand!', 'h oo0 iiii7 _ m i4 t e6 n aaa9 aa12 n8 d'],
+    const HELLO = ['Hoi mitänaaaand!', 'h oo0 ii7 _ m i4 t E6 n aaaaa9 aaa12 n8 d'],
       CHEER = ['D Rega! D Rega!', 'd r eee7 g aa4 _ d r eee11 g aaa7'];
     const CHAT = [
       ['Hüt fliegt si no!', 'h yy3 t _ f l i e7 k t s i4 n oo9', 'zeigen'],
@@ -616,8 +626,10 @@ export function setup() {
     function pipoStep(f, dt) {
       let D = hypot(f.x - game.x, f.z - game.z),
         show = D < 95;
-      f.group.visible = f.stool.visible = show;
-      if (!show) {
+      f.stool.visible = show;
+      f.group.visible = show && !f.gone;
+      if (f.gone) f.stool.position.set(f.side[0], game.ground(...f.side), f.side[1]);
+      if (!show || f.gone) {
         f.away = true;
         return;
       }
@@ -653,7 +665,7 @@ export function setup() {
       } else {
         f.rega = 0;
         // Gleich nach dem Start warten, bis der Browser den Ton freigibt
-        if (D < 13 && level && f.away && f.clock - f.met > 25 && (!soundOn || playing() || f.clock > 20)) {
+        if (D < 16 && level && f.away && f.clock - f.met > 10 && (!soundOn || playing() || f.clock > 20)) {
           f.met = f.clock;
           f.away = false;
           setMode(f, 'grüssen', 3.4);
@@ -886,6 +898,28 @@ export function setup() {
     }
     const central = () => game.x > -283 && game.x < 158 && game.z > -354 && game.z < 191,
       menu = () => archive.open || info.open || !document.getElementById('big').hidden;
+    function resetStandIn(ghost, x, z) {
+      Object.assign(ghost, {
+        X: x,
+        Z: z,
+        U: x,
+        V: z,
+        L: 1,
+        offset: 0,
+        speed: 0,
+        lag: 0,
+        ox: 0,
+        oz: 0,
+        still: 0,
+        scare: 0,
+        hop: 0,
+        vy: 0,
+        face: 0,
+        waits: false,
+        turn: false,
+        home: null,
+      });
+    }
     // Ausser Sicht in rund 20 Metern auftauchen, am liebsten vor der Spielfigur
     function appear(now) {
       let f = spread(game.x, game.z),
@@ -915,26 +949,7 @@ export function setup() {
         still: 0,
         yaw: atan2(game.x - man.x, game.z - man.z),
       });
-      Object.assign(ghost, {
-        X: man.x,
-        Z: man.z,
-        U: man.x,
-        V: man.z,
-        L: 1,
-        offset: 0,
-        speed: 0,
-        lag: 0,
-        ox: 0,
-        oz: 0,
-        still: 0,
-        scare: 0,
-        hop: 0,
-        vy: 0,
-        face: 0,
-        waits: false,
-        turn: false,
-        home: null,
-      });
+      resetStandIn(ghost, man.x, man.z);
       ghost.group.position.set(man.x, game.ground(man.x, man.z), man.z);
       ghost.group.visible = true;
       if (!people.includes(ghost)) people.push(ghost);
@@ -1203,6 +1218,10 @@ export function setup() {
         return !ask.hidden;
       },
       kit: { parts, body, bend, turnTo, talk },
+      shapes: { rod, ball: round, cube },
+      plainFace: [faces[0], portraitMat],
+      createPipo: () => createPipo().f,
+      resetStandIn,
       pipos,
       man,
       ghost,

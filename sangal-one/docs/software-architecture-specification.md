@@ -52,25 +52,22 @@ sangal-one/
 │   └── assets/
 │       ├── sources/     sources and licences (QUELLEN.md), reference photos
 │       └── images/      screenshots
-├── tools/               data preparation and preview
+├── tools/               data preparation, checks, preview and publishing
 ├── material/            raw material, not in Git
-└── src/                 served
-    ├── index.html
-    ├── css/
-    ├── assets/images/   textures, generated
-    ├── data/            2027, later 1910
-    ├── versionen/       older versions as single files
-    └── js/
-        ├── vendor/      three.js
-        ├── core/        start, renderer, main loop, mesh merging
-        │   └── quality/ levels (good, medium, low) and adaptation of the level low
-        ├── city/        terrain, districts, facades, streets, trees, water, bridges
-        │   ├── old-town/  houses by street, abbey, market
-        │   └── places/    station, stadium, Olma, hospital, churches and other places built by hand
-        ├── people/      player, pedestrians, reactions
-        ├── traffic/     vehicles, traffic, buses, scooters
-        ├── audio/       sounds, radio
-        └── ui/          input, touch, camera, map, hotspots, info, settings
+├── public/              served as it is: data/ (2027, later 1910), assets/, versionen/
+├── tests/
+│   ├── unit/            logic without a browser
+│   └── browser/         the running game on PC and phone
+├── site/                the live version and the preview, built, not in Git
+└── src/
+    ├── main.js          entry point
+    ├── app/             start and connection of the parts
+    ├── content/         shops, signs, sentences as JSON, with a schema each
+    ├── domain/          rules without Three.js and without the browser
+    ├── world/           everything that is drawn with Three.js
+    ├── audio/, ui/      sounds, menus and controls
+    ├── shared/          small helpers
+    └── legacy/          former scripts, move to the folders above step by step
 ```
 
 Order of work: [plan-003](plan/plan-003-city-details.md).
@@ -90,7 +87,7 @@ Decided by Adrian on 2 January 2027 ([NFR-009](software-requirements-specificati
 | | Data | Logic | User interface |
 |---|---|---|---|
 | Holds | Shops, signs, colours, lines, sizes, positions, timetables, sources | Rules, movement, loading, sound, drawing of the 3D world | Menus, buttons, bubbles, map, keys and touch |
-| Place | `public/data/`, JSON with named fields | `src/js/` by domain | `src/legacy/ui/`, `src/css/` |
+| Place | `src/content/`, JSON with named fields | `src/domain/`, `src/world/`, `src/audio/` | `src/ui/` |
 | Does not contain | Functions | Texts, colours of a single shop, HTML | Rules of the game |
 
 ```json
@@ -111,12 +108,12 @@ Decided by Adrian on 2 January 2027 ([NFR-009](software-requirements-specificati
 - One statement per line, formatted by one tool with the same settings for all files.
 - Each file shares as few names as possible with the others.
 
-**Checks:** syntax check of all scripts, comparison of pictures before and after a change, a script that compares converted data with the original. The local model gets the same rules in its description.
+**Checks:** `tools/node.sh npm run check` runs types, linter, formatting, folder rules, unit tests and build. `tools/test.sh` runs the [browser tests](adr/0019-browser-tests-as-scripts.md). A script compares converted data with the original. The local model gets the same rules in its description.
 
 ## Principles
 
 - **One coordinate system:** All data uses LV95, shifted to a common origin. The player therefore stays at the same place when switching the era.
-- **Same code, different data:** An era consists of data and settings. There is no second game logic for 1910.
+- **Same code, different data:** An era consists of data and settings. There is no second game logic for 1910. Each year is one module that lists its places, people, vehicles, sounds and controls, the program never asks for the year ([ADR 0020](adr/0020-one-module-per-year.md)).
 - **Generated first, by hand second:** All houses are created from measured shapes and the facade kit. Important buildings replace the generated version with their own module.
 - **Repeat instead of copy:** Windows, shutters, lights and trees are drawn as instances of a few parts.
 - **Tiles:** Only the player's surroundings are loaded. Distant buildings are simplified.

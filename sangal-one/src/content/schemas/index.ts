@@ -3,6 +3,7 @@ import { multergasse } from './multergasse';
 import { mustard } from './mustard';
 import { neumarkt } from './neumarkt';
 import { scooters } from './scooters';
+import { phone } from './phone';
 import { voices } from './voices';
 
-export const schemas = { multergasse, mustard, neumarkt, scooters, voices };
+export const schemas = { multergasse, mustard, neumarkt, phone, scooters, voices };

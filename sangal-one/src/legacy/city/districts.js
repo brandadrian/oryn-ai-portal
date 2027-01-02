@@ -1,5 +1,6 @@
 // SANGAL ONE · Quartiere rund um die Altstadt: Kacheln laden, Höhe, Hindernisse und Strassennamen
 // Dateiformat und Ablauf: docs/districts.md. Die Altstadt selbst bleibt in measured.js
+import { travelTarget } from '../ui/citymap.js';
 import { game } from '../core/state.js';
 import { measured } from '../core/loaded-data.js';
 import { DETAIL } from '../core/quality/levels.js';
@@ -168,7 +169,8 @@ export function districtStep(now) {
   for (let t of [...districts.tiles.values()]) {
     let d = tileDistance(t, game.x, game.z);
     if (!t.ground) continue;
-    if (d > VIEW.drop) {
+    // Kacheln am Ziel eines Sprungs bleiben, sonst landet man weit daneben
+    if (d > VIEW.drop && !(travelTarget && tileDistance(t, travelTarget.x, travelTarget.z) < VIEW.load)) {
       dropTile(t);
       districts.tiles.delete(t.key);
       continue;

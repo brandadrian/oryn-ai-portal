@@ -24,6 +24,8 @@ Architecture Decision Records (ADRs) document significant decisions of the syste
 | [0016](0016-own-sounds-and-prepared-voices.md) | Own sounds and prepared voices | Accepted |
 | [0017](0017-local-model-for-small-checkable-tasks.md) | Local model for small, checkable tasks | Accepted |
 | [0018](0018-spec-driven-development.md) | Spec-driven development | Accepted |
+| [0019](0019-browser-tests-as-scripts.md) | Browser tests as scripts with short output | Accepted |
+| [0020](0020-one-module-per-year.md) | One module per year | Accepted |
 
 ## Creating a new ADR
 

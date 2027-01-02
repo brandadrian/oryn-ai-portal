@@ -77,6 +77,7 @@ import * as m75 from './ui/start.js';
 import * as m76 from './ui/input.js';
 import * as m77 from './core/quality/quality.js';
 import * as m78 from './core/loop.js';
+import * as m79 from './people/called-people.js';
 
 // The former order of the scripts
 const MODULES = [
@@ -159,6 +160,7 @@ const MODULES = [
   m76,
   m77,
   m78,
+  m79,
 ];
 
 export function setupAll() {

@@ -1,0 +1,320 @@
+#phoneTrigger {
+  position: absolute;
+  top: calc(5vh + 148px);
+  right: calc(3vw + 84px);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #102022;
+  background: #cafa76;
+  border: 1px solid #fff5;
+  border-radius: 50%;
+  cursor: pointer;
+}
+#phoneTrigger:hover {
+  background: #e0ffa8;
+}
+#big:not([hidden]) ~ :is(#phone, #phoneTrigger) {
+  display: none;
+}
+
+/* The case, slides in from below */
+#phone {
+  position: fixed;
+  right: 3vw;
+  bottom: 2vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 256px;
+  height: min(500px, 62vh);
+  padding: 9px;
+  font: 14px Arial;
+  background: #0a1214;
+  border: 2px solid #3d4d50;
+  border-radius: 34px;
+  box-shadow:
+    0 16px 60px #000a,
+    inset 0 0 0 3px #000;
+  z-index: 7;
+  visibility: hidden;
+  transform: translateY(115%) rotate(5deg);
+  transform-origin: bottom right;
+  transition:
+    transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.1),
+    visibility 0s 0.32s;
+}
+#phone.open {
+  visibility: visible;
+  transform: none;
+  transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+@media (prefers-reduced-motion: reduce) {
+  #phone {
+    transition: none;
+  }
+}
+#phone button {
+  font: inherit;
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#phone small {
+  margin: 0;
+  font: 12px Arial;
+  letter-spacing: 0;
+  color: #b9c9c6;
+}
+#phone strong {
+  color: #fff;
+}
+#phone .status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 18px 7px;
+  font: 700 12px Arial;
+  background: #14303a;
+  border-radius: 24px 24px 0 0;
+}
+#phone .screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: linear-gradient(170deg, #14303a, #1f5a4a 55%, #6d9a3c);
+}
+#phone .navigation {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  background: #0f2023;
+  border-radius: 0 0 24px 24px;
+}
+#phone .navigation button {
+  padding: 11px 4px;
+  font-size: 12px;
+  color: #d5e2df;
+  background: none;
+}
+
+/* Home screen */
+#phone .apps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 10px;
+}
+#phone .app {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 10px 4px;
+  font-size: 13px;
+  background: none;
+  border-radius: 18px;
+}
+#phone .app .icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 17px;
+  box-shadow: 0 4px 12px #0005;
+}
+#phone .app svg {
+  width: 36px;
+  height: 36px;
+}
+#phone .contacts-app .icon {
+  background: #1fa463;
+}
+#phone .jobs-app .icon {
+  background: #e08a1e;
+}
+#phone .badge {
+  position: absolute;
+  top: 4px;
+  right: 14px;
+  min-width: 20px;
+  line-height: 20px;
+  text-align: center;
+  font: 700 12px/20px Arial;
+  background: #c9302c;
+  border-radius: 10px;
+}
+
+/* Lists */
+#phone .title {
+  font: 700 18px Arial;
+  padding: 2px 4px;
+}
+#phone .contacts,
+#phone .jobs {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  touch-action: pan-y;
+  background: #0d1d20b8;
+  border-radius: 14px;
+}
+#phone .contacts button {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  column-gap: 11px;
+  align-items: center;
+  width: 100%;
+  padding: 8px 10px;
+  text-align: left;
+  background: none;
+  border-bottom: 1px solid #ffffff1c;
+}
+#phone .portrait {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+#phone .contacts .portrait {
+  grid-row: 1 / span 2;
+}
+#phone .contacts small {
+  grid-column: 2;
+}
+#phone .jobs p {
+  margin: 30px 16px;
+  line-height: 1.5;
+  text-align: center;
+  color: #d5e2df;
+}
+html:not(.touch) #phone :is(button:hover, .selected) {
+  background: #ffffff26;
+}
+html:not(.touch) #phone .selected {
+  box-shadow: inset 0 0 0 2px #cafa76;
+}
+
+/* Call */
+#phone .caller {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding-top: 4px;
+}
+#phone .caller .portrait {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 4px;
+}
+#phone .ringing .portrait {
+  animation: phone-ringing 1.1s ease-out infinite;
+}
+@keyframes phone-ringing {
+  from {
+    box-shadow: 0 0 0 0 #cafa76cc;
+  }
+  to {
+    box-shadow: 0 0 0 20px #cafa7600;
+  }
+}
+#phone .caller strong {
+  font-size: 17px;
+}
+#phone .talk {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+#phone .talk p {
+  margin: 0;
+  padding: 8px 11px;
+  max-width: 86%;
+  box-sizing: border-box;
+  line-height: 1.35;
+  color: #102022;
+  background: #f4f7f3;
+  border-radius: 14px 14px 14px 4px;
+}
+#phone .talk .player {
+  align-self: flex-end;
+  background: #cafa76;
+  border-radius: 14px 14px 4px 14px;
+}
+#phone .talk .network {
+  align-self: center;
+  text-align: center;
+  border-radius: 14px;
+}
+#phone .replies {
+  display: grid;
+  gap: 6px;
+}
+#phone .replies button {
+  padding: 10px 12px;
+  text-align: left;
+  background: #0d1d20d0;
+  border-radius: 18px;
+}
+#phone .hang-up {
+  padding: 10px;
+  font-weight: 700;
+  background: #c9302c;
+  border-radius: 20px;
+}
+html:not(.touch) #phone .hang-up:is(:hover, .selected) {
+  background: #e0443f;
+}
+
+html.touch #phoneTrigger {
+  width: 44px;
+  height: 44px;
+  top: calc(5vh + 143px);
+}
+html.touch #phone {
+  right: calc(10px + env(safe-area-inset-right));
+  bottom: calc(6px + env(safe-area-inset-bottom));
+}
+@media (orientation: landscape) {
+  html.touch #phone {
+    height: min(460px, calc(100vh - 14px));
+  }
+  /* Little height: «Auflegen» is enough to leave a call */
+  html.touch #phone.in-call .navigation {
+    display: none;
+  }
+  html.touch #phone.in-call .screen {
+    border-radius: 0 0 24px 24px;
+    padding: 8px;
+    gap: 6px;
+  }
+  html.touch #phone .talk p {
+    max-width: 100%;
+    padding: 7px 10px;
+  }
+  html.touch #phone .replies button {
+    padding: 9px 12px;
+  }
+  html.touch #phone .caller {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    column-gap: 10px;
+  }
+  html.touch #phone .caller .portrait {
+    grid-row: 1 / span 2;
+    width: 50px;
+    height: 50px;
+    margin: 0;
+  }
+}

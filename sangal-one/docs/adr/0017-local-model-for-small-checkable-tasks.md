@@ -21,5 +21,5 @@ Claude describes, decides and checks. The local model sorts data, drafts texts a
 
 ## Consequences
 - Positive: Lists and drafts are ready within seconds and use no limit.
-- Known cost or risk: For single pieces the description costs about as much as writing the code directly.
-- Follow-up: Measure time, usage and rework with houses of the Multergasse, result in [plan-003](../plan/plan-003-city-details.md).
+- Known cost or risk: The description costs Claude's time too, so it only pays off for many similar pieces.
+- Follow-up: Every use is measured and recorded in the [findings](../glimmer-findings.md).

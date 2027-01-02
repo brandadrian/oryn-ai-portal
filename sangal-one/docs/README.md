@@ -33,4 +33,5 @@ The project is spec-driven: a requirement comes first, then the plan, the implem
 - [Architecture](software-architecture-specification.md): how the game is built, with [decisions](adr/README.md) and [districts](districts.md).
 - [Plans](plan/README.md): order of work, packages and test results.
 - [Ideas](ideas/README.md): wishes without a plan.
+- [Findings about the local model](glimmer-findings.md): what Glimmer 1.5 is good for, with measured uses.
 - [Sources and licences](assets/sources/QUELLEN.md), [reference photos](assets/sources/photo-references.md).

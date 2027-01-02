@@ -16,13 +16,24 @@
     "format:check": "prettier --check .",
     "layers": "depcruise src --config dependency-rules.cjs",
     "test": "vitest run",
-    "check": "npm run types && npm run lint && npm run format:check && npm run layers && npm run test && npm run build"
+    "check": "npm run types && npm run lint && npm run format:check && npm run layers && npm run test && npm run build",
+    "test:all": "playwright test --config tests/browser/playwright.config.ts",
+    "test:start": "playwright test --config tests/browser/playwright.config.ts start.spec",
+    "test:hotspots": "playwright test --config tests/browser/playwright.config.ts hotspots.spec",
+    "test:pipo": "playwright test --config tests/browser/playwright.config.ts pipo.spec",
+    "test:phone": "playwright test --config tests/browser/playwright.config.ts phone.spec",
+    "test:play": "playwright test --config tests/browser/playwright.config.ts play.spec",
+    "test:session": "playwright test --config tests/browser/playwright.config.ts session.spec",
+    "test:pictures": "playwright test --config tests/browser/playwright.config.ts pictures.spec",
+    "test:memory": "playwright test --config tests/browser/playwright.config.ts memory.spec",
+    "test:speed": "playwright test --config tests/browser/playwright.config.ts speed.spec"
   },
   "dependencies": {
     "three": "^0.160.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.49.0",
     "@types/node": "^22.20.8",
     "@types/three": "^0.160.0",
     "dependency-cruiser": "^18.9.1",

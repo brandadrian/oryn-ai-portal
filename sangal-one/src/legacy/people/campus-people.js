@@ -995,7 +995,7 @@ export function setup() {
     function choose() {
       let list = cast
         .map((p) => [p, hypot(p.group.position.x - game.x, p.group.position.z - game.z)])
-        .filter(([p, d]) => p !== last && d < (p.ring > 20 ? 17 : 7.5));
+        .filter(([p, d]) => p !== last && !p.gone && d < (p.ring > 20 ? 17 : 7.5));
       if (!list.length) return null;
       // Die drei Hauptfiguren der Reihe nach, Studierende nur, wenn man bei ihnen steht
       let near = list.filter(([p, d]) => p.ring < 20 && d < 5),
@@ -1056,7 +1056,7 @@ export function setup() {
         let g = p.group,
           [px, pz] = world(p),
           l = hypot(px - C.position.x, pz - C.position.z);
-        g.visible = l < (fine ? 95 : 60) && l > 0.7;
+        g.visible = !p.gone && l < (fine ? 95 : 60) && l > 0.7;
         if (!g.visible) continue;
         let base = ROT + p.face,
           to = atan2(game.x - px, game.z - pz),
@@ -1090,6 +1090,16 @@ export function setup() {
       before(dt);
       campusStep(dt);
     };
-    campusCast = () => ({ cast, speaker });
+    campusCast = () => ({
+      cast,
+      speaker,
+      // Der Sales-Typ ist unterwegs, wenn man ihn angerufen hat
+      salesPlace: world(FIG[0]),
+      sendSales(gone) {
+        for (let p of cast) if (p.key == 'sales') p.gone = gone;
+        FIG[0].gone = gone;
+        if (gone && speaker?.key == 'sales') quiet();
+      },
+    });
   }
 }

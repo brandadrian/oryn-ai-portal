@@ -172,6 +172,7 @@ export function setup() {
     let nextLineAt = 0;
     let scoldedSeconds = 0;
     let clock = 0;
+    let isGrandmotherAway = false;
 
     function playSizzle(withMustard) {
       if (!playing()) return;
@@ -231,6 +232,10 @@ export function setup() {
       }
       if (chaser) {
         updateChaser(dt);
+        return;
+      }
+      if (isGrandmotherAway) {
+        grandmother.figure.group.visible = false;
         return;
       }
       const place = nearest.grandmotherPlace;
@@ -312,6 +317,17 @@ export function setup() {
       update,
       order,
       stands,
+      /** A bratwurst without mustard, brought by the butcher. */
+      giveBratwurst() {
+        eatingLeft = EATING_SECONDS;
+        mustardStripe.visible = false;
+        wurst.visible = true;
+        playSizzle(false);
+      },
+      /** The grandmother was called and is not at her place. */
+      setGrandmotherAway(isAway) {
+        isGrandmotherAway = isAway;
+      },
       get chaser() {
         return chaser;
       },

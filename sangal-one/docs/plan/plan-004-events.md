@@ -2,11 +2,11 @@
 
 Status: **Planned**. Nothing is built yet. It starts after [plan-003](plan-003-city-details.md) is finished and Adrian has answered the open questions.
 
-Requirements: FR-060 to FR-067 in the [Software Requirements Specification](../software-requirements-specification.md).
+Requirements: FR-060 to FR-067 and FR-083 in the [Software Requirements Specification](../software-requirements-specification.md).
 
 ## Goal
 
-The player can visit the city on a special day: a match day of FC St. Gallen, OLMA, Kinderfest or Aufgetischt. The places stay the same, the event is an extra layer on top.
+The player can visit the city on a special day: a match day of FC St. Gallen, OLMA, Kinderfest, Aufgetischt or the OpenAir St. Gallen. The places stay the same, the event is an extra layer on top.
 
 Plan-003 prepares this: the squares, the stadium and the Olma grounds keep their real free space.
 
@@ -19,10 +19,12 @@ flowchart LR
 	S3 --> B["4B OLMA"]
 	S3 --> C["4C Kinderfest"]
 	S3 --> D["4D Aufgetischt"]
+	S3 --> E["4E OpenAir"]
 	A --> S5["5 Merge and test"]
 	B --> S5
 	C --> S5
 	D --> S5
+	E --> S5
 ```
 
 Files are below `src/js/events/`.
@@ -38,6 +40,7 @@ Files are below `src/js/events/`.
 | [FR-064](../software-requirements-specification.md#fr-064), [FR-067](../software-requirements-specification.md#fr-067) | **4B** `olma.js` | Opus: animals, rides, piglet race | Names of stalls, positions | Planned |
 | [FR-065](../software-requirements-specification.md#fr-065), [FR-067](../software-requirements-specification.md#fr-067) | **4C** `kinderfest.js` | Opus: parade | Order of the parade | Planned |
 | [FR-066](../software-requirements-specification.md#fr-066), [FR-067](../software-requirements-specification.md#fr-067) | **4D** `aufgetischt.js` | Opus: performers | Lines, positions of the circles | Planned |
+| [FR-083](../software-requirements-specification.md#fr-083), [FR-067](../software-requirements-specification.md#fr-067) | **4E** `openair.js`: stage, tents, food stands, crowd, muddy paths | Opus: place, music, crowd | Names of invented bands, lines, positions of the tents | Planned |
 | [NFR-001](../software-requirements-specification.md#nfr-001), [NFR-002](../software-requirements-specification.md#nfr-002) | **5** Merge and test, preview | Opus | – | Planned |
 
 **Done when** every event can be visited in the preview, every test has a result and a normal day is as fast as before.
@@ -51,7 +54,10 @@ Files are below `src/js/events/`.
 | FR-64 | Walk over the grounds, watch a piglet race | Not tested yet |
 | FR-65 | Watch the whole parade pass | Not tested yet |
 | FR-66 | Visit each circle | Not tested yet |
+| FR-83 | Walk from the entrance to the stage and through the tents, check all names and signs for real bands and logos | Not tested yet |
 | FR-67 | Listen to a recording of each event | Not tested yet |
+
+**OpenAir:** it began in 1977 on the Ätschberg in Abtwil and moved to the Sittertobel in 1981 ([University of St. Gallen](https://www.unisg.ch/de/universitaet/ueber-uns/geschichte/chronologie/sitter-in/)). The measured city has streets named after the valley (Sittertobelweg, Sittertalstrasse). Stage 1 checks if the meadow of the festival lies inside the measured area and is walkable.
 
 ## Open questions for Adrian
 
@@ -61,3 +67,4 @@ Files are below `src/js/events/`.
 | 2 | Should an event start by itself on its real date? | No, the player chooses it. The real date may be a hint on the start screen |
 | 3 | Can the player take part, for example bet on a piglet or throw a coin into the hat? | Yes, in a small way: cheer, bet without money, give a franc |
 | 4 | What happens when somebody orders mustard with the bratwurst? | Outraged people, as in the [ideas](../ideas/README.md) |
+| 5 | May the event be called «OpenAir St. Gallen»? | Yes, the name as for the other events (O-03), without the logo |

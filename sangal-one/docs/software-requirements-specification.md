@@ -37,7 +37,8 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 **In scope**
 - Old town with abbey district, Marktplatz and Bohl in the eras 2027 and 1910. For 2027 also the city from St. Fiden to Winkeln, after the old town.
 - Free exploration on foot and by vehicle, on PC and phone.
-- Lively streets. Simple delivery missions come later.
+- Lively streets.
+- Missions around known places and figures of the city, see [plan-006](plan/plan-006-missions.md). Simple delivery missions come later.
 
 **Out of scope**
 - Weapons and violence. The only exception is a harmless, cartoon-like punch of the character Saba (FR-049).
@@ -56,6 +57,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 - UC-07 Complete a delivery (later)
 - UC-08 Adjust the picture quality to the device
 - UC-09 Visit an event (later)
+- UC-10 Play a mission (later)
 
 ## Functional Requirements
 
@@ -112,7 +114,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-049"></a>FR-049 | Two characters | At the start the player chooses between Saba (stout, sometimes grumbles "prcc", also on request with the key P or a button on the phone, can punch pedestrians, who stagger or run away, without blood) and Ueli (a typical Swiss man). Both are drawn in the style of the game. | Shall | S-01 | UC-01 |
 | <a id="fr-050"></a>FR-050 | Squares and station | Blumenbergplatz and the railway station with its surroundings come as close to reality as possible, based on recent photos and map data. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-051"></a>FR-051 | Drei Weieren | The three ponds with bath houses, jetties, paths and surroundings are detailed. | Shall | S-01 | UC-01, UC-05 |
-| <a id="fr-052"></a>FR-052 | Pipo | A cheerful, freely designed Rega spotter named Pipo stands at Marktplatz and at the station. When the player comes near he calls «Hoiii mitenaaand» with voice and speech bubble, and he cheers when the Rega flies. | Shall | S-01 | UC-01 |
+| <a id="fr-052"></a>FR-052 | Pipo | A cheerful, freely designed Rega spotter named Pipo stands at Marktplatz and at the station. When the player comes near he calls «Hoi mitänaaaand» with voice and speech bubble, and he cheers when the Rega flies. | Shall | S-01 | UC-01 |
 | <a id="fr-053"></a>FR-053 | The man with the «Stutz» | Every few minutes a passer-by walks up to the player in the centre and asks «Heschmer no en Stutz?». The player gives a franc or declines, he reacts kindly and walks on. He looks like anybody else. | Shall | S-01 | UC-01 |
 | <a id="fr-054"></a>FR-054 | Settings | A gear symbol opens the settings: picture quality, volume for everything, for the city and for the radio, start place and character. The choices are kept for the next visit. | Shall | S-01 | UC-08 |
 | <a id="fr-055"></a>FR-055 | Credits | The start screen names OpenStreetMap and swisstopo with a link to the licence. The info symbol shows all credits. Nothing covers the picture during play. | Shall | S-01 | UC-06 |
@@ -120,7 +122,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-057"></a>FR-057 | University | The university on Rosenberg and its surroundings are detailed. The hotspot leads to the figures of FR-058. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-058"></a>FR-058 | Figures at the university | Invented business students and a boastful businessman named Jakob talk to the player with voice and speech bubble. A friendly parody of Magdalena Martullo-Blocher only says documented or harmless sentences and is marked as a parody in the info menu. Voices are generated, no real voice or face is copied. | Shall | S-01 | UC-01 |
 | <a id="fr-059"></a>FR-059 | Spoken lines | Figures speak with intelligible voices from a freely licensed speech generator. The sentences are made before, the game loads nothing from other servers. | Should | S-01 | UC-01 |
-| <a id="fr-060"></a>FR-060 | Choose the event | The player chooses between normal day, match day, OLMA, Kinderfest and Aufgetischt in the settings and on the start screen. Normal day is the default. Only one event is active at a time. | Shall | S-01 | UC-09 |
+| <a id="fr-060"></a>FR-060 | Choose the event | The player chooses between normal day, match day, OLMA, Kinderfest, Aufgetischt and OpenAir in the settings and on the start screen. Normal day is the default. Only one event is active at a time. | Shall | S-01 | UC-09 |
 | <a id="fr-061"></a>FR-061 | Event layer | An event adds stalls, decoration and crowds to existing places. Its objects are loaded only when the event is active and are gone when it ends. A normal day is as fast as before. | Shall | S-01 | UC-09 |
 | <a id="fr-062"></a>FR-062 | Crowds | Audience, parades and fans consist of many simple figures that walk on set paths or stand at set places. Vehicles do not drive through them. | Shall | S-01 | UC-09 |
 | <a id="fr-063"></a>FR-063 | Match day | Fans in green and white walk from the station and the old town to the stadium, with flags, scarves and invented chants. The stands are full and there are food stands outside. | Shall | S-01 | UC-09 |
@@ -129,6 +131,21 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-066"></a>FR-066 | Aufgetischt | Jugglers, acrobats and musicians perform at several places in the old town. The audience stands around them in circles, and a hat collects coins. | Should | S-01 | UC-09 |
 | <a id="fr-067"></a>FR-067 | Event sounds | All sounds of the events are generated in the game. Real chants, songs or recordings are not used. | Shall | S-01 | UC-09 |
 | <a id="fr-068"></a>FR-068 | Bratwurst and mustard | Two bratwurst stands, Metzgerei Schmid at the station and Metzgerei Rietmann at Marktplatz, sell a bratwurst with or without mustard. Whoever takes mustard is chased on foot through the street by an outraged grandmother who scolds in dialect, until the player is far enough away or she gives up. Nobody is hurt. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-069"></a>FR-069 | Phone | A phone slides into the picture with the key C or a button, the game goes on meanwhile. It shows the time and the apps «Kontakte» and «Aufträge», and works with arrow keys and Enter or by touch. Pipo, the sales guy, Beat Breu, Metzgerei Rietmann and the mustard grandmother answer calls. Depending on the answer of the player they walk, run or cycle to the player, talk, follow for a while and leave. Beat Breu is a friendly parody: marked as such, with a plain face, a neutral voice and invented lines only about cycling. | Shall | S-01 | UC-01 |
+| <a id="fr-070"></a>FR-070 | Training at Espenmoos | Marc Zellweger stands in goal and Tranquillo Barnetta passes the ball, also to the player. Both are friendly parodies with the same rules as Beat Breu in FR-069, their lines are only about football. | Shall | S-01 | UC-01 |
+| <a id="fr-071"></a>FR-071 | Missions | Missions arrive in the app «Aufträge» of the phone. The player accepts them there and can stop them at any time. A mission has a goal, steps and an end. A finished mission unlocks others. A mission cannot be lost: after a mistake the player tries the step again. | Shall | S-01 | UC-10 |
+| <a id="fr-072"></a>FR-072 | Way and progress | During a mission the next step stands on the screen and a signpost points to the next place, also on both maps. The progress is saved after every step and survives a reload and a change of the era. | Shall | S-01 | UC-10 |
+| <a id="fr-073"></a>FR-073 | Lecture hall | The player can enter a lecture hall of the university and leave it again. It has rising rows of seats, a lectern, a screen and a beamer. | Shall | S-01 | UC-05, UC-10 |
+| <a id="fr-074"></a>FR-074 | Mission «Management-Seminar an der HSG» | The player gets rid of the sales guy without signing anything and repairs the beamer in a short game with mouse or touch. Then the seminar starts. The rules of FR-058 apply to all figures in the hall. | Shall | S-01 | UC-10 |
+| <a id="fr-075"></a>FR-075 | Mission «Bsuech bim Pipo» | The player visits Pipo and brings him his lost binoculars. | Should | S-01 | UC-10 |
+| <a id="fr-076"></a>FR-076 | Mission «Uf a s OpenAir» | The player goes to the OpenAir (FR-083) and finds the lost things of a tent neighbour. | Should | S-01 | UC-09, UC-10 |
+| <a id="fr-077"></a>FR-077 | Mission «Söilirenne» | At the Olma (FR-064) the player cheers a piglet to the finish. There are no bets with money. | Should | S-01 | UC-09, UC-10 |
+| <a id="fr-078"></a>FR-078 | Swimming and mission «Bade i de Drei Weiere» | The player can swim in the ponds of Drei Weieren and get out at the jetties and the shore. Nobody can drown. In the mission the player swims a round. | Should | S-01 | UC-01, UC-10 |
+| <a id="fr-079"></a>FR-079 | Camera | The phone has a camera. The player takes photos with it and looks at the last ones. They stay on the device. | Should | S-01 | UC-01, UC-10 |
+| <a id="fr-080"></a>FR-080 | Mission «D Rega landet» | With Pipo on the roof of Kantonsspital the player photographs the Rega (FR-047) while it lands. The photo counts if the helicopter is well in the picture. | Should | S-01 | UC-10 |
+| <a id="fr-081"></a>FR-081 | Mission «Ziitreis 1910» | The Textilmuseum misses a valuable embroidery. The player goes to 1910, follows clues at the same places in both eras and returns it in 2027. The story is marked as invented, facts about the embroidery age have a source. | Should | S-01 | UC-04, UC-10 |
+| <a id="fr-082"></a>FR-082 | Mission «Probetraining im Espenmoos» | In the training of FR-070 the player has to play five passes and score three goals. Direction and power are chosen with mouse or touch by aiming and holding. | Should | S-01 | UC-10 |
+| <a id="fr-083"></a>FR-083 | OpenAir St. Gallen | In the Sittertobel there are a stage, tents, food stands and a crowd. Invented bands play music generated in the game (FR-067). Real bands, logos and recordings are not used. | Should | S-01 | UC-09 |
 
 ## Non Functional Requirements
 
@@ -142,7 +159,11 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="nfr-006"></a>NFR-006 | Originality | Characters, icons, controls and music are not taken from an existing game. Music is our own or freely licensed. | Shall | S-01 |
 | <a id="nfr-007"></a>NFR-007 | Maintainability | Program, data, images and documentation with its sources are stored in separate folders. The program is divided by domain, and settings such as the quality levels are defined in one place only. | Shall | S-01 |
 | <a id="nfr-008"></a>NFR-008 | Privacy | The game collects no personal data and loads nothing from third-party servers during play. | Shall | S-02 |
-| <a id="nfr-009"></a>NFR-009 | Clean code in three layers | Data, logic and user interface are separate. Content such as shops, signs, colours, lines, sizes and positions is stored in files with named fields below `public/data/`, not in the program. Functions are small and have one task, names are English and say what they mean, there are no unexplained numbers, duplicates or dead code. The code is strict TypeScript in ES modules without global variables. Types, linter, dependency rules, content files and unit tests of the logic are checked by one command, and a violation stops the build. The structure is in [plan-005](plan/plan-005-code-structure.md), the rules are in the [architecture](software-architecture-specification.md#code-rules). | Shall | S-01 |
+| <a id="nfr-009"></a>NFR-009 | Clean code in three layers | Data, logic and user interface are separate. Content such as shops, signs, colours, lines, sizes and positions is stored in files with named fields in `src/content/`, not in the program. Functions are small and have one task, names are English and say what they mean, there are no unexplained numbers, duplicates or dead code. The code is strict TypeScript in ES modules without global variables. Types, linter, dependency rules, content files and unit tests of the logic are checked by one command, and a violation stops the build. The structure is in [plan-005](plan/plan-005-code-structure.md), the rules are in the [architecture](software-architecture-specification.md#code-rules). | Shall | S-01 |
+| <a id="nfr-010"></a>NFR-010 | Repeatable tests | Every new or changed part brings its tests with it. Unit tests check the logic, scripts in the browser check start, hotspots, playing, continuing after an interruption, pictures, memory and frame rate on PC and phone. One command runs all of them or a single place and prints only failures. | Shall | S-01 |
+| <a id="nfr-011"></a>NFR-011 | No interruption on phones | On a phone the game uses at most 850 MB for textures, shapes, painted pictures and scripts together, also after many jumps. If the browser still throws the page away, the game goes on at the last place. | Shall | S-02 |
+| <a id="nfr-012"></a>NFR-012 | Missions as content | A new mission made of known kinds of steps is only content: a JSON entry with a checked schema, no new program code. | Shall | S-03 |
+| <a id="nfr-013"></a>NFR-013 | Years kept apart | In 2027 nothing of 1910 exists and in 1910 nothing of 2027: no phone, scooter, car, radio, shop, person, hotspot or start place of the other year. Every year is its own module with its own content, the program never asks for the year. An automatic test per year reports anything that belongs to the other one. | Shall | S-01, S-03 |
 
 ## Assumptions and open issues
 
@@ -152,6 +173,6 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | A-02 | The game is developed further in the folder `sangal-one`, not in a new repository. | NFR-007 | S-01 | Assumption, derived from the request to rename its `html` folder to `src` |
 | A-03 | The map of 1899 is close enough to 1910 if the map of 1911 cannot be used. | FR-010, FR-012 | S-03 | Assumption, checked in the test area |
 | O-01 | How large is the playable area? | FR-010 | S-01 | Decided on 1 January 2027: old town first, around 660 x 680 m. Extended by Adrian on the same day: afterwards from St. Fiden to Winkeln including Rosenberg, around 8.3 x 4.7 km, see stages 7 to 9 in [plan-001](plan/plan-001-st-gallen-2027.md) |
-| O-02 | Should missions be included from the start? | FR-020 | S-01 | Decided by Adrian on 1 January 2027: not for now. Delivery missions come later. A draft is kept in the branch `delivery-missions-draft` |
+| O-02 | Should missions be included from the start? | FR-020 | S-01 | Decided by Adrian on 1 January 2027: not for now. Delivery missions come later. A draft is kept in the branch `delivery-missions-draft`. Other missions follow in [plan-006](plan/plan-006-missions.md) |
 | O-03 | Should real brand names and logos stay in the public game? Proposal: replace them with invented names. | FR-016, NFR-005 | S-01 | Decided by Adrian on 2 January 2027: real names stay, the game is only for himself. The address and the repository are public, a password was offered |
 | O-04 | Usage rights for the city map of 1911. | FR-010 | S-03 | Open |

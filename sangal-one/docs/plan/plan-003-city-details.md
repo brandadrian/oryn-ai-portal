@@ -98,7 +98,7 @@ Files are below `src/js/`. Each package works in its own copy and only changes i
 | [FR-044](../requirements/software-requirements-specification.md#fr-044), [FR-045](../requirements/software-requirements-specification.md#fr-045) | **Stadium and Olma:** `city/places/stadium.js`, `olma.js` | Opus | Flags, fences | Planned |
 | [FR-051](../requirements/software-requirements-specification.md#fr-051) | **Drei Weieren:** `city/places/south.js` | Opus | Info texts | Planned |
 | [FR-027](../requirements/software-requirements-specification.md#fr-027) | **Two radio stations, Balkan and polka:** `audio/radio.js` | Sonnet: sound and check | Melodies and rhythms | Planned |
-| [FR-038](../requirements/software-requirements-specification.md#fr-038) | **Hotspots and info texts:** `ui/hotspots.js`, `ui/guide.js` | Opus | – | Done |
+| [FR-038](../requirements/software-requirements-specification.md#fr-038) | **Hotspots and info texts:** `ui/hotspots.js`, `ui/guide.js`, `ui/search.js`, `tools/build_search.py` | Opus | – | Done |
 
 **Done when** each place is recognisable next to a free photo and the frame rates of stage 3 are kept. Shops keep their real names (O-03).
 
@@ -110,7 +110,7 @@ Decisions made on the way:
 
 | Test | How | Result |
 |---|---|---|
-| FR-038 | The list mainly holds sights, every jump lands on a walkable spot with the sight in view | Not tested yet |
+| FR-038 | The list mainly holds sights, every jump lands on a walkable spot with the sight in view. Search for 11 words, among them HSG, Kybunpark, suedbar and a word that does not exist | Search fulfilled. Two of 32 jumps (hospital, Neumarkt) still look at a wall, they follow with their packages |
 | FR-041 | Rent a scooter, ride it, leave it, at several places, on PC and emulated phone | Not tested yet |
 | FR-042 | Walk through all three, compare with photos side by side | Not tested yet |
 | FR-043 | The same, and walk all paths of the park | Not tested yet |

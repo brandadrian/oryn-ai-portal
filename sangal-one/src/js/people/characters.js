@@ -2,7 +2,7 @@
 const CHARACTERS={
 saba:{name:'Saba',text:'Kräftig, graue Locken, Zahnstocher im Mund. Brummelt ab und zu und kann boxen.'},
 ueli:{name:'Ueli',text:'Schnauz, goldene Brille, Edelweisshemd. Freundlich und immer pünktlich.'}}
-let character='saba',heroHead=null,punching=0,chooseCharacter,heroStep,punch,stagger
+let character='saba',heroHead=null,punching=0,chooseCharacter,heroStep,punch,stagger,figureKit
 {
 const fine=LEVEL!='niedrig',paint=new T.MeshStandardMaterial({vertexColors:true,roughness:.78,side:T.DoubleSide}),shiny=new T.MeshStandardMaterial({vertexColors:true,roughness:.25,metalness:.55,side:T.DoubleSide})
 // Edelweisshemd: blauer Stoff mit feinen Streifen und Blüten
@@ -109,6 +109,7 @@ k.add(loft([[-.535,.03,.033,.03,.05],[-.47,.037,.041,.039,.036],[-.38,.046,.05,.
 if(s>0)k.add(loft([[-.5,.037,.04,.038,.044],[-.475,.039,.043,.041,.038]],undefined,false),saba?0xc9ced2:0x3a2a1e,0,0,0,1,1,1,0,0,0,saba?shiny:paint).add(orb(),saba?0x1f2a33:0xf1ead8,.039,-.487,.042,.012,.034,.034)
 k.done(arm);limbs.push({hip,knee,arm,s})}
 return {parts:[...group.children],limbs,head}}
+figureKit={loft,orb,tube,kit,skull,shell,eyes,hand,paint,shiny,fine}
 // Figur wechseln: Inhalt der bisherigen Spielfigur ersetzen, der Schatten bleibt
 const made={}
 chooseCharacter=kind=>{if(!CHARACTERS[kind])kind='saba';character=kind;try{localStorage.setItem('figur',kind)}catch{}

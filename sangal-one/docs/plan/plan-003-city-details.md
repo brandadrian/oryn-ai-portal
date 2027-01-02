@@ -153,7 +153,7 @@ Moved to its own plan: [plan-005](plan-005-code-structure.md). Station, hospital
 
 ## Stage 7: Loading screen
 
-Starts after [plan-005](plan-005-code-structure.md) and after Adrian has confirmed [FR-092](../software-requirements-specification.md#proposed-fr-092).
+Confirmed by Adrian on 2 January 2027 ([FR-092](../software-requirements-specification.md#proposed-fr-092)). Starts after [plan-005](plan-005-code-structure.md).
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|

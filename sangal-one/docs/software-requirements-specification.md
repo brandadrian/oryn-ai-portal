@@ -277,7 +277,7 @@ Decided by Adrian on 2 January 2027 as proposed.
 
 ### <a id="proposed-fr-092"></a>FR-092 Loading screen at the start place
 
-Status: **Proposed** on 2 January 2027. Nothing is built before Adrian has confirmed it.
+Status: **Confirmed** by Adrian on 2 January 2027.
 
 Why: Adrian wants a loading screen when the start place is chosen. Today the button «Los gehts» is ready after under a second on a PC, but parts of the city still appear for about three seconds.
 
@@ -302,6 +302,8 @@ flowchart LR
 | 8 | A jump on the large map or to a hotspot shows the same screen with progress and saying, without a picture, only if the jump takes longer than half a second. | Browser test: near jump, far jump |
 | 9 | The sayings are friendly, in St. Gallen dialect and stored in `src/content/2027/`. A new one is one line, described in the [guide for sentences](guides/sentence.md) ([NFR-014](#nfr-014)). | Content check, Adrian reads the sayings |
 | 10 | Pictures and sayings belong to the year. The screen of 2027 never shows anything of 1910 and the other way round ([NFR-013](#nfr-013)). | `tools/test.sh years` |
+
+Decided by Adrian on 2 January 2027 as proposed: the screen appears after «Los gehts», jumps on the map get it without a picture and only after half a second, and there is no artificial wait, also if the screen is then seen only briefly or not at all.
 
 ## Assumptions and open issues
 

@@ -1,7 +1,10 @@
 // The people near the player get a body with a skeleton, everybody farther away stays simple
-import { Mesh, Vector3, type Material, type Object3D } from 'three';
+import { Matrix4, Vector3, type Object3D } from 'three';
 import { holdGlass, poseAt, raiseArms, sitPose, strideLength, type Pose } from '../../domain/people/gait';
+import { nearColours, type PersonColours } from '../../domain/people/near-colours';
+import type { PasserLook } from '../../domain/people/passer-look';
 import { ModelPerson } from '../../world/people/model-person';
+import type { NearBatch } from '../../world/people/near-batch';
 import type { CityPasser } from './passers';
 
 /** Farther away the simple figure looks the same */
@@ -11,6 +14,9 @@ const BODY_HEIGHT = 1.72;
 const STANDING_SPEED = 0.15;
 /** A jump in the place is no walking */
 const LONGEST_STEP_M = 1;
+/** Widths of the body against the model */
+const WIDTHS = [1, 1.06, 0.96, 1.03, 0.98] as const;
+const place = new Matrix4();
 /** From the wrist to the middle of the glass */
 const GRIP = new Vector3(0, 0.02, 0.08);
 
@@ -19,16 +25,26 @@ export interface NearWorld {
   groundAt: (x: number, z: number) => number;
   /** Null if the look cannot be loaded. */
   createModel: (look: string) => Promise<Object3D | null>;
+  /** Whether a person at this place is in the picture */
+  isSeen: (place: Vector3) => boolean;
 }
 
 export interface NearSettings {
   /** Most figures with a skeleton at the same time */
   most: number;
   looks: { man: readonly string[]; woman: readonly string[] };
+  /** Looks of older people with grey hair */
+  grey: ReadonlySet<string>;
 }
+
+/** What the simple figure of a person is like, and the number of the person in the city */
+type NumberedLook = PasserLook & { number: number };
 
 interface Figure {
   person: ModelPerson | null;
+  colours: PersonColours | null;
+  /** Not everybody is equally slim */
+  width: number;
   phase: number;
   walking: number;
   x: number;
@@ -39,15 +55,14 @@ export class NearFigures {
   #people: readonly CityPasser[];
   #world: NearWorld;
   #settings: NearSettings;
-  /** The shared material of the soft shadow under a person, which stays */
-  #shadow: Material;
+  #batch: NearBatch;
   #figures = new Map<CityPasser, Figure>();
   #shown = new Set<CityPasser>();
 
-  constructor(people: readonly CityPasser[], settings: NearSettings, shadow: Material, world: NearWorld) {
+  constructor(people: readonly CityPasser[], settings: NearSettings, batch: NearBatch, world: NearWorld) {
     this.#people = people;
     this.#settings = settings;
-    this.#shadow = shadow;
+    this.#batch = batch;
     this.#world = world;
   }
 
@@ -56,13 +71,15 @@ export class NearFigures {
     const chosen = new Set(this.#nearest());
     for (const person of this.#shown) if (!chosen.has(person)) this.#showSimple(person);
     this.#shown.clear();
+    this.#batch.clear();
     for (const person of chosen) {
       const figure = this.#figureOf(person);
       if (!figure.person) continue;
-      this.#showModel(person, figure.person.model);
+      this.#showModel(person);
       this.#move(person, figure, seconds, elapsed);
       this.#shown.add(person);
     }
+    this.#batch.finish();
   }
 
   #nearest(): CityPasser[] {
@@ -82,56 +99,47 @@ export class NearFigures {
   }
 
   #figureOf(person: CityPasser): Figure {
-    let figure = this.#figures.get(person);
-    if (figure) return figure;
+    const known = this.#figures.get(person);
+    if (known) return known;
     const { x, z } = person.group.position;
-    figure = { person: null, phase: 0, walking: 0, x, z };
-    this.#figures.set(person, figure);
-    const { style, number } = person.group.userData.look as { style: number; number: number };
-    const looks = style % 2 ? this.#settings.looks.woman : this.#settings.looks.man;
-    const look = looks[number % looks.length];
-    const created = figure;
+    const { number, style, ...simple } = person.group.userData.look as NumberedLook;
+    const width = WIDTHS[number % WIDTHS.length] as number;
+    const created: Figure = { person: null, colours: null, width, phase: 0, walking: 0, x, z };
+    this.#figures.set(person, created);
+    const { looks, grey } = this.#settings;
+    const fitting = style % 2 ? looks.woman : looks.man;
+    // Men and women take turns in the list of the city, so only every other number belongs to one of them
+    const look = fitting[Math.floor(number / 2) % fitting.length];
     if (look)
       void this.#world.createModel(look).then((model) => {
-        if (model) created.person = new ModelPerson(model);
+        if (!model) return;
+        created.colours = nearColours(simple, number, grey.has(look));
+        created.person = new ModelPerson(model);
       });
-    return figure;
+    return created;
   }
 
-  #showModel(person: CityPasser, model: Object3D): void {
-    const { group } = person;
-    if (model.parent !== group) group.add(model);
-    model.visible = true;
+  #showModel({ group }: CityPasser): void {
     group.userData.isModelled = true;
+    for (const child of group.children) child.visible = false;
+  }
+
+  #showSimple({ group }: CityPasser): void {
+    group.userData.isModelled = false;
     for (const child of group.children) {
-      // Held things and the shadow stay; the crowd batch no longer draws them for this figure
-      if (child !== model) child.visible = this.#isShadow(child) || child.userData.isHeld === true;
+      if (child.userData.rest) child.position.copy(child.userData.rest as Vector3);
+      // Pieces that the crowd batch draws are hidden by it again
+      child.visible = true;
     }
   }
 
-  #showSimple(person: CityPasser): void {
-    const model = this.#figures.get(person)?.person?.model;
-    const { group } = person;
-    group.userData.isModelled = false;
-    for (const child of group.children)
-      if (child.userData.rest) child.position.copy(child.userData.rest as Vector3);
-    // Pieces that the crowd batch draws are hidden by it again
-    for (const child of group.children) child.visible = child !== model;
-  }
-
   /** The glass goes with the hand of the model, which stands a little differently than the simple arm */
-  #intoHand(group: Object3D, model: Object3D): void {
+  #intoHand(group: Object3D, model: Object3D, place: Matrix4): void {
     const held = group.children.find((child) => child.userData.isHeld);
     const hand = model.getObjectByName('hand_r');
     if (!held || !hand) return;
     held.userData.rest ??= held.position.clone();
-    group.updateMatrixWorld(true);
-    group.worldToLocal(hand.getWorldPosition(held.position));
-    held.position.add(GRIP);
-  }
-
-  #isShadow(object: Object3D): boolean {
-    return object instanceof Mesh && object.material === this.#shadow;
+    held.position.setFromMatrixPosition(hand.matrixWorld).add(GRIP).applyMatrix4(place);
   }
 
   #poseOf(person: CityPasser, figure: Figure, seconds: number): Pose {
@@ -155,14 +163,17 @@ export class NearFigures {
     figure.walking += ((isWalking ? 1 : 0) - figure.walking) * Math.min(1, elapsed * 6);
     if (isStep) figure.phase += (walked * 2 * Math.PI) / strideLength(BODY_HEIGHT * group.scale.y);
     const pose = this.#poseOf(person, figure, seconds);
-    const model = figure.person?.model;
-    if (!model) return;
+    if (!figure.person || !figure.colours) return;
     // The simple figure bobs with its own step, the model has its own
     // Who sits stays as low as the whole person stands
-    model.position.y = person.sits
+    const rise = person.sits
       ? 0
       : (this.#world.groundAt(x, z) + (person.hop ?? 0) - group.position.y) / group.scale.y + pose.rise;
-    figure.person?.pose(pose);
-    if (person.holdsGlass) this.#intoHand(group, model);
+    if (!this.#world.isSeen(group.position)) return;
+    figure.person.pose(pose);
+    place.makeScale(figure.width, 1, figure.width).setPosition(0, rise, 0);
+    if (person.holdsGlass) this.#intoHand(group, figure.person.model, place);
+    group.updateMatrixWorld(true);
+    this.#batch.add(figure.person, place.premultiply(group.matrixWorld), figure.colours);
   }
 }

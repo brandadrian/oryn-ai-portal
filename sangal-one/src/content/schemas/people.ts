@@ -34,6 +34,8 @@ export const people = z.object({
       /** Share of the people that stand in groups and that sit */
       standing: z.number().min(0).max(1),
       sitting: z.number().min(0).max(1),
+      /** Share of the people that look into a shop window */
+      looking: z.number().min(0).max(1).optional(),
       /** The standing people hold a glass, as in front of a bar */
       glass: z.boolean().optional(),
     }),

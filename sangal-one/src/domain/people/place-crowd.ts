@@ -8,6 +8,8 @@ export interface BusyPlace {
   /** Share of the people that stand in groups and that sit */
   standing: number;
   sitting: number;
+  /** Share of the people that look into a shop window */
+  looking?: number;
 }
 
 export interface Seated {
@@ -22,13 +24,21 @@ export interface CrowdPlan {
   walks: { x: number; z: number; u: number; v: number }[];
   standing: Seated[];
   sitting: Seated[];
+  /** People close to a house who look at it */
+  looking: Seated[];
   benches: Seated[];
 }
 
 /** May somebody be here? Not in a house, a tree or a stand, and never on a street. */
 export type IsFree = (x: number, z: number) => boolean;
 
-const TRIES_PER_THING = 60;
+export interface Ground {
+  isFree: IsFree;
+  /** Is there a house? */
+  isBuilt: IsFree;
+}
+
+const TRIES_PER_THING = 300;
 const SHORTEST_WALK_M = 8;
 const LONGEST_WALK_M = 24;
 const CHECK_STEP_M = 0.5;
@@ -38,25 +48,31 @@ const GROUP_RADIUS_M = 0.6;
 const SEAT_M = 0.4;
 /** Room that a group or a bench keeps to the next one */
 const APART_M = 2;
+/** How close somebody stands to a shop window, in metres, and how far to the side there is still wall */
+const WINDOW_M = 1.5;
+const WINDOW_TURN = 0.5;
+const DIRECTIONS = Array.from({ length: 24 }, (_, i) => (i * Math.PI) / 12);
 
 /** The people a place still needs of each kind; `there` are the walkers that pass it anyway. */
 export function crowdOf(
-  place: Pick<BusyPlace, 'standing' | 'sitting'>,
+  place: Pick<BusyPlace, 'standing' | 'sitting' | 'looking'>,
   total: number,
   there: number,
-): { walking: number; standing: number; sitting: number } {
+): { walking: number; standing: number; sitting: number; looking: number } {
   const standing = Math.round(total * place.standing);
   const sitting = Math.round(total * place.sitting);
-  return { walking: Math.max(0, total - standing - sitting - Math.round(there)), standing, sitting };
+  const looking = Math.round(total * (place.looking ?? 0));
+  const walking = Math.max(0, total - standing - sitting - looking - Math.round(there));
+  return { walking, standing, sitting, looking };
 }
 
 export function planCrowd(
   place: BusyPlace,
   count: ReturnType<typeof crowdOf>,
-  isFree: IsFree,
+  { isFree, isBuilt }: Ground,
   random: Random,
 ): CrowdPlan {
-  const plan: CrowdPlan = { walks: [], standing: [], sitting: [], benches: [] };
+  const plan: CrowdPlan = { walks: [], standing: [], sitting: [], looking: [], benches: [] };
   const taken: { x: number; z: number }[] = [];
   const spot = () => {
     const away = Math.sqrt(random()) * place.radius;
@@ -95,12 +111,33 @@ export function planCrowd(
     taken.push(group.middle);
     plan.standing.push(...group.members);
   }
+  while (plan.looking.length < count.looking) {
+    const looker = find(() => atWindow(spot(), isOpen, isBuilt));
+    if (!looker) break;
+    taken.push(looker);
+    plan.looking.push(looker);
+  }
   while (plan.walks.length < count.walking) {
     const walk = find(() => walkFrom(spot(), random, isFree));
     if (!walk) break;
     plan.walks.push(walk);
   }
   return plan;
+}
+
+/** Somebody a step away from a house who looks straight at it */
+function atWindow(
+  spot: { x: number; z: number },
+  isOpen: (spot: { x: number; z: number }) => boolean,
+  isBuilt: IsFree,
+): Seated | null {
+  const isWall = (angle: number) =>
+    isBuilt(spot.x + Math.sin(angle) * WINDOW_M, spot.z + Math.cos(angle) * WINDOW_M);
+  // The wall must be there to both sides too, so that nobody looks at a corner or askew
+  const angle = DIRECTIONS.find((straight) =>
+    [straight, straight - WINDOW_TURN, straight + WINDOW_TURN].every(isWall),
+  );
+  return angle !== undefined && isOpen(spot) ? { ...spot, angle } : null;
 }
 
 /** A bench with room for its two seats and the legs in front of them */

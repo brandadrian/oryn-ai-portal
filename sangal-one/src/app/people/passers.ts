@@ -32,7 +32,7 @@ export function spawnPasser(
   const look = passerLook(people.length, random);
   const { group, limbs } = createPasser(shapes, look);
   // Near the player this person may get a body with a skeleton, see near-figures.ts
-  group.userData.look = { style: look.style, number: people.length };
+  group.userData.look = { ...look, number: people.length };
   scene.add(group);
   addBlobShadow(shapes, group, 1.27, 1.12);
   const walk = passerWalk(random);

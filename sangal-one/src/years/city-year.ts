@@ -29,6 +29,7 @@ import type { TibitsContent } from '../content/schemas/tibits';
 import type { KantonalbankContent } from '../content/schemas/kantonalbank';
 import type { UnderpassesContent } from '../content/schemas/underpasses';
 import type { MustardContent } from '../content/schemas/mustard';
+import type { PipoGreetingContent } from '../content/schemas/pipo-greeting';
 import type { NeumarktContent } from '../content/schemas/neumarkt';
 import type { BlumenbergplatzContent } from '../content/schemas/blumenbergplatz';
 import type { StationContent } from '../content/schemas/station';
@@ -85,6 +86,7 @@ export interface YearContent {
   /** Shapes and pictures of vehicles and figures */
   models?: ModelsContent;
   mustard?: MustardContent;
+  pipoGreeting?: PipoGreetingContent;
   sounds?: SoundsContent;
   signs?: SignsContent;
   south?: SouthContent;

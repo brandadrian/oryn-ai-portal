@@ -51,6 +51,7 @@ const host: StartScreenHost = {
     if (isOpen) return;
     game.lastUI = -999;
     parts.loading.coverStart(chosenPlace);
+    parts.pipoGreeting.startGreeting();
   },
 };
 
@@ -87,6 +88,7 @@ export function setup(): void {
   );
   // With a place in the address or a saved one the game goes on at once
   if (!parts.levels.savedSpot && !/^#-?\d/.test(location.hash)) showStart();
+  else parts.pipoGreeting.greetAtFirstInput();
   keepSession(
     () =>
       starting || game.passenger || parts.funicular.riding

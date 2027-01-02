@@ -140,6 +140,7 @@ TABLE = [
  ('zellweger', 'zellweger_8', 'I bi parat, schüss emol!', 'Ii bi paraat, schüss emool!', 'thorsten', 0.94, 0.95),
  ('zellweger', 'zellweger_9', 'Als Verteidiger han i meh müese springe.', 'Als Verteidiger han i mee müese schpringe.', 'thorsten', 0.94, 0.95),
  ('barnetta', 'barnetta_12', 'Bim letschte Heimspiel han i gege YB no troffe!', 'Bim letschte Heimschpiil han i geege Üpsilon Bee noo troffe!', 'emotion:neutral', 1.04, 0.95),
+ ('pipo', 'pipo_mitenand', 'Hoi mitenand', '[[hˈɔɪ mˈɪtənand!]]', 'emotion:amused', 1.2, .82),
 ]
 
 

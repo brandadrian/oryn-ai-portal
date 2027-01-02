@@ -30,6 +30,7 @@ A plan describes the order of work for one larger step. What the game must do is
 | [plan-023](plan-023-signs.md) | Signposts with directions and street names | Sample built, waits for Adrian |
 | [plan-025](plan-025-player-figures.md) | Saba and Ueli as modelled figures | Built, in the fourth preview |
 | [plan-024](plan-024-drei-weieren.md) | Drei Weieren as in reality: water, shore, baths | In preview |
+| [plan-034](plan-034-pipo-greeting.md) | Pipo's greeting at the start, crier and chestnut seller postponed | Greeting built, browser tests open |
 | [plan-035](plan-035-simple-touch.md) | Simple touch controls with few buttons | In progress |
 | [plan-026](plan-026-beer-gardens.md) | Restaurants with guests outside | Built at all places. Speed, memory and sound to be tested |
 

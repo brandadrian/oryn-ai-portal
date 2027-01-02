@@ -33,6 +33,8 @@ export interface StreetWorld extends ManSpace {
   isPlayerOnGround: () => boolean;
   /** Sound is off, or the browser already allows it. */
   isSoundReady: () => boolean;
+  /** Pipo's usual call waits, because of the greeting at the start. */
+  isHelloHeld: () => boolean;
   /** The rescue helicopter while it flies. */
   helicopter: () => Place3 | null;
   bubbles: () => readonly Bubble[];

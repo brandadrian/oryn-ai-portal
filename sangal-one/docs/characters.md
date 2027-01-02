@@ -38,7 +38,7 @@ Each year is its own module ([ADR 0020](adr/0020-one-module-per-year.md), [NFR-0
 |---|---|---|---|
 | [Saba](#saba) | Player character | Everywhere | FR-049, FR-013 |
 | [Ueli](#ueli) | Player character | Everywhere | FR-049 |
-| [Pipo](#pipo) | Rega spotter, phone contact | Marktplatz, station, Kantonsspital | FR-052, FR-069, FR-075, FR-080 |
+| [Pipo](#pipo) | Rega spotter, phone contact | Marktplatz, station, Kantonsspital | FR-052, FR-069, FR-075, FR-080, FR-137 |
 | [Wurst-Trudi](#wurst-trudi) | Bratwurst seller, phone contact | Stands at station and Marktplatz | FR-068, FR-069 |
 | [Walti](#walti) | Regular at the sausage stand | Marktplatz | FR-102 |
 | [Köbi](#koebi) | Street musician | Bärenplatz | FR-113 |
@@ -169,6 +169,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 | Trigger | Reaction |
 |---|---|
 | The player comes within 14 m | Calls «Hoi mitänaaaand!» with voice and speech bubble. |
+| The game starts | Says «Hoi mitenand», once: near him with a wave, else as a radio call with subtitle. |
 | The Rega flies within 450 m | Cheers, points and photographs in turn. |
 | Otherwise, every 13 to 25 seconds | Says a line, hops or looks at the sky. |
 | Call on the phone | Answers and walks to the player if asked, chats, follows for about 55 seconds and returns. His stool stays. |
@@ -188,7 +189,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 **Never:** flies himself, gossips about others, says anything against the Rega, is sad or annoyed.
 
-**Requirements:** [FR-052](software-requirements-specification.md#fr-052), [FR-069](software-requirements-specification.md#fr-069), [FR-075](software-requirements-specification.md#fr-075), [FR-080](software-requirements-specification.md#fr-080). Built in `src/app/parts/people/street-people.ts` and `src/world/people/`, phone in `src/content/2027/phone.json`.
+**Requirements:** [FR-052](software-requirements-specification.md#fr-052), [FR-069](software-requirements-specification.md#fr-069), [FR-075](software-requirements-specification.md#fr-075), [FR-080](software-requirements-specification.md#fr-080), [FR-137](software-requirements-specification.md#proposed-fr-137). Built in `src/app/parts/people/street-people.ts`, `src/app/parts/people/pipo-greeting.ts` and `src/world/people/`, greeting in `src/content/2027/pipo-greeting.json`, phone in `src/content/2027/phone.json`.
 
 ---
 

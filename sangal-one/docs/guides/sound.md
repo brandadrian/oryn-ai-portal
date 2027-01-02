@@ -18,4 +18,6 @@
 4. A CC BY recording also needs its author in `src/content/2027/credits.json` and a row in [QUELLEN.md](../assets/sources/QUELLEN.md).
 5. Check: `tools/node.sh npm run check`, then walk to the place.
 
+Music from a place is an entry in `music` (`from`: `door` is muffled, `loudspeaker` is in the open; `station` counts the radio stations from 1). The church organ is `organ`: `place` of the church, `portal` and `range`. The murmur (`murmur`) follows the figures, it has no places.
+
 Cars, bus, train and steps are not places. Their names are used by the program, only their files and `gain` can be changed.

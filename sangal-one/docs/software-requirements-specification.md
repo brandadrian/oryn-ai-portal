@@ -861,7 +861,7 @@ Why: Adrian asked on 2 January 2027 for one more figure: a somewhat fat man at t
 
 ### <a id="proposed-fr-108"></a>FR-108 Murmur, Drei Weieren and organ
 
-Status: **Proposed**, waits for Adrian.
+Status: **Confirmed** by Adrian on 2 January 2027. Built, tests in [plan-011](plan/plan-011-ambient-sounds.md).
 
 Why: Adrian asked on 2 January 2027 for quiet conversations in the city where there are people, and at the ponds for background music from loudspeakers and splashing people, and organ music when passing the church of St. Laurenzen. Only 2027.
 
@@ -885,12 +885,12 @@ Licences read on 2 January 2027 from the Freesound pages. Nobody has listened to
 
 | For | Recording | Licence | Length | State |
 |---|---|---|---:|---|
-| Murmur | [Talking in a theatre foyer](https://freesound.org/people/trezz77/sounds/546676/), trezz77 | CC0 | 1:03 | To download |
-| Murmur, second | [Small crowd in a room](https://freesound.org/people/Breviceps/sounds/457043/), Breviceps | CC0 | 0:16 | To download |
-| Splashing | [Splashing in a lake](https://freesound.org/people/vero.marengere/sounds/524524/), vero.marengere | CC0 | 0:15 | To download |
-| Swimming | [Jumping into a lake and swimming](https://freesound.org/people/lurpsis/sounds/444015/), lurpsis | CC0 | 0:42 | To download |
-| Swimming, second | [Swimming and paddling](https://freesound.org/people/tbsounddesigns/sounds/530158/), tbsounddesigns | CC0 | 0:17 | To download |
-| Laughter | [Women laughing outdoors](https://freesound.org/people/Martina_Leitschuh/sounds/582757/), Martina_Leitschuh | CC BY 4.0 | 0:02 | To download, credit in the game |
+| Murmur | [Talking in a theatre foyer](https://freesound.org/people/trezz77/sounds/546676/), trezz77 | CC0 | 1:03 | In the game |
+| Murmur, second | [Small crowd in a room](https://freesound.org/people/Breviceps/sounds/457043/), Breviceps | CC0 | 0:16 | In the game |
+| Splashing | [Splashing in a lake](https://freesound.org/people/vero.marengere/sounds/524524/), vero.marengere | CC0 | 0:15 | In the game |
+| Swimming | [Jumping into a lake and swimming](https://freesound.org/people/lurpsis/sounds/444015/), lurpsis | CC0 | 0:42 | In the game |
+| Swimming, second | [Swimming and paddling](https://freesound.org/people/tbsounddesigns/sounds/530158/), tbsounddesigns | CC0 | 0:17 | In the game |
+| Laughter | [Women laughing outdoors](https://freesound.org/people/Martina_Leitschuh/sounds/582757/), Martina_Leitschuh | CC BY 4.0 | 0:02 | In the game, credit in the game |
 | Music | none | own | | Made in the game |
 | Organ | none needed, Bach is made in the game | own | | Made in the game |
 | Organ, only if the made one does not convince | [Organ chords, no known piece](https://freesound.org/people/Beetlemuse/sounds/527206/), Beetlemuse | CC0 | 0:43 | Optional |

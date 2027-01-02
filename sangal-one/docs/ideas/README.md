@@ -5,7 +5,7 @@ An idea is built only after it has a requirement in the [Software Requirements S
 
 ## Events
 
-Match day, OLMA, Kinderfest and Aufgetischt are planned in [plan-004](../plan/plan-004-events.md).
+Match day, OLMA, Kinderfest, Aufgetischt and the OpenAir are planned in [plan-004](../plan/plan-004-events.md).
 
 | Idea | Needs |
 |---|---|
@@ -14,7 +14,6 @@ Match day, OLMA, Kinderfest and Aufgetischt are planned in [plan-004](../plan/pl
 | OFFA with exhibition stands and mini games | OLMA grounds |
 | Musig uf de Gass with street musicians | Music with a clear licence |
 | Fasnacht with Guggenmusik and confetti | Crowds, music with a clear licence |
-| OpenAir St. Gallen in the Sittertobel | New area outside the old town |
 | The city changes on match days and during events | Event calendar in the game |
 
 ## Bratwurst and mustard
@@ -37,6 +36,8 @@ Match day, OLMA, Kinderfest and Aufgetischt are planned in [plan-004](../plan/pl
 | The bus closes its door right in front of the player | FR-037 |
 
 ## Missions and action
+
+The first missions are planned in [plan-006](../plan/plan-006-missions.md).
 
 | Idea | Needs |
 |---|---|

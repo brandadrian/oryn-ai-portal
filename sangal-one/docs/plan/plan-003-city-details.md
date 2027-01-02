@@ -28,7 +28,7 @@ flowchart LR
 
 Stage 2 runs alone, because it touches almost every file. Stage 3 comes before the places, so that every new place uses the levels from the start. The packages of stage 4 run in parallel.
 
-Glimmer 1.5 is the local model (`tools/ask_local.py`). It gets small, checkable work. Claude checks every result before it is used.
+Glimmer 1.5 is the local model. What it is used for and how well it works is in the [findings](../glimmer-findings.md).
 
 ## Stage 1: Spec and plan
 

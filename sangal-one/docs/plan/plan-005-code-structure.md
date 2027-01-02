@@ -1,8 +1,8 @@
 # Plan 005: Code structure
 
-Status: **In progress**. Adrian approved the rebuild with TypeScript on 2 January 2027. It starts when the running packages of [plan-003](plan-003-city-details.md) are merged, replaces stage 6 of that plan and comes before [plan-004](plan-004-events.md).
+Status: **In progress**. Adrian approved the rebuild with TypeScript on 2 January 2027. Stages 1 to 3 are done and live. It replaces stage 6 of that plan and comes before [plan-004](plan-004-events.md).
 
-Requirement: [NFR-009](../software-requirements-specification.md#nfr-009).
+Requirements: [NFR-009](../software-requirements-specification.md#nfr-009), [NFR-010](../software-requirements-specification.md#nfr-010), [NFR-011](../software-requirements-specification.md#nfr-011), [NFR-013](../software-requirements-specification.md#nfr-013).
 
 ## Why
 
@@ -94,12 +94,14 @@ The game keeps running after every stage and looks the same. Every stage is its 
 
 | Stage | What | Done when |
 |---|---|---|
-| **1 Safety net** | Twenty fixed views as reference pictures, regression for PC and emulated phone, frame rates | Two runs of the old code give the same pictures |
-| **2 Tools** | npm, Vite, TypeScript, linter, formatter, build in Docker, Three.js from npm. Format everything once | The built game looks like the old one |
-| **3 Modules** | Every script becomes a module with imports and exports, the list in `boot.js` and all globals disappear. Code stays JavaScript | The linter finds no undefined names and no circular imports |
+| **1 Safety net** (done) | Twenty fixed views as reference pictures, regression for PC and emulated phone, frame rates | Two runs of the old code give the same pictures |
+| **2 Tools** (done) | npm, Vite, TypeScript, linter, formatter, build in Docker, Three.js from npm. Format everything once | The built game looks like the old one |
+| **3 Modules** (done) | Every script becomes a module with imports and exports, the list in `boot.js` and all globals disappear. Code stays JavaScript | The linter finds no undefined names. Circular imports are only left inside `src/legacy/` and disappear with it |
 | **4 One place as a model** | Station underpass completely in the new form: JSON, types, small functions, tests | It passes all checks and looks the same. Adrian can look at it, the work goes on meanwhile |
-| **5 Domain by domain** | `shared`, `domain`, `world`, `people`, `traffic`, `audio`, `ui` to strict TypeScript, content to JSON. Independent folders in parallel. Glimmer 1.5 converts lists to JSON, the compiler and a script check them | No JavaScript left in `src/`, dependency rules active |
+| **5 Domain by domain** | The former scripts become the module of the year 2027 ([ADR 0020](../adr/0020-one-module-per-year.md)). `shared`, `domain`, `world`, `people`, `traffic`, `audio`, `ui` to strict TypeScript, content to JSON. Independent folders in parallel. Glimmer 1.5 converts lists to JSON, the compiler and a script check them | No JavaScript left in `src/`, dependency rules active, also between the years |
 | **6 Finish** | Architecture document, README and preview script updated, old files removed | All checks run with one command |
+
+**Tests belong to every part:** whoever converts or builds a part adds its unit tests and, where it can be seen or played, a browser test. Glimmer 1.5 writes similar cases after a pattern, Claude writes the frame and checks that a planted mistake makes the tests fail ([findings](../glimmer-findings.md)).
 
 **Comparison:** content that moves to JSON is compared with the original by a script, value by value. Pictures are compared with fixed time, weather and random numbers. Small differences are looked at, not ignored.
 
@@ -118,6 +120,13 @@ Rough guess: one working day of Claude, including tests. Writing the roughly 860
 
 | Test | How | Result |
 |---|---|---|
-| NFR-009 | One command runs types, linter, dependency rules, unit tests and build | Not tested yet |
-| NFR-009 | Twenty views before and after every stage | Not tested yet |
-| NFR-005 | Frame rates on PC and emulated phone before and after every stage | Not tested yet |
+| NFR-009 | `tools/node.sh npm run check`: types, linter, format, folder rules, unit tests, build | Passed, 2 January 2027 |
+| NFR-009 | `tools/test.sh pictures`: twenty views before and after every stage | Stage 3 passed: at most 2.3 % of the pixels differ, caused by people and trains |
+| NFR-001, NFR-002 | `tools/test.sh speed`: frame rate, draw calls and triangles at six places | Passed, 60 frames per second on PC and emulated phone |
+| NFR-010 | `tools/test.sh`: all browser tests | 136 checks in about 5 minutes. First run found hotspots that landed up to 76 m away, corrected |
+| NFR-010 | Planted mistakes must be noticed | Noticed: missing file, place not kept, painted pictures not freed, walking through walls, jump 40 m off, script error. A changed default paint was not noticed, the comparison of pictures is stricter since then, to be tried again |
+| FR-069 | `tools/test.sh phone`: call all five contacts, accept and refuse, keys, empty list of jobs. Unit tests for call, visit and ways | Passed on PC and emulated phone. First run found visitors who walked around a whole block, corrected |
+| FR-052 | `tools/test.sh pipo`: come near twice | Passed |
+| NFR-013 | One browser test per year lists the scene and compares it with the other year | Not written yet, comes with stage 5 |
+| NFR-011 | `tools/test.sh memory`: two tours with eight jumps | Phone 576 MB at the start, at most 728 MB (before the correction 1,098 and 1,337 MB). Adrian tested on an iPhone 15 Pro: better |
+| NFR-011 | `tools/test.sh session`: interruption while playing, during a jump and after losing the graphics card | Passed |

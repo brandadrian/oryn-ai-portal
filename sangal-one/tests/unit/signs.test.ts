@@ -37,4 +37,17 @@ describe('signs with directions', () => {
     expect(wall?.facing[0]).toBeCloseTo(-1);
     expect(nearestWall([0, 0], () => false)).toBeNull();
   });
+
+  it('turns the plate flat on a slanted wall', () => {
+    const slope = 0.35;
+    const wall = nearestWall([0, 0], (x, z) => x * Math.cos(slope) + z * Math.sin(slope) > 5);
+    expect(wall?.facing[0]).toBeCloseTo(-Math.cos(slope), 1);
+    expect(wall?.facing[1]).toBeCloseTo(-Math.sin(slope), 1);
+  });
+
+  it('slides the plate away from a corner until it rests on the wall', () => {
+    const wall = nearestWall([0, 0], (x, z) => x > 3 && z > -0.1, 1.6);
+    expect(wall?.facing[0]).toBeCloseTo(-1, 1);
+    expect(wall?.at[1]).toBeGreaterThanOrEqual(0.6);
+  });
 });

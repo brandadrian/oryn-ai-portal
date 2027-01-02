@@ -79,17 +79,18 @@ function addGantry(parts: Parts, gantry: SignsContent['gantries'][number], tools
 }
 
 function addPlate(parts: Parts, { at, text }: SignsContent['plates'][number], tools: SignTools): void {
-  const wall = nearestWall(at, tools.isHouse);
+  const picture = namePlate(text);
+  const width = picture.width * PLATE.perPixel;
+  const wall = nearestWall(at, tools.isHouse, width);
   if (!wall) return;
   const {
     at: [x, z],
     facing: [nx, nz],
   } = wall;
-  const picture = namePlate(text);
   parts.faces.push({
     centre: [x, tools.groundAt(x, z) + PLATE.up, z],
     right: [nz, -nx],
-    size: [picture.width * PLATE.perPixel, PLATE.height],
+    size: [width, PLATE.height],
     picture,
   });
 }

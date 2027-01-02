@@ -9,16 +9,28 @@ export const BIKE = {
   crankHeight: 0.28,
   crankLength: 0.17,
   saddle: { y: 0.98, z: -0.16 },
-  grips: { y: 0.94, z: 0.5, side: 0.2 },
 } as const;
 
-const FRAME_RED = 0xc8102e;
+/** A racing bike bends the rider far forwards, a town bike lets them sit almost upright */
+const SHAPES = {
+  racing: { lean: 0.72, grips: { y: 0.94, z: 0.5 } },
+  town: { lean: 0.38, grips: { y: 1.06, z: 0.34 } },
+} as const;
+
+export interface BikeLook {
+  frame: number;
+  kind: keyof typeof SHAPES;
+}
+
+export const RACING_BIKE: BikeLook = { frame: 0xc8102e, kind: 'racing' };
+
 const BLACK = 0x17191c;
 const SILVER = 0xc9ced2;
 const SPOKES = 9;
 
-export interface RacingBike {
+export interface Bike {
   readonly group: Group;
+  readonly shape: (typeof SHAPES)[keyof typeof SHAPES];
   /** Turns wheels and cranks as far as the bike rolled. */
   roll(metres: number): void;
   readonly crankAngle: number;
@@ -40,7 +52,20 @@ function createWheel(kit: FigureKit, axle: number): Group {
   return wheel;
 }
 
-function createFrame(kit: FigureKit, parent: Group): void {
+/** Flat handlebar, basket in front and carrier at the back */
+function addTownParts(kit: FigureKit, parent: Group): void {
+  const { y, z } = SHAPES.town.grips;
+  kit
+    .parts()
+    .bar(BLACK, [0, 0.84, 0.4], [0, y, z], 0.026)
+    .bar(BLACK, [-0.27, y, z], [0.27, y, z], 0.028)
+    .add(kit.shapes.cube, 0x8a6a42, 0, 0.88, 0.63, 0.32, 0.2, 0.22)
+    .add(kit.shapes.cube, BLACK, 0, 0.74, -0.5, 0.18, 0.025, 0.34)
+    .bar(SILVER, [0, 0.74, -0.5], [0, BIKE.wheelRadius, BIKE.rearAxle], 0.016)
+    .mesh(parent);
+}
+
+function createFrame(kit: FigureKit, parent: Group, { frame, kind }: BikeLook): void {
   const { cube, rod } = kit.shapes;
   const crank = [0, BIKE.crankHeight, 0] as const;
   const seat = [0, 0.84, -0.13] as const;
@@ -48,23 +73,27 @@ function createFrame(kit: FigureKit, parent: Group): void {
   const headBottom = [0, 0.68, 0.44] as const;
   const parts = kit
     .parts()
-    .bar(FRAME_RED, crank, seat, 0.032)
-    .bar(FRAME_RED, seat, headTop, 0.03)
-    .bar(FRAME_RED, crank, headBottom, 0.038)
-    .bar(FRAME_RED, headBottom, headTop, 0.036)
+    .bar(frame, crank, seat, 0.032)
+    .bar(frame, seat, headTop, 0.03)
+    .bar(frame, crank, headBottom, 0.038)
+    .bar(frame, headBottom, headTop, 0.036)
     .bar(SILVER, seat, [0, 0.94, -0.16], 0.026)
     .add(cube, BLACK, 0, 0.96, -0.15, 0.075, 0.035, 0.25)
-    .bar(BLACK, headTop, [0, 0.92, 0.46], 0.026)
-    .bar(BLACK, [-0.2, 0.92, 0.47], [0.2, 0.92, 0.47], 0.026)
     .add(rod, SILVER, 0, BIKE.crankHeight, 0, 0.15, 0.012, 0.15, 0, 0, Math.PI / 2);
+  if (kind === 'racing')
+    parts
+      .bar(BLACK, headTop, [0, 0.92, 0.46], 0.026)
+      .bar(BLACK, [-0.2, 0.92, 0.47], [0.2, 0.92, 0.47], 0.026);
   for (const side of [-1, 1]) {
     const x = side * 0.055;
     parts
-      .bar(FRAME_RED, [x, BIKE.wheelRadius, BIKE.rearAxle], crank, 0.02)
-      .bar(FRAME_RED, [x, BIKE.wheelRadius, BIKE.rearAxle], seat, 0.016)
-      .bar(FRAME_RED, [x, BIKE.wheelRadius, BIKE.frontAxle], headBottom, 0.022)
-      .bar(BLACK, [side * 0.2, 0.92, 0.47], [side * 0.2, 0.9, 0.56], 0.028)
-      .bar(BLACK, [side * 0.2, 0.9, 0.56], [side * 0.2, 0.79, 0.53], 0.028);
+      .bar(frame, [x, BIKE.wheelRadius, BIKE.rearAxle], crank, 0.02)
+      .bar(frame, [x, BIKE.wheelRadius, BIKE.rearAxle], seat, 0.016)
+      .bar(frame, [x, BIKE.wheelRadius, BIKE.frontAxle], headBottom, 0.022);
+    if (kind === 'racing')
+      parts
+        .bar(BLACK, [side * 0.2, 0.92, 0.47], [side * 0.2, 0.9, 0.56], 0.028)
+        .bar(BLACK, [side * 0.2, 0.9, 0.56], [side * 0.2, 0.79, 0.53], 0.028);
   }
   parts.mesh(parent);
 }
@@ -82,17 +111,19 @@ function createCranks(kit: FigureKit): Group {
   return cranks;
 }
 
-export function createRacingBike(kit: FigureKit): RacingBike {
+export function createBike(kit: FigureKit, look: BikeLook): Bike {
   const group = new Group();
   const wheels = [createWheel(kit, BIKE.rearAxle), createWheel(kit, BIKE.frontAxle)];
   const cranks = createCranks(kit);
-  createFrame(kit, group);
+  createFrame(kit, group, look);
+  if (look.kind === 'town') addTownParts(kit, group);
   group.add(...wheels, cranks);
   kit.addToScene(group);
   const metresPerPedalTurn = 5.2;
   let crankAngle = 0;
   return {
     group,
+    shape: SHAPES[look.kind],
     get crankAngle() {
       return crankAngle;
     },

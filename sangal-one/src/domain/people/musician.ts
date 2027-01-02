@@ -73,11 +73,11 @@ export class MusicianRules {
 
 const FULL = 5;
 const SILENT = 35;
-/** With the car radio on, the radio is clearly louder. */
-const UNDER_RADIO = 0.35;
+/** With the car radio on or while somebody speaks, the other is clearly louder. */
+const UNDER_OTHERS = 0.35;
 
 /** 1 up to 5 m, 0 from 35 m on. */
-export function musicLoudness(distance: number, isRadioOn: boolean): number {
+export function musicLoudness(distance: number, isCovered: boolean): number {
   const near = Math.min(1, Math.max(0, (SILENT - distance) / (SILENT - FULL))) ** 2;
-  return near * (isRadioOn ? UNDER_RADIO : 1);
+  return near * (isCovered ? UNDER_OTHERS : 1);
 }

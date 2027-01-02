@@ -33,15 +33,15 @@ export function changeLevel(name: LevelName, { x, z, angle }: Spot): void {
   window.location.reload();
 }
 
-/** Place where the game goes on after a change of the level, or after the browser threw the page away. */
+/** Place where the game goes on after a change of the level, or after the page was loaded again. */
 export function takeSavedSpot(): Spot | null {
   const stored = tryStorage(() => {
     const text = sessionStorage.getItem(SPOT_KEY);
     sessionStorage.removeItem(SPOT_KEY);
     return text;
   });
-  const interrupted = session.takeInterrupted();
-  if (!stored) return interrupted;
+  const saved = session.takeSaved();
+  if (!stored) return saved;
   const [x = 0, z = 0, angle = 0] = stored.split(',').map(Number);
   return { x, z, angle };
 }

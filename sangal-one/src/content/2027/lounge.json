@@ -1,5 +1,5 @@
 {
-  "source": "Moved without changes from the former script src/legacy/city/places/lounge.js. Outline of the red floor from OpenStreetMap (surface tartan), places of the furniture estimated from free photos",
+  "source": "Moved without changes from the former script city/places/lounge.js. Outline of the red floor from OpenStreetMap (surface tartan), places of the furniture estimated from free photos",
   "tile": "0,3",
   "hiddenHouses": ["145470765", "145467078", "145467068"],
   "houses": {

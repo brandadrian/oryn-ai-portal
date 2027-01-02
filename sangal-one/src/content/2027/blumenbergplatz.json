@@ -1,5 +1,5 @@
 {
-  "source": "Moved without changes from the former script src/legacy/city/places/blumenbergplatz.js. Shapes of the streets traced from the survey and photos, the texts of the signs as seen in 2026",
+  "source": "Moved without changes from the former script city/places/blumenbergplatz.js. Shapes of the streets traced from the survey and photos, the texts of the signs as seen in 2026",
   "mainRoadWall": {
     "top": [
       [-229.9, -257.3],

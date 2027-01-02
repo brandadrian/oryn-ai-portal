@@ -178,8 +178,8 @@ function offerRide(ride: BusRide): void {
     rideAlong: (dt) => {
       ride.rideAlong(dt);
     },
-    insideCamera: () => {
-      ride.insideCamera();
+    insideCamera: (dt) => {
+      ride.insideCamera(dt);
     },
     secondRide: () => {
       ride.secondRide();

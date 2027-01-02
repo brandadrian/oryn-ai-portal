@@ -174,6 +174,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-115"></a>FR-115 | Grabenhalle alive outside | The Grabenhalle looks like the real one, there are always many people in front of it and muffled music is heard. Checks in [detail](#proposed-fr-115). | Should | S-01 | UC-01, UC-05 |
 | <a id="fr-118"></a>FR-118 | Walk into buildings | Later: a list of buildings the player can walk into, see [list](#proposed-fr-118). | Could | S-01 | UC-05 |
 | <a id="fr-105"></a>FR-105 | Displays, signs and posters | In 2027 the departure boards show the buses and trains that really come in the game, map, tasks, hints and buttons look alike and are easy to read, and the city has invented posters. Three parts, each built on its own. Checks: [detail](#proposed-fr-105). | Should | S-01 | UC-01, UC-02 |
+| <a id="fr-120"></a>FR-120 | Continue after a reload | After the page is reloaded, the player stands where they were, without the start screen. Checks: [detail](#proposed-fr-120). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -1203,6 +1204,22 @@ Why: Adrian asked on 2 January 2027 for a Balkan musician in front of the Vadian
 | 7 | Two or three passers-by listen and clap, as for Köbi. | Picture |
 | 8 | Who stays hears once per visit «Zell mit: das goht uf sibe, nöd uf vier!», and after a whole tune «Hvala, merci vilmol!». Generated voice of his own. No money. | Unit test, Adrian listens |
 | 9 | He is one entry in the content of 2027; the instrument shape and sound are added once ([NFR-014](#nfr-014)). | Content check |
+
+### <a id="proposed-fr-120"></a>FR-120 Continue after a reload
+
+Status: **Confirmed** by Adrian on 2 January 2027. Built, see [plan-018](plan/plan-018-continue-after-reload.md).
+
+Why: Adrian asked on 2 January 2027 that the last position is kept in the browser. Today the place is only kept if the browser takes the page away, a reload by the player starts at the start screen.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | A reload of the same browser tab shows no start screen. The player stands at the same place (at most 3 m away) and looks in the same direction. The saved place is at most 2 seconds old. | Browser test on PC and phone |
+| 2 | Figure and settings are as before (already kept today). The place is kept per year, so 2027 and 1910 never use each other's place ([NFR-013](#nfr-013)). | Unit test |
+| 3 | A new tab, or a visit after the tab was closed, starts with the start screen as today. | Unit test, browser test |
+| 4 | On a scooter or bike the player continues on foot at the same place. In a bus or train the player stands where they last were on foot. A mission in progress is not kept and can be started again. | Unit test, browser test |
+| 5 | If the saved place cannot be read or lies outside the city, the start screen is shown. If it is inside a house, for example after an update, the player stands at the nearest free place. | Unit test |
+| 6 | A place in the address has priority over the saved place. The start screen stays reachable from the game. | Browser test |
+| 7 | If the page is interrupted several times in a row, the start screen is shown, as today. | Unit test |
 
 ## Assumptions and open issues
 

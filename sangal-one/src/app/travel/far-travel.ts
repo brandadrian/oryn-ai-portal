@@ -26,12 +26,14 @@ export class FarTravel {
     this.#world = world;
   }
 
-  async go(wish: Point, then?: () => void): Promise<void> {
+  /** A wished place keeps away from the edge of the city, an exact one was already walked on. */
+  async go(wish: Point, then?: () => void, isExact = false): Promise<void> {
     const turn = ++this.#turn;
     const { west, east, north, south } = this.#world.area;
+    const edge = isExact ? 0 : EDGE_M;
     const target = {
-      x: Math.max(west + EDGE_M, Math.min(east - EDGE_M, wish.x)),
-      z: Math.max(north + EDGE_M, Math.min(south - EDGE_M, wish.z)),
+      x: Math.max(west + edge, Math.min(east - edge, wish.x)),
+      z: Math.max(north + edge, Math.min(south - edge, wish.z)),
     };
     this.#world.setTarget(target);
     this.#world.onDeparture(target, LOAD_RADIUS_M);
@@ -44,7 +46,7 @@ export class FarTravel {
     }
     this.#world.setTarget(null);
     if (!place) {
-      this.#world.onFailure(() => void this.go(wish, then));
+      this.#world.onFailure(() => void this.go(wish, then, isExact));
       return;
     }
     this.#world.onArrival(place);

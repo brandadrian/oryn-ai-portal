@@ -1,6 +1,7 @@
 // Draws the small things of content/<year>/street-things.json. All things that look the same are one instanced
 // mesh, so that a whole city of them costs only a few draw calls
 import {
+  BoxGeometry,
   BufferAttribute,
   CylinderGeometry,
   Group,
@@ -16,7 +17,9 @@ import {
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import type { StreetThing, StreetThingsContent } from '../../../content/schemas/street-things';
+import type { StreetThing } from '../../../content/schemas/street-things';
+import type { Point } from '../../../shared/geometry';
+import { hideFarAway } from '../../building-kit/nearby-details';
 import type { PlaceTools } from '../../building-kit/place-tools';
 import { paintTexture } from '../../rendering/canvas-texture';
 import { createPlacedSurface } from '../../rendering/materials';
@@ -26,7 +29,11 @@ type Bench = Extract<StreetThing, { kind: 'bench' }>;
 type StopSign = Extract<StreetThing, { kind: 'stop-sign' }>;
 type Triple = [number, number, number];
 
-const SIDES = 20;
+const SIDES = 12;
+/** Things farther apart than this are separate meshes, so that only what is in the picture is drawn */
+const CELL_M = 150;
+/** From here to the middle of a square its things are only a few pixels high */
+const VISIBLE_M = 240;
 const STEEL = 0x8d9496;
 const DARK = 0x33393c;
 const STONE = 0xb3b0a6;
@@ -35,7 +42,13 @@ const BOARD_WIDTH_M = 0.8;
 const BOARD_HEIGHT_M = 0.6;
 const BOARD_MIDDLE_M = 2.5;
 /** Circles that keep the player out */
-const RADIUS = { 'litter-bin': 0.26, bollard: 0.2, 'post-box': 0.25, 'stop-sign': 0.1, bench: 0.5 } as const;
+export const RADIUS = {
+  'litter-bin': 0.26,
+  bollard: 0.2,
+  'post-box': 0.25,
+  'stop-sign': 0.1,
+  bench: 0.5,
+} as const;
 
 /** Gives every corner of a part the same colour, so that all parts of a thing fit into one mesh */
 function paint(part: BufferGeometry, color: number, [x, y, z]: Triple): BufferGeometry {
@@ -49,16 +62,21 @@ function paint(part: BufferGeometry, color: number, [x, y, z]: Triple): BufferGe
   return flat;
 }
 
-const slab = ([width, height, depth]: Triple, color: number, at: Triple, lean = 0): BufferGeometry =>
-  paint(
-    new RoundedBoxGeometry(width, height, depth, 2, Math.min(width, height, depth) * 0.4).rotateX(lean),
-    color,
-    at,
-  );
+/** Boards thinner than this get sharp edges: nobody sees the rounding, and it costs nine times the triangles */
+const THIN_M = 0.07;
+
+function slab([width, height, depth]: Triple, color: number, at: Triple, lean = 0): BufferGeometry {
+  const thinnest = Math.min(width, height, depth);
+  const body =
+    thinnest < THIN_M
+      ? new BoxGeometry(width, height, depth)
+      : new RoundedBoxGeometry(width, height, depth, 1, thinnest * 0.4);
+  return paint(body.rotateX(lean), color, at);
+}
 const post = ([top, foot, height]: Triple, color: number, at: Triple): BufferGeometry =>
   paint(new CylinderGeometry(top, foot, height, SIDES), color, at);
 const dome = (radius: number, squash: number, color: number, at: Triple): BufferGeometry =>
-  paint(new SphereGeometry(radius, SIDES, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, squash, 1), color, at);
+  paint(new SphereGeometry(radius, SIDES, 4, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, squash, 1), color, at);
 
 /** Seat of four slats on two frames, facing +z */
 function benchParts({ material, backrest }: Bench): BufferGeometry[] {
@@ -119,6 +137,23 @@ export function groupByLook<Thing>(things: Thing[], look: (thing: Thing) => stri
   return [...groups.values()];
 }
 
+const cellOf = ({ at: [x, z] }: StreetThing, cell: number): string =>
+  `${Math.floor(x / cell)},${Math.floor(z / cell)}`;
+
+/** Shapes, boards and the one material are built once and used in every tile */
+const geometries = new Map<string, BufferGeometry>();
+const boards = new Map<string, MeshStandardMaterial>();
+let solid: MeshStandardMaterial | undefined;
+
+function cached<Value>(store: Map<string, Value>, key: string, create: () => Value): Value {
+  let value = store.get(key);
+  if (!value) {
+    value = create();
+    store.set(key, value);
+  }
+  return value;
+}
+
 function instances(
   geometry: BufferGeometry,
   material: Material,
@@ -142,7 +177,8 @@ function instances(
 /** Name of the stop and the numbers of the lines in their colours */
 function paintBoard({ stop, lines }: StopSign, colorOf: (line: string) => string): MeshStandardMaterial {
   return createPlacedSurface(
-    paintTexture(512, 384, (context, fill) => {
+    paintTexture(256, 192, (context, fill) => {
+      context.scale(0.5, 0.5);
       fill(0, 0, 512, 384, '#f4f4f0');
       fill(0, 0, 512, 104, '#22314f');
       context.textAlign = 'center';
@@ -170,29 +206,58 @@ function boardGeometry(): BufferGeometry {
 }
 
 export function drawStreetThings(
-  content: StreetThingsContent,
+  things: readonly StreetThing[],
   tools: StreetThingTools,
   colorOf: (line: string) => string,
+  /** Size of the squares that are drawn on their own, Infinity if the things are few and close together anyway */
+  cell = CELL_M,
 ): Group {
   const group = new Group();
-  const solid = new MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.15 });
-  solid.userData.placed = true;
-  for (const things of groupByLook(content.things, lookOf)) {
-    const [first] = things;
-    if (!first) continue;
-    const mesh = instances(mergeGeometries(partsOf(first)), solid, things, tools);
-    mesh.castShadow = true;
-    group.add(mesh);
-  }
-  const signs = content.things.filter((thing) => thing.kind === 'stop-sign');
-  for (const same of groupByLook(signs, ({ stop, lines }) => `${stop}|${lines.join()}`)) {
-    const [first] = same;
-    if (first) group.add(instances(boardGeometry(), paintBoard(first, colorOf), same, tools));
+  for (const near of groupByLook([...things], (thing) => cellOf(thing, cell))) {
+    const square = drawSquare(near, tools, colorOf);
+    const [first] = near;
+    if (!first || cell === Infinity) group.add(square);
+    else group.add(hideFarAway(square, middleOfCell(first, cell), VISIBLE_M));
   }
   for (const {
     kind,
     at: [x, z],
-  } of content.things)
+  } of things)
     tools.addObstacle({ x, z }, RADIUS[kind]);
+  return group;
+}
+
+const middleOfCell = ({ at: [x, z] }: StreetThing, cell: number): Point => ({
+  x: (Math.floor(x / cell) + 0.5) * cell,
+  z: (Math.floor(z / cell) + 0.5) * cell,
+});
+
+function drawSquare(
+  things: StreetThing[],
+  tools: StreetThingTools,
+  colorOf: (line: string) => string,
+): Group {
+  const group = new Group();
+  if (!solid) {
+    solid = new MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.15 });
+    solid.userData.placed = true;
+  }
+  for (const same of groupByLook(things, lookOf)) {
+    const [first] = same;
+    if (!first) continue;
+    const geometry = cached(geometries, lookOf(first), () => mergeGeometries(partsOf(first)));
+    const mesh = instances(geometry, solid, same, tools);
+    mesh.castShadow = true;
+    group.add(mesh);
+  }
+  const signs = things.filter((thing) => thing.kind === 'stop-sign');
+  const boardOf = ({ stop, lines }: StopSign): string => `${stop}|${lines.join()}`;
+  for (const same of groupByLook(signs, boardOf)) {
+    const [first] = same;
+    if (!first) continue;
+    const geometry = cached(geometries, 'board', boardGeometry);
+    const material = cached(boards, boardOf(first), () => paintBoard(first, colorOf));
+    group.add(instances(geometry, material, same, tools));
+  }
   return group;
 }

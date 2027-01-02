@@ -23,6 +23,8 @@ export interface HouseFinish {
   spire?: Material;
   /** The facade is drawn by hand */
   isOwn?: boolean;
+  /** The whole house is drawn elsewhere */
+  isHandBuilt?: boolean;
 }
 
 export interface OldTownRoofs {
@@ -65,7 +67,7 @@ export function drawOldTownHouses(parts: OldTownParts, houses: readonly Measured
   let wall = parts.roofTriangles;
   for (const house of houses) {
     const [id, , , , roofCount, wallCount] = house;
-    if (!DRAWN_BY_HAND.includes(id))
+    if (!DRAWN_BY_HAND.includes(id) && !parts.finishOf(house)?.isHandBuilt)
       drawHouse(parts, house, { roof: [roof, roofCount], wall: [wall, wallCount] });
     roof += roofCount;
     wall += wallCount;

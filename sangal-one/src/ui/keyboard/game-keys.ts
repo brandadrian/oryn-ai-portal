@@ -44,9 +44,12 @@ export function attachGameKeys(host: GameKeysHost): void {
     else if (!host.isMapOpen()) gameActions[code]?.();
     actions[code]?.();
   };
-  window.addEventListener('keydown', ({ code, repeat }) => {
+  window.addEventListener('keydown', (event) => {
+    const { code, repeat } = event;
     if (host.isLocked()) return;
     if (code === 'KeyL' && !repeat && !host.isInfoOpen()) {
+      // The window puts the cursor into its search field, the letter of the key must not follow
+      event.preventDefault();
       host.toggleGuide();
       return;
     }

@@ -25,6 +25,8 @@ export interface Tree {
 export const BARK_COLOR = 0x6b5a48;
 /** Trees of the old town are drawn in cells of this size */
 const CELL_M = 130;
+/** Trunks have few triangles, so they are drawn in larger squares than the crowns */
+const TRUNK_CELL_M = 400;
 const TREE_SEED = 77;
 
 const pose = new Object3D();
@@ -89,40 +91,49 @@ export function plantOldTownTrees(
   const crowns = [createCrown(random), createCrown(random)];
   const trunk = new CylinderGeometry(0.5, 0.8, 1, 7);
   const bark = new MeshLambertMaterial({ color: BARK_COLOR });
+  const trunks = new Map<string, Matrix4[]>();
   for (const [key, cell] of cells) {
     const crown = crowns[Number(key.at(-1))] ?? trunk;
-    plantCell(scene, cell, { crown, leaves, trunk, bark }, { ...tools, random });
+    plantCrowns(scene, cell, { crown, leaves }, { ...tools, random, trunks });
   }
+  for (const places of trunks.values()) addTrunks(scene, trunk, bark, places);
 }
 
-interface TreeBodies {
+interface CrownBodies {
   crown: BufferGeometry;
   leaves: Material;
-  trunk: BufferGeometry;
-  bark: Material;
 }
 
-function plantCell(
+function plantCrowns(
   scene: Object3D,
   cell: readonly MeasuredTree[],
-  { crown, leaves, trunk, bark }: TreeBodies,
-  { groundAt, addObstacle, random }: TreeTools & { random: Random },
+  { crown, leaves }: CrownBodies,
+  { groundAt, addObstacle, random, trunks }: TreeTools & { random: Random; trunks: Map<string, Matrix4[]> },
 ): void {
   const crowns = new InstancedMesh(crown, leaves, cell.length);
-  const trunks = new InstancedMesh(trunk, bark, cell.length);
   const color = new Color();
   for (const [index, [x, z, height, radius]] of cell.entries()) {
     const tree = { x, z, ground: groundAt(x, z), height, radius };
     const turn = random() * 7;
     crowns.setMatrixAt(index, crownMatrix(tree, turn, [1.02, 1]));
     crowns.setColorAt(index, pickLeafColor(color, random));
-    trunks.setMatrixAt(index, trunkMatrix(tree, turn));
+    const key = `${Math.floor(x / TRUNK_CELL_M)},${Math.floor(z / TRUNK_CELL_M)}`;
+    const places = trunks.get(key) ?? [];
+    places.push(trunkMatrix(tree, turn).clone());
+    trunks.set(key, places);
     addObstacle({ x, z }, trunkWidthOf(tree) * 0.8);
   }
-  for (const mesh of [crowns, trunks]) {
-    mesh.castShadow = mesh.receiveShadow = true;
-    mesh.computeBoundingSphere();
-    scene.add(mesh);
-  }
-  crowns.receiveShadow = false;
+  crowns.castShadow = true;
+  crowns.computeBoundingSphere();
+  scene.add(crowns);
+}
+
+function addTrunks(scene: Object3D, trunk: BufferGeometry, bark: Material, places: readonly Matrix4[]): void {
+  const trunks = new InstancedMesh(trunk, bark, places.length);
+  places.forEach((place, index) => {
+    trunks.setMatrixAt(index, place);
+  });
+  trunks.castShadow = trunks.receiveShadow = true;
+  trunks.computeBoundingSphere();
+  scene.add(trunks);
 }

@@ -6,6 +6,7 @@ const places = [
   { name: 'Multergasse', x: -114, z: 22 },
   { name: 'Neumarkt', x: -474, z: 311 },
   { name: 'Bahnhof', x: -488, z: 120 },
+  { name: 'Hangstrasse', x: 464, z: 62 },
   { name: 'Universität', x: -163.4, z: -774.8 },
   { name: 'Stadion', x: -5320, z: 1890 },
 ];

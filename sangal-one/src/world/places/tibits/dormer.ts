@@ -1,5 +1,5 @@
 import type { HouseDrawing } from './house-drawing';
-import type { Mason } from './mason';
+import type { Mason } from '../../building-kit/masonry/mason';
 import { EAVE } from './storeys';
 
 const HALF_M = 0.85;

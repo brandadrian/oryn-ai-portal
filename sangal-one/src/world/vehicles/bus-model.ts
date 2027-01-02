@@ -22,7 +22,7 @@ interface Materials {
 /** One set of materials for each picture, shared by all buses */
 const materialSets = new WeakMap<Texture, Materials>();
 
-function materialsOf(map: Texture): Materials {
+export function materialsOf(map: Texture): Materials {
   let set = materialSets.get(map);
   if (!set) {
     set = {
@@ -66,7 +66,7 @@ function part(model: Object3D, name: string): Object3D {
   return found;
 }
 
-function picture(model: Object3D): Texture {
+export function picture(model: Object3D): Texture {
   const body = part(model, 'body');
   const map =
     body instanceof Mesh && body.material instanceof MeshStandardMaterial ? body.material.map : null;

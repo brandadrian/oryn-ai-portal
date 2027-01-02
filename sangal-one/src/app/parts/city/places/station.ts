@@ -6,6 +6,8 @@ import { Station } from '../../../../world/places/station/station';
 import { content } from '../../core/loaded-data';
 import { game } from '../../core/state';
 import { parts } from '../../parts';
+import { dressBuses } from './station-buses';
+import { dressTrains } from './station-trains';
 
 const CLOCK_RANGE_M = 160;
 
@@ -19,6 +21,8 @@ const createStation = (place: StationContent): Station =>
       looksLikeOf: (houseId) => parts.districtBuild.QUARTER_HOUSES[houseId]?.looksLike,
       heightOnTile: parts.districts.tileHeight,
       detailDistance: parts.levels.DETAIL.walls,
+      dressTrains: (plain, cars) => void dressTrains(plain, cars),
+      dressBuses: (plain, buses) => void dressBuses(plain, buses),
     },
     place,
   );

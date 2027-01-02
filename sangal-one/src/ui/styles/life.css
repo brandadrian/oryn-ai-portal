@@ -3,12 +3,6 @@
   left: 50%;
   top: 17vh;
   transform: translate(-50%, -8px);
-  background: #102022e0;
-  border: 1px solid #ffffff30;
-  border-radius: 22px;
-  padding: 10px 20px;
-  font: 600 15px Arial;
-  white-space: nowrap;
   opacity: 0;
   transition:
     opacity 0.25s,
@@ -47,24 +41,6 @@
   border-top-color: #fffdf4;
   border-bottom: 0;
 }
-#soundTrigger {
-  position: absolute;
-  top: calc(5vh + 106px);
-  right: 3vw;
-  color: #fff;
-  background: #142221da;
-  border: 1px solid #fff5;
-  padding: 9px 14px;
-  font: 600 12px Arial;
-  border-radius: 24px;
-  cursor: pointer;
-}
-#soundTrigger:hover {
-  background: #253e34;
-}
-#big:not([hidden]) ~ #soundTrigger {
-  display: none;
-}
 #tc .bN,
 #tc .bT {
   display: none;
@@ -82,7 +58,6 @@ html.driving #tc .bT {
   bottom: 10px;
   width: 56px;
   height: 56px;
-  font-size: 12px;
 }
 @media (orientation: portrait) {
   #say {

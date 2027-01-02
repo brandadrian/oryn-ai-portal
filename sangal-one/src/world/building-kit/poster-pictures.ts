@@ -7,8 +7,8 @@ import type { CityBatch } from './city-batch';
 
 /** The sheet on which the shapes of a poster are drawn */
 const SHEET = { width: 300, height: 430 } as const;
-/** Pixels for one unit of the sheet */
-const SHARPNESS = { large: 1.28, small: 0.8 } as const;
+/** Pixels for one unit of the sheet. `small`: on a phone all posters together take no more than the three of the sample */
+const SHARPNESS = { large: 1.28, small: 0.55 } as const;
 /** Pictures in one row of the common texture */
 const COLUMNS = 4;
 

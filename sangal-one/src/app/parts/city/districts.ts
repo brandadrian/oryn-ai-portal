@@ -41,6 +41,8 @@ export const tilesAround = (x: number, z: number, reach: number): string[] =>
 export const loadAround = (x: number, z: number, reach = 90): Promise<unknown[]> =>
   loader.loadAround(x, z, reach);
 
+export const loadTile = (key: string): Promise<unknown> => loader.load(key);
+
 /** Name of the street, bridge or underpass */
 export function districtStreet(x: number, z: number): string | undefined {
   const floorName = parts.decks.levelOn?.name;

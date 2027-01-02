@@ -104,8 +104,8 @@ export class StartScreen {
 
   #fillPanel(): void {
     const { labels, lead, credits } = this.#content;
-    const title = element('h1', { textContent: 'SANGAL ' });
-    title.append(element('i', { textContent: 'ONE' }));
+    const title = element('h1', {});
+    title.append(element('img', { src: 'assets/logo/logo.svg', alt: 'SANGAL ONE' }));
     const characters = element('div', { className: 'figures' });
     characters.append(...this.#characterCards);
     const places = element('div', { className: 'spots' });

@@ -11,6 +11,8 @@ const USUAL_RANGE = 30;
 
 let voices: Voices;
 
+export const isSomebodySpeaking = (): boolean => voices.isSpeaking;
+
 export const loadVoice = (id: string): Promise<AudioBuffer | null> => voices.load(id);
 
 /** Returns the length in seconds as soon as the voice starts, 0 if nothing can be heard. */

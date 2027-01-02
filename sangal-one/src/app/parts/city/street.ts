@@ -1,5 +1,5 @@
 // Furniture of the streets, and then everything that was collected is put onto the ground. See world/city/furniture/
-import { InstancedMesh, MeshStandardMaterial, type BufferGeometry } from 'three';
+import { InstancedMesh, MeshStandardMaterial, type BufferGeometry, type Material } from 'three';
 import { drawBicycle } from '../../../world/city/furniture/bicycle';
 import {
   drawBanner,
@@ -29,6 +29,13 @@ export let umbrella: BufferGeometry;
 /** Benches, bins and signs are less than two points high from here on */
 const SMALL_THINGS_M = 200;
 
+/** The cells of trees around the Marktplatz show the sample of the finer leaves (FR-104) */
+const LEAF_SAMPLE = { x: -151, z: -153, radius: 120 };
+const leavesAt = (x: number, z: number): Material =>
+  Math.hypot(x - LEAF_SAMPLE.x, z - LEAF_SAMPLE.z) < LEAF_SAMPLE.radius
+    ? parts.trees.fineLeaves
+    : parts.trees.leafMat;
+
 /** The order has to stay, because all things share one sequence of random numbers. */
 export function setup(): void {
   const { batch } = game;
@@ -40,7 +47,7 @@ export function setup(): void {
   drawBanner(batch, furniture.banner);
   for (const { at, scale } of furniture.fountains) drawFountain(batch, basin, at, scale);
   for (const place of furniture.benches) drawBench(batch, place);
-  plantOldTownTrees(scene, measured.trees, parts.trees.leafMat, tools, parts.facades.byDistance);
+  plantOldTownTrees(scene, measured.trees, leavesAt, tools, parts.facades.byDistance);
   for (const table of furniture.cafeTables) drawCafeTable(batch, tools, umbrella, readCafeTable(table));
   for (const place of furniture.planters) drawPlanter(batch, tools, place);
   const [glass] = tools.kit.materials.shopWindows;

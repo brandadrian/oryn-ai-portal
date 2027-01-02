@@ -106,8 +106,6 @@ function addLeaf(
 }
 
 const LEAVES_PX = 512;
-/** Width of the part of the picture with one kind of leaf */
-const KIND_PX = LEAVES_PX / 2;
 const LEAVES_PER_CARD = 85;
 
 type Outline = (context: CanvasRenderingContext2D) => void;
@@ -173,13 +171,17 @@ const KINDS: readonly { draw: Outline; tint: readonly [red: number, blue: number
   { draw: hand, tint: [0.8, 0.52] },
 ];
 
-function paintLeaves(context: CanvasRenderingContext2D, random: Random): void {
-  context.clearRect(0, 0, LEAVES_PX, LEAVES_PX);
+function paintLeaves(context: CanvasRenderingContext2D, random: Random, fineness: number): void {
+  const width = LEAVES_PX * fineness;
+  /** Width of the part of the picture with one kind of leaf */
+  const kindWidth = width / 2;
+  const count = LEAVES_PER_CARD * fineness ** 2;
+  context.clearRect(0, 0, width, width);
   KINDS.forEach(({ draw, tint: [red, blue] }, kind) => {
-    const [middleX, middleY] = [((kind % 2) + 0.5) * KIND_PX, (Math.floor(kind / 2) + 0.5) * KIND_PX];
-    for (let i = 0; i < LEAVES_PER_CARD; i++) {
+    const [middleX, middleY] = [((kind % 2) + 0.5) * kindWidth, (Math.floor(kind / 2) + 0.5) * kindWidth];
+    for (let i = 0; i < count; i++) {
       const angle = random() * 7;
-      const distance = Math.sqrt(random()) * 100;
+      const distance = Math.sqrt(random()) * 100 * fineness;
       const tone = 120 + random() * 110;
       context.save();
       context.translate(middleX + distance * Math.cos(angle), middleY + distance * Math.sin(angle));
@@ -192,6 +194,12 @@ function paintLeaves(context: CanvasRenderingContext2D, random: Random): void {
     }
   });
 }
+
+/** `fineness` 2 paints leaves of half the size, on a picture twice as wide. */
+export const createLeafPicture = (random: Random, fineness = 1): Texture =>
+  paintTexture(LEAVES_PX * fineness, LEAVES_PX * fineness, (context) => {
+    paintLeaves(context, random, fineness);
+  });
 
 /** Which tree this is, from its place: the same for all its leaves */
 const TREE_KIND = `
@@ -226,11 +234,7 @@ export function createLeafMaterial(
     // Soft edges of the leaves where the picture is smoothed
     alphaToCoverage: true,
     side: DoubleSide,
-    map:
-      picture ??
-      paintTexture(LEAVES_PX, LEAVES_PX, (context) => {
-        paintLeaves(context, random);
-      }),
+    map: picture ?? createLeafPicture(random),
   });
   material.onBeforeCompile = (shader) => {
     shader.uniforms.leafClear = clearance;

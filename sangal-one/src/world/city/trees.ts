@@ -78,7 +78,7 @@ type TreeTools = Pick<PlaceTools, 'groundAt' | 'addObstacle'>;
 export function plantOldTownTrees(
   scene: Object3D,
   trees: readonly MeasuredTree[],
-  leaves: Material,
+  leavesAt: (x: number, z: number) => Material,
   tools: TreeTools,
   byDistance: DistanceSwitch,
 ): void {
@@ -98,6 +98,8 @@ export function plantOldTownTrees(
   for (const [key, cell] of cells) {
     const [crown, farCrown] = [crowns, farCrowns].map((shapes) => shapes[Number(key.at(-1))] ?? trunk);
     if (!crown || !farCrown) continue;
+    const [column = 0, row = 0] = key.split(',').map(Number);
+    const leaves = leavesAt((column + 0.5) * CELL_M, (row + 0.5) * CELL_M);
     plantCell(scene, cell, { crown, farCrown, leaves, trunk, bark }, { ...tools, random, byDistance });
   }
 }

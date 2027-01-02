@@ -1,9 +1,12 @@
 import type { Random } from '../../shared/random';
 
-const COATS = [0x1b4569, 0x6698ad, 0xe8a440, 0x458466, 0xcf5133, 0xe1c998, 0xf5f1e5, 0x29292a] as const;
-const PANTS = [0x293a51, 0x363333, 0x242227, 0x526a7c] as const;
+const COATS = [
+  0x294661, 0x6698ad, 0xc4954f, 0x4f7565, 0xa44d3c, 0xd8c39a, 0xe9e5da, 0x29292a, 0x6e6f4d, 0x8c3b4a,
+  0x7b7f86, 0x8fa58c, 0x4a3f5c, 0xc98f86, 0x35505a, 0x8a6a4c,
+] as const;
+const PANTS = [0x293a51, 0x363333, 0x242227, 0x526a7c, 0x8b7d66, 0x5b5d52, 0x3f4f6b, 0x6b5a4a] as const;
 const SKINS = [0xb37c61, 0xdca68d, 0xbf8463, 0x995c3f] as const;
-const HAIRS = [0x31271e, 0x664731, 0x62544d, 0x211914] as const;
+const HAIRS = [0x31271e, 0x6b4a30, 0xa88050, 0x211914, 0x4a3324, 0x8a4f2c, 0xc2a06a] as const;
 
 export interface PasserLook {
   /** Which of the four faces and hairstyles. */
@@ -36,7 +39,8 @@ export function passerLook(index: number, random: Random): PasserLook {
     coat,
     pants,
     skin: SKINS[style] as number,
-    hair: HAIRS[style] as number,
+    // Not in step with the four styles, so that every style has every colour
+    hair: HAIRS[index % HAIRS.length] as number,
     hasShorts: index % 3 === 0,
     hasBackpack: index % 5 === 2,
     hasCap: index % 6 === 0,

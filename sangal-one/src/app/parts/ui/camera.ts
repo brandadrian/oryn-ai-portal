@@ -62,7 +62,7 @@ export function startHop(): void {
 export function moveHero(dt: number, walked: number, facing: number): void {
   const scooters: { rentalScooters: Riding } = parts.scooters;
   const isOnScooter = Boolean(scooters.rentalScooters.poseRider?.(dt));
-  if (isOnScooter || game.drive) {
+  if (isOnScooter || game.drive || parts.funicular.riding) {
     steps.land();
     if (!isOnScooter) hero().group.visible = false;
   } else {
@@ -117,6 +117,10 @@ export function aimCamera(
 
 /** `isLooking`: the player looks around in the vehicle and the view does not go back to the front. */
 export function placeCamera(dt: number, isLooking: boolean): void {
+  if (parts.funicular.riding) {
+    parts.funicular.placeCamera();
+    return;
+  }
   if (game.passenger && game.busInside) {
     game.insideCamera(dt);
     return;

@@ -57,10 +57,11 @@ export function setup(): void {
     },
     hop: parts.camera.startHop,
     enterVehicle: () => {
-      vehicles.toggleRide();
+      if (!parts.funicular.use()) vehicles.toggleRide();
     },
     secondRide: () => {
-      game.secondRide();
+      if (parts.funicular.riding) parts.funicular.toggleView();
+      else game.secondRide();
     },
     goToTourStop,
   });

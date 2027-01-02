@@ -46,6 +46,11 @@ function movePlayer(dt: number, move: number): number {
   const { key } = parts.input;
   const stick = parts.touch.touchMove;
   const turn = key('KeyD', 'ArrowRight') - key('KeyA', 'ArrowLeft') || stick[0];
+  if (parts.funicular.riding) {
+    parts.funicular.advance(dt, turn);
+    return 0;
+  }
+  parts.funicular.idle();
   if (game.drive) {
     parts.vehicles.driveVehicle(dt, move, turn);
     return 0;
@@ -132,6 +137,8 @@ function updateDisplay(): void {
 }
 
 function helpText(): string {
+  const funicular = parts.funicular.help();
+  if (funicular) return funicular;
   const busHelp = game.busHelp();
   if (busHelp) return busHelp;
   if (game.drive) return LEAVE;

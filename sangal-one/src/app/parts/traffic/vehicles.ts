@@ -68,11 +68,11 @@ export function addVehicle(
   ownGroup?: THREE.Group,
 ): RoadVehicle {
   const type = vehicleType(key);
-  const body = new THREE.Mesh(bodyOf(type), paintwork);
   const group = ownGroup ?? new THREE.Group();
   parts.renderer.S.add(group);
   group.clear();
-  group.add(body);
+  // A cyclist is a figure on a bike, not a body (FR-124)
+  if (!type.pedals) group.add(new THREE.Mesh(bodyOf(type), paintwork));
   parts.people.shadow(group, type.wid * 1.7, type.hl * 2.56);
   const vehicle: RoadVehicle = { type, group, ...place, v: 0, ai: null, left: 0 };
   fleet.push(vehicle);
@@ -132,7 +132,8 @@ export function driveVehicle(dt: number, move: number, turn: number): void {
 /** The vehicle the player drives or could get into */
 export function nearVehicle(): RoadVehicle | null {
   if (game.drive) return game.ride;
-  const canReach = ({ x, y, z }: Vehicle) => parts.decks.sameHeight(y) && !parts.player.hit(x, z);
+  const canReach = ({ x, y, z, type }: Vehicle) =>
+    !type.pedals && parts.decks.sameHeight(y) && !parts.player.hit(x, z);
   return nearestVehicle(fleet, game, canReach) as RoadVehicle | null;
 }
 
@@ -255,6 +256,7 @@ export function lifeStep(dt: number): void {
   for (const vehicle of fleet) parts.busRides.pullTails(vehicle);
   for (const vehicle of fleet) placeVehicle(vehicle);
   parts.busRides.foldBellows();
+  parts.cyclists.ride(fleet, dt);
 }
 
 export function placeVehicle(vehicle: RoadVehicle): void {

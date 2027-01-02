@@ -117,7 +117,7 @@ function* traffic(): Generator<HeardVehicle> {
   // Trains have their own sounds
   for (const vehicle of parts.vehicles.fleet as readonly (TrafficVehicle & { rail?: unknown })[]) {
     const { x, z, v: speed, ai, rail, type } = vehicle;
-    if (ai && !rail) yield { x, z, speed, vehicle: soundOf(type) };
+    if (ai && !rail && !type.pedals) yield { x, z, speed, vehicle: soundOf(type) };
   }
 }
 

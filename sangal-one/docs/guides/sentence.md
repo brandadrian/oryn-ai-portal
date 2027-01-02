@@ -11,6 +11,8 @@ One new sentence for somebody in the city. It is content, no program code.
 | The player's figure: hit, grumbling, greeting | `src/content/2027/talk.json` | `["hero", "ouch"]`, `["hero", "grumble"]`, `["hero", "hello"]` | the sentence |
 | Wurst-Trudi: sold, sold without mustard, out of breath | `src/content/2027/mustard.json` | `["lines", "sold"]`, `["lines", "praise"]`, `["lines", "exhausted"]` | the sentence |
 
+| The loading screen | `src/content/2027/loading.json` | `["sayings"]` | the sentence, never spoken |
+
 The lines at Espenmoos are not part of this guide: a test demands a recording for each of them, so the voice comes first.
 
 ## Rules

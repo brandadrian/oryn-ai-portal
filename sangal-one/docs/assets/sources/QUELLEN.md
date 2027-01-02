@@ -6,13 +6,14 @@ The facades are built from geometry in `src/legacy/city/facades.js` and use no p
 ## Textures
 | File | Source | Author | Licence |
 |---|---|---|---|
-| `assets/images/textures/leafy-grass.jpg` | Poly Haven (leafy_grass) | Poly Haven | CC0 |
-| `assets/images/textures/patterned-cobblestone.jpg` | Poly Haven (patterned_cobblestone) | Poly Haven | CC0 |
-| `assets/images/textures/patterned-cobblestone-n.jpg` | Poly Haven (patterned_cobblestone normal map) | Poly Haven | CC0 |
-| `assets/images/textures/cobblestone-square.jpg` | Poly Haven (cobblestone_square) | Poly Haven | CC0 |
-| `assets/images/textures/cobblestone-square-n.jpg` | Poly Haven (cobblestone_square normal map) | Poly Haven | CC0 |
-| `assets/images/textures/sky.jpg` | Poly Haven (sky) | Poly Haven | CC0 |
-| `assets/images/textures/roof-tiles-14.jpg` | Poly Haven (roof_tiles_14) | Poly Haven | CC0 |
+| `assets/images/textures/leafy-grass.webp` | Poly Haven (leafy_grass) | Poly Haven | CC0 |
+| `assets/images/textures/patterned-cobblestone.webp` | Poly Haven (patterned_cobblestone) | Poly Haven | CC0 |
+| `assets/images/textures/patterned-cobblestone-n.webp` | Poly Haven (patterned_cobblestone normal map) | Poly Haven | CC0 |
+| `assets/images/textures/cobblestone-square.webp` | Poly Haven (cobblestone_square) | Poly Haven | CC0 |
+| `assets/images/textures/cobblestone-square-n.webp` | Poly Haven (cobblestone_square normal map) | Poly Haven | CC0 |
+| `assets/images/textures/sky.webp` | Poly Haven (sky) | Poly Haven | CC0 |
+| `assets/images/places/2027/*.webp` | Pictures of the start places for the loading screen, taken from the game with `tools/make-place-pictures.mjs` | Own | Own |
+| `assets/images/textures/roof-tiles-14.webp` | Poly Haven (roof_tiles_14) | Poly Haven | CC0 |
 
 ## AI-generated images
 | File | Source | Author | Licence |

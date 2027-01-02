@@ -1,5 +1,5 @@
 /* Startbildschirm */
-html.starting body > :not(#game, #start, script, #say) {
+html.starting body > :not(#game, #start, script, #say, #loading) {
   display: none !important;
 }
 #start {

@@ -16,6 +16,7 @@ import landmarks from '../../content/2027/landmarks.json';
 import espenmoos from '../../content/2027/espenmoos.json';
 import football from '../../content/2027/football.json';
 import grabenhalle from '../../content/2027/grabenhalle.json';
+import loading from '../../content/2027/loading.json';
 import lounge from '../../content/2027/lounge.json';
 import bridges from '../../content/2027/bridges.json';
 import oldTownFurniture from '../../content/2027/old-town-furniture.json';
@@ -55,6 +56,7 @@ export const year: CityYear = {
     campusPeople,
     controls,
     credits,
+    loading,
     hotspots,
     menus,
     start,

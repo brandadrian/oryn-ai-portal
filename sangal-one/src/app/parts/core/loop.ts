@@ -71,7 +71,7 @@ function moveFeatures(dt: number): void {
 
 function advance(dt: number, now: number): void {
   const { camera, input, start } = parts;
-  if (start.starting) game.keys = {};
+  if (start.starting || parts.loading.gate.isCovering) game.keys = {};
   const { x, z } = game;
   const move = input.key('KeyW', 'ArrowUp') - input.key('KeyS', 'ArrowDown');
   const side = movePlayer(dt, move);

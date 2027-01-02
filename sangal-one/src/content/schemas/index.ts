@@ -14,6 +14,7 @@ import { graben } from './graben';
 import { grabenhalle } from './grabenhalle';
 import { hotspots } from './hotspots';
 import { landmarks } from './landmarks';
+import { loading } from './loading';
 import { lounge } from './lounge';
 import { menus } from './menus';
 import { muehlegg } from './muehlegg';
@@ -71,6 +72,7 @@ export const schemas = {
   grabenhalle,
   hotspots,
   landmarks,
+  loading,
   lounge,
   menus,
   muehlegg,

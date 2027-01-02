@@ -5,6 +5,12 @@
     "whereTitle": "Wo geht es los?",
     "begin": "Los gehts"
   },
+  "loading": {
+    "failed": "Da isch öppis nöd cho.",
+    "retry": "Nomol probiere",
+    "back": "Zrugg",
+    "anyway": "Trotzdem los"
+  },
   "settings": {
     "title": "Einstellungen",
     "description": "Einstellungen: Bildqualität und Lautstärke",

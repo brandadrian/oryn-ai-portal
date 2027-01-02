@@ -63,6 +63,7 @@ export interface Parts {
   campusPeople: typeof import('./people/campus-people');
   camera: typeof import('./ui/camera');
   travel: typeof import('./ui/travel');
+  loading: typeof import('./ui/loading');
   hotspots: typeof import('./ui/hotspots');
   citymap: typeof import('./ui/citymap');
   guide: typeof import('./ui/guide');

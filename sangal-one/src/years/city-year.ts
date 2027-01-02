@@ -2,6 +2,7 @@ import type { CampusPeopleContent } from '../content/schemas/campus-people';
 import type { ControlsContent } from '../content/schemas/controls';
 import type { CreditsContent } from '../content/schemas/credits';
 import type { HotspotsContent } from '../content/schemas/hotspots';
+import type { LoadingContent } from '../content/schemas/loading';
 import type { MenusContent } from '../content/schemas/menus';
 import type { StartContent } from '../content/schemas/start';
 import type { SoundsContent } from '../content/schemas/sounds';
@@ -64,6 +65,7 @@ export interface YearContent {
   credits: CreditsContent;
   hotspots: HotspotsContent;
   start: StartContent;
+  loading: LoadingContent;
   campusPeople?: CampusPeopleContent;
   mustard?: MustardContent;
   sounds?: SoundsContent;

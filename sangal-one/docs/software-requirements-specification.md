@@ -154,6 +154,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-090"></a>FR-090 | Rega flight with Pipo | The player calls the Rega by phone or starts it at Kantonsspital, flies it over the city and takes Pipo along, also as a mission. Checks: [details](#proposed-fr-090). Confirmed by Adrian on 2 January 2027. | Should | S-01 | UC-01, UC-10 |
 | <a id="fr-092"></a>FR-092 | Loading screen at the start place | After the choice of the start place, a loading screen with a picture of the place, real progress and a St. Gallen saying stays until the surroundings are built. Checks: [detail](#proposed-fr-092). | Should | S-01 | UC-01 |
 | <a id="fr-093"></a>FR-093 | Swimming and wading | Where there is water, the figure swims if it is deep and wades if it is shallow. Nobody can drown. Extends FR-078 to all waters, in both years. Checks: [detail](#proposed-fr-093). | Should | S-01 | UC-01 |
+| <a id="fr-097"></a>FR-097 | Start screen tells who and where | The start screen says who each figure is instead of how it looks, and what there is at each start place. Checks: [detail](#proposed-fr-097). | Should | S-01 | UC-01 |
 
 ## Non Functional Requirements
 
@@ -580,6 +581,39 @@ flowchart LR
 | 9 | No vehicle goes into water. Cars and scooters stop at the edge. Bridges and fords that are roads stay passable. | Browser test at a pond, at the Sitter and across a bridge |
 | 10 | The movement uses the skeleton of the people ([FR-089](#proposed-fr-089), point 10, [pull request 41](https://github.com/brandadrian/oryn-ai-portal/pull/41)). Until it exists, the simple figure moves its arms, and the change to the skeleton needs no new rules. | Review, picture |
 | 11 | The rules are the same in 2027 and 1910. The waters and their depth belong to one year each ([NFR-013](#nfr-013)). | Test of the years |
+
+### <a id="proposed-fr-097"></a>FR-097 Start screen tells who and where
+
+Status: **Proposed** on 2 January 2027, waiting for Adrian's confirmation.
+
+Why: Adrian wants the figures to be described more personally, who they are and not how they look, and a few words for every start place about what is there and what is special. Today the figure texts mostly describe looks. A place card shows the short hint of the hotspot (for example «FC St. Gallen, Winkeln»), and phones show only the name.
+
+Proposed texts, in German as in the game. The names stay.
+
+| Figure | Text |
+|---|---|
+| Saba | Die Ruhe selbst. Sagt wenig, brummt lieber. Wirkt grummlig, meint es aber nie böse. Und kann boxen. |
+| Ueli | Grüsst alle und jeden, ist immer pünktlich und würde sich nie vordrängeln. |
+
+| Place | Text |
+|---|---|
+| Marktplatz | Rondelle und Vadian. Wurst-Trudi grilliert, Pipo wartet auf die Rega. |
+| Bahnhof | Züge und Appenzeller Bahn. Dazu eine Bratwurst bei Wurst-Trudi. |
+| Universität | Die HSG auf dem Rosenberg, mit Studis, Sales Guy und Prahlhans Jakob. |
+| Olma | Die grossen Messehallen. Scooter stehen bereit. |
+| Drei Weieren | Drei Weiher mit Badehäusern, hoch über der Stadt. |
+| Stadion | FC St. Gallen im Kybunpark: Spieler auf dem Rasen, 2:1 in der 78. Minute. |
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Each figure card shows the text above, without a description of looks. | Content check |
+| 2 | Each of the six places has the text above, stored in `src/content/2027/start.json` and checked by its schema. The hints of the hotspot list stay as they are. | Content check, unit test |
+| 3 | On a PC the text stands on the place card. On a phone the cards show only the names, and the text of the chosen place stands below them. | Browser test on PC and phone |
+| 4 | On a phone in portrait and landscape all figures, places and «Los gehts» can still be reached, and no text is cut off. | Browser test, picture |
+| 5 | A text names only what is in the game at that place on a normal day. | Review |
+| 6 | The texts belong to 2027 ([NFR-013](#nfr-013)). | `tools/test.sh years` |
+
+Not part of this: a match with spectators at the stadium. Today the players are standing figures and the stands are empty, the match day is [FR-063](#fr-063).
 
 ## Assumptions and open issues
 

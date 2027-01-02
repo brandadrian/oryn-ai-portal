@@ -8,6 +8,7 @@ import { centre } from './centre';
 import { churches } from './churches';
 import { controls } from './controls';
 import { credits } from './credits';
+import { daylight } from './daylight';
 import { espenmoos } from './espenmoos';
 import { football } from './football';
 import { graben } from './graben';
@@ -65,6 +66,7 @@ export const schemas = {
   churches,
   controls,
   credits,
+  daylight,
   espenmoos,
   football,
   graben,

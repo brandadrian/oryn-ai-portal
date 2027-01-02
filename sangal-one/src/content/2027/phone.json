@@ -161,15 +161,12 @@
         },
         {
           "say": "Mit Senf, bitte.",
-          "answer": "Und do isch es ganz still worde … SENF?! Blib stoh!",
+          "answer": "Kulturbanaus, du! Sicher nöd mit Senf!",
           "comes": true,
           "visit": {
-            "arrival": "So! Wo isch de Senf?!",
+            "arrival": "Kulturbanaus, du! Sicher nöd mit Senf!",
             "chat": [
-              "Schäm di!",
-              "D Bratwurscht isch heilig!",
-              "Gib de Senf here!",
-              "Und d Moral vo de Gschicht: Uf d Wurscht ghört Senf nicht!"
+              "Kulturbanaus, du! Sicher nöd mit Senf!"
             ],
             "farewell": "Nögscht Mol ohni Senf, versproche?",
             "staySeconds": 28,
@@ -188,7 +185,10 @@
       "busy": "Jetz nöd! I renn grad öpperem mit Senf noch!",
       "visit": {
         "arrival": "Dur sibe Gasse isch si cho … dini Bratwurscht!",
-        "chat": ["Und? Schmöckt si, wie im Märli?", "Merksch? Die bruucht kei Senf."],
+        "chat": [
+          "Und? Schmöckt si, wie im Märli?",
+          "Merksch? Die bruucht kei Senf."
+        ],
         "farewell": "D Trudi muess zrugg an Grill. Und wenn sie nöd gässe isch …",
         "staySeconds": 24,
         "speed": 3.4,

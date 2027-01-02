@@ -15,7 +15,15 @@
       "facing": 0
     }
   ],
-  "menuBoard": ["St. Galler", "Bratwurst", "mit Bürli", "", "Senf?", "auf eigene", "Verantwortung"],
+  "menuBoard": [
+    "St. Galler",
+    "Bratwurst",
+    "mit Bürli",
+    "",
+    "Senf?",
+    "auf eigene",
+    "Verantwortung"
+  ],
   "question": {
     "label": "Bratwurst mit oder ohne Senf?",
     "plain": {
@@ -29,38 +37,25 @@
   },
   "lines": {
     "calling": [
-      "Chum nöcher … i verzell der öppis vo de Wurscht!",
-      "Es isch emol e Bratwurscht gsi … so goldigbruun wie d Obigsunne!",
-      "Los guet zue … ghörsch si brutzle?",
-      "Und im grosse, grosse Rauch … do stoht d Wurst-Trudi!"
+      "Wötsch e Wurst?"
     ],
     "sold": [
       "Und die do … die ghört jetz dir. En Guete!",
       "Und s Bürli het gseit: Nimm mi mit!",
       "Und wenn sie nöd gässe isch … denn isch si no warm!"
     ],
-    "praise": ["Ohni Senf! Und so het die Gschicht es guets End.", "Ohni Senf … wie im Märli. En Guete!"],
+    "praise": [
+      "Ohni Senf! Und so het die Gschicht es guets End.",
+      "Ohni Senf … wie im Märli. En Guete!"
+    ],
     "noticed": [
-      "Und do isch es ganz … ganz still worde. SENF?!",
-      "Es isch emol öpper gsi … de het Senf welle. CHUM ZRUGG!",
-      "Halt! Isch das öppe Senf?!",
-      "Sapperlott, du hesch Senf gno!"
+      "Kulturbanaus, du! Sicher nöd mit Senf!"
     ],
     "chasing": [
-      "Und d Trudi isch grennt … und grennt … und GRENNT!",
-      "Hinter de siebte Gass … do verwütsch i di!",
-      "Drü Würscht, sibe Bürli … und kei Tröpfli Senf!",
-      "Halt, du Senfbueb!",
-      "Schäm di!",
-      "D Bratwurscht isch heilig!",
-      "Mini Grossmuetter draiht sich im Grab um!",
-      "I bi no guet z Fuess, gäll!",
-      "Gib de Senf here!"
+      "Kulturbanaus, du! Sicher nöd mit Senf!"
     ],
     "caught": [
-      "Und d Moral vo de Gschicht: Uf d Wurscht ghört Senf nicht!",
-      "So, jetzt häsch e Predigt verdient!",
-      "Versprich mer: nie meh Senf!"
+      "Kulturbanaus, du! Sicher nöd mit Senf!"
     ],
     "exhausted": [
       "Und wenn d Trudi nöd umgheit isch … denn schnuuft si no.",

@@ -34,8 +34,10 @@ export function setup() {
     const CAUGHT_DISTANCE = 1.9;
     const ACTIVE_DISTANCE = 400;
     const STAND_VISIBLE = 220;
-    const STORY_DISTANCE = 7;
-    const SECONDS_BETWEEN_STORIES = 24;
+    const ASKING_DISTANCE = 7;
+    /** Whoever goes further away than this is asked again next time. */
+    const FORGET_DISTANCE = 12;
+    const PAUSE_BETWEEN_SCOLDINGS = 4;
     const WALK_TO_COUNTER_SPEED = 1.5;
     const BLOCK_RADIUS = 0.62;
 
@@ -162,7 +164,7 @@ export function setup() {
     let nextLineAt = 0;
     let scoldedSeconds = 0;
     let clock = 0;
-    let nextStoryAt = 0;
+    let hasAsked = false;
     /** Metres she has walked from the grill around the counter. */
     let metresOut = 0;
     let isTrudiAway = false;
@@ -191,7 +193,6 @@ export function setup() {
       playSizzle(withMustard);
       if (!withMustard || chaser) {
         say(Math.random() < 0.5 ? lines.praise : lines.sold);
-        nextStoryAt = clock + SECONDS_BETWEEN_STORIES;
         return;
       }
       chaser = startChase(nearest.trudiPlace, PI - trudi.figure.yaw);
@@ -203,7 +204,7 @@ export function setup() {
       const line = pickLine(list);
       const seconds = readingSeconds(line);
       talk(trudi.figure, line, seconds * 1000);
-      nextLineAt = clock + seconds + 0.5 + Math.random() * 1.6;
+      nextLineAt = clock + seconds + PAUSE_BETWEEN_SCOLDINGS * (0.8 + Math.random() * 0.6);
       const { position } = trudi.figure.group;
       sayLine(line, position.x, position.z, 45, () => [position.x, position.z]);
     }
@@ -262,10 +263,11 @@ export function setup() {
       const place = placeOnWayOut();
       const distance = distanceBetween(nearest.counter, player());
       const look = 0.5 * sin(atan2(game.x - place.x, game.z - place.z) - nearest.turn);
-      trudi.update(place, nearest.turn + (distance < STORY_DISTANCE ? look : 0), 'selling', 0, dt);
-      if (distance > STORY_DISTANCE || clock < nextStoryAt || game.drive) return;
+      trudi.update(place, nearest.turn + (distance < ASKING_DISTANCE ? look : 0), 'selling', 0, dt);
+      if (distance > FORGET_DISTANCE) hasAsked = false;
+      if (distance > ASKING_DISTANCE || hasAsked || game.drive) return;
       say(lines.calling);
-      nextStoryAt = clock + SECONDS_BETWEEN_STORIES;
+      hasAsked = true;
     }
 
     function updateStand(stand) {

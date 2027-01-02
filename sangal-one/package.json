@@ -21,6 +21,7 @@
     "test:start": "playwright test --config tests/browser/playwright.config.ts start.spec",
     "test:windows": "playwright test --config tests/browser/playwright.config.ts windows.spec",
     "test:hotspots": "playwright test --config tests/browser/playwright.config.ts hotspots.spec",
+    "test:glace": "playwright test --config tests/browser/playwright.config.ts glace.spec",
     "test:pipo": "playwright test --config tests/browser/playwright.config.ts pipo.spec",
     "test:stadium": "playwright test --config tests/browser/playwright.config.ts stadium.spec",
     "test:phone": "playwright test --config tests/browser/playwright.config.ts phone.spec",

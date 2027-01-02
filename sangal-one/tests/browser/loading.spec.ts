@@ -20,6 +20,24 @@ test('the loading screen is there before the code of the game', async ({ page })
   await expect(page.locator('#loading-saying')).not.toBeEmpty();
 });
 
+test('the loading screen is painted without any other file and covers title and map', async ({ page }) => {
+  // Neither the code nor the styles ever arrive
+  await page.route('**/code/*', () => new Promise<void>(waitForever));
+  await page.goto('', { waitUntil: 'commit' });
+  await page.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length > 0, null, {
+    polling: 100,
+  });
+  await expect(screen(page)).toBeVisible();
+  const isAnythingElseOnTop = await page.evaluate(() =>
+    [...document.querySelectorAll('header, footer')].some((part) => {
+      const { x, y, width, height } = part.getBoundingClientRect();
+      const top = document.elementFromPoint(x + width / 2, y + height / 2);
+      return top !== null && !top.closest('#loading');
+    }),
+  );
+  expect(isAnythingElseOnTop).toBe(false);
+});
+
 test('nothing of the game is uncovered before the first picture of the city', async ({ page }) => {
   await page.addInitScript(() => {
     const seen = window as unknown as {

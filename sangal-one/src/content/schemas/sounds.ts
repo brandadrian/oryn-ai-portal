@@ -4,7 +4,23 @@ import { text } from './basics';
 const hertz = z.number().positive();
 
 /** `usual` applies to every kind of vehicle that has no entry of its own. */
+const place = z.tuple([z.number(), z.number()]);
+
+/** A recording: one file or several that take turns. Levels are set in tools/cut_sounds.py. */
+const recording = z.strictObject({
+  files: z.array(text).min(1),
+  gain: z.number().min(0).max(1),
+  /** Heard around these places, within `range` metres */
+  places: z.array(place).min(1).optional(),
+  range: z.number().positive().optional(),
+});
+
 export const sounds = z.strictObject({
+  /** Folder of the files, relative to the page */
+  folder: text,
+  recordings: z.record(text, recording),
+  /** Muffled music of a radio station behind a door */
+  doors: z.array(z.strictObject({ name: text, place, station: z.number().int().positive() })),
   texts: z.strictObject({ on: text, off: text }),
   horns: z.object({ usual: z.array(hertz).min(1) }).catchall(z.array(hertz).min(1)),
   gears: z.object({ usual: z.number().int().positive() }).catchall(z.number().int().positive()),

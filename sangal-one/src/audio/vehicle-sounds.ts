@@ -26,8 +26,9 @@ export class VehicleSounds {
     this.#rolling = studio.createNoiseLoop('lowpass', 500, 0.3);
   }
 
-  updateOwn(ride: Ride | null): void {
-    if (ride && !ride.vehicle.hasOwnSounds) {
+  /** `isRecorded`: a recording plays instead of the generated engine. */
+  updateOwn(ride: Ride | null, isRecorded = false): void {
+    if (ride && !ride.vehicle.hasOwnSounds && !isRecorded) {
       const gears = forVehicle(this.#gears, ride.vehicle.kind);
       this.#own.set(engineSound(ride.vehicle, gears, ride.speed, ride.isPedalPressed ? 1 : 0, 1));
     } else this.#own.silence();
@@ -35,7 +36,12 @@ export class VehicleSounds {
     this.#studio.glide(this.#rolling.gain.gain, ride ? rollingVolume(ride.speed) : 0, 0.1);
   }
 
-  updateTraffic(traffic: Iterable<TrafficVehicle>, listener: Point, isDriving: boolean): void {
+  updateTraffic(
+    traffic: Iterable<TrafficVehicle>,
+    listener: Point,
+    isDriving: boolean,
+    isRecorded = false,
+  ): void {
     let closest: TrafficVehicle | null = null;
     let loudest = 0;
     for (const other of traffic) {
@@ -45,7 +51,8 @@ export class VehicleSounds {
         closest = other;
       }
     }
-    if (!closest) {
+    // Buses keep their generated engine, the recording is one of a car
+    if (!closest || (isRecorded && closest.vehicle.kind !== 'bus')) {
       this.#other.silence();
       return;
     }

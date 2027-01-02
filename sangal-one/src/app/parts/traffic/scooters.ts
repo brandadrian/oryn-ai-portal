@@ -63,7 +63,7 @@ function tileOf(key: string): CityTile | undefined {
 }
 const tileAt = (x: number, z: number): CityTile | undefined => tileOf(parts.districts.tileKey(x, z));
 
-function surfaceAt(x: number, z: number): string {
+export function surfaceAt(x: number, z: number): string {
   const tile = inCore(x, z) ? undefined : tileAt(x, z);
   return tile ? surfaceIn(tile, x, z) : '';
 }

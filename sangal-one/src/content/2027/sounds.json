@@ -2,5 +2,68 @@
   "texts": { "on": "Ton an", "off": "Ton aus" },
   "horns": { "usual": [392, 494], "bus": [185, 233], "van": [311, 392], "klein": [466, 587] },
   "gears": { "usual": 5, "bus": 4 },
+  "folder": "assets/sounds/2027/",
+  "recordings": {
+    "carIdle": { "files": ["car-idle"], "gain": 0.16 },
+    "carSlow": { "files": ["car-slow"], "gain": 0.14 },
+    "carFast": { "files": ["car-fast"], "gain": 0.14 },
+    "carPassing": { "files": ["car-passing"], "gain": 0.2 },
+    "busInside": { "files": ["bus-inside"], "gain": 0.12 },
+    "busDoors": { "files": ["bus-doors"], "gain": 0.15 },
+    "trainPassing": { "files": ["train-passing"], "gain": 0.25 },
+    "stepPaving": {
+      "files": [
+        "step-paving-1",
+        "step-paving-2",
+        "step-paving-3",
+        "step-paving-4",
+        "step-paving-5",
+        "step-paving-6"
+      ],
+      "gain": 0.12
+    },
+    "stepGravel": {
+      "files": ["step-gravel-1", "step-gravel-2", "step-gravel-3", "step-gravel-4"],
+      "gain": 0.12
+    },
+    "cityCrowd": {
+      "files": ["city-crowd"],
+      "gain": 0.09,
+      "places": [
+        [-151, -153],
+        [-114, 22],
+        [38, -40],
+        [-33, -214]
+      ],
+      "range": 90
+    },
+    "birds": {
+      "files": ["birds"],
+      "gain": 0.08,
+      "places": [
+        [360, -340],
+        [85, 88],
+        [-300, 262]
+      ],
+      "range": 120
+    },
+    "wind": {
+      "files": ["wind"],
+      "gain": 0.06,
+      "places": [
+        [360, -340],
+        [-5320, 1890]
+      ],
+      "range": 200
+    },
+    "fountain": { "files": ["fountain"], "gain": 0.15, "range": 22 },
+    "sausages": { "files": ["sausages"], "gain": 0.14, "range": 12 },
+    "stadium": { "files": ["stadium"], "gain": 0.18, "places": [[-5372, 1810]], "range": 420 },
+    "terrace": { "files": ["terrace"], "gain": 0.08, "places": [[-230, -105]], "range": 30 }
+  },
+  "doors": [
+    { "name": "Grabenhalle", "place": [-217, -300], "station": 4 },
+    { "name": "südbar", "place": [-232, -108], "station": 1 }
+  ],
   "churchBells": { "x": 66, "z": 112, "low": [147, 175], "high": [175, 220, 147] }
 }

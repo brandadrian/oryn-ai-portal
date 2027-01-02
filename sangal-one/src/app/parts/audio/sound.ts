@@ -2,7 +2,10 @@
 import { parts } from '../parts';
 import { SoundControls } from '../../audio/sound-controls';
 import { SoundMemory } from '../../audio/sound-memory';
+import { DoorMusic } from '../../../audio/door-music';
 import { GameSounds } from '../../../audio/game-sounds';
+import { RecordedSounds, type AmbienceWorld } from '../../../audio/recorded-sounds';
+import { echoAmount, type Ground, type Place } from '../../../domain/audio/ambience';
 import { Mixer } from '../../../audio/mixer';
 import { playBurst, playTone } from '../../../audio/play-notes';
 import type { SoundWorld, TrafficVehicle as HeardVehicle } from '../../../audio/sound-world';
@@ -12,7 +15,7 @@ import { nearness as nearnessAt, type VolumeKind, type Volumes } from '../../../
 import type { Burst, Tone } from '../../../domain/audio/sound';
 import type { TrafficVehicle } from '../../../domain/traffic/traffic-world';
 import type { VehicleType } from '../../../domain/traffic/vehicle';
-import { content } from '../core/loaded-data';
+import { content, measured } from '../core/loaded-data';
 import { game } from '../core/state';
 import { isGuideOpen, isMapOpen, isSettingsOpen, isStartOpen } from '../open-windows';
 
@@ -103,6 +106,10 @@ export function sfxBump(speed: number): void {
   sounds.bump(speed);
 }
 
+export function sfxBusDoor(): void {
+  sounds.busDoor();
+}
+
 export function setVolume(kind: VolumeKind, value: number): void {
   controls.setVolume(kind, value);
 }
@@ -147,6 +154,32 @@ const world: SoundWorld = {
   },
 };
 
+const WALL_LOOK_M = 5;
+
+/** Walls around the player in the four directions */
+const wallsAround = (): number =>
+  [
+    [WALL_LOOK_M, 0],
+    [-WALL_LOOK_M, 0],
+    [0, WALL_LOOK_M],
+    [0, -WALL_LOOK_M],
+  ].filter(([dx = 0, dz = 0]) => parts.player.solid(game.x + dx, game.z + dz)).length;
+
+function ground(): Ground {
+  const surface = parts.scooters.surfaceAt(game.x, game.z);
+  return surface === 'grass' || surface === 'gravel' ? surface : 'paving';
+}
+
+const placesOf = (list: readonly { x: number; z: number }[]): Place[] => list.map(({ x, z }) => [x, z]);
+
+const ambience: AmbienceWorld = {
+  ground,
+  isBusPassenger: () => Boolean(game.passenger && !game.passenger.rail),
+  trains: () => parts.railway.passingTrains(),
+  fountains: () => measured.fountains,
+  sausageStands: () => placesOf(content.mustard.stands),
+};
+
 function update(): void {
   if (mixer.studio?.context.state !== 'running') return;
   sounds.update();
@@ -166,7 +199,11 @@ export function setup(): void {
   mixer.whenSwitched((isOn) => {
     soundOn = isOn;
   });
-  sounds = new GameSounds(mixer, content.sounds, world);
+  sounds = new GameSounds(mixer, content.sounds, world, {
+    sounds: new RecordedSounds(content.sounds, ambience),
+    doors: new DoorMusic(content.sounds.doors, content.radio.stations),
+    echo: () => echoAmount(parts.decks.isPlayerBelow(), wallsAround()),
+  });
   controls = new SoundControls(mixer, memory, content.sounds.texts, {
     announce: (text) => {
       parts.vehicles.say(text);

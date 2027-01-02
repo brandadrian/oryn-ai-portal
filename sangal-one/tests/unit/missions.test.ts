@@ -1,7 +1,9 @@
 import { expect, test } from 'vitest';
 import { MissionMemory } from '../../src/app/missions/mission-memory';
 import content from '../../src/content/2027/missions.json';
+import football from '../../src/content/2027/football.json';
 import { missions as schema } from '../../src/content/schemas/missions';
+import { PitchFrame } from '../../src/domain/football/pitch-frame';
 import { MissionLog, type MissionProgress } from '../../src/domain/missions/mission-log';
 
 const real = schema.parse(content);
@@ -99,6 +101,12 @@ test('an invented mission of the same kinds of steps runs without program code',
   log.countHit('football');
   expect(log.scoreText('football')).toBe('1 Träffer, 1/2');
   expect(log.countHit('football')?.completion).toBe('Super!');
+});
+
+test('«Direkt hin» ends so near to Barnetta that the player is asked at once', () => {
+  const { direct } = real.places.espenmoos ?? { direct: FAR };
+  const passer = new PitchFrame(football.goal, football.goal.facing).toWorld(football.passer);
+  expect(Math.hypot(direct.x - passer.x, direct.z - passer.z)).toBeLessThan(14.5);
 });
 
 test('only games that exist are played', () => {

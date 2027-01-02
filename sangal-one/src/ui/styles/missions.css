@@ -35,7 +35,7 @@
 /* The one button of the training */
 #shoot {
   position: fixed;
-  left: 50%;
+  left: 66%;
   bottom: calc(11vh + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   display: grid;

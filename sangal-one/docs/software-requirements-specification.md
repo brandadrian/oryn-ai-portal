@@ -163,6 +163,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-103"></a>FR-103 | Choose the season | Later, the player chooses spring, summer (default), autumn or winter in the settings. Checks: [detail](#proposed-fr-103). | Could | S-01 | UC-08 |
 | <a id="fr-102"></a>FR-102 | Hungry guest at the sausage stand | A friendly regular at Wurst-Trudi's stand on Marktplatz asks «Hets no Würst?» when the player comes near, and Trudi answers. Checks: [detail](#proposed-fr-102). | Could | S-01 | UC-01 |
 | <a id="fr-113"></a>FR-113 | Street musician at Bärenplatz | An invented street musician plays Swiss folk tunes at Bärenplatz, passers-by listen, and he greets whoever stays. Checks: [detail](#proposed-fr-113). | Could | S-01 | UC-01 |
+| <a id="fr-123"></a>FR-123 | Balkan musician at the Vadian monument | A second invented street musician plays Balkan music on a clarinet in front of the Vadian monument. Checks: [detail](#proposed-fr-123). | Could | S-01 | UC-01 |
 | <a id="fr-107"></a>FR-107 | Mission «Uf a d Olma» | A phone call invites the player to the OLMA, and accepting it switches the event on. Checks: [detail](#proposed-fr-107). | Should | S-01 | UC-09, UC-10 |
 | <a id="fr-104"></a>FR-104 | Plants and animals of St. Gallen | In 2027 the trees, bushes, flowers and animals fit the place, as in St. Gallen. Checks: [detail](#proposed-fr-104). | Could | S-01 | UC-01 |
 | <a id="fr-106"></a>FR-106 | Natural grass | Lawns and meadows look natural, with blades, flowers and patches near the player. Checks: [detail](#proposed-fr-106). | Could | S-01 | UC-01 |
@@ -960,6 +961,24 @@ Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked o
 | 6 | 2027 only ([NFR-013](#nfr-013)). Pictures are self-made or CC0 and listed ([NFR-005](#nfr-005)). | Test of the years, review |
 
 Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
+
+### <a id="proposed-fr-123"></a>FR-123 Balkan musician at the Vadian monument
+
+Status: **Proposed**, waits for Adrian. Nothing is built.
+
+Why: Adrian asked on 2 January 2027 for a Balkan musician in front of the Vadian monument. Figure: [Mirko](characters.md#mirko). Builds on [FR-113](#proposed-fr-113). Only 2027.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Mirko, an invented clarinet player, stands a few metres south of the Vadian monument on Marktplatz, facing away from it, with his open case in front of him. He does not block the way. Only in 2027, never in 1910 ([NFR-013](#nfr-013)). | Browser test of both years, picture |
+| 2 | He is drawn with respect and without clichés: everyday clothes of his profile, no caricature of face, accent or origin. His fingers, arms and upper body move with the music. | Picture, Adrian compares |
+| 3 | He plays three different tunes in turn with pauses, at least one of them in 7/8 time. | Unit test, Adrian listens |
+| 4 | The tunes are composed for the game and the clarinet sound is made in the game. A traditional tune or a recording is only used if the tune is checked to be public domain and a recording is CC0 or CC BY, listed with its source ([NFR-005](#nfr-005)). | Review against the source list |
+| 5 | Distance, side and volume work as for Köbi ([FR-113](#proposed-fr-113), points 5 to 7). | Unit test |
+| 6 | Mirko and Köbi are never heard at the same time: they are about 90 m apart and each is silent beyond 35 m. Near Wurst-Trudi's stand the music stays quiet while somebody speaks. | Unit test with both places, Adrian walks from one to the other |
+| 7 | Two or three passers-by listen and clap, as for Köbi. | Picture |
+| 8 | Who stays hears once per visit «Zell mit: das goht uf sibe, nöd uf vier!», and after a whole tune «Hvala, merci vilmol!». Generated voice of his own. No money. | Unit test, Adrian listens |
+| 9 | He is one entry in the content of 2027; the instrument shape and sound are added once ([NFR-014](#nfr-014)). | Content check |
 
 ## Assumptions and open issues
 

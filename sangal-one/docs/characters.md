@@ -42,6 +42,7 @@ Each year is its own module ([ADR 0020](adr/0020-one-module-per-year.md), [NFR-0
 | [Wurst-Trudi](#wurst-trudi) | Bratwurst seller, phone contact | Stands at station and Marktplatz | FR-068, FR-069 |
 | [Walti](#walti) | Regular at the sausage stand, proposed | Marktplatz | FR-102 |
 | [Köbi](#koebi) | Street musician | Bärenplatz | FR-113 |
+| [Mirko](#mirko) | Street musician, proposed | Marktplatz, Vadian | FR-123 |
 | [The man with the «Stutz»](#the-man-with-the-stutz) | Passer-by | City centre | FR-053 |
 | [The man with the dog](#the-man-with-the-dog) | Homeless man, planned | Station, Marktplatz | FR-084 |
 | [Sales guy](#sales-guy) | Parody, phone contact | University terrace | FR-058, FR-069, FR-074 |
@@ -294,6 +295,26 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 |---|---|
 | Player stays near | «Hock ane, füf Minute Musig tued jedem guet.» |
 | Player stays until the end of a tune | «Merci fürs Zuelose!» |
+
+## <a id="mirko"></a>Mirko
+
+**Role:** **Proposed**, not in the game yet. An invented street musician who plays Balkan music.
+
+**Looks**
+- About 40, 1.80 m, short dark hair, trimmed beard.
+- Blue shirt with rolled-up sleeves, dark jeans, brown shoes, a flat grey cap.
+- A black clarinet.
+- **Recognised by:** clarinet, cap.
+
+**Nature and behaviour**
+- Lively and friendly, taps the beat with his foot, never asks for money.
+
+**Triggers and reactions**
+
+| Trigger | Line |
+|---|---|
+| Player stays near | «Zell mit: das goht uf sibe, nöd uf vier!» |
+| Player stays until the end of a tune | «Hvala, merci vilmol!» |
 
 ---
 

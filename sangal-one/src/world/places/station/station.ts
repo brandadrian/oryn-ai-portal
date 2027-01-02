@@ -6,6 +6,7 @@ import type { PlaceTools } from '../../building-kit/place-tools';
 import { drawAnnex } from './annex';
 import { drawArrivalHall } from './arrival-hall';
 import { drawCollege } from './college';
+import { drawCornerHouse } from './corner-house';
 import { groundFields, prepareGround, type GroundOfCity } from './ground';
 import { drawMainBuilding } from './main-building';
 import { drawOverhead } from './overhead';
@@ -35,6 +36,7 @@ const PARTS: Record<StationPart, DrawStationPart> = {
   annex: drawAnnex,
   postOffice: drawPostOffice,
   roundhouse: drawRoundhouse,
+  cornerHouse: drawCornerHouse,
 };
 
 const FEW_COPIES = 3000;

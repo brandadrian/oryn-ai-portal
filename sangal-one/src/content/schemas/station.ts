@@ -20,6 +20,7 @@ const partName = z.enum([
   'annex',
   'postOffice',
   'roundhouse',
+  'cornerHouse',
 ]);
 
 /** Painted ground: either an outline in the world or a strip along the tracks (from, to, near side, far side) */
@@ -56,6 +57,26 @@ export const station = z.strictObject({
     townHall: houseId,
     college: houseId,
     roundhouse: houseId,
+  }),
+  /** Sandstone house with a round corner and a dome, on the measured walls */
+  cornerHouse: z.strictObject({
+    id: houseId,
+    /** Round corner: middle, radius, angles from east towards south, foot and top above zero */
+    rotunda: z.strictObject({
+      x: z.number(),
+      z: z.number(),
+      radius: metres,
+      from: z.number(),
+      to: z.number(),
+      foot: z.number(),
+      top: z.number(),
+    }),
+    roof: color,
+    dome: color,
+    bronze: color,
+    doorSign: z.strictObject({ text, color, textColor: color }),
+    railway: lettering,
+    restaurant: lettering,
   }),
   /** Commercial houses with piers through all floors */
   pierHouses: z.array(

@@ -941,7 +941,7 @@ Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow
 
 ### <a id="proposed-fr-119"></a>FR-119 Banks, Tibits and Neumarkt closer to reality
 
-Status: **Proposed** on 2 January 2027. Not built. Adrian asked for nicer Kantonalbank, Raiffeisen and Tibits buildings and a more realistic Neumarkt.
+Status: **Confirmed** by Adrian on 2 January 2027. Sample of point 1 built, not yet seen, see [plan-019](plan/plan-019-banks-tibits-neumarkt.md). Adrian asked for nicer Kantonalbank, Raiffeisen and Tibits buildings and a more realistic Neumarkt.
 
 Why: these places are well known. Today the Tibits house is a standard town house, the headquarters of the Kantonalbank has no look of its own, and the Neumarkt and the houses at the Red Square are flat.
 

@@ -265,6 +265,20 @@
     "college": "227263399",
     "roundhouse": "947053019"
   },
+  "cornerHouse": {
+    "id": "117850188",
+    "rotunda": { "x": -433.1, "z": 177.2, "radius": 4.9, "from": -72, "to": 68, "foot": 0.7, "top": 18.65 },
+    "roof": "#6d4a3f",
+    "dome": "#626a5e",
+    "bronze": "#5e4a35",
+    "doorSign": { "text": "tibits", "color": "#1e2622", "textColor": "#ffffff" },
+    "railway": { "text": "SCHWEIZERISCHE SÜDOSTBAHN", "color": "#4a3d2c", "font": "bold 62px Georgia" },
+    "restaurant": {
+      "text": "TIBITS RESTAURANT BAR TAKE AWAY",
+      "color": "#4a3d2c",
+      "font": "bold 54px Georgia"
+    }
+  },
   "pierHouses": [
     {
       "id": "117850190",
@@ -415,7 +429,8 @@
         "platforms",
         "overhead",
         "trains",
-        "square"
+        "square",
+        "cornerHouse"
       ]
     },
     "-2,2": {
@@ -451,7 +466,8 @@
     "377429467",
     "947053019",
     "949053016",
-    "1091855390"
+    "1091855390",
+    "117850188"
   ],
   "houses": {
     "4087332": {
@@ -485,21 +501,6 @@
       "windowWidth": 1.25,
       "windowHeight": 2,
       "floors": 4
-    },
-    "117850188": {
-      "kind": "city",
-      "shutter": null,
-      "hasHoods": false,
-      "looksLike": "town",
-      "color": "#cfc3a2",
-      "stone": "#ddd2b5",
-      "roofColor": "#5f5a55",
-      "axis": 3.1,
-      "group": 2,
-      "windowWidth": 0.95,
-      "windowHeight": 1.9,
-      "floors": 4,
-      "shops": ["Tibits"]
     },
     "145466346": {
       "kind": "city",

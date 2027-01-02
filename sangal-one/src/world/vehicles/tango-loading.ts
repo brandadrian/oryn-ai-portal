@@ -30,13 +30,13 @@ export async function loadTango(
 
 /** Fetches the models when a train comes near for the first time, never during the start */
 export class TangoLoader {
-  readonly #kit: Pick<TrainKit, 'loadModel' | 'mayLoad' | 'detailed'>;
+  readonly #kit: Pick<TrainKit, 'loadModel' | 'seatPeople' | 'mayLoad' | 'detailed'>;
   readonly #firstOfBack: number;
   readonly #onLoaded: (car: TrainCarMesh) => void;
   readonly #asked = new WeakSet<TrainModel>();
 
   constructor(
-    kit: Pick<TrainKit, 'loadModel' | 'mayLoad' | 'detailed'>,
+    kit: Pick<TrainKit, 'loadModel' | 'seatPeople' | 'mayLoad' | 'detailed'>,
     firstOfBack: number,
     onLoaded: (car: TrainCarMesh) => void,
   ) {

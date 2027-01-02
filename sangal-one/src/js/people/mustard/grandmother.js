@@ -110,6 +110,7 @@ const createGrandmother = (() => {
 
   return () => {
     const figure = createFigure();
+    figure.yaw = 0;
     let stride = 0;
     let swing = 0;
     return {

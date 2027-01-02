@@ -18,7 +18,8 @@ declare global {
     C: PerspectiveCamera;
     R: WebGLRenderer;
     hero: { group: Object3D };
-    people: { group?: Object3D }[];
+    people: { group?: Object3D; out?: { t: number } | null }[];
+    chooseCharacter: (name: string) => void;
     fleet: { group?: Object3D }[];
     readonly playerPhone: {
       readonly screen: { toggle: (isOpen?: boolean) => void; readonly isOpen: boolean };

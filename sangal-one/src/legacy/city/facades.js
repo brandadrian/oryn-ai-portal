@@ -4,7 +4,6 @@ import { BuildingKit } from '../../world/building-kit/building-kit';
 import { drawChurchWindow } from '../../world/building-kit/church-window';
 import { drawFacade } from '../../world/building-kit/facade/facade';
 import { FacadeDetail } from '../../world/building-kit/facade/facade-detail';
-import { createHouseStyle } from '../../world/building-kit/house-style';
 import { createArch, createArchHole, createBoxes } from '../../world/building-kit/part-shapes';
 import { createPlacedSurface } from '../../world/rendering/materials';
 import { content, measured } from '../core/loaded-data.js';
@@ -22,7 +21,6 @@ export const partGeo = createBoxes;
 export const archShape = (w, h, path) => (path ? createArchHole(w, h) : createArch(w, h));
 export const plasterTex = (grain, hasJoints) => cityKit.plasters.get(grain, !!hasJoints);
 export const signMat = (text, color, textColor) => cityKit.signs.get(text, color, textColor);
-export const releaseSigns = (isInUse) => cityKit.signs.release(isInUse);
 // Some houses store their own pictures as motif[name + ground + ink]
 export const motif = new Proxy((...look) => cityKit.motifs.get(...look), {
   set(_target, key, material) {
@@ -46,33 +44,31 @@ export const detailScale = {
 export const buildFacades = () => detail.addTo(S, game.batch, KIT);
 export const facadeDetail = () => detail.update(C.position);
 
-export function houseStyle(id, isPlain) {
-  const style = createHouseStyle(id, !!isPlain, cityKit.materials);
-  const { random: r, windowWidth: w, windowHeight: h, hasHoods: hood, hasShop: shop } = style;
-  return { ...style, r, w, h, hood, shop, of: (items) => items[Math.floor(r() * items.length)] };
-}
-
+// Houses in the former scripts use short names. Only names that are there are translated
+const NAMES = {
+  w: 'windowWidth',
+  h: 'windowHeight',
+  hood: 'hasHoods',
+  shop: 'hasShop',
+  own: 'isOwn',
+  band: 'hasBands',
+  mural: 'hasMural',
+  attic: 'hasAttic',
+};
 const ROOFS = { walm: 'hip', balkon: 'balcony', flach: 'flat' };
-const newOriel = ({ W: width, wins: windows, spire: hasSpire, roof, ...oriel }) => ({
+const readOriel = ({ W: width, wins: windows, spire: hasSpire, roof, ...oriel }) => ({
   ...oriel,
   width,
   windows,
   hasSpire,
   roof: ROOFS[roof] ?? 'bell',
 });
-const newStyle = (st) => ({
-  ...st,
-  random: st.r,
-  windowWidth: st.w,
-  windowHeight: st.h,
-  hasHoods: st.hood,
-  hasShop: st.shop,
-  isOwn: st.own,
-  hasBands: st.band,
-  hasMural: st.mural,
-  hasAttic: st.attic,
-  oriel: st.oriel && newOriel(st.oriel),
-});
+export function readFormerLook({ oriel, ...look }) {
+  const renamed = Object.fromEntries(
+    Object.entries(look).map(([name, value]) => [NAMES[name] ?? name, value]),
+  );
+  return oriel ? { ...renamed, oriel: readOriel(oriel) } : renamed;
+}
 
 export function facade(x, z, u, v, eave, _direction, st, side, shopKey, mayHaveShop = true) {
   const { base = 0, ridge, street, raised, bare, main, tiled, corner } = side;
@@ -87,11 +83,11 @@ export function facade(x, z, u, v, eave, _direction, st, side, shopKey, mayHaveS
     isBare: bare,
     isMain: main,
     hasTiles: tiled,
-    corner: corner && { eave: corner.eave, hasWindow: corner.window },
+    corner,
     shopKey,
     mayHaveShop,
   };
-  drawFacade(cityKit, game.batch, wall, newStyle(st));
+  drawFacade(cityKit, game.batch, wall, st);
 }
 
 export function setup() {

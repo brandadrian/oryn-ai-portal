@@ -24,6 +24,8 @@ export function addMesh<Shape extends BufferGeometry, Surface extends Material>(
   return mesh;
 }
 
+export const isMesh = (object: Object3D): object is Mesh => object instanceof Mesh;
+
 const ITEM_SIZES = { position: 3, normal: 3, color: 3, uv: 2 } as const;
 type Lists = Partial<Record<keyof typeof ITEM_SIZES, number[]>>;
 

@@ -10,6 +10,8 @@ import centre from '../../content/2027/centre.json';
 import football from '../../content/2027/football.json';
 import grabenhalle from '../../content/2027/grabenhalle.json';
 import lounge from '../../content/2027/lounge.json';
+import bridges from '../../content/2027/bridges.json';
+import oldTownFurniture from '../../content/2027/old-town-furniture.json';
 import multergasse from '../../content/2027/multergasse.json';
 import mustard from '../../content/2027/mustard.json';
 import neumarkt from '../../content/2027/neumarkt.json';
@@ -30,6 +32,7 @@ import eastLanes from '../../content/2027/east-lanes.json';
 import marketSquare from '../../content/2027/market-square.json';
 import underpasses from '../../content/2027/underpasses.json';
 import voices from '../../content/2027/voices.json';
+import waters from '../../content/2027/waters.json';
 import { setupAll } from '../../legacy/setup-all.js';
 import type { CityYear, YearContent } from '../city-year';
 
@@ -53,6 +56,8 @@ export const year: CityYear = {
     neumarkt,
     blumenbergplatz,
     station,
+    bridges,
+    oldTownFurniture,
     phone,
     radio,
     scooters,
@@ -69,6 +74,7 @@ export const year: CityYear = {
     marketSquare,
     underpasses,
     voices,
+    waters,
   } as unknown as YearContent,
   setUp: setupAll,
 };

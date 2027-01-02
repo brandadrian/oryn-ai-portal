@@ -48,6 +48,12 @@
       "roof": "#77806a"
     },
     {
+      "house": "125066638",
+      "note": "Kulturmuseum",
+      "wall": "#eeece6",
+      "roof": "#5f4a3f"
+    },
+    {
       "house": "125286554",
       "note": "St.Galler Kantonalbank Halle",
       "wall": "#d9d7d0",
@@ -161,7 +167,8 @@
     "museum": "MUSEUM",
     "tonhalle": "TONHALLE",
     "hospital": "KANTONSSPITAL",
-    "exhibitionHall": "ST.GALLER KANTONALBANK HALLE"
+    "exhibitionHall": "ST.GALLER KANTONALBANK HALLE",
+    "cultureMuseum": "KULTURMUSEUM"
   },
   "benches": [
     {
@@ -268,6 +275,48 @@
       ],
       "solarAlong": [10, 145],
       "solarFields": 9
+    }
+  },
+  "cultureMuseum": {
+    "at": {
+      "x": 468,
+      "z": -465
+    },
+    "house": "125066638",
+    "frontFrom": [435.1, -465.6],
+    "columns": {
+      "count": 6,
+      "stepM": 3.9,
+      "widthM": 1.15
+    },
+    "wings": {
+      "fromM": 12.2,
+      "toM": 18.4,
+      "windowM": 15.4
+    },
+    "heights": {
+      "terrace": -7.8,
+      "floor": -6.3,
+      "lowerWindow": -3.85,
+      "upperWindow": 1.15,
+      "beam": 3.9
+    },
+    "terrace": {
+      "halfLengthM": 19.5,
+      "depthM": 9.5,
+      "lowerStairsM": 21,
+      "upperStairsM": 11.5,
+      "steps": 9,
+      "lampsM": 12.7
+    },
+    "axisM": 3.5,
+    "colors": {
+      "plaster": "#eeece6",
+      "stone": "#c3b296",
+      "base": "#a9a69c",
+      "door": "#2b2826",
+      "gutter": "#8f9c95",
+      "iron": "#2f3437"
     }
   },
   "grounds": [

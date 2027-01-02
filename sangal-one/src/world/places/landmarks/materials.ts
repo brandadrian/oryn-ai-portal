@@ -164,6 +164,7 @@ export function createLandmarkMaterials({ kit, random }: PlaceTools, labels: Lan
     hospital: writing(labels.hospital, { width: 1024, color: '#ffffff', background: '#2a5f8f' }),
     sheetMetal: createPlaceSurface(picture(128, paintSheetMetal), { roughness: 0.5, metalness: 0.2 }),
     exhibitionHall: writing(labels.exhibitionHall, { width: 1024, color: '#4a4b4c', font: '600 62px Arial' }),
+    cultureMuseum: writing(labels.cultureMuseum, { width: 1024, color: '#5d5343', font: '600 84px Georgia' }),
     solar: createPlaceSurface(picture(128, paintSolar), { roughness: 0.35, metalness: 0.2 }),
   };
 }

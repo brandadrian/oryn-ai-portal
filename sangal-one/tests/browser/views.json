@@ -33,6 +33,8 @@
   { "name": "universität", "x": -163.4, "z": -774.8, "angle": -0.943, "pitch": 0.1 },
   { "name": "stadion", "x": -5320, "z": 1890, "angle": -0.58, "pitch": 0.1 },
   { "name": "olma", "x": 480, "z": -800, "angle": -1, "pitch": 0.05 },
+  { "name": "kantonalbank-halle", "x": 588, "z": -975, "angle": 1.5, "pitch": 0.05 },
+  { "name": "kulturmuseum", "x": 428.7, "z": -435.2, "angle": 0.89, "pitch": 0.05 },
   { "name": "drei weieren", "x": 598, "z": 406, "angle": -3.0, "pitch": 0 },
   { "name": "st. georgen", "x": 368, "z": 908, "angle": 1.4, "pitch": 0.05 },
   { "name": "sitterviadukt", "x": -3972, "z": 2551, "angle": 2.73, "pitch": 0.05 },

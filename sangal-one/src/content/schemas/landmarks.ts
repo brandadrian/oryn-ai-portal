@@ -30,6 +30,51 @@ const exhibitionHall = z.strictObject({
 });
 export type ExhibitionHallContent = z.infer<typeof exhibitionHall>;
 
+/** Museum with a front of tall columns. Heights are absolute, distances before the front in metres. */
+const cultureMuseum = z.strictObject({
+  at: spot,
+  house: text,
+  /** Start of the entrance front */
+  frontFrom: pair,
+  columns: z.strictObject({
+    count: z.number().int().min(2),
+    stepM: z.number().positive(),
+    widthM: z.number().positive(),
+  }),
+  /** White fields beside the columns, and where their windows stand */
+  wings: z.strictObject({
+    fromM: z.number().positive(),
+    toM: z.number().positive(),
+    windowM: z.number().positive(),
+  }),
+  heights: z.strictObject({
+    terrace: z.number(),
+    floor: z.number(),
+    lowerWindow: z.number(),
+    upperWindow: z.number(),
+    beam: z.number(),
+  }),
+  terrace: z.strictObject({
+    halfLengthM: z.number().positive(),
+    depthM: z.number().positive(),
+    lowerStairsM: z.number().positive(),
+    upperStairsM: z.number().positive(),
+    steps: z.number().int().positive(),
+    lampsM: z.number().positive(),
+  }),
+  /** Distance between the windows of the other walls */
+  axisM: z.number().positive(),
+  colors: z.strictObject({
+    plaster: color,
+    stone: color,
+    base: color,
+    door: color,
+    gutter: color,
+    iron: color,
+  }),
+});
+export type CultureMuseumContent = z.infer<typeof cultureMuseum>;
+
 /** Painted ground: an area, or a path if it has a width */
 const ground = z.strictObject({
   note: text,
@@ -59,12 +104,20 @@ const ward = z.strictObject({
 export const landmarks = z.strictObject({
   source: text,
   houseLooks: z.array(houseLook),
-  labels: z.strictObject({ olma: text, museum: text, tonhalle: text, hospital: text, exhibitionHall: text }),
+  labels: z.strictObject({
+    olma: text,
+    museum: text,
+    tonhalle: text,
+    hospital: text,
+    exhibitionHall: text,
+    cultureMuseum: text,
+  }),
   /** Round benches on the forecourt of the university */
   benches: z.array(spot),
   /** Halls of the Olma, `at` decides the tile */
   halls: z.array(z.strictObject({ at: spot, halls: z.array(hall) })),
   exhibitionHall,
+  cultureMuseum,
   grounds: z.array(ground),
   youngTrees: z.array(youngTree),
   /** Buildings of the cantonal hospital, per tile */

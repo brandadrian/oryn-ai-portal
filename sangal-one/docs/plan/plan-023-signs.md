@@ -7,7 +7,7 @@ Status: **In progress**. Requirement [FR-126](../software-requirements-specifica
 | Stage | What | Status |
 |---|---|---|
 | 1 Sample | Three walkers' posts at Marktplatz and Bohl, one bridge of signs on Rosenbergstrasse, seven name plates in the old town, Grüningerplatz with its explanation plate | Built, waits for Adrian |
-| 2 Names | Plates in the whole city, names and corners from OpenStreetMap, by a tool | Planned |
+| 2 Names | Plates in the whole city: in the old town from `tools/build_street_names.py` (entries with `auto`), in the districts worked out in the game from the ways and walls of each tile (`domain/city/street-plates.ts`), on a post where no wall is near. Phones get none, their memory is full | Built, waits for Adrian |
 | 3 Roads | Road signs at the important junctions, with the motorway and local destinations | Planned |
 | 4 Walkers | Posts at the guide posts of OpenStreetMap and on the ways out of the old town | Planned |
 
@@ -16,6 +16,8 @@ Status: **In progress**. Requirement [FR-126](../software-requirements-specifica
 One entry in `src/content/2027/signs.json`. For a post run `python3 tools/build_signs.py` afterwards: it finds the way to every destination and writes the point to which the arrow points.
 
 ## Tests
+
+Stage 2: `tests/unit/street-plates.test.ts` passes. Pictures of Marktgasse, Spisergasse, Höhenweg, Waldaustrasse looked at, about 400 to 950 draw calls. Frame rate and memory not measured.
 
 | Requirement | Test | Result |
 |---|---|---|

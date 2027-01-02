@@ -33,6 +33,8 @@ export const signs = z
         text,
         /** Written by tools/build_street_names.py and replaced by it */
         auto: z.boolean().optional(),
+        /** Metres above the ground, if the usual height is taken by something else */
+        up: z.number().positive().optional(),
         /** Plate below the name that tells who is meant */
         note: z.strictObject({ title: text, dates: text, lines: z.array(text).min(1) }).optional(),
       }),

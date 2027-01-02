@@ -27,7 +27,7 @@ export interface Plate {
 const INTO_STREET_M = 7;
 const APART_M = 40;
 const REACH_M = 14;
-const GAP_M = 0.08;
+const GAP_M = 0.16;
 const EDGE_M = 0.15;
 const LOWEST_WALL_CM = 350;
 const FACES_STREET = 1;

@@ -80,6 +80,8 @@ function addGantry(parts: Parts, gantry: SignsContent['gantries'][number], tools
 }
 
 const NOTE_WIDTH = 0.8;
+/** Names hang above the awnings of the shops; with an explanation below they hang lower, to be read */
+const ABOVE_SHOPS_UP = 4.5;
 const POST_PLATE_UP = 2.5;
 
 /** Pixels of a name in the shared picture: enough to read it from a few steps */
@@ -136,7 +138,7 @@ function addStreetPlates(parts: Parts, plates: readonly Plate[], tools: SignTool
 
 function addPlate(
   parts: Parts,
-  { at, text, note }: SignsContent['plates'][number],
+  { at, text, note, up }: SignsContent['plates'][number],
   tools: SignTools,
   boards: Boards,
 ): void {
@@ -148,7 +150,7 @@ function addPlate(
     facing: [nx, nz],
   } = wall;
   parts.faces.push({
-    centre: [x, tools.groundAt(x, z) + PLATE.up, z],
+    centre: [x, tools.groundAt(x, z) + (up ?? (note ? PLATE.up : ABOVE_SHOPS_UP)), z],
     right: [nz, -nx],
     size: [width, PLATE.height],
     picture,

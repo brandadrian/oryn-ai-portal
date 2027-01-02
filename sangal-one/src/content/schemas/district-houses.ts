@@ -31,13 +31,16 @@ export const districtHouse = z.strictObject({
   axis: metres.optional(),
   windowWidth: metres.optional(),
   windowHeight: metres.optional(),
-  group: z.int().min(2, 'must be 2 or more, leave it out for single windows').optional(),
+  /** Windows that stand close together, 1 for single windows */
+  group: z.int().min(1).optional(),
   floors: floors.optional(),
   /** Described by hand, so nothing is invented */
   isOwn: z.boolean().optional(),
   hasShop: z.boolean().optional(),
   shops: z.array(text).nullable().optional(),
   shutter: color.nullable().optional(),
+  signColor: color.optional(),
+  signText: color.optional(),
   /** Small roofs above the windows */
   hasHoods: z.boolean().optional(),
   oriel: oriel.optional(),

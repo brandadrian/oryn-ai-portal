@@ -15,16 +15,17 @@ const NAMES = {
 const ROOFS = { hip: 'walm', bell: 'glocke', balcony: 'balkon', flat: 'flach' };
 const COLORS = new Set(['color', 'stone', 'roofColor', 'shutter', 'body', 'trim']);
 
-const withFormerNames = (look) =>
+const withFormerNames = (look, names = NAMES) =>
   Object.fromEntries(
     Object.entries(look).map(([name, value]) => [
-      NAMES[name] ?? name,
+      names[name] ?? name,
       COLORS.has(name) && typeof value === 'string' ? colorNumber(value) : value,
     ]),
   );
 
 export function formerDistrictHouse({ oriel, ...house }) {
   const former = withFormerNames(house);
-  if (oriel) former.oriel = { ...withFormerNames(oriel), roof: ROOFS[oriel.roof] };
+  // Oriels keep the name roofColor for the colour, roof is the shape
+  if (oriel) former.oriel = { ...withFormerNames(oriel, { width: 'W' }), roof: ROOFS[oriel.roof] };
   return former;
 }

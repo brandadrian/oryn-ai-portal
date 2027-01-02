@@ -10,6 +10,9 @@ const CURL_TONES = [0x2f2e30, 0x3c3b3d, 0x4b4a4c, 0x5d5c5e, 0x737274];
 const TEMPLE_TONES = [0x8d8c8e, 0x777678, 0xa3a2a4];
 /** Turn between two neighbours of a spiral that covers a ball evenly. */
 const GOLDEN_ANGLE = 2.39996;
+/** Height of the lowest curls over the forehead of the modelled head, and the angle from its face to the ears. */
+const MODEL_FRINGE = 0.33;
+const MODEL_EARS = 1.45;
 
 const HAIR: HairLook = {
   color: 0x343335,
@@ -40,12 +43,12 @@ export function addSabaFeatures(head: PartTaker, shapes: FigureShapes): void {
       turn: [0.1, 0, side * 0.42],
     });
   head.add(createHairShell(shapes.createFineBall(), HAIR), 0, [0, 0, 0]);
-  addCurls(head, shapes.isFine);
+  addCurls(head, shapes.isFine, { isBare, width: 0.142 });
 }
 
 /** Curls and a toothpick for the modelled head, which has short hair and a mouth of its own. */
 export function addSabaModelFeatures(head: PartTaker, shapes: FigureShapes): void {
-  addCurls(head, shapes.isFine);
+  addCurls(head, shapes.isFine, { isBare: isBareOnModel, width: 0.13 });
   head.add(shapes.rod(0.0028, 0.0018, 0.095), 0xf0dcae, [-0.05, -0.068, 0.165], undefined, {
     turn: [1.25, 0, 0.72],
   });
@@ -55,8 +58,22 @@ export function addSabaModelFeatures(head: PartTaker, shapes: FigureShapes): voi
 const isBare = (x: number, y: number, z: number): boolean =>
   (z > 0.16 && y < 0.36 + z * 0.1) || (y < -0.3 && z > -0.25) || (Math.abs(x) > 0.75 && y < -0.1 && z > -0.2);
 
+/** The same for the modelled head. The curls begin at the edge of its painted hair and cover it. */
+const isBareOnModel = (x: number, y: number, z: number): boolean => {
+  const angle = Math.atan2(Math.abs(x), z);
+  if (angle > MODEL_EARS) return isBare(x, y, z);
+  const towardsEar = Math.max(0, (angle - 0.6) / (MODEL_EARS - 0.6));
+  return y < MODEL_FRINGE - 0.42 * towardsEar;
+};
+
+interface CurlArea {
+  isBare: (x: number, y: number, z: number) => boolean;
+  /** Half the width of the hair. */
+  width: number;
+}
+
 /** Many small rings all around the head, brighter at the temples. */
-function addCurls(head: PartTaker, isFine: boolean): void {
+function addCurls(head: PartTaker, isFine: boolean, area: CurlArea): void {
   const random = createRandom(CURL_SEED);
   const curl = new TorusGeometry(0.0088, 0.0056, isFine ? 5 : 3, isFine ? 8 : 5);
   const count = isFine ? 900 : 330;
@@ -66,14 +83,14 @@ function addCurls(head: PartTaker, isFine: boolean): void {
     const radius = Math.sqrt(Math.max(0, 1 - y * y));
     const x = Math.sin(angle) * radius;
     const z = Math.cos(angle) * radius;
-    if (isBare(x, y, z)) continue;
+    if (area.isBare(x, y, z)) continue;
     const away = 1.02 + random() * 0.12;
     const isTemple = Math.abs(x) > 0.72 && y < 0.35;
     const tone = isTemple ? TEMPLE_TONES[i % 3] : CURL_TONES[Math.floor(random() * CURL_TONES.length)];
     head.add(
       curl,
       tone ?? 0,
-      [x * 0.142 * away, 0.054 + y * 0.137 * away, -0.026 + z * 0.139 * away],
+      [x * area.width * away, 0.054 + y * 0.137 * away, -0.026 + z * 0.139 * away],
       [1.1 + random() * 0.5, 1.1 + random() * 0.5, 1.3],
       { turn: [random() * 3, random() * 3, random() * 3] },
     );

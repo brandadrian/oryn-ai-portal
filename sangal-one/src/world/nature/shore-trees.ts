@@ -1,13 +1,5 @@
 // Trees and thickets at the shore (FR-110). One mesh for each form of crown and one for all trunks of a tile
-import {
-  Color,
-  CylinderGeometry,
-  InstancedMesh,
-  MeshLambertMaterial,
-  Object3D,
-  type BufferGeometry,
-  type Material,
-} from 'three';
+import { Color, CylinderGeometry, InstancedMesh, Object3D, type BufferGeometry, type Material } from 'three';
 import type { TreeKind } from '../../content/schemas/dreiweieren';
 import type { Random } from '../../shared/random';
 import { trunkWidthOf, type Tree } from '../city/trees';
@@ -31,10 +23,14 @@ const pose = new Object3D();
 const color = new Color();
 
 /** The bodies are shared by all ponds. `density` is about the number of cards with leaves of one tree */
-export const createShorePlants = (leaves: Material, density: number, random: Random): ShorePlants => ({
+export const createShorePlants = (
+  { leaves, bark }: Pick<ShorePlants, 'leaves' | 'bark'>,
+  density: number,
+  random: Random,
+): ShorePlants => ({
   crowns: { round: createFullCrown(random, density), hanging: createHangingCrown(random, density * 1.3) },
   trunk: new CylinderGeometry(0.42, 0.85, 1, 8),
-  bark: new MeshLambertMaterial(),
+  bark,
   leaves,
 });
 
@@ -81,9 +77,11 @@ export function createShoreTrees(
     });
     return [mesh];
   });
-  if (trees.length) {
-    const stems = new InstancedMesh(trunk, bark, trees.length);
-    trees.forEach((tree, index) => {
+  // Bushes grow from the ground and have no trunk
+  const withTrunk = trees.filter(({ kind }) => kind.clear > 0);
+  if (withTrunk.length) {
+    const stems = new InstancedMesh(trunk, bark, withTrunk.length);
+    withTrunk.forEach((tree, index) => {
       placeTrunk(stems, index, tree);
     });
     meshes.push(stems);

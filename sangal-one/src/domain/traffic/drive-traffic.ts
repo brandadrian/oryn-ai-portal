@@ -6,6 +6,10 @@ import { isCarSeen } from './sight';
 import { rectDistance, rectsMeet } from './vehicle';
 import { AHEAD, type Ai, type TrafficVehicle, type TrafficWorld } from './traffic-world';
 
+/** Seconds of waiting before the first horn, shortest pause until the next, and how much longer it may be */
+const PLAYER_HONK = [2, 4, 2] as const;
+const PASSER_HONK = [3, 5, 6] as const;
+
 interface Step {
   ve: TrafficVehicle;
   ai: Ai;
@@ -97,12 +101,17 @@ function startPassing(step: Step, goal: number): void {
   ai.wait = 0;
 }
 
+/** The player on foot, or the vehicle they sit or sat in */
+const isPlayerIn = (step: Step, foe: Obstacle): boolean =>
+  foe === 'player' || (!!step.world.player.ride && foe === step.world.player.ride);
+
 /** A standing obstacle: pass it on the left if there is room */
 function tryPassing(step: Step, other: Blocking): void {
   const { ve, ai, world } = step;
   const type = ve.type;
   ai.wait += step.dt;
-  if (ai.wait <= (other.isPerson ? 3.5 : 1.5)) return;
+  // Whoever may move out of the way gets time, and a horn, before the vehicle drives around
+  if (ai.wait <= (other.isPerson || isPlayerIn(step, other.foe) ? 3.5 : 1.5)) return;
   ai.wait = 0;
   const next = sideways(ai.s, ai.from, ai.to, ai.at);
   const entry = other.w + type.hw;
@@ -140,9 +149,20 @@ function pass(step: Step, other: Blocking): void {
   } else ai.wait = 0;
 }
 
-/** A car honks again after a while, a cyclist rings only once until it is on its way again */
-const nextHonk = (type: TrafficVehicle['type'], world: TrafficWorld) =>
-  type.pedals ? Infinity : 5 + world.random() * 6;
+/** A standing vehicle honks at whoever is in its way: at the player sooner and more often */
+function honkAt(step: Step, other: Blocking): void {
+  const { ve, ai, world, dt } = step;
+  ai.stuck += dt;
+  ai.honk -= dt;
+  const isPlayer = isPlayerIn(step, other.foe);
+  if (!isPlayer && !other.isPerson) return;
+  const [after, pause, spread] = isPlayer ? PLAYER_HONK : PASSER_HONK;
+  if (ai.stuck > after && ai.honk < 0 && other.free < 4) {
+    // A cyclist rings only once until it is on its way again
+    ai.honk = ve.type.pedals ? Infinity : pause + world.random() * spread;
+    world.honk(ve);
+  }
+}
 
 /** On its way again: the patience comes back, and a cyclist may ring anew */
 function unstick({ ve, ai, dt }: Step): void {
@@ -152,17 +172,9 @@ function unstick({ ve, ai, dt }: Step): void {
 
 /** Honks when somebody stands in the way for long; returns true if the vehicle was put elsewhere */
 function honkOrGiveUp(step: Step, other: Blocking): boolean {
-  const { ve, ai, world, dt } = step;
-  if (ve.v < 0.3) {
-    ai.stuck += dt;
-    ai.honk -= dt;
-    const isSomebody =
-      other.foe === 'player' || (other.foe === world.player.ride && !!world.player.ride) || other.isPerson;
-    if (ai.stuck > 3 && ai.honk < 0 && other.free < 4 && isSomebody) {
-      ai.honk = nextHonk(ve.type, world);
-      world.honk(ve);
-    }
-  } else unstick(step);
+  const { ve, ai, world } = step;
+  if (ve.v < 0.3) honkAt(step, other);
+  else unstick(step);
   const hidden = () =>
     !isCarSeen(world.isSeen, ve.x, ve.z, ve.a, ve.type.hl) ||
     (ai.stuck > 24 && Math.hypot(ve.x - world.player.x, ve.z - world.player.z) > 40);

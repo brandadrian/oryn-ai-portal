@@ -54,6 +54,10 @@ export class Voices {
     return loading;
   }
 
+  get isSpeaking(): boolean {
+    return [...this.#speaking].some(({ gain }) => gain.gain.value > 0.02);
+  }
+
   /** Returns the length in seconds as soon as the voice starts, 0 if nothing can be heard. */
   async say(id: string, place: Point, { range, follow, destination }: VoiceOptions): Promise<number> {
     if (!this.#canSpeak()) return 0;

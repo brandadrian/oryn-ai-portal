@@ -11,6 +11,7 @@ import {
   wantedDistance,
   type FollowedVehicle,
 } from '../../../domain/controls/follow-camera';
+import type { FixedView } from '../../football/football-world';
 import { HeroSteps } from '../../../domain/people/hero-steps';
 import type { RoundObstacle } from '../../../domain/people/player-rules';
 import type { Vehicle } from '../../../domain/traffic/fleet';
@@ -23,6 +24,8 @@ import { parts } from '../parts';
 
 /** Thinner posts do not hide the player */
 const THICK_POST_M = 0.5;
+/** No leaves this near to a camera that stands still */
+const CLEAR_OF_LEAVES_M = 5;
 
 let steps: HeroSteps;
 /** See HeroSteps */
@@ -31,6 +34,10 @@ export let stride: number;
 export let swingLeg: number;
 export let heroShadow: Object3D;
 let lag: number;
+/** The camera stands still there instead of following the player. */
+let fixedView: FixedView | null;
+/** Angle of the camera that follows the player, in degrees */
+let followAngle: number;
 
 interface People {
   hero: PasserFigure;
@@ -62,7 +69,7 @@ export function startHop(): void {
 export function moveHero(dt: number, walked: number, facing: number): void {
   const scooters: { rentalScooters: Riding } = parts.scooters;
   const isOnScooter = Boolean(scooters.rentalScooters.poseRider?.(dt));
-  if (isOnScooter || game.drive) {
+  if (isOnScooter || game.drive || parts.funicular.riding) {
     steps.land();
     if (!isOnScooter) hero().group.visible = false;
   } else {
@@ -115,8 +122,26 @@ export function aimCamera(
   parts.trees.leafClear.value = clear;
 }
 
+export function showFixedView(view: FixedView | null): void {
+  fixedView = view;
+  const { C: camera } = parts.renderer;
+  const angle = view ? (Math.atan(view.halfHeight) * 360) / Math.PI : followAngle;
+  if (camera.fov === angle) return;
+  camera.fov = angle;
+  camera.updateProjectionMatrix();
+}
+
 /** `isLooking`: the player looks around in the vehicle and the view does not go back to the front. */
 export function placeCamera(dt: number, isLooking: boolean): void {
+  if (fixedView) {
+    aimCamera(fixedView, CLEAR_OF_LEAVES_M);
+    hero().group.visible = true;
+    return;
+  }
+  if (parts.funicular.riding) {
+    parts.funicular.placeRideCamera();
+    return;
+  }
   if (game.passenger && game.busInside) {
     game.insideCamera(dt);
     return;
@@ -151,6 +176,8 @@ export function setup(): void {
   steps = new HeroSteps();
   share();
   lag = 0;
+  fixedView = null;
+  followAngle = parts.renderer.C.fov;
   game.camDistance = 0;
   game.carLook = 0;
   game.camHeading = 0;

@@ -9,6 +9,7 @@ import neumarkt from '../../content/2027/neumarkt.json';
 import oldTownShops from '../../content/2027/old-town-shops.json';
 import phone from '../../content/2027/phone.json';
 import scooters from '../../content/2027/scooters.json';
+import station from '../../content/2027/station.json';
 import spisergasse from '../../content/2027/spisergasse.json';
 import underpasses from '../../content/2027/underpasses.json';
 import voices from '../../content/2027/voices.json';
@@ -31,6 +32,7 @@ export const year: CityYear = {
     sounds,
     oldTownShops,
     spisergasse,
+    station,
     underpasses,
     voices,
   } as unknown as YearContent,

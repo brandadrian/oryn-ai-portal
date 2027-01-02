@@ -10,6 +10,7 @@ import type { NeumarktContent } from '../content/schemas/neumarkt';
 import type { StreetHousesContent } from '../content/schemas/houses';
 import type { OldTownShopsContent } from '../content/schemas/old-town-shops';
 import type { PhoneContent } from '../content/schemas/phone';
+import type { StationContent } from '../content/schemas/station';
 import type { ScootersContent } from '../content/schemas/scooters';
 
 /**
@@ -40,4 +41,5 @@ export interface YearContent {
   /** Houses of this street that are described by hand */
   spisergasse?: StreetHousesContent;
   phone?: PhoneContent;
+  station?: StationContent;
 }

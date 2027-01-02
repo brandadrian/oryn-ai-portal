@@ -3,6 +3,7 @@ import { football } from './football';
 import { grabenhalle } from './grabenhalle';
 import { radio } from './radio';
 import { sounds } from './sounds';
+import { station } from './station';
 // Shape of the content files. The build checks every file against its schema, the types are derived from it
 import { multergasse } from './multergasse';
 import { mustard } from './mustard';
@@ -25,6 +26,7 @@ export const schemas = {
   radio,
   scooters,
   sounds,
+  station,
   'old-town-shops': oldTownShops,
   spisergasse: streetHouses,
   underpasses,

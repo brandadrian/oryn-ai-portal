@@ -42,7 +42,7 @@ Each year is its own module ([ADR 0020](adr/0020-one-module-per-year.md), [NFR-0
 | [Wurst-Trudi](#wurst-trudi) | Bratwurst seller, phone contact | Stands at station and Marktplatz | FR-068, FR-069 |
 | [Walti](#walti) | Regular at the sausage stand, proposed | Marktplatz | FR-102 |
 | [Köbi](#koebi) | Street musician | Bärenplatz | FR-113 |
-| [Mirko](#mirko) | Street musician, proposed | Marktplatz, Vadian | FR-123 |
+| [Mirko](#mirko) | Street musician | Marktplatz, Vadian | FR-123 |
 | [The man with the «Stutz»](#the-man-with-the-stutz) | Passer-by | City centre | FR-053 |
 | [The man with the dog](#the-man-with-the-dog) | Homeless man, planned | Station, Marktplatz | FR-084 |
 | [Sales guy](#sales-guy) | Parody, phone contact | University terrace | FR-058, FR-069, FR-074 |
@@ -298,7 +298,7 @@ Lines of the pedestrians he punches: «Aua! Spinnsch?!», «Hey! Wa söll da?!»
 
 ## <a id="mirko"></a>Mirko
 
-**Role:** **Proposed**, not in the game yet. An invented street musician who plays Balkan music.
+**Role:** An invented street musician who plays Balkan music.
 
 **Looks**
 - About 40, 1.80 m, short dark hair, trimmed beard.

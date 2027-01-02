@@ -964,7 +964,7 @@ Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow
 
 ### <a id="proposed-fr-123"></a>FR-123 Balkan musician at the Vadian monument
 
-Status: **Proposed**, waits for Adrian. Nothing is built.
+Status: **Confirmed** by Adrian on 2 January 2027. Built in [plan-013](plan/plan-013-street-musician.md), Adrian has not seen or heard it yet.
 
 Why: Adrian asked on 2 January 2027 for a Balkan musician in front of the Vadian monument. Figure: [Mirko](characters.md#mirko). Builds on [FR-113](#proposed-fr-113). Only 2027.
 

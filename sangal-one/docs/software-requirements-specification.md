@@ -939,6 +939,21 @@ Status: **Confirmed** by Adrian on 2 January 2027. Not built yet. Adrian asked o
 
 Sample first: together with the sample of [FR-104](#proposed-fr-104), the meadow at the jetty of Drei Weieren.
 
+### <a id="proposed-fr-124"></a>FR-124 Cyclists passing by
+
+Status: **Proposed** on 2 January 2027.
+
+Why: Adrian wishes that a cyclist comes by now and then. Only 2027. This is other traffic: the bicycle the player rides is not part of it, and Beat Breu ([FR-069](#fr-069)) stays as before.
+
+| # | Requirement | Checked by |
+|---:|---|---|
+| 1 | Cyclists ride on streets and cycle lanes, on the right, in the direction of traffic. They do not ride through people, vehicles or houses. | Browser test, picture |
+| 2 | Now and then one comes by: on average about one a minute is seen in a busy street. | Play |
+| 3 | Riders and bicycles differ: several people, clothes, helmets and bicycle types. Legs and wheels move with the speed. | Picture side by side, play |
+| 4 | Somebody standing in the way is passed or waited for. The cyclist rings the bell once. | Browser test |
+| 5 | Cars and buses treat a cyclist like other traffic and do not drive through them. | Browser test |
+| 6 | At most 4 at a time on a PC and 2 on a phone. Frame rate and memory meet [NFR-001](#nfr-001), [NFR-002](#nfr-002) and [NFR-011](#nfr-011). | `tools/test.sh speed` and `memory` before and after |
+
 ## Assumptions and open issues
 
 | # | Topic | Affects | Owner | Status |

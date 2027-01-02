@@ -32,4 +32,7 @@ export function addOldTownMeshes(
       onFlat(material, position);
     }
   }
+  // Everything is in the scene now, the lists would only take memory
+  batch.boxes.clear();
+  batch.faces.clear();
 }

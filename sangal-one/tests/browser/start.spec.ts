@@ -4,10 +4,11 @@ import { test } from './game-page';
 
 const WALKED_M = 3;
 const WALK_TIMEOUT_MS = 20_000;
-/** Level of the ground under the feet, in metres of the game */
+/** Height of the ground under the feet in metres of the game, and the key that leads away from there */
 const SPECIAL_PLACES = [
-  { name: 'Stadion', ground: 'pitch', level: -11.65 },
-  { name: 'Drei Weieren', ground: 'jetty', level: 101.47 },
+  { name: 'Stadion', ground: 'pitch', lowest: -11.7, highest: -11.6, key: 'KeyW' },
+  // The surface of the water is at 101.05 and the way ahead leads into it
+  { name: 'Drei Weieren', ground: 'shore', lowest: 101.2, highest: 103, key: 'KeyS' },
 ];
 
 test('start screen leads into the running game', async ({ game }) => {
@@ -39,23 +40,29 @@ test('the start screen says who the figures are and what the places offer', asyn
   await expect(page.locator('#go')).toBeInViewport();
 });
 
-for (const { name, ground, level } of SPECIAL_PLACES)
+for (const { name, ground, lowest, highest, key } of SPECIAL_PLACES)
   test(`${name}: the player starts on the ${ground} and walks away from it freely`, async ({ game }) => {
     const { page } = game;
     const index = content.places.findIndex((place) => place.name === name);
     await page.locator(`#start [data-place="${index}"]`).click();
     await game.begin();
-    const heightOfFeet = (): Promise<number> => page.evaluate(() => window.hero.group.position.y);
-    await expect.poll(heightOfFeet).toBeCloseTo(level, 1);
-    expect(await page.evaluate(() => window.blocked(window.x, window.z))).toBe(false);
+    const isOnGround = (): Promise<boolean> =>
+      page.evaluate(
+        ([low, high]) => {
+          const { y } = window.hero.group.position;
+          return y > low && y < high && !window.blocked(window.x, window.z);
+        },
+        [lowest, highest] as const,
+      );
+    await expect.poll(isOnGround).toBe(true);
 
     const start = await game.position();
-    await page.keyboard.down('KeyW');
+    await page.keyboard.down(key);
     await page.waitForFunction(
       ([x, z, far]) => Math.hypot(window.x - x, window.z - z) > far,
       [start.x, start.z, WALKED_M] as const,
       { timeout: WALK_TIMEOUT_MS },
     );
-    await page.keyboard.up('KeyW');
-    expect(await heightOfFeet(), `still on the ${ground}`).toBeCloseTo(level, 1);
+    await page.keyboard.up(key);
+    expect(await isOnGround(), `still on the ${ground}`).toBe(true);
   });

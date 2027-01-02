@@ -17,7 +17,7 @@
       "text": "Die HSG auf dem Rosenberg, mit Studis, Sales Guy und Jakob."
     },
     { "name": "Olma", "turn": -30, "text": "Die grossen Messehallen. Scooter stehen bereit." },
-    { "name": "Drei Weieren", "turn": -20, "text": "Drei Weiher mit Badehäusern, hoch über der Stadt." },
+    { "name": "Drei Weieren", "turn": 0, "text": "Drei Weiher mit Badehäusern, hoch über der Stadt." },
     {
       "name": "Stadion",
       "turn": 0,

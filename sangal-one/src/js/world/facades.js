@@ -72,15 +72,17 @@ if(!bins.has(k))bins.set(k,[]);kitO.position.set(X,Y,Z);kitO.rotation.set(0,rot,
 const facadeMeshes=[]
 function buildFacades(){for(let [k,list] of bins){let [kind,cell]=k.split('|'),[geo,m]=KIT[kind],o=new T.InstancedMesh(geo,m,list.length/2),c=new T.Color
 for(let i=0;i<list.length;i+=2){o.setMatrixAt(i/2,list[i]);o.setColorAt(i/2,c.set(list[i+1]))}
-o.computeBoundingSphere();o.castShadow=kind=='part';o.receiveShadow=kind!='pane'&&kind!='curtain';S.add(o)
+o.computeBoundingSphere();o.matrixAutoUpdate=false;o.castShadow=kind=='part';o.receiveShadow=kind!='pane'&&kind!='curtain';S.add(o)
 let [cx,cz]=cell.split(',').map(n=>(+n+.5)*CELLSIZE),outside=outerCell(...cell.split(',').map(Number))
 facadeMeshes.push({o,cx,cz,outside,kind})}bins.clear()}
 // Feine Teile nur in der Nähe zeigen, weiter weg die einfachen
-const NEAR=75
-function facadeDetail(){for(let {o,cx,cz,outside,kind} of facadeMeshes){let d=hypot(Math.max(0,Math.abs(cx-C.position.x)-CELLSIZE/2),Math.max(0,Math.abs(cz-C.position.z)-CELLSIZE/2)),near=d<NEAR
+const NEAR=75,detailScale={value:1},PHONE=document.documentElement.classList.contains('touch')
+function facadeDetail(){for(let {o,cx,cz,outside,kind} of facadeMeshes){let d=hypot(Math.max(0,Math.abs(cx-C.position.x)-CELLSIZE/2),Math.max(0,Math.abs(cz-C.position.z)-CELLSIZE/2)),near=d<NEAR*(PHONE?.55:1)*detailScale.value
 if(kind=='frame'||kind=='sash'||kind=='shutter')o.visible=near
-else if(kind=='frameFar'||kind=='shutterFar')o.visible=!near||outside
-else if(kind=='hood'||kind=='trim')o.visible=d<NEAR*1.6}}
+else if(kind=='frameFar'||kind=='shutterFar')o.visible=(!near||outside)&&(!PHONE||d<170*detailScale.value)
+else if(kind=='hood'||kind=='trim')o.visible=d<NEAR*(PHONE?.8:1.6)*detailScale.value
+// Auf dem Handy auch Kästen, Vorhänge und Bögen nur bis mittlere Entfernung
+else if(PHONE&&kind!='pane')o.visible=d<(kind=='part'?190:110)*detailScale.value}}
 function signMat(text,bg,fg='#fff4dc'){let k=text+bg;return signMat[k]||=placed(tex(512,64,(g,f)=>{f(0,0,512,64,bg);g.fillStyle=fg;g.font='bold 42px Georgia';g.textAlign='center';g.fillText(text,256,46,490)}))}
 // Zufall je Haus, damit es bei jedem Laden gleich aussieht
 function dice(n){let s=(Math.abs(Math.round(+n))%2147483646)+1;for(let i=0;i<4;i++)s=s*16807%2147483647;return ()=>(s=s*16807%2147483647)/2147483647}

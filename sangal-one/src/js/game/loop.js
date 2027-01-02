@@ -1,6 +1,6 @@
 // SANGAL ONE · Hauptschleife
 let exploring=true;let cityTime=0,last=performance.now(),lastUI=-999
-function frame(now){trigger.hidden=!big.hidden||sources.open;if(archive.open||info.open){last=now;requestAnimationFrame(frame);return}let dt=Math.min(.08,(now-last)/1000);last=now;if(!big.hidden||sources.open)dt=0
+function frame(now){trigger.hidden=!big.hidden||sources.open;if(archive.open||info.open){last=now;requestAnimationFrame(frame);return}let gap=now-last,dt=Math.min(.08,gap/1000);last=now;if(!big.hidden||sources.open)dt=0;else qualityStep(gap)
 let move=key('KeyW','ArrowUp')-key('KeyS','ArrowDown'),turn=key('KeyD','ArrowRight')-key('KeyA','ArrowLeft')||touchMove[0],walkTurn=0
 if(drive)driveVehicle(dt,move,turn);else{let pace=key('ShiftLeft','ShiftRight')?7:3.6,push=Math.min(1,hypot(...touchMove))
 // Joystick: in die gedrückte Richtung gehen, die Kamera dreht langsam nach
@@ -20,5 +20,5 @@ if(!exploring&&idx<targets.length&&hypot(x-targets[idx][0],z-targets[idx][1])<9)
 count.textContent='ALTSTADTTOUR   '+idx+' / '+targets.length;msg.textContent=idx<targets.length?targets[idx][2]+' · '+Math.round(hypot(x-targets[idx][0],z-targets[idx][1]))+' m':'Tour geschafft'
 if(exploring){count.textContent='';msg.textContent=label;loc.textContent=drive?Math.round(Math.abs(v)*3.6)+' km/h':'St. Gallen　•　CH'}
 help.innerHTML=big.hidden?busHelp()||(drive?'<strong>E</strong>　aussteigen':nearVehicle()?'<strong>E</strong>　einsteigen':''):'';drawMap(map,false);if(!big.hidden)drawMap(big,true)}
-if(big.hidden&&!sources.open){cityTime+=dt*1000;walk(cityTime);batchCrowd();placeBubbles();R.render(S,C)}requestAnimationFrame(frame)}
+if(big.hidden&&!sources.open){cityTime+=dt*1000;walk(cityTime);batchCrowd();placeBubbles();shadowTurn(now);R.render(S,C)}requestAnimationFrame(frame)}
 requestAnimationFrame(frame)

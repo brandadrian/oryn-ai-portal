@@ -72,9 +72,9 @@ if(h.s=='farm'){st.axis=3.4;st.w=.9;st.h=1.05}
 return Object.assign(st,QUARTER_HOUSES[h.id])}
 // Bauteile (put, quad, tri, box), die fn zeichnet, in einer eigenen Gruppe sammeln statt in der Altstadt
 function collect(name,fn){
-let keep=[bins,groups,batches],group=new T.Group;bins=new Map;groups=new Map;batches=new Map;kitCell=name
+let keep=[bins,groups,batches],group=new T.Group;group.matrixAutoUpdate=false;bins=new Map;groups=new Map;batches=new Map;kitCell=name
 try{fn(group)
-for(let [k,list] of bins){let kind=k.split('|')[0],[geo,m]=KIT[kind],o=new T.InstancedMesh(geo,m,list.length/2),c=new T.Color;for(let n=0;n<list.length;n+=2){o.setMatrixAt(n/2,list[n]);o.setColorAt(n/2,c.set(list[n+1]))}o.computeBoundingSphere();o.receiveShadow=true;o.castShadow=kind=='part';group.add(o)}
+for(let [k,list] of bins){let kind=k.split('|')[0],[geo,m]=KIT[kind],o=new T.InstancedMesh(geo,m,list.length/2),c=new T.Color;for(let n=0;n<list.length;n+=2){o.setMatrixAt(n/2,list[n]);o.setColorAt(n/2,c.set(list[n+1]))}o.computeBoundingSphere();o.matrixAutoUpdate=false;o.receiveShadow=true;o.castShadow=kind=='part';group.add(o)}
 for(let [geo,list] of batches){let o=new T.InstancedMesh(geo,boxMat,list.length),c=new T.Color;list.forEach(([m,color],n)=>{m.elements[13]+=ground(m.elements[12],m.elements[14]);o.setMatrixAt(n,m);o.setColorAt(n,c.set(color))});o.computeBoundingSphere();o.castShadow=o.receiveShadow=true;group.add(o)}
 for(let [m,[v,u]] of groups){let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.computeVertexNormals();mesh(g,m,0,0,0,group)}
 }finally{[bins,groups,batches]=keep;kitCell=''}
@@ -113,7 +113,7 @@ t.leaves={far,near,stem};near.visible=stem.visible=false}
 
 // Allgemeine Kachel-Haken: phase 0 vor dem Boden (Gelände anpassen), phase 1 nach den Wahrzeichen (z.B. Wasserflächen in water.js)
 const tileHooks=[]
-function buildTile(t){t.group=new T.Group;S.add(t.group);for(let f of tileHooks)f(t,0);t.floor=groundMesh(t);houseMeshes(t);plantTile(t);for(let f of landmarksOf.get(t.key)||[])t.group.add(collect(t.key+'/hand',g=>f(t,g)));for(let f of tileHooks)f(t,1)}
+function buildTile(t){t.group=new T.Group;t.group.matrixAutoUpdate=false;S.add(t.group);for(let f of tileHooks)f(t,0);t.floor=groundMesh(t);houseMeshes(t);plantTile(t);for(let f of landmarksOf.get(t.key)||[])t.group.add(collect(t.key+'/hand',g=>f(t,g)));for(let f of tileHooks)f(t,1)}
 // Wahrzeichen einer Kachel von Hand: landmark('i,j',(t,group)=>{...}) zeichnet mit put, box, quad, tri oder mesh(...,group)
 const landmarksOf=new Map
 function landmark(key,fn){if(!landmarksOf.has(key))landmarksOf.set(key,[]);landmarksOf.get(key).push(fn)}

@@ -189,7 +189,7 @@ Why: buses, people and other details should look better and be easy to add. Toda
 
 #### Additions: light first, then people
 
-Status: points 9 to 13 are **Proposed** on 2 January 2027. The new order (light and people before the buses) is agreed by Adrian.
+Status: points 9 to 13, the new order and the Marktplatz as the sample square are **Confirmed** by Adrian on 2 January 2027.
 
 | # | Requirement | Checked by |
 |---:|---|---|

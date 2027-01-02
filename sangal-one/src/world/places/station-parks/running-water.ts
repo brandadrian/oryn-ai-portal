@@ -13,12 +13,16 @@ import {
   type IUniform,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import type { FountainContent } from '../../../content/schemas/station-parks';
+import { radians } from '../../../domain/city/stand-places';
 import { createWaterMaterial } from '../../city/water/water-materials';
 
 const JET_RADIUS_M = 0.022;
 const FOAM_RADIUS_M = 0.2;
 /** Width of the shallow water around a sculpture */
 const POOL_M = 0.9;
+/** Below 1 a sculpture widens mostly near its foot */
+const FLARE = 0.75;
 const SURFACE_COLOR = 0x3f6a6c;
 /** Streaks that run down the jet */
 const STREAKS = `float s=sin((vUv.x*9.-waterTime*11.)+sin(vUv.y*12.6)*1.5)*sin(vUv.x*23.-waterTime*17.+vUv.y*6.3);
@@ -118,22 +122,21 @@ export function createBasinWater(
   return group;
 }
 
-/** Half the width and depth of a sculpture */
-type Girth = readonly [width: number, depth: number];
-
-/** Water that runs down a sculpture and stands in a shallow ring around it. Stands with its foot at the origin. */
-export function createRunningFilm(
-  height: number,
-  [foot, top]: readonly [Girth, Girth],
-  streams: number,
-): Group {
+/** Water that runs down the folds of a sculpture and stands in a shallow ring around it. Its foot is the origin. */
+export function createRunningFilm(sculpture: FountainContent<'sculpture'>): Group {
+  const { height, foot, top, streams, lean, twist } = sculpture;
   const group = new Group();
-  addSurface(group, new RingGeometry(foot[0] * 0.6, foot[0] + POOL_M, 32));
+  const ring = new RingGeometry(foot[0] * 0.6, foot[0] + POOL_M, 32);
+  addSurface(group, ring.translate(lean, 0, 0));
   const jets = Array.from({ length: streams }, (_, stream) => {
-    const angle = ((stream + 0.3) / streams) * 2 * Math.PI;
-    const points = [1, 0.66, 0.33, 0].map((up) => {
-      const girth = (side: 0 | 1) => top[side] + (foot[side] - top[side]) * (1 - up) ** 1.3;
-      return new Vector3(Math.cos(angle) * girth(0), up * height, Math.sin(angle) * girth(1));
+    const points = [1, 0.8, 0.6, 0.4, 0.2, 0].map((up) => {
+      const angle = ((stream + 0.25) / streams) * 2 * Math.PI + radians(twist) * up;
+      const girth = (side: 0 | 1) => foot[side] - (foot[side] - top[side]) * up ** FLARE;
+      return new Vector3(
+        Math.cos(angle) * girth(0) + lean * (1 - up),
+        up * height,
+        Math.sin(angle) * girth(1),
+      );
     });
     return new TubeGeometry(new CatmullRomCurve3(points), 16, JET_RADIUS_M * 1.3, 5);
   });

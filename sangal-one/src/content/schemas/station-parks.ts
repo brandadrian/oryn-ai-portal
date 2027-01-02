@@ -55,6 +55,9 @@ const fountain = z.discriminatedUnion('kind', [
     foot: pair,
     top: pair,
     streams: z.int().min(1),
+    /** How far the foot is beside the top, in metres, and how far the folds turn on the way up */
+    lean: z.number(),
+    twist: turn,
   }),
 ]);
 

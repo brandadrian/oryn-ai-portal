@@ -96,8 +96,8 @@ function drawRound(site: ParkSite, fountain: FountainContent<'round'>): void {
 
 /** The station draws the sculpture and keeps the player out of it */
 function addFilm(site: ParkSite, fountain: FountainContent<'sculpture'>): void {
-  const { at, turn, height, foot, top, streams } = fountain;
-  const film = createRunningFilm(height, [foot, top], streams);
+  const { at, turn } = fountain;
+  const film = createRunningFilm(fountain);
   film.position.set(at[0], site.tools.groundAt(...at) + 0.05, at[1]);
   film.rotation.y = radians(turn);
   site.group.add(film);

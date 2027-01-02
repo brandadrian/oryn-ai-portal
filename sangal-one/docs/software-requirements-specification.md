@@ -394,7 +394,7 @@ Why: Adrian described the figures on 2 January 2027, see [characters.md](charact
 
 ### <a id="proposed-fr-064"></a>FR-064 OLMA (detail)
 
-Status: **Proposed**, waits for Adrian's confirmation. Not built. It applies while the event «OLMA» is chosen ([FR-060](#fr-060)) and refines [FR-064](#fr-064), [FR-045](#fr-045) and the sounds of [FR-067](#fr-067). Facts, sources and measured space: [olma.md](assets/sources/olma.md). 2027 only ([NFR-013](#nfr-013)).
+Status: **Confirmed** by Adrian on 2 January 2027. Not built. It applies while the event «OLMA» is chosen ([FR-060](#fr-060)) and refines [FR-064](#fr-064), [FR-045](#fr-045) and the sounds of [FR-067](#fr-067). Facts, sources and measured space: [olma.md](assets/sources/olma.md). 2027 only ([NFR-013](#nfr-013)).
 
 Why: Adrian wants the Olma fully specified before it is built. Decided by Adrian on 2 January 2027: Halle 4, 5 and the Kantonalbank Halle can be entered, with food to try in the latter, and it looks like autumn.
 
@@ -423,7 +423,7 @@ Not part of this: buying tickets, exhibitors, the opening ceremony, a guest cant
 
 ### <a id="proposed-fr-077"></a>FR-077 Mission «Söilirenne» (detail)
 
-Status: **Proposed**, waits for Adrian's confirmation. Not built. The race itself runs also without the mission. Facts: [olma.md](assets/sources/olma.md#pig-race).
+Status: **Confirmed** by Adrian on 2 January 2027. Not built. The race itself runs also without the mission. Facts: [olma.md](assets/sources/olma.md#pig-race).
 
 | # | Requirement | Checked by |
 |---:|---|---|
@@ -450,7 +450,7 @@ Why: Adrian named the four seasons as a possible wish on 2 January 2027.
 
 ### <a id="proposed-fr-107"></a>FR-107 Mission «Uf a d Olma» (detail)
 
-Status: **Proposed**, waits for Adrian's confirmation of the steps. Not built. Decided by Adrian on 2 January 2027: a mission leads to the OLMA, in addition to the choice in the menus ([FR-060](#fr-060)). It needs the OLMA ([FR-064](#proposed-fr-064)), the phone ([FR-069](#fr-069)) and the missions ([FR-071](#fr-071)).
+Status: **Confirmed** by Adrian on 2 January 2027. Not built. Decided by Adrian on 2 January 2027: a mission leads to the OLMA, in addition to the choice in the menus ([FR-060](#fr-060)). It needs the OLMA ([FR-064](#proposed-fr-064)), the phone ([FR-069](#fr-069)) and the missions ([FR-071](#fr-071)).
 
 | # | Requirement | Checked by |
 |---:|---|---|

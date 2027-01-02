@@ -25,7 +25,7 @@ flowchart LR
 
 1. New ideas are first added to the requirements. Ideas without a date are collected in [docs/ideas](../ideas/README.md), not here.
 2. Every larger step gets its own plan file. It links to the requirements and does not repeat them.
-3. Adrian approves the plan.
+3. Adrian approves the plan. Decisions about technology or structure are recorded as an [ADR](../architecture/decisions/README.md).
 4. A stage only implements the requirements it names. Packages with separate files run in parallel.
 5. Every requirement is tested in the running game, and the result is written into the plan.
 6. When all stages are done, the plan is set to **Done**. Requirements and architecture stay up to date.

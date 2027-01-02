@@ -44,7 +44,7 @@ sangal-one/
 ├── docker-compose.yml
 ├── docs/
 │   ├── requirements/    Software Requirements Specification
-│   ├── architecture/    this document, districts
+│   ├── architecture/    this document, decisions (ADR), districts
 │   ├── plan/            implementation plans
 │   ├── ideas/           ideas without a plan
 │   └── assets/
@@ -74,6 +74,10 @@ sangal-one/
 Order of work: [plan-003](../plan/plan-003-city-details.md).
 
 **Quality levels:** `core/quality/` defines all values of the three levels, for example viewing distances, shadows, resolution and number of pedestrians. All other files read them from there and do not ask themselves whether the device is a phone. The switch belongs to `ui/`. A new level takes effect after a short reload at the same place, because textures and shadows are created at the start.
+
+## Decisions
+
+Reasons and alternatives are recorded as [architecture decisions](decisions/README.md), for example why the game uses [Three.js](decisions/0001-three-js-as-the-3d-library.md) and [TypeScript](decisions/0002-strict-typescript-es-modules-and-vite.md).
 
 ## Code rules
 

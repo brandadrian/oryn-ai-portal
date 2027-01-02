@@ -53,8 +53,7 @@ else kubus(w,B,M,A,{fh:3.9,brust:1.3,tief:.6})}
 for(let w of placeWalls(t,'77480279'))kubus(w,B,M,an(w),{fh:3.6})
 for(let w of placeWalls(t,'452838094')){let A=an(w);haut(w,B,M.beton,BT,w.y0,w.y1+.5,.12,5);if(w.l>12)band(w,A,w.y1-1.1,1.1,w.l-2)}
 for(let w of placeWalls(t,'77480247'))kubus(w,B,M,an(w),{fh:4.2,brust:1.1,tief:.8})
-// Steinplastik auf der Terrasse
-put('part',-168,ground(-168,-775)+1.6,-775,.5,1.4,3.2,1.1,0xa39f95);put('part',-168.4,ground(-168,-775)+3.4,-775,.9,2.6,1,1,0xaeaaa0)})
+})
 ort(-116,-793,(t,M,B)=>{for(let w of placeWalls(t,'253800885'))kubus(w,B,M,an(w),{fh:3.6})})
 // Bibliothek (1989): dunkle Quarzitplatten, Fensterbänder, zwei Glaspyramiden auf dem Dach
 QUARTER_HOUSES['43334440']={wall:0x77695c,roof:0x6c6a66}

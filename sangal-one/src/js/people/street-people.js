@@ -119,7 +119,7 @@ const HELLO=['Hoiii mitenaaand!','h oo0 iiii7 _ m i4 t e6 n aaa9 aa12 n8 d'],CHE
 const CHAT=[['Hüt fliegt si no!','h yy3 t _ f l i e7 k t s i4 n oo9','zeigen'],['Lueg, d Rega! … Ah nei, e Taube.','l uu5 x g _ d r eee9 g aa5 __ aa2 n E e4 i _ e2 t aa5 u b e0','zeigen'],['Isch da nöd herrlich?','i2 S _ d a4 n OO5 d _ h E e7 r l i9 c','hüpfen'],['I ha scho drü Föteli gmacht!','i2 h aa4 S o4 _ d r yy7 _ f OO9 t e7 l i5 g m aa4 c t','foto'],['Rot und wiss, da isch mis!','r oo4 t _ u2 n t _ w iii7 s _ d aa5 _ i4 S m iii9 s','hüpfen'],['Losed emol … nei, no nüt.','l oo5 s e d _ e2 m oo7 l __ n E e4 i _ n oo2 n yy0 t','lauschen']]
 const WATCH=[CHEER,['Lueg, d Rega!','l uu7 x g _ d r eeee12 g aa9'],['Juhuiii!','i3 uu5 h uu7 iiii14'],['So schön rot am Himmel!','s oo5 _ S OO7 n _ r oo10 t _ a4 m _ h ii7 m e l4'],['Schöni Landig, gäll!','S OO5 n i7 _ l aa9 n d i7 g _ g EE12 l']]
 const any=l=>l[Math.floor(Math.random()*l.length)]
-function pipoSays(f,[text,line],ms=2900){talk(f,text,ms);voice('pipo',line,f.x,f.z);f.spoke=f.clock;f.nextLine=f.clock+13+Math.random()*12}
+function pipoSays(f,[text,line],ms=2900){talk(f,text,ms);if(!sayLine(text,f.x,f.z,40))voice('pipo',line,f.x,f.z);f.spoke=f.clock;f.nextLine=f.clock+13+Math.random()*12}
 function setMode(f,m,left){f.mode=m;f.left=left;f.t=0;f.flash=.9}
 function pipoStep(f,dt){
 let D=hypot(f.x-x,f.z-z),show=D<95;f.group.visible=f.stool.visible=show;if(!show){f.away=true;return}
@@ -196,7 +196,7 @@ if(!best)return false
 Object.assign(ghost,{X:man.x,Z:man.z,U:man.x,V:man.z,L:1,offset:0,speed:0,lag:0,ox:0,oz:0,still:0,scare:0,hop:0,vy:0,face:0,waits:false,turn:false,home:null});ghost.group.position.set(man.x,ground(man.x,man.z),man.z);ghost.group.visible=true;if(!people.includes(ghost))people.push(ghost)
 return true}
 function vanish(next){let k=people.indexOf(ghost);if(k>=0)people.splice(k,1);man.group.visible=coin.visible=false;ask.hidden=true;man.state='weg';man.wait=next??240+Math.random()*180}
-function manSays(text,line,ms){talk(man,text,ms);voice('mann',line,man.x,man.z)}
+function manSays(text,line,ms){talk(man,text,ms);if(!sayLine(text,man.x,man.z,30,()=>[man.x,man.z]))voice('mann',line,man.x,man.z)}
 function answer(yes){if(man.state!='fragt')return;ask.hidden=true;man.t=0
 if(yes){man.state='dankt';coinSound();manSays('Merci vilmol, schöne Tag no!','m e4 r s iii7 _ f i3 l m oo5 l _ S OO4 n e2 _ t aaa5 k n oo1',3200)}
 else{man.state='grüsst';manSays('Kei Problem, schöne Tag!','k E e3 i _ p r o3 b l ee5 m _ S OO4 n e2 _ t aaa3 k',3000)}}

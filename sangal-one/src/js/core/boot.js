@@ -79,7 +79,7 @@ const SCRIPTS=[
  "js/core/loop.js"
 ]
 // Content without logic: shops, signs, lines and positions. Each file in data/content/ becomes content.<name>
-const CONTENT_FILES=['mustard']
+const CONTENT_FILES=['mustard','voices']
 const content={}
 let data,measured
 const load=(u,as)=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status+' '+u);return r[as]()})

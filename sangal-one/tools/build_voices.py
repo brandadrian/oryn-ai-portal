@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Sprechstimmen von SANGAL ONE erzeugen: Text -> Piper -> Tonhöhe, Tempo, Lautheit -> kleine Mono-Dateien (mp3, läuft in jedem Browser).
+
+  tools/build_voices.py                 alle Sätze neu erzeugen
+  tools/build_voices.py jakob_1 m_2     nur diese Kennungen
+  tools/build_voices.py --check         Dateien mit whisper (base, CPU) wieder in Text verwandeln, Dauer und Lautheit zeigen
+
+Startet sich selbst in einem Container (höchstens 2 GB). Modelle und Zwischenablage: ~/.cache/sangal-voices
+Ziel: Umgebungsvariable VOICES_OUT, sonst src/assets/voices.
+
+Lizenzen: Stimmen thorsten, thorsten_emotional und kerstin trainiert mit CC0-Aufnahmen (Thorsten-Voice, dataset-voice-kerstin),
+ljspeech mit gemeinfreien Aufnahmen (LJ Speech Dataset); Modelle aus rhasspy/piper-voices (MIT). Programm piper-tts: GPL-3.0-or-later, läuft nur hier, nichts davon kommt ins Spiel.
+"""
+import json, os, subprocess, sys, wave
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+OUT = Path(os.environ.get('VOICES_OUT', HERE.parent / 'src/assets/voices')).resolve()
+CACHE = Path(os.environ.get('VOICES_CACHE', Path.home() / '.cache/sangal-voices'))
+IMAGE = 'sangal-voices'
+MODELS = {'thorsten': 'thorsten/medium', 'emotion': 'thorsten_emotional/medium', 'kerstin': 'kerstin/low', 'lj': 'en_US/ljspeech/medium'}
+MOOD = dict(amused=0, angry=1, disgusted=2, drunk=3, neutral=4, sleepy=5, surprised=6, whisper=7)
+
+# Figur, Kennung, angezeigter Text, gesprochener Text, Stimme[:Stimmung], Tonhöhe, Tempo
+# Der gesprochene Text ist so geschrieben, dass die deutsche Stimme schweizerisch klingt; [[...]] sind Lautzeichen
+TABLE = [
+ ('sales', 'sales_1', 'Ich bin mega busy, lass mal connecten!', 'Ich bin meega bisi! Lass mal konnekten!', 'emotion:amused', 1.06, 1.0),
+ ('sales', 'sales_2', 'Das sind easy multiple Hundert!', '[[das zɪnt ˈiːzi maltˈɪpəl hˈʊndərt!]]', 'emotion:amused', 1.06, 0.9),
+ ('sales', 'sales_3', 'Sorry, i han grad en Call i de Pipeline.', '[[sˈɔri! iː han ɡrat ən kˈɔːl, ɪ də pˈaɪplaɪn.]]', 'emotion:amused', 1.06, 0.9),
+ ('sales', 'sales_4', 'Mini Inbox isch voll, aber i bi im Flow!', '[[mˈiːni ˈɪnbɔks ɪʃ fˈɔl, ˈaːbər iː biː ɪm flˈoʊ!]]', 'emotion:amused', 1.06, 0.95),
+ ('sales', 'sales_5', 'Das isch e Win-win, hundert Prozent!', '[[das ɪʃ ə vˈɪn vˈɪn! hˈʊndərt protsˈɛnt!]]', 'emotion:surprised', 1.04, 0.92),
+ ('sales', 'sales_6', 'Mir closed da no hüt, versproche!', '[[miːr klˈoʊzət daː no hˈyːt! fərʃprˈɔxə!]]', 'emotion:neutral', 1.06, 0.9),
+ ('sales', 'sales_7', 'Schick mer en Invite, i sync mi spöter.', '[[ʃˈɪk mər ən ˈɪnvaɪt! iː zˈɪŋk mi ʃpˈøːtər.]]', 'emotion:neutral', 1.06, 0.92),
+ ('sales', 'sales_8', 'I bruuch en Kafi. Triple Shot. As soon as possible!', '[[iː brˈuːx ən kˈafi! trˈɪpəl ʃˈɔt! ɛs sˈuːn, ɛs pˈɔsɪbəl!]]', 'emotion:amused', 1.06, 0.92),
+ ('student', 'stud_1', 'Hesch s Deck scho ready?', '[[hɛʃ s dˈɛk ʃoː rˈɛdi?]]', 'emotion:neutral', 1.15, 0.85),
+ ('student', 'stud_2', 'I pitch das morn, no stress!', '[[iː pˈɪtʃ das mˈɔːɾn! noː stɾˈɛs!]]', 'emotion:amused', 1.15, 0.88),
+ ('studentin', 'stud_3', 'Chasch mer d Slides quick forwarde?', '[[xˈaʃ mɛɾ diː slˈaɪts kvˈɪk fˈɔɾvɑːdə?]]', 'kerstin', 1.04, 0.85),
+ ('studentin', 'stud_4', 'Mir müend das unbedingt skaliere!', '[[miːɾ mˈyːənt das ʊnbədˈɪŋt skalˈiːrə.]]', 'kerstin', 1.04, 0.88),
+ ('student2', 'stud_5', 'Nach de Vorlesig no en After-Work?', '[[naːx də fˈoːrleːzɪɡ, no ən ˈaːftər vˈœːrk?]]', 'thorsten', 1.1, 0.9),
+ ('student2', 'stud_6', 'Min Kalender isch komplett blocked.', '[[miːn kalˈɛndər ɪʃ kɔmplˈɛt blˈɔkt!]]', 'thorsten', 1.1, 0.92),
+ ('martullo', 'm_1', 'You dreamer, du!', '[[ju dɹˈiːmə! dˈuː!]]', 'lj', 1.0, 0.76),
+ ('martullo', 'm_2', 'What do you do when the beamer breaks down?', '[[vˈɑt du ju dˈuː, vɛn də bˈiːmə bɹˈeɪks dˈaʊn?]]', 'lj', 1.0, 0.88),
+ ('martullo', 'm_3', 'Can you tell me the seven thinking steps?', '[[kˈɛn ju tˈɛl mi, də sˈɛvən sˈɪŋkɪŋ stˈɛps?]]', 'lj', 1.0, 0.9),
+ ('martullo', 'm_4', 'The beamer breaks down!', '[[də bˈiːmə bɹˈeɪks dˈaʊn!]]', 'lj', 1.0, 0.82),
+ ('martullo', 'm_5', 'You dream, du!', '[[ju dɹˈiːm! dˈuː!]]', 'lj', 1.0, 0.76),
+ ('martullo', 'm_6', 'Welcome to the management seminar!', '[[vˈɛlkʌm tə də mˈænɪdʒmənt sˈɛmɪnɑːɹ!]]', 'lj', 1.0, .9),
+ ('jakob', 'jakob_1', 'Ich chönt täglich Millione verdiene i dem Büsney!', '[[ɪç xˈønt tˈɛːklɪç mɪliˈoːnə fɛɾdˈiːnə, ɪ dɛm bˈyːsneɪ!]]', 'thorsten', .9, .85),
+ ('jakob', 'jakob_2', 'Mini Uhr isch grösser als dini Wohnig!', '[[mˈiːni ˈuːɾ ɪʃ ɡrˈøːsɜ, als dˈiːni vˈoːnɪɡ!]]', 'thorsten', 0.88, 0.85),
+ ('jakob', 'jakob_3', 'I ha drü Jacht. Eini nume für d Badtüecher!', '[[iː han drˈyː jˈaxtə! ˈaɪni nˈʊmə fyːɾ t bˈaːttyːəxɜ!]]', 'thorsten', 0.88, 0.85),
+ ('jakob', 'jakob_4', 'De Koffer? Randvoll mit Erfolg!', 'De Koffer? Randvoll, mit Erfolg!', 'thorsten', 0.88, 0.9),
+ ('pipo', 'pipo_hoi', 'Hoiii mitenaaand!', '[[hˈɔɪiːiː mɪtənˈaːaːant!]]', 'emotion:amused', 1.2, .72),
+ ('pipo', 'pipo_lueg', 'Lueg, d Rega!', '[[lˈuːəɡ! d rˈeːɡa!]]', 'emotion:surprised', 1.2, 0.82),
+ ('pipo', 'pipo_rega', 'D Rega! D Rega!', '[[d rˈeːɡa! d rˈeːɡa!]]', 'emotion:amused', 1.2, 0.8),
+ ('pipo', 'pipo_flug', 'Hüt fliegt si no!', '[[hˈyːt flˈiːkt siː nˈoː!]]', 'emotion:amused', 1.2, 0.78),
+ ('stutz', 'stutz_frag', 'Heschmer no en Stutz?', '[[hˈɛʃ mər no ən ʃtˈʊts?]]', 'emotion:neutral', .93, 0.85),
+ ('stutz', 'stutz_merci', 'Merci vilmol, schöne Tag no!', '[[mˈɛrsi fˈɪlmɔl! ʃˈøːnə tˈaːk no!]]', 'emotion:amused', .93, 0.88),
+ ('stutz', 'stutz_kei', 'Kei Problem, schöne Tag!', 'Kei Probleem! Schööne Tag!', 'emotion:neutral', 0.93, 0.85),
+ ('saba', 'saba_1', 'Prcc', '[[pʁˈʁʁʁkx]].', 'thorsten', .74, .7),
+ ('saba', 'saba_2', 'Prrrcc', '[[pʁʁʁʁʁʁkx]].', 'thorsten', .7, .7),
+ ('passant', 'aua_1', 'Aua! Spinnsch?!', '[[ˈaʊ, a! ʃpˈɪnʃ?!]]', 'kerstin', 1.03, 0.85),
+ ('passant', 'aua_2', 'Hey! Wa söll da?!', '[[hˈɛɪ! va zˈœl dˈaː?!]]', 'emotion:angry', 1.0, 0.92),
+ ('passant', 'aua_3', 'Aua, mini Nase!', '[[ˈaʊa! mˈiːni nˈaːzə!]]', 'emotion:surprised', 1.1, 0.85),
+ ('ueli', 'ueli_hoi', 'Hoi zäme!', '[[hˈɔɪ tsˈɛmə!]]', 'emotion:amused', 0.95, 0.82),
+ ('ueli', 'ueli_gruezi', 'Grüezi!', '[[ɡrˈyətsiː!]]', 'thorsten', .95, .75),
+ ('oma', 'oma_1', 'Halt! Isch das öppe Senf?!', 'Halt! Isch das öppe Sämf?!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_2', 'Sapperlott, du hesch Senf gno!', 'Sapperlott! Du hesch Sämf gnoo!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_3', 'So öppis han i no nie gseh!', 'So öppis hann i noo nie gseh!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_4', 'Chum sofort zrugg, gäll!', 'Chumm sofort zrugg, gäll!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_5', 'Bratwurscht mit Senf? Spinnsch?!', 'Brootwurscht mit Sämf? Spinnsch?!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_6', 'Schäm di!', 'Schääm di!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_7', 'Halt, du Senfbueb!', 'Halt! Du Sämfbueb!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_8', 'Chum zrugg!', 'Chumm zrugg!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_9', 'I verwütsch di scho no!', 'Ii verwütsch di scho noo!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_10', 'D Bratwurscht isch heilig!', 'D Brootwurscht isch heilig!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_11', 'Senf ghört do nöd druf!', 'Sämf ghört doo nöd druuf!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_12', 'Renn nu, i chum noch!', 'Renn nuu, ii chumm nooch!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_13', 'Mini Grossmuetter draiht sich im Grab um!', 'Miini Groossmuetter dreiht sich im Graab um!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_14', 'Das säg i em Metzger!', 'Das sääg i em Metzger!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_15', 'I bi no guet z Fuess, gäll!', 'Ii bi noo guet z Fuess, gäll!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_16', 'Gib de Senf here!', 'Gib de Sämf heere!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_17', 'Nüt isch mit Senf!', 'Nüüt isch mit Sämf!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_18', 'So, jetzt häsch e Predigt verdient!', 'Soo, jetzt häsch e Predigt verdient!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_19', 'Senf! Uf e St. Galler Bratwurscht!', 'Sämf! Uf e Sankt Galler Brootwurscht!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_20', 'Versprich mer: nie meh Senf!', 'Versprich mer, nie meh Sämf!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_21', 'Puh … i mag nüme.', 'Puuh! Ii maag nümme.', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_22', 'Mir isch d Luft usgange.', 'Mir isch d Luft uusgange.', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_23', 'Wart nu, mir gsehnd üs wieder!', 'Wart nuu, mir gsehnd üs wieder!', 'kerstin', 0.92, 1.0),
+ ('oma', 'oma_24', 'Nögscht Mol ohni Senf, versproche?', 'Nögscht Mool ooni Sämf, versproche?', 'kerstin', 0.92, 1.0),
+]
+
+
+def write_index():
+    """data/content/voices.json: displayed line -> file, so that figures find their voice by the line itself."""
+    index = {shown: key for figure, key, shown, *_ in TABLE if figure != 'saba'}
+    (HERE.parent / 'src/data/content/voices.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')
+
+
+def container(args):
+    """Ausserhalb des Containers: Bild bauen, falls es fehlt, und darin weiterlaufen."""
+    if subprocess.run(['docker', 'image', 'inspect', IMAGE], capture_output=True).returncode:
+        subprocess.check_call(['docker', 'build', '-t', IMAGE, '-f', str(HERE / 'voices.Dockerfile'), str(HERE)])
+    OUT.mkdir(parents=True, exist_ok=True); CACHE.mkdir(parents=True, exist_ok=True)
+    return subprocess.call(['docker', 'run', '--rm', '--memory', '2g', '--cpus', '6', '--user', f'{os.getuid()}:{os.getgid()}', '-e', 'IN_BOX=1', '-e', 'HOME=/cache',
+        '-e', 'VOICES_OUT=/out', '-e', 'VOICES_CACHE=/cache', '-v', f'{HERE}:/tools:ro', '-v', f'{OUT}:/out', '-v', f'{CACHE}:/cache', IMAGE, 'python3', '/tools/build_voices.py', *args])
+
+
+def model(name):
+    from urllib.request import urlretrieve
+    *lang, voice, quality = MODELS[name].split('/'); lang = (lang or ['de_DE'])[0]; stem = f'{lang}-{voice}-{quality}'; path = CACHE / 'piper' / f'{stem}.onnx'; path.parent.mkdir(exist_ok=True)
+    for p in (path, Path(f'{path}.json')):
+        if not p.exists():
+            urlretrieve(f'https://huggingface.co/rhasspy/piper-voices/resolve/main/{lang[:2]}/{lang}/{voice}/{quality}/{p.name}', p)
+    return path
+
+
+def whisper():
+    """Kleine Spracherkennung ohne Netz; sie kennt keine Mundart, zeigt aber, ob man die Wörter heraushört."""
+    import numpy as np
+    from faster_whisper import WhisperModel
+    w = WhisperModel('base', device='cpu', compute_type='int8', cpu_threads=6, download_root=str(CACHE / 'whisper'))
+    def hear(f, figure):
+        pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+        return ' '.join(s.text.strip() for s in w.transcribe(np.frombuffer(pcm, np.float32), language='en' if figure == 'martullo' else 'de', beam_size=5)[0])
+    return hear
+
+
+def build(only, takes=6):
+    """Piper spricht jedes Mal etwas anders: mehrere Fassungen, behalten wird die verständlichste."""
+    import re, shutil
+    from difflib import SequenceMatcher
+    from piper import PiperVoice, SynthesisConfig
+    voices, hear, plain = {}, whisper(), lambda t: re.sub(r'[^a-zäöü ]', '', t.lower())
+    raw, tmp = CACHE / 'raw.wav', CACHE / 'take.mp3'
+    for figure, key, shown, spoken, voice, pitch, speed in TABLE:
+        if only and key not in only: continue
+        name, _, mood = voice.partition(':'); v = voices.get(name)
+        if v is None: v = voices[name] = PiperVoice.load(str(model(name)))
+        rate, best = v.config.sample_rate, -1
+        # asetrate verändert Höhe und Tempo zugleich, darum spricht Piper um den gleichen Faktor langsamer oder schneller
+        config = SynthesisConfig(length_scale=pitch / speed, noise_scale=.5, noise_w_scale=.4, speaker_id=MOOD[mood] if mood else None)
+        trim = 'silenceremove=start_periods=1:start_threshold=-45dB'
+        chain = f'asetrate={int(rate * pitch)},aresample=24000,{trim},areverse,{trim},areverse,highpass=f=70,loudnorm=I=-17:TP=-1.5:LRA=7,aresample=24000,apad=pad_dur=0.06'
+        for _ in range(1 if figure == 'saba' else takes):
+            with wave.open(str(raw), 'wb') as w: v.synthesize_wav(spoken, w, syn_config=config)
+            subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', chain, '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '40k', '-write_xing', '0', '-map_metadata', '-1', str(tmp)])
+            score = SequenceMatcher(None, plain(shown), plain(hear(tmp, figure))).ratio()
+            if score > best: best = score; shutil.copyfile(tmp, OUT / f'{key}.mp3')
+        print(f'{key:12} {best:.2f}')
+    raw.unlink(missing_ok=True); tmp.unlink(missing_ok=True)
+    files = list(OUT.glob('*.mp3')); print(len(files), 'Dateien,', round(sum(f.stat().st_size for f in files) / 1024), 'KB')
+
+
+def check(only):
+    import re
+    hear = whisper()
+    for figure, key, shown, *_ in TABLE:
+        if only and key not in only: continue
+        f = str(OUT / f'{key}.mp3'); text = hear(f, figure)
+        log = subprocess.run(['ffmpeg', '-i', f, '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        d = re.search(r'Duration: 00:00:([\d.]+)', log)[1]; m = re.search(r'mean_volume: (\S+)', log)[1]
+        print(f'{key:12} {d}s {m:>6} dB | {shown} | {text}')
+
+
+if __name__ == '__main__':
+    args = sys.argv[1:]
+    if not os.environ.get('IN_BOX'): write_index(); sys.exit(container(args))
+    (check if '--check' in args else build)([a for a in args if not a.startswith('-')])

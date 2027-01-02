@@ -732,3 +732,20 @@ Photos from Wikimedia Commons that were looked at for stages 4 and 9, to choose 
 | [grabenhalle.ch](https://www.grabenhalle.ch/) | Grabenhalle | all rights reserved, only looked at |
 | [swisstopo.admin.ch/de/orthobilder-swissimage-10-cm](https://www.swisstopo.admin.ch/de/orthobilder-swissimage-10-cm) | swisstopo | free with attribution |
 | [openstreetmap.org](https://www.openstreetmap.org/) | OpenStreetMap-contributors | ODbL |
+
+## University
+
+| Photo or page | Author | Licence |
+|---|---|---|
+| [Blick vom Obergeschoss des Hauptgebäudes auf Treppe und Stadt St.Gallen, ca. 1965 HSGH 022-001576-07.jpg](https://commons.wikimedia.org/wiki/File:Blick_vom_Obergeschoss_des_Hauptgebäudes_auf_Treppe_und_Stadt_St.Gallen,_ca._1965_HSGH_022-001576-07.jpg) | University of St. Gallen | CC BY-SA 4.0 |
+| [Campus Luftbild.jpg](https://commons.wikimedia.org/wiki/File:Campus_Luftbild.jpg) | International Students’ Committee | CC BY-SA 3.0 |
+| [HSG Campus 1963 Blick von der Terrasse der Bibliothek auf die Parkanlage HSGH 022-001769-15.png](https://commons.wikimedia.org/wiki/File:HSG_Campus_1963_Blick_von_der_Terrasse_der_Bibliothek_auf_die_Parkanlage_HSGH_022-001769-15.png) | unbekannt | CC BY-SA 4.0 |
+| [HSG Campus 1963 Hauptgebäude, Ansicht von Osten HSGH 022-001769-06.png](https://commons.wikimedia.org/wiki/File:HSG_Campus_1963_Hauptgebäude,_Ansicht_von_Osten_HSGH_022-001769-06.png) | unbekannt | CC BY-SA 4.0 |
+| [HSG Campus 1963 Treppenaufgang im Park HSGH 022-001769-13.png](https://commons.wikimedia.org/wiki/File:HSG_Campus_1963_Treppenaufgang_im_Park_HSGH_022-001769-13.png) | unbekannt | CC BY-SA 4.0 |
+| [Luftaufnahmen Juli 2011 HSG-Campus, Ansicht von Südosten HSGH 022-002394-04.jpg](https://commons.wikimedia.org/wiki/File:Luftaufnahmen_Juli_2011_HSG-Campus,_Ansicht_von_Südosten_HSGH_022-002394-04.jpg) | Hannes Thalmann | CC BY-SA 4.0 |
+| [Luftaufnahmen Juli 2011 HSG-Campus von Norden, oben die St.Galler Altstadt HSGH 022-002393-10.jpg](https://commons.wikimedia.org/wiki/File:Luftaufnahmen_Juli_2011_HSG-Campus_von_Norden,_oben_die_St.Galler_Altstadt_HSGH_022-002393-10.jpg) | Hannes Thalmann | CC BY-SA 4.0 |
+| [Luftaufnahmen Juli 2011 HSG-Campus von Nordosten, im Hintergrund die Altstadt von Stadt St.Gallen und der Alpstein HSGH 022-002393-08.jpg](https://commons.wikimedia.org/wiki/File:Luftaufnahmen_Juli_2011_HSG-Campus_von_Nordosten,_im_Hintergrund_die_Altstadt_von_Stadt_St.Gallen_und_der_Alpstein_HSGH_022-002393-08.jpg) | Hannes Thalmann | CC BY-SA 4.0 |
+| [Luftaufnahmen Juli 2011 HSG-Campus von Osten HSGH 022-002394-03.jpg](https://commons.wikimedia.org/wiki/File:Luftaufnahmen_Juli_2011_HSG-Campus_von_Osten_HSGH_022-002394-03.jpg) | Hannes Thalmann | CC BY-SA 4.0 |
+| [Luftaufnahmen Sommer 1983 Campus der Universität St. Gallen auf dem Rosenberg (Postkarte) HSGH 022-001312-01.jpg](https://commons.wikimedia.org/wiki/File:Luftaufnahmen_Sommer_1983_Campus_der_Universität_St._Gallen_auf_dem_Rosenberg_%28Postkarte%29_HSGH_022-001312-01.jpg) | Q122955873 | CC BY 4.0 |
+| [Winterstimmung Campus, Hauptgebäude Blick vom oberen Bibliothekseingang Richtung Hauptgebäude HSGH 022-002537-03.jpg](https://commons.wikimedia.org/wiki/File:Winterstimmung_Campus,_Hauptgebäude_Blick_vom_oberen_Bibliothekseingang_Richtung_Hauptgebäude_HSGH_022-002537-03.jpg) | Hannes Thalmann | CC BY-SA 4.0 |
+| [unisg.ch/fileadmin/user_upload/HSG_ROOT/_Kernauftritt_HSG/Universitaet/Ueber_uns/Kunst/hsg_kunstambau_bro_150x235_2025_de_zusammen.pdf](https://www.unisg.ch/fileadmin/user_upload/HSG_ROOT/_Kernauftritt_HSG/Universitaet/Ueber_uns/Kunst/hsg_kunstambau_bro_150x235_2025_de_zusammen.pdf) | HSG, Kunst am Bau 2025 (nur gelesen und angeschaut, nichts übernommen) |  |

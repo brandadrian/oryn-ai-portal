@@ -129,11 +129,11 @@ if(typeof playing=='function'&&playing())burst(sfxBus,audio.currentTime,.12,.12,
 function strike(){let best=null,d=1.9;for(let p of people){if(!p.group.visible||p.out)continue;let g=p.group.position,dx=g.x-x,dz=g.z-z,l=hypot(dx,dz);if(l<d&&(dx*sin(a)-dz*cos(a))/(l||1)>.55){d=l;best=p}}
 if(!best)return
 let g=best.group.position,A=atan2(g.x-x,-(g.z-z));if(best.ox===undefined)evade(best,g.x,g.z,0,0,0)
-best.out={t:0,a:A+(Math.random()-.5)*.5};best.vy=2.1;runners.add(best);dizzy=best;speak(best,OUCH[Math.floor(Math.random()*OUCH.length)])
+best.out={t:0,a:A+(Math.random()-.5)*.5};best.vy=2.1;runners.add(best);dizzy=best;const ouch=OUCH[Math.floor(Math.random()*OUCH.length)];speak(best,ouch);sayLine(ouch,g.x,g.z,30)
 if(typeof playing=='function'&&playing()){let t=audio.currentTime;burst(sfxBus,t,.1,.5,'lowpass',700);tone(sfxBus,'sine',170,t,.12,.4,{to:60});tone(sfxBus,'triangle',900,t+.02,.25,.06,{to:1500})}}
 function mutter(){let now=typeof playing=='function'&&playing(),t=now&&audio.currentTime
 if(character=='saba'){speak(hero,GRUMBLE[Math.floor(Math.random()*GRUMBLE.length)]);if(now){for(let i=0;i<7;i++)tone(sfxBus,'sawtooth',92-i*2,t+.06+i*.033,.016,.1,{lp:620,r:.012});burst(sfxBus,t,.05,.12,'lowpass',500);burst(sfxBus,t+.31,.17,.09,'bandpass',4300,1.2)}}
-else speak(hero,HELLO[Math.floor(Math.random()*HELLO.length)])}
+else{const hello=HELLO[Math.floor(Math.random()*HELLO.length)];speak(hero,hello);sayLine(hello,x,z,30,()=>[x,z])}}
 // On request with the key P: Saba grumbles, Ueli greets. Not faster than one line per second
 const MUTTER_PAUSE_MS=900
 let lastMutter=-MUTTER_PAUSE_MS

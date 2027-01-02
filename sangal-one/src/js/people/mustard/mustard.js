@@ -149,7 +149,8 @@ const mustard = (() => {
     const line = pickLine(list);
     talk(grandmother.figure, line, 2600);
     nextLineAt = clock + 3.1 + Math.random() * 1.6;
-    if (typeof sayVoice === 'function') sayVoice('grandmother:' + line, grandmother.figure.group.position.x, grandmother.figure.group.position.z, 45);
+    const {position} = grandmother.figure.group;
+    sayLine(line, position.x, position.z, 45, () => [position.x, position.z]);
   }
 
   function scoldWhileChasing(dt) {

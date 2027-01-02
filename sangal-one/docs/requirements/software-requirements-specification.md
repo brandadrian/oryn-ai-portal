@@ -55,6 +55,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 - UC-06 View the sources
 - UC-07 Complete a delivery (later)
 - UC-08 Adjust the picture quality to the device
+- UC-09 Visit an event (later)
 
 ## Functional Requirements
 
@@ -101,7 +102,7 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-039"></a>FR-039 | Show controls | An info button and a key show all controls. | Should | S-01 | UC-06 |
 | <a id="fr-040"></a>FR-040 | Quality levels | The player can switch between good, medium and low quality in the game. Desktop starts with good and a phone with low, and the choice is kept for the next visit. At good, all details and the full resolution stay, nothing is reduced automatically. | Shall | S-01 | UC-08 |
 | <a id="fr-041"></a>FR-041 | Rental scooters | Electric scooters stand at several places in the whole city. The player can rent one, ride it and leave it anywhere. | Shall | S-01 | UC-02 |
-| <a id="fr-042"></a>FR-042 | Shopping streets | Neumarkt, the whole Multergasse and Marktplatz have detailed facades, shop fronts with windows, signs and goods, and street furniture. Marktplatz comes as close to reality as possible, with Rondelle, cinema, McDonald's, Waaghaus, Coop and Us Mex. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-042"></a>FR-042 | Shopping streets | Neumarkt, the whole Multergasse and Marktplatz have detailed facades, shop fronts with windows, signs and goods, and street furniture. Marktplatz comes as close to reality as possible, with Rondelle, cinema Scala, McDonald's, Waaghaus, Coop City and US-Mex. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-043"></a>FR-043 | Grabenhalle, hospital and park | Grabenhalle, Kantonsspital and Stadtpark are modelled by hand with their surroundings. The park has its paths, trees, benches and lawns. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-044"></a>FR-044 | Stadium surroundings | The football stadium in Winkeln and the area around it are detailed: shopping arena, squares, access roads, parking and stops. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-045"></a>FR-045 | Olma surroundings | The Olma grounds are detailed: halls, entrances, open areas and the neighbouring streets. | Shall | S-01 | UC-01, UC-05 |
@@ -111,6 +112,22 @@ The player chooses an era and stands in St. Gallen. They walk, run, hop or drive
 | <a id="fr-049"></a>FR-049 | Two characters | At the start the player chooses between Saba (stout, sometimes grumbles "prcc", can punch pedestrians, who stagger or run away, without blood) and Ueli (a typical Swiss man). Both are drawn in the style of the game. | Shall | S-01 | UC-01 |
 | <a id="fr-050"></a>FR-050 | Squares and station | Blumenbergplatz and the railway station with its surroundings come as close to reality as possible, based on recent photos and map data. | Shall | S-01 | UC-01, UC-05 |
 | <a id="fr-051"></a>FR-051 | Drei Weieren | The three ponds with bath houses, jetties, paths and surroundings are detailed. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-052"></a>FR-052 | Pipo | A cheerful, freely designed Rega spotter named Pipo stands at Marktplatz and at the station. When the player comes near he calls «Hoiii mitenaaand» with voice and speech bubble, and he cheers when the Rega flies. | Shall | S-01 | UC-01 |
+| <a id="fr-053"></a>FR-053 | The man with the «Stutz» | Every few minutes a passer-by walks up to the player in the centre and asks «Heschmer no en Stutz?». The player gives a franc or declines, he reacts kindly and walks on. He looks like anybody else. | Shall | S-01 | UC-01 |
+| <a id="fr-054"></a>FR-054 | Settings | A gear symbol opens the settings: picture quality, volume for everything, for the city and for the radio, start place and character. The choices are kept for the next visit. | Shall | S-01 | UC-08 |
+| <a id="fr-055"></a>FR-055 | Credits | The start screen names OpenStreetMap and swisstopo with a link to the licence. The info symbol shows all credits. Nothing covers the picture during play. | Shall | S-01 | UC-06 |
+| <a id="fr-056"></a>FR-056 | Oberer Graben | Café Seeger, südbar, News Café Musikbar in the building of the St. Galler Tagblatt and their surroundings have the facades, terraces and signs of today. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-057"></a>FR-057 | University | The university on Rosenberg and its surroundings are detailed. The hotspot leads to the figures of FR-058. | Shall | S-01 | UC-01, UC-05 |
+| <a id="fr-058"></a>FR-058 | Figures at the university | Invented business students and a boastful businessman named Jakob talk to the player with voice and speech bubble. A friendly parody of Magdalena Martullo-Blocher only says documented or harmless sentences and is marked as a parody in the info menu. Voices are generated, no real voice or face is copied. | Shall | S-01 | UC-01 |
+| <a id="fr-059"></a>FR-059 | Spoken lines | Figures speak with intelligible voices from a freely licensed speech generator. The sentences are made before, the game loads nothing from other servers. | Should | S-01 | UC-01 |
+| <a id="fr-060"></a>FR-060 | Choose the event | The player chooses between normal day, match day, OLMA, Kinderfest and Aufgetischt in the settings and on the start screen. Normal day is the default. Only one event is active at a time. | Shall | S-01 | UC-09 |
+| <a id="fr-061"></a>FR-061 | Event layer | An event adds stalls, decoration and crowds to existing places. Its objects are loaded only when the event is active and are gone when it ends. A normal day is as fast as before. | Shall | S-01 | UC-09 |
+| <a id="fr-062"></a>FR-062 | Crowds | Audience, parades and fans consist of many simple figures that walk on set paths or stand at set places. Vehicles do not drive through them. | Shall | S-01 | UC-09 |
+| <a id="fr-063"></a>FR-063 | Match day | Fans in green and white walk from the station and the old town to the stadium, with flags, scarves and invented chants. The stands are full and there are food stands outside. | Shall | S-01 | UC-09 |
+| <a id="fr-064"></a>FR-064 | OLMA | The Olma grounds show market stalls, animals, fairground rides and the piglet race. The food stands sell bratwurst, without mustard. | Shall | S-01 | UC-09 |
+| <a id="fr-065"></a>FR-065 | Kinderfest | Children in white with flower wreaths walk in a parade through the old town. There are stands with bratwurst. | Should | S-01 | UC-09 |
+| <a id="fr-066"></a>FR-066 | Aufgetischt | Jugglers, acrobats and musicians perform at several places in the old town. The audience stands around them in circles, and a hat collects coins. | Should | S-01 | UC-09 |
+| <a id="fr-067"></a>FR-067 | Event sounds | All sounds of the events are generated in the game. Real chants, songs or recordings are not used. | Shall | S-01 | UC-09 |
 
 ## Non Functional Requirements
 

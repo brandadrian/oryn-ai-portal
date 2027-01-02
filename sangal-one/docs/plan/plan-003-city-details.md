@@ -1,6 +1,6 @@
 # Plan 003: City details
 
-Status: **In progress**, started on 2 January 2027. Stages 1 to 3 are done, stage 4 is next.
+Status: **In progress**, started on 2 January 2027. Stages 1 to 3 are done and live, stage 4 is running.
 
 Follows [plan-001](plan-001-st-gallen-2027.md), which built the whole city. Requirements: [Software Requirements Specification](../requirements/software-requirements-specification.md). Architecture: [Software Architecture Specification](../architecture/software-architecture-specification.md).
 
@@ -14,21 +14,16 @@ Not part of this plan: the Säntispark (see [ideas](../ideas/README.md)), 1910 a
 
 ```mermaid
 flowchart LR
-	S1["1 Spec and plan"] --> S2["2 Folder structure"] --> S3["3 Quality levels"]
-	S3 --> J["4J Shopping streets"]
-	S3 --> K["4K Grabenhalle, hospital, park"]
-	S3 --> L["4L Stadium and Olma"]
-	S3 --> M["4M Scooters and hotspots"]
-	S3 --> N["4N Appenzeller Bahn"]
-	S3 --> O["4O Rega"]
-	S3 --> R["4P Radio"]
-	J --> S5["5 Merge and test"]
-	K --> S5
-	L --> S5
-	M --> S5
-	N --> S5
-	O --> S5
-	R --> S5
+	S1["1 Spec and plan"] --> S2["2 Folder structure"] --> S3["3 Quality levels, measured city live"]
+	S3 --> A["4A Figures, scooters, start screen"]
+	S3 --> B["4B Places in the centre"]
+	S3 --> C["4C Places in the districts"]
+	S3 --> D["4D Train, Rega, radio"]
+	A --> S5["5 Merge, test, preview"]
+	B --> S5
+	C --> S5
+	D --> S5
+	S5 --> G["Adrian looks at the preview"] --> L["Live"]
 ```
 
 Stage 2 runs alone, because it touches almost every file. Stage 3 comes before the places, so that every new place uses the levels from the start. The packages of stage 4 run in parallel.
@@ -81,23 +76,36 @@ Glimmer 1.5 is the local model (`tools/ask_local.py`). It gets small, checkable 
 |---|---|---|
 | FR-032 | Ten views in both cities side by side, regression on PC and emulated iPhone, check of the live address | Fulfilled: flags in Multergasse and wall lanterns in Spisergasse were missing and are added. No script errors, 60 frames per second |
 
-## Stage 4: Places, hotspots and scooters
+## Stage 4: Places, figures and traffic
 
-Files are below `src/js/`. Each package only changes its own files.
+Files are below `src/js/`. Each package works in its own copy and only changes its own files. The new files were created and listed in `core/boot.js` before the packages started, so that merging is simple. The live address keeps the state of stage 3 until Adrian has seen the preview.
 
 | Spec | Package | Claude | Glimmer 1.5 | Status |
 |---|---|---|---|---|
-| [FR-042](../requirements/software-requirements-specification.md#fr-042) | **J** Marktplatz with Rondelle, cinema, McDonald's, Waaghaus, Coop and Us Mex, then Neumarkt and Multergasse: `city/old-town/multergasse.js`, `city/old-town/market.js`, `city/places/neumarkt.js` | Opus: facades from photos | Assigns shops to houses, market stalls and benches from an exact description | Planned |
-| [FR-043](../requirements/software-requirements-specification.md#fr-043) | **K** Grabenhalle, Kantonsspital, Stadtpark: `city/places/grabenhalle.js`, `hospital.js`, `city-park.js` | Opus: buildings. Sonnet: park | Park furniture, info texts | Planned |
-| [FR-044](../requirements/software-requirements-specification.md#fr-044), [FR-045](../requirements/software-requirements-specification.md#fr-045), [FR-051](../requirements/software-requirements-specification.md#fr-051) | **L** Stadium, Olma and Drei Weieren with surroundings: `city/places/stadium.js`, `olma.js`, `south.js` | Opus | Flags, fences, info texts | Planned |
-| [FR-041](../requirements/software-requirements-specification.md#fr-041), [FR-038](../requirements/software-requirements-specification.md#fr-038) | **M** Scooters and hotspots: `traffic/scooters.js`, `ui/place-info.js`, `ui/guide.js` | Opus: riding. Sonnet: rest | Scooter model, hotspot list, info texts | Planned |
-| [FR-046](../requirements/software-requirements-specification.md#fr-046) | **N** Appenzeller Bahn: `traffic/railway.js`, `traffic/railway-data.js` | Opus: track, traffic and stops | – | Planned |
-| [FR-047](../requirements/software-requirements-specification.md#fr-047) | **O** Rega at the hospital, after K: `traffic/helicopter.js` | Sonnet: flight and sound | Helicopter model from an exact description | Planned |
-| [FR-027](../requirements/software-requirements-specification.md#fr-027) | **P** Two radio stations, Balkan and polka, generated in the game: `audio/radio.js` | Sonnet: sound and check | Melodies and rhythms | Planned |
-| [FR-048](../requirements/software-requirements-specification.md#fr-048), [FR-049](../requirements/software-requirements-specification.md#fr-049) | **Q** Start screen with place and character, first package of this stage: `ui/start.js`, `people/characters.js` | Opus: figures. Sonnet: start screen | Texts | Planned |
-| [FR-050](../requirements/software-requirements-specification.md#fr-050) | **R** Blumenbergplatz and railway station with surroundings: `city/places/blumenbergplatz.js`, `station.js` | Opus: buildings from photos | Assigns shops, info texts | Planned |
+| [FR-054](../requirements/software-requirements-specification.md#fr-054), [FR-055](../requirements/software-requirements-specification.md#fr-055) | **Settings and credits:** `ui/settings.js`, `ui/info.js`, `audio/sound.js` | Opus | – | Done |
+| [FR-048](../requirements/software-requirements-specification.md#fr-048), [FR-049](../requirements/software-requirements-specification.md#fr-049) | **Start screen and characters:** `ui/start.js`, `people/characters.js` | Opus: figures, punch, camera | – | Done |
+| [FR-052](../requirements/software-requirements-specification.md#fr-052), [FR-053](../requirements/software-requirements-specification.md#fr-053) | **Pipo and the man with the «Stutz»:** `people/street-people.js` | Opus | Lines | In progress |
+| [FR-041](../requirements/software-requirements-specification.md#fr-041) | **Scooters:** `traffic/scooters.js` | Opus: riding, model | List of places | In progress |
+| [FR-042](../requirements/software-requirements-specification.md#fr-042) | **Marktplatz and Bohl:** `city/old-town/market.js`, `market-houses.js` | Opus: facades from photos | Describes photos | In progress |
+| [FR-056](../requirements/software-requirements-specification.md#fr-056) | **Oberer Graben:** `city/old-town/graben.js` | Opus | Describes photos | In progress |
+| [FR-050](../requirements/software-requirements-specification.md#fr-050), [FR-043](../requirements/software-requirements-specification.md#fr-043) | **Blumenbergplatz and Grabenhalle:** `city/places/blumenbergplatz.js`, `grabenhalle.js` | Opus | Describes photos | In progress |
+| [FR-046](../requirements/software-requirements-specification.md#fr-046) | **Appenzeller Bahn:** `traffic/railway.js`, `railway-data.js`, `tools/build_railway.py` | Opus: track, traffic, stops | – | In progress |
+| [FR-057](../requirements/software-requirements-specification.md#fr-057), [FR-058](../requirements/software-requirements-specification.md#fr-058), [FR-059](../requirements/software-requirements-specification.md#fr-059) | **University, its figures and spoken lines:** `city/places/university.js`, `people/campus-people.js`, `audio/voices.js` | Opus | Lines of the students | In progress |
+| [FR-050](../requirements/software-requirements-specification.md#fr-050) | **Station and surroundings:** `city/places/station.js` | Opus | Assigns shops | Planned |
+| [FR-042](../requirements/software-requirements-specification.md#fr-042) | **Neumarkt and Multergasse:** `city/places/neumarkt.js`, `city/old-town/multergasse.js` | Opus | Assigns shops | Planned |
+| [FR-043](../requirements/software-requirements-specification.md#fr-043), [FR-047](../requirements/software-requirements-specification.md#fr-047) | **Kantonsspital, Rega, Stadtpark:** `city/places/hospital.js`, `city-park.js`, `traffic/helicopter.js` | Opus | Park furniture | Planned |
+| [FR-044](../requirements/software-requirements-specification.md#fr-044), [FR-045](../requirements/software-requirements-specification.md#fr-045) | **Stadium and Olma:** `city/places/stadium.js`, `olma.js` | Opus | Flags, fences | Planned |
+| [FR-051](../requirements/software-requirements-specification.md#fr-051) | **Drei Weieren:** `city/places/south.js` | Opus | Info texts | Planned |
+| [FR-027](../requirements/software-requirements-specification.md#fr-027) | **Two radio stations, Balkan and polka:** `audio/radio.js` | Sonnet: sound and check | Melodies and rhythms | Planned |
+| [FR-038](../requirements/software-requirements-specification.md#fr-038) | **Hotspots and info texts:** `ui/guide.js`, `ui/place-info.js` | Opus | Info texts | Planned |
 
 **Done when** each place is recognisable next to a free photo and the frame rates of stage 3 are kept. Shops keep their real names (O-03).
+
+Decisions made on the way:
+- The Saba and Ueli on the start screen stand at the chosen place, so the player sees where the game begins.
+- Punching is the key B and a button on the phone. The person hit staggers with stars above the head and runs away. Ueli has no punch.
+- OpenStreetMap allows the attribution of a game on the start screen and in a menu ([guideline](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines)), so the line at the bottom of the picture is gone.
+- «News vom Tagblatt» is the News Café Musikbar, Oberer Graben 8.
 
 | Test | How | Result |
 |---|---|---|
@@ -114,6 +122,14 @@ Files are below `src/js/`. Each package only changes its own files.
 | FR-049 | Play both characters, punch a pedestrian with Saba, check that Ueli cannot | Not tested yet |
 | FR-050 | Compare with photos side by side, walk around | Not tested yet |
 | FR-051 | Compare with photos side by side, walk around all three ponds | Not tested yet |
+| FR-052 | Walk up to both, listen to a recording, let the Rega fly | Not tested yet |
+| FR-053 | Trigger the meeting, give and decline, with keys and touch | Not tested yet |
+| FR-054 | Change quality and volume, reload, on PC and emulated phone | Not tested yet |
+| FR-055 | Start screen and info menu on PC and phone against the OpenStreetMap guideline | Not tested yet |
+| FR-056 | Compare with photos side by side, walk around | Not tested yet |
+| FR-057 | The same, arrive through the hotspot | Not tested yet |
+| FR-058 | Arrive through the hotspot, listen to all lines, check the sources of the quotes | Not tested yet |
+| FR-059 | Recognise the recordings again with speech recognition | Not tested yet |
 
 ## Stage 5: Merge and test
 

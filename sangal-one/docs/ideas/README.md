@@ -5,13 +5,14 @@ An idea is built only after it has a requirement in the [Software Requirements S
 
 ## Events
 
+Match day, OLMA, Kinderfest and Aufgetischt are planned in [plan-004](../plan/plan-004-events.md).
+
 | Idea | Needs |
 |---|---|
-| FC St. Gallen fans with fan marches, flags and chants | Crowds, own chants |
-| OLMA with piglet race and escaped pigs | OLMA grounds, animals |
+| Escaped pigs at OLMA | OLMA of plan-004 |
+| Sternenstadt: the Christmas lights of the old town | Winter evening light |
 | OFFA with exhibition stands and mini games | OLMA grounds |
 | Musig uf de Gass with street musicians | Music with a clear licence |
-| Kinderfest with parade and festivities | Crowds |
 | Fasnacht with Guggenmusik and confetti | Crowds, music with a clear licence |
 | OpenAir St. Gallen in the Sittertobel | New area outside the old town |
 | The city changes on match days and during events | Event calendar in the game |
@@ -45,8 +46,8 @@ An idea is built only after it has a requirement in the [Software Requirements S
 
 | Idea | Needs |
 |---|---|
-| Pipo as a Rega helicopter spotter with a camera | Helicopter flyovers |
 | Pedestrians with a strong St. Gallen dialect | Texts or voices, stage 5 |
+| Gallus with his bear | Figure, animal |
 | Well-known people from St. Gallen as guest appearances | Consent of each person |
 | Seagulls stealing food at Drei Weieren | New area, animals |
 
@@ -54,12 +55,16 @@ An idea is built only after it has a requirement in the [Software Requirements S
 
 | Idea | Needs |
 |---|---|
+| Inside the Stiftsbibliothek with felt slippers | Interior, sources |
+| Wildpark Peter und Paul | Map data in the north, animals |
+| A Beizli to go inside | Interior |
 | Säntispark in Abtwil: go inside for bathing, slides and sport. Adrian wants the city to look good first | Map data west of Winkeln, interior, swimming and sliding |
 
 ## Weather and atmosphere
 
 | Idea | Needs |
 |---|---|
+| Fog that fills the city while Drei Weieren lies in the sun | Weather of the game |
 | Snowstorm with sliding cars and pedestrians | Winter look, driving physics |
 | Church bells in the abbey district | Own or licensed recording, fits stage 5 |
 

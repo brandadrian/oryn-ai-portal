@@ -1470,6 +1470,58 @@ Not part of this: the Stadtpark, which moved to FR-136 (museum quarter to OLMA),
 Decision of Adrian on 2 January 2027: the order is right, more places come later.
 
 Sources: photos of Wikimedia Commons, section «Hotspots for FR-131» in [photo-references.md](assets/sources/photo-references.md).
+### <a id="proposed-fr-128"></a>FR-128 Restaurants with guests outside
+
+Status: **Confirmed** by Adrian on 2 January 2027. Adrian liked the sample on the same day: «gartenbeiz mache überall in dem stil das ist cool». Built at all places below, see [plan-026](plan/plan-026-beer-gardens.md). Speed, memory and sound are not tested yet.
+
+Why: Adrian asked on 2 January 2027 for the gardens of Gasthof Schwanen, Splügen and Wirtschaft zur alten Post, with sunshades, guests and the sound of a restaurant (clinking, talking, laughing), and for the restaurants at US-Mex and Blumenbergplatz. His measure: «einfach dezent belebter». Only 2027 ([NFR-013](#nfr-013)).
+
+What existed before: café tables at several places of the old town, among them four in front of US-Mex, all without guests. The terrace sound of [FR-108](#proposed-fr-108-lively) plays at 13 places, at none of the three gardens. People who stand in front of bars with a glass are part of FR-111 and are not repeated here.
+
+| 1 | Every place of the first table below has tables, chairs or benches and sunshades outside, on the side where they are in reality. Trees or a pergola only where a photo or Adrian confirms them. | Picture per place, Adrian compares |
+| 2 | On a PC about a third of the tables are taken, with two to four guests each. They sit, talk and have drinks. On a phone about half as many guests. | Count per place |
+| 3 | The guests are the new people of [FR-089](#proposed-fr-089). They look different from each other and do not all move at the same time. | Adrian looks |
+| 4 | Talking, clinking glasses and now and then a laugh are heard, quietly and only nearby: not louder than the terraces of today, silent beyond 28 m. It gets quieter with fewer visible guests. No word can be understood. No new recording. | Unit test of the level, Adrian listens |
+| 5 | The way to the door, the pavement and the carriageway stay free, and the player can walk past. | Walk to each door |
+| 6 | The name of a restaurant is plain text. No logo is copied, no photo without a free licence is in the repository ([NFR-005](#nfr-005)). | Review |
+| 7 | «Beer garden» is one building block. Another restaurant is one entry in the content: place, direction, tables. The sunshade colour and the share of taken tables are the same for all ([NFR-009](#nfr-009), [NFR-014](#nfr-014)). | Add one entry |
+| 8 | The speed and memory goals hold ([NFR-001](#nfr-001), [NFR-002](#nfr-002), [NFR-011](#nfr-011)). If not, the number of guests goes down first. | `tools/test.sh speed` and `memory` |
+| 9 | Nothing of it appears in 1910. | Test of the years |
+
+Point 2 replaces point 12 of FR-111 («more than half of their tables»), also for the tables that are already in the game. Decided by Adrian on 2 January 2027: «ein drittel der tische besetzt ja».
+
+#### Places
+
+Asked for by Adrian. The numbers of tables are assumptions.
+
+| Place | Address | Outside according to | In the game today | Tables |
+|---|---|---|---|---:|
+| Gasthof Schwanen | Webergasse 23 | [Cvent](https://www.cvent.com/venues/st-gallen/hotel/schwanen-hotel-restaurant/venue-fc8a3b53-9fe6-424d-8ee4-fa5f99775bb6): 80 seats outside. [Closed since October 2023](https://stgallen24.ch/articles/334610-der-schwanen-soll-zu-neuem-leben-erwachen), future open (August 2025) | House and name | 12 |
+| Restaurant Splügen | St. Georgen-Strasse 4 | [Own website](https://www.xn--restaurantsplgen-vzb.ch/about): summer garden | House. The garden lies at the car park, on the side away from the abbey (Adrian, 2 January 2027) | 8 |
+| Wirtschaft zur alten Post | Gallusstrasse 4 | [MySwitzerland](https://www.myswitzerland.com/de-de/erlebnisse/essen-trinken/restaurant/wirtschaft-zur-alten-post/): terrace, street café in summer | House | 6 |
+| US-Mex | Bohl 4 | [Restaurant Guru](https://restaurantguru.com/US-Mex-Saint-Gallen): outdoor seating | House, name, 4 tables | 4, as today |
+| Restaurant at Blumenbergplatz 6 | Blumenbergplatz 6 | [Speisekarte.menu](https://speisekarte.menu/restaurants/st-gallen/blumenberg): seats outside on the square, under the name Blumenberg. [Lunchgate](https://www.lunchgate.ch/restaurant/paparazzo-bar/) and the map data name Paparazzo Bar there | House | 4 |
+
+Proposed in addition, built after the places above. The numbers of tables are assumptions.
+
+| Place | Outside according to | Tables |
+|---|---|---:|
+| Restaurant Marktplatz, Neugasse 2 | [MySwitzerland](https://www.myswitzerland.com/de-ch/erlebnisse/essen-trinken/restaurant/restaurant-marktplatz/): garden terrace on two floors. One floor is built | 5 |
+| Drahtseilbähnli, St. Georgen-Strasse 3 | [Falstaff](https://www.falstaff.com/en/listings/outdoor-dining-area-restaurants-in-st-gallen), [Restaurant Guru](https://de.restaurantguru.com/outdoor-Saint-Gallen-m9640) | 4 |
+| Genuss Manufaktur Neubad, Bankgasse 6 | [Falstaff](https://www.falstaff.com/en/listings/outdoor-dining-area-restaurants-in-st-gallen) | 3 |
+| Hans im Glück, Osteria San Gallo, Stars and Stripes, Burgermeister at Spisertor | [Restaurant Guru](https://de.restaurantguru.com/outdoor-Saint-Gallen-m9640), from reviews | 4, 1, 4, 4. At Osteria San Gallo the street leaves no more room |
+
+The café tables that were in the game before have the same look and guests now: Bärenplatz, Starbucks and Kölbener with 3 tables each, Gallusstrasse, Blumenmarkt, Bierfalken, Café Olé and Blum Kaffee with 2 each. The group in Marktgasse stood inside a house and is gone. The terraces at Seeger, südbar, Neugasse, Roter Platz and Neumarkt keep their own look ([FR-056](#fr-056)) and have guests now.
+
+No source for seats outside was found for the Meeting Point at Blumenbergplatz 9, so it is left out.
+
+Sample first: Wirtschaft zur alten Post, because its side to the street is known. The rest followed after Adrian had confirmed the look.
+
+#### Open questions for FR-128
+
+| # | Question | Proposal |
+| 1 | Schwanen is closed in reality. Show it open with guests? | Yes |
+| 2 | On which side of the house is the garden of Schwanen? No plan or free photo was found that shows it. A newspaper places the house [at Gallusplatz](https://www.businessclassost.ch/article/228156-wqlbmhch). | On the side of Gallusplatz. Built like this, still an assumption |
 
 ## Assumptions and open issues
 

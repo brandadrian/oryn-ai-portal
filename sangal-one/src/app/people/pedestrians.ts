@@ -50,7 +50,7 @@ function poseLimbs(person: Passer, step: number, scared: number): void {
     const isStanding = person.waits === true || (person.heading !== undefined && !person.out);
     swingLimbs(person.limbs, step, isStanding ? 0.12 : 1, scared > 0.5);
   }
-  if (person.holdsGlass) holdUp(person.limbs);
+  if (person.holdsGlass) holdUp(person.limbs, person.sits);
 }
 
 /** Lets all passers-by walk their paths, make room for the player and step aside for vehicles. */

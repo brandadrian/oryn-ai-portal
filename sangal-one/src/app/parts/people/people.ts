@@ -3,13 +3,17 @@ import { Group, type BufferGeometry, type Material, type Object3D } from 'three'
 import { parts } from '../parts';
 import { gameModels } from '../core/game-models';
 import { NearFigures } from '../../people/near-figures';
+import { BeerGardens } from '../../people/beer-gardens';
 import { PlaceCrowds, type Place } from '../../people/place-crowds';
 import { carriageways, isOnStreet, type Carriageway } from '../../../domain/people/street-rule';
-import { spawnGroups, spawnPasser, spawnStanding, type CityPasser } from '../../people/passers';
+import { spawnGroups, spawnPasser, spawnStanding, spawnStill, type CityPasser } from '../../people/passers';
 import type { Hero } from '../../people/player-wardrobe';
 import { addBlobShadow } from '../../../world/people/passer';
 import { createPasserShapes, paintSoftShadow, type PasserShapes } from '../../../world/people/passer-shapes';
 import { CrowdBatch } from '../../../world/people/crowd-batch';
+import { colorNumber } from '../../../world/building-kit/wall-frame';
+import { seatsOf } from '../../../domain/people/beer-garden';
+import { GardenFurniture } from '../../../world/city/furniture/beer-garden';
 import { content, data } from '../core/loaded-data';
 import { game } from '../core/state';
 import { standingSpots } from '../../../domain/people/standing-groups';
@@ -57,9 +61,12 @@ function createNearFigures(): NearFigures | null {
 /** Room a person needs to a house, a tree or a stand, in metres */
 const ROOM_M = 0.8;
 let places: PlaceCrowds;
+let gardens: BeerGardens;
 
 export function fillPlaces(): void {
-  if (!parts.start.starting) places.update();
+  if (parts.start.starting) return;
+  places.update();
+  gardens.update();
 }
 
 function freeAround(streets: readonly Carriageway[], { x, z, radius }: Place) {
@@ -90,6 +97,29 @@ function createPlaces(scene: Parameters<typeof spawnGroups>[1]): PlaceCrowds {
   });
 }
 
+/** More drinks than guests are never shown */
+const MOST_AT_A_TABLE = 4;
+
+function createGardens(scene: Parameters<typeof spawnGroups>[1]): BeerGardens {
+  const { beerGardens } = content;
+  const tables = beerGardens.gardens.reduce((sum, garden) => sum + garden.tables.length, 0);
+  const furniture = new GardenFurniture(parts.shapes.shapes, parts.street.umbrella, {
+    seats: seatsOf({ x: 0, z: 0, angle: 0 }),
+    color: colorNumber(beerGardens.umbrella),
+    most: { tables, drinks: tables * MOST_AT_A_TABLE },
+  });
+  const level = parts.levels.DETAIL.name.toLowerCase();
+  const world = {
+    player: () => game,
+    groundAt: (x: number, z: number) => game.ground(x, z),
+    servedTables: () => parts.placeTools.servedTables,
+    furniture,
+  };
+  return new BeerGardens(scene, { ...beerGardens, level }, world, (guest, random) =>
+    spawnStill(shapes, scene, people, guest, random),
+  );
+}
+
 export function batchCrowd(): void {
   crowd.batch(people, hero);
 }
@@ -104,6 +134,7 @@ export function setup(): void {
   crowd = new CrowdBatch(scene, [portraitMat], blob);
   nearFigures = createNearFigures();
   places = createPlaces(scene);
+  gardens = createGardens(scene);
 
   const { passerGroups, slowPasser } = content.people;
   spawnGroups(shapes, scene, people, passerGroups, random);

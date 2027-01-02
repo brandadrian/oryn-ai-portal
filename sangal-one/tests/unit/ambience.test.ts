@@ -16,7 +16,7 @@ import { hertzOf, organLevel, PRELUDE_BARS } from '../../src/domain/audio/organ-
 
 describe('recorded ambient sounds', () => {
   it('has every file that an entry names, together at most 6 MB (FR-094)', () => {
-    const names = Object.values(sounds.recordings).flatMap(({ files }) => files);
+    const names = [...new Set(Object.values(sounds.recordings).flatMap(({ files }) => files))];
     for (const name of names) expect(existsSync(`public/${sounds.folder}${name}.mp3`), name).toBe(true);
     const folder = `public/${sounds.folder}`;
     const bytes = readdirSync(folder).reduce((sum, file) => sum + statSync(folder + file).size, 0);

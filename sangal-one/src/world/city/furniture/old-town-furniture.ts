@@ -1,11 +1,11 @@
 import { CylinderGeometry, type BufferGeometry, type Material } from 'three';
-import type { CafeTableContent, OldTownFurnitureContent } from '../../../content/schemas/old-town-furniture';
+import type { OldTownFurnitureContent } from '../../../content/schemas/old-town-furniture';
 import type { CityBatch } from '../../building-kit/city-batch';
 import { colorNumber } from '../../building-kit/wall-frame';
 import { paintTexture } from '../../rendering/canvas-texture';
 import { createSurface } from '../../rendering/materials';
 import { drawCardStand, drawClothesRack, drawStreetBoard } from './shop-goods';
-import { drawCafeTable, drawFountain, type CafeTable, type FurnitureTools } from './street-furniture';
+import { drawFountain, type FurnitureTools } from './street-furniture';
 import { drawHangingLamp, drawStreetLamp } from './street-lamps';
 import { createPartDrawer } from './turned-box';
 
@@ -71,19 +71,11 @@ export function drawPavilion(batch: CityBatch, glass: Material, [x, z]: readonly
   roof(3.68, [11.4, 0.59], 0x626969, 0.41);
 }
 
-export const readCafeTable = ({ at, umbrella, isDark }: CafeTableContent): CafeTable => ({
-  at,
-  umbrella: umbrella === undefined ? undefined : colorNumber(umbrella),
-  isDark,
-});
-
 export function drawShoppingStreet(
   batch: CityBatch,
   tools: FurnitureTools,
-  umbrella: BufferGeometry,
   street: OldTownFurnitureContent['shoppingStreet'],
 ): void {
-  for (const table of street.cafeTables) drawCafeTable(batch, tools, umbrella, readCafeTable(table));
   for (const place of street.clothesRacks) drawClothesRack(batch, tools, place);
   for (const place of street.cardStands) drawCardStand(batch, tools, place);
   for (const { at, color } of street.boards) drawStreetBoard(batch, tools, at, colorNumber(color));

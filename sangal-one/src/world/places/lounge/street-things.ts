@@ -1,5 +1,6 @@
 import { CylinderGeometry, TorusGeometry, type Material, type MeshStandardMaterial } from 'three';
 import type { LoungeContent } from '../../../content/schemas/lounge';
+import { seatsAround } from '../../../domain/people/beer-garden';
 import { colorNumber } from '../../building-kit/wall-frame';
 import { createSurface } from '../../rendering/materials';
 import { addMesh } from '../../rendering/meshes';
@@ -145,6 +146,7 @@ function drawTable(
     batch.box([x, 1.35, z], [0.05, 2.7, 0.05], 0xd8d8d4, 0, round);
     batch.box([x, 2.5, z], [3, 0.55, 3], 0xf1efe8, turn, site.surroundings.umbrella);
   }
+  site.tools.addServedTable({ x, z, seats: seatsAround([x, z], turn, 4, 0.72) });
   site.addObstacle(x, z, 0.75);
 }
 

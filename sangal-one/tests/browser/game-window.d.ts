@@ -13,6 +13,8 @@ declare global {
     drive: boolean;
     keys: Record<string, number>;
     camDistance: number;
+    cx: number;
+    cz: number;
     ownCar: { x: number; z: number };
     S: Object3D;
     readonly shirtGeo: BufferGeometry;

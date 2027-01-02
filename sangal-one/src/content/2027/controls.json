@@ -5,7 +5,7 @@
       "entries": [
         {
           "key": "Joystick",
-          "effect": "gehen"
+          "effect": "gehen, bis zum Rand gezogen rennen"
         },
         {
           "key": "Wischen",
@@ -16,20 +16,12 @@
           "effect": "hüpfen"
         },
         {
-          "key": "Sprint",
-          "effect": "ein- und ausschalten"
-        },
-        {
-          "key": "Einsteigen",
-          "effect": "erscheint neben einem Fahrzeug"
+          "key": "Grosser Knopf",
+          "effect": "erscheint, wenn es etwas zu tun gibt, zum Beispiel einsteigen"
         },
         {
           "key": "Boxen",
           "effect": "nur mit Saba"
-        },
-        {
-          "key": "Prcc",
-          "effect": "Saba brummelt"
         }
       ]
     },
@@ -41,7 +33,7 @@
           "effect": "Gas, Rückwärts und Lenken"
         },
         {
-          "key": "Bremsen",
+          "key": "Bremse",
           "effect": "bremsen"
         },
         {
@@ -50,7 +42,7 @@
         },
         {
           "key": "Radio",
-          "effect": "Sender wechseln"
+          "effect": "im Menü, Sender wechseln"
         },
         {
           "key": "Aussteigen",
@@ -87,20 +79,12 @@
           "effect": "grosse Karte öffnen, Ort antippen und hinspringen"
         },
         {
-          "key": "Hotspots",
-          "effect": "bekannte Orte"
-        },
-        {
-          "key": "Ton",
-          "effect": "ein- und ausschalten"
+          "key": "Menü",
+          "effect": "oben rechts: Hotspots, Ton, Einstellungen und Steuerung"
         },
         {
           "key": "Telefon",
           "effect": "jemanden anrufen, Aufträge"
-        },
-        {
-          "key": "Zahnrad",
-          "effect": "Einstellungen, Startort und Figur"
         }
       ]
     }

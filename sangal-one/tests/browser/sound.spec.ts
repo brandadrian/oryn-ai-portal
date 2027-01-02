@@ -36,7 +36,7 @@ test('the sound can be switched off and on again', async ({ sharedGame: game }) 
   const button = game.page.locator('#soundTrigger');
   await expect(button).toContainText(texts.texts.on);
   await expect.poll(() => contextState(game)).toBe('running');
-  await button.click();
+  await game.pressMenuButton('#soundTrigger');
   await expect(button).toContainText(texts.texts.off);
   await expect.poll(() => contextState(game)).toBe('suspended');
   expect(await stored(game, 'sangal.ton')).toBe('aus');
@@ -49,7 +49,7 @@ test('the sound can be switched off and on again', async ({ sharedGame: game }) 
 test('volume 0 is silent, the usual volume is not', async ({ sharedGame: game }) => {
   expect(await loudest(game, 'master')).toBeGreaterThan(SILENCE);
   const setVolume = async (volume: string) => {
-    await game.page.locator('#settingsTrigger').click();
+    await game.pressMenuButton('#settingsTrigger');
     await game.page.locator('[data-volume=all]').fill(volume);
     await game.page.locator('#settings .close').click();
     await game.page.waitForTimeout(500);

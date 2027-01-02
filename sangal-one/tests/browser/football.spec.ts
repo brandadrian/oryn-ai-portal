@@ -80,7 +80,7 @@ const waitForBall = (game: GamePage) =>
 
 /** All other controls are away. */
 async function expectOnlyTheShot({ page }: GamePage): Promise<void> {
-  for (const hidden of ['#map', '#phoneTrigger', '#help', '#tc .stick', '#guideTrigger', '#soundTrigger'])
+  for (const hidden of ['#map', '#phoneTrigger', '#help', '#tc .stick', '#guideTrigger', '#moreTrigger'])
     await expect(page.locator(hidden)).toBeHidden();
 }
 

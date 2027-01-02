@@ -82,7 +82,7 @@ No characters yet. They come with [plan-002](plan/plan-002-st-gallen-1910.md).
 
 | Trigger | Reaction |
 |---|---|
-| Every 35 to 75 seconds, or key P or the «Prcc» button | Grumbles once. Not faster than once per second. |
+| Every 35 to 75 seconds, or key P on a PC | Grumbles once. Not faster than once per second. |
 | Punch button or key, on foot only | Punches the pedestrian in front. The pedestrian staggers, calls out and runs away. No blood, nobody is hurt. |
 
 **Voice and way of speaking**

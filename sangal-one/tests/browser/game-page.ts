@@ -55,6 +55,18 @@ export class GamePage {
     );
   }
 
+  /** Presses a button that is in the menu on phones and at the edge of the screen on a PC. */
+  async pressMenuButton(selector: string): Promise<void> {
+    await this.openTouchMenu();
+    await this.page.locator(selector).click();
+  }
+
+  /** On a PC there is no such menu. */
+  async openTouchMenu(): Promise<void> {
+    const trigger = this.page.locator('#moreTrigger');
+    if ((await trigger.count()) && (await this.page.locator('#more').isHidden())) await trigger.click();
+  }
+
   position(): Promise<Position> {
     return this.page.evaluate(() => ({ x: window.x, z: window.z }));
   }

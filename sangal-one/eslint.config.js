@@ -27,20 +27,8 @@ export default tseslint.config(
     },
   },
   {
-    // Former scripts. They move to TypeScript folder by folder (docs/plan/plan-005-code-structure.md)
-    files: ['src/app/parts/**/*.js', 'src/*.js'],
-    languageOptions: { globals: globals.browser },
-    rules: {
-      'no-unused-vars': 'off',
-      'no-empty': 'off',
-      'no-sparse-arrays': 'off',
-      'no-irregular-whitespace': 'off',
-      'no-useless-assignment': 'off',
-    },
-  },
-  {
     // Which year is played is decided in one place only, docs/adr/0020-one-module-per-year.md
-    files: ['src/**/*.{js,ts}'],
+    files: ['src/**/*.ts'],
     ignores: ['src/years/**', 'src/app/choose-year.ts'],
     rules: {
       'no-restricted-syntax': [
